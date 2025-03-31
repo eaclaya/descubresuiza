@@ -1,27 +1,27 @@
 
-import { Check, Music, Battery, Wifi } from "lucide-react";
+import { Mountain, Camera, Train, Utensils } from "lucide-react";
 
 const FeaturesSection = () => {
   const features = [
     {
-      icon: <Music className="w-6 h-6" />,
-      title: "Sonido Inmersivo",
-      description: "Drivers dinámicos de 40mm con tecnología de audio espacial para una experiencia envolvente."
+      icon: <Mountain className="w-6 h-6" />,
+      title: "Paisajes Alpinos",
+      description: "Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento."
     },
     {
-      icon: <Check className="w-6 h-6" />,
-      title: "Cancelación de Ruido",
-      description: "Tecnología ANC adaptativa que elimina los ruidos ambientales para una experiencia de escucha pura."
+      icon: <Camera className="w-6 h-6" />,
+      title: "Lagos Cristalinos",
+      description: "Explora los lagos más hermosos de Europa, perfectos para fotografía, navegación y momentos de relajación absoluta."
     },
     {
-      icon: <Battery className="w-6 h-6" />,
-      title: "Batería de Larga Duración",
-      description: "Hasta 30 horas de reproducción con ANC activado y carga rápida de 5 minutos para 3 horas de uso."
+      icon: <Train className="w-6 h-6" />,
+      title: "Trenes Panorámicos",
+      description: "Viaja en los famosos trenes suizos que recorren rutas espectaculares entre montañas, valles y cascadas."
     },
     {
-      icon: <Wifi className="w-6 h-6" />,
-      title: "Conectividad Premium",
-      description: "Bluetooth 5.2 con conexión multidispositivo y códecs de audio avanzados como LDAC y aptX HD."
+      icon: <Utensils className="w-6 h-6" />,
+      title: "Gastronomía Local",
+      description: "Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza."
     }
   ];
 
@@ -29,18 +29,18 @@ const FeaturesSection = () => {
     <section id="features" className="py-20 bg-gray-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold gradient-text mb-4">
-            Características Excepcionales
+          <h2 className="text-3xl md:text-4xl font-bold text-red-600 mb-4">
+            Experiencias Inolvidables
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Diseñados para ofrecer el mejor rendimiento y comodidad durante todo el día, incluso en los entornos más exigentes.
+            Descubre lo mejor de Suiza con nuestros tours diseñados para mostrarte la esencia de este país alpino, desde sus paisajes naturales hasta su rica cultura.
           </p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map((feature, index) => (
             <div key={index} className="feature-card bg-white p-6 rounded-xl shadow-sm">
-              <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-4">
+              <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4 text-red-600">
                 {feature.icon}
               </div>
               <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
