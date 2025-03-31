@@ -75,9 +75,15 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    scroll-behavior: smooth;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight;
   }
 }
 
+/* Hero Section Animations */
 .hero-animation {
   animation: float 6s ease-in-out infinite;
 }
@@ -94,6 +100,7 @@
   }
 }
 
+/* Text Gradients */
 .gradient-text {
   background: linear-gradient(90deg, #c41212 0%, #e63e3e 100%);
   -webkit-background-clip: text;
@@ -101,6 +108,7 @@
   background-clip: text;
 }
 
+/* Card Animations */
 .feature-card {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -108,4 +116,137 @@
 .feature-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Image Hover Effects */
+.img-hover-zoom {
+  overflow: hidden;
+}
+
+.img-hover-zoom img {
+  transition: transform 0.5s ease;
+}
+
+.img-hover-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* Button Hover Effects */
+.btn-hover-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-hover-effect:after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: -100%;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+  transition: all 0.6s ease;
+}
+
+.btn-hover-effect:hover:after {
+  left: 100%;
+}
+
+/* Additional Utility Classes */
+.bg-swiss-pattern {
+  background-color: #f8f8f8;
+  background-image: url("data:image/svg+xml,%3Csvg width='84' height='48' viewBox='0 0 84 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h12v6H0V0zm28 8h12v6H28V8zm14-8h12v6H42V0zm14 0h12v6H56V0zm0 8h12v6H56V8zM42 8h12v6H42V8zm0 16h12v6H42v-6zm14-8h12v6H56v-6zm14 0h12v6H70v-6zm0-16h12v6H70V0zM28 32h12v6H28v-6zM14 16h12v6H14v-6zM0 24h12v6H0v-6zm0 8h12v6H0v-6zm14 0h12v6H14v-6zm14 8h12v6H28v-6zm-14 0h12v6H14v-6zm28 0h12v6H42v-6zm14-8h12v6H56v-6zm0-8h12v6H56v-6zm14 8h12v6H70v-6zm0 8h12v6H70v-6zM14 24h12v6H14v-6zm14-8h12v6H28v-6zM14 8h12v6H14V8zM0 8h12v6H0V8z' fill='%23e53e3e' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.text-shadow-lg {
+  text-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+
+/* Scroll animations */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom list styles */
+.custom-list li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.custom-list li:before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #e53e3e;
+  font-weight: bold;
+}
+
+/* Enhanced box shadows */
+.shadow-swiss {
+  box-shadow: 0 4px 20px rgba(229, 62, 62, 0.1);
+}
+
+/* Responsive image grid */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+/* Price tag */
+.price-tag {
+  position: relative;
+  background: #e53e3e;
+  color: white;
+  padding: 0.5rem 1rem;
+  clip-path: polygon(0% 0%, 100% 0%, 90% 50%, 100% 100%, 0% 100%);
+}
+
+/* Alpine badge */
+.alpine-badge {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: white;
+  border-left: 4px solid #e53e3e;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Tour label */
+.tour-label {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: rgba(229, 62, 62, 0.1);
+  color: #e53e3e;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Review card animation */
+@keyframes pulse-border {
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(229, 62, 62, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 62, 62, 0);
+  }
+}
+
+.pulse-review {
+  animation: pulse-border 2s infinite;
 }
