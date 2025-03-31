@@ -4,22 +4,22 @@ import { Mountain, Camera, Train, Utensils } from "lucide-react";
 const FeaturesSection = () => {
   const features = [
     {
-      icon: <Mountain className="w-6 h-6" />,
+      icon: <Mountain className="w-10 h-10" />,
       title: "Paisajes Alpinos",
       description: "Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento."
     },
     {
-      icon: <Camera className="w-6 h-6" />,
+      icon: <Camera className="w-10 h-10" />,
       title: "Lagos Cristalinos",
       description: "Explora los lagos más hermosos de Europa, perfectos para fotografía, navegación y momentos de relajación absoluta."
     },
     {
-      icon: <Train className="w-6 h-6" />,
+      icon: <Train className="w-10 h-10" />,
       title: "Trenes Panorámicos",
       description: "Viaja en los famosos trenes suizos que recorren rutas espectaculares entre montañas, valles y cascadas."
     },
     {
-      icon: <Utensils className="w-6 h-6" />,
+      icon: <Utensils className="w-10 h-10" />,
       title: "Gastronomía Local",
       description: "Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza."
     }
@@ -39,12 +39,12 @@ const FeaturesSection = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map((feature, index) => (
-            <div key={index} className="feature-card bg-white p-6 rounded-xl shadow-sm">
-              <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4 text-red-600">
+            <div key={index} className="feature-card bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all">
+              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6 mx-auto text-red-600">
                 {feature.icon}
               </div>
-              <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-              <p className="text-gray-600">{feature.description}</p>
+              <h3 className="text-xl font-semibold mb-3 text-center">{feature.title}</h3>
+              <p className="text-gray-600 text-center">{feature.description}</p>
             </div>
           ))}
         </div>

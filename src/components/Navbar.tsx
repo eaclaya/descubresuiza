@@ -11,30 +11,30 @@ const Navbar = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0">
-            <a href="#" className="text-xl font-bold">
-              AirFlex
+            <a href="#" className="text-xl font-bold text-red-600">
+              Descubre Suiza
             </a>
           </div>
           
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-10">
-            <a href="#features" className="text-sm font-medium text-gray-700 hover:text-gray-900">
-              Características
+            <a href="#features" className="text-sm font-medium text-gray-700 hover:text-red-600">
+              Experiencias
             </a>
-            <a href="#specs" className="text-sm font-medium text-gray-700 hover:text-gray-900">
-              Especificaciones
+            <a href="#specs" className="text-sm font-medium text-gray-700 hover:text-red-600">
+              Destinos
             </a>
-            <a href="#pricing" className="text-sm font-medium text-gray-700 hover:text-gray-900">
-              Precios
+            <a href="#pricing" className="text-sm font-medium text-gray-700 hover:text-red-600">
+              Tours
             </a>
-            <a href="#reviews" className="text-sm font-medium text-gray-700 hover:text-gray-900">
-              Reseñas
+            <a href="#reviews" className="text-sm font-medium text-gray-700 hover:text-red-600">
+              Testimonios
             </a>
           </nav>
           
           <div className="hidden md:flex">
-            <Button className="bg-black text-white hover:bg-gray-800">
-              Comprar ahora
+            <Button className="bg-red-600 text-white hover:bg-red-700">
+              Reservar ahora
             </Button>
           </div>
           
@@ -56,21 +56,21 @@ const Navbar = () => {
       {isMenuOpen && (
         <div className="md:hidden">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-b">
-            <a href="#features" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50">
-              Características
+            <a href="#features" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
+              Experiencias
             </a>
-            <a href="#specs" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50">
-              Especificaciones
+            <a href="#specs" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
+              Destinos
             </a>
-            <a href="#pricing" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50">
-              Precios
+            <a href="#pricing" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
+              Tours
             </a>
-            <a href="#reviews" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50">
-              Reseñas
+            <a href="#reviews" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
+              Testimonios
             </a>
             <div className="pt-2">
-              <Button className="w-full bg-black text-white hover:bg-gray-800">
-                Comprar ahora
+              <Button className="w-full bg-red-600 text-white hover:bg-red-700">
+                Reservar ahora
               </Button>
             </div>
           </div>
