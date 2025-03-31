@@ -1,11 +1,17 @@
 
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Mail, MapPin, Clock, Search, Globe } from "lucide-react";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const location = useLocation();
+
+  const isActive = (path: string) => {
+    return location.pathname === path;
+  };
 
   return (
     <>
@@ -48,25 +54,31 @@ const Navbar = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex-shrink-0">
-              <a href="#" className="text-xl font-bold text-red-600">
+              <Link to="/" className="text-xl font-bold text-red-600">
                 Descubre Suiza
-              </a>
+              </Link>
             </div>
             
             {/* Desktop Navigation */}
             <nav className="hidden md:flex space-x-8">
-              <a href="#features" className="text-sm font-medium text-gray-700 hover:text-red-600">
+              <Link 
+                to="/experiencias" 
+                className={`text-sm font-medium ${isActive('/experiencias') ? 'text-red-600' : 'text-gray-700 hover:text-red-600'}`}
+              >
                 Experiencias
-              </a>
-              <a href="#specs" className="text-sm font-medium text-gray-700 hover:text-red-600">
-                Destinos
-              </a>
-              <a href="#pricing" className="text-sm font-medium text-gray-700 hover:text-red-600">
+              </Link>
+              <Link 
+                to="/tours" 
+                className={`text-sm font-medium ${isActive('/tours') ? 'text-red-600' : 'text-gray-700 hover:text-red-600'}`}
+              >
                 Tours
-              </a>
-              <a href="#reviews" className="text-sm font-medium text-gray-700 hover:text-red-600">
-                Testimonios
-              </a>
+              </Link>
+              <Link 
+                to="/contacto" 
+                className={`text-sm font-medium ${isActive('/contacto') ? 'text-red-600' : 'text-gray-700 hover:text-red-600'}`}
+              >
+                Contacto
+              </Link>
               <div className="relative group">
                 <a href="#" className="text-sm font-medium text-gray-700 hover:text-red-600 flex items-center">
                   Más <span className="ml-1">▼</span>
@@ -76,7 +88,7 @@ const Navbar = () => {
                     <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Blog</a>
                     <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sobre nosotros</a>
                     <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Preguntas frecuentes</a>
-                    <a href="#" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Contacto</a>
+                    <Link to="/contacto" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Contacto</Link>
                   </div>
                 </div>
               </div>
@@ -87,7 +99,7 @@ const Navbar = () => {
                 <Search className="h-5 w-5" />
               </button>
               <Button className="bg-red-600 text-white hover:bg-red-700">
-                Reservar ahora
+                <Link to="/tours">Reservar ahora</Link>
               </Button>
             </div>
             
@@ -128,26 +140,32 @@ const Navbar = () => {
         {isMenuOpen && (
           <div className="md:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-b">
-              <a href="#features" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
+              <Link 
+                to="/experiencias" 
+                className={`block px-3 py-2 text-base font-medium ${isActive('/experiencias') ? 'text-red-600' : 'text-gray-700 hover:text-red-600 hover:bg-gray-50'}`}
+                onClick={() => setIsMenuOpen(false)}
+              >
                 Experiencias
-              </a>
-              <a href="#specs" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
-                Destinos
-              </a>
-              <a href="#pricing" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
+              </Link>
+              <Link 
+                to="/tours" 
+                className={`block px-3 py-2 text-base font-medium ${isActive('/tours') ? 'text-red-600' : 'text-gray-700 hover:text-red-600 hover:bg-gray-50'}`}
+                onClick={() => setIsMenuOpen(false)}
+              >
                 Tours
-              </a>
-              <a href="#reviews" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
-                Testimonios
-              </a>
+              </Link>
+              <Link 
+                to="/contacto" 
+                className={`block px-3 py-2 text-base font-medium ${isActive('/contacto') ? 'text-red-600' : 'text-gray-700 hover:text-red-600 hover:bg-gray-50'}`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Contacto
+              </Link>
               <a href="#" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
                 Blog
               </a>
               <a href="#" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
                 Sobre nosotros
-              </a>
-              <a href="#" className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
-                Contacto
               </a>
               <div className="pt-4 pb-2 border-t border-gray-200">
                 <div className="flex items-center px-3">
@@ -160,8 +178,8 @@ const Navbar = () => {
                 </div>
               </div>
               <div className="pt-2">
-                <Button className="w-full bg-red-600 text-white hover:bg-red-700">
-                  Reservar ahora
+                <Button className="w-full bg-red-600 text-white hover:bg-red-700" onClick={() => setIsMenuOpen(false)}>
+                  <Link to="/tours" className="w-full">Reservar ahora</Link>
                 </Button>
               </div>
             </div>
