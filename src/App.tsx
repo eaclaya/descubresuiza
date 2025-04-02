@@ -13,7 +13,9 @@ import Contacto from "./pages/Contacto";
 import Experiencias from "./pages/Experiencias";
 import Servicios from "./pages/Servicios";
 import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import SobreNosotros from "./pages/SobreNosotros";
+import NuestroEquipo from "./pages/NuestroEquipo";
 import Login from "./pages/Login";
 
 const queryClient = new QueryClient();
@@ -32,7 +34,9 @@ const App = () => (
             <Route path="/experiencias" element={<Experiencias />} />
             <Route path="/servicios" element={<Servicios />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:postId" element={<BlogPost />} />
             <Route path="/sobre-nosotros" element={<SobreNosotros />} />
+            <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
             <Route path="/contacto" element={<Contacto />} />
             <Route path="/login" element={<Login />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
