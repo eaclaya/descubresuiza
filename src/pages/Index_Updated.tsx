@@ -135,11 +135,11 @@ const Index = () => {
         </script>
         
         {/* Hreflang tags para SEO multilingüe */}
-        <link rel="alternate" hreflang="es" href="https://descubresuiza.com/es" />
-        <link rel="alternate" hreflang="en" href="https://descubresuiza.com/en" />
-        <link rel="alternate" hreflang="de" href="https://descubresuiza.com/de" />
-        <link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr" />
-        <link rel="alternate" hreflang="x-default" href="https://descubresuiza.com" />
+        <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es" />
+        <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en" />
+        <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de" />
+        <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr" />
+        <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com" />
       </Helmet>
       
       {/* Barra de progreso */}

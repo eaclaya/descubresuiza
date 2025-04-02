@@ -3,6 +3,7 @@ import { Star, MessageSquare, Quote, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const ReviewsSection = () => {
   const [activeTestimonialPage, setActiveTestimonialPage] = useState(0);
