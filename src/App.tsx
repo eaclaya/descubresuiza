@@ -22,6 +22,7 @@ import AdminBlog from "./pages/admin/AdminBlog";
 import AdminGaleria from "./pages/admin/AdminGaleria";
 import AdminConfiguracion from "./pages/admin/AdminConfiguracion";
 import ScrollToTop from "./components/ScrollToTop";
+import SwissProgressBar from "./components/SwissProgressBar";
 
 const queryClient = new QueryClient();
 
@@ -29,10 +30,11 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
       <TooltipProvider>
-        <Toaster />
-        <Sonner />
         <BrowserRouter>
           <ScrollToTop />
+          <SwissProgressBar />
+          <Toaster />
+          <Sonner />
           <Routes>
             <Route path="/" element={<Index_Updated />} />
             <Route path="/tours" element={<Tours />} />

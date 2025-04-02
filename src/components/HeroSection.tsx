@@ -1,6 +1,6 @@
 
-import { useState, useEffect } from "react";
-import { ChevronRight, ChevronDown } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { ChevronRight, ChevronDown, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 const HeroSection = () => {
   const [backgroundIndex, setBackgroundIndex] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const autoplayTimerRef = useRef<NodeJS.Timeout | null>(null);
   
   const backgrounds = [
     {
@@ -27,20 +28,48 @@ const HeroSection = () => {
     }
   ];
 
-  useEffect(() => {
-    if (!isVideoPlaying) {
-      const interval = setInterval(() => {
-        setBackgroundIndex((prevIndex) => (prevIndex + 1) % backgrounds.length);
-      }, 5000);
-      return () => clearInterval(interval);
+  const startAutoplay = () => {
+    if (autoplayTimerRef.current) {
+      clearInterval(autoplayTimerRef.current);
     }
-  }, [isVideoPlaying, backgrounds.length]);
+    
+    // Establecer intervalo de 3 segundos para el cambio automático
+    autoplayTimerRef.current = setInterval(() => {
+      if (!isVideoPlaying) {
+        setBackgroundIndex((prevIndex) => (prevIndex + 1) % backgrounds.length);
+      }
+    }, 3000); // 3 segundos
+  };
+
+  useEffect(() => {
+    startAutoplay();
+    
+    return () => {
+      if (autoplayTimerRef.current) {
+        clearInterval(autoplayTimerRef.current);
+      }
+    };
+  }, [isVideoPlaying]);
 
   const handleLearnMore = () => {
     const featuresSection = document.getElementById("features");
     if (featuresSection) {
       featuresSection.scrollIntoView({ behavior: "smooth" });
     }
+  };
+
+  const handlePrevSlide = () => {
+    setBackgroundIndex((prevIndex) => 
+      prevIndex === 0 ? backgrounds.length - 1 : prevIndex - 1
+    );
+    startAutoplay(); // Reinicia el temporizador después de la navegación manual
+  };
+
+  const handleNextSlide = () => {
+    setBackgroundIndex((prevIndex) => 
+      (prevIndex + 1) % backgrounds.length
+    );
+    startAutoplay(); // Reinicia el temporizador después de la navegación manual
   };
 
   const handlePlayVideo = () => {
@@ -129,6 +158,41 @@ const HeroSection = () => {
             </motion.div>
           </motion.div>
         </AnimatePresence>
+      </div>
+
+      {/* Controles de navegación del slider */}
+      <div className="absolute z-20 bottom-20 left-0 right-0 flex justify-center items-center gap-4">
+        <button 
+          onClick={handlePrevSlide}
+          className="p-2 rounded-full bg-white/20 hover:bg-white/40 text-white transition-colors"
+          aria-label="Imagen anterior"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        
+        <div className="flex gap-2">
+          {backgrounds.map((_, index) => (
+            <button 
+              key={index}
+              onClick={() => {
+                setBackgroundIndex(index);
+                startAutoplay();
+              }}
+              className={`w-3 h-3 rounded-full transition-colors ${
+                backgroundIndex === index ? "bg-white" : "bg-white/40 hover:bg-white/60"
+              }`}
+              aria-label={`Ir a la diapositiva ${index + 1}`}
+            />
+          ))}
+        </div>
+        
+        <button 
+          onClick={handleNextSlide}
+          className="p-2 rounded-full bg-white/20 hover:bg-white/40 text-white transition-colors"
+          aria-label="Imagen siguiente"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
       </div>
 
       {/* Video Modal */}

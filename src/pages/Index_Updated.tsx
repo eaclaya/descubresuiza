@@ -1,6 +1,5 @@
-
 import { Helmet } from "react-helmet-async";
-import TopNav from "@/components/TopNav";
+import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import SpecsSection from "@/components/SpecsSection";
@@ -136,14 +135,13 @@ const Index = () => {
       </Helmet>
       
       <div className="min-h-screen">
-        <TopNav />
-        {/* Swiss Progress Bar below header */}
-        <div className="fixed top-16 left-0 right-0 z-40">
-          <SwissProgressBar />
-        </div>
+        <SwissProgressBar />
+        <Header />
         <main>
           <HeroSection />
-          <FeaturesSection />
+          <div id="features">
+            <FeaturesSection />
+          </div>
           <FleetSection />
           <SpecsSection />
           <PricingSection />
