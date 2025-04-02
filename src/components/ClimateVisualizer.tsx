@@ -131,7 +131,8 @@ const ClimateVisualizer = ({ location, imageSrc }: ClimateVisualizerProps) => {
         </AnimatePresence>
       </div>
 
-      <style jsx>{`
+      <style>
+        {`
         .rain {
           position: absolute;
           left: 0;
@@ -173,10 +174,11 @@ const ClimateVisualizer = ({ location, imageSrc }: ClimateVisualizerProps) => {
             background-position: 0 0, 0 0, 0 0;
           }
           100% {
-            background-position: 500px a, 400px 200px, 300px 300px;
+            background-position: 500px 500px, 400px 200px, 300px 300px;
           }
         }
-      `}</style>
+        `}
+      </style>
     </div>
   );
 };
