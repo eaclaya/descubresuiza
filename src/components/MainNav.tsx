@@ -18,6 +18,12 @@ export function MainNav({
         Inicio
       </Link>
       <Link
+        to="/experiencias"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+      >
+        Experiencias
+      </Link>
+      <Link
         to="/tours"
         className="text-sm font-medium transition-colors hover:text-red-600"
       >

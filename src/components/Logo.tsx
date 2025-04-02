@@ -10,7 +10,7 @@ const Logo = () => {
         transition={{ type: 'spring', stiffness: 400, damping: 10 }}
       >
         <img 
-          src="/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" 
+          src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
           alt="Descubre Suiza Logo" 
           className="h-10 w-auto"
         />

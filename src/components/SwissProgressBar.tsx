@@ -35,27 +35,8 @@ export const SwissProgressBar = ({ className }: SwissProgressBarProps) => {
   };
 
   return (
-    <>
-      <div className={`fixed top-16 md:top-16 left-0 right-0 z-50 ${className}`}>
-        <div className="h-1 w-full bg-gray-200 relative">
-          <motion.div
-            className="h-full bg-red-600 origin-left"
-            style={{ scaleX }}
-          />
-          {/* Cruz suiza en el centro */}
-          <motion.div 
-            className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/4"
-            style={{ x: "-50%", scaleX }}
-          >
-            <div className="bg-white h-3 w-3 rounded-sm relative">
-              <div className="absolute bg-red-600 h-1 w-1/2 top-1 left-1/2 transform -translate-x-1/2"></div>
-              <div className="absolute bg-red-600 h-1/2 w-1 top-1/2 left-1 transform -translate-y-1/2"></div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-      
-      {/* Botón de volver arriba con indicador de progreso circular */}
+    <>      
+      {/* Botón de volver arriba con Cruz Suiza e indicador de progreso circular */}
       {showScrollTop && (
         <motion.button
           initial={{ opacity: 0, y: 20 }}
@@ -67,6 +48,16 @@ export const SwissProgressBar = ({ className }: SwissProgressBarProps) => {
           aria-label="Volver arriba"
         >
           <ChevronUp className="h-6 w-6" />
+          
+          {/* Cruz suiza en el centro del botón */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="bg-white h-3 w-3 rounded-sm relative">
+              <div className="absolute bg-red-600 h-1 w-1/2 top-1 left-1/2 transform -translate-x-1/2"></div>
+              <div className="absolute bg-red-600 h-1/2 w-1 top-1/2 left-1 transform -translate-y-1/2"></div>
+            </div>
+          </div>
+          
+          {/* Indicador de progreso circular */}
           <svg className="absolute inset-0 w-full h-full -rotate-90">
             <circle
               className="text-white/20"

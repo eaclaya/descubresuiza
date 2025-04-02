@@ -2,8 +2,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Search, Globe, User, ChevronDown } from "lucide-react";
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
+import { Search, Globe, User, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
@@ -108,7 +107,7 @@ const Header = () => {
                   <img 
                     alt="Logo Descubre Suiza" 
                     className="h-12 w-auto" 
-                    src="/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" 
+                    src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
                   />
                 </motion.div>
               </Link>
@@ -116,123 +115,99 @@ const Header = () => {
             
             {/* Navegación desktop */}
             <div className="hidden md:flex items-center">
-              <NavigationMenu>
-                <NavigationMenuList>
-                  <NavigationMenuItem>
-                    <Link 
-                      to="/" 
-                      className={cn(
-                        "text-sm px-3 py-2 font-medium transition-colors",
-                        isActive('/') 
-                          ? 'text-red-600' 
-                          : scrolled || !isHomePage
-                            ? 'text-gray-700 hover:text-red-600'
-                            : 'text-white hover:text-white/80'
-                      )}
-                    >
-                      Inicio
-                    </Link>
-                  </NavigationMenuItem>
-                  <NavigationMenuItem>
-                    <Link 
-                      to="/experiencias" 
-                      className={cn(
-                        "text-sm px-3 py-2 font-medium transition-colors",
-                        isActive('/experiencias') 
-                          ? 'text-red-600' 
-                          : scrolled || !isHomePage
-                            ? 'text-gray-700 hover:text-red-600'
-                            : 'text-white hover:text-white/80'
-                      )}
-                    >
-                      Experiencias
-                    </Link>
-                  </NavigationMenuItem>
-                  <NavigationMenuItem>
-                    <Link 
-                      to="/tours" 
-                      className={cn(
-                        "text-sm px-3 py-2 font-medium transition-colors",
-                        isActive('/tours') 
-                          ? 'text-red-600' 
-                          : scrolled || !isHomePage
-                            ? 'text-gray-700 hover:text-red-600'
-                            : 'text-white hover:text-white/80'
-                      )}
-                    >
-                      Tours
-                    </Link>
-                  </NavigationMenuItem>
-                  <NavigationMenuItem>
-                    <Link 
-                      to="/servicios" 
-                      className={cn(
-                        "text-sm px-3 py-2 font-medium transition-colors",
-                        isActive('/servicios') 
-                          ? 'text-red-600' 
-                          : scrolled || !isHomePage
-                            ? 'text-gray-700 hover:text-red-600'
-                            : 'text-white hover:text-white/80'
-                      )}
-                    >
-                      Servicios
-                    </Link>
-                  </NavigationMenuItem>
-                  <NavigationMenuItem>
-                    <Link 
-                      to="/blog" 
-                      className={cn(
-                        "text-sm px-3 py-2 font-medium transition-colors",
-                        isActive('/blog') 
-                          ? 'text-red-600' 
-                          : scrolled || !isHomePage
-                            ? 'text-gray-700 hover:text-red-600'
-                            : 'text-white hover:text-white/80'
-                      )}
-                    >
-                      Blog
-                    </Link>
-                  </NavigationMenuItem>
-                  <NavigationMenuItem>
-                    <NavigationMenuTrigger 
-                      className={cn(
-                        "text-sm font-medium",
-                        isActive('/sobre-nosotros') || isActive('/contacto')
-                          ? 'text-red-600' 
-                          : scrolled || !isHomePage
-                            ? 'text-gray-700 hover:text-red-600'
-                            : 'text-white hover:text-white/80'
-                      )}
-                    >
-                      Más
-                    </NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                      <ul className="grid w-[200px] gap-3 p-4">
-                        <li>
-                          <NavigationMenuLink asChild>
-                            <Link to="/sobre-nosotros" className={`block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors ${isActive('/sobre-nosotros') ? 'bg-red-50 text-red-600' : 'hover:bg-gray-100 hover:text-red-600 focus:bg-gray-100'}`}>
-                              <div className="text-sm font-medium">Sobre Nosotros</div>
-                              <p className="line-clamp-2 text-xs leading-snug text-gray-500">
-                                Conoce nuestro equipo y misión
-                              </p>
-                            </Link>
-                          </NavigationMenuLink>
-                        </li>
-                        <li>
-                          <NavigationMenuLink asChild>
-                            <Link to="/contacto" className={`block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors ${isActive('/contacto') ? 'bg-red-50 text-red-600' : 'hover:bg-gray-100 hover:text-red-600 focus:bg-gray-100'}`}>
-                              <div className="text-sm font-medium">Contacto</div>
-                              <p className="line-clamp-2 text-xs leading-snug text-gray-500">
-                                Escríbenos o llámanos
-                              </p>
-                            </Link>
-                          </NavigationMenuLink>
-                        </li>
-                      </ul>
-                    </NavigationMenuContent>
-                  </NavigationMenuItem>
-                </NavigationMenuList>
-              </NavigationMenu>
+              <nav className="flex items-center space-x-6">
+                <Link 
+                  to="/" 
+                  className={cn(
+                    "text-sm px-3 py-2 font-medium transition-colors",
+                    isActive('/') 
+                      ? 'text-red-600' 
+                      : scrolled || !isHomePage
+                        ? 'text-gray-700 hover:text-red-600'
+                        : 'text-black hover:text-white/80'
+                  )}
+                >
+                  Inicio
+                </Link>
+                <Link 
+                  to="/experiencias" 
+                  className={cn(
+                    "text-sm px-3 py-2 font-medium transition-colors",
+                    isActive('/experiencias') 
+                      ? 'text-red-600' 
+                      : scrolled || !isHomePage
+                        ? 'text-gray-700 hover:text-red-600'
+                        : 'text-black hover:text-white/80'
+                  )}
+                >
+                  Experiencias
+                </Link>
+                <Link 
+                  to="/tours" 
+                  className={cn(
+                    "text-sm px-3 py-2 font-medium transition-colors",
+                    isActive('/tours') 
+                      ? 'text-red-600' 
+                      : scrolled || !isHomePage
+                        ? 'text-gray-700 hover:text-red-600'
+                        : 'text-black hover:text-white/80'
+                  )}
+                >
+                  Tours
+                </Link>
+                <Link 
+                  to="/servicios" 
+                  className={cn(
+                    "text-sm px-3 py-2 font-medium transition-colors",
+                    isActive('/servicios') 
+                      ? 'text-red-600' 
+                      : scrolled || !isHomePage
+                        ? 'text-gray-700 hover:text-red-600'
+                        : 'text-black hover:text-white/80'
+                  )}
+                >
+                  Servicios
+                </Link>
+                <Link 
+                  to="/blog" 
+                  className={cn(
+                    "text-sm px-3 py-2 font-medium transition-colors",
+                    isActive('/blog') 
+                      ? 'text-red-600' 
+                      : scrolled || !isHomePage
+                        ? 'text-gray-700 hover:text-red-600'
+                        : 'text-black hover:text-white/80'
+                  )}
+                >
+                  Blog
+                </Link>
+                <Link 
+                  to="/sobre-nosotros" 
+                  className={cn(
+                    "text-sm px-3 py-2 font-medium transition-colors",
+                    isActive('/sobre-nosotros') 
+                      ? 'text-red-600' 
+                      : scrolled || !isHomePage
+                        ? 'text-gray-700 hover:text-red-600'
+                        : 'text-black hover:text-white/80'
+                  )}
+                >
+                  Sobre Nosotros
+                </Link>
+                <Link 
+                  to="/contacto" 
+                  className={cn(
+                    "text-sm px-3 py-2 font-medium transition-colors",
+                    isActive('/contacto') 
+                      ? 'text-red-600' 
+                      : scrolled || !isHomePage
+                        ? 'text-gray-700 hover:text-red-600'
+                        : 'text-black hover:text-white/80'
+                  )}
+                >
+                  Contacto
+                </Link>
+              </nav>
             </div>
             
             <div className="hidden md:flex items-center space-x-4">
@@ -242,7 +217,7 @@ const Header = () => {
                   "transition-colors",
                   scrolled || !isHomePage
                     ? "text-gray-500 hover:text-red-600" 
-                    : "text-white hover:text-white/80"
+                    : "text-black hover:text-white/80"
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
@@ -257,7 +232,7 @@ const Header = () => {
                     "flex items-center gap-1 transition-colors",
                     scrolled || !isHomePage
                       ? "text-gray-500 hover:text-red-600" 
-                      : "text-white hover:text-white/80"
+                      : "text-black hover:text-white/80"
                   )} 
                   aria-expanded="false" 
                   aria-haspopup="true"
@@ -287,7 +262,7 @@ const Header = () => {
                       "flex items-center space-x-2 transition-colors",
                       scrolled || !isHomePage
                         ? "text-gray-700 hover:text-red-600" 
-                        : "text-white hover:text-white/80"
+                        : "text-black hover:text-white/80"
                     )} 
                     aria-expanded="false" 
                     aria-haspopup="true"
@@ -331,7 +306,7 @@ const Header = () => {
                   "mr-4 transition-colors",
                   scrolled || !isHomePage
                     ? "text-gray-500 hover:text-red-600" 
-                    : "text-white hover:text-white/80"
+                    : "text-black hover:text-white/80"
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
@@ -345,14 +320,22 @@ const Header = () => {
                   "inline-flex items-center justify-center p-2 rounded-md transition-colors",
                   scrolled || !isHomePage
                     ? "text-gray-400 hover:text-gray-500 hover:bg-gray-100" 
-                    : "text-white hover:text-white/80"
+                    : "text-black hover:text-white/80"
                 )} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
                 aria-label="Menú principal"
               >
                 <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
-                {isMenuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+                {isMenuOpen ? (
+                  <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                ) : (
+                  <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                )}
               </button>
             </div>
           </div>
