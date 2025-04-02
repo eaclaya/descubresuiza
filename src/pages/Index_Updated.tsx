@@ -1,3 +1,4 @@
+
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
@@ -8,7 +9,6 @@ import ReviewsSection from "@/components/ReviewsSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import FleetSection from "@/components/FleetSection";
-import SwissProgressBar from "@/components/SwissProgressBar";
 
 // Datos estructurados para SEO
 const organizationSchema = {
@@ -113,11 +113,11 @@ const Index = () => {
         <meta property="og:description" content="Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com" />
-        <meta property="og:image" content="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" />
+        <meta property="og:image" content="/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Tours Privados en Suiza | Guías Locales | Descubre Suiza" />
         <meta name="twitter:description" content="Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia" />
-        <meta name="twitter:image" content="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" />
+        <meta name="twitter:image" content="/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
         <link rel="canonical" href="https://descubresuiza.com" />
         <script type="application/ld+json">
           {JSON.stringify(organizationSchema)}
@@ -135,7 +135,6 @@ const Index = () => {
       </Helmet>
       
       <div className="min-h-screen">
-        <SwissProgressBar />
         <Header />
         <main>
           <HeroSection />

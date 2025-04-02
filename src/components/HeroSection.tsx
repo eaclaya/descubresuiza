@@ -153,7 +153,7 @@ const HeroSection = () => {
                 onClick={handleLearnMore}
                 className="bg-transparent hover:bg-white/10 text-white border-white rounded-full px-8 py-6 text-lg font-semibold"
               >
-                Saber más <ChevronDown className="ml-2 h-5 w-5" />
+                Descubre más <ChevronDown className="ml-2 h-5 w-5" />
               </Button>
             </motion.div>
           </motion.div>
@@ -237,8 +237,17 @@ const HeroSection = () => {
           transition={{ duration: 1.5, repeat: Infinity }}
           className="flex flex-col items-center"
         >
-          <span className="text-white text-sm mb-2">Descubre más</span>
-          <ChevronDown className="text-white h-6 w-6" />
+          <a 
+            href="#features"
+            onClick={(e) => {
+              e.preventDefault();
+              handleLearnMore();
+            }}
+            className="flex flex-col items-center text-white hover:text-white/80 transition-colors"
+          >
+            <span className="text-sm mb-2">Descubre más</span>
+            <ChevronDown className="h-6 w-6" />
+          </a>
         </motion.div>
       </div>
     </section>

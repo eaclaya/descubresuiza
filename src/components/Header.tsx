@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail, MapPin, Clock, Search, Globe, User, ChevronUp } from "lucide-react";
+import { Menu, X, Search, Globe, User, ChevronDown } from "lucide-react";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/AuthContext";
@@ -37,7 +37,6 @@ const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [currentLanguage, setCurrentLanguage] = useState<Language>(languages[0]);
   const [scrolled, setScrolled] = useState(false);
-  const [showScrollTop, setShowScrollTop] = useState(false);
   const location = useLocation();
   const { user, signOut } = useAuth();
   
@@ -53,14 +52,8 @@ const Header = () => {
       const offset = window.scrollY;
       if (offset > 50) {
         setScrolled(true);
-        if (offset > 300) {
-          setShowScrollTop(true);
-        } else {
-          setShowScrollTop(false);
-        }
       } else {
         setScrolled(false);
-        setShowScrollTop(false);
       }
     };
     
@@ -91,75 +84,16 @@ const Header = () => {
     }
   };
 
-  // Función para subir arriba
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-
   return (
     <>
-      {/* Barra superior de información de contacto */}
-      <div className="bg-red-600 text-white py-2 hidden md:block">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center space-x-4 text-sm">
-              <a href="tel:+41123456789" className="flex items-center hover:text-gray-200 transition-colors" aria-label="Llamar por teléfono">
-                <Phone className="w-4 h-4 mr-2" aria-hidden="true" />
-                <span>+41 123 456 789</span>
-              </a>
-              <a href="mailto:info@descubresuiza.com" className="flex items-center hover:text-gray-200 transition-colors" aria-label="Enviar email">
-                <Mail className="w-4 h-4 mr-2" aria-hidden="true" />
-                <span>info@descubresuiza.com</span>
-              </a>
-            </div>
-            <div className="flex items-center space-x-4 text-sm">
-              <div className="flex items-center">
-                <MapPin className="w-4 h-4 mr-2" aria-hidden="true" />
-                <span>Zürich, Suiza</span>
-              </div>
-              <div className="flex items-center">
-                <Clock className="w-4 h-4 mr-2" aria-hidden="true" />
-                <span>Lun-Vie: 9:00-18:00</span>
-              </div>
-              <div className="relative group">
-                <button 
-                  type="button" 
-                  className="flex items-center hover:text-gray-200 transition-colors" 
-                  aria-label={`Cambiar idioma, actual: ${currentLanguage.name}`} 
-                  aria-expanded="false" 
-                  aria-haspopup="true"
-                >
-                  <Globe className="w-4 h-4 mr-2" aria-hidden="true" />
-                  <span>{currentLanguage.code.toUpperCase()}</span>
-                </button>
-                <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
-                  {languages.map(lang => (
-                    <button 
-                      key={lang.code} 
-                      onClick={() => changeLanguage(lang)} 
-                      className={`block w-full text-left px-4 py-2 text-sm ${currentLanguage.code === lang.code ? "bg-red-50 text-red-600" : "text-gray-700 hover:bg-gray-100"}`}
-                    >
-                      {lang.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      
       {/* Header principal con navegación */}
       <header 
         className={cn(
-          "fixed top-0 md:top-9 left-0 right-0 z-50 transition-all duration-300",
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
           scrolled 
             ? "bg-white shadow-md" 
             : isHomePage 
-              ? "bg-transparent" 
+              ? "bg-black/20 backdrop-blur-sm" 
               : "bg-white bg-opacity-90 backdrop-blur-sm"
         )}
       >
@@ -174,7 +108,7 @@ const Header = () => {
                   <img 
                     alt="Logo Descubre Suiza" 
                     className="h-12 w-auto" 
-                    src="/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png" 
+                    src="/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" 
                   />
                 </motion.div>
               </Link>
@@ -316,6 +250,35 @@ const Header = () => {
                 <Search className="h-5 w-5" />
               </button>
 
+              <div className="relative group">
+                <button 
+                  type="button" 
+                  className={cn(
+                    "flex items-center gap-1 transition-colors",
+                    scrolled || !isHomePage
+                      ? "text-gray-500 hover:text-red-600" 
+                      : "text-white hover:text-white/80"
+                  )} 
+                  aria-expanded="false" 
+                  aria-haspopup="true"
+                >
+                  <Globe className="h-5 w-5" />
+                  <span className="text-sm">{currentLanguage.code.toUpperCase()}</span>
+                  <ChevronDown className="h-4 w-4" />
+                </button>
+                <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
+                  {languages.map(lang => (
+                    <button 
+                      key={lang.code} 
+                      onClick={() => changeLanguage(lang)} 
+                      className={`block w-full text-left px-4 py-2 text-sm ${currentLanguage.code === lang.code ? "bg-red-50 text-red-600" : "text-gray-700 hover:bg-gray-100"}`}
+                    >
+                      {lang.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               {user ? (
                 <div className="relative group">
                   <button 
@@ -339,6 +302,11 @@ const Header = () => {
                     <Link to="/mis-reservas" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                       Mis Reservas
                     </Link>
+                    {user.user_metadata?.isAdmin && (
+                      <Link to="/dashboard" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                        Dashboard
+                      </Link>
+                    )}
                     <button onClick={handleSignOut} className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                       Cerrar Sesión
                     </button>
@@ -370,21 +338,6 @@ const Header = () => {
               >
                 <Search className="h-5 w-5" />
               </button>
-              
-              {user && (
-                <Link 
-                  to="/perfil" 
-                  className={cn(
-                    "mr-4 transition-colors",
-                    scrolled || !isHomePage
-                      ? "text-gray-500 hover:text-red-600" 
-                      : "text-white hover:text-white/80"
-                  )} 
-                  aria-label="Mi perfil"
-                >
-                  <User className="h-5 w-5" />
-                </Link>
-              )}
               
               <button 
                 type="button" 
@@ -509,16 +462,6 @@ const Header = () => {
                   </div>
                 </div>
                 
-                <div className="pt-4 pb-2 border-t border-gray-200">
-                  <div className="flex items-center px-3">
-                    <Phone className="w-4 h-4 text-gray-500 mr-2" aria-hidden="true" />
-                    <a href="tel:+41123456789" className="text-sm text-gray-600">+41 123 456 789</a>
-                  </div>
-                  <div className="flex items-center px-3 mt-2">
-                    <Mail className="w-4 h-4 text-gray-500 mr-2" aria-hidden="true" />
-                    <a href="mailto:info@descubresuiza.com" className="text-sm text-gray-600">info@descubresuiza.com</a>
-                  </div>
-                </div>
                 <div className="pt-2">
                   {user ? (
                     <>
@@ -554,24 +497,7 @@ const Header = () => {
       </header>
 
       {/* Espacio para que el contenido no quede debajo del header */}
-      <div className="h-16 md:h-[6.25rem]"></div>
-
-      {/* Botón de volver arriba */}
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.3 }}
-            onClick={scrollToTop}
-            className="fixed bottom-6 right-6 p-3 rounded-full bg-red-600 text-white shadow-lg z-40 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
-            aria-label="Volver arriba"
-          >
-            <ChevronUp className="h-6 w-6" />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      <div className="h-16"></div>
     </>
   );
 };
