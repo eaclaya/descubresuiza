@@ -12,6 +12,7 @@ import { Eye, EyeOff, Lock, Mail, UserPlus, AlertCircle } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SwissProgressBar from "@/components/SwissProgressBar";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -115,7 +116,12 @@ const Login = () => {
       <div className="min-h-screen flex flex-col">
         <Header />
         
-        <main className="flex-grow flex items-center justify-center bg-gray-50 py-20">
+        {/* Swiss Progress Bar below header */}
+        <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
+          <SwissProgressBar />
+        </div>
+        
+        <main className="flex-grow flex items-center justify-center bg-gradient-to-b from-gray-50 to-white py-20">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

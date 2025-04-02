@@ -1,9 +1,11 @@
 
-import Navbar from "@/components/Navbar";
+import { Helmet } from "react-helmet-async";
+import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ChevronRight, Mountain, Camera, Train, Utensils, Snowflake, Building, Users, Map } from "lucide-react";
 import { Link } from "react-router-dom";
+import SwissProgressBar from "@/components/SwissProgressBar";
 
 const Experiencias = () => {
   const features = [
@@ -66,146 +68,161 @@ const Experiencias = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Navbar />
+    <div className="min-h-screen flex flex-col">
+      <Helmet>
+        <title>Experiencias en Suiza | Descubre Suiza</title>
+        <meta 
+          name="description" 
+          content="Descubre experiencias inolvidables en Suiza: paisajes alpinos, lagos cristalinos, gastronomía local y mucho más. Tours guiados y actividades para todos los gustos." 
+        />
+      </Helmet>
       
-      <section className="pt-32 pb-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
-              Experiencias Únicas
-            </span>
-            <h1 className="text-4xl font-bold text-red-600 mb-4">
-              Experiencias Inolvidables en Suiza
-            </h1>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Descubre lo mejor de Suiza con nuestras experiencias diseñadas para mostrarte la esencia de este país alpino, desde sus paisajes naturales hasta su rica cultura y tradiciones centenarias.
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, index) => (
-              <div key={index} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all group">
-                <div className="h-48 overflow-hidden">
-                  <img 
-                    src={feature.image} 
-                    alt={feature.title} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center mb-4">
-                    <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4 text-red-600">
-                      {feature.icon}
-                    </div>
-                    <h3 className="text-xl font-semibold">{feature.title}</h3>
-                  </div>
-                  <p className="text-gray-600 mb-4">{feature.description}</p>
-                  <p className="text-sm text-gray-500 mb-6">{feature.details}</p>
-                  <Button className="w-full bg-white text-red-600 border border-red-600 hover:bg-red-50 flex justify-between items-center">
-                    <span>Ver más detalles</span> 
-                    <ChevronRight className="h-5 w-5" />
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-          
-          <div className="mt-20 text-center">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6">
-              Personaliza tu experiencia
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto mb-8">
-              Todas nuestras experiencias pueden adaptarse a tus preferencias y necesidades. Cuéntanos lo que te interesa y crearemos un itinerario perfecto para ti.
-            </p>
-            <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg">
-              <Link to="/contacto">Consulta sin compromiso</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <Header />
       
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
+      {/* Swiss Progress Bar below header */}
+      <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
+        <SwissProgressBar />
+      </div>
+      
+      <main className="flex-grow">
+        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
               <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
-                Experiencias exclusivas
+                Experiencias Únicas
               </span>
-              <h2 className="text-3xl font-bold mb-6">Momentos que quedarán grabados para siempre</h2>
-              <p className="text-gray-600 mb-6">
-                Nuestro equipo de expertos locales ha seleccionado las mejores experiencias en Suiza para que vivas momentos verdaderamente inolvidables. Nos esforzamos por ofrecer actividades auténticas que te conecten con la cultura, naturaleza y tradiciones suizas.
+              <h1 className="text-4xl font-bold text-red-600 mb-4">
+                Experiencias Inolvidables en Suiza
+              </h1>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                Descubre lo mejor de Suiza con nuestras experiencias diseñadas para mostrarte la esencia de este país alpino, desde sus paisajes naturales hasta su rica cultura y tradiciones centenarias.
               </p>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <h3 className="font-semibold mb-2">Actividades para todos</h3>
-                  <p className="text-sm text-gray-600">
-                    Experiencias adaptadas a todos los niveles, edades e intereses.
-                  </p>
-                </div>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <h3 className="font-semibold mb-2">Guías expertos</h3>
-                  <p className="text-sm text-gray-600">
-                    Acompañamiento de profesionales que conocen cada rincón.
-                  </p>
-                </div>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <h3 className="font-semibold mb-2">Grupos reducidos</h3>
-                  <p className="text-sm text-gray-600">
-                    Máximo 12 personas para una atención personalizada.
-                  </p>
-                </div>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <h3 className="font-semibold mb-2">Momentos únicos</h3>
-                  <p className="text-sm text-gray-600">
-                    Actividades exclusivas fuera de las rutas turísticas habituales.
-                  </p>
-                </div>
-              </div>
-              
-              <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50">
-                <Link to="/tours">Ver nuestros tours</Link>
-              </Button>
             </div>
             
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-4">
-                <div className="rounded-lg overflow-hidden">
-                  <img 
-                    src="https://images.unsplash.com/photo-1465919292275-c60ba49da6ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                    alt="Experiencia en Suiza" 
-                    className="w-full h-full object-cover"
-                  />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {features.map((feature, index) => (
+                <div key={index} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all group feature-card">
+                  <div className="h-48 overflow-hidden img-hover-zoom">
+                    <img 
+                      src={feature.image} 
+                      alt={feature.title} 
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-center mb-4">
+                      <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4 text-red-600">
+                        {feature.icon}
+                      </div>
+                      <h3 className="text-xl font-semibold">{feature.title}</h3>
+                    </div>
+                    <p className="text-gray-600 mb-4">{feature.description}</p>
+                    <p className="text-sm text-gray-500 mb-6">{feature.details}</p>
+                    <Button className="w-full bg-white text-red-600 border border-red-600 hover:bg-red-50 flex justify-between items-center btn-hover-effect">
+                      <span>Ver más detalles</span> 
+                      <ChevronRight className="h-5 w-5" />
+                    </Button>
+                  </div>
                 </div>
-                <div className="rounded-lg overflow-hidden">
-                  <img 
-                    src="https://images.unsplash.com/photo-1531973486364-5fa64260d75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                    alt="Experiencia en Suiza" 
-                    className="w-full h-full object-cover"
-                  />
+              ))}
+            </div>
+            
+            <div className="mt-20 text-center">
+              <h2 className="text-3xl font-bold text-gray-800 mb-6">
+                Personaliza tu experiencia
+              </h2>
+              <p className="text-gray-600 max-w-2xl mx-auto mb-8">
+                Todas nuestras experiencias pueden adaptarse a tus preferencias y necesidades. Cuéntanos lo que te interesa y crearemos un itinerario perfecto para ti.
+              </p>
+              <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg">
+                <Link to="/contacto">Consulta sin compromiso</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+        
+        <section className="py-16 bg-white">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
+                  Experiencias exclusivas
+                </span>
+                <h2 className="text-3xl font-bold mb-6">Momentos que quedarán grabados para siempre</h2>
+                <p className="text-gray-600 mb-6">
+                  Nuestro equipo de expertos locales ha seleccionado las mejores experiencias en Suiza para que vivas momentos verdaderamente inolvidables. Nos esforzamos por ofrecer actividades auténticas que te conecten con la cultura, naturaleza y tradiciones suizas.
+                </p>
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <h3 className="font-semibold mb-2">Actividades para todos</h3>
+                    <p className="text-sm text-gray-600">
+                      Experiencias adaptadas a todos los niveles, edades e intereses.
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <h3 className="font-semibold mb-2">Guías expertos</h3>
+                    <p className="text-sm text-gray-600">
+                      Acompañamiento de profesionales que conocen cada rincón.
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <h3 className="font-semibold mb-2">Grupos reducidos</h3>
+                    <p className="text-sm text-gray-600">
+                      Máximo 12 personas para una atención personalizada.
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <h3 className="font-semibold mb-2">Momentos únicos</h3>
+                    <p className="text-sm text-gray-600">
+                      Actividades exclusivas fuera de las rutas turísticas habituales.
+                    </p>
+                  </div>
                 </div>
+                
+                <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50">
+                  <Link to="/tours">Ver nuestros tours</Link>
+                </Button>
               </div>
-              <div className="space-y-4 pt-8">
-                <div className="rounded-lg overflow-hidden">
-                  <img 
-                    src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                    alt="Experiencia en Suiza" 
-                    className="w-full h-full object-cover"
-                  />
+              
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-4">
+                  <div className="rounded-lg overflow-hidden shadow-sm">
+                    <img 
+                      src="https://images.unsplash.com/photo-1465919292275-c60ba49da6ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                      alt="Experiencia en Suiza" 
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="rounded-lg overflow-hidden shadow-sm">
+                    <img 
+                      src="https://images.unsplash.com/photo-1531973486364-5fa64260d75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                      alt="Experiencia en Suiza" 
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 </div>
-                <div className="rounded-lg overflow-hidden">
-                  <img 
-                    src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                    alt="Experiencia en Suiza" 
-                    className="w-full h-full object-cover"
-                  />
+                <div className="space-y-4 pt-8">
+                  <div className="rounded-lg overflow-hidden shadow-sm">
+                    <img 
+                      src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                      alt="Experiencia en Suiza" 
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="rounded-lg overflow-hidden shadow-sm">
+                    <img 
+                      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                      alt="Experiencia en Suiza" 
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
       
       <Footer />
     </div>
