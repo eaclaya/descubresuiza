@@ -19,11 +19,39 @@ import {
   Check 
 } from "lucide-react";
 
+// Define the TourData interface to properly type our tour data
+interface TourItineraryItem {
+  day: string;
+  title: string;
+  description: string;
+}
+
+interface TourData {
+  name: string;
+  price: string;
+  duration: string;
+  destinations: string[];
+  startDates: string[];
+  features: string[];
+  groupSize: string;
+  isPopular: boolean;
+  discount?: string; // Make discount optional with the ? operator
+  images: string[];
+  description: string;
+  itinerary: TourItineraryItem[];
+  included: string[];
+  notIncluded: string[];
+}
+
+interface ToursDataType {
+  [key: string]: TourData;
+}
+
 const TourDetail = () => {
   const { tourId } = useParams<{ tourId: string }>();
   
   // This would normally come from an API or database
-  const toursData = {
+  const toursData: ToursDataType = {
     "suiza-esencial": {
       name: "Suiza Esencial",
       price: "1,299",
