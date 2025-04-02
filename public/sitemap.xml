@@ -1,46 +1,125 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" 
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://descubresuiza.com/</loc>
-    <lastmod>2023-07-15</lastmod>
+    <lastmod>2023-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr" />
   </url>
   <url>
     <loc>https://descubresuiza.com/tours</loc>
-    <lastmod>2023-07-15</lastmod>
+    <lastmod>2023-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/tours" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/tours" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tours" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tours" />
+  </url>
+  <url>
+    <loc>https://descubresuiza.com/tour/suiza-esencial</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/tour/suiza-esencial" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/tour/suiza-esencial" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tour/suiza-esencial" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tour/suiza-esencial" />
+  </url>
+  <url>
+    <loc>https://descubresuiza.com/tour/suiza-panoramica</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/tour/suiza-panoramica" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/tour/suiza-panoramica" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tour/suiza-panoramica" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tour/suiza-panoramica" />
+  </url>
+  <url>
+    <loc>https://descubresuiza.com/tour/gran-tour-suizo</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/tour/gran-tour-suizo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/tour/gran-tour-suizo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tour/gran-tour-suizo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tour/gran-tour-suizo" />
   </url>
   <url>
     <loc>https://descubresuiza.com/experiencias</loc>
-    <lastmod>2023-07-15</lastmod>
+    <lastmod>2023-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/experiencias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/experiencias" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/experiencias" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/experiencias" />
   </url>
   <url>
     <loc>https://descubresuiza.com/servicios</loc>
-    <lastmod>2023-07-15</lastmod>
+    <lastmod>2023-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/servicios" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/servicios" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/servicios" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/servicios" />
   </url>
   <url>
     <loc>https://descubresuiza.com/blog</loc>
-    <lastmod>2023-07-15</lastmod>
+    <lastmod>2023-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/blog" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/blog" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/blog" />
   </url>
   <url>
     <loc>https://descubresuiza.com/sobre-nosotros</loc>
-    <lastmod>2023-07-15</lastmod>
+    <lastmod>2023-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/sobre-nosotros" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/about-us" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/uber-uns" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/a-propos" />
   </url>
   <url>
     <loc>https://descubresuiza.com/contacto</loc>
-    <lastmod>2023-07-15</lastmod>
+    <lastmod>2023-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/contacto" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/kontakt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/contact" />
+  </url>
+  <url>
+    <loc>https://descubresuiza.com/flota</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/flota" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/fleet" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/flotte" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/flotte" />
+  </url>
+  <url>
+    <loc>https://descubresuiza.com/login</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/login" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/login" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/login" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/login" />
   </url>
 </urlset>

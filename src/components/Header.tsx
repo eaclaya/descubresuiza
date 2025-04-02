@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail, MapPin, Clock, Search, Globe } from "lucide-react";
+import { Menu, X, Phone, Mail, MapPin, Clock, Search, Globe, User } from "lucide-react";
 import { 
   NavigationMenu,
   NavigationMenuContent,
@@ -12,13 +12,16 @@ import {
   NavigationMenuTrigger
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/components/AuthContext";
+import { motion } from "framer-motion";
 
 // Idiomas disponibles
 const languages = [
   { code: 'es', name: 'Español' },
   { code: 'en', name: 'English' },
   { code: 'de', name: 'Deutsch' },
-  { code: 'fr', name: 'Français' }
+  { code: 'fr', name: 'Français' },
+  { code: 'it', name: 'Italiano' }
 ];
 
 // Tipo para idioma
@@ -33,6 +36,7 @@ const Header = () => {
   const [currentLanguage, setCurrentLanguage] = useState<Language>(languages[0]);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { user, signOut } = useAuth();
 
   const isActive = (path: string) => {
     return location.pathname === path;
@@ -66,6 +70,16 @@ const Header = () => {
     }
   };
 
+  // Manejar el cierre de sesión
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+      window.location.href = '/';
+    } catch (error) {
+      console.error("Error al cerrar sesión:", error);
+    }
+  };
+
   return (
     <>
       {/* Barra superior de información de contacto */}
@@ -93,8 +107,11 @@ const Header = () => {
               </div>
               <div className="relative group">
                 <button
+                  type="button"
                   className="flex items-center hover:text-gray-200 transition-colors"
                   aria-label={`Cambiar idioma, actual: ${currentLanguage.name}`}
+                  aria-expanded="false"
+                  aria-haspopup="true"
                 >
                   <Globe className="w-4 h-4 mr-2" aria-hidden="true" />
                   <span>{currentLanguage.code.toUpperCase()}</span>
@@ -129,20 +146,17 @@ const Header = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex-shrink-0">
-              <Link to="/" className="text-xl font-bold text-red-600 flex items-center">
-                <svg 
-                  width="30" 
-                  height="24" 
-                  viewBox="0 0 542 208" 
-                  fill="none" 
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                  className="mr-2"
+              <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
+                <motion.div 
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 10 }}
                 >
-                  <path d="M175.5 11L348 196.5H1L175.5 11Z" stroke="#B91C1C" strokeWidth="20"/>
-                  <path d="M366.5 28L539 213.5H192L366.5 28Z" stroke="#B91C1C" strokeWidth="20"/>
-                </svg>
-                Descubre Suiza
+                  <img 
+                    src="/lovable-uploads/47f89595-5460-482c-9ec1-41536299928b.png" 
+                    alt="Logo Descubre Suiza" 
+                    className="h-12 w-auto"
+                  />
+                </motion.div>
               </Link>
             </div>
             
@@ -235,9 +249,53 @@ const Header = () => {
             </div>
             
             <div className="hidden md:flex items-center space-x-4">
-              <button onClick={() => setSearchOpen(!searchOpen)} className="text-gray-500 hover:text-red-600 transition-colors" aria-label="Buscar">
+              <button 
+                onClick={() => setSearchOpen(!searchOpen)} 
+                className="text-gray-500 hover:text-red-600 transition-colors" 
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"}
+                aria-expanded={searchOpen}
+              >
                 <Search className="h-5 w-5" />
               </button>
+
+              {user ? (
+                <div className="relative group">
+                  <button
+                    type="button"
+                    className="flex items-center space-x-2 text-gray-700 hover:text-red-600 transition-colors"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                  >
+                    <User className="h-5 w-5" />
+                    <span className="text-sm font-medium">Mi Cuenta</span>
+                  </button>
+                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
+                    <Link
+                      to="/perfil"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    >
+                      Mi Perfil
+                    </Link>
+                    <Link
+                      to="/mis-reservas"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    >
+                      Mis Reservas
+                    </Link>
+                    <button
+                      onClick={handleSignOut}
+                      className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    >
+                      Cerrar Sesión
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <Button className="bg-red-600 text-white hover:bg-red-700">
+                  <Link to="/login">Iniciar Sesión</Link>
+                </Button>
+              )}
+              
               <Button className="bg-red-600 text-white hover:bg-red-700">
                 <Link to="/tours" className="w-full">Reservar ahora</Link>
               </Button>
@@ -245,9 +303,25 @@ const Header = () => {
             
             {/* Menú móvil */}
             <div className="md:hidden flex items-center">
-              <button onClick={() => setSearchOpen(!searchOpen)} className="text-gray-500 hover:text-red-600 mr-4 transition-colors" aria-label="Buscar">
+              <button 
+                onClick={() => setSearchOpen(!searchOpen)} 
+                className="text-gray-500 hover:text-red-600 mr-4 transition-colors" 
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"}
+                aria-expanded={searchOpen}
+              >
                 <Search className="h-5 w-5" />
               </button>
+              
+              {user && (
+                <Link 
+                  to="/perfil" 
+                  className="text-gray-500 hover:text-red-600 mr-4 transition-colors"
+                  aria-label="Mi perfil"
+                >
+                  <User className="h-5 w-5" />
+                </Link>
+              )}
+              
               <button
                 type="button"
                 className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 transition-colors"
@@ -264,7 +338,13 @@ const Header = () => {
         
         {/* Barra de búsqueda */}
         {searchOpen && (
-          <div className="border-t border-gray-100 py-3 bg-white">
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="border-t border-gray-100 py-3 bg-white"
+          >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
               <div className="relative">
                 <input 
@@ -276,12 +356,18 @@ const Header = () => {
                 <Search className="absolute right-3 top-2.5 h-5 w-5 text-gray-400" aria-hidden="true" />
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
         
         {/* Menú móvil */}
         {isMenuOpen && (
-          <div className="md:hidden bg-white shadow-lg">
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="md:hidden bg-white shadow-lg"
+          >
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
               <Link 
                 to="/" 
@@ -366,12 +452,31 @@ const Header = () => {
                 </div>
               </div>
               <div className="pt-2">
+                {user ? (
+                  <>
+                    <Link to="/perfil" className="w-full">
+                      <Button variant="outline" className="w-full mb-2" onClick={() => setIsMenuOpen(false)}>
+                        Mi Perfil
+                      </Button>
+                    </Link>
+                    <Button variant="outline" className="w-full mb-2 border-red-200 text-red-600" onClick={() => {
+                      handleSignOut();
+                      setIsMenuOpen(false);
+                    }}>
+                      Cerrar Sesión
+                    </Button>
+                  </>
+                ) : (
+                  <Button className="w-full bg-red-600 text-white hover:bg-red-700 mb-2" onClick={() => setIsMenuOpen(false)}>
+                    <Link to="/login" className="w-full">Iniciar Sesión</Link>
+                  </Button>
+                )}
                 <Button className="w-full bg-red-600 text-white hover:bg-red-700" onClick={() => setIsMenuOpen(false)}>
                   <Link to="/tours" className="w-full">Reservar ahora</Link>
                 </Button>
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
       </header>
 
