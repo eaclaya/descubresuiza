@@ -125,9 +125,9 @@ const Login = () => {
             <div className="bg-white shadow-lg rounded-xl p-8">
               <div className="text-center mb-8">
                 <img 
-                  src="/lovable-uploads/47f89595-5460-482c-9ec1-41536299928b.png" 
+                  src="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
                   alt="Descubre Suiza Logo" 
-                  className="w-20 h-20 mx-auto mb-2"
+                  className="w-36 h-auto mx-auto mb-4"
                 />
                 <h1 className="text-2xl font-bold text-gray-900">Bienvenido a Descubre Suiza</h1>
                 <p className="text-gray-600 mt-1">Accede a tu cuenta o crea una nueva</p>
