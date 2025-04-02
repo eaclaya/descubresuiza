@@ -24,7 +24,7 @@ export const SwissProgressBar = ({ className }: SwissProgressBarProps) => {
       <motion.div 
         className="absolute top-1/2 transform -translate-y-1/2 w-5 h-5 pointer-events-none"
         style={{ 
-          left: "calc(var(--scroll-progress) * 100%)",
+          left: `calc(${scrollYProgress.get() * 100}%)`,
           translateX: "-50%",
         }}
         animate={{
