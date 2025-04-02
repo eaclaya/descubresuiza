@@ -14,6 +14,25 @@ import Footer from "@/components/Footer";
 const Dashboard = () => {
   const { user, isAdmin } = useAuth();
   const [activeTab, setActiveTab] = useState("reservas");
+  const [userName, setUserName] = useState<string>("");
+  const [avatarUrl, setAvatarUrl] = useState<string>("");
+  
+  useEffect(() => {
+    // Get user metadata from the user object
+    if (user) {
+      // Extract user metadata
+      const metadata = user.user_metadata || {};
+      const firstName = metadata.first_name || "";
+      const lastName = metadata.last_name || "";
+      const fullName = firstName && lastName ? `${firstName} ${lastName}` : "";
+      
+      // Set user name (use email as fallback)
+      setUserName(fullName || user.email || "Usuario");
+      
+      // Set avatar URL if available in metadata
+      setAvatarUrl(metadata.avatar_url || "");
+    }
+  }, [user]);
   
   // Si el usuario no está autenticado, redirigir al login
   if (!user) {
@@ -44,12 +63,12 @@ const Dashboard = () => {
                 <CardContent>
                   <div className="flex flex-col items-center">
                     <Avatar className="h-24 w-24 mb-4">
-                      <AvatarImage src={user.avatar_url || ""} alt={user.name || "Usuario"} />
+                      <AvatarImage src={avatarUrl} alt={userName} />
                       <AvatarFallback className="text-lg">
-                        {user.name ? user.name.charAt(0).toUpperCase() : "U"}
+                        {userName.charAt(0).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
-                    <h3 className="text-lg font-semibold mb-1">{user.name || user.email}</h3>
+                    <h3 className="text-lg font-semibold mb-1">{userName}</h3>
                     <p className="text-sm text-gray-500 mb-4">{user.email}</p>
                     
                     <Button variant="outline" size="sm" className="w-full mb-2">

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Navigate } from "react-router-dom";
@@ -245,7 +244,6 @@ const AdminBlog = () => {
                                   defaultValue={post.title}
                                 />
                               </div>
-                              {/* Más campos de edición similares a los de creación */}
                             </div>
                             <DialogFooter>
                               <Button variant="outline" onClick={() => setIsEditing(null)}>Cancelar</Button>
