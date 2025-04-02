@@ -17,6 +17,11 @@ import BlogPost from "./pages/BlogPost";
 import SobreNosotros from "./pages/SobreNosotros";
 import NuestroEquipo from "./pages/NuestroEquipo";
 import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import AdminBlog from "./pages/admin/AdminBlog";
+import AdminGaleria from "./pages/admin/AdminGaleria";
+import AdminConfiguracion from "./pages/admin/AdminConfiguracion";
+import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +32,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             <Route path="/" element={<Index_Updated />} />
             <Route path="/tours" element={<Tours />} />
@@ -39,6 +45,10 @@ const App = () => (
             <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
             <Route path="/contacto" element={<Contacto />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/admin/blog" element={<AdminBlog />} />
+            <Route path="/admin/galeria" element={<AdminGaleria />} />
+            <Route path="/admin/configuracion" element={<AdminConfiguracion />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
