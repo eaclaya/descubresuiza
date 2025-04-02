@@ -1,8 +1,27 @@
 
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 const Logo = () => {
+  const [scrolled, setScrolled] = useState(false);
+  
+  useEffect(() => {
+    const handleScroll = () => {
+      const offset = window.scrollY;
+      if (offset > 70) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+    
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   return (
     <Link to="/" className="flex items-center">
       <motion.div 
@@ -16,7 +35,6 @@ const Logo = () => {
           className="h-10 w-auto"
         />
       </motion.div>
-      <span className="text-xl font-bold ml-2 hidden sm:block">DescubreSuiza</span>
     </Link>
   );
 };

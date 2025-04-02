@@ -11,19 +11,19 @@ const HeroSection = () => {
   
   const backgrounds = [
     {
-      image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
-      title: "Tours privados por Suiza",
-      subtitle: "Vehículos exclusivos Mercedes-Benz para tu comodidad"
+      image: "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png",
+      title: "Mirador en los Alpes Suizos",
+      subtitle: "Experiencias únicas sobre las nubes"
     },
     {
-      image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
-      title: "Descubre los Alpes Suizos",
-      subtitle: "Tours guiados con expertos locales"
+      image: "/lovable-uploads/3fc61a71-1403-4ff6-896b-71667f9a9b89.png",
+      title: "Descubre Zúrich",
+      subtitle: "Historia, cultura y belleza junto al río Limmat"
     },
     {
-      image: "https://images.unsplash.com/photo-1580654712603-eb43273aff33?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
-      title: "Zermatt y el Matterhorn",
-      subtitle: "Experiencias inolvidables en la montaña más famosa de Suiza"
+      image: "/lovable-uploads/2eca5d62-53c7-47ea-a14a-04cca3059383.png",
+      title: "Valles alpinos y cascadas",
+      subtitle: "Naturaleza en su máximo esplendor"
     }
   ];
 

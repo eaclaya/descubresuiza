@@ -1,6 +1,6 @@
 
 import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
+import TopNav from "@/components/TopNav";
 import HeroSection from "@/components/HeroSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import SpecsSection from "@/components/SpecsSection";
@@ -9,7 +9,7 @@ import ReviewsSection from "@/components/ReviewsSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import FleetSection from "@/components/FleetSection";
-import { motion, useScroll, useSpring } from "framer-motion";
+import SwissProgressBar from "@/components/SwissProgressBar";
 
 // Datos estructurados para SEO
 const organizationSchema = {
@@ -98,13 +98,6 @@ const tourSchema = {
 };
 
 const Index = () => {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
-
   return (
     <>
       <Helmet>
@@ -142,14 +135,12 @@ const Index = () => {
         <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com" />
       </Helmet>
       
-      {/* Barra de progreso */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-red-600 z-[9999] origin-left"
-        style={{ scaleX }}
-      />
-      
       <div className="min-h-screen">
-        <Header />
+        <TopNav />
+        {/* Swiss Progress Bar below header */}
+        <div className="fixed top-16 left-0 right-0 z-40">
+          <SwissProgressBar />
+        </div>
         <main>
           <HeroSection />
           <FeaturesSection />
