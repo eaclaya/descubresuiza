@@ -36,6 +36,7 @@ const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [currentLanguage, setCurrentLanguage] = useState<Language>(languages[0]);
   const [scrolled, setScrolled] = useState(false);
+  const [isTopOfPage, setIsTopOfPage] = useState(true);
   const location = useLocation();
   const { user, signOut } = useAuth();
   
@@ -51,8 +52,10 @@ const Header = () => {
       const offset = window.scrollY;
       if (offset > 50) {
         setScrolled(true);
+        setIsTopOfPage(false);
       } else {
         setScrolled(false);
+        setIsTopOfPage(true);
       }
     };
     
@@ -92,7 +95,7 @@ const Header = () => {
           scrolled 
             ? "bg-white shadow-md" 
             : isHomePage 
-              ? "bg-black/20 backdrop-blur-sm" 
+              ? "bg-white/5 backdrop-blur-sm" 
               : "bg-white bg-opacity-90 backdrop-blur-sm"
         )}
       >
@@ -107,7 +110,7 @@ const Header = () => {
                   <img 
                     alt="Logo Descubre Suiza" 
                     className="h-12 w-auto" 
-                    src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
+                    src="/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" 
                   />
                 </motion.div>
               </Link>
@@ -122,9 +125,9 @@ const Header = () => {
                     "text-sm px-3 py-2 font-medium transition-colors",
                     isActive('/') 
                       ? 'text-red-600' 
-                      : scrolled || !isHomePage
-                        ? 'text-gray-700 hover:text-red-600'
-                        : 'text-black hover:text-white/80'
+                      : isTopOfPage && isHomePage
+                        ? 'text-black font-bold hover:text-red-600'
+                        : 'text-gray-700 hover:text-red-600'
                   )}
                 >
                   Inicio
@@ -135,9 +138,9 @@ const Header = () => {
                     "text-sm px-3 py-2 font-medium transition-colors",
                     isActive('/experiencias') 
                       ? 'text-red-600' 
-                      : scrolled || !isHomePage
-                        ? 'text-gray-700 hover:text-red-600'
-                        : 'text-black hover:text-white/80'
+                      : isTopOfPage && isHomePage
+                        ? 'text-black font-bold hover:text-red-600'
+                        : 'text-gray-700 hover:text-red-600'
                   )}
                 >
                   Experiencias
@@ -148,9 +151,9 @@ const Header = () => {
                     "text-sm px-3 py-2 font-medium transition-colors",
                     isActive('/tours') 
                       ? 'text-red-600' 
-                      : scrolled || !isHomePage
-                        ? 'text-gray-700 hover:text-red-600'
-                        : 'text-black hover:text-white/80'
+                      : isTopOfPage && isHomePage
+                        ? 'text-black font-bold hover:text-red-600'
+                        : 'text-gray-700 hover:text-red-600'
                   )}
                 >
                   Tours
@@ -161,9 +164,9 @@ const Header = () => {
                     "text-sm px-3 py-2 font-medium transition-colors",
                     isActive('/servicios') 
                       ? 'text-red-600' 
-                      : scrolled || !isHomePage
-                        ? 'text-gray-700 hover:text-red-600'
-                        : 'text-black hover:text-white/80'
+                      : isTopOfPage && isHomePage
+                        ? 'text-black font-bold hover:text-red-600'
+                        : 'text-gray-700 hover:text-red-600'
                   )}
                 >
                   Servicios
@@ -174,9 +177,9 @@ const Header = () => {
                     "text-sm px-3 py-2 font-medium transition-colors",
                     isActive('/blog') 
                       ? 'text-red-600' 
-                      : scrolled || !isHomePage
-                        ? 'text-gray-700 hover:text-red-600'
-                        : 'text-black hover:text-white/80'
+                      : isTopOfPage && isHomePage
+                        ? 'text-black font-bold hover:text-red-600'
+                        : 'text-gray-700 hover:text-red-600'
                   )}
                 >
                   Blog
@@ -187,9 +190,9 @@ const Header = () => {
                     "text-sm px-3 py-2 font-medium transition-colors",
                     isActive('/sobre-nosotros') 
                       ? 'text-red-600' 
-                      : scrolled || !isHomePage
-                        ? 'text-gray-700 hover:text-red-600'
-                        : 'text-black hover:text-white/80'
+                      : isTopOfPage && isHomePage
+                        ? 'text-black font-bold hover:text-red-600'
+                        : 'text-gray-700 hover:text-red-600'
                   )}
                 >
                   Sobre Nosotros
@@ -200,9 +203,9 @@ const Header = () => {
                     "text-sm px-3 py-2 font-medium transition-colors",
                     isActive('/contacto') 
                       ? 'text-red-600' 
-                      : scrolled || !isHomePage
-                        ? 'text-gray-700 hover:text-red-600'
-                        : 'text-black hover:text-white/80'
+                      : isTopOfPage && isHomePage
+                        ? 'text-black font-bold hover:text-red-600'
+                        : 'text-gray-700 hover:text-red-600'
                   )}
                 >
                   Contacto
@@ -215,9 +218,9 @@ const Header = () => {
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
                   "transition-colors",
-                  scrolled || !isHomePage
-                    ? "text-gray-500 hover:text-red-600" 
-                    : "text-black hover:text-white/80"
+                  isTopOfPage && isHomePage
+                    ? "text-black hover:text-red-600" 
+                    : "text-gray-500 hover:text-red-600"
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
@@ -230,9 +233,9 @@ const Header = () => {
                   type="button" 
                   className={cn(
                     "flex items-center gap-1 transition-colors",
-                    scrolled || !isHomePage
-                      ? "text-gray-500 hover:text-red-600" 
-                      : "text-black hover:text-white/80"
+                    isTopOfPage && isHomePage
+                      ? "text-black hover:text-red-600" 
+                      : "text-gray-500 hover:text-red-600"
                   )} 
                   aria-expanded="false" 
                   aria-haspopup="true"
@@ -259,16 +262,15 @@ const Header = () => {
                   <button 
                     type="button" 
                     className={cn(
-                      "flex items-center space-x-2 transition-colors",
-                      scrolled || !isHomePage
-                        ? "text-gray-700 hover:text-red-600" 
-                        : "text-black hover:text-white/80"
+                      "transition-colors",
+                      isTopOfPage && isHomePage
+                        ? "text-black hover:text-red-600" 
+                        : "text-gray-700 hover:text-red-600"
                     )} 
                     aria-expanded="false" 
                     aria-haspopup="true"
                   >
                     <User className="h-5 w-5" />
-                    <span className="text-sm font-medium">Mi Cuenta</span>
                   </button>
                   <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
                     <Link to="/perfil" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
@@ -304,9 +306,9 @@ const Header = () => {
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
                   "mr-4 transition-colors",
-                  scrolled || !isHomePage
-                    ? "text-gray-500 hover:text-red-600" 
-                    : "text-black hover:text-white/80"
+                  isTopOfPage && isHomePage
+                    ? "text-black hover:text-red-600" 
+                    : "text-gray-500 hover:text-red-600"
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
@@ -318,9 +320,9 @@ const Header = () => {
                 type="button" 
                 className={cn(
                   "inline-flex items-center justify-center p-2 rounded-md transition-colors",
-                  scrolled || !isHomePage
-                    ? "text-gray-400 hover:text-gray-500 hover:bg-gray-100" 
-                    : "text-black hover:text-white/80"
+                  isTopOfPage && isHomePage
+                    ? "text-black hover:text-red-600" 
+                    : "text-gray-400 hover:text-gray-500 hover:bg-gray-100"
                 )} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
