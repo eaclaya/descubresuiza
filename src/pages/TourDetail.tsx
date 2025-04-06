@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -93,20 +92,19 @@ interface SupabaseReview {
 
 // Actualizamos las imágenes del tour de Zürich con las nuevas imágenes subidas
 const zurichPhotos = [
+  "/lovable-uploads/41b33b7d-51d9-4779-be07-89a7d5a6fe16.png",  // Imagen de la ciudad reflejada en el río
+  "/lovable-uploads/667842c2-f6d9-4eb6-9694-42d6eee5c899.png",  // Vista elevada de la ciudad
+  "/lovable-uploads/040106ba-8c88-4c0f-a80f-4ac6628e3191.png",  // Vista del Grossmünster desde el río
+  "/lovable-uploads/1a84b3b6-4ac0-4ae1-9f11-701d61106e8d.png",  // Vista panorámica de Zúrich
+  "/lovable-uploads/ae341908-9527-4db1-b566-f174bd27d450.png",  // Detalle de la torre del Grossmünster
+  "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",  // Cataratas del Rin
+  "/lovable-uploads/17365199-0b9f-41a2-a12d-f1f8e9e96e2a.png",  // Grossmünster desde el puente
   "/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png",
   "/lovable-uploads/e241a7f1-e20f-4d40-bee8-382f20309a85.png", 
   "/lovable-uploads/73d17189-e053-4a89-b3bb-d15935eb6052.png",
   "/lovable-uploads/b78ed0b9-6570-4415-bd64-8395c90333b9.png",
   "/lovable-uploads/e4cc72a9-c5a0-420d-8e2e-8aedca4461de.png", 
   "/lovable-uploads/4bad000a-8435-4131-b5db-6e347627ae58.png",
-  "/lovable-uploads/8e88880f-0dee-4c96-86e3-3035dc71e32d.png",
-  "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png", 
-  "/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png",
-  "/lovable-uploads/2eca5d62-53c7-47ea-a14a-04cca3059383.png",
-  "/lovable-uploads/3fc61a71-1403-4ff6-896b-71667f9a9b89.png",
-  "/lovable-uploads/47f89595-5460-482c-9ec1-41536299928b.png",
-  "/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png",
-  "/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png"
 ];
 
 // Tour Details de Zürich actualizado
@@ -181,7 +179,7 @@ const zurichDetails = {
       title: "Rheinfallquai - Cataratas del Rin",
       duration: "60 minutos",
       description: "Comenzamos el día con una visita a las impresionantes Cascadas del Rin, donde podrás admirar la majestuosidad y el poder de estas cataratas, las más grandes de Europa.",
-      imageUrl: "/lovable-uploads/4bad000a-8435-4131-b5db-6e347627ae58.png",
+      imageUrl: "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",
       rating: 4.6,
       reviewCount: 19,
       includesEntry: false
@@ -191,7 +189,7 @@ const zurichDetails = {
       title: "Zúrich",
       duration: "3 horas",
       description: "Continuamos con una visita a pie por la vibrante ciudad de Zúrich. Exploraremos sus calles adoquinadas y monumentos históricos, incluyendo la Bahnhofstrasse y el casco antiguo. Disfruta del ambiente único y la rica historia de la ciudad. Haremos una pausa para almorzar en uno de los acogedores restaurantes locales de Zúrich.",
-      imageUrl: "/lovable-uploads/73d17189-e053-4a89-b3bb-d15935eb6052.png",
+      imageUrl: "/lovable-uploads/040106ba-8c88-4c0f-a80f-4ac6628e3191.png",
       includesEntry: false
     },
     {
@@ -209,7 +207,7 @@ const zurichDetails = {
       title: "Zúrich",
       duration: "60 minutos",
       description: "Para finalizar el día, te llevaremos de regreso a tu hotel en Zúrich, asegurándonos de que hayas disfrutado de una jornada llena de maravillosos recuerdos y experiencias.",
-      imageUrl: "/lovable-uploads/e4cc72a9-c5a0-420d-8e2e-8aedca4461de.png",
+      imageUrl: "/lovable-uploads/1a84b3b6-4ac0-4ae1-9f11-701d61106e8d.png",
       includesEntry: false
     }
   ]
@@ -660,318 +658,3 @@ const TourDetail = () => {
                             ) : (
                               <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500">
                                 {review.user_name.charAt(0).toUpperCase()}
-                              </div>
-                            )}
-                          </div>
-                          
-                          <div className="flex-grow">
-                            <div className="flex items-center justify-between">
-                              <h4 className="font-medium">{review.user_name}</h4>
-                              <span className="text-sm text-gray-500">{review.date}</span>
-                            </div>
-                            
-                            <div className="my-1">
-                              {renderStarRating(review.rating)}
-                            </div>
-                            
-                            <p className="text-gray-700 mt-2">{review.comment}</p>
-                            
-                            {review.images && review.images.length > 0 && (
-                              <div className="flex mt-3 space-x-2">
-                                {review.images.map((img, idx) => (
-                                  <img 
-                                    key={idx}
-                                    src={img} 
-                                    alt={`Foto ${idx + 1} de ${review.user_name}`} 
-                                    className="w-16 h-16 object-cover rounded-md"
-                                  />
-                                ))}
-                              </div>
-                            )}
-                            
-                            <div className="mt-3 flex items-center">
-                              <Button 
-                                variant="ghost" 
-                                size="sm" 
-                                className="text-gray-600 hover:text-red-600"
-                                onClick={() => handleVoteHelpful(review.id)}
-                              >
-                                <ThumbsUp className="h-4 w-4 mr-2" />
-                                Útil ({review.helpful_count || 0})
-                              </Button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                    
-                    {reviews.length === 0 && (
-                      <div className="text-center py-8">
-                        <MessageCircle className="h-12 w-12 mx-auto text-gray-300 mb-2" />
-                        <p className="text-gray-500">No hay opiniones para este tour todavía</p>
-                      </div>
-                    )}
-                  </div>
-                </TabsContent>
-                
-                <TabsContent value="reservar" className="mt-0">
-                  <div className="bg-white rounded-lg shadow-lg border border-gray-200 p-6">
-                    <h2 className="text-2xl font-bold mb-6 text-gray-900">
-                      Reserva tu tour
-                    </h2>
-                    
-                    <div className="mb-6">
-                      {selectedPlan ? (
-                        <div className="bg-gray-50 p-4 rounded-lg mb-6">
-                          <p className="font-semibold">{selectedPlan.name}</p>
-                          <p className="text-sm text-gray-600 mt-1">
-                            {selectedPlan.type === "grupal" ? "Tour en grupo" : "Tour privado"} (máx. {selectedPlan.maxPeople} personas)
-                          </p>
-                          <div className="flex items-center mt-2">
-                            <span className="font-bold text-lg">CHF {selectedPlan.discountPrice.toFixed(2)}</span>
-                            {selectedPlan.regularPrice > selectedPlan.discountPrice && (
-                              <span className="text-sm ml-2 text-gray-500 line-through">
-                                CHF {selectedPlan.regularPrice.toFixed(2)}
-                              </span>
-                            )}
-                            <span className="text-sm ml-1 text-gray-500">/ por persona</span>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="mb-6">
-                          <h3 className="font-semibold text-gray-900 mb-3">Selecciona un plan:</h3>
-                          {tour.plans && tour.plans.map((plan: TourPlan) => (
-                            <div 
-                              key={plan.id} 
-                              className="flex items-center justify-between border-b border-gray-200 py-3"
-                            >
-                              <div>
-                                <p className="font-medium">{plan.name}</p>
-                                <p className="text-sm text-gray-600">
-                                  {plan.type === "grupal" ? "Tour en grupo" : "Tour privado"} (máx. {plan.maxPeople} personas)
-                                </p>
-                              </div>
-                              <div className="flex items-center">
-                                <div className="text-right mr-4">
-                                  <div className="font-semibold">CHF {plan.discountPrice.toFixed(2)}</div>
-                                  {plan.regularPrice > plan.discountPrice && (
-                                    <div className="text-sm text-gray-500 line-through">
-                                      CHF {plan.regularPrice.toFixed(2)}
-                                    </div>
-                                  )}
-                                </div>
-                                <Button 
-                                  size="sm" 
-                                  onClick={() => setSelectedPlan(plan)}
-                                  className="bg-red-600 hover:bg-red-700"
-                                >
-                                  Seleccionar
-                                </Button>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                      <div>
-                        <Label htmlFor="date" className="block text-sm font-medium mb-1">Fecha del tour</Label>
-                        <Popover>
-                          <PopoverTrigger asChild>
-                            <Button
-                              id="date"
-                              variant="outline"
-                              className="w-full justify-start text-left"
-                            >
-                              <CalendarIcon className="mr-2 h-4 w-4" />
-                              {date ? format(date, 'PPP', { locale: es }) : <span>Seleccionar fecha</span>}
-                            </Button>
-                          </PopoverTrigger>
-                          <PopoverContent className="w-auto p-0" align="center">
-                            <Calendar
-                              mode="single"
-                              selected={date}
-                              onSelect={setDate}
-                              disabled={(date) => {
-                                const today = new Date();
-                                today.setHours(0, 0, 0, 0);
-                                // Deshabilitar fechas pasadas y fechas no disponibles
-                                return date < today || !isDateAvailable(date);
-                              }}
-                              className="rounded-md border p-3 pointer-events-auto"
-                            />
-                          </PopoverContent>
-                        </Popover>
-                      </div>
-                      
-                      <div>
-                        <Label htmlFor="people" className="block text-sm font-medium mb-1">Número de personas</Label>
-                        <div className="flex items-center">
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="icon"
-                            onClick={() => setPeople(prev => Math.max(1, prev - 1))}
-                            disabled={people <= 1}
-                          >-</Button>
-                          <Input
-                            id="people"
-                            type="number"
-                            min="1"
-                            max={selectedPlan?.maxPeople || tour.maxPeople || 7}
-                            className="h-10 w-16 text-center mx-2"
-                            value={people}
-                            onChange={(e) => {
-                              const value = parseInt(e.target.value);
-                              const maxPeople = selectedPlan?.maxPeople || tour.maxPeople || 7;
-                              if (!isNaN(value) && value >= 1 && value <= maxPeople) {
-                                setPeople(value);
-                              }
-                            }}
-                          />
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="icon"
-                            onClick={() => setPeople(prev => Math.min(selectedPlan?.maxPeople || tour.maxPeople || 7, prev + 1))}
-                            disabled={people >= (selectedPlan?.maxPeople || tour.maxPeople || 7)}
-                          >+</Button>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-center justify-between py-4 border-t border-b border-gray-200 mb-6">
-                      <span className="font-bold text-lg">Total</span>
-                      <span className="font-bold text-xl">
-                        CHF {((selectedPlan?.discountPrice || tour.price) * people).toFixed(2)}
-                      </span>
-                    </div>
-                    
-                    <Button 
-                      className="w-full bg-red-600 hover:bg-red-700 text-white py-6 text-lg font-semibold"
-                      onClick={handleBooking}
-                      disabled={!date || !selectedPlan}
-                    >
-                      Reservar ahora
-                    </Button>
-                  </div>
-                </TabsContent>
-              </Tabs>
-            </div>
-            
-            <div className="lg:col-span-1">
-              <Card className="sticky top-24">
-                <CardContent className="p-6">
-                  <div className="mb-6 flex items-baseline justify-between">
-                    <div className="text-2xl font-bold text-gray-900">
-                      {selectedPlan ? `CHF ${selectedPlan.discountPrice.toFixed(2)}` : `CHF ${tour.price?.toFixed(2) || '0.00'}`}
-                    </div>
-                    <div className="text-sm text-gray-500">por persona</div>
-                  </div>
-                  
-                  <Separator className="mb-6" />
-                  
-                  <div className="space-y-4 mb-6">
-                    <div>
-                      <Label htmlFor="tourType" className="block text-sm font-medium mb-1">Tipo de tour</Label>
-                      <div className="bg-gray-50 p-2 rounded text-gray-800">
-                        {selectedPlan?.name || `Tour de ${tour.title} (${tour.type || 'Grupo'})`}
-                      </div>
-                    </div>
-                    
-                    <div>
-                      <Label htmlFor="dateSummary" className="block text-sm font-medium mb-1">Fecha del tour</Label>
-                      <div className="text-gray-800">
-                        {date ? format(date, 'PPP', { locale: es }) : 'Selecciona una fecha al reservar'}
-                      </div>
-                    </div>
-                    
-                    <div>
-                      <Label htmlFor="peopleSummary" className="block text-sm font-medium mb-1">Número de personas</Label>
-                      <div className="text-gray-800">
-                        {people} {people === 1 ? 'persona' : 'personas'}
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center justify-between font-bold mb-6">
-                    <span>Total</span>
-                    <span>CHF {((selectedPlan?.discountPrice || tour.price) * people).toFixed(2)}</span>
-                  </div>
-                  
-                  <Dialog open={isBookingOpen} onOpenChange={setIsBookingOpen}>
-                    <DialogTrigger asChild>
-                      <Button 
-                        className="w-full bg-red-600 hover:bg-red-700 text-white" 
-                        onClick={handleBooking}
-                      >
-                        Reservar ahora
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent className="sm:max-w-md">
-                      <DialogHeader>
-                        <DialogTitle>Reserva tu tour</DialogTitle>
-                        <DialogDescription>
-                          Completa tus datos para reservar el tour {tour.title}.
-                        </DialogDescription>
-                      </DialogHeader>
-                      <TourBookingForm 
-                        tourId={tourId || ''} 
-                        tourTitle={tour.title} 
-                        selectedDate={date} 
-                        numberOfPeople={people} 
-                        price={selectedPlan?.discountPrice || tour.price} 
-                        onClose={() => setIsBookingOpen(false)}
-                      />
-                    </DialogContent>
-                  </Dialog>
-                  
-                  <div className="mt-5 space-y-3">
-                    <Collapsible className="w-full">
-                      <CollapsibleTrigger className="flex justify-between items-center w-full text-left py-1">
-                        <span className="text-sm font-medium">Pago seguro</span>
-                        <ChevronRight className="h-4 w-4 text-gray-500 transform rotate-90" />
-                      </CollapsibleTrigger>
-                      <CollapsibleContent className="text-xs text-gray-600 pt-1">
-                        Todas nuestras transacciones son procesadas con encriptación SSL y verificación en dos pasos.
-                      </CollapsibleContent>
-                    </Collapsible>
-                    
-                    <Collapsible className="w-full">
-                      <CollapsibleTrigger className="flex justify-between items-center w-full text-left py-1">
-                        <span className="text-sm font-medium">Cancelación gratuita</span>
-                        <ChevronRight className="h-4 w-4 text-gray-500 transform rotate-90" />
-                      </CollapsibleTrigger>
-                      <CollapsibleContent className="text-xs text-gray-600 pt-1">
-                        Cancela hasta 48 horas antes del tour sin ningún cargo. Reembolso del 100% garantizado.
-                      </CollapsibleContent>
-                    </Collapsible>
-                    
-                    <Collapsible className="w-full">
-                      <CollapsibleTrigger className="flex justify-between items-center w-full text-left py-1">
-                        <span className="text-sm font-medium">Atención personalizada</span>
-                        <ChevronRight className="h-4 w-4 text-gray-500 transform rotate-90" />
-                      </CollapsibleTrigger>
-                      <CollapsibleContent className="text-xs text-gray-600 pt-1">
-                        Guías expertos con años de experiencia y conocimiento local para brindarte una experiencia única.
-                      </CollapsibleContent>
-                    </Collapsible>
-                  </div>
-                </CardContent>
-                
-                <CardFooter className="bg-gray-50 p-4 text-center text-xs text-gray-500 rounded-b-lg">
-                  ¿Necesitas ayuda? Llámanos al +41 123 456 789
-                </CardFooter>
-              </Card>
-            </div>
-          </div>
-        </section>
-      </main>
-      
-      <Footer />
-    </div>
-  );
-};
-
-export default TourDetail;
