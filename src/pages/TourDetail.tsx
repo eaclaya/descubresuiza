@@ -1,8 +1,8 @@
-
 import { useParams, Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import ClimateVisualizer from "@/components/ClimateVisualizer";
 import { 
   Calendar, 
   Clock, 
@@ -19,7 +19,6 @@ import {
   Check 
 } from "lucide-react";
 
-// Define the TourData interface to properly type our tour data
 interface TourItineraryItem {
   day: string;
   title: string;
@@ -35,7 +34,7 @@ interface TourData {
   features: string[];
   groupSize: string;
   isPopular: boolean;
-  discount?: string; // Make discount optional with the ? operator
+  discount?: string;
   images: string[];
   description: string;
   itinerary: TourItineraryItem[];
@@ -50,7 +49,6 @@ interface ToursDataType {
 const TourDetail = () => {
   const { tourId } = useParams<{ tourId: string }>();
   
-  // This would normally come from an API or database
   const toursData: ToursDataType = {
     "suiza-esencial": {
       name: "Suiza Esencial",
@@ -308,7 +306,6 @@ const TourDetail = () => {
     }
   };
   
-  // Obtain tour data based on URL parameter
   const tour = tourId ? toursData[tourId as keyof typeof toursData] : null;
   
   if (!tour) {
@@ -332,7 +329,6 @@ const TourDetail = () => {
       <Navbar />
       
       <div className="pt-24">
-        {/* Hero banner */}
         <div className="relative h-96 md:h-[500px] overflow-hidden">
           <img 
             src={tour.images[0]} 
@@ -372,7 +368,6 @@ const TourDetail = () => {
         
         <div className="container mx-auto px-4 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Main content */}
             <div className="lg:col-span-2">
               <div className="bg-white rounded-xl shadow-sm p-8 mb-8">
                 <h2 className="text-2xl font-bold mb-6">Descripción del Tour</h2>
@@ -422,7 +417,12 @@ const TourDetail = () => {
                   </div>
                 </div>
                 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <ClimateVisualizer 
+                  imageUrl={tour.images[0]} 
+                  location={tour.destinations[0]} 
+                />
+                
+                <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {tour.images.map((image, index) => (
                     <div key={index} className="rounded-lg overflow-hidden aspect-video">
                       <img src={image} alt={`${tour.name} ${index + 1}`} className="w-full h-full object-cover" />
@@ -478,7 +478,6 @@ const TourDetail = () => {
               </div>
             </div>
             
-            {/* Sidebar */}
             <div className="lg:col-span-1">
               <div className="bg-white rounded-xl shadow-sm p-6 mb-6 sticky top-24">
                 <div className="text-center mb-4">

@@ -6,6 +6,12 @@ import { Search, Globe, User, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 // Idiomas disponibles
 const languages = [{
@@ -256,20 +262,28 @@ const Header = () => {
 
               {user ? (
                 <div className="relative group">
-                  <button 
-                    type="button" 
-                    className={cn(
-                      "flex items-center space-x-2 transition-colors",
-                      scrolled || !isHomePage
-                        ? "text-gray-700 hover:text-red-600" 
-                        : "text-black hover:text-white/80"
-                    )} 
-                    aria-expanded="false" 
-                    aria-haspopup="true"
-                  >
-                    <User className="h-5 w-5" />
-                    <span className="text-sm font-medium">Mi Cuenta</span>
-                  </button>
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <button 
+                          type="button" 
+                          className={cn(
+                            "flex items-center justify-center p-2 rounded-full hover:bg-gray-100 transition-colors",
+                            scrolled || !isHomePage
+                              ? "text-gray-700 hover:text-red-600" 
+                              : "text-black hover:text-white/80"
+                          )} 
+                          aria-expanded="false" 
+                          aria-haspopup="true"
+                        >
+                          <User className="h-5 w-5" />
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Mi cuenta</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
                   <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
                     <Link to="/perfil" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                       Mi Perfil
@@ -288,9 +302,24 @@ const Header = () => {
                   </div>
                 </div>
               ) : (
-                <Button className="bg-red-600 text-white hover:bg-red-700">
-                  <Link to="/login" className="w-full">Iniciar Sesión</Link>
-                </Button>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        variant="ghost" 
+                        className="p-2 rounded-full"
+                        asChild
+                      >
+                        <Link to="/login">
+                          <User className="h-5 w-5" />
+                        </Link>
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Iniciar sesión</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
               )}
               
               <Button className="bg-red-600 text-white hover:bg-red-700">
