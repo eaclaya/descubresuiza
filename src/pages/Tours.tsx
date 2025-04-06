@@ -9,7 +9,7 @@ import { Helmet } from "react-helmet-async";
 const Tours = () => {
   const tours = [
     {
-      id: "zurich",
+      id: "zurich",  // ID que coincide con el que hemos definido en TourDetail
       name: "Tour de Zúrich",
       description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura, gastronomía y naturaleza.",
       price: {

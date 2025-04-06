@@ -1,3 +1,4 @@
+
 import { useParams, Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -50,6 +51,68 @@ const TourDetail = () => {
   const { tourId } = useParams<{ tourId: string }>();
   
   const toursData: ToursDataType = {
+    "zurich": {
+      name: "Tour de Zúrich",
+      price: "170",
+      duration: "1 día",
+      destinations: ["Zúrich", "Cascadas del Rin", "Fábrica de Chocolate Lindt"],
+      startDates: ["15 Ene 2025", "12 Feb 2025", "10 Mar 2025", "5 Abr 2025", "20 May 2025"],
+      features: [
+        "Visita a las Cascadas del Rin",
+        "Recorrido por el casco antiguo de Zúrich",
+        "Visita a la fábrica de chocolate Lindt",
+        "Degustación de chocolate",
+        "Guía en español e inglés",
+        "Grupos reducidos (máx. 7 personas)"
+      ],
+      groupSize: "Max. 7 personas",
+      isPopular: true,
+      discount: "13% descuento",
+      images: [
+        "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1515586838455-45dc4b37d6c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      ],
+      description: "Descubre la belleza y el encanto de Zúrich con nuestro exclusivo tour. Iniciaremos el día visitando las impresionantes Cascadas del Rin, las cataratas más grandes de Europa, donde podrás admirar su majestuosidad y poder. A continuación, recorreremos a pie la vibrante ciudad de Zúrich, explorando sus calles adoquinadas y monumentos históricos, desde la Bahnhofstrasse hasta el casco antiguo, para que te sumerjas en su rica historia y ambiente único. Después de una pausa para almorzar en un acogedor restaurante local, nos dirigiremos a la famosa fábrica de chocolate Lindt, donde aprenderás sobre el proceso de elaboración del chocolate y disfrutarás de una degustación exclusiva.",
+      itinerary: [
+        {
+          day: "9:00",
+          title: "Cascadas del Rin",
+          description: "Comenzamos el día con una visita a las impresionantes Cascadas del Rin, donde podrás admirar la fuerza y la belleza de estas majestuosas cataratas."
+        },
+        {
+          day: "11:00",
+          title: "Recorrido por Zúrich",
+          description: "Continuamos con una visita a pie por la ciudad, recorriendo calles históricas y monumentos emblemáticos como la Bahnhofstrasse y el casco antiguo."
+        },
+        {
+          day: "13:00",
+          title: "Parada para Comer",
+          description: "Hacemos una pausa en un restaurante local para que disfrutes de la auténtica gastronomía suiza."
+        },
+        {
+          day: "14:00",
+          title: "Fábrica de Chocolate Lindt",
+          description: "Visitamos la famosa fábrica, donde conocerás el proceso de fabricación del chocolate y disfrutarás de degustaciones."
+        },
+        {
+          day: "16:00",
+          title: "Regreso al Hotel",
+          description: "Finalizamos el día llevando de regreso a los clientes a su hotel en Zúrich, asegurándonos de que hayan disfrutado de cada momento."
+        }
+      ],
+      included: [
+        "Conexión Wi-Fi a bordo",
+        "Vehículo con aire acondicionado",
+        "Guía conductor y atención personalizada",
+        "Recogida en el hotel",
+        "Entrada a la Fábrica de Chocolate Lindt"
+      ],
+      notIncluded: [
+        "Almuerzo",
+        "Propina"
+      ]
+    },
     "suiza-esencial": {
       name: "Suiza Esencial",
       price: "1,299",
