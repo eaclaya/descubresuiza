@@ -30,13 +30,22 @@ interface TourPricingProps {
 }
 
 const TourPricing: React.FC<TourPricingProps> = ({ plans, onSelectPlan }) => {
+  if (!plans || plans.length === 0) {
+    return (
+      <div className="mt-8">
+        <h2 className="text-2xl font-bold mb-6">Planes y Precios</h2>
+        <p className="text-gray-500">No hay planes disponibles actualmente.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="mt-8">
       <h2 className="text-2xl font-bold mb-6">Planes y Precios</h2>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {plans.map(plan => (
-          <Card key={plan.id} className={`overflow-hidden ${plan.isPromoted ? 'border-red-200 shadow-md ring-1 ring-red-100' : ''}`}>
+          <Card key={plan.id} className={`overflow-hidden transition-all duration-300 hover:shadow-lg ${plan.isPromoted ? 'border-red-200 shadow-md ring-1 ring-red-100' : ''}`}>
             {plan.isPromoted && (
               <div className="bg-red-600 text-white text-center py-1 text-sm font-medium">
                 Más popular
@@ -96,7 +105,7 @@ const TourPricing: React.FC<TourPricingProps> = ({ plans, onSelectPlan }) => {
             
             <CardFooter>
               <Button 
-                className="w-full bg-red-600 hover:bg-red-700 text-white" 
+                className="w-full bg-red-600 hover:bg-red-700 text-white transition-colors duration-300" 
                 onClick={() => onSelectPlan(plan)}
               >
                 Reservar

@@ -113,8 +113,9 @@ const TablePriceRow = React.forwardRef<
     regularPrice?: number;
     price: number;
     currency?: string;
+    highlight?: boolean;
   }
->(({ label, regularPrice, price, currency = "CHF", className, ...props }, ref) => {
+>(({ label, regularPrice, price, currency = "CHF", className, highlight = false, ...props }, ref) => {
   const hasDiscount = regularPrice && regularPrice > price;
   
   return (
@@ -122,6 +123,7 @@ const TablePriceRow = React.forwardRef<
       ref={ref}
       className={cn(
         "border-b transition-colors hover:bg-muted/20",
+        highlight ? "bg-gray-50" : "",
         className
       )}
       {...props}
@@ -129,7 +131,9 @@ const TablePriceRow = React.forwardRef<
       <td className="py-3 px-4 align-middle font-medium">{label}</td>
       <td className="py-3 px-4 align-middle text-right">
         <div className="flex flex-col items-end">
-          <span className="font-bold">{price.toFixed(2)} {currency}</span>
+          <span className={`font-bold ${highlight ? "text-lg text-red-600" : ""}`}>
+            {price.toFixed(2)} {currency}
+          </span>
           {hasDiscount && (
             <span className="text-sm line-through text-muted-foreground">
               {regularPrice.toFixed(2)} {currency}

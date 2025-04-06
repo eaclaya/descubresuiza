@@ -19,6 +19,7 @@ interface TourImagesProps {
 
 const TourImages: React.FC<TourImagesProps> = ({ images, title }) => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
   if (!images || images.length === 0) {
     return (
@@ -28,55 +29,91 @@ const TourImages: React.FC<TourImagesProps> = ({ images, title }) => {
     );
   }
 
+  const handleSelectThumbnail = (img: string, index: number) => {
+    setSelectedIndex(index);
+  };
+
+  const handleOpenFullscreen = (img: string) => {
+    setSelectedImage(img);
+  };
+
+  const handlePrevious = () => {
+    setSelectedIndex(prev => (prev === 0 ? images.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setSelectedIndex(prev => (prev === images.length - 1 ? 0 : prev + 1));
+  };
+
   return (
     <div className="relative">
-      <Carousel className="w-full">
-        <CarouselContent>
-          {images.map((img, index) => (
-            <CarouselItem key={index}>
-              <div className="overflow-hidden rounded-lg">
-                <AspectRatio ratio={16/9} className="relative group">
-                  <img 
-                    src={img} 
-                    alt={`${title} - Imagen ${index + 1}`} 
-                    className="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
-                  />
-                  <div 
-                    className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-opacity cursor-pointer"
-                    onClick={() => setSelectedImage(img)}
-                  >
-                    <Button size="icon" variant="secondary" className="opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Maximize2 className="h-5 w-5" />
-                    </Button>
-                  </div>
-                </AspectRatio>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious className="left-2" />
-        <CarouselNext className="right-2" />
-      </Carousel>
-      
-      <div className="flex mt-4 gap-2 overflow-x-auto pb-2">
-        {images.map((img, index) => (
+      <div className="overflow-hidden rounded-lg mb-4">
+        <AspectRatio ratio={16/9} className="relative group">
           <img 
-            key={index}
-            src={img} 
-            alt={`${title} thumbnail ${index + 1}`}
-            className="h-16 w-24 rounded-md object-cover cursor-pointer hover:ring-2 hover:ring-red-500"
-            onClick={() => setSelectedImage(img)}
+            src={images[selectedIndex]} 
+            alt={`${title} - Imagen principal`} 
+            className="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
           />
+          <div 
+            className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-opacity cursor-pointer"
+            onClick={() => handleOpenFullscreen(images[selectedIndex])}
+          >
+            <Button size="icon" variant="secondary" className="opacity-0 group-hover:opacity-100 transition-opacity">
+              <Maximize2 className="h-5 w-5" />
+            </Button>
+          </div>
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white/90 rounded-full shadow-md"
+            onClick={handlePrevious}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-left h-5 w-5"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          </Button>
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white/90 rounded-full shadow-md"
+            onClick={handleNext}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right h-5 w-5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </Button>
+        </AspectRatio>
+      </div>
+      
+      <div className="flex mt-4 gap-2 overflow-x-auto pb-2 px-1">
+        {images.map((img, index) => (
+          <div 
+            key={index}
+            className={`relative h-16 w-24 flex-shrink-0 cursor-pointer rounded-md overflow-hidden border-2 transition-all ${selectedIndex === index ? 'border-red-500 scale-105' : 'border-transparent hover:border-red-300'}`}
+            onClick={() => handleSelectThumbnail(img, index)}
+          >
+            <img 
+              src={img} 
+              alt={`${title} miniatura ${index + 1}`}
+              className="h-full w-full object-cover"
+            />
+          </div>
         ))}
       </div>
 
       <Dialog open={!!selectedImage} onOpenChange={(open) => !open && setSelectedImage(null)}>
-        <DialogContent className="max-w-4xl w-full p-0 bg-transparent border-none">
-          <img 
-            src={selectedImage || ""} 
-            alt={`${title} - Vista ampliada`}
-            className="w-full h-full object-contain"
-          />
+        <DialogContent className="max-w-5xl w-full p-0 bg-transparent border-none">
+          <div className="relative">
+            <img 
+              src={selectedImage || ""} 
+              alt={`${title} - Vista ampliada`}
+              className="w-full h-full object-contain"
+            />
+            <Button 
+              variant="ghost" 
+              size="icon"
+              className="absolute top-2 right-2 bg-white/70 hover:bg-white/90 rounded-full"
+              onClick={() => setSelectedImage(null)}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-x h-5 w-5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </Button>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
