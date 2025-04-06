@@ -131,8 +131,8 @@ const ClimateVisualizer = ({ location, imageSrc }: ClimateVisualizerProps) => {
         </AnimatePresence>
       </div>
 
-      <style>
-        {`
+      {/* Estilos para los efectos de clima */}
+      <style dangerouslySetInnerHTML={{ __html: `
         .rain {
           position: absolute;
           left: 0;
@@ -177,8 +177,7 @@ const ClimateVisualizer = ({ location, imageSrc }: ClimateVisualizerProps) => {
             background-position: 500px 500px, 400px 200px, 300px 300px;
           }
         }
-        `}
-      </style>
+      `}} />
     </div>
   );
 };
