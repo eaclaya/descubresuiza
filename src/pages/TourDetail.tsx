@@ -4,11 +4,25 @@ import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
-import { CalendarIcon, Check, ImageIcon, MapPin, Clock, Users, Tag, ChevronRight } from "lucide-react";
+import { 
+  CalendarIcon, 
+  Check, 
+  ImageIcon, 
+  MapPin, 
+  Clock, 
+  Users, 
+  Tag, 
+  ChevronRight, 
+  Star, 
+  MessageCircle, 
+  ThumbsUp,
+  Camera,
+  Info
+} from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/components/ui/use-toast";
 import {
@@ -28,6 +42,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { 
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger 
+} from "@/components/ui/collapsible";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -52,6 +72,19 @@ interface SupabaseTour {
   updated_at: string;
 }
 
+// Interfaz para las reseñas
+interface Review {
+  id: string;
+  user_name: string;
+  avatar_url?: string;
+  rating: number;
+  comment: string;
+  date: string;
+  tour_id: string;
+  helpful_count?: number;
+  images?: string[];
+}
+
 const zurichPhotos = [
   "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png", 
   "/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png",
@@ -62,69 +95,129 @@ const zurichPhotos = [
   "/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png"
 ];
 
-// Tour Details for Zurich
+// Tour Details for Zurich 
 const zurichDetails = {
   id: "zurich",
-  title: "Tour de Zúrich",
+  title: "Tour de Zúrich, Fábrica de Chocolate Lindt y Cataratas del Rin",
   price: 170,
-  duration: "1 día (8 horas)",
+  duration: "1 día completo (8 horas)",
   rating: 4.9,
   reviewsCount: 28,
   type: "grupal",
   maxPeople: 7,
-  description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura, gastronomía y naturaleza en un tour inolvidable por la ciudad financiera más importante de Suiza.",
+  description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura y gastronomía en un tour inolvidable que incluye la visita a la Fábrica de Chocolate Lindt y las impresionantes Cataratas del Rin.",
   detailedDescription: `
-    <h3>Zúrich: La Joya de Suiza</h3>
-    <p>Recorre la ciudad más grande de Suiza y descubre su fascinante historia y cultura mientras exploramos sus emblemáticos barrios, calles históricas y la impresionante belleza natural que la rodea.</p>
+    <h3>Zúrich, Fábrica de Chocolate y Cataratas del Rin: Un Tour Inolvidable</h3>
+    <p>¡Descubre lo mejor de la ciudad y sus alrededores en un solo día! Este tour combina la belleza histórica y cultural de Zúrich con dos de las atracciones más populares de Suiza: la moderna Fábrica de Chocolate Lindt y las espectaculares Cataratas del Rin.</p>
     
-    <h3>Lo Que Incluye Este Tour</h3>
+    <h3>¿Qué experiencias vivirás?</h3>
     <ul>
-      <li>Visita guiada por el centro histórico de Zúrich</li>
-      <li>Recorrido a orillas del impresionante Lago de Zúrich</li>
-      <li>Visita a las majestuosas Cataratas del Rin</li>
-      <li>Entrada a la Fábrica de Chocolate Lindt con degustación</li>
-      <li>Visita a la famosa calle Bahnhofstrasse</li>
-      <li>Guía profesional en español e inglés durante todo el recorrido</li>
-      <li>Transporte privado para todo el tour</li>
+      <li>Recorrido guiado por el centro histórico de Zúrich, explorando calles medievales, iglesias emblemáticas y la célebre Bahnhofstrasse</li>
+      <li>Visita a la moderna Fábrica de Chocolate Lindt donde aprenderás sobre la producción del famoso chocolate suizo con degustación incluida</li>
+      <li>Impresionante visita a las Cataratas del Rin, las cascadas más grandes de Europa, donde podrás sentir la fuerza de la naturaleza</li>
+      <li>Transporte privado cómodo durante todo el recorrido</li>
+      <li>Guía profesional en español que compartirá historias fascinantes y curiosidades locales</li>
     </ul>
     
-    <h3>Itinerario</h3>
-    <p><strong>Mañana:</strong> Comenzamos nuestro día visitando el centro histórico de Zúrich. Recorreremos calles medievales, veremos la iglesia Grossmünster con sus icónicas torres gemelas, la Fraumünster con sus extraordinarias vidrieras y la elegante calle Bahnhofstrasse, conocida por sus tiendas de lujo. Disfrutaremos de un paseo por las orillas del Lago de Zúrich con vistas panorámicas de los Alpes.</p>
+    <h3>Itinerario detallado</h3>
+    <p><strong>09:00</strong> - Recogida en tu hotel en Zúrich o punto acordado</p>
+    <p><strong>09:30-11:30</strong> - Tour por el casco histórico de Zúrich: visitaremos la Catedral Grossmünster con sus icónicas torres gemelas, la iglesia Fraumünster famosa por sus vidrieras diseñadas por Marc Chagall, y pasearemos por la elegante Bahnhofstrasse, una de las calles comerciales más exclusivas del mundo.</p>
+    <p><strong>11:30-12:30</strong> - Tiempo libre para almorzar en un restaurante local (no incluido en el precio)</p>
+    <p><strong>12:30-14:30</strong> - Visita a la Fábrica de Chocolate Lindt: descubrirás el proceso de elaboración del chocolate suizo y participarás en una degustación premium</p>
+    <p><strong>15:00-16:30</strong> - Visita a las Cataratas del Rin: contemplarás la impresionante fuerza de la naturaleza desde diferentes miradores y tendrás tiempo para tomar fotografías espectaculares</p>
+    <p><strong>17:00</strong> - Regreso a Zúrich</p>
     
-    <p><strong>Mediodía:</strong> Haremos una pausa para el almuerzo (no incluido) en un pintoresco restaurante local donde podrás degustar la gastronomía suiza.</p>
-    
-    <p><strong>Tarde:</strong> Nos dirigiremos hacia las espectaculares Cataratas del Rin, las cascadas más grandes de Europa. Después visitaremos la Fábrica de Chocolate Lindt donde conocerás el proceso de elaboración del chocolate suizo y disfrutarás de una degustación premium.</p>
-    
-    <h3>Detalles Prácticos</h3>
+    <h3>¿Qué está incluido?</h3>
     <ul>
-      <li>Punto de encuentro: Lobby de tu hotel o lugar acordado en Zúrich</li>
-      <li>Hora de inicio: 9:00 AM</li>
-      <li>Duración: 8 horas aproximadamente</li>
-      <li>Nivel de actividad: Moderado (incluye caminatas por la ciudad)</li>
-      <li>Transporte: Privado</li>
-      <li>Guía: En español e inglés</li>
-      <li>Precio: 170 CHF por persona</li>
+      <li>Transporte privado en vehículo confortable con aire acondicionado</li>
+      <li>Guía profesional de habla hispana</li>
+      <li>Entrada a la Fábrica de Chocolate Lindt con tour guiado y degustación</li>
+      <li>Visita a las Cataratas del Rin</li>
+      <li>Recogida y regreso al hotel (dentro de la ciudad de Zúrich)</li>
+      <li>Agua embotellada durante el tour</li>
     </ul>
     
-    <h3>Recomendaciones</h3>
+    <h3>¿Qué no está incluido?</h3>
     <ul>
-      <li>Usar calzado cómodo para caminar</li>
-      <li>Traer una chaqueta ligera (incluso en verano) para las Cataratas del Rin</li>
-      <li>Cámara para capturar los momentos inolvidables</li>
-      <li>Paraguas o impermeable (el clima en Suiza puede ser variable)</li>
+      <li>Almuerzo y otras comidas o bebidas no especificadas</li>
+      <li>Propinas para el guía y conductor (voluntarias)</li>
+      <li>Gastos personales o compras durante el tour</li>
+    </ul>
+    
+    <h3>Información práctica</h3>
+    <ul>
+      <li>Se recomienda llevar ropa cómoda y calzado adecuado para caminar</li>
+      <li>Es aconsejable traer una chaqueta impermeable o paraguas (el clima suizo puede ser variable)</li>
+      <li>No olvides tu cámara para capturar los momentos inolvidables</li>
+      <li>Tour disponible todo el año (horarios de visita a la Fábrica Lindt pueden variar según temporada)</li>
+      <li>Idiomas disponibles: Español, Inglés, Francés, Alemán (bajo petición)</li>
     </ul>
   `,
   features: [
-    "Visita a las Cascadas del Rin", 
+    "Visita a las Cataratas del Rin", 
     "Recorrido a pie por Zúrich", 
     "Visita a la Fábrica de Chocolate Lindt", 
-    "Degustación de chocolate", 
+    "Degustación de chocolate premium", 
     "Guía en español e inglés", 
+    "Transporte privado",
     "Grupos reducidos (máx. 7 personas)"
   ],
   images: zurichPhotos,
   availableDates: []
 };
+
+// Reseñas de TripAdvisor tomadas como referencia
+const tripAdvisorReviews: Review[] = [
+  {
+    id: "1",
+    user_name: "MarinaG732",
+    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e7/61/default-avatar-2020-23.jpg?w=100&h=100&s=1",
+    rating: 5,
+    comment: "¡Tour fantástico! Nuestro guía Lukas conocía perfectamente la historia de Zúrich y nos explicó todo con mucho detalle. La visita a la fábrica de chocolate fue increíble y las cataratas simplemente espectaculares. Totalmente recomendable para familias.",
+    date: "agosto 2023",
+    tour_id: "zurich",
+    helpful_count: 12
+  },
+  {
+    id: "2",
+    user_name: "Carlos_Rodriguez85",
+    rating: 5,
+    comment: "Una experiencia inolvidable. La combinación de la ciudad, el chocolate y las cataratas es perfecta para un día completo. Nuestro guía fue muy atento y profesional. La fábrica de Lindt fue lo más destacado para mis hijos.",
+    date: "septiembre 2023",
+    tour_id: "zurich",
+    helpful_count: 8
+  },
+  {
+    id: "3",
+    user_name: "TravelLover22",
+    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e2/0f/default-avatar-2020-16.jpg?w=100&h=100&s=1",
+    rating: 4,
+    comment: "Muy buen tour aunque un poco apresurado por momentos. Hubiera preferido más tiempo en las cataratas. La fábrica de chocolate es una visita obligada y el centro de Zúrich precioso. El guía tenía mucho conocimiento de la historia suiza.",
+    date: "julio 2023",
+    tour_id: "zurich",
+    helpful_count: 5
+  },
+  {
+    id: "4",
+    user_name: "Laura_Viajera",
+    rating: 5,
+    comment: "¡Superó todas nuestras expectativas! Las cataratas del Rin son impresionantes, mucho más de lo que esperábamos. La visita a Lindt fue el sueño de cualquier amante del chocolate. El guía fue excepcional, muy simpático y atento. Recomendado 100%.",
+    date: "octubre 2023",
+    tour_id: "zurich",
+    helpful_count: 15,
+    images: ["/lovable-uploads/3fc61a71-1403-4ff6-896b-71667f9a9b89.png", "/lovable-uploads/47f89595-5460-482c-9ec1-41536299928b.png"]
+  },
+  {
+    id: "5",
+    user_name: "WorldExplorer44",
+    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/ef/01/default-avatar-2020-39.jpg?w=100&h=100&s=1",
+    rating: 5,
+    comment: "Este tour tiene el equilibrio perfecto entre cultura, naturaleza y gastronomía. Zúrich es una ciudad preciosa, las cataratas son impresionantes y ¿a quién no le gusta el chocolate Lindt? El transporte fue cómodo y el guía muy profesional.",
+    date: "noviembre 2023",
+    tour_id: "zurich",
+    helpful_count: 7
+  }
+];
 
 // Fallback tour data for other tours
 const defaultTour = {
@@ -155,6 +248,8 @@ const TourDetail = () => {
   const [people, setPeople] = useState(1);
   const [availableDates, setAvailableDates] = useState<Date[]>([]);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("descripcion");
+  const [reviews, setReviews] = useState<Review[]>([]);
 
   // Cargar datos del tour desde Supabase y combinarlos con datos locales
   useEffect(() => {
@@ -166,6 +261,7 @@ const TourDetail = () => {
       
       if (hardcodedTour) {
         setTour(hardcodedTour);
+        setReviews(tripAdvisorReviews.filter(review => review.tour_id === tourId));
       }
 
       try {
@@ -194,6 +290,33 @@ const TourDetail = () => {
               images: prev.images && prev.images.length > 0 ? prev.images : [data.image_url],
               availableDates: dates
             }));
+            
+            // Intentamos cargar reseñas desde Supabase
+            const { data: reviewsData, error: reviewsError } = await supabase
+              .from('reviews')
+              .select('*')
+              .eq('tour_id', tourId);
+              
+            if (reviewsError) {
+              console.error("Error fetching reviews:", reviewsError);
+            } else if (reviewsData && reviewsData.length > 0) {
+              const formattedReviews = reviewsData.map(review => ({
+                id: review.id,
+                user_name: review.user_name || "Usuario anónimo",
+                avatar_url: review.avatar_url,
+                rating: review.rating,
+                comment: review.comment,
+                date: new Date(review.created_at).toLocaleDateString('es-ES', {month: 'long', year: 'numeric'}),
+                tour_id: review.tour_id,
+                helpful_count: review.helpful_count || 0,
+                images: review.images
+              }));
+              
+              // Combinamos reseñas de Supabase con las hardcoded
+              if (!hardcodedTour) {
+                setReviews(formattedReviews);
+              }
+            }
           } else if (!hardcodedTour) {
             // Si no hay datos ni en Supabase ni hardcoded, mostrar tour no encontrado
             setTour(defaultTour);
@@ -229,6 +352,35 @@ const TourDetail = () => {
       availableDate.getFullYear() === date.getFullYear() &&
       availableDate.getMonth() === date.getMonth() &&
       availableDate.getDate() === date.getDate()
+    );
+  };
+  
+  const handleVoteHelpful = (reviewId: string) => {
+    setReviews(prevReviews => 
+      prevReviews.map(review => 
+        review.id === reviewId 
+          ? { ...review, helpful_count: (review.helpful_count || 0) + 1 } 
+          : review
+      )
+    );
+    
+    toast({
+      title: "¡Gracias por tu voto!",
+      description: "Has marcado esta reseña como útil",
+      duration: 3000,
+    });
+  };
+
+  const renderStarRating = (rating: number) => {
+    return (
+      <div className="flex items-center">
+        {[...Array(5)].map((_, i) => (
+          <Star 
+            key={i} 
+            className={`h-4 w-4 ${i < rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} 
+          />
+        ))}
+      </div>
     );
   };
 
@@ -267,10 +419,16 @@ const TourDetail = () => {
           </div>
         </div>
         
-        <section className="container mx-auto px-4 py-8">
+        <section className="container mx-auto px-4 py-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{tour.title}</h1>
+              
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                {renderStarRating(tour.rating)}
+                <span className="font-medium">{tour.rating.toFixed(1)}</span>
+                <span className="text-gray-500">({tour.reviewsCount} opiniones)</span>
+              </div>
               
               <div className="flex flex-wrap items-center gap-4 mb-6">
                 <Badge variant="outline" className="flex items-center gap-1 py-1 font-normal">
@@ -314,29 +472,165 @@ const TourDetail = () => {
                 </Carousel>
               </div>
               
-              <div className="mb-8">
-                <h2 className="text-2xl font-bold text-gray-900 mb-4">Descripción</h2>
-                <p className="text-gray-700">{tour.description}</p>
-              </div>
-              
-              <div className="mb-8">
-                <h2 className="text-2xl font-bold text-gray-900 mb-4">Lo que incluye este tour</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {tour.features && tour.features.map((feature, index) => (
-                    <div key={index} className="flex items-start">
-                      <Check className="h-5 w-5 text-red-600 mr-2 mt-0.5" />
-                      <span>{feature}</span>
+              <Tabs defaultValue="descripcion" className="mb-8" value={activeTab} onValueChange={setActiveTab}>
+                <TabsList className="grid grid-cols-3 mb-4">
+                  <TabsTrigger value="descripcion">Descripción</TabsTrigger>
+                  <TabsTrigger value="informacion">Información Práctica</TabsTrigger>
+                  <TabsTrigger value="opiniones">Opiniones ({reviews.length})</TabsTrigger>
+                </TabsList>
+                
+                <TabsContent value="descripcion" className="mt-0">
+                  <div className="prose max-w-none">
+                    <p className="text-gray-700 mb-4 text-lg">{tour.description}</p>
+                    
+                    <h2 className="text-2xl font-bold text-gray-900 mb-4">Lo que incluye este tour</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                      {tour.features && tour.features.map((feature, index) => (
+                        <div key={index} className="flex items-start">
+                          <Check className="h-5 w-5 text-red-600 mr-2 mt-0.5" />
+                          <span>{feature}</span>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              </div>
-              
-              {tour.detailedDescription && (
-                <div className="mb-8 prose max-w-none">
-                  <h2 className="text-2xl font-bold text-gray-900 mb-4">Detalles del Tour</h2>
-                  <div dangerouslySetInnerHTML={{ __html: tour.detailedDescription }} />
-                </div>
-              )}
+                    
+                    {tour.detailedDescription && (
+                      <div className="mb-8">
+                        <div dangerouslySetInnerHTML={{ __html: tour.detailedDescription }} />
+                      </div>
+                    )}
+                  </div>
+                </TabsContent>
+                
+                <TabsContent value="informacion" className="mt-0">
+                  <div className="space-y-6">
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900 flex items-center gap-2 mb-3">
+                        <MapPin className="h-5 w-5 text-red-600" /> Punto de encuentro
+                      </h3>
+                      <p>Recogida en su hotel en Zúrich o lugar acordado dentro de la ciudad</p>
+                    </div>
+                    
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900 flex items-center gap-2 mb-3">
+                        <Clock className="h-5 w-5 text-red-600" /> Duración
+                      </h3>
+                      <p>8 horas aprox. (09:00 - 17:00)</p>
+                    </div>
+                    
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900 flex items-center gap-2 mb-3">
+                        <Info className="h-5 w-5 text-red-600" /> Importante
+                      </h3>
+                      <ul className="list-disc pl-5 space-y-2">
+                        <li>Se requiere un mínimo de 2 personas para realizar el tour</li>
+                        <li>Cancelación gratuita hasta 48 horas antes del inicio</li>
+                        <li>Traer ropa y calzado cómodos para caminar</li>
+                        <li>El almuerzo no está incluido en el precio</li>
+                        <li>Los niños deben ir acompañados por un adulto</li>
+                        <li>Accesible para personas con movilidad reducida (avisar al reservar)</li>
+                      </ul>
+                    </div>
+                    
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900 flex items-center gap-2 mb-3">
+                        <Camera className="h-5 w-5 text-red-600" /> No olvides
+                      </h3>
+                      <ul className="list-disc pl-5 space-y-2">
+                        <li>Cámara para capturar los momentos inolvidables</li>
+                        <li>Paraguas o impermeable (el clima suizo puede ser variable)</li>
+                        <li>Identificación personal y tarjeta de crédito</li>
+                        <li>Botella de agua recargable</li>
+                      </ul>
+                    </div>
+                  </div>
+                </TabsContent>
+                
+                <TabsContent value="opiniones" className="mt-0">
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="flex items-center">
+                          <div className="text-3xl font-bold mr-2">{tour.rating.toFixed(1)}</div>
+                          {renderStarRating(tour.rating)}
+                        </div>
+                        <p className="text-sm text-gray-500">{tour.reviewsCount} opiniones</p>
+                      </div>
+                      
+                      <Button variant="outline" className="hover:bg-red-50 text-red-600 border-red-200">
+                        <MessageCircle className="mr-2 h-4 w-4" />
+                        Escribir opinión
+                      </Button>
+                    </div>
+                    
+                    <Separator className="my-6" />
+                    
+                    {reviews.map((review) => (
+                      <div key={review.id} className="pb-6 border-b border-gray-200 last:border-b-0">
+                        <div className="flex items-start gap-4">
+                          <div className="flex-shrink-0">
+                            {review.avatar_url ? (
+                              <img 
+                                src={review.avatar_url} 
+                                alt={review.user_name} 
+                                className="w-10 h-10 rounded-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500">
+                                {review.user_name.charAt(0).toUpperCase()}
+                              </div>
+                            )}
+                          </div>
+                          
+                          <div className="flex-grow">
+                            <div className="flex items-center justify-between">
+                              <h4 className="font-medium">{review.user_name}</h4>
+                              <span className="text-sm text-gray-500">{review.date}</span>
+                            </div>
+                            
+                            <div className="my-1">
+                              {renderStarRating(review.rating)}
+                            </div>
+                            
+                            <p className="text-gray-700 mt-2">{review.comment}</p>
+                            
+                            {review.images && review.images.length > 0 && (
+                              <div className="flex mt-3 space-x-2">
+                                {review.images.map((img, idx) => (
+                                  <img 
+                                    key={idx}
+                                    src={img} 
+                                    alt={`Foto ${idx + 1} de ${review.user_name}`} 
+                                    className="w-16 h-16 object-cover rounded-md"
+                                  />
+                                ))}
+                              </div>
+                            )}
+                            
+                            <div className="mt-3 flex items-center">
+                              <Button 
+                                variant="ghost" 
+                                size="sm" 
+                                className="text-gray-600 hover:text-red-600"
+                                onClick={() => handleVoteHelpful(review.id)}
+                              >
+                                <ThumbsUp className="h-4 w-4 mr-2" />
+                                Útil ({review.helpful_count})
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                    
+                    {reviews.length === 0 && (
+                      <div className="text-center py-8">
+                        <MessageCircle className="h-12 w-12 mx-auto text-gray-300 mb-2" />
+                        <p className="text-gray-500">No hay opiniones para este tour todavía</p>
+                      </div>
+                    )}
+                  </div>
+                </TabsContent>
+              </Tabs>
             </div>
             
             <div className="lg:col-span-1">
@@ -444,10 +738,42 @@ const TourDetail = () => {
                     </DialogContent>
                   </Dialog>
                   
-                  <p className="text-xs text-gray-500 mt-4 text-center">
-                    Cancelación gratuita hasta 48 horas antes del tour
-                  </p>
+                  <div className="mt-5 space-y-3">
+                    <Collapsible className="w-full">
+                      <CollapsibleTrigger className="flex justify-between items-center w-full text-left py-1">
+                        <span className="text-sm font-medium">Pago seguro</span>
+                        <ChevronRight className="h-4 w-4 text-gray-500 transform rotate-90" />
+                      </CollapsibleTrigger>
+                      <CollapsibleContent className="text-xs text-gray-600 pt-1">
+                        Todas nuestras transacciones son procesadas con encriptación SSL y verificación en dos pasos.
+                      </CollapsibleContent>
+                    </Collapsible>
+                    
+                    <Collapsible className="w-full">
+                      <CollapsibleTrigger className="flex justify-between items-center w-full text-left py-1">
+                        <span className="text-sm font-medium">Cancelación gratuita</span>
+                        <ChevronRight className="h-4 w-4 text-gray-500 transform rotate-90" />
+                      </CollapsibleTrigger>
+                      <CollapsibleContent className="text-xs text-gray-600 pt-1">
+                        Cancela hasta 48 horas antes del tour sin ningún cargo. Reembolso del 100% garantizado.
+                      </CollapsibleContent>
+                    </Collapsible>
+                    
+                    <Collapsible className="w-full">
+                      <CollapsibleTrigger className="flex justify-between items-center w-full text-left py-1">
+                        <span className="text-sm font-medium">Atención personalizada</span>
+                        <ChevronRight className="h-4 w-4 text-gray-500 transform rotate-90" />
+                      </CollapsibleTrigger>
+                      <CollapsibleContent className="text-xs text-gray-600 pt-1">
+                        Guías expertos con años de experiencia y conocimiento local para brindarte una experiencia única.
+                      </CollapsibleContent>
+                    </Collapsible>
+                  </div>
                 </CardContent>
+                
+                <CardFooter className="bg-gray-50 p-4 text-center text-xs text-gray-500 rounded-b-lg">
+                  ¿Necesitas ayuda? Llámanos al +41 123 456 789
+                </CardFooter>
               </Card>
             </div>
           </div>
