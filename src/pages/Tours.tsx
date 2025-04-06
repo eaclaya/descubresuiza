@@ -26,6 +26,7 @@ const Tours = () => {
           offer: 1050.00
         }
       },
+      displayPrice: "170",
       currency: "CHF",
       duration: "1 día",
       destinations: ["Zúrich", "Cascadas del Rin", "Fábrica de Chocolate Lindt"],
@@ -76,322 +77,323 @@ const Tours = () => {
       image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95"
     },
     {
-      id: "suiza-esencial",
-      name: "Suiza Esencial",
-      price: "1,299",
-      duration: "7 días",
-      destinations: ["Zúrich", "Lucerna", "Interlaken", "Berna"],
+      id: "lucerna",
+      name: "Tour de Lucerna",
+      description: "Descubre la encantadora ciudad de Lucerna, combinando historia, cultura, gastronomía y naturaleza.",
+      price: "150",
+      currency: "CHF",
+      duration: "1 día",
+      destinations: ["Lucerna", "Monte Rigi", "Lago de Lucerna"],
       startDates: ["15 Ene", "12 Feb", "10 Mar", "5 Abr", "20 May"],
       features: [
-        "Visita a Zúrich y Lucerna",
-        "Excursión a los Alpes",
-        "Paseo en barco por el lago",
-        "Guía en español",
-        "Alojamiento 3 estrellas",
-        "Desayunos incluidos",
-        "Transporte en tren panorámico"
+        "Visita al Puente de la Capilla",
+        "Recorrido a pie por Lucerna",
+        "Visita al Monte Rigi",
+        "Paseo en barco por el Lago de Lucerna",
+        "Guía en español e inglés",
+        "Grupos reducidos (máx. 7 personas)"
       ],
-      groupSize: "Max. 16 personas",
+      highlights: [
+        {
+          name: "Puente de la Capilla",
+          description: "Admirar el puente de madera más antiguo de Europa",
+          duration: "1 hora"
+        },
+        {
+          name: "Recorrido por Lucerna",
+          description: "Explorar calles históricas y monumentos emblemáticos",
+          duration: "2 horas"
+        },
+        {
+          name: "Almuerzo Local",
+          description: "Pausa para disfrutar de la gastronomía suiza",
+          duration: "1 hora"
+        },
+        {
+          name: "Monte Rigi",
+          description: "Conocer el proceso de fabricación y degustar chocolate",
+          duration: "2 horas"
+        }
+      ],
+      included: [
+        "Wi-Fi a bordo",
+        "Vehículo con aire acondicionado",
+        "Guía conductor",
+        "Recogida en hotel",
+        "Entrada al Monte Rigi"
+      ],
+      notIncluded: [
+        "Almuerzo",
+        "Propina"
+      ],
+      groupSize: "Max. 7 personas",
       isPopular: false,
-      image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95"
     },
     {
-      id: "suiza-panoramica",
-      name: "Suiza Panorámica",
-      price: "1,899",
-      duration: "10 días",
-      destinations: ["Zúrich", "Lucerna", "Interlaken", "Zermatt", "Montreux", "Ginebra"],
-      startDates: ["5 Ene", "2 Feb", "1 Mar", "15 Abr", "10 May", "5 Jun"],
+      id: "interlaken",
+      name: "Tour de Interlaken",
+      description: "Descubre la encantadora ciudad de Interlaken, combinando historia, cultura, gastronomía y naturaleza.",
+      price: "150",
+      currency: "CHF",
+      duration: "1 día",
+      destinations: ["Interlaken", "Jungfraujoch", "Lago de Thun"],
+      startDates: ["15 Ene", "12 Feb", "10 Mar", "5 Abr", "20 May"],
       features: [
-        "Tren panorámico Glacier Express",
-        "Visita a 6 ciudades principales",
-        "Excursión al Matterhorn",
-        "Guía en español",
-        "Alojamiento 4 estrellas",
-        "Desayunos y 3 cenas incluidos",
-        "Transporte en tren y autobús privado",
-        "Crucero por el Lago Lemán"
+        "Visita al Jungfraujoch",
+        "Recorrido a pie por Interlaken",
+        "Visita al Lago de Thun",
+        "Paseo en barco por el Lago de Thun",
+        "Guía en español e inglés",
+        "Grupos reducidos (máx. 7 personas)"
       ],
-      groupSize: "Max. 12 personas",
-      isPopular: true,
-      discount: "15% descuento",
-      image: "https://images.unsplash.com/photo-1637771241419-feaa0347d394?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      id: "gran-tour-suizo",
-      name: "Gran Tour Suizo",
-      price: "2,499",
-      duration: "14 días",
-      destinations: ["Zúrich", "Basilea", "Berna", "Lucerna", "Interlaken", "Zermatt", "Lugano", "St. Moritz", "Davos", "Ginebra"],
-      startDates: ["10 Ene", "7 Feb", "7 Mar", "4 Abr", "2 May", "6 Jun"],
-      features: [
-        "Recorrido completo del país",
-        "Experiencia gastronómica",
-        "Actividades de aventura",
-        "Guía en español",
-        "Alojamiento 4-5 estrellas",
-        "Pensión completa",
-        "Traslados en trenes panorámicos",
-        "Teleféricos y atracciones incluidas",
-        "Crucero privado en el lago de Lucerna"
+      highlights: [
+        {
+          name: "Jungfraujoch",
+          description: "Admirar el Top of Europe",
+          duration: "1 hora"
+        },
+        {
+          name: "Recorrido por Interlaken",
+          description: "Explorar calles históricas y monumentos emblemáticos",
+          duration: "2 horas"
+        },
+        {
+          name: "Almuerzo Local",
+          description: "Pausa para disfrutar de la gastronomía suiza",
+          duration: "1 hora"
+        },
+        {
+          name: "Lago de Thun",
+          description: "Conocer el proceso de fabricación y degustar chocolate",
+          duration: "2 horas"
+        }
       ],
-      groupSize: "Max. 10 personas",
+      included: [
+        "Wi-Fi a bordo",
+        "Vehículo con aire acondicionado",
+        "Guía conductor",
+        "Recogida en hotel",
+        "Entrada al Jungfraujoch"
+      ],
+      notIncluded: [
+        "Almuerzo",
+        "Propina"
+      ],
+      groupSize: "Max. 7 personas",
       isPopular: false,
-      image: "https://images.unsplash.com/photo-1508964942454-1a56651d54ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95"
     },
-    {
-      id: "aventura-alpina",
-      name: "Aventura Alpina",
-      price: "1,699",
-      duration: "8 días",
-      destinations: ["Interlaken", "Grindelwald", "Zermatt", "Saas-Fee"],
-      startDates: ["20 Ene", "15 Feb", "12 Mar", "8 Abr", "3 May"],
-      features: [
-        "Excursiones de alta montaña",
-        "Tirolinas y puentes colgantes",
-        "Caminata sobre glaciares",
-        "Guía especializado",
-        "Alojamiento en refugios alpinos",
-        "Pensión completa",
-        "Equipamiento incluido",
-        "Seguro de aventura"
-      ],
-      groupSize: "Max. 8 personas",
-      isPopular: false,
-      image: "https://images.unsplash.com/photo-1465919292275-c60ba49da6ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      id: "invierno-magico",
-      name: "Invierno Mágico",
-      price: "2,199",
-      duration: "9 días",
-      destinations: ["Zermatt", "St. Moritz", "Davos", "Gstaad"],
-      startDates: ["5 Dic", "15 Dic", "10 Ene", "5 Feb", "20 Feb"],
-      features: [
-        "Esquí en estaciones de élite",
-        "Clases con instructores certificados",
-        "Snowshoeing y trineos de perros",
-        "Spas termales alpinos",
-        "Alojamiento en chalets",
-        "Media pensión con fondue",
-        "Pases para remontes",
-        "Traslados en primera clase"
-      ],
-      groupSize: "Max. 10 personas",
-      isPopular: true,
-      discount: "10% descuento",
-      image: "https://images.unsplash.com/photo-1551867633-194f125bddfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      id: "gastronomia-suiza",
-      name: "Suiza Gastronómica",
-      price: "2,099",
-      duration: "7 días",
-      destinations: ["Zúrich", "Berna", "Ginebra", "Lugano"],
-      startDates: ["8 Mar", "5 Abr", "10 May", "7 Jun", "12 Jul"],
-      features: [
-        "Tour de chocolaterías",
-        "Cursos de fabricación de quesos",
-        "Degustación de vinos en Lavaux",
-        "Cenas en restaurantes con estrellas Michelin",
-        "Visitas a mercados locales",
-        "Clases de cocina suiza",
-        "Alojamiento boutique",
-        "Pensión completa gourmet"
-      ],
-      groupSize: "Max. 12 personas",
-      isPopular: false,
-      image: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-    }
   ];
 
+  const [filters, setFilters] = useState({
+    duration: "",
+    destination: "",
+    price: "",
+    type: "",
+  });
+
+  const handleFilterChange = (e: any) => {
+    setFilters({
+      ...filters,
+      [e.target.name]: e.target.value,
+    });
+  };
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-white">
+      <Helmet>
+        <title>Tours por Suiza | Descubre Suiza</title>
+        <meta name="description" content="Explora nuestra selección de tours privados por Suiza. Alpes Suizos, Zúrich, Lucerna, Interlaken, Zermatt y más destinos con guías locales expertos." />
+        <meta name="keywords" content="tours suiza, excursiones suiza, turismo suiza, alpes suizos, zúrich, lucerna, interlaken, zermatt" />
+      </Helmet>
       <Header />
-      
-      <section className="pt-32 pb-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold text-red-600 mb-4">Nuestros Tours por Suiza</h1>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Descubre nuestras experiencias cuidadosamente diseñadas para explorar lo mejor de Suiza, desde sus impresionantes Alpes hasta sus ciudades históricas.
+      <main>
+        <section className="py-20 bg-gradient-to-br from-red-50 to-white">
+          <div className="container mx-auto px-4">
+            <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">Tours por Suiza</h1>
+            <p className="text-xl text-center text-gray-600 max-w-3xl mx-auto mb-12">
+              Descubre la belleza de Suiza con nuestros tours personalizados, diseñados para mostrarte lo mejor de este país alpino.
             </p>
-          </div>
-          
-          <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
-            <div className="flex gap-2 flex-wrap">
-              <Button variant="outline" className="bg-white">
-                <Filter className="mr-2 h-4 w-4" /> Filtrar
-              </Button>
-              <Button variant="outline" className="bg-white">
-                Duración
-              </Button>
-              <Button variant="outline" className="bg-white">
-                Precio
-              </Button>
-              <Button variant="outline" className="bg-white">
-                Destinos
-              </Button>
-            </div>
-            <div className="text-sm text-gray-500">
-              Mostrando {tours.length} tours disponibles
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {tours.map((tour) => (
-              <div 
-                key={tour.id} 
-                className={`bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all ${
-                  tour.isPopular ? 'ring-2 ring-red-600 relative' : ''
-                }`}
-              >
-                {tour.isPopular && (
-                  <div className="absolute top-0 right-0 bg-red-600 text-white text-xs font-semibold px-3 py-1 z-10">
-                    Más popular
-                  </div>
-                )}
-                <div className="relative h-56">
-                  <img 
-                    src={tour.image} 
-                    alt={tour.name} 
-                    className="w-full h-full object-cover"
-                  />
-                  {tour.discount && (
-                    <div className="absolute top-3 left-3 bg-yellow-400 text-yellow-800 text-xs font-bold px-2 py-1 rounded">
-                      {tour.discount}
-                    </div>
-                  )}
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold mb-2">{tour.name}</h3>
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    {tour.destinations.slice(0, 3).map((destination, i) => (
-                      <span key={i} className="inline-flex items-center bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full">
-                        <MapPin className="w-3 h-3 mr-1" />
-                        {destination}
-                      </span>
-                    ))}
-                    {tour.destinations.length > 3 && (
-                      <span className="inline-flex items-center bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full">
-                        +{tour.destinations.length - 3}
-                      </span>
-                    )}
-                  </div>
-                  
-                  <div className="flex items-center gap-3 text-sm text-gray-500 mb-4">
-                    <div className="flex items-center">
-                      <Calendar className="w-4 h-4 mr-1" />
-                      <span>{tour.duration}</span>
-                    </div>
-                    <div className="flex items-center">
-                      <Users className="w-4 h-4 mr-1" />
-                      <span>{tour.groupSize}</span>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-baseline gap-1 mb-6">
-                    <span className="text-3xl font-bold">{tour.price}€</span>
-                    <span className="text-gray-500">por persona</span>
-                  </div>
-                  
-                  <div className="mb-4">
-                    <div className="text-sm font-medium mb-2">Próximas salidas:</div>
-                    <div className="flex flex-wrap gap-1">
-                      {tour.startDates.slice(0, 3).map((date, i) => (
-                        <span key={i} className="inline-block bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded">
-                          {date}
-                        </span>
-                      ))}
-                      {tour.startDates.length > 3 && (
-                        <span className="inline-block bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded">
-                          +{tour.startDates.length - 3}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  
-                  <ul className="space-y-3 mb-8">
-                    {tour.features.slice(0, 3).map((feature, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <Check className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-gray-600">{feature}</span>
-                      </li>
-                    ))}
-                    {tour.features.length > 3 && (
-                      <li className="text-sm text-gray-500 pl-7">
-                        +{tour.features.length - 3} características más
-                      </li>
-                    )}
-                  </ul>
-                  
-                  <Button 
-                    className={`w-full ${
-                      tour.isPopular 
-                        ? 'bg-red-600 text-white hover:bg-red-700' 
-                        : 'bg-white text-red-600 border border-red-600 hover:bg-red-50'
-                    }`}
-                  >
-                    <Link to={`/tour/${tour.id}`} className="w-full">
-                      Ver detalles
-                    </Link>
-                  </Button>
-                </div>
+
+            <div className="bg-white p-4 rounded-lg shadow-md mb-8 flex flex-wrap items-center gap-4">
+              <div className="flex items-center">
+                <Filter className="mr-2 text-red-500 h-5 w-5" />
+                <span className="font-medium">Filtrar por:</span>
               </div>
-            ))}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 w-full md:w-auto">
+                {/* Placeholder filters */}
+                <select className="border rounded-md p-2 bg-white text-gray-800">
+                  <option value="">Duración</option>
+                  <option value="1">1 día</option>
+                  <option value="2-3">2-3 días</option>
+                  <option value="4+">4+ días</option>
+                </select>
+                <select className="border rounded-md p-2 bg-white text-gray-800">
+                  <option value="">Destino</option>
+                  <option value="zurich">Zúrich</option>
+                  <option value="bern">Berna</option>
+                  <option value="lucerne">Lucerna</option>
+                  <option value="interlaken">Interlaken</option>
+                </select>
+                <select className="border rounded-md p-2 bg-white text-gray-800">
+                  <option value="">Precio</option>
+                  <option value="0-200">Menos de 200 CHF</option>
+                  <option value="200-500">200-500 CHF</option>
+                  <option value="500+">Más de 500 CHF</option>
+                </select>
+                <select className="border rounded-md p-2 bg-white text-gray-800">
+                  <option value="">Tipo de tour</option>
+                  <option value="private">Privado</option>
+                  <option value="group">Grupo</option>
+                  <option value="luxury">Lujo</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {tours.map((tour) => (
+                <div
+                  key={tour.id}
+                  className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+                >
+                  <div className="relative">
+                    <img
+                      src={tour.image}
+                      alt={tour.name}
+                      className="w-full h-64 object-cover"
+                    />
+                    {tour.isPopular && (
+                      <div className="absolute top-4 right-4 bg-white text-red-600 px-3 py-1 rounded-full text-sm font-semibold shadow-md">
+                        Popular
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-6">
+                    <h2 className="text-2xl font-bold mb-2 text-gray-900">{tour.name}</h2>
+                    <p className="text-gray-600 mb-4">{tour.description}</p>
+
+                    <div className="flex items-center mb-4 text-sm text-gray-600">
+                      <Clock className="h-4 w-4 mr-1 text-red-500" />
+                      <span className="mr-3">{tour.duration}</span>
+                      <MapPin className="h-4 w-4 mr-1 text-red-500" />
+                      <span className="truncate">
+                        {tour.destinations?.slice(0, 2).join(", ")}
+                        {tour.destinations?.length > 2 ? "..." : ""}
+                      </span>
+                    </div>
+
+                    <div className="mb-4">
+                      <div className="flex items-center mb-2">
+                        <Calendar className="h-4 w-4 mr-1 text-red-500" />
+                        <span className="text-sm text-gray-700">Próximas fechas:</span>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {tour.startDates?.slice(0, 3).map((date, idx) => (
+                          <span
+                            key={idx}
+                            className="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-1 rounded"
+                          >
+                            {date}
+                          </span>
+                        ))}
+                        {tour.startDates?.length > 3 && (
+                          <span className="text-xs text-gray-500 flex items-center">
+                            y más...
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="mb-4">
+                      <h3 className="text-sm font-semibold text-gray-700 mb-2">
+                        Lo más destacado:
+                      </h3>
+                      <ul className="space-y-1">
+                        {tour.features?.slice(0, 3).map((feature, idx) => (
+                          <li key={idx} className="flex items-start">
+                            <Check className="h-4 w-4 mt-0.5 mr-2 text-green-500 flex-shrink-0" />
+                            <span className="text-sm text-gray-600">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="flex items-center justify-between mt-6">
+                      <div>
+                        <p className="text-sm text-gray-500">Desde</p>
+                        <p className="text-2xl font-bold text-red-600">
+                          {typeof tour.price === 'string' ? (
+                            tour.price
+                          ) : tour.displayPrice ? (
+                            `${tour.displayPrice} ${tour.currency}`
+                          ) : (
+                            `${tour.price?.group?.offer || '---'} ${tour.currency}`
+                          )}
+                        </p>
+                      </div>
+                      <Link to={`/tour/${tour.id}`}>
+                        <Button variant="default" className="bg-red-600 hover:bg-red-700">
+                          Ver detalles
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          
-          <div className="mt-16 bg-white rounded-xl overflow-hidden shadow-md">
-            <div className="grid grid-cols-1 lg:grid-cols-2">
-              <div className="p-8 lg:p-12">
-                <span className="inline-block px-3 py-1 bg-green-100 text-green-600 text-sm font-semibold rounded-full mb-3">
-                  ¡Novedad!
-                </span>
-                <h3 className="text-2xl font-bold mb-4">Tour Personalizado</h3>
-                <p className="text-gray-600 mb-6">
-                  Diseña tu propio itinerario por Suiza con la ayuda de nuestros expertos locales. Crea una experiencia única adaptada completamente a tus intereses, tiempo y presupuesto.
+        </section>
+
+        <section className="py-16 bg-gray-50">
+          <div className="container mx-auto px-4">
+            <h2 className="text-3xl font-bold text-center mb-12">Tours Personalizados</h2>
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">Diseñamos tu Viaje a Medida</h3>
+                <p className="text-gray-600 mb-4">
+                  ¿Tienes un itinerario específico en mente? ¿Quieres combinar destinos o añadir experiencias únicas? Nuestro equipo de expertos puede diseñar un tour personalizado que se adapte perfectamente a tus deseos y necesidades.
                 </p>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                  <div className="flex items-start">
-                    <Check className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5 mr-2" />
-                    <span className="text-gray-600">Itinerario a medida</span>
-                  </div>
-                  <div className="flex items-start">
-                    <Check className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5 mr-2" />
-                    <span className="text-gray-600">Tú eliges las fechas</span>
-                  </div>
-                  <div className="flex items-start">
-                    <Check className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5 mr-2" />
-                    <span className="text-gray-600">Actividades personalizadas</span>
-                  </div>
-                  <div className="flex items-start">
-                    <Check className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5 mr-2" />
-                    <span className="text-gray-600">Guía privado opcional</span>
-                  </div>
-                </div>
-                
-                <Button className="bg-green-600 hover:bg-green-700 text-white">
-                  <Link to="/contacto">Solicitar presupuesto</Link>
-                </Button>
+                <ul className="space-y-2 mb-6">
+                  <li className="flex items-start">
+                    <Check className="h-5 w-5 mt-0.5 mr-2 text-green-500" />
+                    <span>Itinerario flexible y personalizable</span>
+                  </li>
+                  <li className="flex items-start">
+                    <Check className="h-5 w-5 mt-0.5 mr-2 text-green-500" />
+                    <span>Guías profesionales que hablan tu idioma</span>
+                  </li>
+                  <li className="flex items-start">
+                    <Check className="h-5 w-5 mt-0.5 mr-2 text-green-500" />
+                    <span>Transportes privados y confortables</span>
+                  </li>
+                  <li className="flex items-start">
+                    <Check className="h-5 w-5 mt-0.5 mr-2 text-green-500" />
+                    <span>Experiencias exclusivas y auténticas</span>
+                  </li>
+                </ul>
+                <Link to="/contacto">
+                  <Button className="bg-red-600 hover:bg-red-700">
+                    Solicitar presupuesto
+                  </Button>
+                </Link>
               </div>
-              <div className="bg-gray-900 relative overflow-hidden h-64 lg:h-auto">
-                <img 
-                  src="https://images.unsplash.com/photo-1532054042869-c409cdfd5d3c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Montañas suizas" 
-                  className="w-full h-full object-cover opacity-70"
+              <div className="relative h-96 rounded-xl overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4"
+                  alt="Paisaje de montañas en Suiza"
+                  className="absolute inset-0 w-full h-full object-cover rounded-xl"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-gray-900 to-transparent"></div>
                 <div className="absolute bottom-0 left-0 p-8 lg:p-12 text-white max-w-md">
-                  <div className="text-3xl font-bold mb-2">Desde 999���</div>
+                  <div className="text-3xl font-bold mb-2">Desde 999€</div>
                   <p className="text-gray-300">Precios variables según duración e inclusiones</p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-      
+        </section>
+      </main>
       <Footer />
     </div>
   );
