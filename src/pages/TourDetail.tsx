@@ -33,6 +33,25 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TourBookingForm from "@/components/tours/TourBookingForm";
 
+// Definir la interfaz para la estructura del tour desde Supabase
+interface SupabaseTour {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  duration: string;
+  type: string;
+  max_people: number;
+  rating: number;
+  reviews_count: number;
+  image_url: string;
+  features: string[];
+  detailed_description?: string;
+  available_dates?: string[]; // Añadimos esta propiedad
+  created_at: string;
+  updated_at: string;
+}
+
 const zurichPhotos = [
   "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png", 
   "/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png",
