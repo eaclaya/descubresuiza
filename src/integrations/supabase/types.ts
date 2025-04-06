@@ -12,6 +12,7 @@ export type Database = {
       bookings: {
         Row: {
           booking_date: string
+          booking_type: string | null
           created_at: string
           id: string
           number_of_people: number
@@ -23,6 +24,7 @@ export type Database = {
         }
         Insert: {
           booking_date: string
+          booking_type?: string | null
           created_at?: string
           id?: string
           number_of_people: number
@@ -34,6 +36,7 @@ export type Database = {
         }
         Update: {
           booking_date?: string
+          booking_type?: string | null
           created_at?: string
           id?: string
           number_of_people?: number
@@ -117,8 +120,10 @@ export type Database = {
       }
       tours: {
         Row: {
+          available_dates: string[] | null
           created_at: string
           description: string | null
+          detailed_description: string | null
           duration: string | null
           features: string[] | null
           id: string
@@ -132,8 +137,10 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          available_dates?: string[] | null
           created_at?: string
           description?: string | null
+          detailed_description?: string | null
           duration?: string | null
           features?: string[] | null
           id?: string
@@ -147,8 +154,10 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          available_dates?: string[] | null
           created_at?: string
           description?: string | null
+          detailed_description?: string | null
           duration?: string | null
           features?: string[] | null
           id?: string
