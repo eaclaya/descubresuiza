@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -658,3 +659,181 @@ const TourDetail = () => {
                             ) : (
                               <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500">
                                 {review.user_name.charAt(0).toUpperCase()}
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex-grow">
+                            <h4 className="font-medium">{review.user_name}</h4>
+                            <div className="flex items-center gap-2 mt-1">
+                              {renderStarRating(review.rating)}
+                              <span className="text-sm text-gray-500">{review.date}</span>
+                            </div>
+                            <p className="mt-2">{review.comment}</p>
+                            
+                            {review.images && review.images.length > 0 && (
+                              <div className="flex gap-2 mt-3">
+                                {review.images.map((image, i) => (
+                                  <img
+                                    key={i}
+                                    src={image}
+                                    alt={`Imagen compartida por ${review.user_name}`}
+                                    className="w-16 h-16 object-cover rounded-md cursor-pointer"
+                                  />
+                                ))}
+                              </div>
+                            )}
+                            
+                            <div className="mt-3 flex items-center">
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="text-gray-500 hover:text-red-600 flex items-center text-xs"
+                                onClick={() => handleVoteHelpful(review.id)}
+                              >
+                                <ThumbsUp className="h-3.5 w-3.5 mr-1" />
+                                Útil ({review.helpful_count || 0})
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </TabsContent>
+                
+                <TabsContent value="reservar" className="mt-0">
+                  <div className="bg-white p-6 rounded-lg border border-gray-200">
+                    <h2 className="text-2xl font-bold text-gray-900 mb-4">Reserva tu experiencia</h2>
+                    
+                    {selectedPlan ? (
+                      <div className="mb-6 bg-gray-50 p-4 rounded-lg">
+                        <h3 className="font-semibold mb-2">{selectedPlan.name}</h3>
+                        <p className="text-sm text-gray-600 mb-2">{selectedPlan.description}</p>
+                        <div className="flex items-center gap-2">
+                          <span className="text-red-600 font-bold text-xl">CHF {selectedPlan.discountPrice.toFixed(2)}</span>
+                          {selectedPlan.regularPrice > selectedPlan.discountPrice && (
+                            <span className="text-gray-500 line-through text-sm">CHF {selectedPlan.regularPrice.toFixed(2)}</span>
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="mb-6">
+                        <p className="text-gray-600">Selecciona un plan en la pestaña de descripción para continuar.</p>
+                      </div>
+                    )}
+                    
+                    {selectedPlan && (
+                      <TourBookingForm 
+                        tourId={tour.id} 
+                        tourTitle={tour.title} 
+                        planId={selectedPlan.id} 
+                        planName={selectedPlan.name} 
+                        price={selectedPlan.discountPrice}
+                      />
+                    )}
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+            
+            <div className="lg:col-span-1">
+              <div className="sticky top-24">
+                <Card>
+                  <CardContent className="pt-6">
+                    <h2 className="text-xl font-bold mb-4">Reserva este tour</h2>
+                    
+                    <div className="space-y-4">
+                      <div>
+                        <Label htmlFor="date" className="mb-2 block">Fecha</Label>
+                        <Popover>
+                          <PopoverTrigger asChild>
+                            <Button
+                              variant="outline"
+                              className="w-full justify-start text-left font-normal"
+                            >
+                              <CalendarIcon className="mr-2 h-4 w-4" />
+                              {date ? format(date, "PPP", { locale: es }) : (
+                                <span className="text-gray-400">Selecciona una fecha</span>
+                              )}
+                            </Button>
+                          </PopoverTrigger>
+                          <PopoverContent className="w-auto p-0" align="start">
+                            <Calendar
+                              mode="single"
+                              selected={date}
+                              onSelect={setDate}
+                              initialFocus
+                              disabled={(date) => 
+                                date < new Date() || (tour.availableDates && tour.availableDates.length > 0 && !isDateAvailable(date))
+                              }
+                            />
+                          </PopoverContent>
+                        </Popover>
+                      </div>
+                      
+                      <div>
+                        <Label htmlFor="people" className="mb-2 block">Personas</Label>
+                        <div className="flex items-center">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            className="h-10 w-10 rounded-r-none"
+                            onClick={() => setPeople(prev => Math.max(1, prev - 1))}
+                            disabled={people <= 1}
+                          >
+                            -
+                          </Button>
+                          <Input
+                            id="people"
+                            type="number"
+                            value={people}
+                            onChange={(e) => setPeople(parseInt(e.target.value) || 1)}
+                            min={1}
+                            max={7}
+                            className="h-10 rounded-none text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                          />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            className="h-10 w-10 rounded-l-none"
+                            onClick={() => setPeople(prev => Math.min(7, prev + 1))}
+                            disabled={people >= 7}
+                          >
+                            +
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                  
+                  <CardFooter className="flex-col gap-4">
+                    <div className="flex justify-between items-center w-full">
+                      <span className="text-gray-500">Total</span>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold">CHF {tour.price}</div>
+                        <div className="text-sm text-gray-500">por persona</div>
+                      </div>
+                    </div>
+                    
+                    <Button 
+                      className="w-full"
+                      onClick={() => setActiveTab("reservar")}
+                    >
+                      Reservar ahora
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      
+      <Footer />
+    </div>
+  );
+};
+
+export default TourDetail;
