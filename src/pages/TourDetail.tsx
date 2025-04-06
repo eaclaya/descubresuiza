@@ -85,6 +85,21 @@ interface Review {
   images?: string[];
 }
 
+// Interfaz para las reseñas de Supabase
+interface SupabaseReview {
+  id: string;
+  tour_id: string;
+  comment: string;
+  rating: number;
+  created_at: string;
+  updated_at: string;
+  user_id: string;
+  user_name?: string;
+  avatar_url?: string;
+  helpful_count?: number;
+  images?: string[];
+}
+
 const zurichPhotos = [
   "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png", 
   "/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png",
@@ -288,7 +303,10 @@ const TourDetail = () => {
               ...prev,
               ...data,
               images: prev.images && prev.images.length > 0 ? prev.images : [data.image_url],
-              availableDates: dates
+              availableDates: dates,
+              // Asegurar que el rating no sea nulo para evitar errores en toFixed
+              rating: data.rating || 0,
+              reviewsCount: data.reviews_count || 0
             }));
             
             // Intentamos cargar reseñas desde Supabase
@@ -300,7 +318,7 @@ const TourDetail = () => {
             if (reviewsError) {
               console.error("Error fetching reviews:", reviewsError);
             } else if (reviewsData && reviewsData.length > 0) {
-              const formattedReviews = reviewsData.map(review => ({
+              const formattedReviews = reviewsData.map((review: SupabaseReview) => ({
                 id: review.id,
                 user_name: review.user_name || "Usuario anónimo",
                 avatar_url: review.avatar_url,
@@ -309,7 +327,7 @@ const TourDetail = () => {
                 date: new Date(review.created_at).toLocaleDateString('es-ES', {month: 'long', year: 'numeric'}),
                 tour_id: review.tour_id,
                 helpful_count: review.helpful_count || 0,
-                images: review.images
+                images: review.images || []
               }));
               
               // Combinamos reseñas de Supabase con las hardcoded
@@ -396,6 +414,10 @@ const TourDetail = () => {
     );
   }
 
+  // Asegurarse de que rating y reviewsCount nunca sean nulos
+  const displayRating = tour.rating || 0;
+  const displayReviewsCount = tour.reviewsCount || 0;
+
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
@@ -425,9 +447,9 @@ const TourDetail = () => {
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{tour.title}</h1>
               
               <div className="flex flex-wrap items-center gap-2 mb-4">
-                {renderStarRating(tour.rating)}
-                <span className="font-medium">{tour.rating.toFixed(1)}</span>
-                <span className="text-gray-500">({tour.reviewsCount} opiniones)</span>
+                {renderStarRating(displayRating)}
+                <span className="font-medium">{displayRating.toFixed(1)}</span>
+                <span className="text-gray-500">({displayReviewsCount} opiniones)</span>
               </div>
               
               <div className="flex flex-wrap items-center gap-4 mb-6">
@@ -550,10 +572,10 @@ const TourDetail = () => {
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="flex items-center">
-                          <div className="text-3xl font-bold mr-2">{tour.rating.toFixed(1)}</div>
-                          {renderStarRating(tour.rating)}
+                          <div className="text-3xl font-bold mr-2">{displayRating.toFixed(1)}</div>
+                          {renderStarRating(displayRating)}
                         </div>
-                        <p className="text-sm text-gray-500">{tour.reviewsCount} opiniones</p>
+                        <p className="text-sm text-gray-500">{displayReviewsCount} opiniones</p>
                       </div>
                       
                       <Button variant="outline" className="hover:bg-red-50 text-red-600 border-red-200">
@@ -614,7 +636,7 @@ const TourDetail = () => {
                                 onClick={() => handleVoteHelpful(review.id)}
                               >
                                 <ThumbsUp className="h-4 w-4 mr-2" />
-                                Útil ({review.helpful_count})
+                                Útil ({review.helpful_count || 0})
                               </Button>
                             </div>
                           </div>
