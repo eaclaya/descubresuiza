@@ -20,7 +20,7 @@ import { supabase } from "@/integrations/supabase/client";
 export interface TourBookingFormProps {
   tourId: string;
   tourTitle: string;
-  planId: string; // Add planId to the interface
+  planId: string;
   planName: string;
   price: number;
 }
@@ -73,18 +73,19 @@ const TourBookingForm = ({ tourId, tourTitle, planId, planName, price }: TourBoo
       // Calculate total price
       const totalPrice = price * data.people;
       
-      // Save booking to Supabase
+      // Format date as string for Supabase
+      const formattedDate = data.date.toISOString();
+      
+      // Save booking to Supabase - fix the insert format
       const { data: bookingData, error } = await supabase
         .from('bookings')
-        .insert([
-          {
-            tour_id: tourId,
-            booking_date: data.date,
-            number_of_people: data.people,
-            total_price: totalPrice,
-            booking_type: planName.toLowerCase().includes('privado') ? 'private' : 'group'
-          }
-        ])
+        .insert({
+          tour_id: tourId,
+          booking_date: formattedDate,
+          number_of_people: data.people,
+          total_price: totalPrice,
+          booking_type: planName.toLowerCase().includes('privado') ? 'private' : 'group'
+        })
         .select();
 
       if (error) {
@@ -267,7 +268,7 @@ const TourBookingForm = ({ tourId, tourTitle, planId, planName, price }: TourBoo
             id="termsAccepted"
             className="mt-1"
             onCheckedChange={(checked) => {
-              setValue("termsAccepted", checked as boolean);
+              setValue("termsAccepted", checked as true);
             }}
           />
           <Label htmlFor="termsAccepted" className="text-sm leading-tight">
