@@ -74,7 +74,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
+      "h-12 px-4 text-left align-middle font-semibold text-muted-foreground [&:has([role=checkbox])]:pr-0",
       className
     )}
     {...props}
@@ -106,6 +106,42 @@ const TableCaption = React.forwardRef<
 ))
 TableCaption.displayName = "TableCaption"
 
+const TablePriceRow = React.forwardRef<
+  HTMLTableRowElement,
+  React.HTMLAttributes<HTMLTableRowElement> & {
+    label: string;
+    regularPrice?: number;
+    price: number;
+    currency?: string;
+  }
+>(({ label, regularPrice, price, currency = "CHF", className, ...props }, ref) => {
+  const hasDiscount = regularPrice && regularPrice > price;
+  
+  return (
+    <tr
+      ref={ref}
+      className={cn(
+        "border-b transition-colors hover:bg-muted/20",
+        className
+      )}
+      {...props}
+    >
+      <td className="py-3 px-4 align-middle font-medium">{label}</td>
+      <td className="py-3 px-4 align-middle text-right">
+        <div className="flex flex-col items-end">
+          <span className="font-bold">{price.toFixed(2)} {currency}</span>
+          {hasDiscount && (
+            <span className="text-sm line-through text-muted-foreground">
+              {regularPrice.toFixed(2)} {currency}
+            </span>
+          )}
+        </div>
+      </td>
+    </tr>
+  );
+})
+TablePriceRow.displayName = "TablePriceRow"
+
 export {
   Table,
   TableHeader,
@@ -115,4 +151,5 @@ export {
   TableRow,
   TableCell,
   TableCaption,
+  TablePriceRow
 }
