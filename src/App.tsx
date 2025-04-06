@@ -22,8 +22,7 @@ import AdminBlog from "./pages/admin/AdminBlog";
 import AdminGaleria from "./pages/admin/AdminGaleria";
 import AdminConfiguracion from "./pages/admin/AdminConfiguracion";
 import ScrollToTop from "./components/ScrollToTop";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
+import SwissProgressBar from "./components/SwissProgressBar";
 
 const queryClient = new QueryClient();
 
@@ -33,33 +32,28 @@ const App = () => (
       <TooltipProvider>
         <BrowserRouter>
           <ScrollToTop />
+          <SwissProgressBar />
           <Toaster />
           <Sonner />
-          <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow">
-              <Routes>
-                <Route path="/" element={<Index_Updated />} />
-                <Route path="/tours" element={<Tours />} />
-                <Route path="/tour/:tourId" element={<TourDetail />} />
-                <Route path="/experiencias" element={<Experiencias />} />
-                <Route path="/servicios" element={<Servicios />} />
-                <Route path="/blog" element={<Blog />} />
-                <Route path="/blog/:postId" element={<BlogPost />} />
-                <Route path="/sobre-nosotros" element={<SobreNosotros />} />
-                <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
-                <Route path="/contacto" element={<Contacto />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/admin/blog" element={<AdminBlog />} />
-                <Route path="/admin/galeria" element={<AdminGaleria />} />
-                <Route path="/admin/configuracion" element={<AdminConfiguracion />} />
-                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </main>
-            <Footer />
-          </div>
+          <Routes>
+            <Route path="/" element={<Index_Updated />} />
+            <Route path="/tours" element={<Tours />} />
+            <Route path="/tour/:tourId" element={<TourDetail />} />
+            <Route path="/experiencias" element={<Experiencias />} />
+            <Route path="/servicios" element={<Servicios />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:postId" element={<BlogPost />} />
+            <Route path="/sobre-nosotros" element={<SobreNosotros />} />
+            <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
+            <Route path="/contacto" element={<Contacto />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/admin/blog" element={<AdminBlog />} />
+            <Route path="/admin/galeria" element={<AdminGaleria />} />
+            <Route path="/admin/configuracion" element={<AdminConfiguracion />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>

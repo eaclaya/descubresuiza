@@ -35,7 +35,7 @@ export const SwissProgressBar = ({ className }: SwissProgressBarProps) => {
   };
 
   return (
-    <>
+    <>      
       {/* Botón de volver arriba con Cruz Suiza e indicador de progreso circular */}
       {showScrollTop && (
         <motion.button
