@@ -1,231 +1,330 @@
 
-import { useState } from 'react';
-import { format } from 'date-fns';
-import { es } from 'date-fns/locale';
-import { useNavigate } from 'react-router-dom';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { CalendarIcon, Users, CreditCard } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { 
-  Form, 
-  FormControl, 
-  FormField, 
-  FormItem, 
-  FormLabel, 
-  FormMessage 
-} from '@/components/ui/form';
-import { DialogFooter } from '@/components/ui/dialog';
-import { toast } from '@/components/ui/use-toast';
-import { supabase } from '@/integrations/supabase/client';
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { format } from "date-fns";
+import { es } from "date-fns/locale";
+import { CalendarIcon, CreditCard, User, Mail, Phone, Users, MessageSquare } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
-interface TourBookingFormProps {
+// Define props interface
+export interface TourBookingFormProps {
   tourId: string;
   tourTitle: string;
-  selectedDate: Date | undefined;
-  numberOfPeople: number;
+  planId: string; // Add planId to the interface
+  planName: string;
   price: number;
-  onClose: () => void;
 }
 
+// Define the form schema
 const bookingFormSchema = z.object({
-  name: z.string().min(3, { message: 'El nombre es demasiado corto' }),
-  email: z.string().email({ message: 'Dirección de email inválida' }),
-  phone: z.string().min(6, { message: 'Número de teléfono inválido' }),
-  specialRequests: z.string().optional(),
+  name: z.string().min(2, { message: "Nombre es requerido" }),
+  email: z.string().email({ message: "Email inválido" }),
+  phone: z.string().min(6, { message: "Teléfono inválido" }),
+  date: z.date({ required_error: "Fecha es requerida" }),
+  people: z.number().min(1).max(7),
+  comments: z.string().optional(),
+  termsAccepted: z.literal(true, {
+    errorMap: () => ({ message: "Debes aceptar los términos y condiciones" }),
+  }),
 });
 
 type BookingFormValues = z.infer<typeof bookingFormSchema>;
 
-const TourBookingForm = ({
-  tourId,
-  tourTitle,
-  selectedDate,
-  numberOfPeople,
-  price,
-  onClose
-}: TourBookingFormProps) => {
-  const [isLoading, setIsLoading] = useState(false);
-  const navigate = useNavigate();
-  
-  const totalPrice = price * numberOfPeople;
-  
-  const form = useForm<BookingFormValues>({
+// Default form values
+const defaultValues: Partial<BookingFormValues> = {
+  people: 1,
+  comments: "",
+};
+
+const TourBookingForm = ({ tourId, tourTitle, planId, planName, price }: TourBookingFormProps) => {
+  const [loading, setLoading] = useState(false);
+  const { toast } = useToast();
+
+  const {
+    register,
+    handleSubmit,
+    control,
+    setValue,
+    watch,
+    formState: { errors },
+    reset,
+  } = useForm<BookingFormValues>({
     resolver: zodResolver(bookingFormSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      phone: '',
-      specialRequests: '',
-    },
+    defaultValues,
   });
-  
+
+  const selectedDate = watch("date");
+  const numberOfPeople = watch("people");
+
   const onSubmit = async (data: BookingFormValues) => {
-    if (!selectedDate) {
-      toast({
-        title: "Error",
-        description: "Por favor selecciona una fecha para el tour",
-        variant: "destructive",
-      });
-      return;
-    }
-    
-    setIsLoading(true);
-    
+    setLoading(true);
+
     try {
-      // Comprobar si el usuario está autenticado
-      const { data: authData } = await supabase.auth.getSession();
+      // Calculate total price
+      const totalPrice = price * data.people;
       
-      if (!authData.session) {
-        // Si no está autenticado, mostrar mensaje y redirigir al login
-        toast({
-          title: "Inicia sesión para continuar",
-          description: "Necesitas iniciar sesión para completar tu reserva",
-        });
-        
-        // Guardar los datos de la reserva en localStorage para recuperarlos después
-        localStorage.setItem('pendingBooking', JSON.stringify({
-          tourId,
-          tourTitle,
-          selectedDate: selectedDate.toISOString(),
-          numberOfPeople,
-          price,
-          userData: data
-        }));
-        
-        navigate('/login?redirect=booking');
-        onClose();
-        return;
-      }
-      
-      // Si está autenticado, crear la reserva
-      const { data: bookingData, error } = await supabase.from('bookings').insert({
-        tour_id: tourId,
-        user_id: authData.session.user.id,
-        booking_date: selectedDate.toISOString(),
-        number_of_people: numberOfPeople,
-        total_price: totalPrice,
-        booking_type: 'online',
-        status: 'pending'
-      }).select();
-      
+      // Save booking to Supabase
+      const { data: bookingData, error } = await supabase
+        .from('bookings')
+        .insert([
+          {
+            tour_id: tourId,
+            booking_date: data.date,
+            number_of_people: data.people,
+            total_price: totalPrice,
+            booking_type: planName.toLowerCase().includes('privado') ? 'private' : 'group'
+          }
+        ])
+        .select();
+
       if (error) {
         throw error;
       }
-      
+
+      // Success message
       toast({
-        title: "¡Reserva realizada con éxito!",
-        description: `Tu reserva para ${format(selectedDate, 'PPP', { locale: es })} ha sido registrada.`,
+        title: "¡Reserva recibida!",
+        description: "Te hemos enviado un correo con los detalles de tu reserva.",
+        duration: 5000,
       });
-      
-      onClose();
-      // Opcional: Redirigir al usuario a una página de confirmación
-      // navigate('/booking-confirmation');
-      
+
+      // Reset form
+      reset();
     } catch (error) {
-      console.error('Error al crear la reserva:', error);
+      console.error("Error creating booking:", error);
       toast({
         title: "Error en la reserva",
-        description: "No se pudo completar la reserva. Por favor, inténtalo de nuevo.",
+        description: "Ha ocurrido un error. Por favor intenta nuevamente.",
         variant: "destructive",
       });
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
   };
-  
+
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <div className="bg-gray-50 rounded-md p-3 mb-4">
-          <h3 className="font-medium text-gray-900">{tourTitle}</h3>
-          <div className="mt-2 text-sm text-gray-500 space-y-1">
-            {selectedDate && (
-              <div className="flex items-center">
-                <CalendarIcon className="h-4 w-4 mr-2" />
-                {format(selectedDate, 'PPP', { locale: es })}
-              </div>
-            )}
-            <div className="flex items-center">
-              <Users className="h-4 w-4 mr-2" />
-              {numberOfPeople} {numberOfPeople === 1 ? 'persona' : 'personas'}
-            </div>
-            <div className="flex items-center font-medium">
-              <CreditCard className="h-4 w-4 mr-2" />
-              Total: {totalPrice.toFixed(2)} CHF
-            </div>
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <div className="space-y-4">
+        <div>
+          <Label htmlFor="name">Nombre completo</Label>
+          <div className="relative">
+            <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
+            <Input
+              id="name"
+              className="pl-10"
+              placeholder="Tu nombre completo"
+              {...register("name")}
+            />
           </div>
+          {errors.name && (
+            <p className="text-sm text-red-500 mt-1">{errors.name.message}</p>
+          )}
         </div>
         
-        <FormField
-          control={form.control}
-          name="name"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Nombre completo</FormLabel>
-              <FormControl>
-                <Input placeholder="Juan Pérez" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+        <div>
+          <Label htmlFor="email">Email</Label>
+          <div className="relative">
+            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
+            <Input
+              id="email"
+              type="email"
+              className="pl-10"
+              placeholder="tu@email.com"
+              {...register("email")}
+            />
+          </div>
+          {errors.email && (
+            <p className="text-sm text-red-500 mt-1">{errors.email.message}</p>
           )}
-        />
+        </div>
         
-        <FormField
-          control={form.control}
-          name="email"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Email</FormLabel>
-              <FormControl>
-                <Input type="email" placeholder="tu@email.com" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+        <div>
+          <Label htmlFor="phone">Teléfono</Label>
+          <div className="relative">
+            <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
+            <Input
+              id="phone"
+              type="tel"
+              className="pl-10"
+              placeholder="+34 XXX XXX XXX"
+              {...register("phone")}
+            />
+          </div>
+          {errors.phone && (
+            <p className="text-sm text-red-500 mt-1">{errors.phone.message}</p>
           )}
-        />
-        
-        <FormField
-          control={form.control}
-          name="phone"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Teléfono</FormLabel>
-              <FormControl>
-                <Input placeholder="+41 XX XXX XX XX" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+        </div>
+
+        <div>
+          <Label htmlFor="date">Fecha</Label>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                className="w-full justify-start text-left font-normal relative pl-10"
+              >
+                <CalendarIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
+                {selectedDate ? (
+                  format(selectedDate, "PPP", { locale: es })
+                ) : (
+                  <span className="text-muted-foreground">
+                    Selecciona una fecha
+                  </span>
+                )}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="start">
+              <Calendar
+                mode="single"
+                selected={selectedDate}
+                onSelect={(date) => setValue("date", date as Date)}
+                disabled={(date) => date < new Date()}
+                initialFocus
+              />
+            </PopoverContent>
+          </Popover>
+          {errors.date && (
+            <p className="text-sm text-red-500 mt-1">{errors.date.message}</p>
           )}
-        />
-        
-        <FormField
-          control={form.control}
-          name="specialRequests"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Peticiones especiales (opcional)</FormLabel>
-              <FormControl>
-                <Input placeholder="Ej: Restricciones alimentarias, accesibilidad..." {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+        </div>
+
+        <div>
+          <Label htmlFor="people">Número de personas</Label>
+          <div className="relative">
+            <Users className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
+            <div className="flex items-center">
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="h-10 rounded-r-none"
+                onClick={() => {
+                  const current = numberOfPeople || 1;
+                  setValue("people", Math.max(1, current - 1));
+                }}
+                disabled={numberOfPeople <= 1}
+              >
+                -
+              </Button>
+              <Input
+                id="people"
+                type="number"
+                className="rounded-none text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                value={numberOfPeople || 1}
+                onChange={(e) => {
+                  const value = parseInt(e.target.value);
+                  setValue("people", value > 7 ? 7 : value < 1 ? 1 : value);
+                }}
+                min={1}
+                max={7}
+                {...register("people", { valueAsNumber: true })}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="h-10 rounded-l-none"
+                onClick={() => {
+                  const current = numberOfPeople || 1;
+                  setValue("people", Math.min(7, current + 1));
+                }}
+                disabled={numberOfPeople >= 7}
+              >
+                +
+              </Button>
+            </div>
+          </div>
+          {errors.people && (
+            <p className="text-sm text-red-500 mt-1">{errors.people.message}</p>
           )}
-        />
-        
-        <DialogFooter>
-          <Button type="button" variant="outline" onClick={onClose}>
-            Cancelar
-          </Button>
-          <Button type="submit" disabled={isLoading}>
-            {isLoading ? "Procesando..." : "Confirmar reserva"}
-          </Button>
-        </DialogFooter>
-      </form>
-    </Form>
+        </div>
+
+        <div>
+          <Label htmlFor="comments">Comentarios o peticiones especiales</Label>
+          <div className="relative">
+            <MessageSquare className="absolute left-3 top-3 text-gray-400 h-4 w-4" />
+            <Textarea
+              id="comments"
+              className="min-h-24 pl-10 pt-2"
+              placeholder="Información adicional para tu reserva..."
+              {...register("comments")}
+            />
+          </div>
+        </div>
+
+        <div className="flex items-start space-x-2">
+          <Checkbox
+            id="termsAccepted"
+            className="mt-1"
+            onCheckedChange={(checked) => {
+              setValue("termsAccepted", checked as boolean);
+            }}
+          />
+          <Label htmlFor="termsAccepted" className="text-sm leading-tight">
+            Acepto los{" "}
+            <a href="/terminos" className="text-red-600 hover:underline">
+              términos y condiciones
+            </a>{" "}
+            y autorizo el procesamiento de mis datos personales conforme a la{" "}
+            <a href="/privacidad" className="text-red-600 hover:underline">
+              política de privacidad
+            </a>
+            .
+          </Label>
+        </div>
+        {errors.termsAccepted && (
+          <p className="text-sm text-red-500 mt-1">
+            {errors.termsAccepted.message}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <div className="flex justify-between items-center mb-4">
+          <div>
+            <p className="text-sm text-gray-500">Precio total</p>
+            <p className="text-xl font-bold">
+              CHF {(price * (numberOfPeople || 1)).toFixed(2)}
+            </p>
+          </div>
+          <div className="text-right">
+            <p className="text-sm text-gray-500">Plan seleccionado</p>
+            <p className="font-medium">{planName}</p>
+          </div>
+        </div>
+
+        <Button
+          type="submit"
+          className="w-full"
+          size="lg"
+          disabled={loading}
+        >
+          {loading ? (
+            <>
+              <span className="animate-spin mr-2">●</span> Procesando...
+            </>
+          ) : (
+            <>
+              <CreditCard className="mr-2 h-4 w-4" /> Completar reserva
+            </>
+          )}
+        </Button>
+
+        <p className="text-xs text-center text-gray-500 mt-4">
+          Tus datos están seguros. No se realizará ningún cargo hasta confirmar la disponibilidad.
+        </p>
+      </div>
+    </form>
   );
 };
 
