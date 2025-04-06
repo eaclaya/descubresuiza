@@ -1,11 +1,80 @@
+import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Check, Calendar, Clock, MapPin, Users, Filter } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 const Tours = () => {
   const tours = [
+    {
+      id: "zurich",
+      name: "Tour de Zúrich",
+      description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura, gastronomía y naturaleza.",
+      price: {
+        group: {
+          original: 195.00,
+          offer: 170.00
+        },
+        private: {
+          original: 850.00,
+          offer: 750.00
+        },
+        privateWithPhotoshoot: {
+          original: 1200.00,
+          offer: 1050.00
+        }
+      },
+      currency: "CHF",
+      duration: "1 día",
+      destinations: ["Zúrich", "Cascadas del Rin", "Fábrica de Chocolate Lindt"],
+      startDates: ["15 Ene", "12 Feb", "10 Mar", "5 Abr", "20 May"],
+      features: [
+        "Visita a las Cascadas del Rin",
+        "Recorrido a pie por Zúrich",
+        "Visita a la Fábrica de Chocolate Lindt",
+        "Degustación de chocolate",
+        "Guía en español e inglés",
+        "Grupos reducidos (máx. 7 personas)"
+      ],
+      highlights: [
+        {
+          name: "Cascadas del Rin",
+          description: "Admirar las cataratas más grandes de Europa",
+          duration: "1 hora"
+        },
+        {
+          name: "Recorrido por Zúrich",
+          description: "Explorar calles históricas y monumentos emblemáticos",
+          duration: "2 horas"
+        },
+        {
+          name: "Almuerzo Local",
+          description: "Pausa para disfrutar de la gastronomía suiza",
+          duration: "1 hora"
+        },
+        {
+          name: "Fábrica de Chocolate Lindt",
+          description: "Conocer el proceso de fabricación y degustar chocolate",
+          duration: "2 horas"
+        }
+      ],
+      included: [
+        "Wi-Fi a bordo",
+        "Vehículo con aire acondicionado",
+        "Guía conductor",
+        "Recogida en hotel",
+        "Entrada a la Fábrica de Chocolate Lindt"
+      ],
+      notIncluded: [
+        "Almuerzo",
+        "Propina"
+      ],
+      groupSize: "Max. 7 personas",
+      isPopular: true,
+      image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95"
+    },
     {
       id: "suiza-esencial",
       name: "Suiza Esencial",
@@ -314,7 +383,7 @@ const Tours = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-gray-900 to-transparent"></div>
                 <div className="absolute bottom-0 left-0 p-8 lg:p-12 text-white max-w-md">
-                  <div className="text-3xl font-bold mb-2">Desde 999€</div>
+                  <div className="text-3xl font-bold mb-2">Desde 999���</div>
                   <p className="text-gray-300">Precios variables según duración e inclusiones</p>
                 </div>
               </div>
