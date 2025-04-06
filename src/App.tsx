@@ -23,6 +23,11 @@ import AdminGaleria from "./pages/admin/AdminGaleria";
 import AdminConfiguracion from "./pages/admin/AdminConfiguracion";
 import ScrollToTop from "./components/ScrollToTop";
 import SwissProgressBar from "./components/SwissProgressBar";
+import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
+import TerminosCondiciones from "./pages/TerminosCondiciones";
+import PoliticaCookies from "./pages/PoliticaCookies";
+import FAQ from "./pages/FAQ";
+import CookieConsent from "./components/CookieConsent";
 
 const queryClient = new QueryClient();
 
@@ -51,9 +56,18 @@ const App = () => (
             <Route path="/admin/blog" element={<AdminBlog />} />
             <Route path="/admin/galeria" element={<AdminGaleria />} />
             <Route path="/admin/configuracion" element={<AdminConfiguracion />} />
+            
+            {/* Nuevas páginas */}
+            <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
+            <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
+            <Route path="/politica-cookies" element={<PoliticaCookies />} />
+            <Route path="/faq" element={<FAQ />} />
+            
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          
+          <CookieConsent />
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>
