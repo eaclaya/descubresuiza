@@ -4,75 +4,75 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Check, Briefcase, Mountain, Globe, Shield, HeartHandshake, Package, Clock, CreditCard } from "lucide-react";
+import { Check, Briefcase, Mountain, Globe, Shield, HeartHandshake, Package, Clock, CreditCard, MapPin, Camera, Car } from "lucide-react";
 import SwissProgressBar from "@/components/SwissProgressBar";
 
 const Servicios = () => {
   const services = [
     {
       icon: <Mountain className="h-10 w-10" />,
-      title: "Tours Privados",
-      description: "Experiencias a medida con guías expertos para descubrir los tesoros más exclusivos de Suiza a tu ritmo.",
+      title: "Tour de Zúrich",
+      description: "Descubre la vibrante ciudad de Zúrich con nuestros recorridos guiados. Conoce la historia y la cultura de la ciudad de la mano de nuestros expertos guías.",
       features: [
-        "Recogida y transporte privado",
-        "Guía profesional en español",
-        "Itinerarios personalizados",
-        "Duración flexible"
+        "Recorrido por el casco antiguo",
+        "Visita a la fábrica de chocolate Lindt",
+        "Vistas panorámicas de la ciudad",
+        "Cascadas del Rin"
       ]
     },
     {
-      icon: <Briefcase className="h-10 w-10" />,
-      title: "Viajes Corporativos",
-      description: "Soluciones para empresas que buscan combinar negocios y experiencias únicas en un entorno inspirador.",
+      icon: <MapPin className="h-10 w-10" />,
+      title: "Tour de los Alpes Suizos",
+      description: "Explora la majestuosidad de los Alpes suizos y sumérgete en paisajes de ensueño. Te llevaremos a los lugares más emblemáticos de esta región.",
       features: [
-        "Organización de reuniones",
-        "Actividades de team building",
-        "Transporte ejecutivo",
-        "Alojamiento selecto"
+        "Visitas a Grindelwald y Lauterbrunnen",
+        "Experiencias en la naturaleza alpina",
+        "Recorridos panorámicos",
+        "Actividades de montaña"
       ]
     },
     {
       icon: <Globe className="h-10 w-10" />,
-      title: "Paquetes Turísticos",
-      description: "Tours diseñados para grupos, con las mejores combinaciones de destinos y actividades en Suiza.",
+      title: "Tour de Appenzell",
+      description: "Vive la auténtica Suiza rural en nuestro tour por Appenzell. Sumérgete en sus encantadores pueblos y descubre tradiciones centenarias.",
       features: [
-        "Tours para grupos reducidos",
-        "Visitas guiadas completas",
-        "Entradas incluidas",
-        "Comidas tradicionales"
+        "Degustación de quesos locales",
+        "Visita a fábricas de chocolate",
+        "Cervezas artesanales",
+        "Inmersión cultural suiza"
       ]
     },
     {
-      icon: <Shield className="h-10 w-10" />,
-      title: "Asistencia de Viaje",
-      description: "Apoyo completo durante tu estancia en Suiza, desde asesoramiento hasta solución de imprevistos.",
+      icon: <Camera className="h-10 w-10" />,
+      title: "Sesiones Fotográficas",
+      description: "Captura los momentos más especiales de tu viaje con nuestras sesiones fotográficas profesionales, tanto en Zúrich como durante nuestros tours.",
       features: [
-        "Asistencia 24/7",
-        "Soporte multilingüe",
-        "Gestión de imprevistos",
-        "Recomendaciones locales"
+        "Fotógrafos profesionales",
+        "Localizaciones icónicas",
+        "Edición profesional incluida",
+        "Entrega digital de alta calidad"
+      ]
+    },
+    {
+      icon: <Car className="h-10 w-10" />,
+      title: "Servicios de Traslados",
+      description: "Ofrecemos servicios de traslado cómodos y confiables con nuestra moderna flota de vehículos Mercedes Benz para una estancia perfecta.",
+      features: [
+        "Traslado al alojamiento",
+        "Traslado al aeropuerto",
+        "Traslado entre ciudades",
+        "Servicio puntual y confortable"
       ]
     },
     {
       icon: <HeartHandshake className="h-10 w-10" />,
-      title: "Experiencias Especiales",
-      description: "Momentos únicos e inolvidables diseñados para ocasiones especiales como aniversarios o pedidas de mano.",
+      title: "Tours Personalizados",
+      description: "Diseñamos experiencias a medida según tus preferencias y necesidades específicas para crear un viaje verdaderamente único en Suiza.",
       features: [
-        "Localizaciones exclusivas",
-        "Preparativos personalizados",
-        "Fotografía profesional",
-        "Detalles premium"
-      ]
-    },
-    {
-      icon: <Package className="h-10 w-10" />,
-      title: "Packs Temáticos",
-      description: "Programas especializados según tus intereses: gastronomía, aventura, historia, relojería y más.",
-      features: [
-        "Enfoque especializado",
-        "Expertos temáticos",
-        "Experiencias auténticas",
-        "Actividades exclusivas"
+        "Itinerarios personalizados",
+        "Atención multilingüe",
+        "Flexibilidad en duración y destinos",
+        "Experiencias exclusivas"
       ]
     }
   ];
@@ -83,7 +83,7 @@ const Servicios = () => {
         <title>Nuestros Servicios | Descubre Suiza</title>
         <meta 
           name="description" 
-          content="Conoce todos los servicios que ofrecemos en Descubre Suiza: tours privados, viajes corporativos, experiencias especiales y mucho más." 
+          content="Conoce todos los servicios que ofrecemos en Descubre Suiza: tours de Zúrich, Alpes Suizos, Appenzell, sesiones fotográficas, traslados y experiencias personalizadas." 
         />
       </Helmet>
       
@@ -100,7 +100,7 @@ const Servicios = () => {
             <div className="text-center mb-16">
               <h1 className="text-4xl font-bold text-red-600 mb-4">Nuestros Servicios</h1>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Descubre todos los servicios que ofrecemos para hacer de tu viaje a Suiza una experiencia inolvidable, desde tours privados hasta experiencias especiales.
+                En Descubre Suiza nos enorgullece ofrecer una amplia variedad de experiencias diseñadas para que tu visita a Suiza sea inolvidable. Con más de 15 años de experiencia, nos enfocamos en crear recuerdos únicos a través de tours personalizados y servicios de calidad.
               </p>
             </div>
             
@@ -137,7 +137,7 @@ const Servicios = () => {
               <div>
                 <h2 className="text-3xl font-bold mb-6">¿Por qué elegir nuestros servicios?</h2>
                 <p className="text-gray-600 mb-8">
-                  En Descubre Suiza nos esforzamos por ofrecer experiencias auténticas y memorables, adaptadas a tus preferencias y necesidades. Nuestro equipo de expertos locales te garantiza una atención personalizada y un conocimiento profundo de cada rincón de Suiza.
+                  En Descubre Suiza, nos enorgullece ofrecer más que simples tours; creamos experiencias memorables que conectan a nuestros clientes con la cultura, la naturaleza y la historia de Suiza. Con un 95% de satisfacción entre nuestros clientes, trabajamos día a día para superar las expectativas.
                 </p>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
