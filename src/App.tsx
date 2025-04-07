@@ -38,6 +38,7 @@ import MisReservas from "./pages/MisReservas";
 import Carrito from "./pages/Carrito";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import Flota from "./pages/Flota";
+import AlpesTour from "./pages/tours/Alpes"; // Importamos la nueva página del Tour de los Alpes
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -93,6 +94,9 @@ const AppRoutes = () => {
       {/* Ruta específica para Tour de Zurich - ahora solo mantenemos una ruta */}
       <Route path="/tours/zurich" element={<TourDetail />} /> 
       
+      {/* Nueva ruta específica para Tour de los Alpes Suizos */}
+      <Route path="/tours/alpes" element={<AlpesTour />} />
+      
       {/* Redireccionamiento de la ruta antigua a la nueva */}
       <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
       
@@ -130,7 +134,6 @@ const AppRoutes = () => {
       <Route path="/faq" element={<FAQ />} />
 
       {/* Rutas de submenu para tours con páginas placeholder */}
-      <Route path="/tours/alpes" element={<PlaceholderPage />} />
       <Route path="/tours/privados" element={<PlaceholderPage />} />
       <Route path="/tours/grupos" element={<PlaceholderPage />} />
       
