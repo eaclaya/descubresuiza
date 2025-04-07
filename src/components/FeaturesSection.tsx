@@ -2,6 +2,8 @@ import { useState } from "react";
 import { ShieldCheck, Clock, Users, MountainSnow, CameraIcon, Compass } from "lucide-react";
 import { motion } from "framer-motion";
 import ImageCarousel from "./ImageCarousel";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const FeaturesSection = () => {
   const features = [{
@@ -157,4 +159,5 @@ const FeaturesSection = () => {
       </div>
     </section>;
 };
+
 export default FeaturesSection;
