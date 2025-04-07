@@ -99,6 +99,9 @@ const AppRoutes = () => {
       
       {/* Redireccionamiento de la ruta antigua a la nueva */}
       <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
+      <Route path="/tour/zurich" element={<Navigate to="/tours/zurich" replace />} />
+      <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
+      <Route path="/tour/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
       
       {/* Rutas protegidas */}
       <Route path="/dashboard" element={

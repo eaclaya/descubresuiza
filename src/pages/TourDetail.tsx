@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { useParams, useLocation, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -78,6 +77,14 @@ const alpesPhotos = [
   "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
   "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
   "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg"
+];
+
+const appenzellPhotos = [
+  "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
+  "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
+  "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?q=80&w=1170",
+  "https://images.unsplash.com/photo-1526108761990-ac17a0418da9?q=80&w=1173",
+  "https://images.unsplash.com/photo-1595152452853-7d5c13d64a8d?q=80&w=1160"
 ];
 
 const zurichDetails = {
@@ -304,6 +311,119 @@ const alpesDetails = {
   }]
 };
 
+const appenzellDetails = {
+  id: "appenzell",
+  title: "Tour de Appenzell",
+  price: 180,
+  duration: "1 día completo (8 horas)",
+  rating: 4.7,
+  reviewsCount: 16,
+  type: "grupal",
+  maxPeople: 7,
+  description: "Disfruta de un día completo de aventura, cultura y gastronomía en la auténtica región suiza de Appenzell, uno de los destinos más pintorescos de Suiza.",
+  detailedDescription: `
+    <div class="space-y-6">
+      <div>
+        <h3 class="text-xl font-bold mb-3">Descripción General</h3>
+        <p class="mb-4">¿Estás listo para una escapada inolvidable en la auténtica región suiza de Appenzell? Te invitamos a vivir un día completo de aventura, cultura y gastronomía en uno de los destinos más pintorescos de Suiza.</p>
+        
+        <p class="mb-4">Iniciaremos nuestro recorrido desde tu alojamiento en Zúrich, viajando cómodamente hacia el primer destino: Kronberg Schlitteln. Allí vivirás la emoción del tradicional tobogán alpino, con vistas panorámicas únicas que quedarán grabadas en tu memoria. (Durante épocas del año en que el tobogán esté cerrado, visitaremos las imponentes Cataratas del Rin).</p>
+        
+        <p class="mb-4">Continuaremos hacia el pueblo que da nombre a la región, Appenzell. Sus calles adoquinadas, arquitectura tradicional y encantadoras tiendas te enamorarán a primera vista. Disfruta de tiempo libre para pasear y explorar sus rincones más pintorescos.</p>
+        
+        <p class="mb-4">Más tarde, conoceremos la famosa fábrica cervecera artesanal Brauerei Locher AG, donde descubrirás el proceso de elaboración de sus deliciosas cervezas locales y tendrás la oportunidad de probar algunas de sus variedades. Seguidamente, disfrutaremos de un descanso en un acogedor restaurante local para saborear la auténtica gastronomía suiza, incluida su popular Fondue (comida no incluida en el precio).</p>
+        
+        <p>Para cerrar con broche de oro, visitaremos el Chocolarium – die Glücksfabrik von Munz und Minor. Adéntrate en el dulce universo del chocolate suizo, aprende sobre su fabricación y déjate tentar por las irresistibles muestras que este museo ofrece. (En días en que el museo del chocolate esté cerrado, visitaremos alternativamente el Museo del Queso.)</p>
+      </div>
+      
+      <div>
+        <h3 class="text-xl font-bold mb-3">Nuestro compromiso</h3>
+        <p>Nuestro equipo multilingüe (español, inglés y alemán) garantiza una experiencia personalizada y enriquecedora durante todo el recorrido. Nos caracterizamos por proporcionar una experiencia de viaje auténtica, cómoda y enriquecedora, sumergiéndote en la cultura suiza y compartiendo anécdotas y secretos locales que no encontrarás en las guías tradicionales.</p>
+      </div>
+    </div>
+  `,
+  features: ["Transporte cómodo desde Zúrich", "Tobogán alpino Kronberg (1 bajada incluida)", "Visita al pueblo de Appenzell", "Visita a Brauerei Locher AG con degustación", "Museo del Chocolate o Museo del Queso", "Guía multilingüe (español, inglés y alemán)", "Grupos reducidos (máx. 7 personas)", "Conexión WiFi a bordo", "Vehículo con aire acondicionado", "Recogida en hotel", "Entradas incluidas", "Agua mineral incluida", "Seguro de viaje"],
+  images: appenzellPhotos,
+  availableDates: [],
+  plans: [{
+    id: "appenzell-group",
+    name: "Tour de Appenzell (Grupo)",
+    regularPrice: 205,
+    discountPrice: 180,
+    description: "Tour en grupo reducido con guía experto, visitas a todos los puntos destacados y entradas incluidas. Máximo 7 personas.",
+    type: "grupal",
+    maxPeople: 7,
+    isPromoted: true
+  }, {
+    id: "appenzell-private",
+    name: "Tour de Appenzell (Privado)",
+    regularPrice: 850,
+    discountPrice: 750,
+    description: "Tour privado exclusivo para tu grupo con recorrido personalizable y atención completamente dedicada. Ideal para familias o grupos de amigos.",
+    type: "privado",
+    maxPeople: 7
+  }, {
+    id: "appenzell-photo",
+    name: "Tour de Appenzell con Sesión Fotográfica",
+    regularPrice: 1200,
+    discountPrice: 1050,
+    description: "Tour privado que incluye sesión fotográfica profesional para capturar tus momentos más especiales en Appenzell. 50 fotos editadas incluidas.",
+    type: "privado-foto",
+    maxPeople: 7
+  }],
+  itineraryStops: [{
+    id: "zurich-start",
+    title: "Zúrich - Inicio del recorrido",
+    duration: "45 minutos",
+    description: "Tras la recogida de todos los clientes en sus alojamientos en Zúrich, iniciamos nuestro viaje hacia la región de Appenzell.",
+    imageUrl: "/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png",
+    includesEntry: false
+  }, {
+    id: "kronberg-schlitteln",
+    title: "Kronberg Schlitteln",
+    duration: "1 hora",
+    description: "Disfruta de una emocionante bajada por el popular tobogán alpino con vistas panorámicas espectaculares o relájate paseando por el entorno natural. Durante épocas del año en que el tobogán esté cerrado, visitaremos las imponentes Cataratas del Rin como alternativa.",
+    imageUrl: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?q=80&w=1170",
+    rating: 4.8,
+    reviewCount: 2345,
+    includesEntry: true
+  }, {
+    id: "appenzell-village",
+    title: "Pueblo de Appenzell",
+    duration: "30 minutos",
+    description: "Pasea tranquilamente por este pintoresco pueblo alpino con calles coloridas y hermosas vistas a las montañas. Disfruta de sus edificios decorados con pinturas tradicionales y el encanto de sus plazas.",
+    imageUrl: "https://images.unsplash.com/photo-1526108761990-ac17a0418da9?q=80&w=1173",
+    rating: 4.9,
+    reviewCount: 3421,
+    includesEntry: false
+  }, {
+    id: "brauerei-locher",
+    title: "Brauerei Locher AG",
+    duration: "2 horas",
+    description: "Degusta las mejores cervezas artesanales locales y descubre los secretos de su producción. Disfruta también de tiempo para compras de productos típicos. Luego, tiempo para comer en restaurante local (comida no incluida en el precio).",
+    imageUrl: "https://images.unsplash.com/photo-1595152452853-7d5c13d64a8d?q=80&w=1160",
+    rating: 4.6,
+    reviewCount: 1876,
+    includesEntry: true
+  }, {
+    id: "chocolarium",
+    title: "Chocolarium – die Glücksfabrik von Munz und Minor",
+    duration: "1 hora",
+    description: "Explora la fábrica y museo del chocolate, disfrutando de una experiencia interactiva con muestras irresistibles incluidas. En días en que el museo del chocolate esté cerrado, visitaremos alternativamente el Museo del Queso.",
+    imageUrl: "/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png",
+    rating: 4.7,
+    reviewCount: 2145,
+    includesEntry: true
+  }, {
+    id: "zurich-return",
+    title: "Regreso a Zúrich",
+    duration: "1 hora",
+    description: "Retornaremos cómodamente a tu hotel en Zúrich después de un día lleno de descubrimientos y sensaciones auténticas.",
+    imageUrl: "/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",
+    includesEntry: false
+  }]
+};
+
 const tripAdvisorReviews = [{
   id: "1",
   user_name: "Danielpaula G",
@@ -380,10 +500,40 @@ const alpesReviews: Review[] = [{
   helpful_count: 0
 }];
 
+const appenzellReviews: Review[] = [{
+  id: "app1",
+  user_name: "MariaJose_84",
+  avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/26/9c/d9/b9/capture.jpg?w=100&h=100&s=1",
+  rating: 5,
+  comment: "¡Experiencia maravillosa! El tobogán de Kronberg fue muy divertido y la visita a la cervecería Locher fue lo mejor. Nuestro guía conocía perfectamente la región y nos contó muchas historias interesantes. El chocolate del Chocolarium estaba delicioso. Totalmente recomendable.",
+  date: "abril 2024",
+  tour_id: "appenzell",
+  helpful_count: 2
+}, {
+  id: "app2",
+  user_name: "Carlos_Madrid",
+  avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e2/0f/default-avatar-2020-16.jpg?w=100&h=100&s=1",
+  rating: 4,
+  comment: "Un tour muy completo para conocer esta región menos turística de Suiza. El pueblo de Appenzell es precioso con sus casas pintadas. La degustación de cerveza fue interesante aunque corta. El guía muy amable y profesional.",
+  date: "marzo 2024",
+  tour_id: "appenzell",
+  helpful_count: 1
+}, {
+  id: "app3",
+  user_name: "Viajera_Argentina",
+  avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/df/fd/default-avatar-2020-14.jpg?w=100&h=100&s=1",
+  rating: 5,
+  comment: "Nos encantó este tour, especialmente la visita al Chocolarium. Es una excelente alternativa para conocer otra faceta de Suiza fuera de los circuitos más masivos. El paisaje es precioso y las actividades muy variadas. La van muy cómoda y limpia.",
+  date: "febrero 2024",
+  tour_id: "appenzell",
+  helpful_count: 0
+}];
+
 const toursMap = {
   "zurich": zurichDetails,
   "485042ff-9395-45ba-bae3-8f0926312733": zurichDetails,
-  "alpes": alpesDetails
+  "alpes": alpesDetails,
+  "appenzell": appenzellDetails
 };
 
 interface TourDetailProps {
@@ -422,6 +572,14 @@ const TourDetail: React.FC<TourDetailProps> = ({ tourId }) => {
         console.log("Usando datos hardcodeados para Tour de los Alpes");
         setTour(alpesDetails);
         setReviews(alpesReviews);
+        setLoading(false);
+        return;
+      }
+      
+      if (location.pathname === '/tours/appenzell') {
+        console.log("Usando datos hardcodeados para Tour de Appenzell");
+        setTour(appenzellDetails);
+        setReviews(appenzellReviews);
         setLoading(false);
         return;
       }
@@ -574,7 +732,7 @@ const TourDetail: React.FC<TourDetailProps> = ({ tourId }) => {
       <Header />
       
       <main className="flex-grow pt-16 py-[20px]">
-        <div className="container mx-auto px-4 py-1">
+        <div className="container mx-auto px-4 py-4">
           <nav className="flex text-sm">
             <Link to="/" className="text-gray-500 hover:text-red-600">Inicio</Link>
             <span className="mx-2 text-gray-400">/</span>
