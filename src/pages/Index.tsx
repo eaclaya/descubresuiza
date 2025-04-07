@@ -1,4 +1,5 @@
 
+import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import FeaturesSection from "@/components/FeaturesSection";
@@ -7,18 +8,26 @@ import PricingSection from "@/components/PricingSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
+import FleetSection from "@/components/FleetSection";
+import SwissProgressBar from "@/components/SwissProgressBar";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
-      <Header />
-      <HeroSection />
-      <FeaturesSection />
-      <SpecsSection />
-      <PricingSection />
-      <ReviewsSection />
-      <CTASection />
+    <div className="min-h-screen bg-white">
+      <Header isHomePage={true} forceWhite={true} />
+      <main>
+        <HeroSection />
+        <div id="features">
+          <FeaturesSection />
+        </div>
+        <FleetSection />
+        <SpecsSection />
+        <PricingSection />
+        <ReviewsSection />
+        <CTASection />
+      </main>
       <Footer />
+      <SwissProgressBar />
     </div>
   );
 };

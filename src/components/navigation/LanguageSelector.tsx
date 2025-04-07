@@ -8,6 +8,7 @@ interface LanguageSelectorProps {
   onLanguageChange: (lang: { code: string; name: string }) => void;
   isScrolled: boolean;
   isHomePage: boolean;
+  forceWhite?: boolean;
 }
 
 const LanguageSelector = ({ 
@@ -15,13 +16,20 @@ const LanguageSelector = ({
   languages, 
   onLanguageChange,
   isScrolled,
-  isHomePage
+  isHomePage,
+  forceWhite = false
 }: LanguageSelectorProps) => {
+  // Determinar si debemos usar el estilo "blanco" (texto oscuro)
+  const useWhiteStyle = forceWhite || (isHomePage && !isScrolled);
+  
   return (
     <div className="relative group">
       <button 
         type="button" 
-        className="flex items-center gap-1 transition-colors text-black hover:text-red-600"
+        className={cn(
+          "flex items-center gap-1 transition-colors", 
+          "text-black hover:text-red-600"
+        )}
         aria-expanded="false" 
         aria-haspopup="true"
       >
