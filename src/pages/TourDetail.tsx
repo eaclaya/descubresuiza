@@ -358,7 +358,9 @@ const defaultTour = {
 };
 
 const toursMap = {
-  "zurich": zurichDetails
+  "zurich": zurichDetails,
+  // Si hay un tour con ID "485042ff-9395-45ba-bae3-8f0926312733", mapearlo a zurich
+  "485042ff-9395-45ba-bae3-8f0926312733": zurichDetails
 };
 
 const TourDetail = () => {
@@ -373,22 +375,30 @@ const TourDetail = () => {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<TourPlan | null>(null);
 
+  // Agregamos console.logs para ayudar con la depuración
+  console.log("TourDetail renderizado con tourId:", tourId);
+
   // Cargar datos del tour desde Supabase y combinarlos con datos locales
   useEffect(() => {
     const fetchTourData = async () => {
       setLoading(true);
       
+      console.log("Iniciando fetchTourData, buscando tour con ID:", tourId);
+      
       // Si tenemos datos hardcoded para este tour, los usamos primero
       const hardcodedTour = tourId ? toursMap[tourId as keyof typeof toursMap] : undefined;
+      console.log("¿Encontró tour hardcoded?:", !!hardcodedTour);
       
       if (hardcodedTour) {
+        console.log("Usando tour hardcoded:", hardcodedTour.title);
         setTour(hardcodedTour);
-        setReviews(tripAdvisorReviews.filter(review => review.tour_id === tourId));
+        setReviews(tripAdvisorReviews.filter(review => review.tour_id === "zurich"));
       }
 
       try {
         // Intentamos cargar datos de Supabase
         if (tourId) {
+          console.log("Consultando Supabase para tour:", tourId);
           const { data, error } = await supabase
             .from('tours')
             .select('*')
@@ -396,8 +406,10 @@ const TourDetail = () => {
             .maybeSingle();
 
           if (error) {
-            console.error("Error fetching tour:", error);
+            console.error("Error fetchando tour desde Supabase:", error);
           } else if (data) {
+            console.log("Datos recibidos de Supabase:", data);
+            
             // Convertir available_dates de la base de datos a objetos Date
             const dates = data.available_dates 
               ? data.available_dates.map((dateStr: string) => new Date(dateStr))
@@ -406,15 +418,18 @@ const TourDetail = () => {
             setAvailableDates(dates);
             
             // Combinar datos de Supabase con datos hardcoded si existen
-            setTour(prev => ({
-              ...prev,
-              ...data,
-              images: prev.images && prev.images.length > 0 ? prev.images : [data.image_url],
-              availableDates: dates,
-              // Asegurar que el rating no sea nulo para evitar errores en toFixed
-              rating: data.rating || 0,
-              reviewsCount: data.reviews_count || 0
-            }));
+            setTour(prev => {
+              console.log("Actualizando tour con datos de Supabase, previo:", prev.title);
+              return {
+                ...prev,
+                ...data,
+                images: prev.images && prev.images.length > 0 ? prev.images : [data.image_url],
+                availableDates: dates,
+                // Asegurar que el rating no sea nulo para evitar errores en toFixed
+                rating: data.rating || 0,
+                reviewsCount: data.reviews_count || 0
+              };
+            });
             
             // Intentamos cargar reseñas desde Supabase
             const { data: reviewsData, error: reviewsError } = await supabase
@@ -423,8 +438,9 @@ const TourDetail = () => {
               .eq('tour_id', tourId);
               
             if (reviewsError) {
-              console.error("Error fetching reviews:", reviewsError);
+              console.error("Error fetchando reviews:", reviewsError);
             } else if (reviewsData && reviewsData.length > 0) {
+              console.log("Reviews de Supabase:", reviewsData.length);
               const formattedReviews = reviewsData.map((review: SupabaseReview) => ({
                 id: review.id,
                 user_name: review.user_name || "Usuario anónimo",
@@ -444,6 +460,7 @@ const TourDetail = () => {
             }
           } else if (!hardcodedTour) {
             // Si no hay datos ni en Supabase ni hardcoded, mostrar tour no encontrado
+            console.log("No se encontró el tour en Supabase ni hardcoded");
             setTour(defaultTour);
           }
         }
@@ -456,6 +473,13 @@ const TourDetail = () => {
 
     fetchTourData();
   }, [tourId]);
+
+  // Añadir log adicional después de que se establezca el tour
+  useEffect(() => {
+    console.log("Tour actualizado:", tour.title);
+    console.log("Imágenes del tour:", tour.images?.length || 0);
+    console.log("Planes disponibles:", tour.plans?.length || 0);
+  }, [tour]);
 
   const handleBooking = () => {
     if (!date) {
@@ -471,6 +495,7 @@ const TourDetail = () => {
   };
 
   const handleSelectPlan = (plan: TourPlan) => {
+    console.log("Plan seleccionado:", plan.name);
     setSelectedPlan(plan);
     window.scrollTo({ top: 0, behavior: "smooth" });
     setTimeout(() => setActiveTab("reservar"), 300);
