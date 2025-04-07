@@ -1,62 +1,49 @@
-
 import { Mountain, Camera, Train, Utensils, Snowflake, Building, Users, Map } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-
 const FeaturesSection = () => {
-  const features = [
-    {
-      icon: <Mountain className="w-10 h-10" />,
-      title: "Paisajes Alpinos",
-      description: "Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento.",
-      details: "Excursiones guiadas a más de 3.000 metros de altitud con equipo profesional y guías expertos."
-    },
-    {
-      icon: <Camera className="w-10 h-10" />,
-      title: "Lagos Cristalinos",
-      description: "Explora los lagos más hermosos de Europa, perfectos para fotografía, navegación y momentos de relajación absoluta.",
-      details: "Paseos en barco tradicional, kayak y actividades acuáticas en entornos naturales protegidos."
-    },
-    {
-      icon: <Train className="w-10 h-10" />,
-      title: "Trenes Panorámicos",
-      description: "Viaja en los famosos trenes suizos que recorren rutas espectaculares entre montañas, valles y cascadas.",
-      details: "Experiencias en el Glacier Express, Bernina Express y GoldenPass con ventanas panorámicas y servicio premium."
-    },
-    {
-      icon: <Utensils className="w-10 h-10" />,
-      title: "Gastronomía Local",
-      description: "Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza.",
-      details: "Degustaciones guiadas, clases de cocina y visitas a productores locales de queso y chocolate."
-    },
-    {
-      icon: <Snowflake className="w-10 h-10" />,
-      title: "Deportes de Invierno",
-      description: "Esquí, snowboard y trineos en algunas de las mejores estaciones de esquí del mundo con nieve garantizada.",
-      details: "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles."
-    },
-    {
-      icon: <Building className="w-10 h-10" />,
-      title: "Ciudades Históricas",
-      description: "Visita ciudades como Zúrich, Ginebra, Berna y Lucerna con su rica historia, arquitectura y cultura.",
-      details: "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos."
-    },
-    {
-      icon: <Users className="w-10 h-10" />,
-      title: "Cultura y Tradiciones",
-      description: "Descubre las fascinantes tradiciones suizas, desde la fabricación de relojes hasta festivales folclóricos.",
-      details: "Participación en celebraciones locales, demostraciones artesanales y eventos culturales auténticos."
-    },
-    {
-      icon: <Map className="w-10 h-10" />,
-      title: "Rutas de Senderismo",
-      description: "Más de 65.000 km de senderos señalizados a través de paisajes impresionantes para todos los niveles.",
-      details: "Rutas temáticas, excursiones guiadas y senderos alpinos con mapas detallados y aplicaciones de navegación."
-    }
-  ];
-
-  return (
-    <section id="features" className="py-20 bg-gray-50">
+  const features = [{
+    icon: <Mountain className="w-10 h-10" />,
+    title: "Paisajes Alpinos",
+    description: "Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento.",
+    details: "Excursiones guiadas a más de 3.000 metros de altitud con equipo profesional y guías expertos."
+  }, {
+    icon: <Camera className="w-10 h-10" />,
+    title: "Lagos Cristalinos",
+    description: "Explora los lagos más hermosos de Europa, perfectos para fotografía, navegación y momentos de relajación absoluta.",
+    details: "Paseos en barco tradicional, kayak y actividades acuáticas en entornos naturales protegidos."
+  }, {
+    icon: <Train className="w-10 h-10" />,
+    title: "Trenes Panorámicos",
+    description: "Viaja en los famosos trenes suizos que recorren rutas espectaculares entre montañas, valles y cascadas.",
+    details: "Experiencias en el Glacier Express, Bernina Express y GoldenPass con ventanas panorámicas y servicio premium."
+  }, {
+    icon: <Utensils className="w-10 h-10" />,
+    title: "Gastronomía Local",
+    description: "Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza.",
+    details: "Degustaciones guiadas, clases de cocina y visitas a productores locales de queso y chocolate."
+  }, {
+    icon: <Snowflake className="w-10 h-10" />,
+    title: "Deportes de Invierno",
+    description: "Esquí, snowboard y trineos en algunas de las mejores estaciones de esquí del mundo con nieve garantizada.",
+    details: "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles."
+  }, {
+    icon: <Building className="w-10 h-10" />,
+    title: "Ciudades Históricas",
+    description: "Visita ciudades como Zúrich, Ginebra, Berna y Lucerna con su rica historia, arquitectura y cultura.",
+    details: "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos."
+  }, {
+    icon: <Users className="w-10 h-10" />,
+    title: "Cultura y Tradiciones",
+    description: "Descubre las fascinantes tradiciones suizas, desde la fabricación de relojes hasta festivales folclóricos.",
+    details: "Participación en celebraciones locales, demostraciones artesanales y eventos culturales auténticos."
+  }, {
+    icon: <Map className="w-10 h-10" />,
+    title: "Rutas de Senderismo",
+    description: "Más de 65.000 km de senderos señalizados a través de paisajes impresionantes para todos los niveles.",
+    details: "Rutas temáticas, excursiones guiadas y senderos alpinos con mapas detallados y aplicaciones de navegación."
+  }];
+  return <section id="features" className="py-20 bg-gray-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
@@ -71,16 +58,14 @@ const FeaturesSection = () => {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.slice(0, 4).map((feature, index) => (
-            <div key={index} className="feature-card bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all">
+          {features.slice(0, 4).map((feature, index) => <div key={index} className="feature-card bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all">
               <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6 mx-auto text-red-600">
                 {feature.icon}
               </div>
               <h3 className="text-xl font-semibold mb-3 text-center">{feature.title}</h3>
               <p className="text-gray-600 text-center mb-4">{feature.description}</p>
               <p className="text-sm text-gray-500 text-center border-t border-gray-100 pt-4">{feature.details}</p>
-            </div>
-          ))}
+            </div>)}
         </div>
         
         <div className="mt-16 text-center">
@@ -153,39 +138,21 @@ const FeaturesSection = () => {
             
             <div className="grid grid-cols-2 gap-4">
               <div className="rounded-lg overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Paisaje suizo" 
-                  className="w-full h-full object-cover"
-                />
+                <img alt="Paisaje suizo" src="/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg" className="w-full h-full object-cover" />
               </div>
               <div className="rounded-lg overflow-hidden mt-6">
-                <img 
-                  src="https://images.unsplash.com/photo-1515586838455-45dc4b37d6c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Pueblo suizo" 
-                  className="w-full h-full object-cover"
-                />
+                <img alt="Pueblo suizo" src="/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg" className="w-full h-full object-cover" />
               </div>
               <div className="rounded-lg overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Montañas suizas" 
-                  className="w-full h-full object-cover"
-                />
+                <img alt="Montañas suizas" className="w-full h-full object-cover" src="/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg" />
               </div>
               <div className="rounded-lg overflow-hidden mt-6">
-                <img 
-                  src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Noche en Suiza" 
-                  className="w-full h-full object-cover"
-                />
+                <img alt="Noche en Suiza" className="w-full h-full object-cover" src="/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg" />
               </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default FeaturesSection;
