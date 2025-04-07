@@ -139,12 +139,12 @@ const Header = () => {
           scrolled 
             ? "bg-white shadow-md" 
             : isHomePage 
-              ? "bg-black/40 backdrop-blur-sm" // Aumentado el nivel de opacidad para mejor contraste
-              : "bg-white bg-opacity-95 backdrop-blur-sm" // Aumentado la opacidad para mejor contraste
+              ? "bg-white" // Cambiado de bg-black/40 a bg-white para fondo blanco en home
+              : "bg-white bg-opacity-95 backdrop-blur-sm"
         )}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20"> {/* Aumentado el height para dar más espacio */}
+          <div className="flex justify-between items-center h-20">
             <div className="flex-shrink-0">
               <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
                 <motion.div 
@@ -154,7 +154,7 @@ const Header = () => {
                   <ImageWithFallback 
                     src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
                     alt="Logo Descubre Suiza" 
-                    className="h-14 w-auto" // Aumentado el tamaño para mejor visibilidad
+                    className="h-14 w-auto"
                     fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png"
                   />
                 </motion.div>
@@ -168,10 +168,10 @@ const Header = () => {
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
-                  "p-2 rounded-full transition-colors hover:bg-gray-100/20", // Añadido padding y hover background
+                  "p-2 rounded-full transition-colors hover:bg-gray-100/20",
                   scrolled || !isHomePage
                     ? "text-gray-700 hover:text-red-600" 
-                    : "text-white hover:text-white"
+                    : "text-gray-700 hover:text-red-600" // Cambiado de text-white a text-gray-700
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
@@ -211,10 +211,10 @@ const Header = () => {
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
-                  "mr-4 p-2 rounded-full transition-colors hover:bg-gray-100/20", // Añadido padding y hover
+                  "mr-4 p-2 rounded-full transition-colors hover:bg-gray-100/20",
                   scrolled || !isHomePage
                     ? "text-gray-700 hover:text-red-600" 
-                    : "text-white hover:text-white"
+                    : "text-gray-700 hover:text-red-600" // Cambiado de text-white a text-gray-700
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
@@ -225,10 +225,10 @@ const Header = () => {
               <button 
                 type="button" 
                 className={cn(
-                  "p-2 rounded-full transition-colors hover:bg-gray-100/20", // Añadido padding y hover
+                  "p-2 rounded-full transition-colors hover:bg-gray-100/20",
                   scrolled || !isHomePage
                     ? "text-gray-700 hover:text-red-600" 
-                    : "text-white hover:text-white"
+                    : "text-gray-700 hover:text-red-600" // Cambiado de text-white a text-gray-700
                 )} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
@@ -274,7 +274,7 @@ const Header = () => {
       </header>
 
       {/* Espacio para que el contenido no quede debajo del header */}
-      <div className="h-20"></div> {/* Aumentado para mantener coherencia con el header más alto */}
+      <div className="h-20"></div>
     </>
   );
 };

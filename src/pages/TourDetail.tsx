@@ -426,8 +426,8 @@ const TourDetail = () => {
       
       <Header />
       
-      <main className="flex-grow pt-24 py-0">
-        <div className="container mx-auto px-4 py-4">
+      <main className="flex-grow pt-16">
+        <div className="container mx-auto px-4 py-1">
           <nav className="flex text-sm">
             <Link to="/" className="text-gray-500 hover:text-red-600">Inicio</Link>
             <span className="mx-2 text-gray-400">/</span>
@@ -437,7 +437,7 @@ const TourDetail = () => {
           </nav>
         </div>
         
-        <section className="container mx-auto px-4 py-6">
+        <section className="container mx-auto px-4 py-4">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{tour.title}</h1>
@@ -629,7 +629,24 @@ const TourDetail = () => {
                           </div>
                         </div>
                       ) : (
-                        <p className="text-gray-500 text-sm">Selecciona un plan en la pestaña de descripción para reservar tu tour.</p>
+                        <div>
+                          <p className="text-gray-500 text-sm mb-2">Escoge un plan para tu tour:</p>
+                          <div className="space-y-2">
+                            {tour.plans?.map((plan) => (
+                              <div 
+                                key={plan.id} 
+                                className="border border-gray-200 hover:border-red-300 p-3 rounded-md cursor-pointer transition-all"
+                                onClick={() => setSelectedPlan(plan)}
+                              >
+                                <div className="font-medium">{plan.name}</div>
+                                <div className="flex justify-between items-center">
+                                  <div className="text-sm text-gray-500">Hasta {plan.maxPeople} personas</div>
+                                  <div className="font-semibold text-red-600">CHF {plan.discountPrice}</div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
                       )}
                     </div>
                   </CardContent>
@@ -657,8 +674,9 @@ const TourDetail = () => {
                       <Button 
                         className="w-full" 
                         onClick={() => setActiveTab("descripcion")}
+                        disabled
                       >
-                        Ver planes y precios
+                        Selecciona un plan
                       </Button>
                     )}
                   </CardFooter>

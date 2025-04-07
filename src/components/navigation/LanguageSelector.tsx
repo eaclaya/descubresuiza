@@ -25,7 +25,7 @@ const LanguageSelector = ({
           "flex items-center gap-1 transition-colors",
           isScrolled || !isHomePage
             ? "text-gray-500 hover:text-red-600" 
-            : "text-black hover:text-white/80"
+            : "text-gray-500 hover:text-red-600" // Cambiado de text-black/text-white a text-gray-500
         )} 
         aria-expanded="false" 
         aria-haspopup="true"
