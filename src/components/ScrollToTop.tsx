@@ -14,8 +14,8 @@ const ScrollToTop = () => {
     });
     
     // Redirecciones específicas para ciertos tours
-    if (pathname === '/tour/485042ff-9395-45ba-bae3-8f0926312733') {
-      window.location.href = '/zurich';
+    if (pathname === '/zurich' || pathname === '/tour/485042ff-9395-45ba-bae3-8f0926312733') {
+      window.location.href = '/tours/zurich';
     }
   }, [pathname]);
 

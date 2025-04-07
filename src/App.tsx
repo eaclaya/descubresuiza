@@ -90,9 +90,11 @@ const AppRoutes = () => {
       <Route path="/carrito" element={<Carrito />} />
       <Route path="/flota" element={<Flota />} />
       
-      {/* Ruta específica para Tour de Zurich */}
-      <Route path="/zurich" element={<TourDetail />} />
-      <Route path="/tours/zurich" element={<Navigate to="/zurich" replace />} /> 
+      {/* Ruta específica para Tour de Zurich - ahora solo mantenemos una ruta */}
+      <Route path="/tours/zurich" element={<TourDetail />} /> 
+      
+      {/* Redireccionamiento de la ruta antigua a la nueva */}
+      <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
       
       {/* Rutas protegidas */}
       <Route path="/dashboard" element={

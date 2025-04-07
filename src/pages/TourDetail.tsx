@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
@@ -253,12 +253,10 @@ const toursMap = {
   // Mapear el ID específico del tour de Zürich para que se muestre correctamente
   "485042ff-9395-45ba-bae3-8f0926312733": zurichDetails
 };
+
 const TourDetail = () => {
-  const {
-    tourId
-  } = useParams<{
-    tourId: string;
-  }>();
+  const { tourId } = useParams<{ tourId: string }>();
+  const location = useLocation();
   const [tour, setTour] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [date, setDate] = useState<Date | undefined>();
@@ -271,12 +269,22 @@ const TourDetail = () => {
 
   // Agregamos console.logs para ayudar con la depuración
   console.log("TourDetail renderizado con tourId:", tourId);
+  console.log("Current path:", location.pathname);
 
   // Cargar datos del tour desde Supabase y combinarlos con datos locales
   useEffect(() => {
     const fetchTourData = async () => {
       setLoading(true);
       console.log("Iniciando fetchTourData, buscando tour con ID:", tourId);
+      
+      // Si estamos en la ruta específica de Zürich
+      if (location.pathname === '/tours/zurich') {
+        console.log("Usando datos hardcodeados para Tour de Zürich");
+        setTour(zurichDetails);
+        setReviews(tripAdvisorReviews.filter(review => review.tour_id === "zurich"));
+        setLoading(false);
+        return;
+      }
 
       // Si tenemos datos hardcoded para este tour, los usamos primero
       const hardcodedTour = tourId ? toursMap[tourId as keyof typeof toursMap] : undefined;
@@ -286,14 +294,13 @@ const TourDetail = () => {
         setTour(hardcodedTour);
         setReviews(tripAdvisorReviews.filter(review => review.tour_id === "zurich"));
       }
+      
       try {
         // Intentamos cargar datos de Supabase
         if (tourId) {
           console.log("Consultando Supabase para tour:", tourId);
-          const {
-            data,
-            error
-          } = await supabase.from('tours').select('*').eq('id', tourId).maybeSingle();
+          const { data, error } = await supabase.from('tours').select('*').eq('id', tourId).maybeSingle();
+          
           if (error) {
             console.error("Error fetchando tour desde Supabase:", error);
           } else if (data) {
@@ -318,10 +325,7 @@ const TourDetail = () => {
             });
 
             // Intentamos cargar reseñas desde Supabase
-            const {
-              data: reviewsData,
-              error: reviewsError
-            } = await supabase.from('reviews').select('*').eq('tour_id', tourId);
+            const { data: reviewsData, error: reviewsError } = await supabase.from('reviews').select('*').eq('tour_id', tourId);
             if (reviewsError) {
               console.error("Error fetchando reviews:", reviewsError);
             } else if (reviewsData && reviewsData.length > 0) {
@@ -373,7 +377,7 @@ const TourDetail = () => {
       }
     };
     fetchTourData();
-  }, [tourId]);
+  }, [tourId, location.pathname]);
 
   // Añadir log adicional después de que se establezca el tour
   useEffect(() => {
@@ -383,6 +387,7 @@ const TourDetail = () => {
       console.log("Planes disponibles:", tour.plans?.length || 0);
     }
   }, [tour]);
+
   const handleBooking = () => {
     if (!date) {
       toast({
@@ -394,6 +399,7 @@ const TourDetail = () => {
     }
     setIsBookingOpen(true);
   };
+
   const handleSelectPlan = (plan: TourPlan) => {
     console.log("Plan seleccionado:", plan.name);
     setSelectedPlan(plan);
@@ -403,10 +409,12 @@ const TourDetail = () => {
     });
     setTimeout(() => setActiveTab("reservar"), 300);
   };
+
   const isDateAvailable = (date: Date) => {
     if (!tour?.availableDates || tour.availableDates.length === 0) return true;
     return tour.availableDates.some((availableDate: Date) => availableDate.getFullYear() === date.getFullYear() && availableDate.getMonth() === date.getMonth() && availableDate.getDate() === date.getDate());
   };
+
   const handleVoteHelpful = (reviewId: string) => {
     setReviews(prevReviews => prevReviews.map(review => review.id === reviewId ? {
       ...review,
@@ -418,22 +426,28 @@ const TourDetail = () => {
       duration: 3000
     });
   };
+
   const renderStarRating = (rating: number) => {
     return <div className="flex items-center">
         {[...Array(5)].map((_, i) => <Star key={i} className={`h-4 w-4 ${i < Math.floor(rating) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} />)}
       </div>;
   };
+
   if (loading) {
-    return <div className="min-h-screen flex flex-col">
+    return (
+      <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-grow flex items-center justify-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
         </main>
         <Footer />
-      </div>;
+      </div>
+    );
   }
+
   if (!tour) {
-    return <div className="min-h-screen flex flex-col">
+    return (
+      <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-grow flex items-center justify-center">
           <div className="text-center p-8">
@@ -445,13 +459,16 @@ const TourDetail = () => {
           </div>
         </main>
         <Footer />
-      </div>;
+      </div>
+    );
   }
 
   // Asegurarse de que rating y reviewsCount nunca sean nulos
   const displayRating = tour.rating || 0;
   const displayReviewsCount = tour.reviewsCount || 0;
-  return <div className="min-h-screen flex flex-col">
+
+  return (
+    <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>{tour.title} | Descubre Suiza</title>
         <meta name="description" content={tour.description} />
@@ -730,6 +747,8 @@ const TourDetail = () => {
       </main>
       
       <Footer />
-    </div>;
+    </div>
+  );
 };
+
 export default TourDetail;
