@@ -1,5 +1,6 @@
 
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import TourDetail from "./TourDetail";
 
@@ -13,14 +14,14 @@ const TourAppenzellDetail = () => {
   return (
     <>
       <Helmet>
-        <title>Tour de Appenzell | Descubre Suiza</title>
+        <title>Tour de Appenzell Suiza | Descubre Suiza</title>
         <meta 
           name="description" 
-          content="Disfruta de un día completo de aventura, cultura y gastronomía en la auténtica región suiza de Appenzell. Tour privado con guía local." 
+          content="Disfruta de un día completo de aventura, cultura y gastronomía en la auténtica región suiza de Appenzell. Visita Kronberg Schlitteln, Brauerei Locher y el Chocolarium." 
         />
         <meta 
           name="keywords" 
-          content="tour appenzell, excursión appenzell, suiza rural, cervecería locher, chocolarium, kronberg" 
+          content="appenzell suiza, kronberg schlitteln, brauerei locher, chocolarium, tour appenzell, cerveza suiza, chocolate suizo" 
         />
       </Helmet>
       

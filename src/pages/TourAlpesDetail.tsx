@@ -1,5 +1,6 @@
 
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import TourDetail from "./TourDetail";
 
@@ -13,14 +14,14 @@ const TourAlpesDetail = () => {
   return (
     <>
       <Helmet>
-        <title>Tour por los Alpes Suizos | Descubre Suiza</title>
+        <title>Tour de los Alpes Suizos | Descubre Suiza</title>
         <meta 
           name="description" 
-          content="Embárcate en una aventura inolvidable a través de los impresionantes paisajes alpinos de Suiza con nuestro exclusivo tour por los Alpes." 
+          content="Disfruta de un recorrido por paisajes impresionantes y descubre los rincones más emblemáticos de los Alpes Suizos con nuestros guías expertos." 
         />
         <meta 
           name="keywords" 
-          content="tour alpes suizos, excursión montañas suiza, visitar alpes suizos, interlaken, grindelwald, lauterbrunnen" 
+          content="alpes suizos, tour alpes suizos, grindelwald, lauterbrunnen, lago lungern, cataratas giessbach" 
         />
       </Helmet>
       
