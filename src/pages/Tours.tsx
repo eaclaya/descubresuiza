@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -60,6 +61,11 @@ const Tours = () => {
       group: { regular: 250, discount: 220 },
       private: { regular: 1100, discount: 950 },
       photoSession: { regular: 1400, discount: 1250 }
+    },
+    "appenzell": {
+      group: { regular: 205, discount: 180 },
+      private: { regular: 850, discount: 750 },
+      photoSession: { regular: 1200, discount: 1050 }
     }
   };
 
@@ -78,15 +84,17 @@ const Tours = () => {
         
         let zurichExists = false;
         let alpesExists = false;
+        let appenzellExists = false;
         let tours = [];
         
         if (data && data.length > 0) {
           zurichExists = data.some(tour => tour.title === "Tour de Zúrich" || tour.id === "zurich");
           alpesExists = data.some(tour => tour.title === "Tour de los Alpes Suizos" || tour.id === "alpes");
+          appenzellExists = data.some(tour => tour.title === "Tour de Appenzell" || tour.id === "appenzell");
           tours = data;
         }
         
-        if (!zurichExists || !alpesExists) {
+        if (!zurichExists || !alpesExists || !appenzellExists) {
           const defaultTours = [
             {
               id: "zurich",
@@ -166,12 +174,32 @@ const Tours = () => {
               max_people: 7,
               rating: 4.8,
               reviewsCount: 22
+            },
+            {
+              id: "appenzell",
+              title: "Tour de Appenzell",
+              description: "Disfruta de un día completo de aventura, cultura y gastronomía en la auténtica región suiza de Appenzell, uno de los destinos más pintorescos de Suiza.",
+              price: 180,
+              regularPrice: 205,
+              duration: "1 día",
+              features: [
+                "Tobogán alpino Kronberg Schlitteln", 
+                "Pueblo de Appenzell", 
+                "Cervecería Brauerei Locher",
+                "Museo del Chocolate Chocolarium"
+              ],
+              image_url: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?q=80&w=1170",
+              type: "grupal",
+              max_people: 7,
+              rating: 4.7,
+              reviewsCount: 16
             }
           ];
           
           const toursToAdd = defaultTours.filter(defaultTour => {
             if (defaultTour.id === "zurich" && zurichExists) return false;
             if (defaultTour.id === "alpes" && alpesExists) return false;
+            if (defaultTour.id === "appenzell" && appenzellExists) return false;
             return true;
           });
           
@@ -218,6 +246,25 @@ const Tours = () => {
             max_people: 7,
             rating: 4.8,
             reviewsCount: 22
+          },
+          {
+            id: "appenzell",
+            title: "Tour de Appenzell",
+            description: "Disfruta de un día completo de aventura, cultura y gastronomía en la auténtica región suiza de Appenzell, uno de los destinos más pintorescos de Suiza.",
+            price: 180,
+            regularPrice: 205,
+            duration: "1 día",
+            features: [
+              "Tobogán alpino Kronberg Schlitteln", 
+              "Pueblo de Appenzell", 
+              "Cervecería Brauerei Locher",
+              "Museo del Chocolate Chocolarium"
+            ],
+            image_url: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?q=80&w=1170",
+            type: "grupal",
+            max_people: 7,
+            rating: 4.7,
+            reviewsCount: 16
           }
         ]);
       } finally {
