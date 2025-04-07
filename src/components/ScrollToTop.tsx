@@ -3,12 +3,9 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    // Si hay un hash en la URL (enlace de anclaje), no hacemos nada
-    if (hash) return;
-    
     // Desplazar la vista hacia arriba cuando cambia la ruta
     window.scrollTo({
       top: 0,
@@ -23,7 +20,7 @@ const ScrollToTop = () => {
     };
     
     handleSpecificRoutes();
-  }, [pathname, hash]);
+  }, [pathname]);
 
   return null;
 };

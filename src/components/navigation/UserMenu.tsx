@@ -96,6 +96,8 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
           className="relative" 
           onMouseEnter={handleOpenMenu}
           onMouseLeave={handleCloseMenu}
+          onFocus={handleOpenMenu}
+          onBlur={handleCloseMenu}
         >
           <TooltipProvider>
             <Tooltip>
@@ -109,10 +111,10 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
                       ? "text-gray-700 hover:text-red-600" 
                       : "text-black hover:text-white/80"
                   )}
+                  onClick={handleDashboardClick}
                   aria-label="Mi cuenta"
                   aria-expanded={dropdownOpen}
                   aria-haspopup="menu"
-                  onClick={handleOpenMenu}
                 >
                   <User className="h-5 w-5" />
                 </Button>
