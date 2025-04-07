@@ -23,7 +23,6 @@ import TourImages from "@/components/tours/TourImages";
 import TourPricing, { TourPlan } from "@/components/tours/TourPricing";
 import TourItinerary, { ItineraryStop } from "@/components/tours/TourItinerary";
 import AddToCartButton from "@/components/tours/AddToCartButton";
-
 interface SupabaseTour {
   id: string;
   title: string;
@@ -41,7 +40,6 @@ interface SupabaseTour {
   created_at: string;
   updated_at: string;
 }
-
 interface Review {
   id: string;
   user_name: string;
@@ -53,7 +51,6 @@ interface Review {
   helpful_count?: number;
   images?: string[];
 }
-
 interface SupabaseReview {
   id: string;
   tour_id: string;
@@ -67,15 +64,7 @@ interface SupabaseReview {
   helpful_count?: number;
   images?: string[];
 }
-
-const zurichPhotos = ["/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png",
-"/lovable-uploads/a3fbecb4-68d2-44cd-9dab-9e0ae44f0d72.png",
-"/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",
-"/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png",
-"/lovable-uploads/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png",
-"/lovable-uploads/64588727-f15f-4ad0-815d-ab6371eb72b0.png",
-"/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png"];
-
+const zurichPhotos = ["/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png", "/lovable-uploads/a3fbecb4-68d2-44cd-9dab-9e0ae44f0d72.png", "/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png", "/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png", "/lovable-uploads/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png", "/lovable-uploads/64588727-f15f-4ad0-815d-ab6371eb72b0.png", "/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png"];
 const zurichDetails = {
   id: "zurich",
   title: "Tour de Zúrich, Fábrica de Chocolate Lindt y Cataratas del Rin",
@@ -185,7 +174,6 @@ const zurichDetails = {
     includesEntry: false
   }]
 };
-
 const tripAdvisorReviews: Review[] = [{
   id: "1",
   user_name: "Danielpaula G",
@@ -232,14 +220,16 @@ const tripAdvisorReviews: Review[] = [{
   tour_id: "zurich",
   helpful_count: 0
 }];
-
 const toursMap = {
   "zurich": zurichDetails,
   "485042ff-9395-45ba-bae3-8f0926312733": zurichDetails
 };
-
 const TourDetail = () => {
-  const { tourId } = useParams<{ tourId: string }>();
+  const {
+    tourId
+  } = useParams<{
+    tourId: string;
+  }>();
   const location = useLocation();
   const [tour, setTour] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -250,15 +240,12 @@ const TourDetail = () => {
   const [activeTab, setActiveTab] = useState("descripcion");
   const [reviews, setReviews] = useState<Review[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<TourPlan | null>(null);
-
   console.log("TourDetail renderizado con tourId:", tourId);
   console.log("Current path:", location.pathname);
-
   useEffect(() => {
     const fetchTourData = async () => {
       setLoading(true);
       console.log("Iniciando fetchTourData, buscando tour con ID:", tourId);
-      
       if (location.pathname === '/tours/zurich') {
         console.log("Usando datos hardcodeados para Tour de Zürich");
         setTour(zurichDetails);
@@ -266,7 +253,6 @@ const TourDetail = () => {
         setLoading(false);
         return;
       }
-
       const hardcodedTour = tourId ? toursMap[tourId as keyof typeof toursMap] : undefined;
       console.log("¿Encontró tour hardcoded?:", !!hardcodedTour);
       if (hardcodedTour) {
@@ -274,20 +260,19 @@ const TourDetail = () => {
         setTour(hardcodedTour);
         setReviews(tripAdvisorReviews.filter(review => review.tour_id === "zurich"));
       }
-      
       try {
         if (tourId) {
           console.log("Consultando Supabase para tour:", tourId);
-          const { data, error } = await supabase.from('tours').select('*').eq('id', tourId).maybeSingle();
-          
+          const {
+            data,
+            error
+          } = await supabase.from('tours').select('*').eq('id', tourId).maybeSingle();
           if (error) {
             console.error("Error fetchando tour desde Supabase:", error);
           } else if (data) {
             console.log("Datos recibidos de Supabase:", data);
-
             const dates = data.available_dates ? data.available_dates.map((dateStr: string) => new Date(dateStr)) : [];
             setAvailableDates(dates);
-
             setTour(prev => {
               console.log("Actualizando tour con datos de Supabase, previo:", prev?.title);
               return {
@@ -299,8 +284,10 @@ const TourDetail = () => {
                 reviewsCount: data.reviews_count || 0
               };
             });
-
-            const { data: reviewsData, error: reviewsError } = await supabase.from('reviews').select('*').eq('tour_id', tourId);
+            const {
+              data: reviewsData,
+              error: reviewsError
+            } = await supabase.from('reviews').select('*').eq('tour_id', tourId);
             if (reviewsError) {
               console.error("Error fetchando reviews:", reviewsError);
             } else if (reviewsData && reviewsData.length > 0) {
@@ -319,7 +306,6 @@ const TourDetail = () => {
                 helpful_count: review.helpful_count || 0,
                 images: review.images || []
               }));
-
               if (!hardcodedTour) {
                 setReviews(formattedReviews);
               }
@@ -351,7 +337,6 @@ const TourDetail = () => {
     };
     fetchTourData();
   }, [tourId, location.pathname]);
-
   useEffect(() => {
     if (tour) {
       console.log("Tour actualizado:", tour.title);
@@ -359,7 +344,6 @@ const TourDetail = () => {
       console.log("Planes disponibles:", tour.plans?.length || 0);
     }
   }, [tour]);
-
   const handleVoteHelpful = (reviewId: string) => {
     setReviews(prevReviews => prevReviews.map(review => review.id === reviewId ? {
       ...review,
@@ -371,28 +355,22 @@ const TourDetail = () => {
       duration: 3000
     });
   };
-
   const renderStarRating = (rating: number) => {
     return <div className="flex items-center">
         {[...Array(5)].map((_, i) => <Star key={i} className={`h-4 w-4 ${i < Math.floor(rating) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} />)}
       </div>;
   };
-
   if (loading) {
-    return (
-      <div className="min-h-screen flex flex-col">
+    return <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-grow flex items-center justify-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
         </main>
         <Footer />
-      </div>
-    );
+      </div>;
   }
-
   if (!tour) {
-    return (
-      <div className="min-h-screen flex flex-col">
+    return <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-grow flex items-center justify-center">
           <div className="text-center p-8">
@@ -404,15 +382,11 @@ const TourDetail = () => {
           </div>
         </main>
         <Footer />
-      </div>
-    );
+      </div>;
   }
-
   const displayRating = tour.rating || 0;
   const displayReviewsCount = tour.reviewsCount || 0;
-
-  return (
-    <div className="min-h-screen flex flex-col">
+  return <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>{tour.title} | Descubre Suiza</title>
         <meta name="description" content={tour.description} />
@@ -426,7 +400,7 @@ const TourDetail = () => {
       
       <Header />
       
-      <main className="flex-grow pt-16">
+      <main className="flex-grow pt-16 py-[20px]">
         <div className="container mx-auto px-4 py-1">
           <nav className="flex text-sm">
             <Link to="/" className="text-gray-500 hover:text-red-600">Inicio</Link>
@@ -529,20 +503,16 @@ const TourDetail = () => {
                     </div>
                   </div>
                   
-                  <TourPricing 
-                    plans={tour.plans || [{
-                      id: "zurich-group",
-                      name: "Tour de Zúrich (Grupo)",
-                      regularPrice: 195,
-                      discountPrice: 170,
-                      description: "Tour en grupo reducido con guía experto, visitas a todos los puntos destacados y entradas incluidas.",
-                      type: "grupal",
-                      maxPeople: 7,
-                      isPromoted: true
-                    }]} 
-                    tourId={tour.id} 
-                    tourTitle={tour.title}
-                  />
+                  <TourPricing plans={tour.plans || [{
+                  id: "zurich-group",
+                  name: "Tour de Zúrich (Grupo)",
+                  regularPrice: 195,
+                  discountPrice: 170,
+                  description: "Tour en grupo reducido con guía experto, visitas a todos los puntos destacados y entradas incluidas.",
+                  type: "grupal",
+                  maxPeople: 7,
+                  isPromoted: true
+                }]} tourId={tour.id} tourTitle={tour.title} />
                 </TabsContent>
                 
                 <TabsContent value="itinerario" className="mt-0">
@@ -611,49 +581,33 @@ const TourDetail = () => {
                     <h2 className="text-xl font-bold mb-4">Reserva este tour</h2>
                     
                     <div className="space-y-4 mb-6">
-                      {selectedPlan ? (
-                        <div className="bg-gray-50 p-4 rounded-lg">
+                      {selectedPlan ? <div className="bg-gray-50 p-4 rounded-lg">
                           <div className="flex justify-between items-center">
                             <div>
                               <h3 className="font-medium">{selectedPlan.name}</h3>
                               <p className="text-sm text-gray-500">CHF {selectedPlan.discountPrice.toFixed(2)} por persona</p>
                             </div>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => setSelectedPlan(null)}
-                              className="text-xs"
-                            >
+                            <Button variant="ghost" size="sm" onClick={() => setSelectedPlan(null)} className="text-xs">
                               Cambiar
                             </Button>
                           </div>
-                        </div>
-                      ) : (
-                        <div>
+                        </div> : <div>
                           <p className="text-gray-500 text-sm mb-2">Escoge un plan para tu tour:</p>
                           <div className="space-y-2">
-                            {tour.plans?.map((plan) => (
-                              <div 
-                                key={plan.id} 
-                                className="border border-gray-200 hover:border-red-300 p-3 rounded-md cursor-pointer transition-all"
-                                onClick={() => setSelectedPlan(plan)}
-                              >
+                            {tour.plans?.map(plan => <div key={plan.id} className="border border-gray-200 hover:border-red-300 p-3 rounded-md cursor-pointer transition-all" onClick={() => setSelectedPlan(plan)}>
                                 <div className="font-medium">{plan.name}</div>
                                 <div className="flex justify-between items-center">
                                   <div className="text-sm text-gray-500">Hasta {plan.maxPeople} personas</div>
                                   <div className="font-semibold text-red-600">CHF {plan.discountPrice}</div>
                                 </div>
-                              </div>
-                            ))}
+                              </div>)}
                           </div>
-                        </div>
-                      )}
+                        </div>}
                     </div>
                   </CardContent>
                   
                   <CardFooter className="flex-col gap-4">
-                    {selectedPlan && (
-                      <>
+                    {selectedPlan && <>
                         <div className="flex justify-between items-center w-full">
                           <span className="text-gray-500">Total</span>
                           <div className="text-right">
@@ -662,23 +616,12 @@ const TourDetail = () => {
                           </div>
                         </div>
                         
-                        <AddToCartButton 
-                          tourId={tour.id}
-                          tourTitle={tour.title}
-                          plan={selectedPlan}
-                        />
-                      </>
-                    )}
+                        <AddToCartButton tourId={tour.id} tourTitle={tour.title} plan={selectedPlan} />
+                      </>}
                     
-                    {!selectedPlan && (
-                      <Button 
-                        className="w-full" 
-                        onClick={() => setActiveTab("descripcion")}
-                        disabled
-                      >
+                    {!selectedPlan && <Button className="w-full" onClick={() => setActiveTab("descripcion")} disabled>
                         Selecciona un plan
-                      </Button>
-                    )}
+                      </Button>}
                   </CardFooter>
                 </Card>
               </div>
@@ -688,8 +631,6 @@ const TourDetail = () => {
       </main>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default TourDetail;
