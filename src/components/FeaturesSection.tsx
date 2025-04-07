@@ -1,34 +1,36 @@
-import { Mountain, Camera, Train, Utensils, Snowflake, Building, Users, Map } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { ShieldCheck, Clock, Users, MountainSnow, CameraIcon, Compass } from "lucide-react";
+import { motion } from "framer-motion";
+import ImageCarousel from "./ImageCarousel";
+
 const FeaturesSection = () => {
   const features = [{
-    icon: <Mountain className="w-10 h-10" />,
+    icon: <MountainSnow className="w-10 h-10" />,
     title: "Paisajes Alpinos",
     description: "Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento.",
     details: "Excursiones guiadas a más de 3.000 metros de altitud con equipo profesional y guías expertos."
   }, {
-    icon: <Camera className="w-10 h-10" />,
+    icon: <CameraIcon className="w-10 h-10" />,
     title: "Lagos Cristalinos",
     description: "Explora los lagos más hermosos de Europa, perfectos para fotografía, navegación y momentos de relajación absoluta.",
     details: "Paseos en barco tradicional, kayak y actividades acuáticas en entornos naturales protegidos."
   }, {
-    icon: <Train className="w-10 h-10" />,
+    icon: <Compass className="w-10 h-10" />,
     title: "Trenes Panorámicos",
     description: "Viaja en los famosos trenes suizos que recorren rutas espectaculares entre montañas, valles y cascadas.",
     details: "Experiencias en el Glacier Express, Bernina Express y GoldenPass con ventanas panorámicas y servicio premium."
   }, {
-    icon: <Utensils className="w-10 h-10" />,
+    icon: <Users className="w-10 h-10" />,
     title: "Gastronomía Local",
     description: "Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza.",
     details: "Degustaciones guiadas, clases de cocina y visitas a productores locales de queso y chocolate."
   }, {
-    icon: <Snowflake className="w-10 h-10" />,
+    icon: <ShieldCheck className="w-10 h-10" />,
     title: "Deportes de Invierno",
     description: "Esquí, snowboard y trineos en algunas de las mejores estaciones de esquí del mundo con nieve garantizada.",
     details: "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles."
   }, {
-    icon: <Building className="w-10 h-10" />,
+    icon: <Clock className="w-10 h-10" />,
     title: "Ciudades Históricas",
     description: "Visita ciudades como Zúrich, Ginebra, Berna y Lucerna con su rica historia, arquitectura y cultura.",
     details: "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos."
@@ -38,7 +40,7 @@ const FeaturesSection = () => {
     description: "Descubre las fascinantes tradiciones suizas, desde la fabricación de relojes hasta festivales folclóricos.",
     details: "Participación en celebraciones locales, demostraciones artesanales y eventos culturales auténticos."
   }, {
-    icon: <Map className="w-10 h-10" />,
+    icon: <ImageCarousel className="w-10 h-10" />,
     title: "Rutas de Senderismo",
     description: "Más de 65.000 km de senderos señalizados a través de paisajes impresionantes para todos los niveles.",
     details: "Rutas temáticas, excursiones guiadas y senderos alpinos con mapas detallados y aplicaciones de navegación."
