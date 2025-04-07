@@ -88,8 +88,12 @@ const Tours = () => {
               price: 170,
               regularPrice: 195,
               duration: "1 día",
-              features: ["Visita a las Cascadas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt"],
-              image_url: "/lovable-uploads/9014f779-bd66-4f5a-b681-3b5351876e41.png",
+              features: [
+                "Visita a las Cascadas del Rin", 
+                "Recorrido a pie por Zúrich", 
+                "Visita a la Fábrica de Chocolate Lindt"
+              ],
+              image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
               type: "grupal",
               max_people: 7,
               rating: 4.9,
@@ -153,8 +157,12 @@ const Tours = () => {
             price: 170,
             regularPrice: 195,
             duration: "1 día",
-            features: ["Visita a las Cascadas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt"],
-            image_url: "/lovable-uploads/9014f779-bd66-4f5a-b681-3b5351876e41.png",
+            features: [
+              "Visita a las Cascadas del Rin", 
+              "Recorrido a pie por Zúrich", 
+              "Visita a la Fábrica de Chocolate Lindt"
+            ],
+            image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
             type: "grupal",
             max_people: 7,
             rating: 4.9,
