@@ -1,177 +1,62 @@
 
+import { Suspense, lazy } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider } from "@/components/AuthContext";
-import { Helmet, HelmetProvider } from "react-helmet-async";
-import Index_Updated from "./pages/Index_Updated";
-import NotFound from "./pages/NotFound";
-import Tours from "./pages/Tours";
-import TourDetail from "./pages/TourDetail";
-import TourAlpesDetail from "./pages/TourAlpesDetail";
-import TourAppenzellDetail from "./pages/TourAppenzellDetail";
-import TourPackDetail from "./pages/TourPackDetail";
-import Contacto from "./pages/Contacto";
-import Experiencias from "./pages/Experiencias";
-import PaisajesAlpinos from "./pages/experiencias/PaisajesAlpinos";
-import LagosCristalinos from "./pages/experiencias/LagosCristalinos";
-import TrenesPanoramicos from "./pages/experiencias/TrenesPanoramicos";
-import GastronomiaLocal from "./pages/experiencias/GastronomiaLocal";
-import Servicios from "./pages/Servicios";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import SobreNosotros from "./pages/SobreNosotros";
-import NuestroEquipo from "./pages/NuestroEquipo";
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
-import AdminBlog from "./pages/admin/AdminBlog";
-import AdminGaleria from "./pages/admin/AdminGaleria";
-import AdminConfiguracion from "./pages/admin/AdminConfiguracion";
+import "./App.css";
 import ScrollToTop from "./components/ScrollToTop";
-import SwissProgressBar from "./components/SwissProgressBar";
-import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
-import TerminosCondiciones from "./pages/TerminosCondiciones";
-import PoliticaCookies from "./pages/PoliticaCookies";
-import FAQ from "./pages/FAQ";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import CookieConsent from "./components/CookieConsent";
-import { useAuth } from "./components/AuthContext";
-import MisReservas from "./pages/MisReservas";
-import Carrito from "./pages/Carrito";
-import PlaceholderPage from "./pages/PlaceholderPage";
-import Flota from "./pages/Flota";
+import { Skeleton } from "@/components/ui/skeleton";
 
-const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
-  const { user, loading } = useAuth();
-  
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+// Lazy-loaded components
+const Home = lazy(() => import("./pages/Home"));
+const Tours = lazy(() => import("./pages/Tours"));
+const TourDetail = lazy(() => import("./pages/TourDetail"));
+const TourAlpesDetail = lazy(() => import("./pages/TourAlpesDetail"));
+const Carrito = lazy(() => import("./pages/Carrito"));
+const Servicios = lazy(() => import("./pages/Servicios"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+// Loading Fallback Component
+const PageLoader = () => (
+  <div className="min-h-screen w-full flex flex-col">
+    <div className="h-20 w-full bg-white shadow-sm"></div>
+    <div className="flex-1 container mx-auto px-4 py-8">
+      <Skeleton className="h-16 w-2/3 mb-8" />
+      <Skeleton className="h-64 w-full mb-8" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <Skeleton className="h-48" />
+        <Skeleton className="h-48" />
+        <Skeleton className="h-48" />
       </div>
-    );
-  }
-  
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
-  
-  return children;
-};
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: 1,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
-
-const AppRoutes = () => {
-  return (
-    <Routes>
-      <Route path="/" element={<Index_Updated />} />
-      <Route path="/tours" element={<Tours />} />
-      <Route path="/tour/:tourId" element={<TourDetail />} />
-      <Route path="/experiencias" element={<Experiencias />} />
-      
-      {/* Rutas de experiencias detalladas */}
-      <Route path="/experiencias/paisajes" element={<PaisajesAlpinos />} />
-      <Route path="/experiencias/lagos" element={<LagosCristalinos />} />
-      <Route path="/experiencias/trenes" element={<TrenesPanoramicos />} />
-      <Route path="/experiencias/gastronomia" element={<GastronomiaLocal />} />
-      
-      <Route path="/servicios" element={<Servicios />} />
-      <Route path="/blog" element={<Blog />} />
-      <Route path="/blog/:postId" element={<BlogPost />} />
-      <Route path="/sobre-nosotros" element={<SobreNosotros />} />
-      <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
-      <Route path="/contacto" element={<Contacto />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/carrito" element={<Carrito />} />
-      <Route path="/flota" element={<Flota />} />
-      
-      {/* Rutas específicas de tours */}
-      <Route path="/tours/zurich" element={<TourDetail />} /> 
-      <Route path="/tours/alpes" element={<TourAlpesDetail />} />
-      <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
-      <Route path="/tours/pack" element={<TourPackDetail />} />
-      
-      {/* Redireccionamiento de la ruta antigua a la nueva */}
-      <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
-      <Route path="/tour/zurich" element={<Navigate to="/tours/zurich" replace />} />
-      <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
-      <Route path="/tour/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
-      <Route path="/tour/pack" element={<Navigate to="/tours/pack" replace />} />
-      
-      {/* Rutas protegidas */}
-      <Route path="/dashboard" element={
-        <ProtectedRoute>
-          <Dashboard />
-        </ProtectedRoute>
-      } />
-      <Route path="/mis-reservas" element={
-        <ProtectedRoute>
-          <MisReservas />
-        </ProtectedRoute>
-      } />
-      <Route path="/admin/blog" element={
-        <ProtectedRoute>
-          <AdminBlog />
-        </ProtectedRoute>
-      } />
-      <Route path="/admin/galeria" element={
-        <ProtectedRoute>
-          <AdminGaleria />
-        </ProtectedRoute>
-      } />
-      <Route path="/admin/configuracion" element={
-        <ProtectedRoute>
-          <AdminConfiguracion />
-        </ProtectedRoute>
-      } />
-      
-      {/* Páginas de políticas y legales */}
-      <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
-      <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
-      <Route path="/politica-cookies" element={<PoliticaCookies />} />
-      <Route path="/faq" element={<FAQ />} />
-
-      {/* Rutas de submenu para tours con páginas placeholder */}
-      <Route path="/tours/privados" element={<PlaceholderPage />} />
-      <Route path="/tours/grupos" element={<PlaceholderPage />} />
-      
-      {/* Rutas de submenu para servicios con páginas placeholder */}
-      <Route path="/servicios/traslados" element={<PlaceholderPage />} />
-      <Route path="/servicios/guias" element={<PlaceholderPage />} />
-      <Route path="/servicios/fotografias" element={<PlaceholderPage />} />
-      <Route path="/servicios/consultoria" element={<PlaceholderPage />} />
-      
-      {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  );
-};
-
-const App = () => (
-  <HelmetProvider>
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <AuthProvider>
-          <TooltipProvider>
-            <ScrollToTop />
-            <SwissProgressBar />
-            <Toaster />
-            <Sonner />
-            <AppRoutes />
-            <CookieConsent />
-          </TooltipProvider>
-        </AuthProvider>
-      </BrowserRouter>
-    </QueryClientProvider>
-  </HelmetProvider>
+      <Skeleton className="h-32 w-full" />
+    </div>
+  </div>
 );
+
+function App() {
+  return (
+    <HelmetProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/tours" element={<Tours />} />
+            <Route path="/tours/:id" element={<TourDetail />} />
+            <Route path="/tours/alpes-suizos" element={<TourAlpesDetail />} />
+            <Route path="/carrito" element={<Carrito />} />
+            <Route path="/servicios" element={<Servicios />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+        <Toaster />
+        <CookieConsent />
+      </BrowserRouter>
+    </HelmetProvider>
+  );
+}
 
 export default App;

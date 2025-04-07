@@ -10,12 +10,41 @@ import {
   Youtube, 
   CreditCard, 
   Shield, 
-  Award
+  Award,
+  ArrowRight
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { toast } = useToast();
+  const [email, setEmail] = useState("");
+  
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Validación sencilla de email
+    if (!email || !email.includes('@') || email.trim() === '') {
+      toast({
+        title: "Error",
+        description: "Por favor ingresa un email válido",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    // En una implementación real, aquí enviaríamos el email a un API
+    toast({
+      title: "¡Suscripción exitosa!",
+      description: "Te has suscrito a nuestro boletín informativo",
+    });
+    
+    setEmail("");
+  };
   
   return (
     <footer className="bg-gray-100 pt-16 pb-8">
@@ -27,16 +56,16 @@ const Footer = () => {
               Tours personalizados para descubrir la belleza y cultura de Suiza con guías expertos en español. Desde 2008 creando experiencias únicas en el corazón de Europa.
             </p>
             <div className="space-y-3">
-              <div className="flex items-center text-sm text-gray-600">
+              <a href="tel:+41783091813" className="flex items-center text-sm text-gray-600 hover:text-red-600 transition-colors">
                 <Phone className="w-4 h-4 text-red-600 mr-3" />
                 <span>+41 783091813</span>
-              </div>
-              <div className="flex items-center text-sm text-gray-600">
+              </a>
+              <a href="mailto:info@descubresuiza.com" className="flex items-center text-sm text-gray-600 hover:text-red-600 transition-colors">
                 <Mail className="w-4 h-4 text-red-600 mr-3" />
-                <a href="mailto:info@descubresuiza.com" className="hover:text-red-600">info@descubresuiza.com</a>
-              </div>
-              <div className="flex items-center text-sm text-gray-600">
-                <MapPin className="w-4 h-4 text-red-600 mr-3" />
+                <span>info@descubresuiza.com</span>
+              </a>
+              <div className="flex items-start text-sm text-gray-600">
+                <MapPin className="w-4 h-4 text-red-600 mr-3 mt-1" />
                 <span>Bahnhofstrasse 25, 8001 Zürich, Suiza</span>
               </div>
               <div className="flex items-center text-sm text-gray-600">
@@ -44,45 +73,66 @@ const Footer = () => {
                 <span>Lun-Vie: 9:00-18:00 | Sáb: 10:00-14:00</span>
               </div>
             </div>
+            
+            {/* Newsletter Subscription */}
+            <div className="mt-6">
+              <h4 className="text-sm font-semibold uppercase text-gray-500 mb-3">Boletín informativo</h4>
+              <form onSubmit={handleSubscribe} className="flex">
+                <Input
+                  type="email"
+                  placeholder="tu@email.com"
+                  className="rounded-r-none"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  aria-label="Tu dirección de email"
+                />
+                <Button type="submit" className="rounded-l-none bg-red-600 hover:bg-red-700">
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </form>
+              <p className="text-xs text-gray-500 mt-2">
+                Recibe las últimas novedades y promociones exclusivas
+              </p>
+            </div>
           </div>
           
           <div>
             <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Destinos</h4>
             <ul className="space-y-2">
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Alpes Suizos</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Región de Jungfrau</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Lago de Ginebra</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Cantón del Tesino</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Engadina</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Región de Zermatt</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Ciudades principales</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Alpes Suizos</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Región de Jungfrau</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Lago de Ginebra</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Cantón del Tesino</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Engadina</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Región de Zermatt</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Ciudades principales</Link></li>
             </ul>
           </div>
           
           <div>
             <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Tours & Experiencias</h4>
             <ul className="space-y-2">
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Suiza Esencial</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Suiza Panorámica</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Gran Tour Suizo</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Trenes panorámicos</Link></li>
-              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Aventura en los Alpes</Link></li>
-              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Rutas gastronómicas</Link></li>
-              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Tours personalizados</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Suiza Esencial</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Suiza Panorámica</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Gran Tour Suizo</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Trenes panorámicos</Link></li>
+              <li><Link to="/servicios" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Aventura en los Alpes</Link></li>
+              <li><Link to="/servicios" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Rutas gastronómicas</Link></li>
+              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Tours personalizados</Link></li>
             </ul>
           </div>
           
           <div>
             <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Enlaces rápidos</h4>
             <ul className="space-y-2">
-              <li><Link to="/sobre-nosotros" className="text-sm text-gray-600 hover:text-red-600">Sobre nosotros</Link></li>
-              <li><Link to="/faq" className="text-sm text-gray-600 hover:text-red-600">FAQ</Link></li>
-              <li><Link to="/blog" className="text-sm text-gray-600 hover:text-red-600">Blog de viajes</Link></li>
-              <li><Link to="/#testimonios" className="text-sm text-gray-600 hover:text-red-600">Testimonios</Link></li>
-              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Contacto</Link></li>
-              <li><Link to="/terminos-condiciones" className="text-sm text-gray-600 hover:text-red-600">Términos y condiciones</Link></li>
-              <li><Link to="/politica-privacidad" className="text-sm text-gray-600 hover:text-red-600">Política de privacidad</Link></li>
-              <li><Link to="/politica-cookies" className="text-sm text-gray-600 hover:text-red-600">Política de cookies</Link></li>
+              <li><Link to="/sobre-nosotros" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Sobre nosotros</Link></li>
+              <li><Link to="/faq" className="text-sm text-gray-600 hover:text-red-600 transition-colors">FAQ</Link></li>
+              <li><Link to="/blog" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Blog de viajes</Link></li>
+              <li><Link to="/#testimonios" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Testimonios</Link></li>
+              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Contacto</Link></li>
+              <li><Link to="/terminos-condiciones" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Términos y condiciones</Link></li>
+              <li><Link to="/politica-privacidad" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Política de privacidad</Link></li>
+              <li><Link to="/politica-cookies" className="text-sm text-gray-600 hover:text-red-600 transition-colors">Política de cookies</Link></li>
             </ul>
           </div>
         </div>
@@ -118,17 +168,21 @@ const Footer = () => {
             &copy; {currentYear} Descubre Suiza. Todos los derechos reservados. IATA: 12345678
           </p>
           <div className="flex space-x-6">
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Facebook">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600 transition-colors" aria-label="Facebook">
               <Facebook className="w-5 h-5" />
+              <span className="sr-only">Facebook</span>
             </a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Twitter">
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600 transition-colors" aria-label="Twitter">
               <Twitter className="w-5 h-5" />
+              <span className="sr-only">Twitter</span>
             </a>
-            <a href="https://www.instagram.com/descubre_suiza/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Instagram">
+            <a href="https://www.instagram.com/descubre_suiza/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600 transition-colors" aria-label="Instagram">
               <Instagram className="w-5 h-5" />
+              <span className="sr-only">Instagram</span>
             </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="YouTube">
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600 transition-colors" aria-label="YouTube">
               <Youtube className="w-5 h-5" />
+              <span className="sr-only">YouTube</span>
             </a>
           </div>
         </div>

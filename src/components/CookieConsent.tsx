@@ -1,38 +1,33 @@
 
-import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { X, Cookie } from "lucide-react";
+import { Link } from "react-router-dom";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
-} from '@/components/ui/dialog';
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from '@/components/ui/tabs';
-import { Switch } from '@/components/ui/switch';
-import { Label } from '@/components/ui/label';
+} from "@/components/ui/dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const CookieConsent = () => {
   const [showBanner, setShowBanner] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
-  const [cookiePreferences, setCookiePreferences] = useState({
-    necessary: true, // Always true
-    preferences: false,
-    statistics: false,
-    marketing: false,
+  const [showPreferences, setShowPreferences] = useState(false);
+  const [preferences, setPreferences] = useState({
+    necessary: true,
+    functional: false,
+    analytics: false,
+    marketing: false
   });
 
-  // Comprobar si ya hay consentimiento almacenado
   useEffect(() => {
-    const consentGiven = localStorage.getItem('cookieConsent');
-    if (!consentGiven) {
-      // Mostrar banner después de un pequeño retraso para mejor UX
+    // Verificar si el usuario ya ha elegido preferencias de cookies
+    const consent = localStorage.getItem("cookieConsent");
+    if (!consent) {
       const timer = setTimeout(() => {
         setShowBanner(true);
       }, 1500);
@@ -40,177 +35,250 @@ const CookieConsent = () => {
     }
   }, []);
 
-  const handleAcceptAll = () => {
-    const allConsent = {
+  const acceptAll = () => {
+    setPreferences({
       necessary: true,
-      preferences: true,
-      statistics: true,
+      functional: true,
+      analytics: true,
+      marketing: true
+    });
+    localStorage.setItem("cookieConsent", JSON.stringify({
+      necessary: true,
+      functional: true,
+      analytics: true,
       marketing: true,
-    };
-    setCookiePreferences(allConsent);
-    saveConsent(allConsent);
+      timestamp: new Date().toISOString()
+    }));
     setShowBanner(false);
+    setShowPreferences(false);
   };
 
-  const handleAcceptNecessary = () => {
-    const necessaryConsent = {
+  const rejectNonEssential = () => {
+    setPreferences({
+      ...preferences,
+      functional: false,
+      analytics: false,
+      marketing: false
+    });
+    localStorage.setItem("cookieConsent", JSON.stringify({
       necessary: true,
-      preferences: false,
-      statistics: false,
+      functional: false,
+      analytics: false,
       marketing: false,
-    };
-    setCookiePreferences(necessaryConsent);
-    saveConsent(necessaryConsent);
+      timestamp: new Date().toISOString()
+    }));
     setShowBanner(false);
+    setShowPreferences(false);
   };
 
-  const handleSavePreferences = () => {
-    saveConsent(cookiePreferences);
-    setShowSettings(false);
+  const savePreferences = () => {
+    localStorage.setItem("cookieConsent", JSON.stringify({
+      ...preferences,
+      timestamp: new Date().toISOString()
+    }));
     setShowBanner(false);
+    setShowPreferences(false);
   };
 
-  const saveConsent = (preferences: typeof cookiePreferences) => {
-    localStorage.setItem('cookieConsent', JSON.stringify(preferences));
-    localStorage.setItem('cookieConsentDate', new Date().toISOString());
-    // Aquí se implementaría la lógica para activar/desactivar cookies según preferencias
-  };
-
-  const toggleCookiePreference = (type: keyof typeof cookiePreferences) => {
-    if (type === 'necessary') return; // No se puede cambiar
-    setCookiePreferences(prev => ({
+  const handlePreferenceChange = (cookieType: keyof typeof preferences) => {
+    setPreferences(prev => ({
       ...prev,
-      [type]: !prev[type]
+      [cookieType]: cookieType === 'necessary' ? true : !prev[cookieType]
     }));
   };
 
   return (
     <>
-      {/* Banner principal de cookies */}
-      {showBanner && (
-        <div className="fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t border-gray-200 z-50 p-4 md:p-6">
-          <div className="container mx-auto max-w-7xl">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex-1">
-                <h3 className="text-lg font-semibold mb-2">Uso de cookies</h3>
-                <p className="text-gray-600 text-sm md:text-base">
-                  Utilizamos cookies propias y de terceros para mejorar la experiencia de navegación, 
-                  ofrecer contenido adaptado a sus intereses y analizar nuestro tráfico. 
-                  <Link to="/politica-cookies" className="text-red-600 hover:text-red-700 ml-1">
-                    Más información
-                  </Link>
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Button 
-                  variant="outline" 
-                  onClick={() => setShowSettings(true)}
-                >
-                  Personalizar
-                </Button>
-                <Button 
-                  variant="outline" 
-                  onClick={handleAcceptNecessary}
-                >
-                  Solo necesarias
-                </Button>
-                <Button 
-                  className="bg-red-600 hover:bg-red-700"
-                  onClick={handleAcceptAll}
-                >
-                  Aceptar todas
-                </Button>
-              </div>
+      {/* Banner de cookies simplificado */}
+      {showBanner && !showPreferences && (
+        <div className="fixed bottom-0 left-0 right-0 bg-white shadow-lg z-50 border-t border-gray-200 p-4 md:px-6 animate-slide-up">
+          <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center">
+              <Cookie className="h-6 w-6 text-red-600 mr-3" />
+              <p className="text-sm text-gray-600">
+                Utilizamos cookies para mejorar su experiencia de navegación. 
+                <Link to="/politica-cookies" className="text-red-600 hover:underline ml-1">
+                  Más información
+                </Link>
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 justify-center md:justify-end">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={rejectNonEssential}
+                className="text-xs md:text-sm"
+              >
+                Rechazar no esenciales
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowPreferences(true)}
+                className="text-xs md:text-sm"
+              >
+                Preferencias
+              </Button>
+              <Button
+                size="sm"
+                className="bg-red-600 hover:bg-red-700 text-white text-xs md:text-sm"
+                onClick={acceptAll}
+              >
+                Aceptar todas
+              </Button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Diálogo de configuración detallada */}
-      <Dialog open={showSettings} onOpenChange={setShowSettings}>
-        <DialogContent className="sm:max-w-2xl">
+      {/* Diálogo de preferencias detallado */}
+      <Dialog open={showPreferences} onOpenChange={setShowPreferences}>
+        <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Preferencias de cookies</DialogTitle>
+            <DialogDescription>
+              Configure sus preferencias de cookies. Las cookies necesarias son esenciales para el funcionamiento básico del sitio.
+            </DialogDescription>
           </DialogHeader>
-          
-          <Tabs defaultValue="info" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="info">Información</TabsTrigger>
-              <TabsTrigger value="settings">Configuración</TabsTrigger>
+
+          <Tabs defaultValue="general">
+            <TabsList className="grid grid-cols-4 mb-4">
+              <TabsTrigger value="general">General</TabsTrigger>
+              <TabsTrigger value="necessary">Necesarias</TabsTrigger>
+              <TabsTrigger value="functional">Funcionales</TabsTrigger>
+              <TabsTrigger value="analytics">Analíticas</TabsTrigger>
             </TabsList>
             
-            <TabsContent value="info" className="py-4">
-              <p className="text-gray-600 mb-4">
-                Las cookies son pequeños archivos de texto que se almacenan en su navegador para mejorar su experiencia en nuestro sitio web. Utilizamos diferentes tipos de cookies para distintos propósitos.
+            <TabsContent value="general" className="space-y-4">
+              <p className="text-sm text-gray-600">
+                Las cookies son pequeños archivos de texto que se almacenan en su dispositivo cuando visita nuestro sitio. Utilizamos diferentes tipos de cookies para diversos propósitos.
               </p>
-              
-              <h4 className="font-semibold mb-2">Tipos de cookies que utilizamos:</h4>
-              <ul className="space-y-2 mb-4">
-                <li><strong>Necesarias:</strong> Esenciales para el funcionamiento del sitio.</li>
-                <li><strong>Preferencias:</strong> Recuerdan sus preferencias para mejorar su experiencia.</li>
-                <li><strong>Estadísticas:</strong> Nos ayudan a entender cómo utiliza el sitio.</li>
-                <li><strong>Marketing:</strong> Utilizadas para mostrarle publicidad relevante.</li>
-              </ul>
-              
-              <p className="text-sm text-gray-500">
-                Para más información, visite nuestra <Link to="/politica-cookies" className="text-red-600 hover:underline">Política de Cookies</Link>.
-              </p>
-            </TabsContent>
-            
-            <TabsContent value="settings" className="py-4">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <Label htmlFor="necessary-cookies" className="font-semibold">Cookies necesarias</Label>
-                    <p className="text-sm text-gray-500">Requeridas para el funcionamiento básico del sitio.</p>
-                  </div>
-                  <Switch id="necessary-cookies" checked disabled />
-                </div>
-                
-                <div className="flex items-center justify-between">
-                  <div>
-                    <Label htmlFor="preferences-cookies" className="font-semibold">Cookies de preferencias</Label>
-                    <p className="text-sm text-gray-500">Recuerdan sus configuraciones y preferencias.</p>
-                  </div>
-                  <Switch 
-                    id="preferences-cookies" 
-                    checked={cookiePreferences.preferences}
-                    onCheckedChange={() => toggleCookiePreference('preferences')}
+              <div className="space-y-3 pt-2">
+                <div className="flex items-center space-x-3">
+                  <Checkbox 
+                    id="necessary" 
+                    checked={preferences.necessary} 
+                    disabled
                   />
+                  <label htmlFor="necessary" className="font-medium text-sm cursor-default">
+                    Cookies necesarias (no se pueden deshabilitar)
+                  </label>
                 </div>
-                
-                <div className="flex items-center justify-between">
-                  <div>
-                    <Label htmlFor="statistics-cookies" className="font-semibold">Cookies de estadísticas</Label>
-                    <p className="text-sm text-gray-500">Nos ayudan a mejorar el sitio mediante análisis de uso.</p>
-                  </div>
-                  <Switch 
-                    id="statistics-cookies" 
-                    checked={cookiePreferences.statistics}
-                    onCheckedChange={() => toggleCookiePreference('statistics')}
+                <div className="flex items-center space-x-3">
+                  <Checkbox 
+                    id="functional" 
+                    checked={preferences.functional}
+                    onCheckedChange={() => handlePreferenceChange('functional')}
                   />
+                  <label htmlFor="functional" className="text-sm hover:text-gray-700 cursor-pointer">
+                    Cookies funcionales
+                  </label>
                 </div>
-                
-                <div className="flex items-center justify-between">
-                  <div>
-                    <Label htmlFor="marketing-cookies" className="font-semibold">Cookies de marketing</Label>
-                    <p className="text-sm text-gray-500">Permiten mostrarle publicidad relevante a sus intereses.</p>
-                  </div>
-                  <Switch 
-                    id="marketing-cookies" 
-                    checked={cookiePreferences.marketing}
-                    onCheckedChange={() => toggleCookiePreference('marketing')}
+                <div className="flex items-center space-x-3">
+                  <Checkbox 
+                    id="analytics" 
+                    checked={preferences.analytics}
+                    onCheckedChange={() => handlePreferenceChange('analytics')}
                   />
+                  <label htmlFor="analytics" className="text-sm hover:text-gray-700 cursor-pointer">
+                    Cookies analíticas
+                  </label>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Checkbox 
+                    id="marketing" 
+                    checked={preferences.marketing}
+                    onCheckedChange={() => handlePreferenceChange('marketing')}
+                  />
+                  <label htmlFor="marketing" className="text-sm hover:text-gray-700 cursor-pointer">
+                    Cookies de marketing
+                  </label>
                 </div>
               </div>
             </TabsContent>
+            
+            <TabsContent value="necessary" className="space-y-4">
+              <p className="text-sm text-gray-600">
+                Las cookies necesarias son esenciales para la funcionalidad básica de nuestro sitio. Estas cookies garantizan que pueda navegar por nuestro sitio web y utilizar sus funciones. No pueden ser desactivadas.
+              </p>
+              <div className="space-y-3 border rounded-md p-4 bg-gray-50">
+                <div className="flex justify-between">
+                  <p className="font-medium text-sm">Cookie de sesión</p>
+                  <span className="text-xs bg-gray-200 px-2 py-1 rounded">Necesaria</span>
+                </div>
+                <p className="text-xs text-gray-500">Duración: Sesión</p>
+                <p className="text-xs text-gray-500">Propósito: Mantiene el estado de la sesión del usuario.</p>
+              </div>
+              <div className="space-y-3 border rounded-md p-4 bg-gray-50">
+                <div className="flex justify-between">
+                  <p className="font-medium text-sm">Cookie de consentimiento</p>
+                  <span className="text-xs bg-gray-200 px-2 py-1 rounded">Necesaria</span>
+                </div>
+                <p className="text-xs text-gray-500">Duración: 1 año</p>
+                <p className="text-xs text-gray-500">Propósito: Guarda sus preferencias de cookies.</p>
+              </div>
+            </TabsContent>
+            
+            <TabsContent value="functional" className="space-y-4">
+              <div className="flex items-center justify-between mb-4">
+                <p className="text-sm text-gray-600">
+                  Las cookies funcionales nos permiten recordar sus preferencias y ofrecerle funcionalidades mejoradas.
+                </p>
+                <Checkbox 
+                  id="functional-tab" 
+                  checked={preferences.functional}
+                  onCheckedChange={() => handlePreferenceChange('functional')}
+                />
+              </div>
+              <div className="space-y-3 border rounded-md p-4 bg-gray-50">
+                <div className="flex justify-between">
+                  <p className="font-medium text-sm">Preferencias de idioma</p>
+                  <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Funcional</span>
+                </div>
+                <p className="text-xs text-gray-500">Duración: 1 año</p>
+                <p className="text-xs text-gray-500">Propósito: Recuerda su idioma preferido.</p>
+              </div>
+            </TabsContent>
+            
+            <TabsContent value="analytics" className="space-y-4">
+              <div className="flex items-center justify-between mb-4">
+                <p className="text-sm text-gray-600">
+                  Las cookies analíticas nos ayudan a entender cómo interactúa con nuestro sitio, para mejorarlo.
+                </p>
+                <Checkbox 
+                  id="analytics-tab" 
+                  checked={preferences.analytics}
+                  onCheckedChange={() => handlePreferenceChange('analytics')}
+                />
+              </div>
+              <div className="space-y-3 border rounded-md p-4 bg-gray-50">
+                <div className="flex justify-between">
+                  <p className="font-medium text-sm">Google Analytics</p>
+                  <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Analítica</span>
+                </div>
+                <p className="text-xs text-gray-500">Duración: 2 años</p>
+                <p className="text-xs text-gray-500">Propósito: Recopila datos anónimos sobre el uso del sitio.</p>
+              </div>
+            </TabsContent>
           </Tabs>
-          
+
           <DialogFooter>
-            <Button variant="outline" onClick={() => setShowSettings(false)}>
+            <Button
+              variant="outline"
+              onClick={() => setShowPreferences(false)}
+            >
               Cancelar
             </Button>
-            <Button className="bg-red-600 hover:bg-red-700" onClick={handleSavePreferences}>
+            <Button
+              variant="outline"
+              onClick={rejectNonEssential}
+            >
+              Solo esenciales
+            </Button>
+            <Button
+              onClick={savePreferences}
+              className="bg-red-600 hover:bg-red-700 text-white"
+            >
               Guardar preferencias
             </Button>
           </DialogFooter>

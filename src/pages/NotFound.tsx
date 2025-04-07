@@ -1,75 +1,111 @@
 
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, Home } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import { MapPin, ArrowLeft, Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { motion } from "framer-motion";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: Usuario intentó acceder a una ruta inexistente:",
-      location.pathname
-    );
-  }, [location.pathname]);
+const NotFound: React.FC = () => {
+  const [searchQuery, setSearchQuery] = React.useState("");
+  
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Aquí se podría implementar la búsqueda real
+    console.log("Búsqueda:", searchQuery);
+    // Redirect a resultados de búsqueda
+  };
+  
+  // Enlaces populares para ayudar a los usuarios
+  const popularLinks = [
+    { title: "Tour por Zúrich", path: "/tours/zurich" },
+    { title: "Alpes Suizos", path: "/tours/alpes-suizos" },
+    { title: "Nuestros Servicios", path: "/servicios" },
+    { title: "Contacto", path: "/contacto" },
+  ];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
       <Helmet>
         <title>Página no encontrada | Descubre Suiza</title>
-        <meta name="description" content="Lo sentimos, la página que buscas no existe." />
+        <meta name="description" content="Lo sentimos, la página que estás buscando no existe. Descubre nuestros tours por Suiza y experiencias únicas." />
       </Helmet>
       
-      <Header />
+      <Navbar />
       
-      <main className="flex-grow bg-white">
-        <div className="container mx-auto px-4 py-20">
-          <div className="max-w-2xl mx-auto text-center">
-            <img 
-              src="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
-              alt="Logo Descubre Suiza" 
-              className="w-32 h-auto mx-auto mb-8" 
-            />
-            
-            <h1 className="text-4xl md:text-5xl font-bold text-red-600 mb-4">404</h1>
-            <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-6">
-              Página no encontrada
-            </h2>
-            
-            <p className="text-lg text-gray-600 mb-8">
-              Lo sentimos, la página que estás buscando no existe o ha sido movida.
-              <br />
-              Por favor, utiliza uno de los enlaces a continuación para continuar navegando.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                onClick={() => window.history.back()} 
-                variant="outline" 
-                className="flex items-center gap-2"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                Volver atrás
-              </Button>
-              
-              <Link to="/">
-                <Button className="bg-red-600 hover:bg-red-700 flex items-center gap-2">
-                  <Home className="h-4 w-4" />
-                  Ir a inicio
-                </Button>
-              </Link>
+      <main className="container mx-auto px-4 py-16 min-h-[70vh] flex flex-col items-center justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-xl w-full text-center space-y-6"
+        >
+          <div className="relative h-32 w-32 mx-auto">
+            <div className="absolute inset-0 bg-red-100 rounded-full flex items-center justify-center">
+              <MapPin className="h-16 w-16 text-red-500" />
+            </div>
+            <div className="absolute top-0 right-0">
+              <div className="h-10 w-10 bg-white rounded-full flex items-center justify-center shadow-md">
+                <span className="text-xl font-bold text-red-600">?</span>
+              </div>
             </div>
           </div>
-        </div>
+          
+          <h1 className="text-4xl font-bold text-gray-900">¡Vaya! Parece que te has perdido</h1>
+          
+          <p className="text-gray-600 text-lg">
+            No hemos podido encontrar la página que estás buscando. Quizás ha sido movida, eliminada o nunca existió.
+          </p>
+          
+          <div className="py-4">
+            <form onSubmit={handleSearch} className="flex w-full max-w-lg mx-auto">
+              <Input
+                type="text"
+                placeholder="Buscar en Descubre Suiza..."
+                className="rounded-r-none"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              <Button 
+                type="submit" 
+                className="rounded-l-none bg-red-600 hover:bg-red-700"
+              >
+                <Search className="h-4 w-4" />
+              </Button>
+            </form>
+          </div>
+          
+          <div className="space-y-3">
+            <p className="text-gray-700 font-medium">Enlaces populares:</p>
+            <div className="flex flex-wrap gap-2 justify-center">
+              {popularLinks.map((link, index) => (
+                <Button 
+                  key={index}
+                  variant="outline"
+                  asChild
+                >
+                  <Link to={link.path}>{link.title}</Link>
+                </Button>
+              ))}
+            </div>
+          </div>
+          
+          <div className="pt-4">
+            <Button asChild variant="ghost">
+              <Link to="/" className="flex items-center">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Volver a la página de inicio
+              </Link>
+            </Button>
+          </div>
+        </motion.div>
       </main>
       
       <Footer />
-    </div>
+    </>
   );
 };
 
