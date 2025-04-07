@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -544,14 +545,18 @@ const getTourData = (tourId: string): TourData => {
 
 interface TourImagesProps {
   images: string[];
+  title: string;
 }
 
 interface TourPricingProps {
-  tour: TourData;
+  tourPlans: TourData['tourPlans'];
+  tourId: string;
+  tourTitle: string;
 }
 
 interface TourBookingFormProps {
-  tour: TourData;
+  tourId: string;
+  tourTitle: string;
 }
 
 const TourDetail = ({ tourId: propsTourId }: { tourId?: string }) => {
@@ -639,11 +644,11 @@ const TourDetail = ({ tourId: propsTourId }: { tourId?: string }) => {
           <Breadcrumb className="mb-6">
             <BreadcrumbList>
               <BreadcrumbItem>
-                <BreadcrumbLink as={Link} to="/">Inicio</BreadcrumbLink>
+                <BreadcrumbLink href="/">Inicio</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbLink as={Link} to="/tours">Tours</BreadcrumbLink>
+                <BreadcrumbLink href="/tours">Tours</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
@@ -706,7 +711,7 @@ const TourDetail = ({ tourId: propsTourId }: { tourId?: string }) => {
           </div>
           
           <div className="mb-8">
-            {tour.images && <TourImages images={tour.images} />}
+            {tour.images && <TourImages images={tour.images} title={tour.title} />}
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -884,9 +889,9 @@ const TourDetail = ({ tourId: propsTourId }: { tourId?: string }) => {
                   <CardTitle>Reserva este tour</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <TourPricing tour={tour} />
+                  <TourPricing tourPlans={tour.tourPlans} tourId={tour.id} tourTitle={tour.title} />
                   
-                  <TourBookingForm tour={tour} />
+                  <TourBookingForm tourId={tour.id} tourTitle={tour.title} />
                 </CardContent>
               </Card>
             </div>
