@@ -48,7 +48,7 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
   const handleCloseMenu = () => {
     timeoutRef.current = setTimeout(() => {
       setDropdownOpen(false);
-    }, 300); // 300ms de delay
+    }, 350); // Aumentado a 350ms para dar más tiempo
   };
 
   const handleMenuMouseEnter = () => {
@@ -62,27 +62,20 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
     navigate('/carrito');
   };
 
-  const handleDashboardClick = (e: React.MouseEvent) => {
-    e.preventDefault();
+  const handleDashboardClick = () => {
     navigate('/dashboard');
     setDropdownOpen(false);
   };
 
-  const handleReservationsClick = (e: React.MouseEvent) => {
-    e.preventDefault();
+  const handleReservationsClick = () => {
     navigate('/mis-reservas');
     setDropdownOpen(false);
   };
 
-  const handleSignOut = (e: React.MouseEvent) => {
-    e.preventDefault();
+  const handleSignOut = () => {
     onSignOut();
     setDropdownOpen(false);
-    toast({
-      title: "Sesión cerrada",
-      description: "Has cerrado sesión correctamente",
-      duration: 3000,
-    });
+    // Removido el toast aquí para evitar mensajes duplicados
   };
   
   return (
@@ -95,10 +88,10 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
               variant="ghost"
               size="icon" 
               className={cn(
-                "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors relative",
+                "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors relative p-2", // Añadido padding explícito
                 isScrolled || !isHomePage
                   ? "text-gray-700 hover:text-red-600" 
-                  : "text-black hover:text-red-600"
+                  : "text-white hover:text-white/90"
               )}
               onClick={handleCartClick}
               aria-label="Carrito de compras"
@@ -132,10 +125,10 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
                   variant="ghost"
                   size="icon" 
                   className={cn(
-                    "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors",
+                    "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors p-2", // Añadido padding explícito
                     isScrolled || !isHomePage
                       ? "text-gray-700 hover:text-red-600" 
-                      : "text-black hover:text-red-600"
+                      : "text-white hover:text-white/90"
                   )}
                   aria-label="Mi cuenta"
                   aria-expanded={dropdownOpen}
@@ -160,30 +153,27 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
               onMouseEnter={handleMenuMouseEnter}
               onMouseLeave={handleCloseMenu}
             >
-              <a 
-                href="#"
-                onClick={handleDashboardClick} 
-                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
+              <div 
+                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-red-600 cursor-pointer"
+                onClick={handleDashboardClick}
                 role="menuitem"
               >
                 Dashboard
-              </a>
-              <a 
-                href="#"
-                onClick={handleReservationsClick} 
-                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
+              </div>
+              <div
+                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-red-600 cursor-pointer"
+                onClick={handleReservationsClick}
                 role="menuitem"
               >
                 Mis Reservas
-              </a>
-              <a 
-                href="#"
-                onClick={handleSignOut} 
-                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
+              </div>
+              <div 
+                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-red-600 cursor-pointer"
+                onClick={handleSignOut}
                 role="menuitem"
               >
                 Cerrar Sesión
-              </a>
+              </div>
             </div>
           )}
         </div>
@@ -191,7 +181,12 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
         <Button 
           variant="ghost" 
           size="icon"
-          className="rounded-full text-gray-700 hover:text-red-600"
+          className={cn(
+            "rounded-full p-2", // Añadido padding explícito
+            isScrolled || !isHomePage 
+              ? "text-gray-700 hover:bg-gray-100 hover:text-red-600" 
+              : "text-white hover:bg-gray-100/20 hover:text-white/90"
+          )}
           onClick={onLoginClick}
           aria-label="Iniciar sesión"
         >

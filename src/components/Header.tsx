@@ -118,12 +118,12 @@ const Header = () => {
           scrolled 
             ? "bg-white shadow-md" 
             : isHomePage 
-              ? "bg-black/20 backdrop-blur-sm" 
-              : "bg-white bg-opacity-90 backdrop-blur-sm"
+              ? "bg-black/40 backdrop-blur-sm" // Aumentado el nivel de opacidad para mejor contraste
+              : "bg-white bg-opacity-95 backdrop-blur-sm" // Aumentado la opacidad para mejor contraste
         )}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex justify-between items-center h-20"> {/* Aumentado el height para dar más espacio */}
             <div className="flex-shrink-0">
               <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
                 <motion.div 
@@ -133,7 +133,7 @@ const Header = () => {
                   <ImageWithFallback 
                     src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
                     alt="Logo Descubre Suiza" 
-                    className="h-12 w-auto" 
+                    className="h-14 w-auto" // Aumentado el tamaño para mejor visibilidad
                     fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png"
                   />
                 </motion.div>
@@ -147,10 +147,10 @@ const Header = () => {
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
-                  "transition-colors",
+                  "p-2 rounded-full transition-colors hover:bg-gray-100/20", // Añadido padding y hover background
                   scrolled || !isHomePage
-                    ? "text-gray-500 hover:text-red-600" 
-                    : "text-black hover:text-white/80"
+                    ? "text-gray-700 hover:text-red-600" 
+                    : "text-white hover:text-white"
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
@@ -178,7 +178,7 @@ const Header = () => {
               />
               
               <Button 
-                className="bg-red-600 text-white hover:bg-red-700"
+                className="bg-red-600 text-white hover:bg-red-700 font-medium px-6"
                 onClick={() => navigate('/tours')}
               >
                 Reservar ahora
@@ -190,10 +190,10 @@ const Header = () => {
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
-                  "mr-4 transition-colors",
+                  "mr-4 p-2 rounded-full transition-colors hover:bg-gray-100/20", // Añadido padding y hover
                   scrolled || !isHomePage
-                    ? "text-gray-500 hover:text-red-600" 
-                    : "text-black hover:text-white/80"
+                    ? "text-gray-700 hover:text-red-600" 
+                    : "text-white hover:text-white"
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
@@ -204,10 +204,10 @@ const Header = () => {
               <button 
                 type="button" 
                 className={cn(
-                  "inline-flex items-center justify-center p-2 rounded-md transition-colors",
+                  "p-2 rounded-full transition-colors hover:bg-gray-100/20", // Añadido padding y hover
                   scrolled || !isHomePage
-                    ? "text-gray-400 hover:text-gray-500 hover:bg-gray-100" 
-                    : "text-black hover:text-white/80"
+                    ? "text-gray-700 hover:text-red-600" 
+                    : "text-white hover:text-white"
                 )} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
@@ -253,9 +253,7 @@ const Header = () => {
       </header>
 
       {/* Espacio para que el contenido no quede debajo del header */}
-      <div className="h-16"></div>
-
-      {/* Eliminamos la generación de títulos H1 duplicados que estaba aquí previamente */}
+      <div className="h-20"></div> {/* Aumentado para mantener coherencia con el header más alto */}
     </>
   );
 };

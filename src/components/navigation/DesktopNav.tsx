@@ -87,7 +87,7 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
     // Añadir delay antes de cerrar el dropdown
     timeoutRef.current = setTimeout(() => {
       setActiveDropdown(null);
-    }, 300); // 300ms de delay
+    }, 350); // Aumentado a 350ms de delay para dar más tiempo
   };
 
   const handleItemClick = () => {
@@ -108,7 +108,7 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
         {menuItems.map((item) => (
           <li 
             key={item.title} 
-            className="relative"
+            className="relative group"
             ref={(el) => dropdownRefs.current[item.title] = el}
             onMouseEnter={() => handleMouseEnter(item.title)}
             onMouseLeave={handleMouseLeave}
@@ -116,7 +116,7 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
             <Link 
               to={item.path} 
               className={cn(
-                "inline-flex items-center py-3 text-base font-medium transition-colors hover:text-red-600",
+                "inline-flex items-center py-3 px-2 text-base font-medium transition-colors hover:text-red-600", // Añadido padding horizontal
                 isScrolled || !isHomePage
                   ? "text-gray-700" 
                   : "text-white hover:text-white/90"
@@ -132,7 +132,7 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
             {/* Submenú */}
             {item.submenu.length > 0 && activeDropdown === item.title && (
               <div 
-                className="absolute left-0 mt-1 w-64 origin-top-left bg-white border rounded-md shadow-lg z-50 py-2"
+                className="absolute left-0 mt-1 w-64 origin-top-left bg-white border border-gray-100 rounded-md shadow-lg z-50 py-2"
                 onMouseEnter={handleDropdownMouseEnter}
                 onMouseLeave={handleMouseLeave}
               >
@@ -140,7 +140,7 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
                   <Link
                     key={subItem.title}
                     to={subItem.path}
-                    className="block px-5 py-3 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
+                    className="block px-5 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-red-600"
                     onClick={handleItemClick}
                   >
                     {subItem.title}

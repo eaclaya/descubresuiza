@@ -84,25 +84,25 @@ const MobileNav = ({
 
   return (
     <motion.div 
-      className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden overflow-y-auto"
+      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden overflow-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
       <motion.div 
-        className="fixed inset-y-0 right-0 max-w-full w-[300px] bg-white shadow-xl overflow-y-auto"
+        className="fixed inset-y-0 right-0 max-w-full w-[85%] bg-white shadow-xl overflow-y-auto"
         initial={{ x: "100%" }}
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
         transition={{ type: "tween", duration: 0.3 }}
       >
-        <div className="p-5">
-          <div className="flex items-center justify-between mb-6">
-            <h5 className="text-lg font-medium">Menú</h5>
+        <div className="p-6"> {/* Aumentado el padding */}
+          <div className="flex items-center justify-between mb-8">
+            <h5 className="text-xl font-semibold">Menú</h5>
             <button 
               onClick={onClose} 
-              className="p-2 rounded-md hover:bg-gray-100" 
+              className="p-3 rounded-full hover:bg-gray-100 text-gray-700" 
               aria-label="Cerrar menú"
             >
               <span className="sr-only">Cerrar menú</span>
@@ -112,17 +112,17 @@ const MobileNav = ({
             </button>
           </div>
           
-          <nav className="space-y-2">
+          <nav className="space-y-3"> {/* Aumentado el espacio entre elementos */}
             {navLinks.map((link) => (
               <Fragment key={link.path}>
                 {link.submenu ? (
-                  <div className="border-b border-gray-200 py-2">
+                  <div className="border-b border-gray-100 py-3"> {/* Aumentado el padding vertical */}
                     <button 
-                      className="flex items-center justify-between w-full py-3 px-4 text-left text-gray-800 hover:bg-gray-100 rounded-md transition-colors duration-150"
+                      className="flex items-center justify-between w-full py-4 px-5 text-left text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150"
                       onClick={() => toggleSubmenu(link.path)}
                       aria-expanded={openSubmenu === link.path}
                     >
-                      <span className="text-base font-medium">{link.text}</span>
+                      <span className="text-lg font-medium">{link.text}</span>
                       <ChevronDown 
                         className={cn(
                           "h-5 w-5 transition-transform duration-200",
@@ -133,7 +133,7 @@ const MobileNav = ({
                     
                     {openSubmenu === link.path && (
                       <motion.div 
-                        className="mt-2 ml-4 space-y-2"
+                        className="mt-2 ml-5 space-y-3" {/* Aumentado el espacio y margen */}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         transition={{ duration: 0.3 }}
@@ -142,7 +142,7 @@ const MobileNav = ({
                           <Link 
                             key={subItem.path}
                             to={subItem.path} 
-                            className="block py-3 px-4 text-base text-gray-600 hover:bg-gray-100 rounded-md transition-colors duration-150"
+                            className="block py-4 px-5 text-base text-gray-600 hover:bg-gray-50 rounded-lg transition-colors duration-150"
                             onClick={onClose}
                           >
                             {subItem.text}
@@ -154,7 +154,7 @@ const MobileNav = ({
                 ) : (
                   <Link 
                     to={link.path} 
-                    className="block py-3 px-4 text-base font-medium text-gray-800 hover:bg-gray-100 rounded-md transition-colors duration-150 border-b border-gray-200"
+                    className="block py-4 px-5 text-lg font-medium text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150 border-b border-gray-100"
                     onClick={onClose}
                   >
                     {link.text}
@@ -164,19 +164,19 @@ const MobileNav = ({
             ))}
           </nav>
           
-          <div className="mt-8 pt-6 border-t border-gray-200">
+          <div className="mt-10 pt-6 border-t border-gray-200"> {/* Aumentado el margin-top */}
             {/* Selector de idioma para móvil */}
-            <div className="mb-6">
+            <div className="mb-8">
               <div className="flex items-center mb-4">
                 <Globe className="h-5 w-5 text-gray-500 mr-3" />
-                <span className="text-base font-medium">Idioma</span>
+                <span className="text-lg font-medium">Idioma</span>
               </div>
               <div className="grid grid-cols-3 gap-3">
                 {languages.map((lang) => (
                   <button
                     key={lang.code}
                     className={cn(
-                      "py-3 px-4 text-base rounded-md transition-colors",
+                      "py-3 px-4 text-base rounded-lg transition-colors",
                       currentLanguage.code === lang.code 
                         ? "bg-red-600 text-white" 
                         : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -190,18 +190,18 @@ const MobileNav = ({
             </div>
             
             {/* Botones de usuario y carrito para móvil */}
-            <div className="flex flex-col space-y-4">
+            <div className="flex flex-col space-y-5"> {/* Aumentado el espacio entre elementos */}
               <Link 
                 to="/carrito" 
-                className="flex items-center justify-between p-4 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors"
+                className="flex items-center justify-between p-5 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
                 onClick={onClose}
               >
                 <div className="flex items-center">
-                  <ShoppingCart className="h-5 w-5 text-gray-600 mr-3" />
-                  <span className="text-base">Mi Carrito</span>
+                  <ShoppingCart className="h-6 w-6 text-gray-700 mr-4" />
+                  <span className="text-lg font-medium">Mi Carrito</span>
                 </div>
                 {cartItemCount > 0 && (
-                  <span className="bg-red-600 text-white rounded-full text-xs w-6 h-6 flex items-center justify-center font-bold">
+                  <span className="bg-red-600 text-white rounded-full text-sm w-7 h-7 flex items-center justify-center font-bold">
                     {cartItemCount}
                   </span>
                 )}
@@ -211,26 +211,26 @@ const MobileNav = ({
                 <>
                   <a 
                     href="#"
-                    className="flex items-center justify-start p-4 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors cursor-pointer"
+                    className="flex items-center justify-start p-5 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer"
                     onClick={(e) => {
                       e.preventDefault();
                       onDashboardClick();
                       onClose();
                     }}
                   >
-                    <User className="h-5 w-5 mr-3 text-gray-600" />
-                    <span className="text-base">Mi Cuenta</span>
+                    <User className="h-6 w-6 mr-4 text-gray-700" />
+                    <span className="text-lg font-medium">Mi Cuenta</span>
                   </a>
                   <a 
                     href="#"
-                    className="flex items-center justify-start p-4 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors cursor-pointer text-red-600 font-medium"
+                    className="flex items-center justify-center p-5 bg-red-50 rounded-xl hover:bg-red-100 transition-colors cursor-pointer text-red-600 text-lg font-medium"
                     onClick={(e) => {
                       e.preventDefault();
                       onSignOutClick();
                       onClose();
                     }}
                   >
-                    <span className="text-base">Cerrar Sesión</span>
+                    Cerrar Sesión
                   </a>
                 </>
               ) : (
@@ -239,9 +239,9 @@ const MobileNav = ({
                     onLoginClick();
                     onClose();
                   }}
-                  className="bg-red-600 hover:bg-red-700 text-white p-4 h-auto text-base"
+                  className="bg-red-600 hover:bg-red-700 text-white p-5 h-auto text-lg font-medium rounded-xl"
                 >
-                  <User className="h-5 w-5 mr-3" />
+                  <User className="h-6 w-6 mr-3" />
                   Iniciar Sesión
                 </Button>
               )}
