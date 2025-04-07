@@ -209,7 +209,7 @@ const SobreNosotros = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
               <div className="relative h-[300px]">
                 <img 
-                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80" 
+                  src="/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png" 
                   alt="Roger - CEO" 
                   className="w-full h-full object-cover"
                 />
