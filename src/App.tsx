@@ -77,6 +77,7 @@ const AppRoutes = () => {
       <Route path="/contacto" element={<Contacto />} />
       <Route path="/login" element={<Login />} />
       <Route path="/carrito" element={<Carrito />} />
+      <Route path="/zurich" element={<TourDetail />} /> {/* Nueva ruta específica para Tour de Zurich */}
       
       {/* Rutas protegidas */}
       <Route path="/dashboard" element={

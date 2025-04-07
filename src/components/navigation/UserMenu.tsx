@@ -71,7 +71,7 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
                 "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors relative",
                 isScrolled || !isHomePage
                   ? "text-gray-700 hover:text-red-600" 
-                  : "text-black hover:text-white/80"
+                  : "text-black hover:text-red-600"
               )}
               onClick={handleCartClick}
               aria-label="Carrito de compras"
@@ -96,8 +96,6 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
           className="relative" 
           onMouseEnter={handleOpenMenu}
           onMouseLeave={handleCloseMenu}
-          onFocus={handleOpenMenu}
-          onBlur={handleCloseMenu}
         >
           <TooltipProvider>
             <Tooltip>
@@ -109,9 +107,8 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
                     "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors",
                     isScrolled || !isHomePage
                       ? "text-gray-700 hover:text-red-600" 
-                      : "text-black hover:text-white/80"
+                      : "text-black hover:text-red-600"
                   )}
-                  onClick={handleDashboardClick}
                   aria-label="Mi cuenta"
                   aria-expanded={dropdownOpen}
                   aria-haspopup="menu"
@@ -124,32 +121,35 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
+          
+          {/* Menú desplegable con z-index superior y mejor posicionamiento */}
           <div 
             className={cn(
-              "absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 transition-all duration-200",
-              dropdownOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[-10px] pointer-events-none"
+              "absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50",
+              dropdownOpen ? "block" : "hidden"
             )}
+            style={{ zIndex: 100 }}
             role="menu"
             aria-orientation="vertical"
             aria-labelledby="user-menu-button"
           >
             <button 
               onClick={handleDashboardClick} 
-              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
+              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
               role="menuitem"
             >
               Dashboard
             </button>
             <button 
               onClick={handleReservationsClick} 
-              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
+              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
               role="menuitem"
             >
               Mis Reservas
             </button>
             <button 
               onClick={handleSignOut} 
-              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
+              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
               role="menuitem"
             >
               Cerrar Sesión
@@ -160,7 +160,7 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
         <Button 
           variant="ghost" 
           size="icon"
-          className="rounded-full"
+          className="rounded-full text-gray-700 hover:text-red-600"
           onClick={onLoginClick}
           aria-label="Iniciar sesión"
         >

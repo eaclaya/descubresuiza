@@ -50,9 +50,11 @@ export default function PlaceholderPage() {
       case "experiencias":
         return "/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png";
       case "tours":
-        return "/lovable-uploads/1adeb2a6-5d6f-4ae2-8f5c-1877cb40268e.png";
+        return "/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png"; // Imagen panorámica de Zurich
       case "servicios":
         return "/lovable-uploads/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png";
+      case "zurich": // Para la página específica del Tour de Zurich
+        return "/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png"; // Imagen panorámica de Zurich
       default:
         return "/lovable-uploads/b78ed0b9-6570-4415-bd64-8395c90333b9.png";
     }
@@ -95,7 +97,7 @@ export default function PlaceholderPage() {
               <span className="font-bold">{getPageTitle()}</span>
             </p>
             
-            <p className="text-lg text-white/80 mb-8 max-w-2xl mx-auto">
+            <p className="text-lg text-white mb-8 max-w-2xl mx-auto">
               Estamos trabajando arduamente para crear esta nueva experiencia inolvidable en Suiza.
               ¡Vuelve pronto para descubrir todo lo que tenemos preparado para ti!
             </p>
