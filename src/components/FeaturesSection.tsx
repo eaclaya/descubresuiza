@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ShieldCheck, Clock, Users, MountainSnow, CameraIcon, Compass } from "lucide-react";
 import { motion } from "framer-motion";
 import ImageCarousel from "./ImageCarousel";
@@ -12,6 +11,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import useEmblaCarousel from "embla-carousel-react";
 
 const FeaturesSection = () => {
   const features = [{
@@ -56,7 +56,6 @@ const FeaturesSection = () => {
     details: "Rutas temáticas, excursiones guiadas y senderos alpinos con mapas detallados y aplicaciones de navegación."
   }];
 
-  // Imágenes para el carousel
   const swissImages = [
     {
       url: "/lovable-uploads/9b192601-d91c-4cb0-a223-1049e991dd50.png",
@@ -83,7 +82,49 @@ const FeaturesSection = () => {
       alt: "Pueblo suizo cubierto de nieve en invierno",
     },
   ];
-  
+
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+  const autoplayIntervalRef = useRef(null);
+
+  useEffect(() => {
+    if (emblaApi) {
+      const autoplay = () => {
+        if (emblaApi.canScrollNext()) {
+          emblaApi.scrollNext();
+        } else {
+          emblaApi.scrollTo(0);
+        }
+      };
+
+      autoplayIntervalRef.current = setInterval(autoplay, 5000);
+
+      const onPointerDown = () => {
+        if (autoplayIntervalRef.current) {
+          clearInterval(autoplayIntervalRef.current);
+        }
+      };
+
+      const onPointerUp = () => {
+        if (autoplayIntervalRef.current) {
+          clearInterval(autoplayIntervalRef.current);
+        }
+        autoplayIntervalRef.current = setInterval(autoplay, 5000);
+      };
+
+      emblaApi.on('pointerDown', onPointerDown);
+      emblaApi.on('pointerUp', onPointerUp);
+
+      return () => {
+        if (autoplayIntervalRef.current) {
+          clearInterval(autoplayIntervalRef.current);
+          autoplayIntervalRef.current = null;
+        }
+        emblaApi.off('pointerDown', onPointerDown);
+        emblaApi.off('pointerUp', onPointerUp);
+      };
+    }
+  }, [emblaApi]);
+
   return <section id="features" className="py-20 bg-gray-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
@@ -178,25 +219,29 @@ const FeaturesSection = () => {
             </div>
             
             <div className="relative h-[500px] rounded-lg overflow-hidden shadow-xl">
-              <Carousel className="w-full">
-                <CarouselContent>
+              <div ref={emblaRef} className="overflow-hidden w-full h-full">
+                <div className="flex h-full">
                   {swissImages.map((image, index) => (
-                    <CarouselItem key={index}>
-                      <div className="p-1 h-[500px]">
-                        <img 
-                          src={image.url} 
-                          alt={image.alt} 
-                          className="w-full h-full object-cover rounded-lg" 
-                        />
-                      </div>
-                    </CarouselItem>
+                    <div key={index} className="flex-[0_0_100%] min-w-0 relative h-full">
+                      <img 
+                        src={image.url} 
+                        alt={image.alt} 
+                        className="w-full h-full object-cover" 
+                      />
+                    </div>
                   ))}
-                </CarouselContent>
-                <div className="absolute inset-0 flex items-center justify-between p-4 pointer-events-none">
-                  <CarouselPrevious className="pointer-events-auto" />
-                  <CarouselNext className="pointer-events-auto" />
                 </div>
-              </Carousel>
+              </div>
+              <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
+                {swissImages.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => emblaApi && emblaApi.scrollTo(index)}
+                    className="w-2 h-2 rounded-full bg-white/60 hover:bg-white transition-colors"
+                    aria-label={`Ver imagen ${index + 1}`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
