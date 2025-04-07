@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Search, Globe, User, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import ImageWithFallback from "./ImageWithFallback";
 
 // Idiomas disponibles
 const languages = [{
@@ -43,6 +44,7 @@ const Header = () => {
   const [currentLanguage, setCurrentLanguage] = useState<Language>(languages[0]);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const { user, signOut } = useAuth();
   
   const isHomePage = location.pathname === "/";
@@ -83,9 +85,25 @@ const Header = () => {
   const handleSignOut = async () => {
     try {
       await signOut();
-      window.location.href = '/';
+      navigate('/');
     } catch (error) {
       console.error("Error al cerrar sesión:", error);
+    }
+  };
+
+  // Manejar navegación al login
+  const handleLoginClick = () => {
+    navigate('/login');
+    if (isMenuOpen) {
+      setIsMenuOpen(false);
+    }
+  };
+
+  // Manejar navegación al dashboard
+  const handleDashboardClick = () => {
+    navigate('/dashboard');
+    if (isMenuOpen) {
+      setIsMenuOpen(false);
     }
   };
 
@@ -110,10 +128,11 @@ const Header = () => {
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 10 }}
                 >
-                  <img 
+                  <ImageWithFallback 
+                    src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
                     alt="Logo Descubre Suiza" 
                     className="h-12 w-auto" 
-                    src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
+                    fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png"
                   />
                 </motion.div>
               </Link>
@@ -285,45 +304,38 @@ const Header = () => {
                     </Tooltip>
                   </TooltipProvider>
                   <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
-                    <Link to="/perfil" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                      Mi Perfil
-                    </Link>
-                    <Link to="/mis-reservas" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                    <button 
+                      onClick={handleDashboardClick} 
+                      className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    >
+                      Dashboard
+                    </button>
+                    <button 
+                      onClick={() => navigate('/mis-reservas')} 
+                      className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    >
                       Mis Reservas
-                    </Link>
-                    {user.user_metadata?.isAdmin && (
-                      <Link to="/dashboard" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                        Dashboard
-                      </Link>
-                    )}
+                    </button>
                     <button onClick={handleSignOut} className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                       Cerrar Sesión
                     </button>
                   </div>
                 </div>
               ) : (
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button 
-                        variant="ghost" 
-                        className="p-2 rounded-full"
-                        asChild
-                      >
-                        <Link to="/login">
-                          <User className="h-5 w-5" />
-                        </Link>
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p>Iniciar sesión</p>
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
+                <Button 
+                  variant="ghost" 
+                  className="p-2 rounded-full"
+                  onClick={handleLoginClick}
+                >
+                  <User className="h-5 w-5" />
+                </Button>
               )}
               
-              <Button className="bg-red-600 text-white hover:bg-red-700">
-                <Link to="/tours" className="w-full">Reservar ahora</Link>
+              <Button 
+                className="bg-red-600 text-white hover:bg-red-700"
+                onClick={() => navigate('/tours')}
+              >
+                Reservar ahora
               </Button>
             </div>
             
@@ -477,11 +489,26 @@ const Header = () => {
                 <div className="pt-2">
                   {user ? (
                     <>
-                      <Link to="/perfil" className="w-full">
-                        <Button variant="outline" className="w-full mb-2" onClick={() => setIsMenuOpen(false)}>
-                          Mi Perfil
-                        </Button>
-                      </Link>
+                      <Button 
+                        variant="outline" 
+                        className="w-full mb-2" 
+                        onClick={() => {
+                          navigate('/dashboard');
+                          setIsMenuOpen(false);
+                        }}
+                      >
+                        Dashboard
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        className="w-full mb-2" 
+                        onClick={() => {
+                          navigate('/mis-reservas');
+                          setIsMenuOpen(false);
+                        }}
+                      >
+                        Mis Reservas
+                      </Button>
                       <Button 
                         variant="outline" 
                         className="w-full mb-2 border-red-200 text-red-600" 
@@ -494,12 +521,24 @@ const Header = () => {
                       </Button>
                     </>
                   ) : (
-                    <Button className="w-full bg-red-600 text-white hover:bg-red-700 mb-2" onClick={() => setIsMenuOpen(false)}>
-                      <Link to="/login" className="w-full">Iniciar Sesión</Link>
+                    <Button 
+                      className="w-full bg-red-600 text-white hover:bg-red-700 mb-2" 
+                      onClick={() => {
+                        navigate('/login');
+                        setIsMenuOpen(false);
+                      }}
+                    >
+                      Iniciar Sesión
                     </Button>
                   )}
-                  <Button className="w-full bg-red-600 text-white hover:bg-red-700" onClick={() => setIsMenuOpen(false)}>
-                    <Link to="/tours" className="w-full">Reservar ahora</Link>
+                  <Button 
+                    className="w-full bg-red-600 text-white hover:bg-red-700" 
+                    onClick={() => {
+                      navigate('/tours');
+                      setIsMenuOpen(false);
+                    }}
+                  >
+                    Reservar ahora
                   </Button>
                 </div>
               </div>
