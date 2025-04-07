@@ -39,7 +39,7 @@ const NuestroEquipo = () => {
       name: "Jorge",
       position: "Tour Guide",
       bio: "Con más de 15 años de experiencia en el sector turístico, Jorge transforma cada recorrido en una vivencia inolvidable. Habla español e inglés y domina la cultura local, mostrando los rincones más fascinantes de Suiza. Su pasión y entusiasmo hacen que cada viaje sea una experiencia única y llena de descubrimientos.",
-      image: "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      image: "/lovable-uploads/a2749ef4-1093-4c88-bed2-70781d83d12c.png",
       specialties: ["Historia local", "Rutas exclusivas", "Experiencias culturales"]
     },
     {
