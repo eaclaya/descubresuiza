@@ -35,8 +35,8 @@ const SobreNosotros = () => {
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute inset-0 bg-black opacity-40"></div>
           <img 
-            src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
-            alt="Espectacular paisaje de montañas y lagos en Suiza" 
+            src="/lovable-uploads/d952ce75-3826-4bdb-8938-74d777c79c81.png" 
+            alt="Tren rojo cruzando un puente en un paisaje invernal suizo" 
             className="w-full h-full object-cover"
           />
         </div>
