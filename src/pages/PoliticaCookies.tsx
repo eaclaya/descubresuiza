@@ -43,32 +43,34 @@ const PoliticaCookies = () => {
                 <p className="mb-4">
                   Utilizamos diferentes tipos de cookies para mejorar su experiencia en nuestro sitio web:
                 </p>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Tipo de cookie</TableHead>
-                      <TableHead>Propósito</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    <TableRow>
-                      <TableCell className="font-medium">Necesarias</TableCell>
-                      <TableCell>Estas cookies son esenciales para que pueda utilizar las características básicas del sitio web, como mantener el inicio de sesión.</TableCell>
-                    </TableRow>
-                    <TableRow>
-                      <TableCell className="font-medium">Preferencias</TableCell>
-                      <TableCell>Estas cookies nos permiten recordar información que cambia la forma en que se comporta o se ve el sitio, como su idioma preferido.</TableCell>
-                    </TableRow>
-                    <TableRow>
-                      <TableCell className="font-medium">Estadísticas</TableCell>
-                      <TableCell>Estas cookies nos ayudan a entender cómo los visitantes interactúan con el sitio mediante la recopilación y el informe de información de forma anónima.</TableCell>
-                    </TableRow>
-                    <TableRow>
-                      <TableCell className="font-medium">Marketing</TableCell>
-                      <TableCell>Estas cookies se utilizan para rastrear a los visitantes en los sitios web. La intención es mostrar anuncios relevantes y atractivos para el usuario individual.</TableCell>
-                    </TableRow>
-                  </TableBody>
-                </Table>
+                <div className="table-responsive">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Tipo de cookie</TableHead>
+                        <TableHead>Propósito</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      <TableRow>
+                        <TableCell className="font-medium">Necesarias</TableCell>
+                        <TableCell>Estas cookies son esenciales para que pueda utilizar las características básicas del sitio web, como mantener el inicio de sesión.</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="font-medium">Preferencias</TableCell>
+                        <TableCell>Estas cookies nos permiten recordar información que cambia la forma en que se comporta o se ve el sitio, como su idioma preferido.</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="font-medium">Estadísticas</TableCell>
+                        <TableCell>Estas cookies nos ayudan a entender cómo los visitantes interactúan con el sitio mediante la recopilación y el informe de información de forma anónima.</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="font-medium">Marketing</TableCell>
+                        <TableCell>Estas cookies se utilizan para rastrear a los visitantes en los sitios web. La intención es mostrar anuncios relevantes y atractivos para el usuario individual.</TableCell>
+                      </TableRow>
+                    </TableBody>
+                  </Table>
+                </div>
               </section>
               
               <section className="mb-8">

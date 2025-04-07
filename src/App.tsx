@@ -57,7 +57,7 @@ const App = () => (
             <Route path="/admin/galeria" element={<AdminGaleria />} />
             <Route path="/admin/configuracion" element={<AdminConfiguracion />} />
             
-            {/* Nuevas páginas */}
+            {/* Páginas de políticas y legales */}
             <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
             <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
             <Route path="/politica-cookies" element={<PoliticaCookies />} />

@@ -72,14 +72,54 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
-    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply tracking-tight;
+    @apply tracking-tight font-bold;
+  }
+
+  /* Mejoras de accesibilidad */
+  :focus {
+    @apply outline-2 outline-offset-2;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Mejoras para formularios accesibles */
+  input:focus, 
+  textarea:focus, 
+  select:focus, 
+  button:focus {
+    @apply outline-red-500;
+  }
+  
+  [aria-busy="true"] {
+    cursor: progress;
+  }
+  
+  [aria-disabled="true"] {
+    cursor: not-allowed;
   }
 }
 
@@ -166,6 +206,17 @@
   text-shadow: 0 4px 8px rgba(0,0,0,0.12);
 }
 
+/* Reduced motion preferences */
+@media (prefers-reduced-motion) {
+  .hero-animation,
+  .feature-card:hover,
+  .img-hover-zoom img:hover {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+
 /* Scroll animations */
 .fade-in-up {
   opacity: 0;
@@ -202,6 +253,24 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 1rem;
+}
+
+/* Skip to content link - accesibilidad */
+.skip-to-content {
+  position: fixed;
+  top: -100%;
+  left: 0;
+  z-index: 100;
+  background: white;
+  color: #e53e3e;
+  padding: 0.5rem 1rem;
+  transition: top 0.3s;
+  font-weight: bold;
+  border: 2px solid #e53e3e;
+}
+
+.skip-to-content:focus {
+  top: 0;
 }
 
 /* Price tag */
@@ -249,4 +318,28 @@
 
 .pulse-review {
   animation: pulse-border 2s infinite;
+}
+
+/* Botones con colores de la bandera suiza */
+.btn-swiss {
+  background-color: #ff0000;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+.btn-swiss:hover {
+  background-color: #d40000;
+}
+
+/* Accesibilidad tablas */
+.table-responsive {
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .table-responsive {
+    display: block;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
 }

@@ -12,6 +12,7 @@ import {
   Shield, 
   Award
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -32,7 +33,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center text-sm text-gray-600">
                 <Mail className="w-4 h-4 text-red-600 mr-3" />
-                <span>info@descubresuiza.com</span>
+                <a href="mailto:info@descubresuiza.com" className="hover:text-red-600">info@descubresuiza.com</a>
               </div>
               <div className="flex items-center text-sm text-gray-600">
                 <MapPin className="w-4 h-4 text-red-600 mr-3" />
@@ -48,39 +49,40 @@ const Footer = () => {
           <div>
             <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Destinos</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Alpes Suizos</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Región de Jungfrau</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Lago de Ginebra</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Cantón del Tesino</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Engadina</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Región de Zermatt</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Ciudades principales</a></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Alpes Suizos</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Región de Jungfrau</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Lago de Ginebra</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Cantón del Tesino</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Engadina</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Región de Zermatt</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Ciudades principales</Link></li>
             </ul>
           </div>
           
           <div>
             <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Tours & Experiencias</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Suiza Esencial</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Suiza Panorámica</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Gran Tour Suizo</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Trenes panorámicos</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Aventura en los Alpes</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Rutas gastronómicas</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Tours personalizados</a></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Suiza Esencial</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Suiza Panorámica</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Gran Tour Suizo</Link></li>
+              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Trenes panorámicos</Link></li>
+              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Aventura en los Alpes</Link></li>
+              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Rutas gastronómicas</Link></li>
+              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Tours personalizados</Link></li>
             </ul>
           </div>
           
           <div>
             <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Enlaces rápidos</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Sobre nosotros</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">FAQ</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Blog de viajes</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Testimonios</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Contacto</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Términos y condiciones</a></li>
-              <li><a href="#" className="text-sm text-gray-600 hover:text-red-600">Política de privacidad</a></li>
+              <li><Link to="/sobre-nosotros" className="text-sm text-gray-600 hover:text-red-600">Sobre nosotros</Link></li>
+              <li><Link to="/faq" className="text-sm text-gray-600 hover:text-red-600">FAQ</Link></li>
+              <li><Link to="/blog" className="text-sm text-gray-600 hover:text-red-600">Blog de viajes</Link></li>
+              <li><Link to="/#testimonios" className="text-sm text-gray-600 hover:text-red-600">Testimonios</Link></li>
+              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Contacto</Link></li>
+              <li><Link to="/terminos-condiciones" className="text-sm text-gray-600 hover:text-red-600">Términos y condiciones</Link></li>
+              <li><Link to="/politica-privacidad" className="text-sm text-gray-600 hover:text-red-600">Política de privacidad</Link></li>
+              <li><Link to="/politica-cookies" className="text-sm text-gray-600 hover:text-red-600">Política de cookies</Link></li>
             </ul>
           </div>
         </div>
@@ -116,16 +118,16 @@ const Footer = () => {
             &copy; {currentYear} Descubre Suiza. Todos los derechos reservados. IATA: 12345678
           </p>
           <div className="flex space-x-6">
-            <a href="#" className="text-gray-400 hover:text-red-600" aria-label="Facebook">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Facebook">
               <Facebook className="w-5 h-5" />
             </a>
-            <a href="#" className="text-gray-400 hover:text-red-600" aria-label="Twitter">
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Twitter">
               <Twitter className="w-5 h-5" />
             </a>
-            <a href="#" className="text-gray-400 hover:text-red-600" aria-label="Instagram">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Instagram">
               <Instagram className="w-5 h-5" />
             </a>
-            <a href="#" className="text-gray-400 hover:text-red-600" aria-label="YouTube">
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="YouTube">
               <Youtube className="w-5 h-5" />
             </a>
           </div>

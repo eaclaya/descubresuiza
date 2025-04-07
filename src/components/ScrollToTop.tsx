@@ -42,7 +42,10 @@ const ScrollToTop = () => {
           className="fixed bottom-6 right-6 p-3 rounded-full bg-red-600 text-white shadow-lg z-40 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
           aria-label="Volver arriba"
         >
-          <ChevronUp className="h-6 w-6" />
+          <div className="relative">
+            <ChevronUp className="h-6 w-6" />
+            <span className="sr-only">Volver arriba</span>
+          </div>
         </motion.button>
       )}
     </AnimatePresence>
