@@ -23,7 +23,7 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
             "text-sm px-3 py-2 font-medium transition-colors",
             isActive('/') 
               ? 'text-red-600' 
-              : scrolled || !isHomePage
+              : isScrolled || !isHomePage
                 ? 'text-gray-700 hover:text-red-600'
                 : 'text-black hover:text-white/80'
           )}
