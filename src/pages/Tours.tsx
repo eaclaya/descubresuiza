@@ -83,18 +83,13 @@ const Tours = () => {
           const defaultTours = [
             {
               id: "zurich",
-              title: "Tour de Zúrich, Fábrica de Chocolate Lindt y Cataratas del Rin",
-              description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura, gastronomía y naturaleza en un tour inolvidable que incluye la visita a la Fábrica de Chocolate Lindt y las impresionantes Cataratas del Rin.",
+              title: "Tour de Zúrich",
+              description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura, gastronomía y naturaleza en un tour inolvidable por la ciudad...",
               price: 170,
               regularPrice: 195,
-              duration: "8 horas",
-              features: ["Visita a las Cataratas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt"],
-              image_url: "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
-              images: [
-                "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
-                "/lovable-uploads/e241a7f1-e20f-4d40-bee8-382f20309a85.png", 
-                "/lovable-uploads/73d17189-e053-4a89-b3bb-d15935eb6052.png"
-              ],
+              duration: "1 día",
+              features: ["Visita a las Cascadas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt"],
+              image_url: "/lovable-uploads/9014f779-bd66-4f5a-b681-3b5351876e41.png",
               type: "grupal",
               max_people: 7,
               rating: 4.9,
@@ -153,13 +148,13 @@ const Tours = () => {
         setTours([
           {
             id: "zurich",
-            title: "Tour de Zúrich, Fábrica de Chocolate Lindt y Cataratas del Rin",
-            description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura y gastronomía en un tour inolvidable que incluye la visita a la Fábrica de Chocolate Lindt y las impresionantes Cataratas del Rin.",
+            title: "Tour de Zúrich",
+            description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura y gastronomía en un tour inolvidable por la ciudad...",
             price: 170,
             regularPrice: 195,
-            duration: "8 horas",
-            features: ["Visita a las Cataratas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt"],
-            image_url: "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
+            duration: "1 día",
+            features: ["Visita a las Cascadas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt"],
+            image_url: "/lovable-uploads/9014f779-bd66-4f5a-b681-3b5351876e41.png",
             type: "grupal",
             max_people: 7,
             rating: 4.9,
@@ -430,7 +425,7 @@ const TourCard = ({ tour, pricing }: TourCardProps) => {
       <Link to={`/tour/${tour.id}`} className="relative">
         <AspectRatio ratio={3/2} className="relative overflow-hidden group">
           <img 
-            src={tour.images?.[0] || tour.image_url} 
+            src={tour.image_url} 
             alt={tour.title} 
             className="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
           />
@@ -472,12 +467,6 @@ const TourCard = ({ tour, pricing }: TourCardProps) => {
             <Clock className="h-4 w-4 mr-1" />
             {tour.duration}
           </div>
-          {tour.max_people && (
-            <div className="flex items-center">
-              <Users className="h-4 w-4 mr-1" />
-              Máx. {tour.max_people}
-            </div>
-          )}
           <div className="flex items-center">
             <MapPin className="h-4 w-4 mr-1" />
             Suiza
@@ -490,14 +479,8 @@ const TourCard = ({ tour, pricing }: TourCardProps) => {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-baseline gap-2">
               <div className="font-bold text-xl">
-                {isDiscounted ? (
-                  <>
-                    Oferta desde {displayPrice} CHF 
-                    <span className="text-gray-500 text-sm line-through ml-2">{displayRegularPrice} CHF</span>
-                  </>
-                ) : (
-                  `${displayPrice} CHF`
-                )}
+                Oferta desde {displayPrice} CHF 
+                <span className="text-gray-500 text-sm line-through ml-2">{displayRegularPrice} CHF</span>
               </div>
             </div>
             <div className="text-gray-500 text-sm">por persona</div>
