@@ -44,19 +44,20 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
         { title: "Guías Especializados", path: "/servicios/guias" },
         { title: "Fotografía", path: "/servicios/fotografias" },
         { title: "Consultoría de Viajes", path: "/servicios/consultoria" }
+      ] 
+    },
+    {
+      title: "Sobre Nosotros",
+      path: "/sobre-nosotros",
+      submenu: [
+        { title: "Conoce a nuestro equipo", path: "/nuestro-equipo" },
+        { title: "Nuestra Flota", path: "/flota" }
       ]
     },
     {
       title: "Blog",
       path: "/blog",
       submenu: []
-    },
-    {
-      title: "Sobre Nosotros",
-      path: "/sobre-nosotros",
-      submenu: [
-        { title: "Conoce a nuestro equipo", path: "/nuestro-equipo" }
-      ]
     },
     {
       title: "Contacto",

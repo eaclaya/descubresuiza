@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -33,8 +32,8 @@ import { useAuth } from "./components/AuthContext";
 import MisReservas from "./pages/MisReservas";
 import Carrito from "./pages/Carrito";
 import PlaceholderPage from "./pages/PlaceholderPage";
+import Flota from "./pages/Flota";
 
-// Componente protegido que verifica si el usuario está autenticado
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
   
@@ -77,6 +76,7 @@ const AppRoutes = () => {
       <Route path="/contacto" element={<Contacto />} />
       <Route path="/login" element={<Login />} />
       <Route path="/carrito" element={<Carrito />} />
+      <Route path="/flota" element={<Flota />} />
       
       {/* Ruta específica para Tour de Zurich */}
       <Route path="/zurich" element={<TourDetail />} />

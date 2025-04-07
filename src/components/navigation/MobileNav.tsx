@@ -71,14 +71,15 @@ const MobileNav = ({
         { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
       ] 
     },
-    { path: "/blog", text: "Blog" },
     { 
       path: "/sobre-nosotros", 
       text: "Sobre Nosotros",
       submenu: [
-        { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" }
+        { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" },
+        { path: "/flota", text: "Nuestra Flota" }
       ]
     },
+    { path: "/blog", text: "Blog" },
     { path: "/contacto", text: "Contacto" }
   ];
 

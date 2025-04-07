@@ -36,6 +36,12 @@ export function MainNav({
         Servicios
       </Link>
       <Link
+        to="/flota"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+      >
+        Flota
+      </Link>
+      <Link
         to="/blog"
         className="text-sm font-medium transition-colors hover:text-red-600"
       >
