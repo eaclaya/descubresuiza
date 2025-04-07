@@ -8,8 +8,14 @@ import { MainNav } from "./MainNav";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/components/AuthContext";
+import LanguageSelector from "./navigation/LanguageSelector";
 
-const TopNav = () => {
+interface TopNavProps {
+  isHomePage?: boolean;
+  forceWhite?: boolean;
+}
+
+const TopNav = ({ isHomePage = false, forceWhite = false }: TopNavProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -40,10 +46,13 @@ const TopNav = () => {
     }
   };
 
+  // Determine if we should use the white background style
+  const useWhiteStyle = forceWhite || scrolled || !isHomePage;
+
   return (
     <header className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-      scrolled 
+      useWhiteStyle
         ? "bg-white shadow-md" 
         : "bg-black/20 backdrop-blur-sm"
     )}>
@@ -52,7 +61,7 @@ const TopNav = () => {
           <div className="flex items-center">
             <Logo />
             <div className="hidden lg:ml-10 lg:block">
-              <MainNav className={scrolled ? "text-gray-700" : "text-white"} />
+              <MainNav isWhite={useWhiteStyle} />
             </div>
           </div>
           
@@ -62,7 +71,7 @@ const TopNav = () => {
               size="icon"
               className={cn(
                 "hidden sm:flex",
-                scrolled ? "text-gray-700 hover:text-red-600" : "text-white hover:text-white/80"
+                useWhiteStyle ? "text-gray-700 hover:text-red-600" : "text-white hover:text-white/80"
               )}
               onClick={() => setSearchOpen(!searchOpen)}
               aria-label="Search"
@@ -70,24 +79,25 @@ const TopNav = () => {
               <Search className="h-5 w-5" />
             </Button>
             
-            <Button
-              variant="ghost"
-              size="icon"
-              className={cn(
-                "hidden sm:flex",
-                scrolled ? "text-gray-700 hover:text-red-600" : "text-white hover:text-white/80"
-              )}
-              aria-label="Language"
-            >
-              <Globe className="h-5 w-5" />
-              <span className="ml-1">ES</span>
-            </Button>
+            <LanguageSelector 
+              currentLanguage={{ code: "es", name: "Español" }}
+              languages={[
+                { code: "es", name: "Español" },
+                { code: "en", name: "English" },
+                { code: "de", name: "Deutsch" },
+                { code: "fr", name: "Français" }
+              ]}
+              onLanguageChange={() => {}}
+              isScrolled={scrolled}
+              isHomePage={isHomePage}
+              forceWhite={forceWhite}
+            />
             
             <Button
               variant="ghost"
               size="icon"
               className={cn(
-                scrolled ? "text-gray-700 hover:text-red-600" : "text-white hover:text-white/80"
+                useWhiteStyle ? "text-gray-700 hover:text-red-600" : "text-white hover:text-white/80"
               )}
               aria-label="Shopping cart"
             >
@@ -101,7 +111,7 @@ const TopNav = () => {
                   size="icon"
                   className={cn(
                     "flex items-center gap-2",
-                    scrolled ? "text-gray-700 hover:text-red-600" : "text-white hover:text-white/80"
+                    useWhiteStyle ? "text-gray-700 hover:text-red-600" : "text-white hover:text-white/80"
                   )}
                   aria-label="User account"
                 >
@@ -146,7 +156,7 @@ const TopNav = () => {
               size="icon"
               className={cn(
                 "md:hidden",
-                scrolled ? "text-gray-700" : "text-white"
+                useWhiteStyle ? "text-gray-700" : "text-white"
               )}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
