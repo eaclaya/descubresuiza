@@ -81,6 +81,9 @@ export function DesktopNav({
     setActiveSubmenu(null);
   };
 
+  // Determinar el color del texto según la condición
+  const textColorClass = isHomePage && !isScrolled ? "text-black" : navTextColor;
+
   return (
     <nav
       className={cn("hidden lg:flex items-center space-x-4 lg:space-x-6", className)}
@@ -97,15 +100,18 @@ export function DesktopNav({
             to={item.path}
             className={cn(
               "flex items-center text-sm font-medium transition-colors hover:text-red-600",
-              isHomePage && !isScrolled ? "text-black" : navTextColor
+              textColorClass
             )}
           >
             {item.text}
             {item.submenu && (
-              <ChevronDown className={cn(
-                "ml-1 h-4 w-4 transition-transform duration-200",
-                activeSubmenu === item.path && "rotate-180"
-              )} />
+              <ChevronDown 
+                className={cn(
+                  "ml-1 h-4 w-4 transition-transform duration-200",
+                  activeSubmenu === item.path && "rotate-180",
+                  textColorClass // Aplicar el mismo color de texto al ícono
+                )} 
+              />
             )}
           </Link>
           
