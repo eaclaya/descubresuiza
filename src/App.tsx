@@ -30,6 +30,9 @@ import PoliticaCookies from "./pages/PoliticaCookies";
 import FAQ from "./pages/FAQ";
 import CookieConsent from "./components/CookieConsent";
 import { useAuth } from "./components/AuthContext";
+import MisReservas from "./pages/MisReservas";
+import Carrito from "./pages/Carrito";
+import PlaceholderPage from "./pages/PlaceholderPage";
 
 // Componente protegido que verifica si el usuario está autenticado
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
@@ -73,11 +76,17 @@ const AppRoutes = () => {
       <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
       <Route path="/contacto" element={<Contacto />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/carrito" element={<Carrito />} />
       
       {/* Rutas protegidas */}
       <Route path="/dashboard" element={
         <ProtectedRoute>
           <Dashboard />
+        </ProtectedRoute>
+      } />
+      <Route path="/mis-reservas" element={
+        <ProtectedRoute>
+          <MisReservas />
         </ProtectedRoute>
       } />
       <Route path="/admin/blog" element={
@@ -102,23 +111,23 @@ const AppRoutes = () => {
       <Route path="/politica-cookies" element={<PoliticaCookies />} />
       <Route path="/faq" element={<FAQ />} />
 
-      {/* Rutas de submenu para experiencias */}
-      <Route path="/experiencias/lagos" element={<NotFound />} />
-      <Route path="/experiencias/trenes" element={<NotFound />} />
-      <Route path="/experiencias/paisajes" element={<NotFound />} />
-      <Route path="/experiencias/gastronomia" element={<NotFound />} />
+      {/* Rutas de submenu para experiencias con páginas placeholder */}
+      <Route path="/experiencias/lagos" element={<PlaceholderPage />} />
+      <Route path="/experiencias/trenes" element={<PlaceholderPage />} />
+      <Route path="/experiencias/paisajes" element={<PlaceholderPage />} />
+      <Route path="/experiencias/gastronomia" element={<PlaceholderPage />} />
       
-      {/* Rutas de submenu para tours */}
-      <Route path="/tours/zurich" element={<NotFound />} />
-      <Route path="/tours/alpes" element={<NotFound />} />
-      <Route path="/tours/privados" element={<NotFound />} />
-      <Route path="/tours/grupos" element={<NotFound />} />
+      {/* Rutas de submenu para tours con páginas placeholder */}
+      <Route path="/tours/zurich" element={<PlaceholderPage />} />
+      <Route path="/tours/alpes" element={<PlaceholderPage />} />
+      <Route path="/tours/privados" element={<PlaceholderPage />} />
+      <Route path="/tours/grupos" element={<PlaceholderPage />} />
       
-      {/* Rutas de submenu para servicios */}
-      <Route path="/servicios/traslados" element={<NotFound />} />
-      <Route path="/servicios/guias" element={<NotFound />} />
-      <Route path="/servicios/fotografias" element={<NotFound />} />
-      <Route path="/servicios/consultoria" element={<NotFound />} />
+      {/* Rutas de submenu para servicios con páginas placeholder */}
+      <Route path="/servicios/traslados" element={<PlaceholderPage />} />
+      <Route path="/servicios/guias" element={<PlaceholderPage />} />
+      <Route path="/servicios/fotografias" element={<PlaceholderPage />} />
+      <Route path="/servicios/consultoria" element={<PlaceholderPage />} />
       
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />

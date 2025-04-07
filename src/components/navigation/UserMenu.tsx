@@ -10,6 +10,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useState } from "react";
+import { useToast } from "@/components/ui/use-toast";
 
 interface UserMenuProps {
   user: any | null;
@@ -23,6 +24,7 @@ interface UserMenuProps {
 const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartItemCount = 0 }: UserMenuProps) => {
   const navigate = useNavigate();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const { toast } = useToast();
   
   const handleOpenMenu = () => {
     setDropdownOpen(true);
@@ -34,6 +36,26 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
 
   const handleCartClick = () => {
     navigate('/carrito');
+  };
+
+  const handleDashboardClick = () => {
+    navigate('/dashboard');
+    handleCloseMenu();
+  };
+
+  const handleReservationsClick = () => {
+    navigate('/mis-reservas');
+    handleCloseMenu();
+  };
+
+  const handleSignOut = () => {
+    onSignOut();
+    handleCloseMenu();
+    toast({
+      title: "Sesión cerrada",
+      description: "Has cerrado sesión correctamente",
+      duration: 3000,
+    });
   };
   
   return (
@@ -89,7 +111,7 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
                       ? "text-gray-700 hover:text-red-600" 
                       : "text-black hover:text-white/80"
                   )}
-                  onClick={() => navigate('/dashboard')}
+                  onClick={handleDashboardClick}
                   aria-label="Mi cuenta"
                   aria-expanded={dropdownOpen}
                   aria-haspopup="menu"
@@ -112,21 +134,21 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
             aria-labelledby="user-menu-button"
           >
             <button 
-              onClick={() => navigate('/dashboard')} 
+              onClick={handleDashboardClick} 
               className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
               role="menuitem"
             >
               Dashboard
             </button>
             <button 
-              onClick={() => navigate('/mis-reservas')} 
+              onClick={handleReservationsClick} 
               className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
               role="menuitem"
             >
               Mis Reservas
             </button>
             <button 
-              onClick={onSignOut} 
+              onClick={handleSignOut} 
               className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
               role="menuitem"
             >

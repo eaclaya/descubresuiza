@@ -15,7 +15,7 @@ const ScrollToTop = () => {
     
     // También puede capturar cualquier manejo especial para ciertas rutas
     const handleSpecificRoutes = () => {
-      // Aquí puedes agregar lógica específica por ruta si es necesario
+      // Registrar la navegación por propósitos de seguimiento
       console.log('Navegación a:', pathname);
     };
     
