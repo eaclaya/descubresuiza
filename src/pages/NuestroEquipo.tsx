@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -78,8 +77,8 @@ const NuestroEquipo = () => {
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40"></div>
           <img 
-            src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
-            alt="Equipo de Descubre Suiza" 
+            src="https://images.unsplash.com/photo-1469474968028-56623f02e42e" 
+            alt="Paisaje de montaña suiza" 
             className="w-full h-full object-cover scale-110 animate-subtle-zoom"
             style={{transform: "scale(1.05)"}}
           />
