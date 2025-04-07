@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -37,7 +38,6 @@ import MisReservas from "./pages/MisReservas";
 import Carrito from "./pages/Carrito";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import Flota from "./pages/Flota";
-import AlpesTour from "./pages/tours/AlpesTour";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -90,11 +90,8 @@ const AppRoutes = () => {
       <Route path="/carrito" element={<Carrito />} />
       <Route path="/flota" element={<Flota />} />
       
-      {/* Tour de Zurich */}
+      {/* Ruta específica para Tour de Zurich - ahora solo mantenemos una ruta */}
       <Route path="/tours/zurich" element={<TourDetail />} /> 
-      
-      {/* Nueva ruta para el Tour de los Alpes */}
-      <Route path="/tours/alpes" element={<AlpesTour />} />
       
       {/* Redireccionamiento de la ruta antigua a la nueva */}
       <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
@@ -133,6 +130,7 @@ const AppRoutes = () => {
       <Route path="/faq" element={<FAQ />} />
 
       {/* Rutas de submenu para tours con páginas placeholder */}
+      <Route path="/tours/alpes" element={<PlaceholderPage />} />
       <Route path="/tours/privados" element={<PlaceholderPage />} />
       <Route path="/tours/grupos" element={<PlaceholderPage />} />
       

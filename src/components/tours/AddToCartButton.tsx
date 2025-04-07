@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { ShoppingCart } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { TourPlan } from './types';
+import { TourPlan } from './TourPricing';
 
 interface AddToCartButtonProps {
   tourId: string;

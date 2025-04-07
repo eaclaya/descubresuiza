@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
@@ -5,7 +6,25 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Info } from 'lucide-react';
-import { TourMapProps } from './types';
+
+// Declaramos la interfaz para las coordenadas
+interface Coordinates {
+  lng: number;
+  lat: number;
+}
+
+interface Location {
+  id: string;
+  name: string;
+  description: string;
+  coordinates: Coordinates;
+}
+
+interface TourMapProps {
+  locations: Location[];
+  center?: Coordinates;
+  zoom?: number;
+}
 
 const TourMap: React.FC<TourMapProps> = ({ 
   locations, 
@@ -18,6 +37,7 @@ const TourMap: React.FC<TourMapProps> = ({
   const [tokenSubmitted, setTokenSubmitted] = useState<boolean>(false);
   const [mapLoaded, setMapLoaded] = useState<boolean>(false);
   
+  // Inicializa el mapa cuando se proporciona el token
   useEffect(() => {
     if (!mapboxToken || !tokenSubmitted || !mapContainer.current) return;
     
@@ -31,19 +51,24 @@ const TourMap: React.FC<TourMapProps> = ({
         zoom: zoom
       });
   
+      // Agregar controles de navegación
       map.current.addControl(
         new mapboxgl.NavigationControl(),
         'top-right'
       );
   
+      // Cuando el mapa se ha cargado, agregamos marcadores y rutas
       map.current.on('load', () => {
         setMapLoaded(true);
         
+        // Agregar marcadores para cada ubicación
         locations.forEach((location, index) => {
+          // Crear elemento personalizado como marcador
           const el = document.createElement('div');
           el.className = 'marker';
           el.innerHTML = `<div class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-sm">${index + 1}</div>`;
           
+          // Crear y agregar el marcador al mapa
           new mapboxgl.Marker(el)
             .setLngLat([location.coordinates.lng, location.coordinates.lat])
             .setPopup(new mapboxgl.Popup({ offset: 25 })
@@ -51,7 +76,9 @@ const TourMap: React.FC<TourMapProps> = ({
             .addTo(map.current!);
         });
         
+        // Si hay más de una ubicación, crear una ruta entre ellas
         if (locations.length > 1) {
+          // Crear una línea para conectar los puntos
           const routeCoordinates = locations.map(location => 
             [location.coordinates.lng, location.coordinates.lat]
           );
@@ -83,6 +110,7 @@ const TourMap: React.FC<TourMapProps> = ({
             }
           });
           
+          // Ajustar el mapa para mostrar todas las ubicaciones
           const bounds = new mapboxgl.LngLatBounds();
           routeCoordinates.forEach(coord => bounds.extend(coord as [number, number]));
           
@@ -110,6 +138,7 @@ const TourMap: React.FC<TourMapProps> = ({
     }
   };
   
+  // Estilos CSS para los marcadores
   useEffect(() => {
     const style = document.createElement('style');
     style.innerHTML = `
@@ -131,6 +160,7 @@ const TourMap: React.FC<TourMapProps> = ({
     };
   }, []);
   
+  // Si no hay token, mostrar formulario para ingresarlo
   if (!tokenSubmitted) {
     return (
       <Card className="p-5">
