@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -20,7 +19,6 @@ import {
 } from "@/components/ui/select";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 
-// Tipos de Tour
 interface Tour {
   id: string;
   title: string;
@@ -37,7 +35,6 @@ interface Tour {
   reviewsCount?: number;
 }
 
-// Planes de precios para cada tour
 interface TourPlans {
   [tourId: string]: {
     group: { regular: number; discount: number };
@@ -53,7 +50,6 @@ const Tours = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOrder, setSortOrder] = useState("recommended");
   
-  // Planes de precios para el tour de Zurich
   const tourPrices: TourPlans = {
     "zurich": {
       group: { regular: 195, discount: 170 },
@@ -75,7 +71,6 @@ const Tours = () => {
           throw error;
         }
         
-        // Asegurarse de que el tour de Zurich existe
         let zurichExists = false;
         let tours = [];
         
@@ -84,7 +79,6 @@ const Tours = () => {
           tours = data;
         }
         
-        // Si Zurich no existe en los datos, lo añadimos
         if (!zurichExists) {
           const defaultTours = [
             {
@@ -95,9 +89,9 @@ const Tours = () => {
               regularPrice: 195,
               duration: "8 horas",
               features: ["Visita a las Cataratas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt"],
-              image_url: "/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png",
+              image_url: "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
               images: [
-                "/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png",
+                "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
                 "/lovable-uploads/e241a7f1-e20f-4d40-bee8-382f20309a85.png", 
                 "/lovable-uploads/73d17189-e053-4a89-b3bb-d15935eb6052.png"
               ],
@@ -156,7 +150,6 @@ const Tours = () => {
         setTours(tours);
       } catch (error) {
         console.error("Error al cargar tours:", error);
-        // Cargar tours predeterminados en caso de error
         setTours([
           {
             id: "zurich",
@@ -166,7 +159,7 @@ const Tours = () => {
             regularPrice: 195,
             duration: "8 horas",
             features: ["Visita a las Cataratas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt"],
-            image_url: "/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png",
+            image_url: "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
             type: "grupal",
             max_people: 7,
             rating: 4.9,
@@ -180,17 +173,14 @@ const Tours = () => {
     
     fetchTours();
   }, []);
-  
-  // Filtrar por tipo y término de búsqueda
+
   const filterTours = () => {
     let filtered = [...tours];
     
-    // Filtrar por tipo (grupal, privado, todos)
     if (activeTab !== "all") {
       filtered = filtered.filter(tour => tour.type === activeTab);
     }
     
-    // Filtrar por término de búsqueda
     if (searchTerm.trim() !== "") {
       const term = searchTerm.toLowerCase();
       filtered = filtered.filter(tour => 
@@ -200,7 +190,6 @@ const Tours = () => {
       );
     }
     
-    // Ordenar tours
     switch (sortOrder) {
       case "price_asc":
         filtered.sort((a, b) => a.price - b.price);
@@ -213,17 +202,15 @@ const Tours = () => {
         break;
       case "duration":
         filtered.sort((a, b) => {
-          // Extraer horas como número para ordenar
           const getHours = (duration: string) => {
             const match = duration.match(/(\d+)\s*(?:horas?|h)/i);
-            return match ? parseInt(match[1]) : 24; // Valor por defecto si no se encuentra
+            return match ? parseInt(match[1]) : 24;
           };
           return getHours(a.duration) - getHours(b.duration);
         });
         break;
       case "recommended":
       default:
-        // Por defecto, los mejores valorados primero
         filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
         break;
     }
@@ -250,11 +237,10 @@ const Tours = () => {
       <Header />
       
       <main className="flex-grow">
-        {/* Hero Section */}
         <section className="relative h-[50vh] bg-gradient-to-r from-red-600 to-red-700 text-white overflow-hidden">
           <div className="absolute inset-0 opacity-30">
             <img 
-              src="/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png" 
+              src="/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png" 
               alt="Suiza panorámica" 
               className="w-full h-full object-cover"
             />
@@ -282,7 +268,6 @@ const Tours = () => {
           </div>
         </section>
         
-        {/* Filtros y Búsqueda */}
         <section className="bg-white py-8 border-b">
           <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row gap-4">
@@ -319,7 +304,6 @@ const Tours = () => {
           </div>
         </section>
         
-        {/* Tours Section */}
         <section id="tours-section" className="py-16 bg-gray-50">
           <div className="container mx-auto px-4">
             <div className="mb-8">
@@ -402,7 +386,6 @@ const Tours = () => {
           </div>
         </section>
         
-        {/* CTA Section */}
         <section className="py-16 bg-gradient-to-r from-red-600 to-red-700 text-white">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-6">¿No encuentras el tour perfecto?</h2>
@@ -506,10 +489,16 @@ const TourCard = ({ tour, pricing }: TourCardProps) => {
         <div className="mt-auto">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-baseline gap-2">
-              <div className="font-bold text-xl">{displayPrice} CHF</div>
-              {isDiscounted && (
-                <div className="text-gray-500 text-sm line-through">{displayRegularPrice} CHF</div>
-              )}
+              <div className="font-bold text-xl">
+                {isDiscounted ? (
+                  <>
+                    Oferta desde {displayPrice} CHF 
+                    <span className="text-gray-500 text-sm line-through ml-2">{displayRegularPrice} CHF</span>
+                  </>
+                ) : (
+                  `${displayPrice} CHF`
+                )}
+              </div>
             </div>
             <div className="text-gray-500 text-sm">por persona</div>
           </div>
