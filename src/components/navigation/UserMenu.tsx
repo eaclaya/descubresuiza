@@ -28,19 +28,20 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage }: Use
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button 
-                  type="button" 
+                <Button 
+                  variant="ghost"
+                  size="icon" 
                   className={cn(
-                    "flex items-center justify-center p-2 rounded-full hover:bg-gray-100 transition-colors",
+                    "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors",
                     isScrolled || !isHomePage
                       ? "text-gray-700 hover:text-red-600" 
                       : "text-black hover:text-white/80"
-                  )} 
-                  aria-expanded="false" 
-                  aria-haspopup="true"
+                  )}
+                  onClick={() => navigate('/dashboard')}
+                  aria-label="Mi cuenta"
                 >
                   <User className="h-5 w-5" />
-                </button>
+                </Button>
               </TooltipTrigger>
               <TooltipContent>
                 <p>Mi cuenta</p>
@@ -71,8 +72,10 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage }: Use
       ) : (
         <Button 
           variant="ghost" 
-          className="p-2 rounded-full"
+          size="icon"
+          className="rounded-full"
           onClick={onLoginClick}
+          aria-label="Iniciar sesión"
         >
           <User className="h-5 w-5" />
         </Button>
