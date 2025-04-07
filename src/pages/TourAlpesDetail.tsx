@@ -14,14 +14,14 @@ const TourAlpesDetail = () => {
   return (
     <>
       <Helmet>
-        <title>Tour de los Alpes Suizos | Descubre Suiza</title>
+        <title>Tour por los Alpes Suizos | Descubre Suiza</title>
         <meta 
           name="description" 
-          content="Disfruta de un recorrido por paisajes impresionantes y descubre los rincones más emblemáticos de los Alpes Suizos con nuestros guías expertos." 
+          content="Embárcate en una aventura inolvidable a través de los impresionantes paisajes alpinos de Suiza con nuestro exclusivo tour por los Alpes." 
         />
         <meta 
           name="keywords" 
-          content="alpes suizos, tour alpes suizos, grindelwald, lauterbrunnen, lago lungern, cataratas giessbach" 
+          content="tour alpes suizos, excursión montañas suiza, visitar alpes suizos, interlaken, grindelwald, lauterbrunnen" 
         />
       </Helmet>
       

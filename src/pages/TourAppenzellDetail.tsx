@@ -14,14 +14,14 @@ const TourAppenzellDetail = () => {
   return (
     <>
       <Helmet>
-        <title>Tour de Appenzell Suiza | Descubre Suiza</title>
+        <title>Tour de Appenzell | Descubre Suiza</title>
         <meta 
           name="description" 
-          content="Disfruta de un día completo de aventura, cultura y gastronomía en la auténtica región suiza de Appenzell. Visita Kronberg Schlitteln, Brauerei Locher y el Chocolarium." 
+          content="Disfruta de un día completo de aventura, cultura y gastronomía en la auténtica región suiza de Appenzell. Tour privado con guía local." 
         />
         <meta 
           name="keywords" 
-          content="appenzell suiza, kronberg schlitteln, brauerei locher, chocolarium, tour appenzell, cerveza suiza, chocolate suizo" 
+          content="tour appenzell, excursión appenzell, suiza rural, cervecería locher, chocolarium, kronberg" 
         />
       </Helmet>
       
