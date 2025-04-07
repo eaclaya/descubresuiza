@@ -20,6 +20,7 @@ import TourPricing from "@/components/tours/TourPricing";
 import TourImages from "@/components/tours/TourImages";
 import TourItinerary from "@/components/tours/TourItinerary";
 import TourBookingForm from "@/components/tours/TourBookingForm";
+import { TourPlan, Coordinates, ItineraryItem } from "@/components/tours/types";
 
 const ZurichTour = () => {
   // Mover al inicio de la página cuando se carga
@@ -41,7 +42,7 @@ const ZurichTour = () => {
     images: [
       "/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png", 
       "/lovable-uploads/3d89df83-cdb0-415b-895d-34eceff799e8.png",
-      "/lovable-uploads/4bad000a-8435-4131-b5db-6e347627ae58.png",
+      "/lovable-uploads/4bad000a-8131-4131-b5db-6e347627ae58.png",
       "/lovable-uploads/1adeb2a6-5d6f-4ae2-8f5c-1877cb40268e.png"
     ],
     itinerary: [
@@ -107,19 +108,25 @@ const ZurichTour = () => {
         name: "Tour Básico",
         price: 220,
         discountPrice: 199,
+        regularPrice: 220,
+        description: "Tour básico por Zurich",
         features: [
           "4 horas de tour privado",
           "Guía en español",
           "Recogida en hotel céntrico",
           "Grupos de hasta 4 personas"
         ],
-        popular: false
+        popular: false,
+        type: "basic",
+        maxPeople: 4
       },
       {
         id: "premium",
         name: "Tour Premium",
         price: 350,
         discountPrice: 299,
+        regularPrice: 350,
+        description: "Tour premium con extras",
         features: [
           "6 horas de tour privado",
           "Guía en español",
@@ -129,13 +136,17 @@ const ZurichTour = () => {
           "Grupos de hasta 7 personas",
           "Café y pastel incluidos"
         ],
-        popular: true
+        popular: true,
+        type: "premium",
+        maxPeople: 7
       },
       {
         id: "deluxe",
         name: "Tour Deluxe",
         price: 499,
         discountPrice: 450,
+        regularPrice: 499,
+        description: "Experiencia completa de lujo",
         features: [
           "Tour Premium completo",
           "Traslado en vehículo privado",
@@ -144,7 +155,9 @@ const ZurichTour = () => {
           "Regalo recuerdo exclusivo",
           "Servicio fotográfico profesional"
         ],
-        popular: false
+        popular: false,
+        type: "deluxe",
+        maxPeople: 7
       }
     ]
   };
@@ -186,11 +199,15 @@ const ZurichTour = () => {
                 <Breadcrumb className="text-white/80">
                   <BreadcrumbList>
                     <BreadcrumbItem>
-                      <BreadcrumbLink as={Link} to="/">Inicio</BreadcrumbLink>
+                      <BreadcrumbLink href="/" asChild>
+                        <Link to="/">Inicio</Link>
+                      </BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator />
                     <BreadcrumbItem>
-                      <BreadcrumbLink as={Link} to="/tours">Tours</BreadcrumbLink>
+                      <BreadcrumbLink href="/tours" asChild>
+                        <Link to="/tours">Tours</Link>
+                      </BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator />
                     <BreadcrumbItem>
@@ -285,7 +302,7 @@ const ZurichTour = () => {
                 viewport={{ once: true }}
               >
                 <h2 className="text-2xl font-bold mb-4">Galería de Imágenes</h2>
-                <TourImages images={tour.images} />
+                <TourImages images={tour.images} title={tour.title} />
               </motion.div>
               
               {/* Itinerario */}
@@ -296,7 +313,7 @@ const ZurichTour = () => {
                 viewport={{ once: true }}
               >
                 <h2 className="text-2xl font-bold mb-4">Itinerario</h2>
-                <TourItinerary itinerary={tour.itinerary} />
+                <TourItinerary items={tour.itinerary as ItineraryItem[]} />
               </motion.div>
               
               {/* Mapa */}
@@ -309,7 +326,7 @@ const ZurichTour = () => {
               >
                 <h2 className="text-2xl font-bold mb-4">Ubicación</h2>
                 <TourMap 
-                  center={[tour.mapCoordinates.lng, tour.mapCoordinates.lat]} 
+                  center={{ lng: tour.mapCoordinates.lng, lat: tour.mapCoordinates.lat }} 
                   zoom={tour.mapCoordinates.zoom} 
                   className="h-[400px] rounded-lg overflow-hidden"
                 />
@@ -341,7 +358,13 @@ const ZurichTour = () => {
                     viewport={{ once: true }}
                   >
                     {/* Formulario de reserva */}
-                    <TourBookingForm />
+                    <TourBookingForm 
+                      tourId={tour.id}
+                      tourTitle={tour.title}
+                      planId={tour.plans[0].id}
+                      planName={tour.plans[0].name}
+                      price={tour.plans[0].price}
+                    />
                   </motion.div>
                 </div>
               </div>

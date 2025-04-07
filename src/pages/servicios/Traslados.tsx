@@ -55,11 +55,15 @@ const Traslados = () => {
                 <Breadcrumb className="text-white/80">
                   <BreadcrumbList>
                     <BreadcrumbItem>
-                      <BreadcrumbLink as={Link} to="/">Inicio</BreadcrumbLink>
+                      <BreadcrumbLink href="/" asChild>
+                        <Link to="/">Inicio</Link>
+                      </BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator />
                     <BreadcrumbItem>
-                      <BreadcrumbLink as={Link} to="/servicios">Servicios</BreadcrumbLink>
+                      <BreadcrumbLink href="/servicios" asChild>
+                        <Link to="/servicios">Servicios</Link>
+                      </BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator />
                     <BreadcrumbItem>
