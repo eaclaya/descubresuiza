@@ -11,6 +11,7 @@ import NotFound from "./pages/NotFound";
 import Tours from "./pages/Tours";
 import TourDetail from "./pages/TourDetail";
 import TourAlpesDetail from "./pages/TourAlpesDetail";
+import TourAppenzellDetail from "./pages/TourAppenzellDetail";
 import Contacto from "./pages/Contacto";
 import Experiencias from "./pages/Experiencias";
 import PaisajesAlpinos from "./pages/experiencias/PaisajesAlpinos";
@@ -94,6 +95,7 @@ const AppRoutes = () => {
       {/* Rutas específicas de tours */}
       <Route path="/tours/zurich" element={<TourDetail />} /> 
       <Route path="/tours/alpes" element={<TourAlpesDetail />} />
+      <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
       
       {/* Redireccionamiento de la ruta antigua a la nueva */}
       <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
