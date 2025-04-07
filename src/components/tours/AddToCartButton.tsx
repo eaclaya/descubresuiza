@@ -31,50 +31,28 @@ const AddToCartButton = ({ tourId, tourTitle, plan }: AddToCartButtonProps) => {
       // Obtener el carrito actual o crear uno nuevo
       const currentCart = JSON.parse(localStorage.getItem('cart') || '[]');
       
-      // Verificar si el tour ya está en el carrito
-      const existingItemIndex = currentCart.findIndex(
-        (item: any) => item.tourId === tourId && item.planId === plan.id
-      );
+      // Crear el item para el carrito
+      const cartItem = {
+        id: `${tourId}-${plan.id}-${Date.now()}`,
+        tourId,
+        tourTitle,
+        planId: plan.id,
+        planName: plan.name,
+        price: plan.discountPrice,
+        quantity: 1,
+        addedAt: new Date().toISOString(),
+      };
       
-      let newCart;
-      
-      if (existingItemIndex >= 0) {
-        // Si ya existe, incrementar la cantidad
-        newCart = [...currentCart];
-        newCart[existingItemIndex].quantity += 1;
-        toast({
-          title: "¡Actualizado!",
-          description: `La cantidad de ${plan.name} ha sido actualizada en tu carrito`,
-          duration: 3000,
-        });
-      } else {
-        // Crear el item para el carrito
-        const cartItem = {
-          id: `${tourId}-${plan.id}-${Date.now()}`,
-          tourId,
-          tourTitle,
-          planId: plan.id,
-          planName: plan.name,
-          price: plan.discountPrice,
-          quantity: 1,
-          addedAt: new Date().toISOString(),
-        };
-        
-        // Agregar al carrito
-        newCart = [...currentCart, cartItem];
-        toast({
-          title: "¡Agregado al carrito!",
-          description: `${plan.name} ha sido agregado a tu carrito`,
-          duration: 3000,
-        });
-      }
-      
-      // Guardar en localStorage
+      // Agregar al carrito
+      const newCart = [...currentCart, cartItem];
       localStorage.setItem('cart', JSON.stringify(newCart));
       
-      // Actualizar el contador del carrito
-      const event = new Event('cartUpdated');
-      window.dispatchEvent(event);
+      // Mostrar notificación de éxito
+      toast({
+        title: "¡Agregado al carrito!",
+        description: `${plan.name} ha sido agregado a tu carrito`,
+        duration: 3000,
+      });
       
       // Navegar al carrito con un pequeño retraso para que la notificación sea visible
       setTimeout(() => {
