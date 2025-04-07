@@ -1,4 +1,3 @@
-
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Session, User } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
@@ -23,9 +22,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  // Esta función configura el listener de eventos de autenticación y obtiene la sesión actual
   useEffect(() => {
-    // Obtener la sesión actual al cargar la página
     const getInitialSession = async () => {
       try {
         setLoading(true);
@@ -36,7 +33,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setSession(currentSession);
           setUser(currentSession.user);
           
-          // Verificar si el usuario es administrador
           if (currentSession.user) {
             const userEmail = currentSession.user.email;
             const adminStatus = userEmail === 'admin@descubresuiza.com' || 
@@ -53,16 +49,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     getInitialSession();
 
-    // Configurar el listener de cambios en el estado de autenticación
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, newSession) => {
         console.log("Evento de autenticación:", event);
         
-        // Estado síncrono - Actualizar estado de sesión
         setSession(newSession);
         setUser(newSession?.user ?? null);
         
-        // Verificar si el usuario es administrador
         if (newSession?.user) {
           const userEmail = newSession.user.email;
           const adminStatus = userEmail === 'admin@descubresuiza.com' || 
@@ -74,7 +67,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         
         setLoading(false);
 
-        // Notificar al usuario sobre eventos importantes
         if (event === 'SIGNED_IN') {
           toast({
             title: "Sesión iniciada",
@@ -94,13 +86,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     );
 
-    // Limpiar la suscripción al desmontar el componente
     return () => {
       subscription.unsubscribe();
     };
   }, []);
 
-  // Función para iniciar sesión
   const signIn = async (email: string, password: string) => {
     try {
       console.log("Intentando iniciar sesión con:", email);
@@ -119,7 +109,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  // Función para registrarse
   const signUp = async (email: string, password: string, metadata?: any) => {
     try {
       console.log("Intentando registrar usuario:", email);
@@ -145,7 +134,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  // Función para cerrar sesión
   const signOut = async () => {
     try {
       console.log("Cerrando sesión...");
@@ -170,7 +158,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  // Función para restablecer la contraseña
   const resetPassword = async (email: string) => {
     try {
       console.log("Solicitando restablecimiento de contraseña para:", email);
@@ -194,7 +181,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  // Valor del contexto que se proporcionará a los componentes hijos
   const value = {
     session,
     user,
