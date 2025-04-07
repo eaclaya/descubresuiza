@@ -97,7 +97,7 @@ const MobileNav = ({
         exit={{ x: "100%" }}
         transition={{ type: "tween", duration: 0.3 }}
       >
-        <div className="p-6"> {/* Aumentado el padding */}
+        <div className="p-6">
           <div className="flex items-center justify-between mb-8">
             <h5 className="text-xl font-semibold">Menú</h5>
             <button 
@@ -112,11 +112,11 @@ const MobileNav = ({
             </button>
           </div>
           
-          <nav className="space-y-3"> {/* Aumentado el espacio entre elementos */}
+          <nav className="space-y-3">
             {navLinks.map((link) => (
               <Fragment key={link.path}>
                 {link.submenu ? (
-                  <div className="border-b border-gray-100 py-3"> {/* Aumentado el padding vertical */}
+                  <div className="border-b border-gray-100 py-3">
                     <button 
                       className="flex items-center justify-between w-full py-4 px-5 text-left text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150"
                       onClick={() => toggleSubmenu(link.path)}
@@ -133,7 +133,7 @@ const MobileNav = ({
                     
                     {openSubmenu === link.path && (
                       <motion.div 
-                        className="mt-2 ml-5 space-y-3" {/* Aumentado el espacio y margen */}
+                        className="mt-2 ml-5 space-y-3"
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         transition={{ duration: 0.3 }}
@@ -164,7 +164,7 @@ const MobileNav = ({
             ))}
           </nav>
           
-          <div className="mt-10 pt-6 border-t border-gray-200"> {/* Aumentado el margin-top */}
+          <div className="mt-10 pt-6 border-t border-gray-200">
             {/* Selector de idioma para móvil */}
             <div className="mb-8">
               <div className="flex items-center mb-4">
@@ -190,7 +190,7 @@ const MobileNav = ({
             </div>
             
             {/* Botones de usuario y carrito para móvil */}
-            <div className="flex flex-col space-y-5"> {/* Aumentado el espacio entre elementos */}
+            <div className="flex flex-col space-y-5">
               <Link 
                 to="/carrito" 
                 className="flex items-center justify-between p-5 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
