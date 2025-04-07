@@ -1,3 +1,4 @@
+
 import React, { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -255,7 +256,7 @@ const getTourData = (tourId: string | undefined): TourData | null => {
           id: "rev1",
           author: "Laura Pérez",
           rating: 5,
-          comment: "¡Un tour espectacular! Los paisajes son increíbles y el guía fue muy amable y atento. Recomiendo este tour a todos los que visiten Zurich.",
+          comment: "¡Un tour espectacular! Los paisajes son increíbles y el guía fue muy amable y atento. Recomiendo este tour a todos los que visiten Suiza.",
           date: "Junio 2023"
         },
         {
@@ -389,7 +390,7 @@ const getTourData = (tourId: string | undefined): TourData | null => {
           id: "rev3",
           author: "Marie Dupont",
           rating: 5,
-          comment: "Une excursion fantastique! Appenzell est une región magnifique y le guide était très sympathique et compétent. Je recommande vivement cette excursion à tous ceux qui visitent la Suisse.",
+          comment: "Une excursion fantastique! Appenzell est une région magnifique et le guide était très sympathique et compétent. Je recommande vivement cette excursion à tous ceux qui visitent la Suisse.",
           date: "Octubre 2023"
         }
       ]
