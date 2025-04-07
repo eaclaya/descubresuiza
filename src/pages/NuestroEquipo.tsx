@@ -47,7 +47,7 @@ const NuestroEquipo = () => {
       name: "Sebas",
       position: "Tour Guide",
       bio: "Con 10 años de experiencia en el sector de los transportes, Sebas es un guía que combina su dominio del español y el inglés con una gran habilidad para manejar la logística de cada salida. Su eficiencia y dedicación hacen que cada ruta sea cómoda, segura y esté llena de momentos memorables.",
-      image: "https://images.unsplash.com/photo-1583864697784-a0efc8379f70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      image: "/lovable-uploads/4bbdf2a4-0694-4fb4-b75d-545d22f7b1c9.png",
       specialties: ["Logística avanzada", "Rutas eficientes", "Atención al detalle"]
     },
     {
@@ -55,7 +55,7 @@ const NuestroEquipo = () => {
       name: "Sandra",
       position: "Photographer & Social Media Manager",
       bio: "Fotógrafa apasionada y creadora de contenido, Sandra es la encargada de capturar los momentos más especiales de tu viaje. Con un ojo creativo, da vida a las imágenes de la compañía y gestiona nuestras redes sociales. Su talento y dedicación son clave para mostrar la esencia de lo que hacemos.",
-      image: "https://images.unsplash.com/photo-1551836022-b06985bceb24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      image: "/lovable-uploads/5382c96d-34e4-46cb-bf9d-1c8dc243a4cc.png",
       specialties: ["Fotografía profesional", "Gestión de redes sociales", "Creatividad visual"]
     }
   ];
@@ -103,6 +103,11 @@ const NuestroEquipo = () => {
               su cultura, sus paisajes y su historia. Cada uno aporta su conocimiento y personalidad 
               para crear experiencias únicas y adaptadas a cada viajero.
             </p>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto text-center mt-4">
+              Además de nuestro equipo principal, contamos con profesionales adicionales que se unen 
+              a nosotros durante temporadas de alta demanda, garantizando siempre la mejor atención 
+              y calidad en nuestros servicios.
+            </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -112,7 +117,7 @@ const NuestroEquipo = () => {
                   <img 
                     src={member.image} 
                     alt={`${member.name} - ${member.position}`} 
-                    className={`w-full h-full object-cover ${member.name === "Roger" ? "object-top" : "object-center"}`}
+                    className={`w-full h-full object-cover ${member.name === "Roger" ? "object-center" : "object-center"}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-4">
