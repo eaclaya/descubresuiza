@@ -21,12 +21,7 @@ const LanguageSelector = ({
     <div className="relative group">
       <button 
         type="button" 
-        className={cn(
-          "flex items-center gap-1 transition-colors",
-          isScrolled || !isHomePage
-            ? "text-black hover:text-red-600" 
-            : "text-black hover:text-red-600" // Cambiado a texto negro para mejor visibilidad
-        )} 
+        className="flex items-center gap-1 transition-colors text-black hover:text-red-600"
         aria-expanded="false" 
         aria-haspopup="true"
       >

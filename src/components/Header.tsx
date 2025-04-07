@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -119,12 +120,8 @@ const Header = () => {
     <>
       <header 
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          scrolled 
-            ? "bg-white shadow-md" 
-            : isHomePage 
-              ? "bg-white" 
-              : "bg-white bg-opacity-95 backdrop-blur-sm"
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white",
+          scrolled ? "shadow-md" : ""
         )}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -150,12 +147,7 @@ const Header = () => {
             <div className="hidden md:flex items-center space-x-4">
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn(
-                  "p-2 rounded-full transition-colors hover:bg-gray-100/20",
-                  scrolled || !isHomePage
-                    ? "text-black hover:text-red-600" 
-                    : "text-black hover:text-red-600"
-                )} 
+                className="p-2 rounded-full transition-colors hover:bg-gray-100/20 text-black hover:text-red-600"
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
@@ -190,12 +182,7 @@ const Header = () => {
             <div className="md:hidden flex items-center">
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn(
-                  "mr-4 p-2 rounded-full transition-colors hover:bg-gray-100/20",
-                  scrolled || !isHomePage
-                    ? "text-black hover:text-red-600" 
-                    : "text-black hover:text-red-600"
-                )} 
+                className="mr-4 p-2 rounded-full transition-colors hover:bg-gray-100/20 text-black hover:text-red-600"
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
@@ -204,12 +191,7 @@ const Header = () => {
               
               <button 
                 type="button" 
-                className={cn(
-                  "p-2 rounded-full transition-colors hover:bg-gray-100/20",
-                  scrolled || !isHomePage
-                    ? "text-black hover:text-red-600" 
-                    : "text-black hover:text-red-600"
-                )} 
+                className="p-2 rounded-full transition-colors hover:bg-gray-100/20 text-black hover:text-red-600"
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
                 aria-label="Menú principal"
