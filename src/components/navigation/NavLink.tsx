@@ -17,7 +17,7 @@ const NavLink: React.FC<NavLinkProps> = ({ to, children, className, isWhite = fa
       className={cn(
         "text-sm font-medium transition-colors",
         isWhite 
-          ? "text-black hover:text-red-600" 
+          ? "text-white hover:text-red-300" 
           : "text-black hover:text-red-600",
         className
       )}

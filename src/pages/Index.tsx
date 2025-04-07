@@ -14,7 +14,16 @@ import SwissProgressBar from "@/components/SwissProgressBar";
 const Index = () => {
   return (
     <div className="min-h-screen bg-white">
-      <Header isHomePage={true} forceWhite={true} />
+      <Helmet>
+        <title>Tours Privados en Suiza | Guías Locales | Descubre Suiza</title>
+        <meta 
+          name="description" 
+          content="Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas" 
+        />
+      </Helmet>
+      
+      <Header isHomePage={true} forceWhite={false} />
+      
       <main>
         <HeroSection />
         <div id="features">

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Search, ShoppingCart, User, Globe, Menu, X } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import { MainNav } from "./MainNav";
 import { cn } from "@/lib/utils";
@@ -54,14 +54,14 @@ const TopNav = ({ isHomePage = false, forceWhite = false }: TopNavProps) => {
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
       useWhiteStyle
         ? "bg-white shadow-md" 
-        : "bg-black/20 backdrop-blur-sm"
+        : "bg-transparent backdrop-blur-sm"
     )}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center">
             <Logo />
             <div className="hidden lg:ml-10 lg:block">
-              <MainNav isWhite={useWhiteStyle} />
+              <MainNav isWhite={!useWhiteStyle} />
             </div>
           </div>
           
@@ -118,6 +118,7 @@ const TopNav = ({ isHomePage = false, forceWhite = false }: TopNavProps) => {
                   <User className="h-5 w-5" />
                   <span className="hidden md:inline">Mi Cuenta</span>
                 </Button>
+                
                 <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
                   <Link to="/perfil" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                     Mi Perfil

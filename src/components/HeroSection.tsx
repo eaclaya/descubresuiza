@@ -1,45 +1,44 @@
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { ChevronRight, ChevronDown, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
+
+const backgrounds = [
+  {
+    image: "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png",
+    title: "Mirador en los Alpes Suizos",
+    subtitle: "Experiencias únicas sobre las nubes"
+  },
+  {
+    image: "/lovable-uploads/3fc61a71-1403-4ff6-896b-71667f9a9b89.png",
+    title: "Descubre Zúrich",
+    subtitle: "Historia, cultura y belleza junto al río Limmat"
+  },
+  {
+    image: "/lovable-uploads/2eca5d62-53c7-47ea-a14a-04cca3059383.png",
+    title: "Valles alpinos y cascadas",
+    subtitle: "Naturaleza en su máximo esplendor"
+  }
+];
 
 const HeroSection = () => {
   const [backgroundIndex, setBackgroundIndex] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const autoplayTimerRef = useRef<NodeJS.Timeout | null>(null);
   
-  const backgrounds = [
-    {
-      image: "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png",
-      title: "Mirador en los Alpes Suizos",
-      subtitle: "Experiencias únicas sobre las nubes"
-    },
-    {
-      image: "/lovable-uploads/3fc61a71-1403-4ff6-896b-71667f9a9b89.png",
-      title: "Descubre Zúrich",
-      subtitle: "Historia, cultura y belleza junto al río Limmat"
-    },
-    {
-      image: "/lovable-uploads/2eca5d62-53c7-47ea-a14a-04cca3059383.png",
-      title: "Valles alpinos y cascadas",
-      subtitle: "Naturaleza en su máximo esplendor"
-    }
-  ];
-
-  const startAutoplay = () => {
+  const startAutoplay = useCallback(() => {
     if (autoplayTimerRef.current) {
       clearInterval(autoplayTimerRef.current);
     }
     
-    // Establecer intervalo de 3 segundos para el cambio automático
     autoplayTimerRef.current = setInterval(() => {
       if (!isVideoPlaying) {
         setBackgroundIndex((prevIndex) => (prevIndex + 1) % backgrounds.length);
       }
-    }, 3000); // 3 segundos
-  };
+    }, 5000); // 5 segundos para mejor experiencia de usuario
+  }, [isVideoPlaying]);
 
   useEffect(() => {
     startAutoplay();
@@ -49,7 +48,7 @@ const HeroSection = () => {
         clearInterval(autoplayTimerRef.current);
       }
     };
-  }, [isVideoPlaying]);
+  }, [isVideoPlaying, startAutoplay]);
 
   const handleLearnMore = () => {
     const featuresSection = document.getElementById("features");
@@ -62,14 +61,14 @@ const HeroSection = () => {
     setBackgroundIndex((prevIndex) => 
       prevIndex === 0 ? backgrounds.length - 1 : prevIndex - 1
     );
-    startAutoplay(); // Reinicia el temporizador después de la navegación manual
+    startAutoplay();
   };
 
   const handleNextSlide = () => {
     setBackgroundIndex((prevIndex) => 
       (prevIndex + 1) % backgrounds.length
     );
-    startAutoplay(); // Reinicia el temporizador después de la navegación manual
+    startAutoplay();
   };
 
   const handlePlayVideo = () => {
@@ -82,7 +81,7 @@ const HeroSection = () => {
 
   return (
     <section className="relative h-screen w-full overflow-hidden">
-      {/* Background Images */}
+      {/* Background Images - Optimizamos la carga */}
       {backgrounds.map((bg, index) => (
         <div
           key={index}
@@ -95,6 +94,7 @@ const HeroSection = () => {
             src={bg.image}
             alt={bg.title}
             className="absolute inset-0 w-full h-full object-cover"
+            loading={index === 0 ? "eager" : "lazy"}
           />
         </div>
       ))}
