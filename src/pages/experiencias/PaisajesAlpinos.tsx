@@ -12,7 +12,7 @@ export default function PaisajesAlpinos() {
   const locations = [
     {
       name: "Zermatt y el Matterhorn",
-      description: "La icónica montaña en forma de pirámide ofrece uno de los paisajes más emblemáticos de los Alpes.",
+      description: "La icónica montaña en forma de pirámide ofrece uno de los paisajes más emblemáticos de los Alpes suizos.",
       image: "https://images.unsplash.com/photo-1565108880991-e2d5f3a2a7a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     },
     {
@@ -33,12 +33,12 @@ export default function PaisajesAlpinos() {
   ];
 
   const activities = [
-    "Excursiones guiadas con guías locales expertos",
-    "Sesiones fotográficas en puntos panorámicos exclusivos",
-    "Avistamiento de fauna alpina (marmotas, íbices, águilas)",
-    "Picnics gourmet en miradores panorámicos",
-    "Visitas a glaciares y formaciones geológicas únicas",
-    "Experiencias de amanecer y atardecer en las cumbres"
+    "Excursiones en teleférico a impresionantes miradores panorámicos",
+    "Senderismo en rutas alpinas de diferentes niveles de dificultad",
+    "Paseos en barco por lagos alpinos rodeados de montañas",
+    "Observación de flora y fauna silvestre (marmotas, íbices, águilas)",
+    "Fotografía paisajística en puntos emblemáticos",
+    "Experiencias de montaña con guías alpinos profesionales"
   ];
 
   return (
@@ -47,7 +47,7 @@ export default function PaisajesAlpinos() {
         <title>Paisajes Alpinos | Experiencias | Descubre Suiza</title>
         <meta 
           name="description" 
-          content="Explora los majestuosos paisajes alpinos de Suiza con nuestras excursiones guiadas. Montañas, glaciares y vistas panorámicas inolvidables." 
+          content="Descubre los majestuosos paisajes alpinos de Suiza. Información sobre los mejores lugares para disfrutar de montañas, glaciares y vistas panorámicas inolvidables." 
         />
         <link rel="canonical" href="https://descubresuiza.com/experiencias/paisajes" />
       </Helmet>
@@ -76,7 +76,7 @@ export default function PaisajesAlpinos() {
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Paisajes Alpinos</h1>
               <p className="text-xl text-white/90 max-w-2xl mx-auto">
-                Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento.
+                Descubre las maravillas naturales de los Alpes suizos: picos nevados, glaciares y vistas panorámicas incomparables.
               </p>
             </div>
           </div>
@@ -85,9 +85,9 @@ export default function PaisajesAlpinos() {
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold mb-6">Una Experiencia Inolvidable en las Alturas</h2>
+              <h2 className="text-3xl font-bold mb-6">Los Espectaculares Alpes Suizos</h2>
               <p className="text-gray-600">
-                Suiza es conocida mundialmente por sus impresionantes paisajes alpinos. Nuestras experiencias te llevan a los lugares más espectaculares de los Alpes suizos, donde podrás disfrutar de vistas panorámicas, aire puro y la majestuosidad de la naturaleza en su estado más puro.
+                Los Alpes suizos son uno de los tesoros naturales más impresionantes de Europa. Con sus majestuosos picos nevados, glaciares milenarios y valles verdes, ofrecen paisajes de ensueño para los amantes de la naturaleza. Te presentamos algunos de los lugares más destacados que puedes incluir en tu visita.
               </p>
             </div>
             
@@ -96,13 +96,13 @@ export default function PaisajesAlpinos() {
                 <img 
                   src="https://images.unsplash.com/photo-1531210483974-4f8c1f33fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
                   alt="Excursión en los Alpes suizos" 
-                  className="rounded-xl shadow-lg"
+                  className="rounded-xl shadow-lg hover:shadow-xl transition-shadow"
                 />
               </div>
               <div>
-                <h3 className="text-2xl font-bold mb-4">Excursiones guiadas a más de 3.000 metros de altitud</h3>
+                <h3 className="text-2xl font-bold mb-4">Actividades recomendadas en la región alpina</h3>
                 <p className="text-gray-600 mb-6">
-                  Nuestras excursiones te llevan a altitudes que superan los 3.000 metros sobre el nivel del mar, donde podrás experimentar la verdadera grandeza de los Alpes suizos. Acompañado por guías expertos y equipamiento profesional, descubrirás lugares de ensueño en completa seguridad.
+                  Los Alpes suizos ofrecen infinitas posibilidades para disfrutar de la naturaleza en cualquier época del año. Si estás planeando tu visita y quieres vivir estas experiencias, podemos diseñar un itinerario personalizado incluyendo estos destinos.
                 </p>
                 <ul className="space-y-3">
                   {activities.map((activity, index) => (
@@ -116,7 +116,7 @@ export default function PaisajesAlpinos() {
             </div>
             
             <div className="bg-gray-50 rounded-xl p-8 mb-16">
-              <h2 className="text-2xl font-bold mb-6 text-center">Destinos Principales</h2>
+              <h2 className="text-2xl font-bold mb-6 text-center">Destinos Alpinos Imprescindibles</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {locations.map((location, index) => (
                   <div key={index} className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
@@ -124,7 +124,7 @@ export default function PaisajesAlpinos() {
                       <img 
                         src={location.image} 
                         alt={location.name} 
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <div className="p-4">
@@ -136,59 +136,43 @@ export default function PaisajesAlpinos() {
               </div>
             </div>
             
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl font-bold mb-6 text-center">¿Qué incluyen nuestras experiencias?</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-                <div className="bg-white p-6 rounded-lg border border-gray-100 shadow-sm">
-                  <h3 className="font-semibold mb-4">Incluido</h3>
-                  <ul className="space-y-2">
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-green-100 text-green-600 p-1 rounded-full mr-2">✓</span>
-                      Guía experto en montaña
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-green-100 text-green-600 p-1 rounded-full mr-2">✓</span>
-                      Transporte desde el punto de encuentro
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-green-100 text-green-600 p-1 rounded-full mr-2">✓</span>
-                      Equipo de seguridad necesario
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-green-100 text-green-600 p-1 rounded-full mr-2">✓</span>
-                      Refrigerio y bebidas
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-green-100 text-green-600 p-1 rounded-full mr-2">✓</span>
-                      Seguro de actividades
-                    </li>
-                  </ul>
+            <div className="bg-gradient-to-r from-blue-50 to-green-50 p-8 rounded-xl mb-16">
+              <div className="max-w-3xl mx-auto text-center">
+                <h3 className="text-2xl font-bold mb-4">La naturaleza alpina según las estaciones</h3>
+                <p className="text-gray-700 mb-8">
+                  Cada estación del año transforma los Alpes, ofreciendo experiencias completamente diferentes. La primavera trae prados floridos, el verano revela senderos de montaña, el otoño pinta los bosques de colores cálidos, y el invierno cubre los paisajes con un manto blanco.
+                </p>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <h4 className="font-semibold mb-2">Primavera</h4>
+                    <p className="text-sm">Floración alpina y cascadas abundantes por el deshielo.</p>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <h4 className="font-semibold mb-2">Verano</h4>
+                    <p className="text-sm">Ideal para senderismo y actividades al aire libre.</p>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <h4 className="font-semibold mb-2">Otoño</h4>
+                    <p className="text-sm">Bosques coloridos y menos turistas en los destinos populares.</p>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <h4 className="font-semibold mb-2">Invierno</h4>
+                    <p className="text-sm">Paisajes nevados mágicos y actividades invernales.</p>
+                  </div>
                 </div>
-                <div className="bg-white p-6 rounded-lg border border-gray-100 shadow-sm">
-                  <h3 className="font-semibold mb-4">No incluido</h3>
-                  <ul className="space-y-2">
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-red-100 text-red-600 p-1 rounded-full mr-2">×</span>
-                      Comida principal (excepto picnics programados)
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-red-100 text-red-600 p-1 rounded-full mr-2">×</span>
-                      Equipamiento personal específico
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-red-100 text-red-600 p-1 rounded-full mr-2">×</span>
-                      Billetes de teleféricos no especificados
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-red-100 text-red-600 p-1 rounded-full mr-2">×</span>
-                      Gastos personales
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-red-100 text-red-600 p-1 rounded-full mr-2">×</span>
-                      Propinas (opcionales)
-                    </li>
-                  </ul>
-                </div>
+              </div>
+            </div>
+            
+            <div className="bg-red-50 p-8 rounded-xl mb-8">
+              <div className="max-w-3xl mx-auto text-center">
+                <h3 className="text-2xl font-bold mb-4">¿Quieres explorar los Alpes suizos?</h3>
+                <p className="text-gray-700 mb-6">
+                  En Descubre Suiza podemos organizar tours a medida que incluyan las mejores experiencias alpinas. Podemos ayudarte a planificar tu viaje para que puedas disfrutar de estos paisajes de ensueño según tus preferencias y tiempo disponible.
+                </p>
+                <Button className="bg-red-600 hover:bg-red-700 text-white px-6 py-3">
+                  <Link to="/contacto" className="text-white">Consultar opciones</Link>
+                </Button>
               </div>
             </div>
           </div>

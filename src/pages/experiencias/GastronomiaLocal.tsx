@@ -12,33 +12,33 @@ export default function GastronomiaLocal() {
   const specialties = [
     {
       name: "Fondue de queso",
-      description: "El plato nacional suizo por excelencia, una mezcla de quesos servida caliente para compartir.",
+      description: "El plato nacional suizo por excelencia. Disfruta de esta experiencia social y deliciosa en auténticos restaurantes tradicionales.",
       image: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     },
     {
       name: "Raclette",
-      description: "Queso derretido servido con papas, pepinillos y cebollitas, tradicional de la región alpina.",
+      description: "Una experiencia gastronómica única donde el queso se derrite y se sirve con papas y encurtidos.",
       image: "https://images.unsplash.com/photo-1612200019346-35a06d3b6209?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     },
     {
       name: "Chocolates artesanales",
-      description: "Desde pralinés hasta trufas, Suiza ofrece algunos de los mejores chocolates del mundo.",
+      description: "Visita las mejores chocolaterías de Suiza y participa en talleres de elaboración de pralinés y trufas.",
       image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     },
     {
-      name: "Rösti",
-      description: "Plato de patatas ralladas y doradas, similar a una tortilla de patatas crujiente.",
-      image: "https://images.unsplash.com/photo-1636169565137-e27c3cbf967d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      name: "Rutas del vino",
+      description: "Explora los pintorescos viñedos suizos en regiones como Lavaux y degusta vinos locales con productores.",
+      image: "https://images.unsplash.com/photo-1552010099-5dc86fcfaa38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     },
   ];
 
   const experiences = [
-    "Degustaciones guiadas de quesos en queserías alpinas",
-    "Talleres de elaboración de chocolate con maestros chocolateros",
-    "Cenas en restaurantes con estrellas Michelin de cocina suiza contemporánea",
-    "Visitas a viñedos y bodegas en terrazas con degustación de vinos",
-    "Elaboración y cata de fondue tradicional con familias locales",
-    "Tours de mercados locales con cocineros profesionales"
+    "Visitas guiadas a queserías en los Alpes para ver la elaboración artesanal",
+    "Talleres interactivos con maestros chocolateros en Zurich",
+    "Degustaciones de vinos en terrazas con vistas panorámicas a los viñedos",
+    "Clases de cocina suiza con chefs locales reconocidos",
+    "Visitas a mercados locales para descubrir productos frescos regionales",
+    "Tours gastronómicos por restaurantes emblemáticos de varias ciudades"
   ];
 
   return (
@@ -47,7 +47,7 @@ export default function GastronomiaLocal() {
         <title>Gastronomía Local | Experiencias | Descubre Suiza</title>
         <meta 
           name="description" 
-          content="Degusta la exquisita gastronomía suiza con nuestras experiencias culinarias. Quesos, chocolates, vinos y más con guías expertos y productores locales." 
+          content="Descubre las delicias culinarias de Suiza con nuestras recomendaciones. Fondue, raclette, chocolates, vinos y más en los mejores lugares gastronómicos del país." 
         />
         <link rel="canonical" href="https://descubresuiza.com/experiencias/gastronomia" />
       </Helmet>
@@ -76,7 +76,7 @@ export default function GastronomiaLocal() {
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Gastronomía Local</h1>
               <p className="text-xl text-white/90 max-w-2xl mx-auto">
-                Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza.
+                Una experiencia culinaria a través de sabores auténticos suizos que podrás descubrir en tu visita.
               </p>
             </div>
           </div>
@@ -85,9 +85,9 @@ export default function GastronomiaLocal() {
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold mb-6">Un Festín para los Sentidos</h2>
+              <h2 className="text-3xl font-bold mb-6">Descubre la Gastronomía Suiza</h2>
               <p className="text-gray-600">
-                La gastronomía suiza es mucho más que queso y chocolate. Es una rica fusión de influencias alemanas, francesas e italianas, adaptadas a cada región y utilizando ingredientes locales de la más alta calidad. Nuestras experiencias gastronómicas te permiten descubrir estos sabores auténticos directamente de sus fuentes.
+                Suiza ofrece una riqueza gastronómica que combina influencias alemanas, francesas e italianas. Te presentamos algunas de las experiencias culinarias que puedes incluir en tu viaje para disfrutar de los sabores auténticos de este maravilloso país.
               </p>
             </div>
             
@@ -100,9 +100,9 @@ export default function GastronomiaLocal() {
                 />
               </div>
               <div>
-                <h3 className="text-2xl font-bold mb-4">Experiencias culinarias auténticas</h3>
+                <h3 className="text-2xl font-bold mb-4">Actividades gastronómicas recomendadas</h3>
                 <p className="text-gray-600 mb-6">
-                  Nuestras experiencias culinarias te permiten no solo probar la gastronomía local, sino adentrarte en su historia y tradiciones. Acompañado por expertos gastronómicos y productores locales, descubrirás los secretos y técnicas detrás de cada plato emblemático.
+                  En tu visita a Suiza, no puedes perderte estas experiencias culinarias que te permitirán conocer a fondo la tradición gastronómica del país. Si estás interesado en incluirlas en tu itinerario, podemos ayudarte a organizar un tour personalizado.
                 </p>
                 <ul className="space-y-3">
                   {experiences.map((experience, index) => (
@@ -124,7 +124,7 @@ export default function GastronomiaLocal() {
                       <img 
                         src={specialty.image} 
                         alt={specialty.name} 
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <div className="p-4">
@@ -145,7 +145,7 @@ export default function GastronomiaLocal() {
                   <h3 className="font-semibold">Productos de Proximidad</h3>
                 </div>
                 <p className="text-gray-600">
-                  La cocina suiza se basa en ingredientes locales y de temporada. Los agricultores y productores suizos siguen métodos tradicionales y sostenibles, priorizando la calidad sobre la cantidad. Esto se refleja en el sabor excepcional de cada producto, desde lácteos hasta frutas y carnes.
+                  La cocina suiza se basa en ingredientes locales y de temporada. Los agricultores y productores suizos siguen métodos tradicionales y sostenibles, priorizando la calidad sobre la cantidad. Descubre estos sabores auténticos en los mercados locales y pequeños productores.
                 </p>
               </div>
               
@@ -157,64 +157,20 @@ export default function GastronomiaLocal() {
                   <h3 className="font-semibold">Tradición e Innovación</h3>
                 </div>
                 <p className="text-gray-600">
-                  Mientras se mantienen fieles a sus recetas centenarias, los chefs suizos también están a la vanguardia de la innovación culinaria. Suiza cuenta con uno de los mayores índices de restaurantes con estrellas Michelin per cápita del mundo.
+                  Suiza combina recetas centenarias con innovación culinaria, siendo uno de los países con mayor concentración de restaurantes de alta cocina. Desde auténticos restaurantes de montaña hasta establecimientos con estrellas Michelin, la oferta gastronómica satisface todos los gustos.
                 </p>
               </div>
             </div>
             
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl font-bold mb-6 text-center">Detalles de nuestras experiencias gastronómicas</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-                <div className="bg-white p-6 rounded-lg border border-gray-100 shadow-sm">
-                  <h3 className="font-semibold mb-4">Incluido</h3>
-                  <ul className="space-y-2">
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-green-100 text-green-600 p-1 rounded-full mr-2">✓</span>
-                      Todas las degustaciones programadas
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-green-100 text-green-600 p-1 rounded-full mr-2">✓</span>
-                      Guía gastronómico especializado
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-green-100 text-green-600 p-1 rounded-full mr-2">✓</span>
-                      Traslados entre ubicaciones
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-green-100 text-green-600 p-1 rounded-full mr-2">✓</span>
-                      Recetario de cocina suiza
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-green-100 text-green-600 p-1 rounded-full mr-2">✓</span>
-                      Una selección de productos para llevar
-                    </li>
-                  </ul>
-                </div>
-                <div className="bg-white p-6 rounded-lg border border-gray-100 shadow-sm">
-                  <h3 className="font-semibold mb-4">No incluido</h3>
-                  <ul className="space-y-2">
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-red-100 text-red-600 p-1 rounded-full mr-2">×</span>
-                      Bebidas alcohólicas adicionales
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-red-100 text-red-600 p-1 rounded-full mr-2">×</span>
-                      Compras personales de productos
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-red-100 text-red-600 p-1 rounded-full mr-2">×</span>
-                      Cenas adicionales no especificadas
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-red-100 text-red-600 p-1 rounded-full mr-2">×</span>
-                      Gastos personales
-                    </li>
-                    <li className="flex items-center text-gray-700">
-                      <span className="bg-red-100 text-red-600 p-1 rounded-full mr-2">×</span>
-                      Propinas (opcionales)
-                    </li>
-                  </ul>
-                </div>
+            <div className="bg-red-50 p-8 rounded-xl mb-8">
+              <div className="max-w-3xl mx-auto text-center">
+                <h3 className="text-2xl font-bold mb-4">¿Quieres una experiencia gastronómica personalizada?</h3>
+                <p className="text-gray-700 mb-6">
+                  En Descubre Suiza podemos organizar tours gastronómicos a medida según tus preferencias. Ya sea una cena especial, una ruta de degustación o un taller culinario, nos encargamos de todos los detalles para que tu experiencia sea inolvidable.
+                </p>
+                <Button className="bg-red-600 hover:bg-red-700 text-white px-6 py-3">
+                  <Link to="/contacto" className="text-white">Consultar opciones</Link>
+                </Button>
               </div>
             </div>
           </div>

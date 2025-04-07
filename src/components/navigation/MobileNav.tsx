@@ -3,7 +3,7 @@ import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { User, ShoppingCart, ChevronDown, Globe } from 'lucide-react';
+import { User, ShoppingCart, ChevronDown, Globe, Flame } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface MobileNavProps {
@@ -38,22 +38,12 @@ const MobileNav = ({
     setOpenSubmenu(openSubmenu === path ? null : path);
   };
 
-  // Definir los elementos del menú con sus submenús
+  // Definir los elementos del menú con sus submenús - nuevo orden
   const navLinks = [
-    { path: "/", text: "Inicio" },
-    { 
-      path: "/experiencias", 
-      text: "Experiencias",
-      submenu: [
-        { path: "/experiencias/lagos", text: "Lagos Cristalinos" },
-        { path: "/experiencias/trenes", text: "Trenes Panorámicos" },
-        { path: "/experiencias/paisajes", text: "Paisajes Alpinos" },
-        { path: "/experiencias/gastronomia", text: "Gastronomía Local" }
-      ]
-    },
     { 
       path: "/tours", 
       text: "Tours",
+      highlight: true,
       submenu: [
         { path: "/zurich", text: "Zurich" },
         { path: "/tours/alpes", text: "Alpes Suizos" },
@@ -71,8 +61,6 @@ const MobileNav = ({
         { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
       ] 
     },
-    { path: "/flota", text: "Flota" },
-    { path: "/blog", text: "Blog" },
     { 
       path: "/sobre-nosotros", 
       text: "Sobre Nosotros",
@@ -80,7 +68,20 @@ const MobileNav = ({
         { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" },
       ]
     },
-    { path: "/contacto", text: "Contacto" }
+    { path: "/contacto", text: "Contacto" },
+    { path: "/flota", text: "Flota" },
+    { 
+      path: "/experiencias", 
+      text: "Experiencias",
+      submenu: [
+        { path: "/experiencias/lagos", text: "Lagos Cristalinos" },
+        { path: "/experiencias/trenes", text: "Trenes Panorámicos" },
+        { path: "/experiencias/paisajes", text: "Paisajes Alpinos" },
+        { path: "/experiencias/gastronomia", text: "Gastronomía Local" }
+      ]
+    },
+    { path: "/blog", text: "Blog" },
+    { path: "/", text: "Inicio" }
   ];
 
   return (
@@ -123,7 +124,15 @@ const MobileNav = ({
                       onClick={() => toggleSubmenu(link.path)}
                       aria-expanded={openSubmenu === link.path}
                     >
-                      <span className="text-base font-medium text-black">{link.text}</span>
+                      <div className="flex items-center">
+                        <span className="text-base font-medium text-black">{link.text}</span>
+                        {link.highlight && (
+                          <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
+                            <Flame className="h-3 w-3 mr-0.5" />
+                            Lo más deseado
+                          </span>
+                        )}
+                      </div>
                       <ChevronDown 
                         className={cn(
                           "h-5 w-5 transition-transform duration-200 text-black",

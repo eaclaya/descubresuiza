@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Flame } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type SubmenuItem = {
@@ -13,24 +13,15 @@ type SubmenuItem = {
 type NavItem = {
   path: string;
   text: string;
+  highlight?: boolean;
   submenu?: SubmenuItem[];
 };
 
 const navItems: NavItem[] = [
-  { path: "/", text: "Inicio" },
-  { 
-    path: "/experiencias", 
-    text: "Experiencias",
-    submenu: [
-      { path: "/experiencias/lagos", text: "Lagos Cristalinos" },
-      { path: "/experiencias/trenes", text: "Trenes Panorámicos" },
-      { path: "/experiencias/paisajes", text: "Paisajes Alpinos" },
-      { path: "/experiencias/gastronomia", text: "Gastronomía Local" }
-    ]
-  },
   { 
     path: "/tours", 
     text: "Tours",
+    highlight: true,
     submenu: [
       { path: "/zurich", text: "Zurich" },
       { path: "/tours/alpes", text: "Alpes Suizos" },
@@ -48,8 +39,6 @@ const navItems: NavItem[] = [
       { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
     ] 
   },
-  { path: "/flota", text: "Flota" },
-  { path: "/blog", text: "Blog" },
   { 
     path: "/sobre-nosotros", 
     text: "Sobre Nosotros",
@@ -57,7 +46,20 @@ const navItems: NavItem[] = [
       { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" },
     ]
   },
-  { path: "/contacto", text: "Contacto" }
+  { path: "/contacto", text: "Contacto" },
+  { path: "/flota", text: "Flota" },
+  { 
+    path: "/experiencias", 
+    text: "Experiencias",
+    submenu: [
+      { path: "/experiencias/lagos", text: "Lagos Cristalinos" },
+      { path: "/experiencias/trenes", text: "Trenes Panorámicos" },
+      { path: "/experiencias/paisajes", text: "Paisajes Alpinos" },
+      { path: "/experiencias/gastronomia", text: "Gastronomía Local" }
+    ]
+  },
+  { path: "/blog", text: "Blog" },
+  { path: "/", text: "Inicio" }
 ];
 
 export function DesktopNav({
@@ -104,6 +106,12 @@ export function DesktopNav({
             )}
           >
             {item.text}
+            {item.highlight && (
+              <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600 mr-1">
+                <Flame className="h-3 w-3 mr-0.5" />
+                Lo más deseado
+              </span>
+            )}
             {item.submenu && (
               <ChevronDown 
                 className={cn(
