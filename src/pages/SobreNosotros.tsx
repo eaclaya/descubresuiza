@@ -5,16 +5,11 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
-
 const SobreNosotros = () => {
-  return (
-    <div className="min-h-screen bg-gray-50">
+  return <div className="min-h-screen bg-gray-50">
       <Helmet>
         <title>Sobre Nosotros | Descubre Suiza | Tours y Experiencias</title>
-        <meta 
-          name="description" 
-          content="Conoce más sobre Descubre Suiza ✓ 15+ años de experiencia en tours por Suiza ✓ Guías locales expertos ✓ Empresa comprometida con la excelencia y la sostenibilidad" 
-        />
+        <meta name="description" content="Conoce más sobre Descubre Suiza ✓ 15+ años de experiencia en tours por Suiza ✓ Guías locales expertos ✓ Empresa comprometida con la excelencia y la sostenibilidad" />
         <meta property="og:title" content="Sobre Nosotros | Descubre Suiza | Tours y Experiencias" />
         <meta property="og:description" content="Conoce más sobre Descubre Suiza ✓ 15+ años de experiencia en tours por Suiza ✓ Guías locales expertos ✓ Empresa comprometida con la excelencia y la sostenibilidad" />
         <meta property="og:type" content="website" />
@@ -34,11 +29,7 @@ const SobreNosotros = () => {
       <section className="relative bg-red-600 text-white py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute inset-0 bg-black opacity-40"></div>
-          <img 
-            src="/lovable-uploads/d952ce75-3826-4bdb-8938-74d777c79c81.png" 
-            alt="Tren rojo cruzando un puente en un paisaje invernal suizo" 
-            className="w-full h-full object-cover"
-          />
+          <img src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Espectacular paisaje de montañas y lagos en Suiza" className="w-full h-full object-cover" />
         </div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
@@ -87,11 +78,7 @@ const SobreNosotros = () => {
             </div>
             
             <div className="relative">
-              <img 
-                src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1050&q=80" 
-                alt="Paisaje de montañas en Suiza" 
-                className="rounded-lg shadow-lg"
-              />
+              <img alt="Paisaje de montañas en Suiza" className="rounded-lg shadow-lg" src="/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg" />
               <div className="absolute -bottom-10 -right-10 bg-red-600 text-white p-8 rounded-lg shadow-xl hidden md:block">
                 <div className="text-4xl font-bold">2008</div>
                 <div className="text-lg">Año de fundación</div>
@@ -196,11 +183,7 @@ const SobreNosotros = () => {
           <div className="bg-white rounded-lg shadow-md overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
               <div className="relative h-[300px]">
-                <img 
-                  src="/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png" 
-                  alt="Roger - CEO" 
-                  className="w-full h-full object-cover object-center object-top" 
-                />
+                <img src="/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png" alt="Roger - CEO" className="w-full h-full object-cover object-center object-top" />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                   <h3 className="text-xl font-bold text-white">Roger</h3>
                   <p className="text-white/80">CEO & Fundador</p>
@@ -208,11 +191,7 @@ const SobreNosotros = () => {
               </div>
               
               <div className="relative h-[300px]">
-                <img 
-                  src="/lovable-uploads/3d89df83-cdb0-415b-895d-34eceff799e8.png" 
-                  alt="Sara - HR & Customer Service" 
-                  className="w-full h-full object-cover object-center"
-                />
+                <img src="/lovable-uploads/3d89df83-cdb0-415b-895d-34eceff799e8.png" alt="Sara - HR & Customer Service" className="w-full h-full object-cover object-center" />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                   <h3 className="text-xl font-bold text-white">Sara</h3>
                   <p className="text-white/80">HR & Customer Service</p>
@@ -220,11 +199,7 @@ const SobreNosotros = () => {
               </div>
               
               <div className="relative h-[300px] hidden lg:block">
-                <img 
-                  src="/lovable-uploads/c7bf7137-53cb-4df2-b3a1-86dd4a263ab5.png" 
-                  alt="Álvaro - Tour Guide" 
-                  className="w-full h-full object-cover object-center"
-                />
+                <img src="/lovable-uploads/c7bf7137-53cb-4df2-b3a1-86dd4a263ab5.png" alt="Álvaro - Tour Guide" className="w-full h-full object-cover object-center" />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                   <h3 className="text-xl font-bold text-white">Álvaro</h3>
                   <p className="text-white/80">Tour Guide</p>
@@ -268,11 +243,9 @@ const SobreNosotros = () => {
             <blockquote className="bg-white p-6 rounded-lg shadow-md">
               <div className="flex items-center mb-4">
                 <div className="text-yellow-400 flex">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  {[...Array(5)].map((_, i) => <svg key={i} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
+                    </svg>)}
                 </div>
               </div>
               <p className="text-gray-600 italic mb-4">
@@ -285,11 +258,9 @@ const SobreNosotros = () => {
             <blockquote className="bg-white p-6 rounded-lg shadow-md">
               <div className="flex items-center mb-4">
                 <div className="text-yellow-400 flex">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  {[...Array(5)].map((_, i) => <svg key={i} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
+                    </svg>)}
                 </div>
               </div>
               <p className="text-gray-600 italic mb-4">
@@ -302,11 +273,9 @@ const SobreNosotros = () => {
             <blockquote className="bg-white p-6 rounded-lg shadow-md">
               <div className="flex items-center mb-4">
                 <div className="text-yellow-400 flex">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  {[...Array(5)].map((_, i) => <svg key={i} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
+                    </svg>)}
                 </div>
               </div>
               <p className="text-gray-600 italic mb-4">
@@ -331,10 +300,7 @@ const SobreNosotros = () => {
               <Button className="bg-white text-red-600 hover:bg-gray-100">
                 Ver nuestros tours
               </Button>
-              <Button 
-                variant="outline" 
-                className="bg-white text-red-600 border-white hover:bg-white hover:text-red-700 hover:-translate-y-1 transition-transform border-2"
-              >
+              <Button variant="outline" className="bg-white text-red-600 border-white hover:bg-white hover:text-red-700 hover:-translate-y-1 transition-transform border-2">
                 Contactar ahora
               </Button>
             </div>
@@ -343,8 +309,6 @@ const SobreNosotros = () => {
       </section>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default SobreNosotros;
