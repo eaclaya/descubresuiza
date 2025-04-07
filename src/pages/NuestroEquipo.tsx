@@ -8,55 +8,55 @@ import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const NuestroEquipo = () => {
-  // Lista de miembros del equipo
+  // Lista actualizada de miembros del equipo
   const teamMembers = [
     {
       id: 1,
       name: "Roger",
       position: "CEO & Fundador",
-      bio: "Con más de 15 años de experiencia en turismo en Suiza. Experto en montañismo y conocedor de cada rincón de los Alpes Suizos.",
+      bio: "Fundador y CEO de Descubre Suiza, Roger es el visionario detrás de este proyecto. Con una pasión innata por Suiza y su cultura, ha dedicado su energía a crear experiencias únicas que conectan a las personas con la belleza y los secretos de este país. Su enfoque innovador guía a todo el equipo hacia la excelencia, siempre con el objetivo de ofrecer lo mejor a nuestros clientes.",
       image: "/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png",
-      specialties: ["Montañismo", "Historia Suiza", "Experiencias VIP"]
+      specialties: ["Visión estratégica", "Innovación", "Conocimiento local"]
     },
     {
       id: 2,
       name: "Sara",
-      position: "HR & Customer Service",
-      bio: "Responsable de la atención al cliente y la gestión de recursos humanos. Garantiza que cada cliente tenga una experiencia excepcional.",
+      position: "HR & Customer Service Manager",
+      bio: "Sara es el puente que conecta a nuestro equipo con las necesidades de nuestros clientes. Con una notable dedicación y empatía, se asegura de que cada miembro del equipo esté motivado y apoyado, mientras garantiza que nuestros visitantes reciban una atención cercana y personalizada. Su organización y dedicación son clave para mantener un ambiente de trabajo armonioso.",
       image: "/lovable-uploads/3d89df83-cdb0-415b-895d-34eceff799e8.png",
-      specialties: ["Atención al cliente", "Organización de tours", "Resolución de problemas"]
+      specialties: ["Gestión de personas", "Atención al cliente", "Resolución de problemas"]
     },
     {
       id: 3,
       name: "Álvaro",
       position: "Tour Guide",
-      bio: "Guía experimentado con un profundo conocimiento de la historia y cultura suiza. Especialista en tours por los lagos y pueblos pintorescos.",
-      image: "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      specialties: ["Lagos suizos", "Pueblos históricos", "Fotografía de paisaje"]
+      bio: "Como el guía y conductor más veterano de la empresa, Álvaro cuenta con una sólida experiencia y conocimiento en el terreno. Domina el español y el inglés, y ha acompañado a numerosos viajeros, compartiendo historias y secretos que solo un experto local conoce. Su trayectoria y profesionalismo lo convierten en un pilar fundamental del equipo.",
+      image: "/lovable-uploads/c7bf7137-53cb-4df2-b3a1-86dd4a263ab5.png",
+      specialties: ["Conocimiento local", "Multilingüe", "Atención personalizada"]
     },
     {
       id: 4,
-      name: "Claudia",
-      position: "Marketing Manager",
-      bio: "Encargada de dar visibilidad a nuestras experiencias y conectar con viajeros de todo el mundo hispano que desean descubrir Suiza.",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      specialties: ["Estrategias digitales", "Contenido visual", "Comunicación"]
+      name: "Jorge",
+      position: "Tour Guide",
+      bio: "Con más de 15 años de experiencia en el sector turístico, Jorge transforma cada recorrido en una vivencia inolvidable. Habla español e inglés y domina la cultura local, mostrando los rincones más fascinantes de Suiza. Su pasión y entusiasmo hacen que cada viaje sea una experiencia única y llena de descubrimientos.",
+      image: "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      specialties: ["Historia local", "Rutas exclusivas", "Experiencias culturales"]
     },
     {
       id: 5,
-      name: "Martín",
-      position: "Tour Guide & Adventure Specialist",
-      bio: "Especialista en actividades de aventura en los Alpes. Su pasión es mostrar Suiza desde una perspectiva activa y emocionante.",
+      name: "Sebas",
+      position: "Tour Guide",
+      bio: "Con 10 años de experiencia en el sector de los transportes, Sebas es un guía que combina su dominio del español y el inglés con una gran habilidad para manejar la logística de cada salida. Su eficiencia y dedicación hacen que cada ruta sea cómoda, segura y esté llena de momentos memorables.",
       image: "https://images.unsplash.com/photo-1583864697784-a0efc8379f70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      specialties: ["Deportes de aventura", "Trekking", "Rutas en bicicleta"]
+      specialties: ["Logística avanzada", "Rutas eficientes", "Atención al detalle"]
     },
     {
       id: 6,
-      name: "Laura",
-      position: "Operations Manager",
-      bio: "Coordina todas las operaciones para que cada tour y experiencia funcione a la perfección. Experta en logística y planificación.",
-      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      specialties: ["Logística", "Planificación", "Optimización de rutas"]
+      name: "Sandra",
+      position: "Photographer & Social Media Manager",
+      bio: "Fotógrafa apasionada y creadora de contenido, Sandra es la encargada de capturar los momentos más especiales de tu viaje. Con un ojo creativo, da vida a las imágenes de la compañía y gestiona nuestras redes sociales. Su talento y dedicación son clave para mostrar la esencia de lo que hacemos.",
+      image: "https://images.unsplash.com/photo-1551836022-b06985bceb24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      specialties: ["Fotografía profesional", "Gestión de redes sociales", "Creatividad visual"]
     }
   ];
 
@@ -87,13 +87,13 @@ const NuestroEquipo = () => {
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">Nuestro Equipo</h1>
             <p className="text-lg md:text-xl">
-              Conoce a los profesionales apasionados que harán de tu viaje por Suiza una experiencia inolvidable
+              En Descubre Suiza, creemos que la clave de una experiencia inolvidable radica en el talento y la dedicación de nuestro equipo. Cada uno de nuestros profesionales aporta su pasión, conocimiento y compromiso para que descubras lo mejor de Suiza. ¡Conoce a las personas que hacen esto posible!
             </p>
           </div>
         </div>
       </section>
       
-      {/* Team Members Section - Mejorada la disposición */}
+      {/* Team Members Section */}
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-16">
@@ -109,7 +109,6 @@ const NuestroEquipo = () => {
             {teamMembers.map((member) => (
               <Card key={member.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg border border-gray-200">
                 <div className="relative h-80">
-                  {/* Ajustado la posición de la imagen de Roger */}
                   <img 
                     src={member.image} 
                     alt={`${member.name} - ${member.position}`} 
@@ -141,6 +140,26 @@ const NuestroEquipo = () => {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+      
+      {/* Credentials and Experience Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl font-bold mb-8 text-center">Pasión, Profesionalidad y Compromiso</h2>
+            <div className="prose prose-lg mx-auto text-gray-600">
+              <p>
+                Nuestro equipo de Descubre Suiza está compuesto por profesionales apasionados y dedicados que garantizan una experiencia inolvidable para cada cliente. Contamos con guías expertos que conocen cada rincón de Suiza y están deseosos de compartir sus conocimientos y vivencias contigo.
+              </p>
+              <p>
+                Además, nuestros fotógrafos profesionales están a tu disposición para capturar cada momento especial de tu viaje, asegurando que te lleves recuerdos tangibles de tus aventuras.
+              </p>
+              <p>
+                Con más de 15 años creando experiencias únicas y un 95% de satisfacción de nuestros clientes, en Descubre Suiza unimos pasión, profesionalidad y atención personalizada para que descubras la magia de este país de la forma más auténtica. ¡Estamos listos para acompañarte en tu próxima aventura!
+              </p>
+            </div>
           </div>
         </div>
       </section>
