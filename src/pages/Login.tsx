@@ -13,6 +13,7 @@ import { useToast } from "@/components/ui/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
+import ImageWithFallback from "@/components/ImageWithFallback";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -26,9 +27,9 @@ const Login = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Si el usuario ya está autenticado, redirigir a la página principal
+  // Redirigir si ya está autenticado
   if (user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   const handleSignIn = async (e: React.FormEvent) => {
@@ -45,11 +46,16 @@ const Login = () => {
       
       if (signInError) {
         console.error("Error al iniciar sesión:", signInError);
+        
+        // Mensajes de error personalizados
         if (signInError.message.includes("Invalid login credentials")) {
           setError("Credenciales inválidas. Por favor, verifica tu correo y contraseña.");
+        } else if (signInError.message.includes("Email not confirmed")) {
+          setError("Correo electrónico no confirmado. Por favor, verifica tu bandeja de entrada.");
         } else {
           setError(signInError.message);
         }
+        
         toast({
           title: "Error al iniciar sesión",
           description: "Credenciales inválidas o cuenta inexistente",
@@ -60,7 +66,7 @@ const Login = () => {
           title: "¡Bienvenido de nuevo!",
           description: "Has iniciado sesión correctamente."
         });
-        // La redirección se maneja en AuthContext mediante el hook useEffect
+        navigate("/dashboard");
       }
     } catch (err: any) {
       console.error("Error inesperado:", err);
@@ -94,11 +100,14 @@ const Login = () => {
       
       if (signUpError) {
         console.error("Error al registrarse:", signUpError);
+        
+        // Mensajes de error personalizados
         if (signUpError.message.includes("User already registered")) {
           setError("Este correo electrónico ya está registrado. Intenta iniciar sesión.");
         } else {
           setError(signUpError.message);
         }
+        
         toast({
           title: "Error al registrarse",
           description: signUpError.message,
@@ -109,7 +118,7 @@ const Login = () => {
           title: "¡Registro exitoso!",
           description: "Por favor, verifica tu correo electrónico para confirmar tu cuenta."
         });
-        // La página no cambia para permitir verificar el correo
+        // No redirigimos para permitir verificar el correo
       }
     } catch (err: any) {
       console.error("Error inesperado:", err);
@@ -151,10 +160,11 @@ const Login = () => {
           >
             <div className="bg-white shadow-lg rounded-xl p-8">
               <div className="text-center mb-8">
-                <img 
+                <ImageWithFallback 
                   src="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
                   alt="Descubre Suiza Logo" 
                   className="w-36 h-auto mx-auto mb-4"
+                  fallbackSrc="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png"
                 />
                 <h1 className="text-2xl font-bold text-gray-900">Bienvenido a Descubre Suiza</h1>
                 <p className="text-gray-600 mt-1">Accede a tu cuenta o crea una nueva</p>

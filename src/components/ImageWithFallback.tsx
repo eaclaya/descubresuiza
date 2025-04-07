@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface ImageWithFallbackProps {
   src: string;
@@ -8,6 +8,8 @@ interface ImageWithFallbackProps {
   className?: string;
   width?: string | number;
   height?: string | number;
+  onLoad?: () => void;
+  onError?: () => void;
 }
 
 const ImageWithFallback = ({
@@ -17,27 +19,55 @@ const ImageWithFallback = ({
   className = "",
   width,
   height,
+  onLoad,
+  onError,
 }: ImageWithFallbackProps) => {
-  const [imgSrc, setImgSrc] = useState(src);
-  const [hasError, setHasError] = useState(false);
+  const [imgSrc, setImgSrc] = useState<string>(src);
+  const [hasError, setHasError] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  const handleError = () => {
-    console.warn(`Error loading image: ${src}`);
+  // Reset state if src changes
+  useEffect(() => {
+    setImgSrc(src);
+    setHasError(false);
+    setIsLoading(true);
+  }, [src]);
+
+  const handleImageLoad = () => {
+    setIsLoading(false);
+    if (onLoad) onLoad();
+  };
+
+  const handleImageError = () => {
+    console.warn(`Error loading image: ${imgSrc}`);
     if (!hasError) {
       setImgSrc(fallbackSrc);
       setHasError(true);
+      if (onError) onError();
     }
+    setIsLoading(false);
   };
 
   return (
-    <img
-      src={imgSrc}
-      alt={alt}
-      className={className}
-      width={width}
-      height={height}
-      onError={handleError}
-    />
+    <div className="relative">
+      <img
+        src={imgSrc}
+        alt={alt}
+        className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100 transition-opacity duration-300'}`}
+        width={width}
+        height={height}
+        onLoad={handleImageLoad}
+        onError={handleImageError}
+      />
+      {isLoading && (
+        <div 
+          className="absolute inset-0 flex items-center justify-center bg-gray-100"
+          style={{ width: width, height: height }}
+        >
+          <div className="animate-pulse h-4 w-4 bg-gray-300 rounded-full"></div>
+        </div>
+      )}
+    </div>
   );
 };
 

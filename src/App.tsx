@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/components/AuthContext";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import Index_Updated from "./pages/Index_Updated";
@@ -29,50 +29,100 @@ import TerminosCondiciones from "./pages/TerminosCondiciones";
 import PoliticaCookies from "./pages/PoliticaCookies";
 import FAQ from "./pages/FAQ";
 import CookieConsent from "./components/CookieConsent";
+import { useAuth } from "./components/AuthContext";
 
-const queryClient = new QueryClient();
+// Componente protegido que verifica si el usuario está autenticado
+const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
+  const { user, loading } = useAuth();
+  
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+      </div>
+    );
+  }
+  
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  
+  return children;
+};
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
+
+const AppRoutes = () => {
+  return (
+    <Routes>
+      <Route path="/" element={<Index_Updated />} />
+      <Route path="/tours" element={<Tours />} />
+      <Route path="/tour/:tourId" element={<TourDetail />} />
+      <Route path="/experiencias" element={<Experiencias />} />
+      <Route path="/servicios" element={<Servicios />} />
+      <Route path="/blog" element={<Blog />} />
+      <Route path="/blog/:postId" element={<BlogPost />} />
+      <Route path="/sobre-nosotros" element={<SobreNosotros />} />
+      <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
+      <Route path="/contacto" element={<Contacto />} />
+      <Route path="/login" element={<Login />} />
+      
+      {/* Rutas protegidas */}
+      <Route path="/dashboard" element={
+        <ProtectedRoute>
+          <Dashboard />
+        </ProtectedRoute>
+      } />
+      <Route path="/admin/blog" element={
+        <ProtectedRoute>
+          <AdminBlog />
+        </ProtectedRoute>
+      } />
+      <Route path="/admin/galeria" element={
+        <ProtectedRoute>
+          <AdminGaleria />
+        </ProtectedRoute>
+      } />
+      <Route path="/admin/configuracion" element={
+        <ProtectedRoute>
+          <AdminConfiguracion />
+        </ProtectedRoute>
+      } />
+      
+      {/* Páginas de políticas y legales */}
+      <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
+      <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
+      <Route path="/politica-cookies" element={<PoliticaCookies />} />
+      <Route path="/faq" element={<FAQ />} />
+      
+      {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+};
 
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <TooltipProvider>
-          <BrowserRouter>
+      <BrowserRouter>
+        <AuthProvider>
+          <TooltipProvider>
             <ScrollToTop />
             <SwissProgressBar />
             <Toaster />
             <Sonner />
-            <Routes>
-              <Route path="/" element={<Index_Updated />} />
-              <Route path="/tours" element={<Tours />} />
-              <Route path="/tour/:tourId" element={<TourDetail />} />
-              <Route path="/experiencias" element={<Experiencias />} />
-              <Route path="/servicios" element={<Servicios />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:postId" element={<BlogPost />} />
-              <Route path="/sobre-nosotros" element={<SobreNosotros />} />
-              <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
-              <Route path="/contacto" element={<Contacto />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/admin/blog" element={<AdminBlog />} />
-              <Route path="/admin/galeria" element={<AdminGaleria />} />
-              <Route path="/admin/configuracion" element={<AdminConfiguracion />} />
-              
-              {/* Páginas de políticas y legales */}
-              <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
-              <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
-              <Route path="/politica-cookies" element={<PoliticaCookies />} />
-              <Route path="/faq" element={<FAQ />} />
-              
-              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-            
+            <AppRoutes />
             <CookieConsent />
-          </BrowserRouter>
-        </TooltipProvider>
-      </AuthProvider>
+          </TooltipProvider>
+        </AuthProvider>
+      </BrowserRouter>
     </QueryClientProvider>
   </HelmetProvider>
 );
