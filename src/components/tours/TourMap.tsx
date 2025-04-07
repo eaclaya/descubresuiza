@@ -30,7 +30,7 @@ const FitBounds: React.FC<{ stops: MapStop[] }> = ({ stops }) => {
   
   useEffect(() => {
     if (stops.length > 0) {
-      const bounds = L.latLngBounds(stops.map(stop => [stop.coordinates.lat, stop.coordinates.lng]));
+      const bounds = L.latLngBounds(stops.map(stop => [stop.coordinates.lat, stop.coordinates.lng] as [number, number]));
       map.fitBounds(bounds, {
         padding: [50, 50],
         maxZoom: 12,
@@ -62,7 +62,7 @@ const TourMap: React.FC<TourMapProps> = ({ center, stops }) => {
       zoom={8}
       style={{ height: '100%', width: '100%' }}
       whenReady={() => setIsMapReady(true)}
-      ref={mapRef}
+      ref={(map) => { mapRef.current = map as L.Map | null }}
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

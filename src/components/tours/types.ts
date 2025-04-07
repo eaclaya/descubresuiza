@@ -1,5 +1,6 @@
 
 // Common types for tour components
+import React from 'react';
 
 export interface TourPlan {
   id: string;
