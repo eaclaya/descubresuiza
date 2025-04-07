@@ -17,9 +17,6 @@ const LanguageSelector = ({
   isScrolled,
   isHomePage
 }: LanguageSelectorProps) => {
-  // Filtrar el italiano si está presente en la lista de idiomas
-  const filteredLanguages = languages.filter(lang => lang.code !== 'it');
-
   return (
     <div className="relative group">
       <button 
@@ -38,7 +35,7 @@ const LanguageSelector = ({
         <ChevronDown className="h-4 w-4" />
       </button>
       <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
-        {filteredLanguages.map(lang => (
+        {languages.map(lang => (
           <button 
             key={lang.code} 
             onClick={() => onLanguageChange(lang)} 
