@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 interface DesktopNavProps {
   isScrolled: boolean;
@@ -11,6 +11,8 @@ interface DesktopNavProps {
 
 const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dropdownRefs = useRef<{ [key: string]: HTMLLIElement | null }>({});
   
   // Estructura del menú principal con submenús
   const menuItems = [
@@ -28,7 +30,7 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
       title: "Tours",
       path: "/tours",
       submenu: [
-        { title: "Tours en Zurich", path: "/zurich" }, // Actualizado para ir directamente a /zurich
+        { title: "Tours en Zurich", path: "/zurich" }, 
         { title: "Tours Alpinos", path: "/tours/alpes" },
         { title: "Tours Privados", path: "/tours/privados" },
         { title: "Tours en Grupo", path: "/tours/grupos" }
@@ -62,17 +64,42 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
       submenu: []
     },
   ];
+
+  // Limpiar timeout al desmontar el componente
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
   
   const handleMouseEnter = (title: string) => {
+    // Limpiar cualquier timeout existente
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
     setActiveDropdown(title);
   };
   
   const handleMouseLeave = () => {
-    setActiveDropdown(null);
+    // Añadir delay antes de cerrar el dropdown
+    timeoutRef.current = setTimeout(() => {
+      setActiveDropdown(null);
+    }, 300); // 300ms de delay
   };
 
   const handleItemClick = () => {
     setActiveDropdown(null);
+  };
+
+  // Añadir manejador de eventos para mantener el dropdown abierto
+  const handleDropdownMouseEnter = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
   };
   
   return (
@@ -82,13 +109,14 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
           <li 
             key={item.title} 
             className="relative"
+            ref={(el) => dropdownRefs.current[item.title] = el}
             onMouseEnter={() => handleMouseEnter(item.title)}
             onMouseLeave={handleMouseLeave}
           >
             <Link 
               to={item.path} 
               className={cn(
-                "inline-flex items-center py-2 text-base font-medium transition-colors hover:text-red-600",
+                "inline-flex items-center py-3 text-base font-medium transition-colors hover:text-red-600",
                 isScrolled || !isHomePage
                   ? "text-gray-700" 
                   : "text-white hover:text-white/90"
@@ -103,12 +131,16 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
             
             {/* Submenú */}
             {item.submenu.length > 0 && activeDropdown === item.title && (
-              <div className="absolute left-0 mt-1 w-60 origin-top-left bg-white border rounded-md shadow-lg z-50 py-1">
+              <div 
+                className="absolute left-0 mt-1 w-64 origin-top-left bg-white border rounded-md shadow-lg z-50 py-2"
+                onMouseEnter={handleDropdownMouseEnter}
+                onMouseLeave={handleMouseLeave}
+              >
                 {item.submenu.map((subItem) => (
                   <Link
                     key={subItem.title}
                     to={subItem.path}
-                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
+                    className="block px-5 py-3 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
                     onClick={handleItemClick}
                   >
                     {subItem.title}

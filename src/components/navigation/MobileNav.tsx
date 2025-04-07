@@ -55,7 +55,7 @@ const MobileNav = ({
       path: "/tours", 
       text: "Tours",
       submenu: [
-        { path: "/zurich", text: "Zurich" }, // Actualizado para ir directamente a /zurich
+        { path: "/zurich", text: "Zurich" },
         { path: "/tours/alpes", text: "Alpes Suizos" },
         { path: "/tours/privados", text: "Tours Privados" },
         { path: "/tours/grupos", text: "Tours en Grupo" }
@@ -76,7 +76,7 @@ const MobileNav = ({
       path: "/sobre-nosotros", 
       text: "Sobre Nosotros",
       submenu: [
-        { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" } // Agregado enlace al equipo
+        { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" }
       ]
     },
     { path: "/contacto", text: "Contacto" }
@@ -112,20 +112,20 @@ const MobileNav = ({
             </button>
           </div>
           
-          <nav className="space-y-1">
+          <nav className="space-y-2">
             {navLinks.map((link) => (
               <Fragment key={link.path}>
                 {link.submenu ? (
                   <div className="border-b border-gray-200 py-2">
                     <button 
-                      className="flex items-center justify-between w-full py-2 px-3 text-left text-gray-800 hover:bg-gray-100 rounded-md transition-colors duration-150"
+                      className="flex items-center justify-between w-full py-3 px-4 text-left text-gray-800 hover:bg-gray-100 rounded-md transition-colors duration-150"
                       onClick={() => toggleSubmenu(link.path)}
                       aria-expanded={openSubmenu === link.path}
                     >
-                      <span>{link.text}</span>
+                      <span className="text-base font-medium">{link.text}</span>
                       <ChevronDown 
                         className={cn(
-                          "h-4 w-4 transition-transform duration-200",
+                          "h-5 w-5 transition-transform duration-200",
                           openSubmenu === link.path ? "rotate-180" : ""
                         )}
                       />
@@ -133,7 +133,7 @@ const MobileNav = ({
                     
                     {openSubmenu === link.path && (
                       <motion.div 
-                        className="mt-1 ml-4 space-y-1"
+                        className="mt-2 ml-4 space-y-2"
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         transition={{ duration: 0.3 }}
@@ -142,7 +142,7 @@ const MobileNav = ({
                           <Link 
                             key={subItem.path}
                             to={subItem.path} 
-                            className="block py-2 px-3 text-gray-600 hover:bg-gray-100 rounded-md transition-colors duration-150"
+                            className="block py-3 px-4 text-base text-gray-600 hover:bg-gray-100 rounded-md transition-colors duration-150"
                             onClick={onClose}
                           >
                             {subItem.text}
@@ -154,7 +154,7 @@ const MobileNav = ({
                 ) : (
                   <Link 
                     to={link.path} 
-                    className="block py-2 px-3 text-gray-800 hover:bg-gray-100 rounded-md transition-colors duration-150 border-b border-gray-200"
+                    className="block py-3 px-4 text-base font-medium text-gray-800 hover:bg-gray-100 rounded-md transition-colors duration-150 border-b border-gray-200"
                     onClick={onClose}
                   >
                     {link.text}
@@ -164,19 +164,19 @@ const MobileNav = ({
             ))}
           </nav>
           
-          <div className="mt-6 pt-6 border-t border-gray-200">
+          <div className="mt-8 pt-6 border-t border-gray-200">
             {/* Selector de idioma para móvil */}
             <div className="mb-6">
-              <div className="flex items-center mb-3">
-                <Globe className="h-5 w-5 text-gray-500 mr-2" />
-                <span className="text-sm font-medium">Idioma</span>
+              <div className="flex items-center mb-4">
+                <Globe className="h-5 w-5 text-gray-500 mr-3" />
+                <span className="text-base font-medium">Idioma</span>
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-3">
                 {languages.map((lang) => (
                   <button
                     key={lang.code}
                     className={cn(
-                      "py-2 px-3 text-sm rounded-md transition-colors",
+                      "py-3 px-4 text-base rounded-md transition-colors",
                       currentLanguage.code === lang.code 
                         ? "bg-red-600 text-white" 
                         : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -190,18 +190,18 @@ const MobileNav = ({
             </div>
             
             {/* Botones de usuario y carrito para móvil */}
-            <div className="flex flex-col space-y-3">
+            <div className="flex flex-col space-y-4">
               <Link 
                 to="/carrito" 
-                className="flex items-center justify-between p-3 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors"
+                className="flex items-center justify-between p-4 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors"
                 onClick={onClose}
               >
                 <div className="flex items-center">
                   <ShoppingCart className="h-5 w-5 text-gray-600 mr-3" />
-                  <span>Mi Carrito</span>
+                  <span className="text-base">Mi Carrito</span>
                 </div>
                 {cartItemCount > 0 && (
-                  <span className="bg-red-600 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">
+                  <span className="bg-red-600 text-white rounded-full text-xs w-6 h-6 flex items-center justify-center font-bold">
                     {cartItemCount}
                   </span>
                 )}
@@ -209,25 +209,29 @@ const MobileNav = ({
               
               {user ? (
                 <>
-                  <div 
-                    className="flex items-center justify-start p-3 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors cursor-pointer"
-                    onClick={() => {
+                  <a 
+                    href="#"
+                    className="flex items-center justify-start p-4 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors cursor-pointer"
+                    onClick={(e) => {
+                      e.preventDefault();
                       onDashboardClick();
                       onClose();
                     }}
                   >
                     <User className="h-5 w-5 mr-3 text-gray-600" />
-                    <span>Mi Cuenta</span>
-                  </div>
-                  <div 
-                    className="flex items-center justify-start p-3 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors cursor-pointer text-red-600"
-                    onClick={() => {
+                    <span className="text-base">Mi Cuenta</span>
+                  </a>
+                  <a 
+                    href="#"
+                    className="flex items-center justify-start p-4 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors cursor-pointer text-red-600 font-medium"
+                    onClick={(e) => {
+                      e.preventDefault();
                       onSignOutClick();
                       onClose();
                     }}
                   >
-                    <span>Cerrar Sesión</span>
-                  </div>
+                    <span className="text-base">Cerrar Sesión</span>
+                  </a>
                 </>
               ) : (
                 <Button 
@@ -235,9 +239,9 @@ const MobileNav = ({
                     onLoginClick();
                     onClose();
                   }}
-                  className="bg-red-600 hover:bg-red-700 text-white"
+                  className="bg-red-600 hover:bg-red-700 text-white p-4 h-auto text-base"
                 >
-                  <User className="h-5 w-5 mr-2" />
+                  <User className="h-5 w-5 mr-3" />
                   Iniciar Sesión
                 </Button>
               )}

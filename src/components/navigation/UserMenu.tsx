@@ -9,7 +9,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useToast } from "@/components/ui/use-toast";
 
 interface UserMenuProps {
@@ -25,32 +25,59 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
   const navigate = useNavigate();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const { toast } = useToast();
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  
+  // Limpiar timeout al desmontar el componente
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
   
   const handleOpenMenu = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
     setDropdownOpen(true);
   };
 
   const handleCloseMenu = () => {
-    setDropdownOpen(false);
+    timeoutRef.current = setTimeout(() => {
+      setDropdownOpen(false);
+    }, 300); // 300ms de delay
+  };
+
+  const handleMenuMouseEnter = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
   };
 
   const handleCartClick = () => {
     navigate('/carrito');
   };
 
-  const handleDashboardClick = () => {
+  const handleDashboardClick = (e: React.MouseEvent) => {
+    e.preventDefault();
     navigate('/dashboard');
-    handleCloseMenu();
+    setDropdownOpen(false);
   };
 
-  const handleReservationsClick = () => {
+  const handleReservationsClick = (e: React.MouseEvent) => {
+    e.preventDefault();
     navigate('/mis-reservas');
-    handleCloseMenu();
+    setDropdownOpen(false);
   };
 
-  const handleSignOut = () => {
+  const handleSignOut = (e: React.MouseEvent) => {
+    e.preventDefault();
     onSignOut();
-    handleCloseMenu();
+    setDropdownOpen(false);
     toast({
       title: "Sesión cerrada",
       description: "Has cerrado sesión correctamente",
@@ -93,6 +120,7 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
       {/* Menú de usuario */}
       {user ? (
         <div 
+          ref={menuRef}
           className="relative" 
           onMouseEnter={handleOpenMenu}
           onMouseLeave={handleCloseMenu}
@@ -129,28 +157,33 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
               role="menu"
               aria-orientation="vertical"
               aria-labelledby="user-menu-button"
+              onMouseEnter={handleMenuMouseEnter}
+              onMouseLeave={handleCloseMenu}
             >
-              <div 
+              <a 
+                href="#"
                 onClick={handleDashboardClick} 
-                className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
+                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
                 role="menuitem"
               >
                 Dashboard
-              </div>
-              <div 
+              </a>
+              <a 
+                href="#"
                 onClick={handleReservationsClick} 
-                className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
+                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
                 role="menuitem"
               >
                 Mis Reservas
-              </div>
-              <div 
+              </a>
+              <a 
+                href="#"
                 onClick={handleSignOut} 
-                className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
+                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
                 role="menuitem"
               >
                 Cerrar Sesión
-              </div>
+              </a>
             </div>
           )}
         </div>

@@ -1,11 +1,17 @@
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
+  const [isScrolling, setIsScrolling] = useState(false);
 
   useEffect(() => {
+    // Para evitar múltiples desplazamientos
+    if (isScrolling) return;
+    
+    setIsScrolling(true);
+    
     // Desplazar la vista hacia arriba cuando cambia la ruta
     window.scrollTo({
       top: 0,
@@ -18,9 +24,15 @@ const ScrollToTop = () => {
       window.location.href = '/zurich';
     }
     
-    // Para propósitos de seguimiento
-    console.log('Navegación a:', pathname);
-  }, [pathname]);
+    // Reestablecer el estado después de un tiempo prudente
+    const timer = setTimeout(() => {
+      setIsScrolling(false);
+    }, 1000);
+    
+    // Limpiar el timer si el componente se desmonta
+    return () => clearTimeout(timer);
+    
+  }, [pathname, isScrolling]);
 
   return null;
 };
