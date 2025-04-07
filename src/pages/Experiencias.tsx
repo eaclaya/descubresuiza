@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,83 +5,68 @@ import { Button } from "@/components/ui/button";
 import { ChevronRight, Mountain, Camera, Train, Utensils, Snowflake, Building, Users, Map } from "lucide-react";
 import { Link } from "react-router-dom";
 import SwissProgressBar from "@/components/SwissProgressBar";
-
 const Experiencias = () => {
-  const features = [
-    {
-      icon: <Mountain className="w-10 h-10" />,
-      title: "Paisajes Alpinos",
-      description: "Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento.",
-      details: "Excursiones guiadas a más de 3.000 metros de altitud con equipo profesional y guías expertos.",
-      image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      link: "/experiencias/paisajes"
-    },
-    {
-      icon: <Camera className="w-10 h-10" />,
-      title: "Lagos Cristalinos",
-      description: "Explora los lagos más hermosos de Europa, perfectos para fotografía, navegación y momentos de relajación absoluta.",
-      details: "Paseos en barco tradicional, kayak y actividades acuáticas en entornos naturales protegidos.",
-      image: "https://images.unsplash.com/photo-1482192505345-5655af888cc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      link: "/experiencias/lagos"
-    },
-    {
-      icon: <Train className="w-10 h-10" />,
-      title: "Trenes Panorámicos",
-      description: "Viaja en los famosos trenes suizos que recorren rutas espectaculares entre montañas, valles y cascadas.",
-      details: "Experiencias en el Glacier Express, Bernina Express y GoldenPass con ventanas panorámicas y servicio premium.",
-      image: "https://images.unsplash.com/photo-1540026285379-27158cb77f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      link: "/experiencias/trenes"
-    },
-    {
-      icon: <Utensils className="w-10 h-10" />,
-      title: "Gastronomía Local",
-      description: "Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza.",
-      details: "Degustaciones guiadas, clases de cocina y visitas a productores locales de queso y chocolate.",
-      image: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      link: "/experiencias/gastronomia"
-    },
-    {
-      icon: <Snowflake className="w-10 h-10" />,
-      title: "Deportes de Invierno",
-      description: "Esquí, snowboard y trineos en algunas de las mejores estaciones de esquí del mundo con nieve garantizada.",
-      details: "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles.",
-      image: "https://images.unsplash.com/photo-1551867633-194f125bddfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      link: "/experiencias/paisajes"
-    },
-    {
-      icon: <Building className="w-10 h-10" />,
-      title: "Ciudades Históricas",
-      description: "Visita ciudades como Zúrich, Ginebra, Berna y Lucerna con su rica historia, arquitectura y cultura.",
-      details: "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos.",
-      image: "https://images.unsplash.com/photo-1515586838455-45dc4b37d6c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      link: "/tours"
-    },
-    {
-      icon: <Users className="w-10 h-10" />,
-      title: "Cultura y Tradiciones",
-      description: "Descubre las fascinantes tradiciones suizas, desde la fabricación de relojes hasta festivales folclóricos.",
-      details: "Participación en celebraciones locales, demostraciones artesanales y eventos culturales auténticos.",
-      image: "https://images.unsplash.com/photo-1434620881077-5a6a4d715e4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      link: "/experiencias"
-    },
-    {
-      icon: <Map className="w-10 h-10" />,
-      title: "Rutas de Senderismo",
-      description: "Más de 65.000 km de senderos señalizados a través de paisajes impresionantes para todos los niveles.",
-      details: "Rutas temáticas, excursiones guiadas y senderos alpinos con mapas detallados y aplicaciones de navegación.",
-      image: "https://images.unsplash.com/photo-1464207687429-7505649dae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      link: "/experiencias/paisajes"
-    }
-  ];
-
-  return (
-    <div className="min-h-screen flex flex-col">
+  const features = [{
+    icon: <Mountain className="w-10 h-10" />,
+    title: "Paisajes Alpinos",
+    description: "Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento.",
+    details: "Excursiones guiadas a más de 3.000 metros de altitud con equipo profesional y guías expertos.",
+    image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    link: "/experiencias/paisajes"
+  }, {
+    icon: <Camera className="w-10 h-10" />,
+    title: "Lagos Cristalinos",
+    description: "Explora los lagos más hermosos de Europa, perfectos para fotografía, navegación y momentos de relajación absoluta.",
+    details: "Paseos en barco tradicional, kayak y actividades acuáticas en entornos naturales protegidos.",
+    image: "https://images.unsplash.com/photo-1482192505345-5655af888cc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    link: "/experiencias/lagos"
+  }, {
+    icon: <Train className="w-10 h-10" />,
+    title: "Trenes Panorámicos",
+    description: "Viaja en los famosos trenes suizos que recorren rutas espectaculares entre montañas, valles y cascadas.",
+    details: "Experiencias en el Glacier Express, Bernina Express y GoldenPass con ventanas panorámicas y servicio premium.",
+    image: "https://images.unsplash.com/photo-1540026285379-27158cb77f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    link: "/experiencias/trenes"
+  }, {
+    icon: <Utensils className="w-10 h-10" />,
+    title: "Gastronomía Local",
+    description: "Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza.",
+    details: "Degustaciones guiadas, clases de cocina y visitas a productores locales de queso y chocolate.",
+    image: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    link: "/experiencias/gastronomia"
+  }, {
+    icon: <Snowflake className="w-10 h-10" />,
+    title: "Deportes de Invierno",
+    description: "Esquí, snowboard y trineos en algunas de las mejores estaciones de esquí del mundo con nieve garantizada.",
+    details: "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles.",
+    image: "https://images.unsplash.com/photo-1551867633-194f125bddfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    link: "/experiencias/paisajes"
+  }, {
+    icon: <Building className="w-10 h-10" />,
+    title: "Ciudades Históricas",
+    description: "Visita ciudades como Zúrich, Ginebra, Berna y Lucerna con su rica historia, arquitectura y cultura.",
+    details: "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos.",
+    image: "https://images.unsplash.com/photo-1515586838455-45dc4b37d6c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    link: "/tours"
+  }, {
+    icon: <Users className="w-10 h-10" />,
+    title: "Cultura y Tradiciones",
+    description: "Descubre las fascinantes tradiciones suizas, desde la fabricación de relojes hasta festivales folclóricos.",
+    details: "Participación en celebraciones locales, demostraciones artesanales y eventos culturales auténticos.",
+    image: "https://images.unsplash.com/photo-1434620881077-5a6a4d715e4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    link: "/experiencias"
+  }, {
+    icon: <Map className="w-10 h-10" />,
+    title: "Rutas de Senderismo",
+    description: "Más de 65.000 km de senderos señalizados a través de paisajes impresionantes para todos los niveles.",
+    details: "Rutas temáticas, excursiones guiadas y senderos alpinos con mapas detallados y aplicaciones de navegación.",
+    image: "https://images.unsplash.com/photo-1464207687429-7505649dae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    link: "/experiencias/paisajes"
+  }];
+  return <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Experiencias en Suiza | Descubre Suiza</title>
-        <meta 
-          name="description" 
-          content="Descubre experiencias inolvidables en Suiza: paisajes alpinos, lagos cristalinos, gastronomía local y mucho más. Tours guiados y actividades para todos los gustos." 
-        />
+        <meta name="description" content="Descubre experiencias inolvidables en Suiza: paisajes alpinos, lagos cristalinos, gastronomía local y mucho más. Tours guiados y actividades para todos los gustos." />
         <link rel="canonical" href="https://descubresuiza.com/experiencias" />
       </Helmet>
       
@@ -94,7 +78,7 @@ const Experiencias = () => {
       </div>
       
       <main className="flex-grow">
-        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white">
+        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white py-[50px]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
@@ -109,14 +93,9 @@ const Experiencias = () => {
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {features.map((feature, index) => (
-                <div key={index} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all group feature-card">
+              {features.map((feature, index) => <div key={index} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all group feature-card">
                   <div className="h-48 overflow-hidden img-hover-zoom">
-                    <img 
-                      src={feature.image} 
-                      alt={feature.title} 
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
+                    <img src={feature.image} alt={feature.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                   </div>
                   <div className="p-6">
                     <div className="flex items-center mb-4">
@@ -134,8 +113,7 @@ const Experiencias = () => {
                       </Link>
                     </Button>
                   </div>
-                </div>
-              ))}
+                </div>)}
             </div>
             
             <div className="mt-20 text-center">
@@ -199,34 +177,18 @@ const Experiencias = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4">
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img 
-                      src="https://images.unsplash.com/photo-1465919292275-c60ba49da6ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                      alt="Experiencia en Suiza" 
-                      className="w-full h-full object-cover"
-                    />
+                    <img src="https://images.unsplash.com/photo-1465919292275-c60ba49da6ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Experiencia en Suiza" className="w-full h-full object-cover" />
                   </div>
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img 
-                      src="https://images.unsplash.com/photo-1531973486364-5fa64260d75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                      alt="Experiencia en Suiza" 
-                      className="w-full h-full object-cover"
-                    />
+                    <img src="https://images.unsplash.com/photo-1531973486364-5fa64260d75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Experiencia en Suiza" className="w-full h-full object-cover" />
                   </div>
                 </div>
                 <div className="space-y-4 pt-8">
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img 
-                      src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                      alt="Experiencia en Suiza" 
-                      className="w-full h-full object-cover"
-                    />
+                    <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Experiencia en Suiza" className="w-full h-full object-cover" />
                   </div>
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img 
-                      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                      alt="Experiencia en Suiza" 
-                      className="w-full h-full object-cover"
-                    />
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Experiencia en Suiza" className="w-full h-full object-cover" />
                   </div>
                 </div>
               </div>
@@ -236,8 +198,6 @@ const Experiencias = () => {
       </main>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default Experiencias;
