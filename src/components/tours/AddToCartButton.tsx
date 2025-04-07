@@ -4,8 +4,14 @@ import { useNavigate } from 'react-router-dom';
 import { ShoppingCart } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { TourPlan } from './TourPricing';
 import { Link } from 'react-router-dom';
+
+// Define TourPlan type locally since it's not exported from TourPricing
+interface TourPlan {
+  id: string;
+  name: string;
+  discountPrice: number;
+}
 
 interface AddToCartButtonProps {
   tourId: string;
