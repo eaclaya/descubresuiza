@@ -73,37 +73,41 @@ const NuestroEquipo = () => {
       
       <Header />
       
-      {/* Hero Section */}
-      <section className="relative py-16 md:py-24 bg-red-600 text-white overflow-hidden">
+      {/* Hero Section con efecto parallax mejorado */}
+      <section className="relative py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-black opacity-40"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40"></div>
           <img 
             src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
             alt="Equipo de Descubre Suiza" 
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover scale-110 animate-subtle-zoom"
+            style={{transform: "scale(1.05)"}}
           />
         </div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Nuestro Equipo</h1>
-            <p className="text-lg md:text-xl">
-              En Descubre Suiza, creemos que la clave de una experiencia inolvidable radica en el talento y la dedicación de nuestro equipo. Cada uno de nuestros profesionales aporta su pasión, conocimiento y compromiso para que descubras lo mejor de Suiza. ¡Conoce a las personas que hacen esto posible!
+            <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-md rounded-full text-white mb-4 animate-fade-in">Desde 2008 creando experiencias inolvidables</span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 animate-fade-in">Nuestro Equipo</h1>
+            <p className="text-lg md:text-xl text-white/90 animate-fade-in">
+              En Descubre Suiza, creemos que la clave de una experiencia inolvidable radica en el talento y la dedicación de nuestro equipo. Cada uno de nuestros profesionales aporta su pasión, conocimiento y compromiso para que descubras lo mejor de Suiza.
             </p>
           </div>
         </div>
       </section>
       
-      {/* Team Members Section */}
-      <section className="py-16 md:py-24">
+      {/* Team Members Section con diseño mejorado */}
+      <section className="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Pasión y Experiencia en cada viaje</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto text-center">
+          <div className="mb-16 max-w-3xl mx-auto text-center">
+            <span className="inline-block bg-red-100 text-red-800 text-sm font-medium px-4 py-1.5 rounded-full mb-3">Nuestros profesionales</span>
+            <h2 className="text-3xl md:text-4xl font-bold mb-8">Pasión y Experiencia en cada viaje</h2>
+            <p className="text-lg text-gray-600">
               Nuestro equipo está formado por guías locales y profesionales apasionados por Suiza, 
               su cultura, sus paisajes y su historia. Cada uno aporta su conocimiento y personalidad 
               para crear experiencias únicas y adaptadas a cada viajero.
             </p>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto text-center mt-4">
+            <div className="w-20 h-1 bg-red-600 mx-auto my-6"></div>
+            <p className="text-lg text-gray-600">
               Además de nuestro equipo principal, contamos con profesionales adicionales que se unen 
               a nosotros durante temporadas de alta demanda, garantizando siempre la mejor atención 
               y calidad en nuestros servicios.
@@ -112,31 +116,36 @@ const NuestroEquipo = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {teamMembers.map((member) => (
-              <Card key={member.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg border border-gray-200">
+              <Card key={member.id} className="overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border-none shadow-lg rounded-xl">
                 <div className="relative h-80">
                   <img 
                     src={member.image} 
                     alt={`${member.name} - ${member.position}`} 
-                    className={`w-full h-full object-cover ${member.name === "Roger" ? "object-center" : "object-center"}`}
+                    className="w-full h-full object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
                     <h3 className="text-2xl font-bold text-white">{member.name}</h3>
                     <p className="text-white/90 font-medium">{member.position}</p>
                   </div>
                 </div>
                 
-                <CardContent className="p-6">
-                  <p className="text-gray-700 mb-6">
+                <CardContent className="p-6 bg-white">
+                  <p className="text-gray-700 mb-6 line-clamp-4 sm:line-clamp-none">
                     {member.bio}
                   </p>
                   
                   <div>
-                    <h4 className="font-medium text-gray-900 mb-3">Especialidades:</h4>
+                    <h4 className="font-medium text-gray-900 mb-3 flex items-center">
+                      <span className="w-6 h-0.5 bg-red-600 mr-2"></span>
+                      Especialidades
+                    </h4>
                     <ul className="space-y-2">
                       {member.specialties.map((specialty, idx) => (
                         <li key={idx} className="flex items-start">
-                          <Check className="h-5 w-5 text-red-600 mr-2 mt-0.5 flex-shrink-0" />
+                          <div className="rounded-full bg-red-100 p-1 mr-3 mt-0.5">
+                            <Check className="h-4 w-4 text-red-600" />
+                          </div>
                           <span className="text-gray-600">{specialty}</span>
                         </li>
                       ))}
@@ -149,69 +158,85 @@ const NuestroEquipo = () => {
         </div>
       </section>
       
-      {/* Credentials and Experience Section */}
-      <section className="py-16 bg-gray-50">
+      {/* Credentials and Experience Section con diseño mejorado */}
+      <section className="py-16 bg-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8 text-center">Pasión, Profesionalidad y Compromiso</h2>
-            <div className="prose prose-lg mx-auto text-gray-600">
-              <p>
-                Nuestro equipo de Descubre Suiza está compuesto por profesionales apasionados y dedicados que garantizan una experiencia inolvidable para cada cliente. Contamos con guías expertos que conocen cada rincón de Suiza y están deseosos de compartir sus conocimientos y vivencias contigo.
-              </p>
-              <p>
-                Además, nuestros fotógrafos profesionales están a tu disposición para capturar cada momento especial de tu viaje, asegurando que te lleves recuerdos tangibles de tus aventuras.
-              </p>
-              <p>
-                Con más de 15 años creando experiencias únicas y un 95% de satisfacción de nuestros clientes, en Descubre Suiza unimos pasión, profesionalidad y atención personalizada para que descubras la magia de este país de la forma más auténtica. ¡Estamos listos para acompañarte en tu próxima aventura!
-              </p>
+          <div className="max-w-4xl mx-auto bg-gradient-to-r from-red-600 to-red-700 rounded-2xl overflow-hidden shadow-xl">
+            <div className="p-8 md:p-12 text-white">
+              <div className="flex justify-center mb-8">
+                <div className="w-20 h-20 rounded-full bg-white/10 flex items-center justify-center">
+                  <span className="text-3xl font-bold">15+</span>
+                </div>
+              </div>
+              
+              <h2 className="text-3xl font-bold mb-6 text-center">Pasión, Profesionalidad y Compromiso</h2>
+              <div className="space-y-4">
+                <p className="text-white/90 text-center md:text-lg">
+                  Nuestro equipo de Descubre Suiza está compuesto por profesionales apasionados y dedicados que garantizan una experiencia inolvidable para cada cliente. Contamos con guías expertos que conocen cada rincón de Suiza y están deseosos de compartir sus conocimientos y vivencias contigo.
+                </p>
+                <p className="text-white/90 text-center md:text-lg">
+                  Además, nuestros fotógrafos profesionales están a tu disposición para capturar cada momento especial de tu viaje, asegurando que te lleves recuerdos tangibles de tus aventuras.
+                </p>
+                <p className="text-white/90 text-center md:text-lg">
+                  Con más de 15 años creando experiencias únicas y un 95% de satisfacción de nuestros clientes, en Descubre Suiza unimos pasión, profesionalidad y atención personalizada para que descubras la magia de este país de la forma más auténtica. ¡Estamos listos para acompañarte en tu próxima aventura!
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
       
-      {/* Join Our Team Banner */}
+      {/* Join Our Team Banner con diseño y botón mejorados */}
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-lg shadow-md overflow-hidden">
+          <div className="bg-white rounded-xl shadow-xl overflow-hidden transform transition-all duration-300 hover:shadow-2xl">
             <div className="md:flex">
-              <div className="md:w-1/2 bg-red-600 p-10 text-white">
+              <div className="md:w-1/2 bg-gradient-to-br from-red-600 to-red-700 p-10 text-white">
                 <h3 className="text-2xl font-bold mb-4">¿Te apasiona Suiza y el turismo?</h3>
                 <p className="text-white/90 mb-6">
                   Si tienes experiencia en el sector turístico, conoces Suiza y te gustaría formar parte 
                   de un equipo dinámico y apasionado, nos encantaría conocerte.
                 </p>
-                <Link to="/contacto">
-                  <Button variant="outline" className="border-white text-white hover:bg-white/10">
+                <Link to="/contacto" className="inline-block">
+                  <Button 
+                    className="bg-white text-red-600 hover:bg-red-50 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1 border-none"
+                  >
                     Contáctanos
                   </Button>
                 </Link>
               </div>
               <div className="md:w-1/2 p-10">
                 <h3 className="text-2xl font-bold mb-4">Valores que nos definen</h3>
-                <ul className="space-y-3">
+                <ul className="space-y-4">
                   <li className="flex items-start">
-                    <Check className="h-5 w-5 text-red-600 mr-2 mt-1" />
+                    <div className="rounded-full bg-red-100 p-1.5 mr-3 mt-0.5">
+                      <Check className="h-4 w-4 text-red-600" />
+                    </div>
                     <div>
                       <span className="font-medium text-gray-900">Pasión</span>
-                      <p className="text-gray-600 text-sm">
+                      <p className="text-gray-600 text-sm mt-1">
                         Amamos lo que hacemos y lo transmitimos en cada experiencia.
                       </p>
                     </div>
                   </li>
                   <li className="flex items-start">
-                    <Check className="h-5 w-5 text-red-600 mr-2 mt-1" />
+                    <div className="rounded-full bg-red-100 p-1.5 mr-3 mt-0.5">
+                      <Check className="h-4 w-4 text-red-600" />
+                    </div>
                     <div>
                       <span className="font-medium text-gray-900">Excelencia</span>
-                      <p className="text-gray-600 text-sm">
+                      <p className="text-gray-600 text-sm mt-1">
                         Buscamos la perfección en cada detalle de nuestros tours.
                       </p>
                     </div>
                   </li>
                   <li className="flex items-start">
-                    <Check className="h-5 w-5 text-red-600 mr-2 mt-1" />
+                    <div className="rounded-full bg-red-100 p-1.5 mr-3 mt-0.5">
+                      <Check className="h-4 w-4 text-red-600" />
+                    </div>
                     <div>
                       <span className="font-medium text-gray-900">Autenticidad</span>
-                      <p className="text-gray-600 text-sm">
+                      <p className="text-gray-600 text-sm mt-1">
                         Creamos experiencias genuinas alejadas del turismo masificado.
                       </p>
                     </div>
