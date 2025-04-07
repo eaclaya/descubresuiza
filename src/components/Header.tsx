@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
 import ImageWithFallback from "./ImageWithFallback";
-import DesktopNav from "./navigation/DesktopNav";
+import { DesktopNav } from "./navigation/DesktopNav";
 import MobileNav from "./navigation/MobileNav";
 import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
