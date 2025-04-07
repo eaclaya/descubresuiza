@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -11,6 +12,10 @@ import Tours from "./pages/Tours";
 import TourDetail from "./pages/TourDetail";
 import Contacto from "./pages/Contacto";
 import Experiencias from "./pages/Experiencias";
+import PaisajesAlpinos from "./pages/experiencias/PaisajesAlpinos";
+import LagosCristalinos from "./pages/experiencias/LagosCristalinos";
+import TrenesPanoramicos from "./pages/experiencias/TrenesPanoramicos";
+import GastronomiaLocal from "./pages/experiencias/GastronomiaLocal";
 import Servicios from "./pages/Servicios";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
@@ -68,6 +73,13 @@ const AppRoutes = () => {
       <Route path="/tours" element={<Tours />} />
       <Route path="/tour/:tourId" element={<TourDetail />} />
       <Route path="/experiencias" element={<Experiencias />} />
+      
+      {/* Rutas de experiencias detalladas */}
+      <Route path="/experiencias/paisajes" element={<PaisajesAlpinos />} />
+      <Route path="/experiencias/lagos" element={<LagosCristalinos />} />
+      <Route path="/experiencias/trenes" element={<TrenesPanoramicos />} />
+      <Route path="/experiencias/gastronomia" element={<GastronomiaLocal />} />
+      
       <Route path="/servicios" element={<Servicios />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:postId" element={<BlogPost />} />
@@ -115,12 +127,6 @@ const AppRoutes = () => {
       <Route path="/politica-cookies" element={<PoliticaCookies />} />
       <Route path="/faq" element={<FAQ />} />
 
-      {/* Rutas de submenu para experiencias con páginas placeholder */}
-      <Route path="/experiencias/lagos" element={<PlaceholderPage />} />
-      <Route path="/experiencias/trenes" element={<PlaceholderPage />} />
-      <Route path="/experiencias/paisajes" element={<PlaceholderPage />} />
-      <Route path="/experiencias/gastronomia" element={<PlaceholderPage />} />
-      
       {/* Rutas de submenu para tours con páginas placeholder */}
       <Route path="/tours/alpes" element={<PlaceholderPage />} />
       <Route path="/tours/privados" element={<PlaceholderPage />} />

@@ -14,56 +14,64 @@ const Experiencias = () => {
       title: "Paisajes Alpinos",
       description: "Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento.",
       details: "Excursiones guiadas a más de 3.000 metros de altitud con equipo profesional y guías expertos.",
-      image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      link: "/experiencias/paisajes"
     },
     {
       icon: <Camera className="w-10 h-10" />,
       title: "Lagos Cristalinos",
       description: "Explora los lagos más hermosos de Europa, perfectos para fotografía, navegación y momentos de relajación absoluta.",
       details: "Paseos en barco tradicional, kayak y actividades acuáticas en entornos naturales protegidos.",
-      image: "https://images.unsplash.com/photo-1482192505345-5655af888cc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1482192505345-5655af888cc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      link: "/experiencias/lagos"
     },
     {
       icon: <Train className="w-10 h-10" />,
       title: "Trenes Panorámicos",
       description: "Viaja en los famosos trenes suizos que recorren rutas espectaculares entre montañas, valles y cascadas.",
       details: "Experiencias en el Glacier Express, Bernina Express y GoldenPass con ventanas panorámicas y servicio premium.",
-      image: "https://images.unsplash.com/photo-1540026285379-27158cb77f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1540026285379-27158cb77f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      link: "/experiencias/trenes"
     },
     {
       icon: <Utensils className="w-10 h-10" />,
       title: "Gastronomía Local",
       description: "Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza.",
       details: "Degustaciones guiadas, clases de cocina y visitas a productores locales de queso y chocolate.",
-      image: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      link: "/experiencias/gastronomia"
     },
     {
       icon: <Snowflake className="w-10 h-10" />,
       title: "Deportes de Invierno",
       description: "Esquí, snowboard y trineos en algunas de las mejores estaciones de esquí del mundo con nieve garantizada.",
       details: "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles.",
-      image: "https://images.unsplash.com/photo-1551867633-194f125bddfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1551867633-194f125bddfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      link: "/experiencias/paisajes"
     },
     {
       icon: <Building className="w-10 h-10" />,
       title: "Ciudades Históricas",
       description: "Visita ciudades como Zúrich, Ginebra, Berna y Lucerna con su rica historia, arquitectura y cultura.",
       details: "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos.",
-      image: "https://images.unsplash.com/photo-1515586838455-45dc4b37d6c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1515586838455-45dc4b37d6c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      link: "/tours"
     },
     {
       icon: <Users className="w-10 h-10" />,
       title: "Cultura y Tradiciones",
       description: "Descubre las fascinantes tradiciones suizas, desde la fabricación de relojes hasta festivales folclóricos.",
       details: "Participación en celebraciones locales, demostraciones artesanales y eventos culturales auténticos.",
-      image: "https://images.unsplash.com/photo-1434620881077-5a6a4d715e4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1434620881077-5a6a4d715e4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      link: "/experiencias"
     },
     {
       icon: <Map className="w-10 h-10" />,
       title: "Rutas de Senderismo",
       description: "Más de 65.000 km de senderos señalizados a través de paisajes impresionantes para todos los niveles.",
       details: "Rutas temáticas, excursiones guiadas y senderos alpinos con mapas detallados y aplicaciones de navegación.",
-      image: "https://images.unsplash.com/photo-1464207687429-7505649dae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1464207687429-7505649dae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      link: "/experiencias/paisajes"
     }
   ];
 
@@ -120,8 +128,10 @@ const Experiencias = () => {
                     <p className="text-gray-600 mb-4">{feature.description}</p>
                     <p className="text-sm text-gray-500 mb-6">{feature.details}</p>
                     <Button className="w-full bg-white text-red-600 border border-red-600 hover:bg-red-50 flex justify-between items-center btn-hover-effect">
-                      <span>Ver más detalles</span> 
-                      <ChevronRight className="h-5 w-5" />
+                      <Link to={feature.link} className="flex justify-between items-center w-full">
+                        <span>Ver más detalles</span> 
+                        <ChevronRight className="h-5 w-5" />
+                      </Link>
                     </Button>
                   </div>
                 </div>
