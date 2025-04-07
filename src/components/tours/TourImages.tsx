@@ -81,7 +81,7 @@ const TourImages: React.FC<TourImagesProps> = ({ images, title }) => {
         </AspectRatio>
       </div>
       
-      <div className="flex mt-4 gap-2 overflow-x-auto pb-2 px-1">
+      <div className="flex mt-4 gap-2 overflow-x-auto pb-2 px-1 no-scrollbar">
         {images.map((img, index) => (
           <div 
             key={index}

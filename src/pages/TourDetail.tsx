@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -91,27 +90,18 @@ interface SupabaseReview {
   images?: string[];
 }
 
-// Actualizamos las imágenes del tour de Zürich con todas las imágenes subidas
+// Actualizamos las imágenes del tour de Zürich con las nuevas fotos subidas
 const zurichPhotos = [
-  "/lovable-uploads/41b33b7d-51d9-4779-be07-89a7d5a6fe16.png",  // Imagen de la ciudad reflejada en el río
-  "/lovable-uploads/667842c2-f6d9-4eb6-9694-42d6eee5c899.png",  // Vista elevada de la ciudad
-  "/lovable-uploads/040106ba-8c88-4c0f-a80f-4ac6628e3191.png",  // Vista del Grossmünster desde el río
-  "/lovable-uploads/1a84b3b6-4ac0-4ae1-9f11-701d61106e8d.png",  // Vista panorámica de Zúrich
-  "/lovable-uploads/ae341908-9527-4db1-b566-f174bd27d450.png",  // Detalle de la torre del Grossmünster
-  "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",  // Cataratas del Rin
-  "/lovable-uploads/17365199-0b9f-41a2-a12d-f1f8e9e96e2a.png",  // Grossmünster desde el puente
-  "/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png",  // Interior de la fábrica de chocolate
-  "/lovable-uploads/e241a7f1-e20f-4d40-bee8-382f20309a85.png",  // Exposición de chocolate Lindt
-  "/lovable-uploads/73d17189-e053-4a89-b3bb-d15935eb6052.png",  // Escaparate de chocolate
-  "/lovable-uploads/b78ed0b9-6570-4415-bd64-8395c90333b9.png",  // Calle adoquinada de Zúrich
-  "/lovable-uploads/e4cc72a9-c5a0-420d-8e2e-8aedca4461de.png",  // Vista de la ciudad y el lago
-  "/lovable-uploads/4bad000a-8435-4131-b5db-6e347627ae58.png",  // Calle comercial de Zúrich
-  "/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png",  // Centro histórico de Zúrich
-  "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png",  // Puente sobre el río Limmat
-  "/lovable-uploads/075a7f9ea-2164-4b4f-953f-005ae73cd529.png", // Iglesia de Zúrich
+  "/lovable-uploads/a3fbecb4-68d2-44cd-9dab-9e0ae44f0d72.png",  // Centro de Zúrich con el reloj
+  "/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png",  // Vista panorámica de la ciudad
+  "/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",  // Grossmünster desde el río
+  "/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png",  // Vista panorámica del río y edificios
+  "/lovable-uploads/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png",  // Torres del Grossmünster
+  "/lovable-uploads/64588727-f15f-4ad0-815d-ab6371eb72b0.png",  // Cataratas del Rin
+  "/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png",  // Grossmünster desde el puente
 ];
 
-// Tour Details de Zürich actualizado con información completa
+// Tour Details de Zürich actualizado con información completa y las nuevas fotos
 const zurichDetails = {
   id: "zurich",
   title: "Tour de Zúrich, Fábrica de Chocolate Lindt y Cataratas del Rin",
@@ -202,7 +192,7 @@ const zurichDetails = {
       title: "Rheinfallquai - Cataratas del Rin",
       duration: "60 minutos",
       description: "Comenzamos el día con una visita a las impresionantes Cascadas del Rin, donde podrás admirar la majestuosidad y el poder de estas cataratas, las más grandes de Europa. Tendrás la oportunidad de tomar fotografías espectaculares y, si el clima lo permite, acercarte a las cataratas en un bote opcional.",
-      imageUrl: "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",
+      imageUrl: "/lovable-uploads/64588727-f15f-4ad0-815d-ab6371eb72b0.png",
       rating: 4.9,
       reviewCount: 179,
       includesEntry: false
@@ -212,7 +202,7 @@ const zurichDetails = {
       title: "Zúrich - Tour por la Ciudad",
       duration: "3 horas",
       description: "Continuamos con una visita a pie por la vibrante ciudad de Zúrich. Exploraremos sus calles adoquinadas y monumentos históricos, incluyendo la Bahnhofstrasse, el casco antiguo (Altstadt), el Grossmünster y el Fraumünster con sus famosos vitrales de Marc Chagall. Disfrutarás del ambiente único y la rica historia de la ciudad. Haremos una pausa para almorzar en uno de los acogedores restaurantes locales de Zúrich, donde podrás probar la gastronomía suiza.",
-      imageUrl: "/lovable-uploads/040106ba-8c88-4c0f-a80f-4ac6628e3191.png",
+      imageUrl: "/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",
       rating: 4.8,
       reviewCount: 214,
       includesEntry: false
@@ -222,7 +212,7 @@ const zurichDetails = {
       title: "Lindt Home of Chocolate",
       duration: "2 horas",
       description: "Después de comer, nos dirigiremos a la famosa fábrica de chocolate Lindt. Aquí, tendrás la oportunidad de aprender sobre el proceso de fabricación del chocolate y disfrutar de degustaciones deliciosas. Verás la impresionante fuente de chocolate, la más grande del mundo, y conocerás la historia de esta icónica marca suiza a través de exhibiciones interactivas. También dispondrás de tiempo libre para comprar chocolates en la tienda oficial.",
-      imageUrl: "/lovable-uploads/e241a7f1-e20f-4d40-bee8-382f20309a85.png",
+      imageUrl: "/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png",
       rating: 4.7,
       reviewCount: 564,
       includesEntry: true
@@ -232,7 +222,7 @@ const zurichDetails = {
       title: "Regreso a Zúrich",
       duration: "60 minutos",
       description: "Para finalizar el día, te llevaremos de regreso a tu hotel en Zúrich, asegurándonos de que hayas disfrutado de una jornada llena de maravillosos recuerdos y experiencias. Durante el trayecto, tu guía estará disponible para resolver cualquier duda o brindarte recomendaciones adicionales para el resto de tu estancia en Suiza.",
-      imageUrl: "/lovable-uploads/1a84b3b6-4ac0-4ae1-9f11-701d61106e8d.png",
+      imageUrl: "/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png",
       includesEntry: false
     }
   ]
@@ -359,7 +349,7 @@ const defaultTour = {
 
 const toursMap = {
   "zurich": zurichDetails,
-  // Si hay un tour con ID "485042ff-9395-45ba-bae3-8f0926312733", mapearlo a zurich
+  // Mapear el ID específico del tour de Zürich para que se muestre correctamente
   "485042ff-9395-45ba-bae3-8f0926312733": zurichDetails
 };
 
