@@ -15,6 +15,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { useAbandonedCart } from "@/hooks/useAbandonedCart";
 
 // Define props interface
 export interface TourBookingFormProps {
@@ -49,6 +50,7 @@ const defaultValues: Partial<BookingFormValues> = {
 const TourBookingForm = ({ tourId, tourTitle, planId, planName, price }: TourBookingFormProps) => {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
+  const { saveUserInfo } = useAbandonedCart();
 
   const {
     register,
@@ -65,6 +67,14 @@ const TourBookingForm = ({ tourId, tourTitle, planId, planName, price }: TourBoo
 
   const selectedDate = watch("date");
   const numberOfPeople = watch("people");
+  const emailValue = watch("email");
+  const nameValue = watch("name");
+
+  // Save user info when they enter email and name
+  // This is used for abandoned cart recovery
+  if (emailValue && nameValue) {
+    saveUserInfo(emailValue, nameValue);
+  }
 
   const onSubmit = async (data: BookingFormValues) => {
     setLoading(true);
@@ -84,12 +94,36 @@ const TourBookingForm = ({ tourId, tourTitle, planId, planName, price }: TourBoo
           booking_date: formattedDate,
           number_of_people: data.people,
           total_price: totalPrice,
-          booking_type: planName.toLowerCase().includes('privado') ? 'private' : 'group'
+          booking_type: planName.toLowerCase().includes('privado') ? 'private' : 'group',
+          customer_name: data.name,
+          customer_email: data.email,
+          customer_phone: data.phone,
+          comments: data.comments
         })
         .select();
 
       if (error) {
         throw error;
+      }
+
+      // Send confirmation email (if we have the Resend API key configured)
+      try {
+        await supabase.functions.invoke('send-cart-reminder', {
+          body: {
+            email: data.email,
+            name: data.name,
+            items: [{
+              tourName: `${tourTitle} - ${planName}`,
+              price: totalPrice,
+              date: format(data.date, 'PPP', { locale: es })
+            }],
+            cartId: 'confirmed_booking',
+            language: 'es'
+          }
+        });
+      } catch (emailError) {
+        console.error('Error sending confirmation email:', emailError);
+        // Don't fail the booking if email fails
       }
 
       // Success message
