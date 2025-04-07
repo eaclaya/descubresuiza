@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Check, Users, Calendar, ArrowRight } from "lucide-react";
@@ -31,34 +30,23 @@ const SobreNosotros = () => {
         <SwissProgressBar />
       </div>
       
-      {/* Hero Section */}
+      {/* Hero Section - Actualizada con nueva imagen */}
       <section className="relative bg-red-600 text-white py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-black opacity-50"></div>
+          <div className="absolute inset-0 bg-black opacity-40"></div>
           <img 
-            src="https://images.unsplash.com/photo-1499678329028-101435549a4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
-            alt="Paisaje de los Alpes Suizos" 
+            src="/lovable-uploads/5382c96d-34e4-46cb-bf9d-1c8dc243a4cc.png" 
+            alt="Paisaje de lagos y montañas en Suiza" 
             className="w-full h-full object-cover"
           />
         </div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Sobre Nosotros</h1>
-            <p className="text-lg md:text-xl mb-8">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 drop-shadow-lg">Sobre Nosotros</h1>
+            <p className="text-lg md:text-xl mb-8 drop-shadow-lg">
               Más de 15 años creando experiencias únicas e inolvidables en los Alpes Suizos
             </p>
           </div>
-        </div>
-        
-        {/* Decoración geométrica inspirada en diseño suizo */}
-        <div className="absolute bottom-0 left-0 w-full h-16 md:h-24">
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="absolute bottom-0 left-0 w-full h-full">
-            <path 
-              d="M1200 0L0 0 598.97 114.72 1200 0z" 
-              fill="rgb(249 250 251)" 
-              className="shape-fill"
-            ></path>
-          </svg>
         </div>
       </section>
       
@@ -195,7 +183,7 @@ const SobreNosotros = () => {
         </div>
       </section>
       
-      {/* Nuestro Equipo (Resumen) */}
+      {/* Nuestro Equipo - Ajustada la posición de la foto de Roger */}
       <section className="py-12 md:py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -211,7 +199,7 @@ const SobreNosotros = () => {
                 <img 
                   src="/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png" 
                   alt="Roger - CEO" 
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-center object-top" 
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                   <h3 className="text-xl font-bold text-white">Roger</h3>
@@ -331,7 +319,7 @@ const SobreNosotros = () => {
         </div>
       </section>
       
-      {/* CTA */}
+      {/* CTA - Arreglado el botón "Contactar ahora" */}
       <section className="py-12 md:py-16 bg-red-600 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
@@ -343,7 +331,10 @@ const SobreNosotros = () => {
               <Button className="bg-white text-red-600 hover:bg-gray-100">
                 Ver nuestros tours
               </Button>
-              <Button variant="outline" className="border-white text-white hover:bg-white/10">
+              <Button 
+                variant="outline" 
+                className="border-white text-white hover:bg-white/10 border-2"
+              >
                 Contactar ahora
               </Button>
             </div>
