@@ -255,7 +255,7 @@ const getTourData = (tourId: string | undefined): TourData | null => {
           id: "rev1",
           author: "Laura Pérez",
           rating: 5,
-          comment: "¡Un tour espectacular! Los paisajes son increíbles y el guía fue muy amable y atento. Recomiendo este tour a todos los que visiten Suiza.",
+          comment: "¡Un tour espectacular! Los paisajes son increíbles y el guía fue muy amable y atento. Recomiendo este tour a todos los que visiten Zurich.",
           date: "Junio 2023"
         },
         {
