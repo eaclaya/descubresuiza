@@ -1,7 +1,7 @@
 
 import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { User, ShoppingCart, ChevronDown, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -71,21 +71,21 @@ const MobileNav = ({
         { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
       ] 
     },
+    { path: "/flota", text: "Flota" },
+    { path: "/blog", text: "Blog" },
     { 
       path: "/sobre-nosotros", 
       text: "Sobre Nosotros",
       submenu: [
         { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" },
-        { path: "/flota", text: "Nuestra Flota" }
       ]
     },
-    { path: "/blog", text: "Blog" },
     { path: "/contacto", text: "Contacto" }
   ];
 
   return (
     <motion.div 
-      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden overflow-hidden"
+      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 md:hidden overflow-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -98,12 +98,12 @@ const MobileNav = ({
         exit={{ x: "100%" }}
         transition={{ type: "tween", duration: 0.3 }}
       >
-        <div className="p-6">
-          <div className="flex items-center justify-between mb-8">
-            <h5 className="text-xl font-semibold">Menú</h5>
+        <div className="p-4">
+          <div className="flex items-center justify-between mb-6">
+            <h5 className="text-xl font-semibold text-black">Menú</h5>
             <button 
               onClick={onClose} 
-              className="p-3 rounded-full hover:bg-gray-100 text-gray-700" 
+              className="p-2 rounded-full hover:bg-gray-100 text-gray-700" 
               aria-label="Cerrar menú"
             >
               <span className="sr-only">Cerrar menú</span>
@@ -113,71 +113,74 @@ const MobileNav = ({
             </button>
           </div>
           
-          <nav className="space-y-3">
+          <nav className="space-y-1">
             {navLinks.map((link) => (
-              <Fragment key={link.path}>
+              <div key={link.path} className="border-b border-gray-100">
                 {link.submenu ? (
-                  <div className="border-b border-gray-100 py-3">
+                  <>
                     <button 
-                      className="flex items-center justify-between w-full py-4 px-5 text-left text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150"
+                      className="flex items-center justify-between w-full py-3 px-4 text-left text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150"
                       onClick={() => toggleSubmenu(link.path)}
                       aria-expanded={openSubmenu === link.path}
                     >
-                      <span className="text-lg font-medium">{link.text}</span>
+                      <span className="text-base font-medium text-black">{link.text}</span>
                       <ChevronDown 
                         className={cn(
-                          "h-5 w-5 transition-transform duration-200",
+                          "h-5 w-5 transition-transform duration-200 text-black",
                           openSubmenu === link.path ? "rotate-180" : ""
                         )}
                       />
                     </button>
                     
-                    {openSubmenu === link.path && (
-                      <motion.div 
-                        className="mt-2 ml-5 space-y-3"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        {link.submenu.map(subItem => (
-                          <Link 
-                            key={subItem.path}
-                            to={subItem.path} 
-                            className="block py-4 px-5 text-base text-gray-600 hover:bg-gray-50 rounded-lg transition-colors duration-150"
-                            onClick={onClose}
-                          >
-                            {subItem.text}
-                          </Link>
-                        ))}
-                      </motion.div>
-                    )}
-                  </div>
+                    <AnimatePresence>
+                      {openSubmenu === link.path && (
+                        <motion.div 
+                          className="ml-4 space-y-1 mt-1 mb-2"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          {link.submenu.map(subItem => (
+                            <Link 
+                              key={subItem.path}
+                              to={subItem.path} 
+                              className="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-50 hover:text-red-600 rounded-md"
+                              onClick={onClose}
+                            >
+                              {subItem.text}
+                            </Link>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </>
                 ) : (
                   <Link 
                     to={link.path} 
-                    className="block py-4 px-5 text-lg font-medium text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150 border-b border-gray-100"
+                    className="flex items-center py-3 px-4 text-base font-medium text-black hover:bg-gray-50 hover:text-red-600 rounded-lg transition-colors duration-150"
                     onClick={onClose}
                   >
                     {link.text}
                   </Link>
                 )}
-              </Fragment>
+              </div>
             ))}
           </nav>
           
-          <div className="mt-10 pt-6 border-t border-gray-200">
+          <div className="mt-6 pt-6 border-t border-gray-200">
             {/* Selector de idioma para móvil */}
-            <div className="mb-8">
+            <div className="mb-6">
               <div className="flex items-center mb-4">
-                <Globe className="h-5 w-5 text-gray-500 mr-3" />
-                <span className="text-lg font-medium">Idioma</span>
+                <Globe className="h-5 w-5 text-black mr-3" />
+                <span className="text-base font-medium text-black">Idioma</span>
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2">
                 {languages.map((lang) => (
                   <button
                     key={lang.code}
                     className={cn(
-                      "py-3 px-4 text-base rounded-lg transition-colors",
+                      "py-2 px-3 text-sm rounded-md transition-colors",
                       currentLanguage.code === lang.code 
                         ? "bg-red-600 text-white" 
                         : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -191,18 +194,18 @@ const MobileNav = ({
             </div>
             
             {/* Botones de usuario y carrito para móvil */}
-            <div className="flex flex-col space-y-5">
+            <div className="space-y-4">
               <Link 
                 to="/carrito" 
-                className="flex items-center justify-between p-5 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
+                className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
                 onClick={onClose}
               >
                 <div className="flex items-center">
-                  <ShoppingCart className="h-6 w-6 text-gray-700 mr-4" />
-                  <span className="text-lg font-medium">Mi Carrito</span>
+                  <ShoppingCart className="h-5 w-5 text-black mr-3" />
+                  <span className="text-base font-medium text-black">Mi Carrito</span>
                 </div>
                 {cartItemCount > 0 && (
-                  <span className="bg-red-600 text-white rounded-full text-sm w-7 h-7 flex items-center justify-center font-bold">
+                  <span className="bg-red-600 text-white rounded-full text-xs w-6 h-6 flex items-center justify-center font-medium">
                     {cartItemCount}
                   </span>
                 )}
@@ -212,27 +215,25 @@ const MobileNav = ({
                 <>
                   <a 
                     href="#"
-                    className="flex items-center justify-start p-5 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer"
+                    className="flex items-center justify-start p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
                     onClick={(e) => {
                       e.preventDefault();
                       onDashboardClick();
                       onClose();
                     }}
                   >
-                    <User className="h-6 w-6 mr-4 text-gray-700" />
-                    <span className="text-lg font-medium">Mi Cuenta</span>
+                    <User className="h-5 w-5 mr-3 text-black" />
+                    <span className="text-base font-medium text-black">Mi Cuenta</span>
                   </a>
-                  <a 
-                    href="#"
-                    className="flex items-center justify-center p-5 bg-red-50 rounded-xl hover:bg-red-100 transition-colors cursor-pointer text-red-600 text-lg font-medium"
-                    onClick={(e) => {
-                      e.preventDefault();
+                  <button 
+                    className="w-full flex items-center justify-center p-3 bg-red-50 rounded-lg hover:bg-red-100 transition-colors text-red-600 text-base font-medium"
+                    onClick={() => {
                       onSignOutClick();
                       onClose();
                     }}
                   >
                     Cerrar Sesión
-                  </a>
+                  </button>
                 </>
               ) : (
                 <Button 
@@ -240,9 +241,9 @@ const MobileNav = ({
                     onLoginClick();
                     onClose();
                   }}
-                  className="bg-red-600 hover:bg-red-700 text-white p-5 h-auto text-lg font-medium rounded-xl"
+                  className="w-full bg-red-600 hover:bg-red-700 text-white p-3 h-auto text-base font-medium rounded-lg flex items-center justify-center"
                 >
-                  <User className="h-6 w-6 mr-3" />
+                  <User className="h-5 w-5 mr-2" />
                   Iniciar Sesión
                 </Button>
               )}

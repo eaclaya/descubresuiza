@@ -1,6 +1,64 @@
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { ChevronDown } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+type SubmenuItem = {
+  path: string;
+  text: string;
+};
+
+type NavItem = {
+  path: string;
+  text: string;
+  submenu?: SubmenuItem[];
+};
+
+const navItems: NavItem[] = [
+  { path: "/", text: "Inicio" },
+  { 
+    path: "/experiencias", 
+    text: "Experiencias",
+    submenu: [
+      { path: "/experiencias/lagos", text: "Lagos Cristalinos" },
+      { path: "/experiencias/trenes", text: "Trenes Panorámicos" },
+      { path: "/experiencias/paisajes", text: "Paisajes Alpinos" },
+      { path: "/experiencias/gastronomia", text: "Gastronomía Local" }
+    ]
+  },
+  { 
+    path: "/tours", 
+    text: "Tours",
+    submenu: [
+      { path: "/zurich", text: "Zurich" },
+      { path: "/tours/alpes", text: "Alpes Suizos" },
+      { path: "/tours/privados", text: "Tours Privados" },
+      { path: "/tours/grupos", text: "Tours en Grupo" }
+    ]
+  },
+  { 
+    path: "/servicios", 
+    text: "Servicios",
+    submenu: [
+      { path: "/servicios/traslados", text: "Traslados" },
+      { path: "/servicios/guias", text: "Guías Turísticos" },
+      { path: "/servicios/fotografias", text: "Sesiones Fotográficas" },
+      { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
+    ] 
+  },
+  { path: "/flota", text: "Flota" },
+  { path: "/blog", text: "Blog" },
+  { 
+    path: "/sobre-nosotros", 
+    text: "Sobre Nosotros",
+    submenu: [
+      { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" },
+    ]
+  },
+  { path: "/contacto", text: "Contacto" }
+];
 
 export function DesktopNav({
   className,
@@ -13,83 +71,69 @@ export function DesktopNav({
   isHomePage?: boolean;
   navTextColor?: string;
 }) {
+  const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
+
+  const handleMouseEnter = (path: string) => {
+    setActiveSubmenu(path);
+  };
+
+  const handleMouseLeave = () => {
+    setActiveSubmenu(null);
+  };
+
   return (
     <nav
-      className={cn("flex items-center space-x-4 lg:space-x-6", className)}
+      className={cn("hidden lg:flex items-center space-x-4 lg:space-x-6", className)}
       {...props}
     >
-      <Link
-        to="/"
-        className={cn(
-          "text-sm font-medium transition-colors hover:text-red-600",
-          isHomePage && !isScrolled ? "text-black" : navTextColor
-        )}
-      >
-        Inicio
-      </Link>
-      <Link
-        to="/experiencias"
-        className={cn(
-          "text-sm font-medium transition-colors hover:text-red-600",
-          isHomePage && !isScrolled ? "text-black" : navTextColor
-        )}
-      >
-        Experiencias
-      </Link>
-      <Link
-        to="/tours"
-        className={cn(
-          "text-sm font-medium transition-colors hover:text-red-600",
-          isHomePage && !isScrolled ? "text-black" : navTextColor
-        )}
-      >
-        Tours
-      </Link>
-      <Link
-        to="/servicios"
-        className={cn(
-          "text-sm font-medium transition-colors hover:text-red-600",
-          isHomePage && !isScrolled ? "text-black" : navTextColor
-        )}
-      >
-        Servicios
-      </Link>
-      <Link
-        to="/flota"
-        className={cn(
-          "text-sm font-medium transition-colors hover:text-red-600",
-          isHomePage && !isScrolled ? "text-black" : navTextColor
-        )}
-      >
-        Flota
-      </Link>
-      <Link
-        to="/blog"
-        className={cn(
-          "text-sm font-medium transition-colors hover:text-red-600",
-          isHomePage && !isScrolled ? "text-black" : navTextColor
-        )}
-      >
-        Blog
-      </Link>
-      <Link
-        to="/sobre-nosotros"
-        className={cn(
-          "text-sm font-medium transition-colors hover:text-red-600",
-          isHomePage && !isScrolled ? "text-black" : navTextColor
-        )}
-      >
-        Sobre Nosotros
-      </Link>
-      <Link
-        to="/contacto"
-        className={cn(
-          "text-sm font-medium transition-colors hover:text-red-600",
-          isHomePage && !isScrolled ? "text-black" : navTextColor
-        )}
-      >
-        Contacto
-      </Link>
+      {navItems.map((item) => (
+        <div 
+          key={item.path}
+          className="relative"
+          onMouseEnter={() => handleMouseEnter(item.path)}
+          onMouseLeave={handleMouseLeave}
+        >
+          <Link
+            to={item.path}
+            className={cn(
+              "flex items-center text-sm font-medium transition-colors hover:text-red-600",
+              isHomePage && !isScrolled ? "text-black" : navTextColor
+            )}
+          >
+            {item.text}
+            {item.submenu && (
+              <ChevronDown className={cn(
+                "ml-1 h-4 w-4 transition-transform duration-200",
+                activeSubmenu === item.path && "rotate-180"
+              )} />
+            )}
+          </Link>
+          
+          {item.submenu && (
+            <AnimatePresence>
+              {activeSubmenu === item.path && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute left-0 mt-2 w-60 bg-white rounded-md shadow-lg z-50 py-2"
+                >
+                  {item.submenu.map((subItem) => (
+                    <Link
+                      key={subItem.path}
+                      to={subItem.path}
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
+                    >
+                      {subItem.text}
+                    </Link>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          )}
+        </div>
+      ))}
     </nav>
   );
 }

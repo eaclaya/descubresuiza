@@ -149,7 +149,7 @@ const Header = () => {
             <DesktopNav 
               isScrolled={scrolled} 
               isHomePage={isHomePage} 
-              navTextColor={isHomePage && !scrolled ? "text-black" : "text-black"}
+              navTextColor="text-black"
             />
             
             <div className="hidden md:flex items-center space-x-4">
@@ -157,17 +157,12 @@ const Header = () => {
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
                   "p-2 rounded-full transition-colors hover:bg-gray-100/20",
-                  isHomePage && !scrolled
-                    ? "text-black hover:text-red-600" 
-                    : "text-black hover:text-red-600"
+                  "text-black hover:text-red-600"
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
-                <Search className={cn(
-                  "h-5 w-5",
-                  isHomePage && !scrolled ? "text-black" : "text-black"
-                )} />
+                <Search className="h-5 w-5 text-black" />
               </button>
 
               <LanguageSelector 
@@ -198,29 +193,16 @@ const Header = () => {
             <div className="md:hidden flex items-center">
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn(
-                  "mr-4 p-2 rounded-full transition-colors hover:bg-gray-100/20",
-                  isHomePage && !scrolled
-                    ? "text-black hover:text-red-600" 
-                    : "text-black hover:text-red-600"
-                )} 
+                className="mr-4 p-2 rounded-full transition-colors hover:bg-gray-100/20 text-black hover:text-red-600" 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
-                <Search className={cn(
-                  "h-5 w-5",
-                  isHomePage && !scrolled ? "text-black" : "text-black"
-                )} />
+                <Search className="h-5 w-5 text-black" />
               </button>
               
               <button 
                 type="button" 
-                className={cn(
-                  "p-2 rounded-full transition-colors hover:bg-gray-100/20",
-                  isHomePage && !scrolled
-                    ? "text-black hover:text-red-600" 
-                    : "text-black hover:text-red-600"
-                )} 
+                className="p-2 rounded-full transition-colors hover:bg-gray-100/20 text-black hover:text-red-600" 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
                 aria-label="Menú principal"
@@ -228,10 +210,7 @@ const Header = () => {
                 <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
                 {isMenuOpen ? (
                   <svg 
-                    className={cn(
-                      "h-6 w-6", 
-                      isHomePage && !scrolled ? "text-black" : "text-black"
-                    )} 
+                    className="h-6 w-6 text-black" 
                     xmlns="http://www.w3.org/2000/svg" 
                     fill="none" 
                     viewBox="0 0 24 24" 
@@ -241,10 +220,7 @@ const Header = () => {
                   </svg>
                 ) : (
                   <svg 
-                    className={cn(
-                      "h-6 w-6", 
-                      isHomePage && !scrolled ? "text-black" : "text-black"
-                    )} 
+                    className="h-6 w-6 text-black" 
                     xmlns="http://www.w3.org/2000/svg" 
                     fill="none" 
                     viewBox="0 0 24 24" 
@@ -286,4 +262,3 @@ const Header = () => {
 };
 
 export default Header;
-
