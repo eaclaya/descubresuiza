@@ -211,7 +211,7 @@ const SobreNosotros = () => {
                 <img 
                   src="/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png" 
                   alt="Roger - CEO" 
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                   <h3 className="text-xl font-bold text-white">Roger</h3>
@@ -221,9 +221,9 @@ const SobreNosotros = () => {
               
               <div className="relative h-[300px]">
                 <img 
-                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80" 
+                  src="/lovable-uploads/3d89df83-cdb0-415b-895d-34eceff799e8.png" 
                   alt="Sara - HR & Customer Service" 
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                   <h3 className="text-xl font-bold text-white">Sara</h3>
@@ -233,9 +233,9 @@ const SobreNosotros = () => {
               
               <div className="relative h-[300px] hidden lg:block">
                 <img 
-                  src="https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80" 
+                  src="/lovable-uploads/c7bf7137-53cb-4df2-b3a1-86dd4a263ab5.png" 
                   alt="Álvaro - Tour Guide" 
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                   <h3 className="text-xl font-bold text-white">Álvaro</h3>
@@ -248,7 +248,7 @@ const SobreNosotros = () => {
               <div className="flex items-center justify-center mb-6 space-x-4">
                 <div className="flex items-center text-gray-600">
                   <Users className="h-5 w-5 mr-2 text-red-600" />
-                  <span>Equipo de 6 profesionales</span>
+                  <span>Equipo de profesionales</span>
                 </div>
                 <div className="flex items-center text-gray-600">
                   <Calendar className="h-5 w-5 mr-2 text-red-600" />
