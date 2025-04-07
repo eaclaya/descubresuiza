@@ -1,48 +1,64 @@
 
-import React from "react";
+import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import NavLink from "@/components/navigation/NavLink";
-
-interface MainNavProps extends React.HTMLAttributes<HTMLElement> {
-  isWhite?: boolean;
-}
 
 export function MainNav({
   className,
-  isWhite = false,
   ...props
-}: MainNavProps) {
+}: React.HTMLAttributes<HTMLElement>) {
   return (
     <nav
       className={cn("flex items-center space-x-4 lg:space-x-6", className)}
       {...props}
     >
-      <NavLink to="/" isWhite={isWhite}>
+      <Link
+        to="/"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+      >
         Inicio
-      </NavLink>
-      <NavLink to="/experiencias" isWhite={isWhite}>
+      </Link>
+      <Link
+        to="/experiencias"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+      >
         Experiencias
-      </NavLink>
-      <NavLink to="/tours" isWhite={isWhite}>
+      </Link>
+      <Link
+        to="/tours"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+      >
         Tours
-      </NavLink>
-      <NavLink to="/servicios" isWhite={isWhite}>
+      </Link>
+      <Link
+        to="/servicios"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+      >
         Servicios
-      </NavLink>
-      <NavLink to="/flota" isWhite={isWhite}>
+      </Link>
+      <Link
+        to="/flota"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+      >
         Flota
-      </NavLink>
-      <NavLink to="/blog" isWhite={isWhite}>
+      </Link>
+      <Link
+        to="/blog"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+      >
         Blog
-      </NavLink>
-      <NavLink to="/sobre-nosotros" isWhite={isWhite}>
+      </Link>
+      <Link
+        to="/sobre-nosotros"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+      >
         Sobre Nosotros
-      </NavLink>
-      <NavLink to="/contacto" isWhite={isWhite}>
+      </Link>
+      <Link
+        to="/contacto"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+      >
         Contacto
-      </NavLink>
+      </Link>
     </nav>
   );
 }
-
-export default MainNav;
