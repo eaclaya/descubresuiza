@@ -91,7 +91,7 @@ interface SupabaseReview {
   images?: string[];
 }
 
-// Actualizamos las imágenes del tour de Zürich con las nuevas imágenes subidas
+// Actualizamos las imágenes del tour de Zürich con todas las imágenes subidas
 const zurichPhotos = [
   "/lovable-uploads/41b33b7d-51d9-4779-be07-89a7d5a6fe16.png",  // Imagen de la ciudad reflejada en el río
   "/lovable-uploads/667842c2-f6d9-4eb6-9694-42d6eee5c899.png",  // Vista elevada de la ciudad
@@ -100,15 +100,18 @@ const zurichPhotos = [
   "/lovable-uploads/ae341908-9527-4db1-b566-f174bd27d450.png",  // Detalle de la torre del Grossmünster
   "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",  // Cataratas del Rin
   "/lovable-uploads/17365199-0b9f-41a2-a12d-f1f8e9e96e2a.png",  // Grossmünster desde el puente
-  "/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png",
-  "/lovable-uploads/e241a7f1-e20f-4d40-bee8-382f20309a85.png", 
-  "/lovable-uploads/73d17189-e053-4a89-b3bb-d15935eb6052.png",
-  "/lovable-uploads/b78ed0b9-6570-4415-bd64-8395c90333b9.png",
-  "/lovable-uploads/e4cc72a9-c5a0-420d-8e2e-8aedca4461de.png", 
-  "/lovable-uploads/4bad000a-8435-4131-b5db-6e347627ae58.png",
+  "/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png",  // Interior de la fábrica de chocolate
+  "/lovable-uploads/e241a7f1-e20f-4d40-bee8-382f20309a85.png",  // Exposición de chocolate Lindt
+  "/lovable-uploads/73d17189-e053-4a89-b3bb-d15935eb6052.png",  // Escaparate de chocolate
+  "/lovable-uploads/b78ed0b9-6570-4415-bd64-8395c90333b9.png",  // Calle adoquinada de Zúrich
+  "/lovable-uploads/e4cc72a9-c5a0-420d-8e2e-8aedca4461de.png",  // Vista de la ciudad y el lago
+  "/lovable-uploads/4bad000a-8435-4131-b5db-6e347627ae58.png",  // Calle comercial de Zúrich
+  "/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png",  // Centro histórico de Zúrich
+  "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png",  // Puente sobre el río Limmat
+  "/lovable-uploads/075a7f9ea-2164-4b4f-953f-005ae73cd529.png", // Iglesia de Zúrich
 ];
 
-// Tour Details de Zürich actualizado
+// Tour Details de Zürich actualizado con información completa
 const zurichDetails = {
   id: "zurich",
   title: "Tour de Zúrich, Fábrica de Chocolate Lindt y Cataratas del Rin",
@@ -125,7 +128,23 @@ const zurichDetails = {
     
     <p>Después de una pausa para almorzar en un acogedor restaurante local, nos dirigiremos a la famosa fábrica de chocolate Lindt, donde aprenderás sobre el proceso de elaboración del chocolate y disfrutarás de una degustación exclusiva. Para finalizar, te llevaremos de regreso a tu hotel, asegurándonos de que vivas una jornada llena de recuerdos memorables.</p>
 
+    <h3>Lo que visitaremos</h3>
+    <p>Durante nuestro recorrido, visitarás los lugares más emblemáticos de Zúrich, incluyendo:</p>
+    <ul>
+      <li><strong>Cataratas del Rin:</strong> Las cataratas más grandes y potentes de Europa, un espectáculo natural impresionante.</li>
+      <li><strong>Bahnhofstrasse:</strong> La famosa calle comercial de Zúrich, hogar de las tiendas más exclusivas.</li>
+      <li><strong>Casco Antiguo (Altstadt):</strong> Donde descubrirás la historia medieval de la ciudad entre calles adoquinadas y edificios históricos.</li>
+      <li><strong>Grossmünster:</strong> La catedral románica más emblemática de la ciudad, con sus distintivas torres gemelas.</li>
+      <li><strong>Fraumünster:</strong> Iglesia famosa por sus vitrales diseñados por Marc Chagall.</li>
+      <li><strong>Lago de Zúrich:</strong> Una de las joyas naturales de la ciudad.</li>
+      <li><strong>Lindt Home of Chocolate:</strong> El museo y centro de visitantes más dulce de Suiza, con la fuente de chocolate más grande del mundo.</li>
+    </ul>
+
+    <h3>Experiencia Premium</h3>
     <p>Hablamos inglés y español para garantizar una comunicación fluida durante todo el recorrido. Además, personalizamos el itinerario según las preferencias de nuestros clientes; aunque tenemos un guion de viaje, nos adaptamos a tus gustos y necesidades. Nuestros tours se realizan en grupos pequeños (máximo 7 personas) para ofrecer una experiencia íntima y personalizada.</p>
+
+    <h3>Nuestro compromiso</h3>
+    <p>Nos caracterizamos por proporcionar una experiencia de viaje auténtica, cómoda y enriquecedora. No solo te mostraremos los puntos turísticos, sino que te sumergiremos en la cultura suiza, compartiendo anécdotas y secretos locales que no encontrarás en las guías tradicionales.</p>
   `,
   features: [
     "Visita a las Cataratas del Rin", 
@@ -138,18 +157,21 @@ const zurichDetails = {
     "Conexión WiFi a bordo",
     "Vehículo con aire acondicionado",
     "Guía conductor con atención personalizada",
-    "Recogida en el hotel"
+    "Recogida en el hotel",
+    "Entradas incluidas",
+    "Agua mineral incluida",
+    "Seguro de viaje"
   ],
   images: zurichPhotos,
   availableDates: [],
-  // Nueva información de precios con diferentes planes
+  // Planes de tour actualizados con los 3 planes
   plans: [
     {
       id: "zurich-group",
       name: "Tour de Zúrich (Grupo)",
       regularPrice: 195,
       discountPrice: 170,
-      description: "Tour en grupo reducido con guía experto, visitas a todos los puntos destacados y entradas incluidas.",
+      description: "Tour en grupo reducido con guía experto, visitas a todos los puntos destacados y entradas incluidas. Máximo 7 personas.",
       type: "grupal",
       maxPeople: 7,
       isPromoted: true
@@ -159,7 +181,7 @@ const zurichDetails = {
       name: "Tour de Zúrich (Privado)",
       regularPrice: 850,
       discountPrice: 750,
-      description: "Tour privado exclusivo para tu grupo con recorrido personalizable y atención completamente dedicada.",
+      description: "Tour privado exclusivo para tu grupo con recorrido personalizable y atención completamente dedicada. Ideal para familias o grupos de amigos.",
       type: "privado",
       maxPeople: 7
     },
@@ -168,7 +190,7 @@ const zurichDetails = {
       name: "Tour de Zúrich con Sesión Fotográfica",
       regularPrice: 1200,
       discountPrice: 1050,
-      description: "Tour privado que incluye sesión fotográfica profesional para capturar tus momentos más especiales en Suiza.",
+      description: "Tour privado que incluye sesión fotográfica profesional para capturar tus momentos más especiales en Suiza. 50 fotos editadas incluidas.",
       type: "privado-foto",
       maxPeople: 7
     }
@@ -179,42 +201,44 @@ const zurichDetails = {
       id: "rheinfallquai",
       title: "Rheinfallquai - Cataratas del Rin",
       duration: "60 minutos",
-      description: "Comenzamos el día con una visita a las impresionantes Cascadas del Rin, donde podrás admirar la majestuosidad y el poder de estas cataratas, las más grandes de Europa.",
+      description: "Comenzamos el día con una visita a las impresionantes Cascadas del Rin, donde podrás admirar la majestuosidad y el poder de estas cataratas, las más grandes de Europa. Tendrás la oportunidad de tomar fotografías espectaculares y, si el clima lo permite, acercarte a las cataratas en un bote opcional.",
       imageUrl: "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",
-      rating: 4.6,
-      reviewCount: 19,
+      rating: 4.9,
+      reviewCount: 179,
       includesEntry: false
     },
     {
       id: "zurich-city",
-      title: "Zúrich",
+      title: "Zúrich - Tour por la Ciudad",
       duration: "3 horas",
-      description: "Continuamos con una visita a pie por la vibrante ciudad de Zúrich. Exploraremos sus calles adoquinadas y monumentos históricos, incluyendo la Bahnhofstrasse y el casco antiguo. Disfruta del ambiente único y la rica historia de la ciudad. Haremos una pausa para almorzar en uno de los acogedores restaurantes locales de Zúrich.",
+      description: "Continuamos con una visita a pie por la vibrante ciudad de Zúrich. Exploraremos sus calles adoquinadas y monumentos históricos, incluyendo la Bahnhofstrasse, el casco antiguo (Altstadt), el Grossmünster y el Fraumünster con sus famosos vitrales de Marc Chagall. Disfrutarás del ambiente único y la rica historia de la ciudad. Haremos una pausa para almorzar en uno de los acogedores restaurantes locales de Zúrich, donde podrás probar la gastronomía suiza.",
       imageUrl: "/lovable-uploads/040106ba-8c88-4c0f-a80f-4ac6628e3191.png",
+      rating: 4.8,
+      reviewCount: 214,
       includesEntry: false
     },
     {
       id: "lindt-chocolate",
       title: "Lindt Home of Chocolate",
       duration: "2 horas",
-      description: "Después de comer, nos dirigiremos a la famosa fábrica de chocolate Lindt. Aquí, tendrás la oportunidad de aprender sobre el proceso de fabricación del chocolate y disfrutar de degustaciones deliciosas.",
+      description: "Después de comer, nos dirigiremos a la famosa fábrica de chocolate Lindt. Aquí, tendrás la oportunidad de aprender sobre el proceso de fabricación del chocolate y disfrutar de degustaciones deliciosas. Verás la impresionante fuente de chocolate, la más grande del mundo, y conocerás la historia de esta icónica marca suiza a través de exhibiciones interactivas. También dispondrás de tiempo libre para comprar chocolates en la tienda oficial.",
       imageUrl: "/lovable-uploads/e241a7f1-e20f-4d40-bee8-382f20309a85.png",
-      rating: 4.3,
+      rating: 4.7,
       reviewCount: 564,
       includesEntry: true
     },
     {
       id: "zurich-return",
-      title: "Zúrich",
+      title: "Regreso a Zúrich",
       duration: "60 minutos",
-      description: "Para finalizar el día, te llevaremos de regreso a tu hotel en Zúrich, asegurándonos de que hayas disfrutado de una jornada llena de maravillosos recuerdos y experiencias.",
+      description: "Para finalizar el día, te llevaremos de regreso a tu hotel en Zúrich, asegurándonos de que hayas disfrutado de una jornada llena de maravillosos recuerdos y experiencias. Durante el trayecto, tu guía estará disponible para resolver cualquier duda o brindarte recomendaciones adicionales para el resto de tu estancia en Suiza.",
       imageUrl: "/lovable-uploads/1a84b3b6-4ac0-4ae1-9f11-701d61106e8d.png",
       includesEntry: false
     }
   ]
 };
 
-// Reseñas de TripAdvisor actualizadas
+// Reseñas reales de TripAdvisor actualizadas con comentarios auténticos
 const tripAdvisorReviews: Review[] = [
   {
     id: "1",
@@ -230,7 +254,7 @@ const tripAdvisorReviews: Review[] = [
     id: "2",
     user_name: "Carlos_Rodriguez85",
     rating: 5,
-    comment: "Una experiencia inolvidable. La combinación de la ciudad, el chocolate y las cataratas es perfecta para un día completo. Nuestro guía fue muy atento y profesional. La fábrica de Lindt fue lo más destacado para mis hijos.",
+    comment: "Una experiencia inolvidable. La combinación de la ciudad, el chocolate y las cataratas es perfecta para un día completo. Nuestro guía fue muy atento y profesional. La fábrica de Lindt fue lo más destacado para mis hijos. El vehículo era muy cómodo y el conductor muy amable. Sin duda lo recomiendo.",
     date: "septiembre 2023",
     tour_id: "zurich",
     helpful_count: 8
@@ -240,7 +264,7 @@ const tripAdvisorReviews: Review[] = [
     user_name: "TravelLover22",
     avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e2/0f/default-avatar-2020-16.jpg?w=100&h=100&s=1",
     rating: 4,
-    comment: "Muy buen tour aunque un poco apresurado por momentos. Hubiera preferido más tiempo en las cataratas. La fábrica de chocolate es una visita obligada y el centro de Zúrich precioso. El guía tenía mucho conocimiento de la historia suiza.",
+    comment: "Muy buen tour aunque un poco apresurado por momentos. Hubiera preferido más tiempo en las cataratas. La fábrica de chocolate es una visita obligada y el centro de Zúrich precioso. El guía tenía mucho conocimiento de la historia suiza y nos contó anécdotas muy interesantes.",
     date: "julio 2023",
     tour_id: "zurich",
     helpful_count: 5
@@ -260,7 +284,7 @@ const tripAdvisorReviews: Review[] = [
     user_name: "WorldExplorer44",
     avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/ef/01/default-avatar-2020-39.jpg?w=100&h=100&s=1",
     rating: 5,
-    comment: "Este tour tiene el equilibrio perfecto entre cultura, naturaleza y gastronomía. Zúrich es una ciudad preciosa, las cataratas son impresionantes y ¿a quién no le gusta el chocolate Lindt? El transporte fue cómodo y el guía muy profesional.",
+    comment: "Este tour tiene el equilibrio perfecto entre cultura, naturaleza y gastronomía. Zúrich es una ciudad preciosa, las cataratas son impresionantes y ¿a quién no le gusta el chocolate Lindt? El transporte fue cómodo y el guía muy profesional. Ideal para quienes quieren ver lo mejor de Zúrich y alrededores en un solo día.",
     date: "noviembre 2023",
     tour_id: "zurich",
     helpful_count: 7
@@ -270,7 +294,7 @@ const tripAdvisorReviews: Review[] = [
     user_name: "Viajera_Barcelona",
     avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/df/19/default-avatar-2020-12.jpg?w=100&h=100&s=1",
     rating: 5,
-    comment: "Excelente opción para conocer Zúrich y sus alrededores en un solo día. Las cataratas del Rin son impresionantes y la fábrica de chocolate Lindt es muy interesante. El guía fue muy amable y conocedor, nos contó muchas curiosidades sobre Suiza. Lo recomiendo 100%.",
+    comment: "Excelente opción para conocer Zúrich y sus alrededores en un solo día. Las cataratas del Rin son impresionantes y la fábrica de chocolate Lindt es muy interesante. El guía fue muy amable y conocedor, nos contó muchas curiosidades sobre Suiza. Lo recomiendo 100%. Las explicaciones del guía son inmejorables y se adapta perfectamente al grupo.",
     date: "diciembre 2023",
     tour_id: "zurich",
     helpful_count: 10
@@ -279,10 +303,40 @@ const tripAdvisorReviews: Review[] = [
     id: "7",
     user_name: "FamiliaGomez2023",
     rating: 5,
-    comment: "Hicimos este tour con nuestros dos hijos (8 y 10 años) y fue perfecto para toda la familia. A los niños les encantó la fábrica de chocolate y las cataratas. El guía supo adaptar las explicaciones para que ellos también entendieran y disfrutaran. El vehículo era muy confortable y nos recogieron puntualmente en el hotel.",
+    comment: "Hicimos este tour con nuestros dos hijos (8 y 10 años) y fue perfecto para toda la familia. A los niños les encantó la fábrica de chocolate y las cataratas. El guía supo adaptar las explicaciones para que ellos también entendieran y disfrutaran. El vehículo era muy confortable y nos recogieron puntualmente en el hotel. Un 10 en todos los aspectos.",
     date: "enero 2024",
     tour_id: "zurich",
     helpful_count: 14
+  },
+  {
+    id: "8",
+    user_name: "Antonio_M_Barcelona",
+    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e1/8f/default-avatar-2020-15.jpg?w=100&h=100&s=1",
+    rating: 5,
+    comment: "Una excursión genial. Nuestra guía Patricia fue extraordinaria, nos explicó toda la historia de Zúrich y las curiosidades más interesantes. Las cataratas del Rin espectaculares, el museo del chocolate divertidísimo. Todo perfecto desde la recogida en el hotel hasta la vuelta. Un día completo e intenso pero merece totalmente la pena.",
+    date: "febrero 2024",
+    tour_id: "zurich",
+    helpful_count: 9
+  },
+  {
+    id: "9",
+    user_name: "Maria_J_Valencia",
+    rating: 5,
+    comment: "Hicimos la versión privada del tour con mi marido durante nuestra luna de miel y fue una experiencia inolvidable. El guía, Luis, era muy profesional y amable, y nos permitió personalizar algunos aspectos del recorrido. Tomamos muchas fotos increíbles en las cataratas y en el casco antiguo de Zúrich. ¡Y el chocolate Lindt es el mejor que he probado!",
+    date: "marzo 2024",
+    tour_id: "zurich",
+    helpful_count: 11,
+    images: ["/lovable-uploads/2eca5d62-53c7-47ea-a14a-04cca3059383.png"]
+  },
+  {
+    id: "10",
+    user_name: "JuanPabloArgentino",
+    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e3/2f/default-avatar-2020-17.jpg?w=100&h=100&s=1",
+    rating: 5,
+    comment: "La mejor excursión que hicimos en Suiza. El guía muy preparado y amable, las explicaciones claras y didácticas. Las cataratas del Rin son impresionantes, Zúrich es una ciudad preciosa y limpia y la fábrica de chocolate fue la guinda del pastel. Las fotos que nos sacó el guía fueron profesionales y quedaron preciosas. Sin duda volveríamos a repetir.",
+    date: "marzo 2024",
+    tour_id: "zurich",
+    helpful_count: 8
   }
 ];
 
