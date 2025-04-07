@@ -23,7 +23,7 @@ const NuestroEquipo = () => {
       name: "Sara",
       position: "HR & Customer Service",
       bio: "Responsable de la atención al cliente y la gestión de recursos humanos. Garantiza que cada cliente tenga una experiencia excepcional.",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      image: "/lovable-uploads/3d89df83-cdb0-415b-895d-34eceff799e8.png",
       specialties: ["Atención al cliente", "Organización de tours", "Resolución de problemas"]
     },
     {
@@ -93,7 +93,7 @@ const NuestroEquipo = () => {
         </div>
       </section>
       
-      {/* Team Members Section */}
+      {/* Team Members Section - Mejorada la disposición */}
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-16">
@@ -107,22 +107,23 @@ const NuestroEquipo = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {teamMembers.map((member) => (
-              <Card key={member.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg">
+              <Card key={member.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg border border-gray-200">
                 <div className="relative h-80">
+                  {/* Ajustado la posición de la imagen de Roger */}
                   <img 
                     src={member.image} 
                     alt={`${member.name} - ${member.position}`} 
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full object-cover ${member.name === "Roger" ? "object-top" : "object-center"}`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70"></div>
-                  <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                    <h3 className="text-2xl font-bold">{member.name}</h3>
-                    <p className="text-white/80">{member.position}</p>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <h3 className="text-2xl font-bold text-white">{member.name}</h3>
+                    <p className="text-white/90 font-medium">{member.position}</p>
                   </div>
                 </div>
                 
-                <CardContent className="pt-6">
-                  <p className="text-gray-600 mb-6">
+                <CardContent className="p-6">
+                  <p className="text-gray-700 mb-6">
                     {member.bio}
                   </p>
                   
@@ -145,9 +146,9 @@ const NuestroEquipo = () => {
       </section>
       
       {/* Join Our Team Banner */}
-      <section className="py-16 bg-gray-100">
+      <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+          <div className="bg-white rounded-lg shadow-md overflow-hidden">
             <div className="md:flex">
               <div className="md:w-1/2 bg-red-600 p-10 text-white">
                 <h3 className="text-2xl font-bold mb-4">¿Te apasiona Suiza y el turismo?</h3>
