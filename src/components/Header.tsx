@@ -1,6 +1,6 @@
 
 import React from "react";
-import TopNav from "@/components/TopNav";
+import TopNav from "@/components/navigation/TopNav";
 
 interface HeaderProps {
   isHomePage?: boolean;
