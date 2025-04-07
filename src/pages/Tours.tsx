@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Clock, Users, Star, Search, Filter } from "lucide-react";
+import { MapPin, Clock, Users, Star, Search, Filter, Sliders, X, ChevronDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import { 
@@ -19,6 +20,20 @@ import {
   SelectValue 
 } from "@/components/ui/select";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetClose,
+  SheetFooter,
+} from "@/components/ui/sheet";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
 
 interface Tour {
   id: string;
@@ -34,6 +49,7 @@ interface Tour {
   max_people?: number;
   rating?: number;
   reviewsCount?: number;
+  location?: string;
 }
 
 interface TourPlans {
@@ -50,6 +66,9 @@ const Tours = () => {
   const [activeTab, setActiveTab] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOrder, setSortOrder] = useState("recommended");
+  const [selectedLocations, setSelectedLocations] = useState<string[]>([]);
+  const [selectedDurations, setSelectedDurations] = useState<string[]>([]);
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 3000]);
   
   const tourPrices: TourPlans = {
     "zurich": {
@@ -66,8 +85,29 @@ const Tours = () => {
       group: { regular: 205, discount: 180 },
       private: { regular: 850, discount: 750 },
       photoSession: { regular: 1200, discount: 1050 }
+    },
+    "pack": {
+      group: { regular: 2550, discount: 1850 },
+      private: { regular: 2550, discount: 1850 },
+      photoSession: { regular: 3200, discount: 2450 }
     }
   };
+
+  const locations = [
+    "Zúrich", 
+    "Alpes Suizos", 
+    "Appenzell", 
+    "Interlaken", 
+    "Lucerna", 
+    "Berna"
+  ];
+  
+  const durations = [
+    "Medio día", 
+    "1 día", 
+    "2-3 días", 
+    "Semana completa"
+  ];
 
   useEffect(() => {
     const fetchTours = async () => {
@@ -85,16 +125,18 @@ const Tours = () => {
         let zurichExists = false;
         let alpesExists = false;
         let appenzellExists = false;
+        let packExists = false;
         let tours = [];
         
         if (data && data.length > 0) {
           zurichExists = data.some(tour => tour.title === "Tour de Zúrich" || tour.id === "zurich");
           alpesExists = data.some(tour => tour.title === "Tour de los Alpes Suizos" || tour.id === "alpes");
           appenzellExists = data.some(tour => tour.title === "Tour de Appenzell" || tour.id === "appenzell");
+          packExists = data.some(tour => tour.title === "Pack Promocional 3 Tours Privados" || tour.id === "pack");
           tours = data;
         }
         
-        if (!zurichExists || !alpesExists || !appenzellExists) {
+        if (!zurichExists || !alpesExists || !appenzellExists || !packExists) {
           const defaultTours = [
             {
               id: "zurich",
@@ -112,7 +154,8 @@ const Tours = () => {
               type: "grupal",
               max_people: 7,
               rating: 4.9,
-              reviewsCount: 28
+              reviewsCount: 28,
+              location: "Zúrich"
             },
             {
               id: "interlaken",
@@ -126,7 +169,8 @@ const Tours = () => {
               type: "grupal",
               max_people: 6,
               rating: 4.8,
-              reviewsCount: 15
+              reviewsCount: 15,
+              location: "Interlaken"
             },
             {
               id: "lucerna",
@@ -140,7 +184,8 @@ const Tours = () => {
               type: "privado",
               max_people: 4,
               rating: 4.7,
-              reviewsCount: 23
+              reviewsCount: 23,
+              location: "Lucerna"
             },
             {
               id: "berna",
@@ -154,7 +199,8 @@ const Tours = () => {
               type: "grupal",
               max_people: 8,
               rating: 4.6,
-              reviewsCount: 19
+              reviewsCount: 19,
+              location: "Berna"
             },
             {
               id: "alpes",
@@ -173,7 +219,8 @@ const Tours = () => {
               type: "grupal",
               max_people: 7,
               rating: 4.8,
-              reviewsCount: 22
+              reviewsCount: 22,
+              location: "Alpes Suizos"
             },
             {
               id: "appenzell",
@@ -192,7 +239,28 @@ const Tours = () => {
               type: "grupal",
               max_people: 7,
               rating: 4.7,
-              reviewsCount: 16
+              reviewsCount: 16,
+              location: "Appenzell"
+            },
+            {
+              id: "pack",
+              title: "Pack Promocional 3 Tours Privados",
+              description: "¡Descubre lo mejor de Suiza en tan solo 3 días con nuestro exclusivo pack promocional! Combina Zúrich, Alpes y Appenzell en una experiencia completa.",
+              price: 1850,
+              regularPrice: 2550,
+              duration: "3 días",
+              features: [
+                "Tour privado por Zúrich", 
+                "Exploración de los Alpes Suizos", 
+                "Descubrimiento de Appenzell",
+                "Guía exclusivo multilingüe los 3 días"
+              ],
+              image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+              type: "privado",
+              max_people: 6,
+              rating: 5.0,
+              reviewsCount: 8,
+              location: "Zúrich, Alpes y Appenzell"
             }
           ];
           
@@ -200,6 +268,7 @@ const Tours = () => {
             if (defaultTour.id === "zurich" && zurichExists) return false;
             if (defaultTour.id === "alpes" && alpesExists) return false;
             if (defaultTour.id === "appenzell" && appenzellExists) return false;
+            if (defaultTour.id === "pack" && packExists) return false;
             return true;
           });
           
@@ -226,7 +295,8 @@ const Tours = () => {
             type: "grupal",
             max_people: 7,
             rating: 4.9,
-            reviewsCount: 28
+            reviewsCount: 28,
+            location: "Zúrich"
           },
           {
             id: "alpes",
@@ -245,7 +315,8 @@ const Tours = () => {
             type: "grupal",
             max_people: 7,
             rating: 4.8,
-            reviewsCount: 22
+            reviewsCount: 22,
+            location: "Alpes Suizos"
           },
           {
             id: "appenzell",
@@ -264,7 +335,28 @@ const Tours = () => {
             type: "grupal",
             max_people: 7,
             rating: 4.7,
-            reviewsCount: 16
+            reviewsCount: 16,
+            location: "Appenzell"
+          },
+          {
+            id: "pack",
+            title: "Pack Promocional 3 Tours Privados",
+            description: "¡Descubre lo mejor de Suiza en tan solo 3 días con nuestro exclusivo pack promocional! Combina Zúrich, Alpes y Appenzell en una experiencia completa.",
+            price: 1850,
+            regularPrice: 2550,
+            duration: "3 días",
+            features: [
+              "Tour privado por Zúrich", 
+              "Exploración de los Alpes Suizos", 
+              "Descubrimiento de Appenzell",
+              "Guía exclusivo multilingüe los 3 días"
+            ],
+            image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+            type: "privado",
+            max_people: 6,
+            rating: 5.0,
+            reviewsCount: 8,
+            location: "Zúrich, Alpes y Appenzell"
           }
         ]);
       } finally {
@@ -278,10 +370,12 @@ const Tours = () => {
   const filterTours = () => {
     let filtered = [...tours];
     
+    // Filtrado por tipo (pestaña activa)
     if (activeTab !== "all") {
       filtered = filtered.filter(tour => tour.type === activeTab);
     }
     
+    // Filtrado por término de búsqueda
     if (searchTerm.trim() !== "") {
       const term = searchTerm.toLowerCase();
       filtered = filtered.filter(tour => 
@@ -291,6 +385,52 @@ const Tours = () => {
       );
     }
     
+    // Filtrado por ubicación
+    if (selectedLocations.length > 0) {
+      filtered = filtered.filter(tour => 
+        tour.location && selectedLocations.some(location => 
+          tour.location?.includes(location)
+        )
+      );
+    }
+    
+    // Filtrado por duración
+    if (selectedDurations.length > 0) {
+      filtered = filtered.filter(tour => {
+        if (!tour.duration) return false;
+        
+        if (selectedDurations.includes("Medio día") && 
+            (tour.duration.includes("horas") || tour.duration.includes("hora") || 
+             parseFloat(tour.duration) < 6)) {
+          return true;
+        }
+        
+        if (selectedDurations.includes("1 día") && 
+            (tour.duration.includes("1 día") || 
+             (parseFloat(tour.duration) >= 6 && parseFloat(tour.duration) <= 12))) {
+          return true;
+        }
+        
+        if (selectedDurations.includes("2-3 días") && 
+            (tour.duration.includes("2 día") || tour.duration.includes("3 día"))) {
+          return true;
+        }
+        
+        if (selectedDurations.includes("Semana completa") && 
+            (parseFloat(tour.duration) >= 5)) {
+          return true;
+        }
+        
+        return false;
+      });
+    }
+    
+    // Filtrado por rango de precio
+    filtered = filtered.filter(tour => 
+      tour.price >= priceRange[0] && tour.price <= priceRange[1]
+    );
+    
+    // Ordenamiento
     switch (sortOrder) {
       case "price_asc":
         filtered.sort((a, b) => a.price - b.price);
@@ -304,6 +444,9 @@ const Tours = () => {
       case "duration":
         filtered.sort((a, b) => {
           const getHours = (duration: string) => {
+            if (duration.includes("día")) {
+              return parseInt(duration) * 24;
+            }
             const match = duration.match(/(\d+)\s*(?:horas?|h)/i);
             return match ? parseInt(match[1]) : 24;
           };
@@ -319,7 +462,47 @@ const Tours = () => {
     return filtered;
   };
   
+  const handleLocationChange = (location: string) => {
+    setSelectedLocations(prev => 
+      prev.includes(location) 
+        ? prev.filter(l => l !== location) 
+        : [...prev, location]
+    );
+  };
+  
+  const handleDurationChange = (duration: string) => {
+    setSelectedDurations(prev => 
+      prev.includes(duration) 
+        ? prev.filter(d => d !== duration) 
+        : [...prev, duration]
+    );
+  };
+  
+  const resetFilters = () => {
+    setSelectedLocations([]);
+    setSelectedDurations([]);
+    setPriceRange([0, 3000]);
+    setSearchTerm("");
+  };
+  
   const filteredTours = filterTours();
+  const hasActiveFilters = selectedLocations.length > 0 || selectedDurations.length > 0 || priceRange[0] > 0 || priceRange[1] < 3000 || searchTerm.trim() !== "";
+
+  // Variantes para animación
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+  
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 }
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -338,7 +521,7 @@ const Tours = () => {
       <Header />
       
       <main className="flex-grow">
-        <section className="relative h-[50vh] bg-gradient-to-r from-red-600 to-red-700 text-white overflow-hidden">
+        <section className="relative h-[60vh] bg-gradient-to-r from-red-600 to-red-700 text-white overflow-hidden">
           <div className="absolute inset-0 opacity-30">
             <img 
               src="/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png" 
@@ -346,30 +529,52 @@ const Tours = () => {
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
           <div className="container mx-auto px-4 h-full flex items-center relative z-10">
-            <div className="max-w-3xl">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">Tours en Suiza</h1>
-              <p className="text-xl md:text-2xl opacity-90 mb-8">
+            <motion.div 
+              className="max-w-3xl"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <motion.h1 
+                className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
+                Tours en Suiza
+              </motion.h1>
+              <motion.p 
+                className="text-xl md:text-2xl opacity-90 mb-8"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+              >
                 Descubre la belleza de Suiza con nuestros tours guiados por expertos locales
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Button size="lg" className="bg-white text-red-600 hover:bg-gray-100">
+              </motion.p>
+              <motion.div 
+                className="flex flex-wrap gap-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
+                <Button size="lg" className="bg-white text-red-600 hover:bg-gray-100 shadow-lg">
                   <Link to="#tours-section" className="flex items-center">
                     Ver todos los tours
                   </Link>
                 </Button>
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-red-700">
+                <Button size="lg" variant="outline" className="border-white text-white hover:bg-red-700 hover:border-red-700">
                   <Link to="/contacto" className="flex items-center">
                     Solicitar tour personalizado
                   </Link>
                 </Button>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </section>
         
-        <section className="bg-white py-8 border-b">
+        <section className="bg-white py-4 sticky top-[64px] z-30 border-b shadow-sm">
           <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="relative flex-grow">
@@ -380,6 +585,14 @@ const Tours = () => {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
+                {searchTerm && (
+                  <button 
+                    onClick={() => setSearchTerm('')}
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
               </div>
               <div className="flex gap-2">
                 <div className="w-full md:w-48">
@@ -396,24 +609,112 @@ const Tours = () => {
                     </SelectContent>
                   </Select>
                 </div>
-                <Button variant="outline" className="flex items-center gap-2">
-                  <Filter className="h-4 w-4" />
-                  Filtros
-                </Button>
+                <Sheet>
+                  <SheetTrigger asChild>
+                    <Button variant="outline" className="flex items-center gap-2 relative">
+                      <Sliders className="h-4 w-4" />
+                      Filtros
+                      {hasActiveFilters && (
+                        <span className="absolute -top-2 -right-2 w-5 h-5 bg-red-600 text-white rounded-full text-xs flex items-center justify-center">
+                          {selectedLocations.length + selectedDurations.length + (priceRange[0] > 0 || priceRange[1] < 3000 ? 1 : 0) + (searchTerm.trim() !== "" ? 1 : 0)}
+                        </span>
+                      )}
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent>
+                    <SheetHeader>
+                      <SheetTitle>Filtrar Tours</SheetTitle>
+                      <SheetDescription>
+                        Ajusta tus preferencias para encontrar el tour perfecto.
+                      </SheetDescription>
+                    </SheetHeader>
+                    <div className="py-4">
+                      <ScrollArea className="h-[70vh]">
+                        <div className="space-y-6 pr-4">
+                          {/* Filtro por ubicación */}
+                          <div>
+                            <h3 className="text-lg font-medium mb-3">Ubicación</h3>
+                            <div className="space-y-2">
+                              {locations.map(location => (
+                                <div key={location} className="flex items-center space-x-2">
+                                  <Checkbox 
+                                    id={`location-${location}`} 
+                                    checked={selectedLocations.includes(location)}
+                                    onCheckedChange={() => handleLocationChange(location)}
+                                  />
+                                  <Label htmlFor={`location-${location}`} className="cursor-pointer">{location}</Label>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          <Separator />
+                          
+                          {/* Filtro por duración */}
+                          <div>
+                            <h3 className="text-lg font-medium mb-3">Duración</h3>
+                            <div className="space-y-2">
+                              {durations.map(duration => (
+                                <div key={duration} className="flex items-center space-x-2">
+                                  <Checkbox 
+                                    id={`duration-${duration}`} 
+                                    checked={selectedDurations.includes(duration)}
+                                    onCheckedChange={() => handleDurationChange(duration)}
+                                  />
+                                  <Label htmlFor={`duration-${duration}`} className="cursor-pointer">{duration}</Label>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          <Separator />
+                          
+                          {/* Filtro por rango de precio */}
+                          <div>
+                            <h3 className="text-lg font-medium mb-3">Rango de precio</h3>
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="bg-gray-100 px-3 py-1.5 rounded-md border">
+                                <span className="font-medium text-gray-800">{priceRange[0]} CHF</span>
+                              </div>
+                              <span className="text-gray-400">hasta</span>
+                              <div className="bg-gray-100 px-3 py-1.5 rounded-md border">
+                                <span className="font-medium text-gray-800">{priceRange[1]} CHF</span>
+                              </div>
+                            </div>
+                            <div className="py-4">
+                              {/* Aquí iría un componente Slider que no implementamos por simplicidad */}
+                              <p className="text-sm text-gray-500 italic">
+                                Nota: En esta versión demostrativa, el rango de precio es fijo.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </ScrollArea>
+                    </div>
+                    <SheetFooter className="flex flex-row justify-between sm:justify-between gap-2 border-t pt-4">
+                      <Button variant="outline" onClick={resetFilters} className="flex-1">
+                        Limpiar filtros
+                      </Button>
+                      <SheetClose asChild>
+                        <Button className="flex-1 bg-red-600 hover:bg-red-700">Aplicar filtros</Button>
+                      </SheetClose>
+                    </SheetFooter>
+                  </SheetContent>
+                </Sheet>
               </div>
             </div>
           </div>
         </section>
         
-        <section id="tours-section" className="py-16 bg-gray-50">
+        <section id="tours-section" className="py-12 bg-gray-50">
           <div className="container mx-auto px-4">
             <div className="mb-8">
               <Tabs defaultValue="all" value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <div className="flex justify-center mb-8">
-                  <TabsList>
-                    <TabsTrigger value="all">Todos los Tours</TabsTrigger>
-                    <TabsTrigger value="grupal">Tours Grupales</TabsTrigger>
-                    <TabsTrigger value="privado">Tours Privados</TabsTrigger>
+                  <TabsList className="bg-white shadow-sm">
+                    <TabsTrigger value="all" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">Todos los Tours</TabsTrigger>
+                    <TabsTrigger value="grupal" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">Tours Grupales</TabsTrigger>
+                    <TabsTrigger value="privado" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">Tours Privados</TabsTrigger>
                   </TabsList>
                 </div>
                 
@@ -423,18 +724,33 @@ const Tours = () => {
                       <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
                     </div>
                   ) : filteredTours.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <motion.div 
+                      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                      variants={container}
+                      initial="hidden"
+                      animate="show"
+                    >
                       {filteredTours.map((tour) => (
                         <TourCard 
                           key={tour.id} 
                           tour={tour} 
                           pricing={tourPrices[tour.id]}
+                          variants={item}
                         />
                       ))}
-                    </div>
+                    </motion.div>
                   ) : (
                     <div className="text-center py-12">
-                      <p className="text-gray-500">No se encontraron tours que coincidan con tu búsqueda.</p>
+                      <p className="text-gray-500 mb-4">No se encontraron tours que coincidan con tu búsqueda.</p>
+                      <Button variant="outline" onClick={resetFilters}>Limpiar filtros</Button>
+                    </div>
+                  )}
+                  
+                  {filteredTours.length > 0 && (
+                    <div className="flex justify-center mt-8">
+                      <p className="text-gray-500">
+                        Mostrando {filteredTours.length} de {tours.length} tours disponibles
+                      </p>
                     </div>
                   )}
                 </TabsContent>
@@ -445,18 +761,25 @@ const Tours = () => {
                       <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
                     </div>
                   ) : filteredTours.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <motion.div 
+                      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                      variants={container}
+                      initial="hidden"
+                      animate="show"
+                    >
                       {filteredTours.map((tour) => (
                         <TourCard 
                           key={tour.id} 
                           tour={tour} 
                           pricing={tourPrices[tour.id]}
+                          variants={item}
                         />
                       ))}
-                    </div>
+                    </motion.div>
                   ) : (
                     <div className="text-center py-12">
-                      <p className="text-gray-500">No se encontraron tours grupales que coincidan con tu búsqueda.</p>
+                      <p className="text-gray-500 mb-4">No se encontraron tours grupales que coincidan con tu búsqueda.</p>
+                      <Button variant="outline" onClick={resetFilters}>Limpiar filtros</Button>
                     </div>
                   )}
                 </TabsContent>
@@ -467,18 +790,25 @@ const Tours = () => {
                       <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
                     </div>
                   ) : filteredTours.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <motion.div 
+                      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                      variants={container}
+                      initial="hidden"
+                      animate="show"
+                    >
                       {filteredTours.map((tour) => (
                         <TourCard 
                           key={tour.id} 
                           tour={tour}
                           pricing={tourPrices[tour.id]}
+                          variants={item}
                         />
                       ))}
-                    </div>
+                    </motion.div>
                   ) : (
                     <div className="text-center py-12">
-                      <p className="text-gray-500">No se encontraron tours privados que coincidan con tu búsqueda.</p>
+                      <p className="text-gray-500 mb-4">No se encontraron tours privados que coincidan con tu búsqueda.</p>
+                      <Button variant="outline" onClick={resetFilters}>Limpiar filtros</Button>
                     </div>
                   )}
                 </TabsContent>
@@ -489,20 +819,40 @@ const Tours = () => {
         
         <section className="py-16 bg-gradient-to-r from-red-600 to-red-700 text-white">
           <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold mb-6">¿No encuentras el tour perfecto?</h2>
-            <p className="text-lg mb-8 max-w-2xl mx-auto">
+            <motion.h2 
+              className="text-3xl font-bold mb-6"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              ¿No encuentras el tour perfecto?
+            </motion.h2>
+            <motion.p 
+              className="text-lg mb-8 max-w-2xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
               Podemos diseñar un tour personalizado que se adapte perfectamente a tus intereses, presupuesto y tiempo disponible. Nuestro equipo de guías locales expertos estará encantado de ayudarte.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
+            </motion.p>
+            <motion.div 
+              className="flex flex-wrap justify-center gap-4"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
               <Link to="/contacto">
-                <Button size="lg" className="bg-white text-red-600 hover:bg-gray-100">
+                <Button size="lg" className="bg-white text-red-600 hover:bg-gray-100 shadow-md">
                   Contáctanos para un tour personalizado
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-red-700">
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-red-700 hover:border-red-700">
                 Ver preguntas frecuentes
               </Button>
-            </div>
+            </motion.div>
           </div>
         </section>
       </main>
@@ -519,98 +869,130 @@ interface TourCardProps {
     private?: { regular: number; discount: number };
     photoSession?: { regular: number; discount: number };
   };
+  variants?: any;
 }
 
-const TourCard = ({ tour, pricing }: TourCardProps) => {
+const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
   const displayPrice = tour.price;
   const displayRegularPrice = tour.regularPrice || (pricing?.group?.regular || displayPrice);
   const isDiscounted = displayRegularPrice > displayPrice;
+  
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    // Lógica para añadir a favoritos
+  };
 
   return (
-    <Card className="overflow-hidden h-full flex flex-col">
-      <Link to={`/tour/${tour.id}`} className="relative">
-        <AspectRatio ratio={3/2} className="relative overflow-hidden group">
-          <img 
-            src={tour.image_url} 
-            alt={tour.title} 
-            className="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        </AspectRatio>
-        
-        <div className="absolute top-0 left-0 w-full p-3 flex justify-between items-start">
-          {tour.type && (
-            <Badge className="bg-white text-gray-800">
-              Tour {tour.type}
-            </Badge>
-          )}
+    <motion.div variants={variants}>
+      <Card className="overflow-hidden h-full flex flex-col transition-all duration-300 hover:shadow-lg group">
+        <Link to={`/tour/${tour.id}`} className="relative">
+          <AspectRatio ratio={3/2} className="relative overflow-hidden">
+            <img 
+              src={tour.image_url} 
+              alt={tour.title} 
+              className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </AspectRatio>
           
-          {isDiscounted && (
-            <Badge className="bg-green-500 text-white">
-              Oferta
-            </Badge>
-          )}
-        </div>
-        
-        {(tour.rating && tour.rating > 0) && (
-          <div className="absolute bottom-3 right-3">
-            <Badge className="bg-white text-gray-800 flex items-center gap-1">
-              <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
-              <span>{tour.rating.toFixed(1)}</span>
-              {tour.reviewsCount && <span className="text-xs">({tour.reviewsCount})</span>}
-            </Badge>
+          <div className="absolute top-0 left-0 w-full p-3 flex justify-between items-start">
+            <div className="flex gap-2">
+              {tour.type && (
+                <Badge className={`
+                  ${tour.type === 'grupal' ? 'bg-blue-600' : 'bg-purple-600'} 
+                  text-white hover:${tour.type === 'grupal' ? 'bg-blue-700' : 'bg-purple-700'}
+                `}>
+                  Tour {tour.type}
+                </Badge>
+              )}
+              
+              {isDiscounted && (
+                <Badge className="bg-green-600 text-white hover:bg-green-700">
+                  Oferta
+                </Badge>
+              )}
+            </div>
+            
+            <button 
+              onClick={handleFavoriteClick}
+              className="bg-white/80 hover:bg-white rounded-full p-1.5 transition-colors duration-200 text-gray-600 hover:text-red-600"
+              aria-label="Añadir a favoritos"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </button>
           </div>
-        )}
-      </Link>
-      
-      <CardContent className="p-6 flex-grow flex flex-col">
-        <Link to={`/tour/${tour.id}`}>
-          <h3 className="text-xl font-bold mb-2 hover:text-red-600 transition-colors">{tour.title}</h3>
+          
+          {(tour.rating && tour.rating > 0) && (
+            <div className="absolute bottom-3 right-3">
+              <Badge className="bg-amber-500/90 text-white hover:bg-amber-600 flex items-center gap-1 shadow-sm">
+                <Star className="h-3 w-3 fill-white" />
+                <span>{tour.rating.toFixed(1)}</span>
+                {tour.reviewsCount && <span className="text-xs">({tour.reviewsCount})</span>}
+              </Badge>
+            </div>
+          )}
         </Link>
         
-        <div className="flex items-center text-gray-600 text-sm mb-4 gap-4">
-          <div className="flex items-center">
-            <Clock className="h-4 w-4 mr-1" />
-            {tour.duration}
-          </div>
-          <div className="flex items-center">
-            <MapPin className="h-4 w-4 mr-1" />
-            Suiza
-          </div>
-        </div>
-        
-        <p className="text-gray-600 mb-4 flex-grow line-clamp-3">{tour.description}</p>
-        
-        <div className="mt-auto">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-baseline gap-2">
-              <div className="font-bold text-xl">
-                Oferta desde {displayPrice} CHF 
-                <span className="text-gray-500 text-sm line-through ml-2">{displayRegularPrice} CHF</span>
-              </div>
+        <CardContent className="p-6 flex-grow flex flex-col">
+          <Link to={`/tour/${tour.id}`} className="group">
+            <h3 className="text-xl font-bold mb-2 text-gray-900 group-hover:text-red-600 transition-colors line-clamp-2">{tour.title}</h3>
+          </Link>
+          
+          <div className="flex items-center text-gray-600 text-sm mb-4 gap-4">
+            <div className="flex items-center">
+              <Clock className="h-4 w-4 mr-1" />
+              {tour.duration}
             </div>
-            <div className="text-gray-500 text-sm">por persona</div>
-          </div>
-          
-          <div className="space-y-2">
-            {tour.features?.slice(0, 3).map((feature, idx) => (
-              <div key={idx} className="flex items-start text-sm">
-                <span className="text-green-600 mr-1.5 mt-0.5">✓</span>
-                <span className="text-gray-700">{feature}</span>
+            <div className="flex items-center">
+              <MapPin className="h-4 w-4 mr-1" />
+              {tour.location || "Suiza"}
+            </div>
+            {tour.max_people && (
+              <div className="flex items-center">
+                <Users className="h-4 w-4 mr-1" />
+                Máx. {tour.max_people}
               </div>
-            ))}
+            )}
           </div>
           
-          <div className="mt-4">
-            <Link to={`/tour/${tour.id}`} className="block">
-              <Button className="w-full bg-red-600 hover:bg-red-700">
-                Ver detalles
-              </Button>
-            </Link>
+          <p className="text-gray-600 mb-4 flex-grow line-clamp-3">{tour.description}</p>
+          
+          <div className="mt-auto">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-baseline gap-2">
+                <div className="font-bold text-xl text-red-600">
+                  Desde {displayPrice} CHF
+                </div>
+                {isDiscounted && (
+                  <span className="text-gray-500 text-sm line-through">{displayRegularPrice} CHF</span>
+                )}
+              </div>
+              <div className="text-gray-500 text-sm">por persona</div>
+            </div>
+            
+            <div className="space-y-2 mb-4">
+              {tour.features?.slice(0, 3).map((feature, idx) => (
+                <div key={idx} className="flex items-start text-sm">
+                  <span className="text-green-600 mr-1.5 mt-0.5">✓</span>
+                  <span className="text-gray-700">{feature}</span>
+                </div>
+              ))}
+            </div>
+            
+            <div className="mt-4">
+              <Link to={`/tour/${tour.id}`} className="block">
+                <Button className="w-full bg-red-600 hover:bg-red-700 shadow-sm">
+                  <ChevronDown className="h-4 w-4 mr-1.5" />
+                  Ver detalles
+                </Button>
+              </Link>
+            </div>
           </div>
-        </div>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+    </motion.div>
   );
 };
 

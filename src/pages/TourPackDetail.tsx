@@ -3,7 +3,6 @@ import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import TourDetail from "./TourDetail";
 
-// Esta página es un wrapper que redirige al componente TourDetail con el ID específico
 const TourPackDetail = () => {
   // Aseguramos que cuando se cargue la página, se desplace hacia arriba
   useEffect(() => {
