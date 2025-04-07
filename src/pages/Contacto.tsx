@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
@@ -7,37 +6,31 @@ import { Button } from "@/components/ui/button";
 import { Mail, Phone, MapPin, Clock, Send, User, Calendar } from "lucide-react";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { useToast } from "@/components/ui/use-toast";
-
 const Contacto = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const { toast } = useToast();
-  
+  const {
+    toast
+  } = useToast();
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // In a real app, you would send the form data to a server
     setFormSubmitted(true);
-    
     toast({
       title: "Mensaje enviado",
       description: "Nos pondremos en contacto contigo lo antes posible",
-      variant: "default",
+      variant: "default"
     });
-    
+
     // Reset form after 3 seconds
     setTimeout(() => {
       setFormSubmitted(false);
       (e.target as HTMLFormElement).reset();
     }, 3000);
   };
-  
-  return (
-    <div className="min-h-screen flex flex-col">
+  return <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Contacto | Descubre Suiza</title>
-        <meta 
-          name="description" 
-          content="Contáctanos para planificar tu viaje a Suiza o resolver cualquier duda sobre nuestros tours y servicios. Estamos aquí para ayudarte." 
-        />
+        <meta name="description" content="Contáctanos para planificar tu viaje a Suiza o resolver cualquier duda sobre nuestros tours y servicios. Estamos aquí para ayudarte." />
       </Helmet>
       
       <Header />
@@ -48,7 +41,7 @@ const Contacto = () => {
       </div>
       
       <main className="flex-grow">
-        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white">
+        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white py-[50px]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h1 className="text-4xl font-bold text-red-600 mb-4">Contacta con nosotros</h1>
@@ -61,12 +54,10 @@ const Contacto = () => {
               <div>
                 <div className="bg-white rounded-xl shadow-sm p-8 mb-8">
                   <h2 className="text-2xl font-bold mb-6">Envíanos un mensaje</h2>
-                  {formSubmitted ? (
-                    <div className="bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg mb-4">
+                  {formSubmitted ? <div className="bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg mb-4">
                       <p className="font-medium">¡Mensaje enviado con éxito!</p>
                       <p className="text-sm">Nos pondremos en contacto contigo lo antes posible.</p>
-                    </div>
-                  ) : null}
+                    </div> : null}
                   <form onSubmit={handleSubmit}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                       <div>
@@ -75,13 +66,7 @@ const Contacto = () => {
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <User className="h-5 w-5 text-gray-400" />
                           </div>
-                          <input
-                            type="text"
-                            id="nombre"
-                            required
-                            className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
-                            placeholder="Tu nombre"
-                          />
+                          <input type="text" id="nombre" required className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="Tu nombre" />
                         </div>
                       </div>
                       <div>
@@ -90,13 +75,7 @@ const Contacto = () => {
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <Mail className="h-5 w-5 text-gray-400" />
                           </div>
-                          <input
-                            type="email"
-                            id="email"
-                            required
-                            className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
-                            placeholder="tu@email.com"
-                          />
+                          <input type="email" id="email" required className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="tu@email.com" />
                         </div>
                       </div>
                     </div>
@@ -108,12 +87,7 @@ const Contacto = () => {
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <Phone className="h-5 w-5 text-gray-400" />
                           </div>
-                          <input
-                            type="tel"
-                            id="telefono"
-                            className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
-                            placeholder="+41 783091813"
-                          />
+                          <input type="tel" id="telefono" className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="+41 783091813" />
                         </div>
                       </div>
                       <div>
@@ -122,22 +96,14 @@ const Contacto = () => {
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <Calendar className="h-5 w-5 text-gray-400" />
                           </div>
-                          <input
-                            type="text"
-                            id="fecha"
-                            className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
-                            placeholder="Mes / Año"
-                          />
+                          <input type="text" id="fecha" className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="Mes / Año" />
                         </div>
                       </div>
                     </div>
                     
                     <div className="mb-4">
                       <label htmlFor="tour" className="block text-sm font-medium text-gray-700 mb-1">Tour de interés</label>
-                      <select
-                        id="tour"
-                        className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
-                      >
+                      <select id="tour" className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500">
                         <option value="">Selecciona un tour</option>
                         <option value="suiza-esencial">Suiza Esencial</option>
                         <option value="suiza-panoramica">Suiza Panorámica</option>
@@ -150,23 +116,12 @@ const Contacto = () => {
                     
                     <div className="mb-6">
                       <label htmlFor="mensaje" className="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
-                      <textarea
-                        id="mensaje"
-                        rows={4}
-                        required
-                        className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
-                        placeholder="¿En qué podemos ayudarte?"
-                      ></textarea>
+                      <textarea id="mensaje" rows={4} required className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="¿En qué podemos ayudarte?"></textarea>
                     </div>
                     
                     <div className="flex items-start mb-6">
                       <div className="flex items-center h-5">
-                        <input
-                          id="terminos"
-                          type="checkbox"
-                          required
-                          className="focus:ring-red-500 h-4 w-4 text-red-600 border-gray-300 rounded"
-                        />
+                        <input id="terminos" type="checkbox" required className="focus:ring-red-500 h-4 w-4 text-red-600 border-gray-300 rounded" />
                       </div>
                       <div className="ml-3 text-sm">
                         <label htmlFor="terminos" className="text-gray-600">
@@ -234,15 +189,9 @@ const Contacto = () => {
                 </div>
                 
                 <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-                  <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2702.0969400412136!2d8.536984712502773!3d47.37276127125445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47900a08cc0e6e51%3A0xf5c698b65f8c52a7!2sBahnhofstrasse%2C%208001%20Z%C3%BCrich%2C%20Switzerland!5e0!3m2!1sen!2suk!4v1680179339918!5m2!1sen!2suk" 
-                    width="100%" 
-                    height="300" 
-                    style={{ border: 0 }} 
-                    loading="lazy" 
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Ubicación de nuestra oficina central"
-                  ></iframe>
+                  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2702.0969400412136!2d8.536984712502773!3d47.37276127125445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47900a08cc0e6e51%3A0xf5c698b65f8c52a7!2sBahnhofstrasse%2C%208001%20Z%C3%BCrich%2C%20Switzerland!5e0!3m2!1sen!2suk!4v1680179339918!5m2!1sen!2suk" width="100%" height="300" style={{
+                  border: 0
+                }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Ubicación de nuestra oficina central"></iframe>
                 </div>
               </div>
             </div>
@@ -251,8 +200,6 @@ const Contacto = () => {
       </main>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default Contacto;
