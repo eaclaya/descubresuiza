@@ -49,10 +49,31 @@ const Header = () => {
   
   const isHomePage = location.pathname === "/";
 
-  // Simular obtención de elementos del carrito (en producción, esto vendría del estado global o API)
+  // Obtener elementos del carrito del localStorage
   useEffect(() => {
-    // Simulamos tener 2 items en el carrito
-    setCartItemCount(2);
+    const updateCartCount = () => {
+      try {
+        const cartItems = JSON.parse(localStorage.getItem('cart') || '[]');
+        setCartItemCount(cartItems.length);
+      } catch (error) {
+        console.error("Error al leer el carrito:", error);
+        setCartItemCount(0);
+      }
+    };
+    
+    // Actualizar al montar el componente
+    updateCartCount();
+    
+    // Configurar un listener para el evento storage para detectar cambios en el localStorage
+    window.addEventListener('storage', updateCartCount);
+    
+    // Evento personalizado para actualizaciones del carrito desde otros componentes
+    window.addEventListener('cartUpdated', updateCartCount);
+    
+    return () => {
+      window.removeEventListener('storage', updateCartCount);
+      window.removeEventListener('cartUpdated', updateCartCount);
+    };
   }, []);
 
   // Controlar el efecto de scroll para la transparencia del header

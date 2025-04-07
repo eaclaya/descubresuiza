@@ -18,6 +18,10 @@ const ScrollToTop = () => {
     if (pathname === '/zurich' || pathname === '/tour/485042ff-9395-45ba-bae3-8f0926312733') {
       navigate('/tours/zurich', { replace: true });
     }
+    
+    // Actualizar conteo del carrito en el componente Header
+    const event = new Event('cartUpdated');
+    window.dispatchEvent(event);
   }, [pathname, navigate]);
 
   return null;

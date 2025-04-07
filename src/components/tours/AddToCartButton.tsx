@@ -47,10 +47,8 @@ const AddToCartButton = ({ tourId, tourTitle, plan }: AddToCartButtonProps) => {
         duration: 3000,
       });
       
-      // Opcionalmente, navegar al carrito después de un breve retraso
-      setTimeout(() => {
-        navigate('/carrito');
-      }, 500);
+      // Navegar al carrito pero sin el setTimeout que podría causar problemas
+      navigate('/carrito');
     } catch (error) {
       console.error("Error al agregar al carrito:", error);
       toast({
