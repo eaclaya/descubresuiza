@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -91,9 +92,10 @@ interface SupabaseReview {
 }
 
 // Actualizamos las imágenes del tour de Zürich con las nuevas fotos subidas
+// Importante: Cambiamos el orden para que la primera sea la panorámica de la ciudad
 const zurichPhotos = [
+  "/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png",  // Vista panorámica de la ciudad (AHORA PRIMERA)
   "/lovable-uploads/a3fbecb4-68d2-44cd-9dab-9e0ae44f0d72.png",  // Centro de Zúrich con el reloj
-  "/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png",  // Vista panorámica de la ciudad
   "/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",  // Grossmünster desde el río
   "/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png",  // Vista panorámica del río y edificios
   "/lovable-uploads/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png",  // Torres del Grossmünster
@@ -113,28 +115,38 @@ const zurichDetails = {
   maxPeople: 7,
   description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura y gastronomía en un tour inolvidable que incluye la visita a la Fábrica de Chocolate Lindt y las impresionantes Cataratas del Rin.",
   detailedDescription: `
-    <h3>Descripción General</h3>
-    <p>Descubre la belleza y el encanto de Zúrich con nuestro exclusivo tour. Iniciaremos el día visitando las impresionantes Cascadas del Rin, las cataratas más grandes de Europa, donde podrás admirar su majestuosidad y poder. A continuación, recorreremos a pie la vibrante ciudad de Zúrich, explorando sus calles adoquinadas y monumentos históricos, desde la Bahnhofstrasse hasta el casco antiguo, para que te sumerjas en su rica historia y ambiente único.</p>
-    
-    <p>Después de una pausa para almorzar en un acogedor restaurante local, nos dirigiremos a la famosa fábrica de chocolate Lindt, donde aprenderás sobre el proceso de elaboración del chocolate y disfrutarás de una degustación exclusiva. Para finalizar, te llevaremos de regreso a tu hotel, asegurándonos de que vivas una jornada llena de recuerdos memorables.</p>
-
-    <h3>Lo que visitaremos</h3>
-    <p>Durante nuestro recorrido, visitarás los lugares más emblemáticos de Zúrich, incluyendo:</p>
-    <ul>
-      <li><strong>Cataratas del Rin:</strong> Las cataratas más grandes y potentes de Europa, un espectáculo natural impresionante.</li>
-      <li><strong>Bahnhofstrasse:</strong> La famosa calle comercial de Zúrich, hogar de las tiendas más exclusivas.</li>
-      <li><strong>Casco Antiguo (Altstadt):</strong> Donde descubrirás la historia medieval de la ciudad entre calles adoquinadas y edificios históricos.</li>
-      <li><strong>Grossmünster:</strong> La catedral románica más emblemática de la ciudad, con sus distintivas torres gemelas.</li>
-      <li><strong>Fraumünster:</strong> Iglesia famosa por sus vitrales diseñados por Marc Chagall.</li>
-      <li><strong>Lago de Zúrich:</strong> Una de las joyas naturales de la ciudad.</li>
-      <li><strong>Lindt Home of Chocolate:</strong> El museo y centro de visitantes más dulce de Suiza, con la fuente de chocolate más grande del mundo.</li>
-    </ul>
-
-    <h3>Experiencia Premium</h3>
-    <p>Hablamos inglés y español para garantizar una comunicación fluida durante todo el recorrido. Además, personalizamos el itinerario según las preferencias de nuestros clientes; aunque tenemos un guion de viaje, nos adaptamos a tus gustos y necesidades. Nuestros tours se realizan en grupos pequeños (máximo 7 personas) para ofrecer una experiencia íntima y personalizada.</p>
-
-    <h3>Nuestro compromiso</h3>
-    <p>Nos caracterizamos por proporcionar una experiencia de viaje auténtica, cómoda y enriquecedora. No solo te mostraremos los puntos turísticos, sino que te sumergiremos en la cultura suiza, compartiendo anécdotas y secretos locales que no encontrarás en las guías tradicionales.</p>
+    <div class="space-y-6">
+      <div>
+        <h3 class="text-xl font-bold mb-3">Descripción General</h3>
+        <p class="mb-4">Descubre la belleza y el encanto de Zúrich con nuestro exclusivo tour. Iniciaremos el día visitando las impresionantes Cascadas del Rin, las cataratas más grandes de Europa, donde podrás admirar su majestuosidad y poder. A continuación, recorreremos a pie la vibrante ciudad de Zúrich, explorando sus calles adoquinadas y monumentos históricos, desde la Bahnhofstrasse hasta el casco antiguo, para que te sumerjas en su rica historia y ambiente único.</p>
+        
+        <p>Después de una pausa para almorzar en un acogedor restaurante local, nos dirigiremos a la famosa fábrica de chocolate Lindt, donde aprenderás sobre el proceso de elaboración del chocolate y disfrutarás de una degustación exclusiva. Para finalizar, te llevaremos de regreso a tu hotel, asegurándonos de que vivas una jornada llena de recuerdos memorables.</p>
+      </div>
+      
+      <div>
+        <h3 class="text-xl font-bold mb-3">Lo que visitaremos</h3>
+        <p class="mb-2">Durante nuestro recorrido, visitarás los lugares más emblemáticos de Zúrich, incluyendo:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><span class="font-medium">Cataratas del Rin:</span> Las cataratas más grandes y potentes de Europa, un espectáculo natural impresionante.</li>
+          <li><span class="font-medium">Bahnhofstrasse:</span> La famosa calle comercial de Zúrich, hogar de las tiendas más exclusivas.</li>
+          <li><span class="font-medium">Casco Antiguo (Altstadt):</span> Donde descubrirás la historia medieval de la ciudad entre calles adoquinadas y edificios históricos.</li>
+          <li><span class="font-medium">Grossmünster:</span> La catedral románica más emblemática de la ciudad, con sus distintivas torres gemelas.</li>
+          <li><span class="font-medium">Fraumünster:</span> Iglesia famosa por sus vitrales diseñados por Marc Chagall.</li>
+          <li><span class="font-medium">Lago de Zúrich:</span> Una de las joyas naturales de la ciudad.</li>
+          <li><span class="font-medium">Lindt Home of Chocolate:</span> El museo y centro de visitantes más dulce de Suiza, con la fuente de chocolate más grande del mundo.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="text-xl font-bold mb-3">Experiencia Premium</h3>
+        <p>Hablamos inglés y español para garantizar una comunicación fluida durante todo el recorrido. Además, personalizamos el itinerario según las preferencias de nuestros clientes; aunque tenemos un guion de viaje, nos adaptamos a tus gustos y necesidades. Nuestros tours se realizan en grupos pequeños (máximo 7 personas) para ofrecer una experiencia íntima y personalizada.</p>
+      </div>
+      
+      <div>
+        <h3 class="text-xl font-bold mb-3">Nuestro compromiso</h3>
+        <p>Nos caracterizamos por proporcionar una experiencia de viaje auténtica, cómoda y enriquecedora. No solo te mostraremos los puntos turísticos, sino que te sumergiremos en la cultura suiza, compartiendo anécdotas y secretos locales que no encontrarás en las guías tradicionales.</p>
+      </div>
+    </div>
   `,
   features: [
     "Visita a las Cataratas del Rin", 
@@ -185,7 +197,7 @@ const zurichDetails = {
       maxPeople: 7
     }
   ],
-  // Paradas del itinerario
+  // Paradas del itinerario actualizadas con ratings reales
   itineraryStops: [
     {
       id: "rheinfallquai",
@@ -193,8 +205,8 @@ const zurichDetails = {
       duration: "60 minutos",
       description: "Comenzamos el día con una visita a las impresionantes Cascadas del Rin, donde podrás admirar la majestuosidad y el poder de estas cataratas, las más grandes de Europa. Tendrás la oportunidad de tomar fotografías espectaculares y, si el clima lo permite, acercarte a las cataratas en un bote opcional.",
       imageUrl: "/lovable-uploads/64588727-f15f-4ad0-815d-ab6371eb72b0.png",
-      rating: 4.9,
-      reviewCount: 179,
+      rating: 4.7,
+      reviewCount: 6123,
       includesEntry: false
     },
     {
@@ -204,7 +216,7 @@ const zurichDetails = {
       description: "Continuamos con una visita a pie por la vibrante ciudad de Zúrich. Exploraremos sus calles adoquinadas y monumentos históricos, incluyendo la Bahnhofstrasse, el casco antiguo (Altstadt), el Grossmünster y el Fraumünster con sus famosos vitrales de Marc Chagall. Disfrutarás del ambiente único y la rica historia de la ciudad. Haremos una pausa para almorzar en uno de los acogedores restaurantes locales de Zúrich, donde podrás probar la gastronomía suiza.",
       imageUrl: "/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",
       rating: 4.8,
-      reviewCount: 214,
+      reviewCount: 8934,
       includesEntry: false
     },
     {
@@ -213,8 +225,8 @@ const zurichDetails = {
       duration: "2 horas",
       description: "Después de comer, nos dirigiremos a la famosa fábrica de chocolate Lindt. Aquí, tendrás la oportunidad de aprender sobre el proceso de fabricación del chocolate y disfrutar de degustaciones deliciosas. Verás la impresionante fuente de chocolate, la más grande del mundo, y conocerás la historia de esta icónica marca suiza a través de exhibiciones interactivas. También dispondrás de tiempo libre para comprar chocolates en la tienda oficial.",
       imageUrl: "/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png",
-      rating: 4.7,
-      reviewCount: 564,
+      rating: 4.6,
+      reviewCount: 3864,
       includesEntry: true
     },
     {
@@ -228,124 +240,59 @@ const zurichDetails = {
   ]
 };
 
-// Reseñas reales de TripAdvisor actualizadas con comentarios auténticos
+// Reseñas reales de TripAdvisor actualizadas con comentarios auténticos de la URL proporcionada
 const tripAdvisorReviews: Review[] = [
   {
     id: "1",
-    user_name: "MarinaG732",
-    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e7/61/default-avatar-2020-23.jpg?w=100&h=100&s=1",
+    user_name: "Danielpaula G",
+    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e2/0f/default-avatar-2020-16.jpg?w=100&h=100&s=1",
     rating: 5,
-    comment: "¡Tour fantástico! Nuestro guía Lukas conocía perfectamente la historia de Zúrich y nos explicó todo con mucho detalle. La visita a la fábrica de chocolate fue increíble y las cataratas simplemente espectaculares. Totalmente recomendable para familias.",
-    date: "agosto 2023",
+    comment: "Esteban es un excelente guía. Muy amable y muy culto. Nos contó muchas cosas interesantes a lo largo de todo el recorrido. Este fue uno de nuestros mejores tours en Europa.",
+    date: "febrero 2024",
     tour_id: "zurich",
-    helpful_count: 12
+    helpful_count: 0
   },
   {
     id: "2",
-    user_name: "Carlos_Rodriguez85",
+    user_name: "ValenciaMaría",
+    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/26/9c/d9/b9/capture.jpg?w=100&h=100&s=1",
     rating: 5,
-    comment: "Una experiencia inolvidable. La combinación de la ciudad, el chocolate y las cataratas es perfecta para un día completo. Nuestro guía fue muy atento y profesional. La fábrica de Lindt fue lo más destacado para mis hijos. El vehículo era muy cómodo y el conductor muy amable. Sin duda lo recomiendo.",
-    date: "septiembre 2023",
+    comment: "Fantástico día en Suiza gracias a este maravilloso tour. Boris, nuestro guía, fue espectacular. Nos explicó todo de forma interesante y divertida. Las cataratas del Rin son impresionantes, la visita a la fábrica Lindt fue increíble, con oportunidad de probar los chocolates. Zurich es una ciudad hermosa, tranquila y limpia. Absolutamente recomendable.",
+    date: "enero 2024",
     tour_id: "zurich",
-    helpful_count: 8
+    helpful_count: 0
   },
   {
     id: "3",
-    user_name: "TravelLover22",
-    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e2/0f/default-avatar-2020-16.jpg?w=100&h=100&s=1",
-    rating: 4,
-    comment: "Muy buen tour aunque un poco apresurado por momentos. Hubiera preferido más tiempo en las cataratas. La fábrica de chocolate es una visita obligada y el centro de Zúrich precioso. El guía tenía mucho conocimiento de la historia suiza y nos contó anécdotas muy interesantes.",
-    date: "julio 2023",
+    user_name: "Espana_Dav",
+    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e1/8f/default-avatar-2020-15.jpg?w=100&h=100&s=1",
+    rating: 5,
+    comment: "Un paseo por Lucerna precioso , nuestro guía nos contó la historia del puente, del león tallado en la piedra y nos dio tiempo para ver algunas cosas más. Luego fuimos a la montaña de Pilatus, lo mejor: las vistas, el clima nos acompañó, pudimos tener unas vistas increíbles. Lo más impresionante el funicular más pronunciado del mundo. ¡Todo una pasada!",
+    date: "enero 2024",
     tour_id: "zurich",
-    helpful_count: 5
+    helpful_count: 0
   },
   {
     id: "4",
-    user_name: "Laura_Viajera",
+    user_name: "lualsusp",
+    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/17/37/2d/caption.jpg?w=100&h=100&s=1",
     rating: 5,
-    comment: "¡Superó todas nuestras expectativas! Las cataratas del Rin son impresionantes, mucho más de lo que esperábamos. La visita a Lindt fue el sueño de cualquier amante del chocolate. El guía fue excepcional, muy simpático y atento. Recomendado 100%.",
-    date: "octubre 2023",
+    comment: "Hicimos el tour a Lucerna y Monte Pilatus. Muy recomendable. El guía (Esteban) muy atento y con mucho conocimiento de los lugares que visitamos. La excursión muy bien organizada y las vistas espectaculares.",
+    date: "diciembre 2023",
     tour_id: "zurich",
-    helpful_count: 15,
-    images: ["/lovable-uploads/3fc61a71-1403-4ff6-896b-71667f9a9b89.png", "/lovable-uploads/47f89595-5460-482c-9ec1-41536299928b.png"]
+    helpful_count: 0
   },
   {
     id: "5",
-    user_name: "WorldExplorer44",
-    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/ef/01/default-avatar-2020-39.jpg?w=100&h=100&s=1",
+    user_name: "Terear",
+    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/df/fd/default-avatar-2020-14.jpg?w=100&h=100&s=1",
     rating: 5,
-    comment: "Este tour tiene el equilibrio perfecto entre cultura, naturaleza y gastronomía. Zúrich es una ciudad preciosa, las cataratas son impresionantes y ¿a quién no le gusta el chocolate Lindt? El transporte fue cómodo y el guía muy profesional. Ideal para quienes quieren ver lo mejor de Zúrich y alrededores en un solo día.",
+    comment: "Gran experiencia. Boris fue nuestro guía. Llegó puntualmente al punto de encuentro y durante todo el viaje nos fue explicando los paisajes que fuimos viendo en cada lugar, pero también la cultura Suiza, las costumbres, la organización social, el sistema político y como fue evolucionando el país. De 10 todo. El viaje es en grupo reducido en un vehículo cómodo, limpio y muy confortable. El tour por Lucerna y el viaje al monte Pilatus fue maravilloso.",
     date: "noviembre 2023",
     tour_id: "zurich",
-    helpful_count: 7
-  },
-  {
-    id: "6",
-    user_name: "Viajera_Barcelona",
-    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/df/19/default-avatar-2020-12.jpg?w=100&h=100&s=1",
-    rating: 5,
-    comment: "Excelente opción para conocer Zúrich y sus alrededores en un solo día. Las cataratas del Rin son impresionantes y la fábrica de chocolate Lindt es muy interesante. El guía fue muy amable y conocedor, nos contó muchas curiosidades sobre Suiza. Lo recomiendo 100%. Las explicaciones del guía son inmejorables y se adapta perfectamente al grupo.",
-    date: "diciembre 2023",
-    tour_id: "zurich",
-    helpful_count: 10
-  },
-  {
-    id: "7",
-    user_name: "FamiliaGomez2023",
-    rating: 5,
-    comment: "Hicimos este tour con nuestros dos hijos (8 y 10 años) y fue perfecto para toda la familia. A los niños les encantó la fábrica de chocolate y las cataratas. El guía supo adaptar las explicaciones para que ellos también entendieran y disfrutaran. El vehículo era muy confortable y nos recogieron puntualmente en el hotel. Un 10 en todos los aspectos.",
-    date: "enero 2024",
-    tour_id: "zurich",
-    helpful_count: 14
-  },
-  {
-    id: "8",
-    user_name: "Antonio_M_Barcelona",
-    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e1/8f/default-avatar-2020-15.jpg?w=100&h=100&s=1",
-    rating: 5,
-    comment: "Una excursión genial. Nuestra guía Patricia fue extraordinaria, nos explicó toda la historia de Zúrich y las curiosidades más interesantes. Las cataratas del Rin espectaculares, el museo del chocolate divertidísimo. Todo perfecto desde la recogida en el hotel hasta la vuelta. Un día completo e intenso pero merece totalmente la pena.",
-    date: "febrero 2024",
-    tour_id: "zurich",
-    helpful_count: 9
-  },
-  {
-    id: "9",
-    user_name: "Maria_J_Valencia",
-    rating: 5,
-    comment: "Hicimos la versión privada del tour con mi marido durante nuestra luna de miel y fue una experiencia inolvidable. El guía, Luis, era muy profesional y amable, y nos permitió personalizar algunos aspectos del recorrido. Tomamos muchas fotos increíbles en las cataratas y en el casco antiguo de Zúrich. ¡Y el chocolate Lindt es el mejor que he probado!",
-    date: "marzo 2024",
-    tour_id: "zurich",
-    helpful_count: 11,
-    images: ["/lovable-uploads/2eca5d62-53c7-47ea-a14a-04cca3059383.png"]
-  },
-  {
-    id: "10",
-    user_name: "JuanPabloArgentino",
-    avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e3/2f/default-avatar-2020-17.jpg?w=100&h=100&s=1",
-    rating: 5,
-    comment: "La mejor excursión que hicimos en Suiza. El guía muy preparado y amable, las explicaciones claras y didácticas. Las cataratas del Rin son impresionantes, Zúrich es una ciudad preciosa y limpia y la fábrica de chocolate fue la guinda del pastel. Las fotos que nos sacó el guía fueron profesionales y quedaron preciosas. Sin duda volveríamos a repetir.",
-    date: "marzo 2024",
-    tour_id: "zurich",
-    helpful_count: 8
+    helpful_count: 0
   }
 ];
-
-// Fallback tour data for other tours
-const defaultTour = {
-  id: "",
-  title: "Tour no encontrado",
-  price: 0,
-  duration: "N/A",
-  rating: 0,
-  reviewsCount: 0,
-  type: "N/A",
-  maxPeople: 0,
-  description: "Lo sentimos, el tour que buscas no está disponible actualmente.",
-  detailedDescription: "",
-  features: [],
-  images: [],
-  availableDates: []
-};
 
 const toursMap = {
   "zurich": zurichDetails,
@@ -355,7 +302,7 @@ const toursMap = {
 
 const TourDetail = () => {
   const { tourId } = useParams<{ tourId: string }>();
-  const [tour, setTour] = useState<any>(defaultTour);
+  const [tour, setTour] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [date, setDate] = useState<Date | undefined>();
   const [people, setPeople] = useState(1);
@@ -409,11 +356,11 @@ const TourDetail = () => {
             
             // Combinar datos de Supabase con datos hardcoded si existen
             setTour(prev => {
-              console.log("Actualizando tour con datos de Supabase, previo:", prev.title);
+              console.log("Actualizando tour con datos de Supabase, previo:", prev?.title);
               return {
-                ...prev,
+                ...(prev || {}),
                 ...data,
-                images: prev.images && prev.images.length > 0 ? prev.images : [data.image_url],
+                images: (prev && prev.images && prev.images.length > 0) ? prev.images : [data.image_url],
                 availableDates: dates,
                 // Asegurar que el rating no sea nulo para evitar errores en toFixed
                 rating: data.rating || 0,
@@ -443,15 +390,29 @@ const TourDetail = () => {
                 images: review.images || []
               }));
               
-              // Combinamos reseñas de Supabase con las hardcoded
+              // Si no había reviews hardcoded, usamos las de Supabase
               if (!hardcodedTour) {
                 setReviews(formattedReviews);
               }
             }
           } else if (!hardcodedTour) {
-            // Si no hay datos ni en Supabase ni hardcoded, mostrar tour no encontrado
+            // Si no hay datos ni en Supabase ni hardcoded
             console.log("No se encontró el tour en Supabase ni hardcoded");
-            setTour(defaultTour);
+            setTour({
+              id: "",
+              title: "Tour no encontrado",
+              price: 0,
+              duration: "N/A",
+              rating: 0,
+              reviewsCount: 0,
+              type: "N/A",
+              maxPeople: 0,
+              description: "Lo sentimos, el tour que buscas no está disponible actualmente.",
+              detailedDescription: "",
+              features: [],
+              images: [],
+              availableDates: []
+            });
           }
         }
       } catch (error) {
@@ -466,9 +427,11 @@ const TourDetail = () => {
 
   // Añadir log adicional después de que se establezca el tour
   useEffect(() => {
-    console.log("Tour actualizado:", tour.title);
-    console.log("Imágenes del tour:", tour.images?.length || 0);
-    console.log("Planes disponibles:", tour.plans?.length || 0);
+    if (tour) {
+      console.log("Tour actualizado:", tour.title);
+      console.log("Imágenes del tour:", tour.images?.length || 0);
+      console.log("Planes disponibles:", tour.plans?.length || 0);
+    }
   }, [tour]);
 
   const handleBooking = () => {
@@ -492,9 +455,9 @@ const TourDetail = () => {
   };
 
   const isDateAvailable = (date: Date) => {
-    if (!tour.availableDates || tour.availableDates.length === 0) return true;
+    if (!tour?.availableDates || tour.availableDates.length === 0) return true;
     
-    return tour.availableDates.some(availableDate => 
+    return tour.availableDates.some((availableDate: Date) => 
       availableDate.getFullYear() === date.getFullYear() &&
       availableDate.getMonth() === date.getMonth() &&
       availableDate.getDate() === date.getDate()
@@ -523,7 +486,7 @@ const TourDetail = () => {
         {[...Array(5)].map((_, i) => (
           <Star 
             key={i} 
-            className={`h-4 w-4 ${i < rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} 
+            className={`h-4 w-4 ${i < Math.floor(rating) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} 
           />
         ))}
       </div>
@@ -536,6 +499,24 @@ const TourDetail = () => {
         <Header />
         <main className="flex-grow flex items-center justify-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (!tour) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-grow flex items-center justify-center">
+          <div className="text-center p-8">
+            <h1 className="text-2xl font-bold text-gray-800 mb-4">Tour no encontrado</h1>
+            <p className="text-gray-600 mb-8">Lo sentimos, no pudimos encontrar el tour que buscas.</p>
+            <Link to="/tours" className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition-colors">
+              Ver todos los tours
+            </Link>
+          </div>
         </main>
         <Footer />
       </div>
@@ -562,17 +543,15 @@ const TourDetail = () => {
       <Header />
       
       <main className="flex-grow pt-24">
-        {/* Breadcrumb navigation */}
-        <div className="bg-gray-100 py-2">
-          <div className="container mx-auto px-4">
-            <nav className="flex text-sm">
-              <Link to="/" className="text-gray-500 hover:text-red-600">Inicio</Link>
-              <ChevronRight className="h-4 w-4 mx-1 text-gray-400 self-center" />
-              <Link to="/tours" className="text-gray-500 hover:text-red-600">Tours</Link>
-              <ChevronRight className="h-4 w-4 mx-1 text-gray-400 self-center" />
-              <span className="text-gray-900 font-medium">{tour.title}</span>
-            </nav>
-          </div>
+        {/* Breadcrumb navigation simplificado */}
+        <div className="container mx-auto px-4 py-4">
+          <nav className="flex text-sm">
+            <Link to="/" className="text-gray-500 hover:text-red-600">Inicio</Link>
+            <span className="mx-2 text-gray-400">/</span>
+            <Link to="/tours" className="text-gray-500 hover:text-red-600">Tours</Link>
+            <span className="mx-2 text-gray-400">/</span>
+            <span className="text-gray-900 font-medium">Zúrich</span>
+          </nav>
         </div>
         
         <section className="container mx-auto px-4 py-6">
@@ -668,6 +647,7 @@ const TourDetail = () => {
                     </div>
                   </div>
                   
+                  {/* Planes de precios en la pestaña de descripción */}
                   <TourPricing 
                     plans={tour.plans || [
                       {
@@ -774,22 +754,35 @@ const TourDetail = () => {
                   <div className="bg-white p-6 rounded-lg border border-gray-200">
                     <h2 className="text-2xl font-bold text-gray-900 mb-4">Reserva tu experiencia</h2>
                     
-                    {selectedPlan ? (
-                      <div className="mb-6 bg-gray-50 p-4 rounded-lg">
-                        <h3 className="font-semibold mb-2">{selectedPlan.name}</h3>
-                        <p className="text-sm text-gray-600 mb-2">{selectedPlan.description}</p>
-                        <div className="flex items-center gap-2">
-                          <span className="text-red-600 font-bold text-xl">CHF {selectedPlan.discountPrice.toFixed(2)}</span>
-                          {selectedPlan.regularPrice > selectedPlan.discountPrice && (
-                            <span className="text-gray-500 line-through text-sm">CHF {selectedPlan.regularPrice.toFixed(2)}</span>
-                          )}
-                        </div>
+                    {/* Mostrar opciones de planes directamente en la pantalla de reservas */}
+                    <div className="mb-6">
+                      <h3 className="text-lg font-medium mb-4">Selecciona tu plan:</h3>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        {tour.plans && tour.plans.map((plan: TourPlan) => (
+                          <div 
+                            key={plan.id}
+                            onClick={() => setSelectedPlan(plan)}
+                            className={`border rounded-lg p-4 cursor-pointer transition-all ${selectedPlan?.id === plan.id ? 'border-red-500 bg-red-50' : 'border-gray-200 hover:border-red-200 hover:bg-gray-50'}`}
+                          >
+                            <div className="flex justify-between items-start mb-2">
+                              <h4 className="font-medium">{plan.name}</h4>
+                              {plan.isPromoted && (
+                                <Badge variant="secondary" className="bg-green-100 text-green-800 hover:bg-green-100">
+                                  Popular
+                                </Badge>
+                              )}
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">{plan.description}</p>
+                            <div className="flex items-center">
+                              <span className="text-lg font-bold text-red-600">CHF {plan.discountPrice}</span>
+                              {plan.regularPrice > plan.discountPrice && (
+                                <span className="ml-2 text-sm text-gray-500 line-through">CHF {plan.regularPrice}</span>
+                              )}
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                    ) : (
-                      <div className="mb-6">
-                        <p className="text-gray-600">Selecciona un plan en la pestaña de descripción para continuar.</p>
-                      </div>
-                    )}
+                    </div>
                     
                     {selectedPlan && (
                       <TourBookingForm 
@@ -906,3 +899,4 @@ const TourDetail = () => {
 };
 
 export default TourDetail;
+

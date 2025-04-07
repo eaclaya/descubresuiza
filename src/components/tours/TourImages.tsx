@@ -52,10 +52,10 @@ const TourImages: React.FC<TourImagesProps> = ({ images, title }) => {
           <img 
             src={images[selectedIndex]} 
             alt={`${title} - Imagen principal`} 
-            className="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
           />
           <div 
-            className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-opacity cursor-pointer"
+            className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-opacity cursor-pointer"
             onClick={() => handleOpenFullscreen(images[selectedIndex])}
           >
             <Button size="icon" variant="secondary" className="opacity-0 group-hover:opacity-100 transition-opacity">
@@ -65,7 +65,7 @@ const TourImages: React.FC<TourImagesProps> = ({ images, title }) => {
           <Button 
             variant="ghost" 
             size="icon" 
-            className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white/90 rounded-full shadow-md"
+            className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white/90 rounded-full shadow-md opacity-70 hover:opacity-100"
             onClick={handlePrevious}
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-left h-5 w-5"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
@@ -73,7 +73,7 @@ const TourImages: React.FC<TourImagesProps> = ({ images, title }) => {
           <Button 
             variant="ghost" 
             size="icon" 
-            className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white/90 rounded-full shadow-md"
+            className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white/90 rounded-full shadow-md opacity-70 hover:opacity-100"
             onClick={handleNext}
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right h-5 w-5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -85,7 +85,7 @@ const TourImages: React.FC<TourImagesProps> = ({ images, title }) => {
         {images.map((img, index) => (
           <div 
             key={index}
-            className={`relative h-16 w-24 flex-shrink-0 cursor-pointer rounded-md overflow-hidden border-2 transition-all ${selectedIndex === index ? 'border-red-500 scale-105' : 'border-transparent hover:border-red-300'}`}
+            className={`relative h-16 w-24 flex-shrink-0 cursor-pointer rounded-md overflow-hidden border-2 transition-all ${selectedIndex === index ? 'border-red-500 scale-105 shadow-md' : 'border-transparent hover:border-red-300'}`}
             onClick={() => handleSelectThumbnail(img, index)}
           >
             <img 
@@ -98,12 +98,12 @@ const TourImages: React.FC<TourImagesProps> = ({ images, title }) => {
       </div>
 
       <Dialog open={!!selectedImage} onOpenChange={(open) => !open && setSelectedImage(null)}>
-        <DialogContent className="max-w-5xl w-full p-0 bg-transparent border-none">
-          <div className="relative">
+        <DialogContent className="max-w-5xl w-full p-1 bg-transparent border-none">
+          <div className="relative bg-black/90 p-2 rounded-lg">
             <img 
               src={selectedImage || ""} 
               alt={`${title} - Vista ampliada`}
-              className="w-full h-full object-contain"
+              className="w-full h-full object-contain max-h-[80vh]"
             />
             <Button 
               variant="ghost" 

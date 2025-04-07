@@ -46,6 +46,46 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
     }));
   };
 
+  // Renderizar estrellas con valor decimal
+  const renderRating = (rating: number = 0) => {
+    // Si no hay rating, no mostramos estrellas
+    if (!rating) return null;
+    
+    return (
+      <div className="flex items-center">
+        <div className="flex">
+          {[1, 2, 3, 4, 5].map((star) => {
+            const difference = rating - (star - 1);
+            
+            if (difference >= 1) {
+              // Estrella completa
+              return <Star key={star} className="h-3.5 w-3.5 text-amber-400 fill-amber-400" />;
+            } else if (difference > 0 && difference < 1) {
+              // La última estrella es parcial, utilizamos un truco visual
+              return (
+                <div key={star} className="relative">
+                  <Star className="h-3.5 w-3.5 text-gray-300" />
+                  <div className="absolute top-0 left-0 overflow-hidden" style={{ width: `${difference * 100}%` }}>
+                    <Star className="h-3.5 w-3.5 text-amber-400 fill-amber-400" />
+                  </div>
+                </div>
+              );
+            } else {
+              // Estrella vacía
+              return <Star key={star} className="h-3.5 w-3.5 text-gray-300" />;
+            }
+          })}
+        </div>
+        <span className="ml-1 text-gray-700 text-xs font-medium">{rating.toFixed(1)}</span>
+        {!!rating && (
+          <span className="text-gray-500 text-xs ml-1">
+            {rating >= 4.8 ? "Excelente" : rating >= 4.5 ? "Muy bueno" : rating >= 4.0 ? "Bueno" : "Regular"}
+          </span>
+        )}
+      </div>
+    );
+  };
+
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-between">
@@ -94,20 +134,11 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
                           </div>
                           
                           {stop.rating && (
-                            <div className="flex items-center mt-1 text-sm">
-                              <div className="flex">
-                                {[...Array(5)].map((_, i) => (
-                                  <Star 
-                                    key={i} 
-                                    fill={i < Math.floor(stop.rating || 0) ? "#FFB800" : "none"} 
-                                    className={`h-3.5 w-3.5 ${i < Math.floor(stop.rating || 0) ? "text-amber-400" : "text-gray-300"}`} 
-                                  />
-                                ))}
-                              </div>
-                              <span className="ml-1 text-gray-600">{stop.rating}</span>
+                            <div className="flex items-center mt-1">
+                              {renderRating(stop.rating)}
                               {stop.reviewCount && (
-                                <span className="text-gray-500 ml-1">
-                                  ({stop.reviewCount})
+                                <span className="text-gray-500 ml-1 text-xs">
+                                  ({stop.reviewCount.toLocaleString()} reseñas)
                                 </span>
                               )}
                             </div>
