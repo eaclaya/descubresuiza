@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from "react";
 import { ChevronRight, ChevronDown, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,12 +32,11 @@ const HeroSection = () => {
       clearInterval(autoplayTimerRef.current);
     }
     
-    // Establecer intervalo de 3 segundos para el cambio automático
     autoplayTimerRef.current = setInterval(() => {
       if (!isVideoPlaying) {
         setBackgroundIndex((prevIndex) => (prevIndex + 1) % backgrounds.length);
       }
-    }, 3000); // 3 segundos
+    }, 6000);
   };
 
   useEffect(() => {
@@ -62,14 +60,14 @@ const HeroSection = () => {
     setBackgroundIndex((prevIndex) => 
       prevIndex === 0 ? backgrounds.length - 1 : prevIndex - 1
     );
-    startAutoplay(); // Reinicia el temporizador después de la navegación manual
+    startAutoplay();
   };
 
   const handleNextSlide = () => {
     setBackgroundIndex((prevIndex) => 
       (prevIndex + 1) % backgrounds.length
     );
-    startAutoplay(); // Reinicia el temporizador después de la navegación manual
+    startAutoplay();
   };
 
   const handlePlayVideo = () => {
@@ -82,11 +80,10 @@ const HeroSection = () => {
 
   return (
     <section className="relative h-screen w-full overflow-hidden">
-      {/* Background Images */}
       {backgrounds.map((bg, index) => (
         <div
           key={index}
-          className={`absolute inset-0 transition-opacity duration-1000 ${
+          className={`absolute inset-0 transition-opacity duration-2000 ${
             backgroundIndex === index ? "opacity-100" : "opacity-0"
           }`}
         >
@@ -99,7 +96,6 @@ const HeroSection = () => {
         </div>
       ))}
 
-      {/* Content */}
       <div className="relative z-20 h-full flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 text-white">
         <AnimatePresence mode="wait">
           <motion.div
@@ -107,7 +103,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.7 }}
             className="max-w-4xl mx-auto"
           >
             <motion.span
@@ -160,8 +156,7 @@ const HeroSection = () => {
         </AnimatePresence>
       </div>
 
-      {/* Controles de navegación del slider */}
-      <div className="absolute z-20 bottom-20 left-0 right-0 flex justify-center items-center gap-4">
+      <div className="absolute z-20 bottom-24 left-0 right-0 flex justify-center items-center gap-4">
         <button 
           onClick={handlePrevSlide}
           className="p-2 rounded-full bg-white/20 hover:bg-white/40 text-white transition-colors"
@@ -195,7 +190,6 @@ const HeroSection = () => {
         </button>
       </div>
 
-      {/* Video Modal */}
       <AnimatePresence>
         {isVideoPlaying && (
           <motion.div
@@ -230,7 +224,6 @@ const HeroSection = () => {
         )}
       </AnimatePresence>
 
-      {/* Bottom scroll indicator */}
       <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20">
         <motion.div
           animate={{ y: [0, 10, 0] }}
@@ -245,7 +238,7 @@ const HeroSection = () => {
             }}
             className="flex flex-col items-center text-white hover:text-white/80 transition-colors"
           >
-            <span className="text-sm mb-2">Descubre más</span>
+            <span className="text-sm mb-2 font-medium">Descubre más</span>
             <ChevronDown className="h-6 w-6" />
           </a>
         </motion.div>

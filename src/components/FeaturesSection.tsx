@@ -1,6 +1,7 @@
 
 import { Mountain, Camera, Train, Utensils, Snowflake, Building, Users, Map } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const FeaturesSection = () => {
   const features = [
@@ -83,8 +84,8 @@ const FeaturesSection = () => {
         </div>
         
         <div className="mt-16 text-center">
-          <Button className="bg-white text-red-600 border border-red-600 hover:bg-red-50 px-6 py-2">
-            Ver más experiencias
+          <Button asChild className="bg-white text-red-600 border border-red-600 hover:bg-red-50 px-6 py-2">
+            <Link to="/experiencias">Ver más experiencias</Link>
           </Button>
         </div>
         
@@ -120,7 +121,7 @@ const FeaturesSection = () => {
                   </div>
                   <div>
                     <h4 className="font-medium">Grupos reducidos</h4>
-                    <p className="text-sm text-gray-500">Máximo 12 personas para una experiencia personalizada y cómoda.</p>
+                    <p className="text-sm text-gray-500">Máximo 7 personas más el conductor para una experiencia personalizada y cómoda.</p>
                   </div>
                 </div>
                 
@@ -131,8 +132,8 @@ const FeaturesSection = () => {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="font-medium">Alojamientos cuidadosamente seleccionados</h4>
-                    <p className="text-sm text-gray-500">Hoteles con encanto ubicados en las mejores zonas.</p>
+                    <h4 className="font-medium">Vehículos modernos y confortables</h4>
+                    <p className="text-sm text-gray-500">Flota premium de vehículos Mercedes-Benz con todas las comodidades.</p>
                   </div>
                 </div>
                 

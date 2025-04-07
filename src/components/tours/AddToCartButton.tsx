@@ -5,6 +5,7 @@ import { ShoppingCart } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { TourPlan } from './TourPricing';
+import { Link } from 'react-router-dom';
 
 interface AddToCartButtonProps {
   tourId: string;
@@ -47,8 +48,12 @@ const AddToCartButton = ({ tourId, tourTitle, plan }: AddToCartButtonProps) => {
         duration: 3000,
       });
       
-      // Navegar al carrito pero sin el setTimeout que podría causar problemas
-      navigate('/carrito');
+      // Navegar al carrito con un pequeño retraso para que la notificación sea visible
+      setTimeout(() => {
+        // Asegurar que la página se desplaza al inicio al navegar
+        window.scrollTo(0, 0); 
+        navigate('/carrito');
+      }, 800);
     } catch (error) {
       console.error("Error al agregar al carrito:", error);
       toast({
@@ -62,21 +67,31 @@ const AddToCartButton = ({ tourId, tourTitle, plan }: AddToCartButtonProps) => {
   };
   
   return (
-    <Button
-      onClick={handleAddToCart}
-      disabled={loading}
-      className="w-full bg-red-600 hover:bg-red-700 text-white transition-colors duration-300"
-    >
-      {loading ? (
-        <>
-          <span className="animate-spin mr-2">●</span> Agregando...
-        </>
-      ) : (
-        <>
-          <ShoppingCart className="mr-2 h-4 w-4" /> Agregar al carrito
-        </>
-      )}
-    </Button>
+    <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <Button
+        onClick={handleAddToCart}
+        disabled={loading}
+        className="bg-red-600 hover:bg-red-700 text-white transition-colors duration-300"
+      >
+        {loading ? (
+          <>
+            <span className="animate-spin mr-2">●</span> Agregando...
+          </>
+        ) : (
+          <>
+            <ShoppingCart className="mr-2 h-4 w-4" /> Reservar
+          </>
+        )}
+      </Button>
+      
+      <Button 
+        variant="outline" 
+        asChild
+        className="border-red-600 text-red-600 hover:bg-red-50"
+      >
+        <Link to="#itinerario">Ver itinerario</Link>
+      </Button>
+    </div>
   );
 };
 

@@ -101,6 +101,9 @@ const TourPricing: React.FC<TourPricingProps> = ({ plans, tourId, tourTitle }) =
               
               <div className="text-sm space-y-2">
                 <p>{plan.description}</p>
+                <p className="text-xs text-gray-500 mt-3">
+                  <span className="font-semibold">Pago: </span> 20% al reservar, resto el día de la actividad
+                </p>
               </div>
             </CardContent>
             

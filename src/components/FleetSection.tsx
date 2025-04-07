@@ -13,10 +13,38 @@ import { Button } from "@/components/ui/button";
 
 const FleetSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
   
   const vehicleImages = [
     "/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png",
     "/lovable-uploads/47f89595-5460-482c-9ec1-41536299928b.png"
+  ];
+  
+  const testimonials = [
+    {
+      text: "Los vehículos de Descubre Suiza son impecables, cómodos y modernos. Nuestro conductor fue muy profesional y los niños quedaron encantados con el WiFi y el espacio. Sin duda, la mejor forma de recorrer los Alpes.",
+      author: "María López",
+      location: "Tour de los Alpes Suizos",
+      image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80"
+    },
+    {
+      text: "Nuestro tour por Zúrich con Descubre Suiza fue una experiencia increíble. El vehículo era de lujo, con todos los detalles cuidados, y nuestro guía conocía hasta el último rincón de la ciudad. Volveremos seguro para el tour de los Alpes.",
+      author: "Carlos Rodríguez",
+      location: "Tour de Zurich",
+      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80"
+    },
+    {
+      text: "Viajamos en familia y la experiencia fue inmejorable. El conductor nos recogió puntual en el hotel, el vehículo era espacioso y muy confortable, y pudimos visitar lugares que con un tour convencional hubiera sido imposible. Totalmente recomendable.",
+      author: "Ana García",
+      location: "Tour Privado por Lucerna",
+      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80"
+    },
+    {
+      text: "Si buscas conocer Suiza a fondo y con la comodidad de un transporte de primera clase, Descubre Suiza es la mejor opción. Hicimos el tour fotográfico y las imágenes que conseguimos son espectaculares. El guía conocía los mejores puntos para tomar fotos.",
+      author: "Miguel Fernández",
+      location: "Tour Fotográfico",
+      image: "https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80"
+    }
   ];
   
   const nextSlide = () => {
@@ -25,6 +53,14 @@ const FleetSection = () => {
   
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev === 0 ? vehicleImages.length - 1 : prev - 1));
+  };
+
+  const nextTestimonial = () => {
+    setActiveTestimonial((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+  };
+  
+  const prevTestimonial = () => {
+    setActiveTestimonial((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
   };
 
   return (
@@ -142,14 +178,14 @@ const FleetSection = () => {
                 <CheckCircle2 className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-gray-800">Capacidad Adaptable</h4>
-                  <p className="text-sm text-gray-600">Diferentes modelos y configuraciones para grupos de todos los tamaños, desde parejas hasta grupos de hasta 8 personas.</p>
+                  <p className="text-sm text-gray-600">Diferentes modelos y configuraciones para grupos de todos los tamaños, desde parejas hasta grupos de hasta 7 personas.</p>
                 </div>
               </div>
             </div>
             
             <div className="flex flex-col sm:flex-row sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
-              <Button className="bg-red-600 hover:bg-red-700 text-white">
-                <Link to="/flota" className="w-full">Ver Toda Nuestra Flota</Link>
+              <Button asChild className="bg-red-600 hover:bg-red-700 text-white">
+                <Link to="/flota">Ver Toda Nuestra Flota</Link>
               </Button>
               
               <div className="flex items-center">
@@ -160,7 +196,7 @@ const FleetSection = () => {
           </motion.div>
         </div>
         
-        <div className="bg-white rounded-xl shadow-md overflow-hidden">
+        <div className="bg-white rounded-xl shadow-md overflow-hidden relative">
           <div className="p-6 md:p-8">
             <div className="flex items-center mb-4">
               <div className="flex items-center mr-4">
@@ -173,20 +209,67 @@ const FleetSection = () => {
               <span className="text-gray-700 font-medium">5.0/5 en TripAdvisor</span>
             </div>
             
-            <blockquote className="italic text-gray-600 mb-4">
-              "Los vehículos de Descubre Suiza son impecables, cómodos y modernos. Nuestro conductor fue muy profesional y los niños quedaron encantados con el WiFi y el espacio. Sin duda, la mejor forma de recorrer los Alpes."
-            </blockquote>
+            <div className="relative overflow-hidden min-h-[120px]">
+              {testimonials.map((testimonial, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ 
+                    opacity: activeTestimonial === index ? 1 : 0,
+                    x: activeTestimonial === index ? 0 : 20
+                  }}
+                  transition={{ duration: 0.5 }}
+                  className="absolute inset-0"
+                  style={{ display: activeTestimonial === index ? 'block' : 'none' }}
+                >
+                  <blockquote className="italic text-gray-600 mb-4">
+                    "{testimonial.text}"
+                  </blockquote>
+                  
+                  <div className="flex items-center">
+                    <img 
+                      src={testimonial.image} 
+                      alt={testimonial.author} 
+                      className="w-10 h-10 rounded-full object-cover mr-3"
+                    />
+                    <div>
+                      <p className="font-medium text-gray-800">{testimonial.author}</p>
+                      <p className="text-sm text-gray-500">{testimonial.location}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
             
-            <div className="flex items-center">
-              <img 
-                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" 
-                alt="María López" 
-                className="w-10 h-10 rounded-full object-cover mr-3"
-              />
-              <div>
-                <p className="font-medium text-gray-800">María López</p>
-                <p className="text-sm text-gray-500">Tour de los Alpes Suizos</p>
+            <div className="flex justify-between mt-6">
+              <button 
+                onClick={prevTestimonial}
+                className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 transition-all"
+                aria-label="Testimonio anterior"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              
+              <div className="flex gap-1">
+                {testimonials.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setActiveTestimonial(index)}
+                    className={`w-2 h-2 rounded-full transition-all ${
+                      activeTestimonial === index ? "bg-red-600" : "bg-gray-300"
+                    }`}
+                    aria-label={`Ver testimonio ${index + 1}`}
+                  ></button>
+                ))}
               </div>
+              
+              <button 
+                onClick={nextTestimonial}
+                className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 transition-all"
+                aria-label="Siguiente testimonio"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
             </div>
           </div>
         </div>
