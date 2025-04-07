@@ -1,337 +1,694 @@
-import React, { useState } from "react";
-import { useParams } from "react-router-dom";
-// Add correct imports for the types
-import { TourPlan, ItineraryStop, MapStop } from "@/components/tours/types";
+import { useState, useEffect } from "react";
+import { useParams, Link, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { 
-  Breadcrumb, 
-  BreadcrumbItem, 
-  BreadcrumbLink, 
-  BreadcrumbList, 
-  BreadcrumbPage, 
-  BreadcrumbSeparator 
-} from "@/components/ui/breadcrumb";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Wifi,
-  Car,
-  User,
-  Hotel,
-  Coffee,
-  Clock,
-  MapPin,
-  Mountain,
-  Info,
-  Camera,
-  Activity,
-  CheckCircle,
-  XCircle,
-} from "lucide-react";
+import { format } from "date-fns";
+import { es } from "date-fns/locale";
+import { CalendarIcon, Check, ChevronRight, Star, MessageCircle, ThumbsUp, Info, MapPin, Clock, Users, Tag, Wifi, Wind, Car } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import TourImages from "@/components/tours/TourImages";
-import TourItinerary from "@/components/tours/TourItinerary";
-import TourMap from "@/components/tours/TourMap";
-import TourPricing from "@/components/tours/TourPricing";
-import Footer from "@/components/Footer";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { toast } from "@/components/ui/use-toast";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Calendar } from "@/components/ui/calendar";
+import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import TourImages from "@/components/tours/TourImages";
+import TourPricing, { TourPlan } from "@/components/tours/TourPricing";
+import TourItinerary, { ItineraryStop } from "@/components/tours/TourItinerary";
+import AddToCartButton from "@/components/tours/AddToCartButton";
 
-// Mock data - replace with actual data fetching
-const tourImages = [
-  "/lovable-uploads/1adeb2a6-5d6f-4ae2-8f5c-1877cb40268e.png", // Lago Lungern
-  "/lovable-uploads/41b33b7d-51d9-4779-be07-89a7d5a6fe16.png", // Giessbach Falls
-  "/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png", // Grindelwald
-  "/lovable-uploads/b78ed0b9-6570-4415-bd64-8395c90333b9.png", // Lauterbrunnen
-  "/lovable-uploads/3fc61a71-1403-4ff6-896b-71667f9a9b89.png", // Vista de los Alpes
-];
+interface SupabaseTour {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  duration: string;
+  type: string;
+  max_people: number;
+  rating: number;
+  reviews_count: number;
+  image_url: string;
+  features: string[];
+  detailed_description?: string;
+  available_dates?: string[];
+  created_at: string;
+  updated_at: string;
+}
 
-const tourItinerary: ItineraryStop[] = [
-  {
-    title: "Zurich (Inicio)",
-    description: "Tras la recogida de todos los clientes, iniciamos el día en Zurich y nos dirigimos hacia el Lago Lungern. Se realizará una breve parada de 15 minutos en Owi Land, una estación de servicio con impresionantes vistas, ideal para un descanso o para comprar algo rápido.",
-    duration: "2 horas",
-    icon: <MapPin className="h-5 w-5" />,
-  },
-  {
-    title: "Lungern",
-    description: "Comenzamos el tour en el Lago Lungern, conocido por sus aguas turquesas y su entorno natural.",
-    duration: "15 minutos",
-    icon: <MapPin className="h-5 w-5" />,
-  },
-  {
-    title: "Giessbach Falls",
-    description: "Caminata corta hasta las Cataratas de Giessbach para disfrutar de vistas espectaculares al lago y al histórico Hotel Giessbach.",
-    duration: "1 hora • Entrada incluida",
-    icon: <Activity className="h-5 w-5" />,
-    includesEntry: true,
-  },
-  {
-    title: "Grindelwald",
-    description: "Llegada a Grindelwald, donde podrás tomar un teleférico para disfrutar de vistas panorámicas (entrada al teleférico no incluida) o explorar el encantador pueblo, hacer compras y degustar la oferta gastronómica local.",
-    duration: "2 horas",
-    icon: <Mountain className="h-5 w-5" />,
-  },
-  {
-    title: "Lauterbrunnen",
-    description: "Visita al pintoresco pueblo de Lauterbrunnen, famoso por sus 72 cascadas y paisajes alpinos. El tiempo de parada puede variar según la época del año.",
-    duration: "30 minutos",
-    icon: <MapPin className="h-5 w-5" />,
-  },
-  {
-    title: "Zurich (Regreso)",
-    description: "Tras un día lleno de emociones, regresamos a Zurich y devolvemos a los clientes en su alojamiento.",
-    duration: "2 horas",
-    icon: <MapPin className="h-5 w-5" />,
-  }
-];
+interface Review {
+  id: string;
+  user_name: string;
+  avatar_url?: string;
+  rating: number;
+  comment: string;
+  date: string;
+  tour_id: string;
+  helpful_count?: number;
+  images?: string[];
+}
 
-const mapCoordinates = {
-  center: { lat: 46.7865, lng: 8.3093 },
-  stops: [
-    {
-      name: "Zurich",
-      coordinates: { lat: 47.3769, lng: 8.5417 },
-    },
-    {
-      name: "Lago Lungern",
-      coordinates: { lat: 46.7865, lng: 8.1568 },
-    },
-    {
-      name: "Cataratas de Giessbach",
-      coordinates: { lat: 46.7364, lng: 8.0315 },
-    },
-    {
-      name: "Grindelwald",
-      coordinates: { lat: 46.6246, lng: 8.0337 },
-    },
-    {
-      name: "Lauterbrunnen",
-      coordinates: { lat: 46.5937, lng: 7.9082 },
-    }
-  ],
-};
+interface SupabaseReview {
+  id: string;
+  tour_id: string;
+  comment: string;
+  rating: number;
+  created_at: string;
+  updated_at: string;
+  user_id: string;
+  user_name?: string;
+  avatar_url?: string;
+  helpful_count?: number;
+  images?: string[];
+}
 
-const tourPlans: TourPlan[] = [
-  {
-    id: "alpes-group",
-    name: "Tour de los Alpes (Grupo)",
-    regularPrice: 250,
-    discountPrice: 220,
-    description: "Tour en grupo con un máximo de 7 personas. Incluye todas las paradas descritas en el itinerario.",
+const zurichPhotos = ["/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png",
+"/lovable-uploads/a3fbecb4-68d2-44cd-9dab-9e0ae44f0d72.png",
+"/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",
+"/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png",
+"/lovable-uploads/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png",
+"/lovable-uploads/64588727-f15f-4ad0-815d-ab6371eb72b0.png",
+"/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png"];
+
+const zurichDetails = {
+  id: "zurich",
+  title: "Tour de Zúrich, Fábrica de Chocolate Lindt y Cataratas del Rin",
+  price: 170,
+  duration: "1 día completo (8 horas)",
+  rating: 4.9,
+  reviewsCount: 28,
+  type: "grupal",
+  maxPeople: 7,
+  description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura y gastronomía en un tour inolvidable que incluye la visita a la Fábrica de Chocolate Lindt y las impresionantes Cataratas del Rin.",
+  detailedDescription: `
+    <div class="space-y-6">
+      <div>
+        <h3 class="text-xl font-bold mb-3">Descripción General</h3>
+        <p class="mb-4">Descubre la belleza y el encanto de Zúrich con nuestro exclusivo tour. Iniciaremos el día visitando las impresionantes Cascadas del Rin, las cataratas más grandes de Europa, donde podrás admirar su majestuosidad y poder. A continuación, recorreremos a pie la vibrante ciudad de Zúrich, explorando sus calles adoquinadas y monumentos históricos, desde la Bahnhofstrasse hasta el casco antiguo, para que te sumerjas en su rica historia y ambiente único.</p>
+        
+        <p>Después de una pausa para almorzar en un acogedor restaurante local, nos dirigiremos a la famosa fábrica de chocolate Lindt, donde aprenderás sobre el proceso de elaboración del chocolate y disfrutarás de una degustación exclusiva. Para finalizar, te llevaremos de regreso a tu hotel, asegurándonos de que vivas una jornada llena de recuerdos memorables.</p>
+      </div>
+      
+      <div>
+        <h3 class="text-xl font-bold mb-3">Lo que visitaremos</h3>
+        <p class="mb-2">Durante nuestro recorrido, visitarás los lugares más emblemáticos de Zúrich, incluyendo:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><span class="font-medium">Cataratas del Rin:</span> Las cataratas más grandes y potentes de Europa, un espectáculo natural impresionante.</li>
+          <li><span class="font-medium">Bahnhofstrasse:</span> La famosa calle comercial de Zúrich, hogar de las tiendas más exclusivas.</li>
+          <li><span class="font-medium">Casco Antiguo (Altstadt):</span> Donde descubrirás la historia medieval de la ciudad entre calles adoquinadas y edificios históricos.</li>
+          <li><span class="font-medium">Grossmünster:</span> La catedral románica más emblemática de la ciudad, con sus distintivas torres gemelas.</li>
+          <li><span class="font-medium">Fraumünster:</span> Iglesia famosa por sus vitrales diseñados por Marc Chagall.</li>
+          <li><span class="font-medium">Lago de Zúrich:</span> Una de las joyas naturales de la ciudad.</li>
+          <li><span class="font-medium">Lindt Home of Chocolate:</span> El museo y centro de visitantes más dulce de Suiza, con la fuente de chocolate más grande del mundo.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="text-xl font-bold mb-3">Experiencia Premium</h3>
+        <p>Hablamos inglés y español para garantizar una comunicación fluida durante todo el recorrido. Además, personalizamos el itinerario según las preferencias de nuestros clientes; aunque tenemos un guion de viaje, nos adaptamos a tus gustos y necesidades. Nuestros tours se realizan en grupos pequeños (máximo 7 personas) para ofrecer una experiencia íntima y personalizada.</p>
+      </div>
+      
+      <div>
+        <h3 class="text-xl font-bold mb-3">Nuestro compromiso</h3>
+        <p>Nos caracterizamos por proporcionar una experiencia de viaje auténtica, cómoda y enriquecedora. No solo te mostraremos los puntos turísticos, sino que te sumergiremos en la cultura suiza, compartiendo anécdotas y secretos locales que no encontrarás en las guías tradicionales.</p>
+      </div>
+    </div>
+  `,
+  features: ["Visita a las Cataratas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt", "Degustación de chocolate premium", "Guía en español e inglés", "Transporte privado", "Grupos reducidos (máx. 7 personas)", "Conexión WiFi a bordo", "Vehículo con aire acondicionado", "Guía conductor con atención personalizada", "Recogida en el hotel", "Entradas incluidas", "Agua mineral incluida", "Seguro de viaje"],
+  images: zurichPhotos,
+  availableDates: [],
+  plans: [{
+    id: "zurich-group",
+    name: "Tour de Zúrich (Grupo)",
+    regularPrice: 195,
+    discountPrice: 170,
+    description: "Tour en grupo reducido con guía experto, visitas a todos los puntos destacados y entradas incluidas. Máximo 7 personas.",
     type: "grupal",
     maxPeople: 7,
     isPromoted: true
-  },
-  {
-    id: "alpes-private",
-    name: "Tour de los Alpes (Privado)",
-    regularPrice: 1100,
-    discountPrice: 950,
-    description: "Tour privado exclusivo para tu grupo (hasta 6 personas). Incluye todas las paradas descritas en el itinerario.",
+  }, {
+    id: "zurich-private",
+    name: "Tour de Zúrich (Privado)",
+    regularPrice: 850,
+    discountPrice: 750,
+    description: "Tour privado exclusivo para tu grupo con recorrido personalizable y atención completamente dedicada. Ideal para familias o grupos de amigos.",
     type: "privado",
-    maxPeople: 6,
-  },
-  {
-    id: "alpes-photo",
-    name: "Tour de los Alpes (Privado + Sesión Fotográfica)",
-    regularPrice: 1400,
-    discountPrice: 1250,
-    description: "Tour privado exclusivo con sesión fotográfica profesional incluida para inmortalizar tus momentos en los Alpes suizos.",
+    maxPeople: 7
+  }, {
+    id: "zurich-photo",
+    name: "Tour de Zúrich con Sesión Fotográfica",
+    regularPrice: 1200,
+    discountPrice: 1050,
+    description: "Tour privado que incluye sesión fotográfica profesional para capturar tus momentos más especiales en Suiza. 50 fotos editadas incluidas.",
     type: "privado-foto",
-    maxPeople: 6,
-  }
-];
+    maxPeople: 7
+  }],
+  itineraryStops: [{
+    id: "rheinfallquai",
+    title: "Rheinfallquai - Cataratas del Rin",
+    duration: "60 minutos",
+    description: "Comenzamos el día con una visita a las impresionantes Cascadas del Rin, donde podrás admirar la majestuosidad y el poder de estas cataratas, las más grandes de Europa. Tendrás la oportunidad de tomar fotografías espectaculares y, si el clima lo permite, acercarte a las cataratas en un bote opcional.",
+    imageUrl: "/lovable-uploads/64588727-f15f-4ad0-815d-ab6371eb72b0.png",
+    rating: 4.7,
+    reviewCount: 6123,
+    includesEntry: false
+  }, {
+    id: "zurich-city",
+    title: "Zúrich - Tour por la Ciudad",
+    duration: "3 horas",
+    description: "Continuamos con una visita a pie por la vibrante ciudad de Zúrich. Exploraremos sus calles adoquinadas y monumentos históricos, incluyendo la Bahnhofstrasse, el casco antiguo (Altstadt), el Grossmünster y el Fraumünster con sus famosos vitrales de Marc Chagall. Disfrutarás del ambiente único y la rica historia de la ciudad. Haremos una pausa para almorzar en uno de los acogedores restaurantes locales de Zúrich, donde podrás probar la gastronomía suiza.",
+    imageUrl: "/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",
+    rating: 4.8,
+    reviewCount: 8934,
+    includesEntry: false
+  }, {
+    id: "lindt-chocolate",
+    title: "Lindt Home of Chocolate",
+    duration: "2 horas",
+    description: "Después de comer, nos dirigiremos a la famosa fábrica de chocolate Lindt. Aquí, tendrás la oportunidad de aprender sobre el proceso de fabricación del chocolate y disfrutar de degustaciones deliciosas. Verás la impresionante fuente de chocolate, la más grande del mundo, y conocerás la historia de esta icónica marca suiza a través de exhibiciones interactivas. También dispondrás de tiempo libre para comprar chocolates en la tienda oficial.",
+    imageUrl: "/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png",
+    rating: 4.6,
+    reviewCount: 3864,
+    includesEntry: true
+  }, {
+    id: "zurich-return",
+    title: "Regreso a Zúrich",
+    duration: "60 minutos",
+    description: "Para finalizar el día, te llevaremos de regreso a tu hotel en Zúrich, asegurándonos de que hayas disfrutado de una jornada llena de maravillosos recuerdos y experiencias. Durante el trayecto, tu guía estará disponible para resolver cualquier duda o brindarte recomendaciones adicionales para el resto de tu estancia en Suiza.",
+    imageUrl: "/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png",
+    includesEntry: false
+  }]
+};
+
+const tripAdvisorReviews: Review[] = [{
+  id: "1",
+  user_name: "Danielpaula G",
+  avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e2/0f/default-avatar-2020-16.jpg?w=100&h=100&s=1",
+  rating: 5,
+  comment: "Esteban es un excelente guía. Muy amable y muy culto. Nos contó muchas cosas interesantes a lo largo de todo el recorrido. Este fue uno de nuestros mejores tours en Europa.",
+  date: "febrero 2024",
+  tour_id: "zurich",
+  helpful_count: 0
+}, {
+  id: "2",
+  user_name: "ValenciaMaría",
+  avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/26/9c/d9/b9/capture.jpg?w=100&h=100&s=1",
+  rating: 5,
+  comment: "Fantástico día en Suiza gracias a este maravilloso tour. Boris, nuestro guía, fue espectacular. Nos explicó todo de forma interesante y divertida. Las cataratas del Rin son impresionantes, la visita a la fábrica Lindt fue increíble, con oportunidad de probar los chocolates. Zurich es una ciudad hermosa, tranquila y limpia. Absolutamente recomendable.",
+  date: "enero 2024",
+  tour_id: "zurich",
+  helpful_count: 0
+}, {
+  id: "3",
+  user_name: "Espana_Dav",
+  avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e1/8f/default-avatar-2020-15.jpg?w=100&h=100&s=1",
+  rating: 5,
+  comment: "Un paseo por Lucerna precioso , nuestro guía nos contó la historia del puente, del león tallado en la piedra y nos dio tiempo para ver algunas cosas más. Luego fuimos a la montaña de Pilatus, lo mejor: las vistas, el clima nos acompañó, pudimos tener unas vistas increíbles. Lo más impresionante el funicular más pronunciado del mundo. ¡Todo una pasada!",
+  date: "enero 2024",
+  tour_id: "zurich",
+  helpful_count: 0
+}, {
+  id: "4",
+  user_name: "lualsusp",
+  avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/17/37/2d/caption.jpg?w=100&h=100&s=1",
+  rating: 5,
+  comment: "Hicimos el tour a Lucerna y Monte Pilatus. Muy recomendable. El guía (Esteban) muy atento y con mucho conocimiento de los lugares que visitamos. La excursión muy bien organizada y las vistas espectaculares.",
+  date: "diciembre 2023",
+  tour_id: "zurich",
+  helpful_count: 0
+}, {
+  id: "5",
+  user_name: "Terear",
+  avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/df/fd/default-avatar-2020-14.jpg?w=100&h=100&s=1",
+  rating: 5,
+  comment: "Gran experiencia. Boris fue nuestro guía. Llegó puntualmente al punto de encuentro y durante todo el viaje nos fue explicando los paisajes que fuimos viendo en cada lugar, pero también la cultura Suiza, las costumbres, la organización social, el sistema político y como fue evolucionando el país. De 10 todo. El viaje es en grupo reducido en un vehículo cómodo, limpio y muy confortable. El tour por Lucerna y el viaje al monte Pilatus fue maravilloso.",
+  date: "noviembre 2023",
+  tour_id: "zurich",
+  helpful_count: 0
+}];
+
+const toursMap = {
+  "zurich": zurichDetails,
+  "485042ff-9395-45ba-bae3-8f0926312733": zurichDetails
+};
 
 const TourDetail = () => {
-  const { tourId } = useParams();
+  const { tourId } = useParams<{ tourId: string }>();
+  const location = useLocation();
+  const [tour, setTour] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [date, setDate] = useState<Date | undefined>();
+  const [people, setPeople] = useState(1);
+  const [availableDates, setAvailableDates] = useState<Date[]>([]);
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("descripcion");
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [selectedPlan, setSelectedPlan] = useState<TourPlan | null>(null);
 
-  // Replace this with actual data fetching based on tourId
-  const tourTitle = "Tour de los Alpes Suizos"; // Example title
+  console.log("TourDetail renderizado con tourId:", tourId);
+  console.log("Current path:", location.pathname);
+
+  useEffect(() => {
+    const fetchTourData = async () => {
+      setLoading(true);
+      console.log("Iniciando fetchTourData, buscando tour con ID:", tourId);
+      
+      if (location.pathname === '/tours/zurich') {
+        console.log("Usando datos hardcodeados para Tour de Zürich");
+        setTour(zurichDetails);
+        setReviews(tripAdvisorReviews.filter(review => review.tour_id === "zurich"));
+        setLoading(false);
+        return;
+      }
+
+      const hardcodedTour = tourId ? toursMap[tourId as keyof typeof toursMap] : undefined;
+      console.log("¿Encontró tour hardcoded?:", !!hardcodedTour);
+      if (hardcodedTour) {
+        console.log("Usando tour hardcoded:", hardcodedTour.title);
+        setTour(hardcodedTour);
+        setReviews(tripAdvisorReviews.filter(review => review.tour_id === "zurich"));
+      }
+      
+      try {
+        if (tourId) {
+          console.log("Consultando Supabase para tour:", tourId);
+          const { data, error } = await supabase.from('tours').select('*').eq('id', tourId).maybeSingle();
+          
+          if (error) {
+            console.error("Error fetchando tour desde Supabase:", error);
+          } else if (data) {
+            console.log("Datos recibidos de Supabase:", data);
+
+            const dates = data.available_dates ? data.available_dates.map((dateStr: string) => new Date(dateStr)) : [];
+            setAvailableDates(dates);
+
+            setTour(prev => {
+              console.log("Actualizando tour con datos de Supabase, previo:", prev?.title);
+              return {
+                ...(prev || {}),
+                ...data,
+                images: prev && prev.images && prev.images.length > 0 ? prev.images : [data.image_url],
+                availableDates: dates,
+                rating: data.rating || 0,
+                reviewsCount: data.reviews_count || 0
+              };
+            });
+
+            const { data: reviewsData, error: reviewsError } = await supabase.from('reviews').select('*').eq('tour_id', tourId);
+            if (reviewsError) {
+              console.error("Error fetchando reviews:", reviewsError);
+            } else if (reviewsData && reviewsData.length > 0) {
+              console.log("Reviews de Supabase:", reviewsData.length);
+              const formattedReviews = reviewsData.map((review: SupabaseReview) => ({
+                id: review.id,
+                user_name: review.user_name || "Usuario anónimo",
+                avatar_url: review.avatar_url,
+                rating: review.rating,
+                comment: review.comment,
+                date: new Date(review.created_at).toLocaleDateString('es-ES', {
+                  month: 'long',
+                  year: 'numeric'
+                }),
+                tour_id: review.tour_id,
+                helpful_count: review.helpful_count || 0,
+                images: review.images || []
+              }));
+
+              if (!hardcodedTour) {
+                setReviews(formattedReviews);
+              }
+            }
+          } else if (!hardcodedTour) {
+            console.log("No se encontró el tour en Supabase ni hardcoded");
+            setTour({
+              id: "",
+              title: "Tour no encontrado",
+              price: 0,
+              duration: "N/A",
+              rating: 0,
+              reviewsCount: 0,
+              type: "N/A",
+              maxPeople: 0,
+              description: "Lo sentimos, el tour que buscas no está disponible actualmente.",
+              detailedDescription: "",
+              features: [],
+              images: [],
+              availableDates: []
+            });
+          }
+        }
+      } catch (error) {
+        console.error("Error en la carga de datos:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchTourData();
+  }, [tourId, location.pathname]);
+
+  useEffect(() => {
+    if (tour) {
+      console.log("Tour actualizado:", tour.title);
+      console.log("Imágenes del tour:", tour.images?.length || 0);
+      console.log("Planes disponibles:", tour.plans?.length || 0);
+    }
+  }, [tour]);
+
+  const handleVoteHelpful = (reviewId: string) => {
+    setReviews(prevReviews => prevReviews.map(review => review.id === reviewId ? {
+      ...review,
+      helpful_count: (review.helpful_count || 0) + 1
+    } : review));
+    toast({
+      title: "¡Gracias por tu voto!",
+      description: "Has marcado esta reseña como útil",
+      duration: 3000
+    });
+  };
+
+  const renderStarRating = (rating: number) => {
+    return <div className="flex items-center">
+        {[...Array(5)].map((_, i) => <Star key={i} className={`h-4 w-4 ${i < Math.floor(rating) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} />)}
+      </div>;
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-grow flex items-center justify-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (!tour) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-grow flex items-center justify-center">
+          <div className="text-center p-8">
+            <h1 className="text-2xl font-bold text-gray-800 mb-4">Tour no encontrado</h1>
+            <p className="text-gray-600 mb-8">Lo sentimos, no pudimos encontrar el tour que buscas.</p>
+            <Link to="/tours" className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition-colors">
+              Ver todos los tours
+            </Link>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  const displayRating = tour.rating || 0;
+  const displayReviewsCount = tour.reviewsCount || 0;
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>{tourTitle} | Descubre Suiza</title>
-        <meta name="description" content={`Descubre los majestuosos Alpes Suizos con nuestro tour guiado. Visita el Lago Lungern, las Cataratas de Giessbach, Grindelwald y Lauterbrunnen en un día inolvidable.`} />
+        <title>{tour.title} | Descubre Suiza</title>
+        <meta name="description" content={tour.description} />
+        <meta name="keywords" content="tour Zúrich, cascadas del Rin, chocolate Lindt, Suiza, tour privado, guía español, tour grupal" />
+        <meta property="og:title" content={`${tour.title} | Descubre Suiza`} />
+        <meta property="og:description" content={tour.description} />
+        <meta property="og:image" content={tour.images?.[0] || ""} />
+        <meta property="og:type" content="website" />
+        <link rel="canonical" href={`https://descubresuiza.com/tour/${tourId}`} />
       </Helmet>
-
+      
       <Header />
-
-      <main className="container mx-auto px-4 py-8">
-        {/* Breadcrumbs */}
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink to="/">Inicio</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink to="/tours">Tours</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{tourTitle}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2">
-            <h1 className="text-3xl md:text-4xl font-bold mb-4">{tourTitle}</h1>
-            
-            {/* Galería de imágenes */}
-            <TourImages images={tourImages} title={tourTitle} />
-            
-            {/* Contenido con pestañas */}
-            <div className="mt-8">
-              <Tabs defaultValue="descripcion" value={activeTab} onValueChange={setActiveTab}>
-                <TabsList className="grid w-full grid-cols-3">
+      
+      <main className="flex-grow pt-16">
+        <div className="container mx-auto px-4 py-1">
+          <nav className="flex text-sm">
+            <Link to="/" className="text-gray-500 hover:text-red-600">Inicio</Link>
+            <span className="mx-2 text-gray-400">/</span>
+            <Link to="/tours" className="text-gray-500 hover:text-red-600">Tours</Link>
+            <span className="mx-2 text-gray-400">/</span>
+            <span className="text-gray-900 font-medium">Zúrich</span>
+          </nav>
+        </div>
+        
+        <section className="container mx-auto px-4 py-4">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
+              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{tour.title}</h1>
+              
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                {renderStarRating(displayRating)}
+                <span className="font-medium">{displayRating.toFixed(1)}</span>
+                <span className="text-gray-500">({displayReviewsCount} opiniones)</span>
+              </div>
+              
+              <div className="flex flex-wrap items-center gap-4 mb-6">
+                <Badge variant="outline" className="flex items-center gap-1 py-1 font-normal">
+                  <MapPin className="h-3.5 w-3.5" /> Zúrich, Suiza
+                </Badge>
+                <Badge variant="outline" className="flex items-center gap-1 py-1 font-normal">
+                  <Clock className="h-3.5 w-3.5" /> {tour.duration}
+                </Badge>
+                <Badge variant="outline" className="flex items-center gap-1 py-1 font-normal">
+                  <Users className="h-3.5 w-3.5" /> Máx. {tour.maxPeople} personas
+                </Badge>
+                <Badge variant="outline" className="flex items-center gap-1 py-1 font-normal">
+                  <Tag className="h-3.5 w-3.5" /> Tour {tour.type}
+                </Badge>
+              </div>
+              
+              <div className="mb-8">
+                <TourImages images={tour.images || []} title={tour.title} />
+              </div>
+              
+              <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-8">
+                <TabsList className="grid grid-cols-3 mb-4">
                   <TabsTrigger value="descripcion">Descripción</TabsTrigger>
                   <TabsTrigger value="itinerario">Itinerario</TabsTrigger>
-                  <TabsTrigger value="mapa">Mapa</TabsTrigger>
+                  <TabsTrigger value="opiniones">Opiniones ({reviews.length})</TabsTrigger>
                 </TabsList>
                 
-                <TabsContent value="descripcion" className="mt-6">
+                <TabsContent value="descripcion" className="mt-0">
                   <div className="prose max-w-none">
-                    <h2 className="text-2xl font-bold mb-4">Descripción General</h2>
-                    <p className="mb-4">
-                      Te acompañamos a hacer realidad tu sueño de explorar los Alpes suizos. Durante el tour, tendrás la oportunidad de descubrir algunos de los destinos más espectaculares de la región. Visitaremos el Lago Lungern, famoso por sus aguas turquesas y cristalinas, rodeado de frondosos bosques y majestuosas montañas, ideal para tomar fotografías y disfrutar de la naturaleza.
-                    </p>
-                    <p className="mb-4">
-                      Luego, realizaremos una breve caminata hasta las Cataratas de Giessbach, donde podrás admirar las impresionantes vistas al lago y al encantador Hotel Giessbach. Continuaremos hacia Grindelwald, un pintoresco pueblo alpino situado en la región de Jungfrau, conocido por su paisaje montañoso y su proximidad a la cara norte del Eiger, donde podrás disfrutar de vistas panorámicas en teleférico, hacer compras o relajarte en un entorno único.
-                    </p>
-                    <p className="mb-6">
-                      Finalmente, llegaremos a Lauterbrunnen, un valle espectacular con 72 cascadas, acantilados y praderas exuberantes, ideal para un paseo relajante y para apreciar la belleza natural del lugar. Estos destinos han sido cuidadosamente seleccionados para ofrecerte lo mejor de Suiza, y, si lo deseas, podemos personalizar el itinerario añadiendo o eliminando paradas según tus intereses.
-                    </p>
-                    <p>
-                      Nuestros tours se realizan en vehículos tipo Van con capacidad para un máximo de 7 personas, lo que nos permite acceder a lugares inalcanzables en autobús. Además, hablamos inglés, español y alemán, asegurando una comunicación fluida durante todo el recorrido. Mantenemos una comunicación constante desde el momento de tu reserva para resolver cualquier inquietud y ajustar el itinerario a tus necesidades.
-                    </p>
+                    <p className="text-gray-700 mb-4 text-lg">{tour.description}</p>
                     
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                      <div className="bg-gray-50 p-4 rounded-lg border border-gray-100">
-                        <h3 className="text-lg font-bold mb-3 flex items-center">
-                          <CheckCircle className="w-5 h-5 text-green-600 mr-2" />
-                          Servicios Incluidos
-                        </h3>
-                        <ul className="space-y-2">
-                          <li className="flex items-start">
-                            <Wifi className="w-4 h-4 text-gray-600 mr-2 mt-1" />
-                            <span>Conexión Wi-Fi a bordo.</span>
-                          </li>
-                          <li className="flex items-start">
-                            <Car className="w-4 h-4 text-gray-600 mr-2 mt-1" />
-                            <span>Vehículo con aire acondicionado.</span>
-                          </li>
-                          <li className="flex items-start">
-                            <User className="w-4 h-4 text-gray-600 mr-2 mt-1" />
-                            <span>Guía conductor y atención personalizada.</span>
-                          </li>
-                          <li className="flex items-start">
-                            <Hotel className="w-4 h-4 text-gray-600 mr-2 mt-1" />
-                            <span>Recogida en el hotel.</span>
-                          </li>
-                          <li className="flex items-start">
-                            <Info className="w-4 h-4 text-gray-600 mr-2 mt-1" />
-                            <span>Entrada a Giessbach Falls.</span>
-                          </li>
-                        </ul>
+                    <div className="my-6">
+                      <div dangerouslySetInnerHTML={{
+                      __html: tour.detailedDescription
+                    }} />
+                    </div>
+                    
+                    <h2 className="text-2xl font-bold text-gray-900 mb-4">Lo que incluye este tour</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                      {tour.features && tour.features.map((feature: string, index: number) => <div key={index} className="flex items-start">
+                          <Check className="h-5 w-5 text-red-600 mr-2 mt-0.5" />
+                          <span>{feature}</span>
+                        </div>)}
+                    </div>
+
+                    <div className="bg-gray-50 p-5 rounded-lg border border-gray-200 mt-8">
+                      <h3 className="text-lg font-semibold mb-4">Servicios incluidos:</h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="flex items-center gap-2">
+                          <Wifi className="h-5 w-5 text-red-600" />
+                          <span>Conexión Wi-Fi a bordo</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Wind className="h-5 w-5 text-red-600" />
+                          <span>Vehículo con aire acondicionado</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Users className="h-5 w-5 text-red-600" />
+                          <span>Guía conductor y atención personalizada</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Car className="h-5 w-5 text-red-600" />
+                          <span>Recogida en el hotel</span>
+                        </div>
                       </div>
-                      
-                      <div className="bg-gray-50 p-4 rounded-lg border border-gray-100">
-                        <h3 className="text-lg font-bold mb-3 flex items-center">
-                          <XCircle className="w-5 h-5 text-red-600 mr-2" />
-                          Servicios No Incluidos
-                        </h3>
-                        <ul className="space-y-2">
-                          <li className="flex items-start">
-                            <Coffee className="w-4 h-4 text-gray-600 mr-2 mt-1" />
-                            <span>Almuerzo y cena.</span>
-                          </li>
-                          <li className="flex items-start">
-                            <Info className="w-4 h-4 text-gray-600 mr-2 mt-1" />
-                            <span>Propinas.</span>
-                          </li>
-                          <li className="flex items-start">
-                            <Mountain className="w-4 h-4 text-gray-600 mr-2 mt-1" />
-                            <span>Teleféricos en Grindelwald (entrada no incluida).</span>
-                          </li>
-                        </ul>
+
+                      <Separator className="my-4" />
+
+                      <h3 className="text-lg font-semibold mb-4">No incluido:</h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="flex items-center gap-2">
+                          <Info className="h-5 w-5 text-gray-400" />
+                          <span>Almuerzo</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Info className="h-5 w-5 text-gray-400" />
+                          <span>Propina</span>
+                        </div>
                       </div>
                     </div>
                   </div>
+                  
+                  <TourPricing 
+                    plans={tour.plans || [{
+                      id: "zurich-group",
+                      name: "Tour de Zúrich (Grupo)",
+                      regularPrice: 195,
+                      discountPrice: 170,
+                      description: "Tour en grupo reducido con guía experto, visitas a todos los puntos destacados y entradas incluidas.",
+                      type: "grupal",
+                      maxPeople: 7,
+                      isPromoted: true
+                    }]} 
+                    tourId={tour.id} 
+                    tourTitle={tour.title}
+                  />
                 </TabsContent>
                 
-                <TabsContent value="itinerario" className="mt-6">
-                  <h2 className="text-2xl font-bold mb-4">Itinerario del Tour</h2>
-                  <p className="text-gray-600 mb-6">
-                    A continuación, encontrarás el programa detallado de nuestro Tour de los Alpes Suizos.
-                    <span className="block text-sm text-gray-500 mt-1">*Los horarios pueden variar según las condiciones climáticas o eventos especiales.</span>
-                  </p>
-                  
-                  <TourItinerary items={tourItinerary} />
+                <TabsContent value="itinerario" className="mt-0">
+                  {tour.itineraryStops ? <TourItinerary stops={tour.itineraryStops} /> : <div className="text-center py-8">
+                      <Info className="h-12 w-12 mx-auto text-gray-300 mb-2" />
+                      <p className="text-gray-500">No hay información detallada del itinerario disponible.</p>
+                    </div>}
                 </TabsContent>
                 
-                <TabsContent value="mapa" className="mt-6">
-                  <h2 className="text-2xl font-bold mb-4">Recorrido del Tour</h2>
-                  <p className="text-gray-600 mb-6">
-                    Este mapa muestra los principales puntos de interés que visitaremos durante nuestro Tour de los Alpes Suizos.
-                  </p>
-                  
-                  <div className="h-[500px] rounded-lg overflow-hidden">
-                    <TourMap center={mapCoordinates.center} stops={mapCoordinates.stops} />
+                <TabsContent value="opiniones" className="mt-0">
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="flex items-center">
+                          <div className="text-3xl font-bold mr-2">{displayRating.toFixed(1)}</div>
+                          {renderStarRating(displayRating)}
+                        </div>
+                        <p className="text-sm text-gray-500">{displayReviewsCount} opiniones</p>
+                      </div>
+                      
+                      <Button variant="outline" className="hover:bg-red-50 text-red-600 border-red-200">
+                        <MessageCircle className="mr-2 h-4 w-4" />
+                        Escribir opinión
+                      </Button>
+                    </div>
+                    
+                    <Separator className="my-6" />
+                    
+                    {reviews.map(review => <div key={review.id} className="pb-6 border-b border-gray-200 last:border-b-0">
+                        <div className="flex items-start gap-4">
+                          <div className="flex-shrink-0">
+                            {review.avatar_url ? <img src={review.avatar_url} alt={review.user_name} className="w-10 h-10 rounded-full object-cover" /> : <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500">
+                                {review.user_name.charAt(0).toUpperCase()}
+                              </div>}
+                          </div>
+                          <div className="flex-grow">
+                            <h4 className="font-medium">{review.user_name}</h4>
+                            <div className="flex items-center gap-2 mt-1">
+                              {renderStarRating(review.rating)}
+                              <span className="text-sm text-gray-500">{review.date}</span>
+                            </div>
+                            <p className="mt-2">{review.comment}</p>
+                            
+                            {review.images && review.images.length > 0 && <div className="flex gap-2 mt-3">
+                                {review.images.map((image, i) => <img key={i} src={image} alt={`Imagen compartida por ${review.user_name}`} className="w-16 h-16 object-cover rounded-md cursor-pointer" />)}
+                              </div>}
+                            
+                            <div className="mt-3 flex items-center">
+                              <Button variant="ghost" size="sm" className="text-gray-500 hover:text-red-600 flex items-center text-xs" onClick={() => handleVoteHelpful(review.id)}>
+                                <ThumbsUp className="h-3.5 w-3.5 mr-1" />
+                                Útil ({review.helpful_count || 0})
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>)}
                   </div>
                 </TabsContent>
               </Tabs>
             </div>
-          </div>
-          
-          <div>
-            {/* Planes y precios */}
-            <TourPricing 
-              plans={tourPlans} 
-              tourId="tour-alpes-suizos" 
-              tourTitle={tourTitle} 
-            />
             
-            <div className="mt-8 p-4 bg-gray-50 rounded-lg border border-gray-100">
-              <h3 className="font-bold text-lg mb-2">¿Preguntas sobre este tour?</h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Contáctanos para resolver cualquier duda o solicitar información adicional.
-              </p>
-              <Button className="w-full" asChild>
-                Contactar
-              </Button>
-            </div>
-            
-            <div className="mt-8 p-4 bg-red-50 rounded-lg border border-red-100">
-              <div className="flex items-start space-x-4">
-                <Clock className="text-red-600 h-8 w-8 flex-shrink-0" />
-                <div>
-                  <h3 className="font-bold text-lg mb-2">Duración aproximada</h3>
-                  <p className="text-sm text-gray-700">
-                    Este tour tiene una duración aproximada de 8 horas, incluyendo todos los traslados y paradas.
-                  </p>
-                </div>
+            <div className="lg:col-span-1">
+              <div className="sticky top-24">
+                <Card>
+                  <CardContent className="pt-6">
+                    <h2 className="text-xl font-bold mb-4">Reserva este tour</h2>
+                    
+                    <div className="space-y-4 mb-6">
+                      {selectedPlan ? (
+                        <div className="bg-gray-50 p-4 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <div>
+                              <h3 className="font-medium">{selectedPlan.name}</h3>
+                              <p className="text-sm text-gray-500">CHF {selectedPlan.discountPrice.toFixed(2)} por persona</p>
+                            </div>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => setSelectedPlan(null)}
+                              className="text-xs"
+                            >
+                              Cambiar
+                            </Button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div>
+                          <p className="text-gray-500 text-sm mb-2">Escoge un plan para tu tour:</p>
+                          <div className="space-y-2">
+                            {tour.plans?.map((plan) => (
+                              <div 
+                                key={plan.id} 
+                                className="border border-gray-200 hover:border-red-300 p-3 rounded-md cursor-pointer transition-all"
+                                onClick={() => setSelectedPlan(plan)}
+                              >
+                                <div className="font-medium">{plan.name}</div>
+                                <div className="flex justify-between items-center">
+                                  <div className="text-sm text-gray-500">Hasta {plan.maxPeople} personas</div>
+                                  <div className="font-semibold text-red-600">CHF {plan.discountPrice}</div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                  
+                  <CardFooter className="flex-col gap-4">
+                    {selectedPlan && (
+                      <>
+                        <div className="flex justify-between items-center w-full">
+                          <span className="text-gray-500">Total</span>
+                          <div className="text-right">
+                            <div className="text-2xl font-bold">CHF {selectedPlan.discountPrice.toFixed(2)}</div>
+                            <div className="text-sm text-gray-500">por persona</div>
+                          </div>
+                        </div>
+                        
+                        <AddToCartButton 
+                          tourId={tour.id}
+                          tourTitle={tour.title}
+                          plan={selectedPlan}
+                        />
+                      </>
+                    )}
+                    
+                    {!selectedPlan && (
+                      <Button 
+                        className="w-full" 
+                        onClick={() => setActiveTab("descripcion")}
+                        disabled
+                      >
+                        Selecciona un plan
+                      </Button>
+                    )}
+                  </CardFooter>
+                </Card>
               </div>
             </div>
-            
-            <div className="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-100">
-              <div className="flex items-start space-x-4">
-                <Camera className="text-blue-600 h-8 w-8 flex-shrink-0" />
-                <div>
-                  <h3 className="font-bold text-lg mb-2">Consejos para fotografía</h3>
-                  <p className="text-sm text-gray-700">
-                    Los Alpes suizos ofrecen paisajes espectaculares. Te recomendamos traer tu cámara con batería cargada y espacio suficiente para capturar estos momentos únicos.
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
-        </div>
+        </section>
       </main>
-
+      
       <Footer />
-    </>
+    </div>
   );
 };
 

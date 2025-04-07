@@ -20,9 +20,23 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { ItineraryStop, TourItineraryProps } from "./types";
 
-const TourItinerary: React.FC<TourItineraryProps> = ({ items }) => {
+export interface ItineraryStop {
+  id: string;
+  title: string;
+  duration: string;
+  description: string;
+  imageUrl?: string;
+  rating?: number;
+  reviewCount?: number;
+  includesEntry?: boolean;
+}
+
+interface TourItineraryProps {
+  stops: ItineraryStop[];
+}
+
+const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
   const [expandedStops, setExpandedStops] = React.useState<{[key: string]: boolean}>({});
 
   const toggleStop = (stopId: string) => {
@@ -85,8 +99,8 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ items }) => {
         {/* Línea vertical del itinerario */}
         <div className="absolute left-3 top-4 bottom-4 w-0.5 bg-gray-200"></div>
         
-        {items.map((stop, index) => (
-          <div key={index} className="relative mb-8 last:mb-0">
+        {stops.map((stop, index) => (
+          <div key={stop.id} className="relative mb-8 last:mb-0">
             <div className="flex">
               {/* Círculo numerado */}
               <div className="z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red-600 text-white font-medium text-sm">
@@ -139,8 +153,8 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ items }) => {
                       </div>
                       
                       <Collapsible
-                        open={expandedStops[`stop-${index}`]}
-                        onOpenChange={() => toggleStop(`stop-${index}`)}
+                        open={expandedStops[stop.id]}
+                        onOpenChange={() => toggleStop(stop.id)}
                         className="mt-3"
                       >
                         <CollapsibleContent className="text-gray-700 text-sm mt-2">
@@ -153,7 +167,7 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ items }) => {
                             size="sm" 
                             className="w-full mt-2 text-red-600 hover:text-red-700 hover:bg-red-50 p-1 h-auto flex items-center justify-center"
                           >
-                            {expandedStops[`stop-${index}`] ? (
+                            {expandedStops[stop.id] ? (
                               <>
                                 <ChevronUp className="h-4 w-4 mr-1" />
                                 <span>Ver menos</span>
