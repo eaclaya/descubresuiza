@@ -6,38 +6,57 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { CalendarDays, Map, ClipboardList, Settings, Edit, ImagePlus, FileText } from "lucide-react";
+import { CalendarDays, Map, ClipboardList, Settings, Edit, ImagePlus, FileText, LogOut } from "lucide-react";
 import { useAuth } from "@/components/AuthContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 const Dashboard = () => {
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, signOut, loading } = useAuth();
   const [activeTab, setActiveTab] = useState("reservas");
   const [userName, setUserName] = useState<string>("");
   const [avatarUrl, setAvatarUrl] = useState<string>("");
   
   useEffect(() => {
-    // Get user metadata from the user object
+    // Obtener metadatos del usuario del objeto user
     if (user) {
-      // Extract user metadata
+      console.log("Datos del usuario:", user);
+      // Extraer metadatos del usuario
       const metadata = user.user_metadata || {};
       const firstName = metadata.first_name || "";
       const lastName = metadata.last_name || "";
       const fullName = firstName && lastName ? `${firstName} ${lastName}` : "";
       
-      // Set user name (use email as fallback)
+      // Establecer nombre de usuario (usar email como respaldo)
       setUserName(fullName || user.email || "Usuario");
       
-      // Set avatar URL if available in metadata
+      // Establecer URL de avatar si está disponible en los metadatos
       setAvatarUrl(metadata.avatar_url || "");
     }
   }, [user]);
+  
+  // Mostrar mensaje de carga mientras se verifica la autenticación
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Cargando...</p>
+        </div>
+      </div>
+    );
+  }
   
   // Si el usuario no está autenticado, redirigir al login
   if (!user) {
     return <Navigate to="/login" replace />;
   }
+
+  // Función para manejar el cierre de sesión
+  const handleSignOut = async () => {
+    await signOut();
+    // La redirección se maneja automáticamente por el AuthContext
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -64,7 +83,7 @@ const Dashboard = () => {
                   <div className="flex flex-col items-center">
                     <Avatar className="h-24 w-24 mb-4">
                       <AvatarImage src={avatarUrl} alt={userName} />
-                      <AvatarFallback className="text-lg">
+                      <AvatarFallback className="text-lg bg-red-100 text-red-600">
                         {userName.charAt(0).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -74,6 +93,16 @@ const Dashboard = () => {
                     <Button variant="outline" size="sm" className="w-full mb-2">
                       <Settings className="mr-2 h-4 w-4" />
                       Editar Perfil
+                    </Button>
+                    
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="w-full text-red-600 hover:text-red-700 hover:bg-red-50"
+                      onClick={handleSignOut}
+                    >
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Cerrar Sesión
                     </Button>
                     
                     {isAdmin && (

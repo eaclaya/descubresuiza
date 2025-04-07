@@ -1,6 +1,6 @@
 
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, Link, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { useAuth } from "@/components/AuthContext";
@@ -22,9 +22,14 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-  const { signIn, signUp } = useAuth();
+  const { user, signIn, signUp } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  // Si el usuario ya está autenticado, redirigir a la página principal
+  if (user) {
+    return <Navigate to="/" replace />;
+  }
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,13 +37,22 @@ const Login = () => {
     setError("");
     
     try {
-      const { error } = await signIn(email, password);
+      if (!email || !password) {
+        throw new Error("Por favor, ingresa tu correo electrónico y contraseña.");
+      }
       
-      if (error) {
-        setError(error.message);
+      const { error: signInError } = await signIn(email, password);
+      
+      if (signInError) {
+        console.error("Error al iniciar sesión:", signInError);
+        if (signInError.message.includes("Invalid login credentials")) {
+          setError("Credenciales inválidas. Por favor, verifica tu correo y contraseña.");
+        } else {
+          setError(signInError.message);
+        }
         toast({
           title: "Error al iniciar sesión",
-          description: error.message,
+          description: "Credenciales inválidas o cuenta inexistente",
           variant: "destructive"
         });
       } else {
@@ -46,10 +60,11 @@ const Login = () => {
           title: "¡Bienvenido de nuevo!",
           description: "Has iniciado sesión correctamente."
         });
-        navigate("/");
+        // La redirección se maneja en AuthContext mediante el hook useEffect
       }
-    } catch (err) {
-      setError("Ocurrió un error inesperado. Por favor, inténtalo de nuevo.");
+    } catch (err: any) {
+      console.error("Error inesperado:", err);
+      setError(err.message || "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.");
       toast({
         title: "Error",
         description: "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.",
@@ -65,23 +80,28 @@ const Login = () => {
     setIsLoading(true);
     setError("");
     
-    if (!firstName || !lastName) {
-      setError("Por favor, completa todos los campos.");
-      setIsLoading(false);
-      return;
-    }
-    
     try {
-      const { error } = await signUp(email, password, { 
+      if (!email || !password || !firstName || !lastName) {
+        setError("Por favor, completa todos los campos.");
+        setIsLoading(false);
+        return;
+      }
+      
+      const { error: signUpError } = await signUp(email, password, { 
         first_name: firstName, 
         last_name: lastName 
       });
       
-      if (error) {
-        setError(error.message);
+      if (signUpError) {
+        console.error("Error al registrarse:", signUpError);
+        if (signUpError.message.includes("User already registered")) {
+          setError("Este correo electrónico ya está registrado. Intenta iniciar sesión.");
+        } else {
+          setError(signUpError.message);
+        }
         toast({
           title: "Error al registrarse",
-          description: error.message,
+          description: signUpError.message,
           variant: "destructive"
         });
       } else {
@@ -89,10 +109,11 @@ const Login = () => {
           title: "¡Registro exitoso!",
           description: "Por favor, verifica tu correo electrónico para confirmar tu cuenta."
         });
-        // No navigation here as we need email verification
+        // La página no cambia para permitir verificar el correo
       }
-    } catch (err) {
-      setError("Ocurrió un error inesperado. Por favor, inténtalo de nuevo.");
+    } catch (err: any) {
+      console.error("Error inesperado:", err);
+      setError(err.message || "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.");
       toast({
         title: "Error",
         description: "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.",
@@ -289,11 +310,11 @@ const Login = () => {
                     
                     <p className="text-center text-sm text-gray-500">
                       Al registrarte, aceptas nuestros{" "}
-                      <Link to="/terminos" className="text-red-600 hover:underline">
+                      <Link to="/terminos-condiciones" className="text-red-600 hover:underline">
                         Términos de Servicio
                       </Link>{" "}
                       y{" "}
-                      <Link to="/privacidad" className="text-red-600 hover:underline">
+                      <Link to="/politica-privacidad" className="text-red-600 hover:underline">
                         Política de Privacidad
                       </Link>
                     </p>
