@@ -5,10 +5,10 @@ import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/toaster";
 import "./App.css";
 import ScrollToTop from "./components/ScrollToTop";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
 import CookieConsent from "./components/CookieConsent";
 import { Skeleton } from "@/components/ui/skeleton";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 
 // Lazy-loaded components
 const Home = lazy(() => import("./pages/Home"));
@@ -18,6 +18,7 @@ const TourAlpesDetail = lazy(() => import("./pages/TourAlpesDetail"));
 const Carrito = lazy(() => import("./pages/Carrito"));
 const Servicios = lazy(() => import("./pages/Servicios"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const PoliticaPrivacidad = lazy(() => import("./pages/PoliticaPrivacidad"));
 
 // Loading Fallback Component
 const PageLoader = () => (
@@ -49,6 +50,7 @@ function App() {
             <Route path="/tours/alpes-suizos" element={<TourAlpesDetail />} />
             <Route path="/carrito" element={<Carrito />} />
             <Route path="/servicios" element={<Servicios />} />
+            <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

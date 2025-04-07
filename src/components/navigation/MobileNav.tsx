@@ -1,268 +1,122 @@
 
-import { Fragment, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { User, ShoppingCart, ChevronDown, Globe, Flame } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import React from "react";
+import { Link } from "react-router-dom";
+import { ChevronRight, ChevronDown } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-interface MobileNavProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onLoginClick: () => void;
-  onDashboardClick: () => void;
-  onSignOutClick: () => void;
-  user: any | null;
-  currentLanguage: { code: string; name: string };
-  languages: { code: string; name: string }[];
-  onLanguageChange: (lang: { code: string; name: string }) => void;
-  cartItemCount?: number;
-}
-
-const MobileNav = ({
-  isOpen,
-  onClose,
-  onLoginClick,
-  onDashboardClick,
-  onSignOutClick,
-  user,
-  currentLanguage,
-  languages,
-  onLanguageChange,
-  cartItemCount = 0
-}: MobileNavProps) => {
-  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
-  
-  // Toggle submenú
-  const toggleSubmenu = (path: string) => {
-    setOpenSubmenu(openSubmenu === path ? null : path);
-  };
-
-  // Definir los elementos del menú con sus submenús - nuevo orden
-  const navLinks = [
-    { 
-      path: "/tours", 
-      text: "Tours",
-      highlight: true,
-      submenu: [
-        { path: "/tours/zurich", text: "Zurich" },
-        { path: "/tours/alpes", text: "Alpes Suizos" },
-        { path: "/tours/appenzell", text: "Appenzell" },
-        { path: "/tours/pack", text: "Pack Promocional" },
-        { path: "/tours/privados", text: "Tours Privados" },
-        { path: "/tours/grupos", text: "Tours en Grupo" }
-      ]
-    },
-    { 
-      path: "/servicios", 
-      text: "Servicios",
-      submenu: [
-        { path: "/servicios/traslados", text: "Traslados" },
-        { path: "/servicios/guias", text: "Guías Turísticos" },
-        { path: "/servicios/fotografias", text: "Sesiones Fotográficas" },
-        { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
-      ] 
-    },
-    { 
-      path: "/sobre-nosotros", 
-      text: "Sobre Nosotros",
-      submenu: [
-        { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" },
-      ]
-    },
-    { path: "/contacto", text: "Contacto" },
-    { path: "/flota", text: "Flota" },
-    { 
-      path: "/experiencias", 
-      text: "Experiencias",
-      submenu: [
-        { path: "/experiencias/lagos", text: "Lagos Cristalinos" },
-        { path: "/experiencias/trenes", text: "Trenes Panorámicos" },
-        { path: "/experiencias/paisajes", text: "Paisajes Alpinos" },
-        { path: "/experiencias/gastronomia", text: "Gastronomía Local" }
-      ]
-    },
-    { path: "/blog", text: "Blog" },
-    { path: "/", text: "Inicio" }
-  ];
-
+const MobileNav = () => {
   return (
-    <motion.div 
-      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 md:hidden overflow-hidden"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-    >
-      <motion.div 
-        className="fixed inset-y-0 right-0 max-w-full w-[85%] bg-white shadow-xl overflow-y-auto"
-        initial={{ x: "100%" }}
-        animate={{ x: 0 }}
-        exit={{ x: "100%" }}
-        transition={{ type: "tween", duration: 0.3 }}
-      >
-        <div className="p-4">
-          <div className="flex items-center justify-between mb-6">
-            <h5 className="text-xl font-semibold text-black">Menú</h5>
-            <button 
-              onClick={onClose} 
-              className="p-2 rounded-full hover:bg-gray-100 text-gray-700" 
-              aria-label="Cerrar menú"
-            >
-              <span className="sr-only">Cerrar menú</span>
-              <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
+    <div className="lg:hidden bg-white border-t border-gray-200 shadow-md overflow-auto">
+      <div className="container mx-auto px-4 py-4">
+        <nav className="space-y-1">
+          <Link 
+            to="/" 
+            className="block py-3 px-3 rounded-lg hover:bg-gray-100 text-gray-900 font-medium"
+          >
+            Inicio
+          </Link>
           
-          <nav className="space-y-1">
-            {navLinks.map((link) => (
-              <div key={link.path} className="border-b border-gray-100">
-                {link.submenu ? (
-                  <>
-                    <button 
-                      className="flex items-center justify-between w-full py-3 px-4 text-left text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150"
-                      onClick={() => toggleSubmenu(link.path)}
-                      aria-expanded={openSubmenu === link.path}
-                    >
-                      <div className="flex items-center">
-                        <span className="text-base font-medium text-black">{link.text}</span>
-                        {link.highlight && (
-                          <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
-                            <Flame className="h-3 w-3 mr-0.5" />
-                            Lo más deseado
-                          </span>
-                        )}
-                      </div>
-                      <ChevronDown 
-                        className={cn(
-                          "h-5 w-5 transition-transform duration-200 text-black",
-                          openSubmenu === link.path ? "rotate-180" : ""
-                        )}
-                      />
-                    </button>
-                    
-                    <AnimatePresence>
-                      {openSubmenu === link.path && (
-                        <motion.div 
-                          className="ml-4 space-y-1 mt-1 mb-2"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2 }}
-                        >
-                          {link.submenu.map(subItem => (
-                            <Link 
-                              key={subItem.path}
-                              to={subItem.path} 
-                              className="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-50 hover:text-red-600 rounded-md"
-                              onClick={onClose}
-                            >
-                              {subItem.text}
-                            </Link>
-                          ))}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </>
-                ) : (
-                  <Link 
-                    to={link.path} 
-                    className="flex items-center py-3 px-4 text-base font-medium text-black hover:bg-gray-50 hover:text-red-600 rounded-lg transition-colors duration-150"
-                    onClick={onClose}
-                  >
-                    {link.text}
-                  </Link>
-                )}
-              </div>
-            ))}
-          </nav>
-          
-          <div className="mt-6 pt-6 border-t border-gray-200">
-            {/* Selector de idioma para móvil */}
-            <div className="mb-6">
-              <div className="flex items-center mb-4">
-                <Globe className="h-5 w-5 text-black mr-3" />
-                <span className="text-base font-medium text-black">Idioma</span>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {languages.map((lang) => (
-                  <button
-                    key={lang.code}
-                    className={cn(
-                      "py-2 px-3 text-sm rounded-md transition-colors",
-                      currentLanguage.code === lang.code 
-                        ? "bg-red-600 text-white" 
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                    )}
-                    onClick={() => onLanguageChange(lang)}
-                  >
-                    {lang.name}
-                  </button>
-                ))}
-              </div>
-            </div>
-            
-            {/* Botones de usuario y carrito para móvil */}
-            <div className="space-y-4">
-              <Link 
-                to="/carrito" 
-                className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
-                onClick={onClose}
-              >
-                <div className="flex items-center">
-                  <ShoppingCart className="h-5 w-5 text-black mr-3" />
-                  <span className="text-base font-medium text-black">Mi Carrito</span>
+          <Accordion type="single" collapsible className="border-none">
+            <AccordionItem value="tours" className="border-none">
+              <AccordionTrigger className="py-3 px-3 rounded-lg hover:bg-gray-100 text-gray-900 font-medium">
+                Tours 
+                <div className="bg-red-100 text-red-600 text-xs px-2 py-1 rounded-full ml-2">
+                  Lo más deseado
                 </div>
-                {cartItemCount > 0 && (
-                  <span className="bg-red-600 text-white rounded-full text-xs w-6 h-6 flex items-center justify-center font-medium">
-                    {cartItemCount}
-                  </span>
-                )}
-              </Link>
-              
-              {user ? (
-                <>
-                  <a 
-                    href="#"
-                    className="flex items-center justify-start p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onDashboardClick();
-                      onClose();
-                    }}
-                  >
-                    <User className="h-5 w-5 mr-3 text-black" />
-                    <span className="text-base font-medium text-black">Mi Cuenta</span>
-                  </a>
-                  <button 
-                    className="w-full flex items-center justify-center p-3 bg-red-50 rounded-lg hover:bg-red-100 transition-colors text-red-600 text-base font-medium"
-                    onClick={() => {
-                      onSignOutClick();
-                      onClose();
-                    }}
-                  >
-                    Cerrar Sesión
-                  </button>
-                </>
-              ) : (
-                <Button 
-                  onClick={() => {
-                    onLoginClick();
-                    onClose();
-                  }}
-                  className="w-full bg-red-600 hover:bg-red-700 text-white p-3 h-auto text-base font-medium rounded-lg flex items-center justify-center"
-                >
-                  <User className="h-5 w-5 mr-2" />
-                  Iniciar Sesión
-                </Button>
-              )}
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>
+              </AccordionTrigger>
+              <AccordionContent className="pt-1 pb-2 px-6 space-y-1">
+                <Link to="/tours/zurich" className="block py-2 text-gray-700 hover:text-red-600">
+                  Tour por Zúrich
+                </Link>
+                <Link to="/tours/alpes-suizos" className="block py-2 text-gray-700 hover:text-red-600">
+                  Alpes Suizos
+                </Link>
+                <Link to="/tours/appenzell" className="block py-2 text-gray-700 hover:text-red-600">
+                  Appenzell
+                </Link>
+                <Link to="/tours/pack" className="block py-2 text-gray-700 hover:text-red-600">
+                  Pack Promocional
+                </Link>
+                <Link to="/tours/privados" className="block py-2 text-gray-700 hover:text-red-600">
+                  Tours Privados
+                </Link>
+                <Link to="/tours/grupos" className="block py-2 text-gray-700 hover:text-red-600">
+                  Tours en Grupo
+                </Link>
+              </AccordionContent>
+            </AccordionItem>
+            
+            <AccordionItem value="servicios" className="border-none">
+              <AccordionTrigger className="py-3 px-3 rounded-lg hover:bg-gray-100 text-gray-900 font-medium">
+                Servicios
+              </AccordionTrigger>
+              <AccordionContent className="pt-1 pb-2 px-6 space-y-1">
+                <Link to="/servicios/traslados" className="block py-2 text-gray-700 hover:text-red-600">
+                  Traslados
+                </Link>
+                <Link to="/servicios/guias" className="block py-2 text-gray-700 hover:text-red-600">
+                  Guías Turísticos
+                </Link>
+                <Link to="/servicios/fotografias" className="block py-2 text-gray-700 hover:text-red-600">
+                  Sesiones Fotográficas
+                </Link>
+                <Link to="/servicios/consultoria" className="block py-2 text-gray-700 hover:text-red-600">
+                  Consultoría de Viaje
+                </Link>
+              </AccordionContent>
+            </AccordionItem>
+            
+            <AccordionItem value="experiencias" className="border-none">
+              <AccordionTrigger className="py-3 px-3 rounded-lg hover:bg-gray-100 text-gray-900 font-medium">
+                Experiencias
+              </AccordionTrigger>
+              <AccordionContent className="pt-1 pb-2 px-6 space-y-1">
+                <Link to="/experiencias/lagos" className="block py-2 text-gray-700 hover:text-red-600">
+                  Lagos Cristalinos
+                </Link>
+                <Link to="/experiencias/trenes" className="block py-2 text-gray-700 hover:text-red-600">
+                  Trenes Panorámicos
+                </Link>
+                <Link to="/experiencias/paisajes" className="block py-2 text-gray-700 hover:text-red-600">
+                  Paisajes Alpinos
+                </Link>
+                <Link to="/experiencias/gastronomia" className="block py-2 text-gray-700 hover:text-red-600">
+                  Gastronomía Local
+                </Link>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+          
+          <Link 
+            to="/sobre-nosotros" 
+            className="block py-3 px-3 rounded-lg hover:bg-gray-100 text-gray-900 font-medium"
+          >
+            Sobre Nosotros
+          </Link>
+          
+          <Link 
+            to="/contacto" 
+            className="block py-3 px-3 rounded-lg hover:bg-gray-100 text-gray-900 font-medium"
+          >
+            Contacto
+          </Link>
+          
+          <Link 
+            to="/flota" 
+            className="block py-3 px-3 rounded-lg hover:bg-gray-100 text-gray-900 font-medium"
+          >
+            Flota
+          </Link>
+          
+          <Link 
+            to="/blog" 
+            className="block py-3 px-3 rounded-lg hover:bg-gray-100 text-gray-900 font-medium"
+          >
+            Blog
+          </Link>
+        </nav>
+      </div>
+    </div>
   );
 };
 
