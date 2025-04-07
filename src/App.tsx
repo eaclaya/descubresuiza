@@ -8,6 +8,8 @@ import Servicios from "./pages/Servicios";
 import { Toaster } from "./components/ui/toaster";
 import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
 import AIChatModal from "./components/chat/AIChatModal";
+import ZurichTour from "./pages/tours/Zurich";
+import Traslados from "./pages/servicios/Traslados";
 
 // ScrollToTop component to reset scroll position on route change
 const ScrollToTop: React.FC = () => {
@@ -27,7 +29,11 @@ function App() {
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/servicios" element={<Servicios />} />
+        <Route path="/servicios/traslados" element={<Traslados />} />
         <Route path="/privacidad" element={<PoliticaPrivacidad />} />
+        
+        {/* Tour de Zurich */}
+        <Route path="/zurich" element={<ZurichTour />} />
         
         {/* Placeholder routes for pages in development */}
         <Route path="/sobre-nosotros" element={<PlaceholderPage />} />
