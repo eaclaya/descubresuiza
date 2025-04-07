@@ -1,55 +1,168 @@
 
-import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index_Updated";
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "@/components/AuthContext";
+import { Helmet, HelmetProvider } from "react-helmet-async";
+import Index_Updated from "./pages/Index_Updated";
 import NotFound from "./pages/NotFound";
-import PlaceholderPage from "./pages/PlaceholderPage";
+import Tours from "./pages/Tours";
+import TourDetail from "./pages/TourDetail";
+import Contacto from "./pages/Contacto";
+import Experiencias from "./pages/Experiencias";
+import PaisajesAlpinos from "./pages/experiencias/PaisajesAlpinos";
+import LagosCristalinos from "./pages/experiencias/LagosCristalinos";
+import TrenesPanoramicos from "./pages/experiencias/TrenesPanoramicos";
+import GastronomiaLocal from "./pages/experiencias/GastronomiaLocal";
 import Servicios from "./pages/Servicios";
-import { Toaster } from "./components/ui/toaster";
-import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
-import AIChatModal from "./components/chat/AIChatModal";
-import ZurichTour from "./pages/tours/Zurich";
-import Traslados from "./pages/servicios/Traslados";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
+import SobreNosotros from "./pages/SobreNosotros";
+import NuestroEquipo from "./pages/NuestroEquipo";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import AdminBlog from "./pages/admin/AdminBlog";
+import AdminGaleria from "./pages/admin/AdminGaleria";
+import AdminConfiguracion from "./pages/admin/AdminConfiguracion";
 import ScrollToTop from "./components/ScrollToTop";
 import SwissProgressBar from "./components/SwissProgressBar";
+import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
+import TerminosCondiciones from "./pages/TerminosCondiciones";
+import PoliticaCookies from "./pages/PoliticaCookies";
+import FAQ from "./pages/FAQ";
+import CookieConsent from "./components/CookieConsent";
+import { useAuth } from "./components/AuthContext";
+import MisReservas from "./pages/MisReservas";
+import Carrito from "./pages/Carrito";
+import PlaceholderPage from "./pages/PlaceholderPage";
+import Flota from "./pages/Flota";
 
-function App() {
+const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
+  const { user, loading } = useAuth();
+  
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+      </div>
+    );
+  }
+  
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  
+  return children;
+};
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
+
+const AppRoutes = () => {
   return (
-    <Router>
-      <ScrollToTop />
-      <SwissProgressBar />
+    <Routes>
+      <Route path="/" element={<Index_Updated />} />
+      <Route path="/tours" element={<Tours />} />
+      <Route path="/tour/:tourId" element={<TourDetail />} />
+      <Route path="/experiencias" element={<Experiencias />} />
       
-      <Routes>
-        <Route path="/" element={<Index />} />
-        <Route path="/servicios" element={<Servicios />} />
-        <Route path="/servicios/traslados" element={<Traslados />} />
-        <Route path="/privacidad" element={<PoliticaPrivacidad />} />
-        
-        {/* Tour de Zurich - rutas alternativas */}
-        <Route path="/zurich" element={<ZurichTour />} />
-        <Route path="/tours/zurich" element={<ZurichTour />} />
-        
-        {/* Placeholder routes for pages in development */}
-        <Route path="/sobre-nosotros" element={<PlaceholderPage />} />
-        <Route path="/contacto" element={<PlaceholderPage />} />
-        <Route path="/flota" element={<PlaceholderPage />} />
-        <Route path="/blog" element={<PlaceholderPage />} />
-        <Route path="/tours" element={<PlaceholderPage />} />
-        <Route path="/tours/:id" element={<PlaceholderPage />} />
-        <Route path="/experiencias/:id" element={<PlaceholderPage />} />
-        <Route path="/experiencias" element={<PlaceholderPage />} />
-        <Route path="/carrito" element={<PlaceholderPage />} />
-        <Route path="/terminos" element={<PlaceholderPage />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      {/* Rutas de experiencias detalladas */}
+      <Route path="/experiencias/paisajes" element={<PaisajesAlpinos />} />
+      <Route path="/experiencias/lagos" element={<LagosCristalinos />} />
+      <Route path="/experiencias/trenes" element={<TrenesPanoramicos />} />
+      <Route path="/experiencias/gastronomia" element={<GastronomiaLocal />} />
       
-      {/* AI Chat Component */}
-      <AIChatModal />
+      <Route path="/servicios" element={<Servicios />} />
+      <Route path="/blog" element={<Blog />} />
+      <Route path="/blog/:postId" element={<BlogPost />} />
+      <Route path="/sobre-nosotros" element={<SobreNosotros />} />
+      <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
+      <Route path="/contacto" element={<Contacto />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/carrito" element={<Carrito />} />
+      <Route path="/flota" element={<Flota />} />
       
-      {/* Toast notifications */}
-      <Toaster />
-    </Router>
+      {/* Ruta específica para Tour de Zurich - ahora solo mantenemos una ruta */}
+      <Route path="/tours/zurich" element={<TourDetail />} /> 
+      
+      {/* Redireccionamiento de la ruta antigua a la nueva */}
+      <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
+      
+      {/* Rutas protegidas */}
+      <Route path="/dashboard" element={
+        <ProtectedRoute>
+          <Dashboard />
+        </ProtectedRoute>
+      } />
+      <Route path="/mis-reservas" element={
+        <ProtectedRoute>
+          <MisReservas />
+        </ProtectedRoute>
+      } />
+      <Route path="/admin/blog" element={
+        <ProtectedRoute>
+          <AdminBlog />
+        </ProtectedRoute>
+      } />
+      <Route path="/admin/galeria" element={
+        <ProtectedRoute>
+          <AdminGaleria />
+        </ProtectedRoute>
+      } />
+      <Route path="/admin/configuracion" element={
+        <ProtectedRoute>
+          <AdminConfiguracion />
+        </ProtectedRoute>
+      } />
+      
+      {/* Páginas de políticas y legales */}
+      <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
+      <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
+      <Route path="/politica-cookies" element={<PoliticaCookies />} />
+      <Route path="/faq" element={<FAQ />} />
+
+      {/* Rutas de submenu para tours con páginas placeholder */}
+      <Route path="/tours/alpes" element={<PlaceholderPage />} />
+      <Route path="/tours/privados" element={<PlaceholderPage />} />
+      <Route path="/tours/grupos" element={<PlaceholderPage />} />
+      
+      {/* Rutas de submenu para servicios con páginas placeholder */}
+      <Route path="/servicios/traslados" element={<PlaceholderPage />} />
+      <Route path="/servicios/guias" element={<PlaceholderPage />} />
+      <Route path="/servicios/fotografias" element={<PlaceholderPage />} />
+      <Route path="/servicios/consultoria" element={<PlaceholderPage />} />
+      
+      {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
-}
+};
+
+const App = () => (
+  <HelmetProvider>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <AuthProvider>
+          <TooltipProvider>
+            <ScrollToTop />
+            <SwissProgressBar />
+            <Toaster />
+            <Sonner />
+            <AppRoutes />
+            <CookieConsent />
+          </TooltipProvider>
+        </AuthProvider>
+      </BrowserRouter>
+    </QueryClientProvider>
+  </HelmetProvider>
+);
 
 export default App;

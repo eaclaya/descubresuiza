@@ -20,10 +20,9 @@ import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TourImages from "@/components/tours/TourImages";
-import TourPricing from "@/components/tours/TourPricing";
-import TourItinerary from "@/components/tours/TourItinerary";
+import TourPricing, { TourPlan } from "@/components/tours/TourPricing";
+import TourItinerary, { ItineraryStop } from "@/components/tours/TourItinerary";
 import AddToCartButton from "@/components/tours/AddToCartButton";
-import { TourPlan, ItineraryItem } from "@/components/tours/types";
 
 interface SupabaseTour {
   id: string;
@@ -261,7 +260,7 @@ const TourDetail = () => {
       console.log("Iniciando fetchTourData, buscando tour con ID:", tourId);
       
       if (location.pathname === '/tours/zurich') {
-        console.log("Usando datos hardcodeados para Tour de Zúrich");
+        console.log("Usando datos hardcodeados para Tour de Zürich");
         setTour(zurichDetails);
         setReviews(tripAdvisorReviews.filter(review => review.tour_id === "zurich"));
         setLoading(false);
@@ -465,10 +464,7 @@ const TourDetail = () => {
               </div>
               
               <div className="mb-8">
-                <TourImages 
-                  images={tour.images || []} 
-                  title={tour.title} 
-                />
+                <TourImages images={tour.images || []} title={tour.title} />
               </div>
               
               <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-8">
@@ -542,7 +538,7 @@ const TourDetail = () => {
                       description: "Tour en grupo reducido con guía experto, visitas a todos los puntos destacados y entradas incluidas.",
                       type: "grupal",
                       maxPeople: 7,
-                      popular: true
+                      isPromoted: true
                     }]} 
                     tourId={tour.id} 
                     tourTitle={tour.title}
@@ -550,20 +546,10 @@ const TourDetail = () => {
                 </TabsContent>
                 
                 <TabsContent value="itinerario" className="mt-0">
-                  {tour.itineraryStops ? (
-                    <TourItinerary 
-                      items={tour.itineraryStops.map(stop => ({
-                        title: stop.title,
-                        description: stop.description,
-                        duration: stop.duration
-                      }))} 
-                    />
-                  ) : (
-                    <div className="text-center py-8">
+                  {tour.itineraryStops ? <TourItinerary stops={tour.itineraryStops} /> : <div className="text-center py-8">
                       <Info className="h-12 w-12 mx-auto text-gray-300 mb-2" />
                       <p className="text-gray-500">No hay información detallada del itinerario disponible.</p>
-                    </div>
-                  )}
+                    </div>}
                 </TabsContent>
                 
                 <TabsContent value="opiniones" className="mt-0">

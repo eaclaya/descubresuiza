@@ -1,57 +1,116 @@
 
-import { TourPricingProps } from "./types";
-import { Card, CardHeader, CardContent, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Check, Star } from "lucide-react";
+import React from "react";
+import { Badge } from "@/components/ui/badge";
+import { 
+  Card, 
+  CardContent, 
+  CardDescription, 
+  CardFooter, 
+  CardHeader, 
+  CardTitle 
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Users, Calendar, Camera } from "lucide-react";
+import AddToCartButton from "./AddToCartButton";
 
-const TourPricing = ({ tourId, tourTitle, plans }: TourPricingProps) => {
+export interface TourPlan {
+  id: string;
+  name: string;
+  regularPrice: number;
+  discountPrice: number;
+  description: string;
+  type: "grupal" | "privado" | "privado-foto";
+  maxPeople: number;
+  isPromoted?: boolean;
+}
+
+interface TourPricingProps {
+  plans: TourPlan[];
+  tourId: string;
+  tourTitle: string;
+}
+
+const TourPricing: React.FC<TourPricingProps> = ({ plans, tourId, tourTitle }) => {
+  if (!plans || plans.length === 0) {
+    return (
+      <div className="mt-6">
+        <h2 className="text-2xl font-bold mb-4">Planes y Precios</h2>
+        <p className="text-gray-500">No hay planes disponibles actualmente.</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-6">
-      <h3 className="text-2xl font-bold">Precios y Planes</h3>
-      <div className="space-y-4">
-        {plans.map((plan) => (
-          <Card key={plan.id} className={`relative overflow-hidden ${plan.popular ? 'border-2 border-red-500' : ''}`}>
-            {plan.popular && (
-              <div className="absolute top-0 right-0">
-                <div className="bg-red-500 text-white px-3 py-1 flex items-center text-sm">
-                  <Star className="h-3 w-3 mr-1 fill-white" /> 
-                  <span>Más popular</span>
-                </div>
+    <div className="mt-6">
+      <h2 className="text-2xl font-bold mb-4">Planes y Precios</h2>
+      
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {plans.map(plan => (
+          <Card key={plan.id} className={`overflow-hidden transition-all duration-300 hover:shadow-lg ${plan.isPromoted ? 'border-red-200 shadow-md ring-1 ring-red-100' : ''}`}>
+            {plan.isPromoted && (
+              <div className="bg-red-600 text-white text-center py-1 text-sm font-medium">
+                Más popular
               </div>
             )}
-            <CardHeader className="pb-2">
-              <CardTitle>{plan.name}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="mb-4">
-                <div className="text-3xl font-bold">
-                  {plan.discountPrice ? (
-                    <>
-                      <span className="text-red-600">{plan.discountPrice} CHF</span>
-                      <span className="text-lg line-through text-gray-400 ml-2">{plan.regularPrice} CHF</span>
-                    </>
-                  ) : (
-                    <span>{plan.price} CHF</span>
-                  )}
+            
+            <CardHeader className="bg-gray-50 border-b border-gray-100 py-4">
+              <div className="flex justify-between items-start">
+                <div>
+                  <CardTitle className="text-lg font-bold">{plan.name}</CardTitle>
+                  <CardDescription className="mt-1">
+                    {plan.type === "grupal" && (
+                      <span className="flex items-center">
+                        <Users className="h-4 w-4 mr-1 text-gray-500" />
+                        Tour en grupo (máx. {plan.maxPeople} personas)
+                      </span>
+                    )}
+                    {plan.type === "privado" && (
+                      <span className="flex items-center">
+                        <Users className="h-4 w-4 mr-1 text-gray-500" />
+                        Tour privado (máx. {plan.maxPeople} personas)
+                      </span>
+                    )}
+                    {plan.type === "privado-foto" && (
+                      <span className="flex items-center">
+                        <Camera className="h-4 w-4 mr-1 text-gray-500" />
+                        Tour privado con sesión fotográfica
+                      </span>
+                    )}
+                  </CardDescription>
                 </div>
-                <p className="text-gray-600 mt-1">{plan.description}</p>
+                
+                {plan.discountPrice < plan.regularPrice && (
+                  <Badge variant="secondary" className="bg-green-100 text-green-800 hover:bg-green-100">
+                    ¡Oferta!
+                  </Badge>
+                )}
+              </div>
+            </CardHeader>
+            
+            <CardContent className="pt-4">
+              <div className="flex items-baseline gap-2">
+                <span className="text-2xl font-bold">CHF {plan.discountPrice.toFixed(2)}</span>
+                {plan.discountPrice < plan.regularPrice && (
+                  <span className="text-sm text-gray-500 line-through">CHF {plan.regularPrice.toFixed(2)}</span>
+                )}
               </div>
               
-              <ul className="space-y-2 mb-6">
-                {plan.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-start">
-                    <Check className="h-5 w-5 text-green-500 mr-2 shrink-0 mt-0.5" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="text-sm text-gray-600 mt-1">por persona</p>
               
-              <Button 
-                className="w-full bg-red-600 hover:bg-red-700"
-              >
-                Reservar este plan
-              </Button>
+              <Separator className="my-3" />
+              
+              <div className="text-sm space-y-2">
+                <p>{plan.description}</p>
+              </div>
             </CardContent>
+            
+            <CardFooter className="pt-0">
+              <AddToCartButton 
+                tourId={tourId}
+                tourTitle={tourTitle}
+                plan={plan}
+              />
+            </CardFooter>
           </Card>
         ))}
       </div>
