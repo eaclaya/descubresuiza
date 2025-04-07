@@ -78,6 +78,11 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
     // Removido el toast aquí para evitar mensajes duplicados
   };
   
+  // Determinar el color correcto para los iconos
+  const iconColors = isHomePage && !isScrolled 
+    ? "text-black" // En la página de inicio sin scroll
+    : "text-gray-700"; // En otras páginas o con scroll
+  
   return (
     <div className="flex items-center space-x-2">
       {/* Carrito de compras */}
@@ -88,10 +93,9 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
               variant="ghost"
               size="icon" 
               className={cn(
-                "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors relative p-2", // Añadido padding explícito
-                isScrolled || !isHomePage
-                  ? "text-gray-700 hover:text-red-600" 
-                  : "text-white hover:text-white/90"
+                "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors relative p-2",
+                iconColors,
+                "hover:text-red-600"
               )}
               onClick={handleCartClick}
               aria-label="Carrito de compras"
@@ -125,10 +129,9 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
                   variant="ghost"
                   size="icon" 
                   className={cn(
-                    "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors p-2", // Añadido padding explícito
-                    isScrolled || !isHomePage
-                      ? "text-gray-700 hover:text-red-600" 
-                      : "text-white hover:text-white/90"
+                    "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors p-2",
+                    iconColors,
+                    "hover:text-red-600"
                   )}
                   aria-label="Mi cuenta"
                   aria-expanded={dropdownOpen}
@@ -182,10 +185,9 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
           variant="ghost" 
           size="icon"
           className={cn(
-            "rounded-full p-2", // Añadido padding explícito
-            isScrolled || !isHomePage 
-              ? "text-gray-700 hover:bg-gray-100 hover:text-red-600" 
-              : "text-white hover:bg-gray-100/20 hover:text-white/90"
+            "rounded-full p-2",
+            iconColors,
+            "hover:bg-gray-100 hover:text-red-600"
           )}
           onClick={onLoginClick}
           aria-label="Iniciar sesión"
