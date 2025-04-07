@@ -112,7 +112,7 @@ const Contacto = () => {
                             type="tel"
                             id="telefono"
                             className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
-                            placeholder="+34 600 000 000"
+                            placeholder="+41 783091813"
                           />
                         </div>
                       </div>
@@ -194,7 +194,7 @@ const Contacto = () => {
                       <div>
                         <h3 className="font-semibold text-lg">Teléfono</h3>
                         <p className="text-gray-600">Lunes a Viernes: 9:00 - 18:00</p>
-                        <a href="tel:+41123456789" className="text-red-600 hover:underline font-medium">+41 123 456 789</a>
+                        <a href="tel:+41783091813" className="text-red-600 hover:underline font-medium">+41 783091813</a>
                       </div>
                     </div>
                     

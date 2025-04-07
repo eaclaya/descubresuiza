@@ -29,7 +29,7 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center text-sm text-gray-600">
                 <Phone className="w-4 h-4 text-red-600 mr-3" />
-                <span>+41 123 456 789</span>
+                <span>+41 783091813</span>
               </div>
               <div className="flex items-center text-sm text-gray-600">
                 <Mail className="w-4 h-4 text-red-600 mr-3" />
@@ -124,7 +124,7 @@ const Footer = () => {
             <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Twitter">
               <Twitter className="w-5 h-5" />
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Instagram">
+            <a href="https://www.instagram.com/descubre_suiza/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Instagram">
               <Instagram className="w-5 h-5" />
             </a>
             <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="YouTube">
