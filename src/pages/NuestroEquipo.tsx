@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,68 +5,55 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
-
 const NuestroEquipo = () => {
   // Lista de miembros del equipo
-  const teamMembers = [
-    {
-      id: 1,
-      name: "Roger",
-      position: "CEO & Fundador",
-      bio: "Con más de 15 años de experiencia en turismo en Suiza. Experto en montañismo y conocedor de cada rincón de los Alpes Suizos.",
-      image: "/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png",
-      specialties: ["Montañismo", "Historia Suiza", "Experiencias VIP"]
-    },
-    {
-      id: 2,
-      name: "Sara",
-      position: "HR & Customer Service",
-      bio: "Responsable de la atención al cliente y la gestión de recursos humanos. Garantiza que cada cliente tenga una experiencia excepcional.",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      specialties: ["Atención al cliente", "Organización de tours", "Resolución de problemas"]
-    },
-    {
-      id: 3,
-      name: "Álvaro",
-      position: "Tour Guide",
-      bio: "Guía experimentado con un profundo conocimiento de la historia y cultura suiza. Especialista en tours por los lagos y pueblos pintorescos.",
-      image: "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      specialties: ["Lagos suizos", "Pueblos históricos", "Fotografía de paisaje"]
-    },
-    {
-      id: 4,
-      name: "Claudia",
-      position: "Marketing Manager",
-      bio: "Encargada de dar visibilidad a nuestras experiencias y conectar con viajeros de todo el mundo hispano que desean descubrir Suiza.",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      specialties: ["Estrategias digitales", "Contenido visual", "Comunicación"]
-    },
-    {
-      id: 5,
-      name: "Martín",
-      position: "Tour Guide & Adventure Specialist",
-      bio: "Especialista en actividades de aventura en los Alpes. Su pasión es mostrar Suiza desde una perspectiva activa y emocionante.",
-      image: "https://images.unsplash.com/photo-1583864697784-a0efc8379f70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      specialties: ["Deportes de aventura", "Trekking", "Rutas en bicicleta"]
-    },
-    {
-      id: 6,
-      name: "Laura",
-      position: "Operations Manager",
-      bio: "Coordina todas las operaciones para que cada tour y experiencia funcione a la perfección. Experta en logística y planificación.",
-      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      specialties: ["Logística", "Planificación", "Optimización de rutas"]
-    }
-  ];
-
-  return (
-    <div className="min-h-screen bg-white">
+  const teamMembers = [{
+    id: 1,
+    name: "Roger",
+    position: "CEO & Fundador",
+    bio: "Con más de 15 años de experiencia en turismo en Suiza. Experto en montañismo y conocedor de cada rincón de los Alpes Suizos.",
+    image: "/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png",
+    specialties: ["Montañismo", "Historia Suiza", "Experiencias VIP"]
+  }, {
+    id: 2,
+    name: "Sara",
+    position: "HR & Customer Service",
+    bio: "Responsable de la atención al cliente y la gestión de recursos humanos. Garantiza que cada cliente tenga una experiencia excepcional.",
+    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    specialties: ["Atención al cliente", "Organización de tours", "Resolución de problemas"]
+  }, {
+    id: 3,
+    name: "Álvaro",
+    position: "Tour Guide",
+    bio: "Guía experimentado con un profundo conocimiento de la historia y cultura suiza. Especialista en tours por los lagos y pueblos pintorescos.",
+    image: "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    specialties: ["Lagos suizos", "Pueblos históricos", "Fotografía de paisaje"]
+  }, {
+    id: 4,
+    name: "Claudia",
+    position: "Marketing Manager",
+    bio: "Encargada de dar visibilidad a nuestras experiencias y conectar con viajeros de todo el mundo hispano que desean descubrir Suiza.",
+    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    specialties: ["Estrategias digitales", "Contenido visual", "Comunicación"]
+  }, {
+    id: 5,
+    name: "Martín",
+    position: "Tour Guide & Adventure Specialist",
+    bio: "Especialista en actividades de aventura en los Alpes. Su pasión es mostrar Suiza desde una perspectiva activa y emocionante.",
+    image: "https://images.unsplash.com/photo-1583864697784-a0efc8379f70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    specialties: ["Deportes de aventura", "Trekking", "Rutas en bicicleta"]
+  }, {
+    id: 6,
+    name: "Laura",
+    position: "Operations Manager",
+    bio: "Coordina todas las operaciones para que cada tour y experiencia funcione a la perfección. Experta en logística y planificación.",
+    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    specialties: ["Logística", "Planificación", "Optimización de rutas"]
+  }];
+  return <div className="min-h-screen bg-white">
       <Helmet>
         <title>Nuestro Equipo | Descubre Suiza | Guías y Expertos</title>
-        <meta 
-          name="description" 
-          content="Conoce a nuestro equipo de guías y profesionales en Descubre Suiza. Expertos locales apasionados por mostrar la verdadera esencia de Suiza." 
-        />
+        <meta name="description" content="Conoce a nuestro equipo de guías y profesionales en Descubre Suiza. Expertos locales apasionados por mostrar la verdadera esencia de Suiza." />
         <link rel="canonical" href="https://descubresuiza.com/nuestro-equipo" />
       </Helmet>
       
@@ -77,11 +63,7 @@ const NuestroEquipo = () => {
       <section className="relative py-16 md:py-24 bg-red-600 text-white overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute inset-0 bg-black opacity-40"></div>
-          <img 
-            src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
-            alt="Equipo de Descubre Suiza" 
-            className="w-full h-full object-cover"
-          />
+          <img src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Equipo de Descubre Suiza" className="w-full h-full object-cover" />
         </div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
@@ -106,15 +88,10 @@ const NuestroEquipo = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {teamMembers.map((member) => (
-              <Card key={member.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg">
+            {teamMembers.map(member => <Card key={member.id} className="overflow-hidden transition-all duration-300 hover:shadow-lg">
                 <div className="relative h-80">
-                  <img 
-                    src={member.image} 
-                    alt={`${member.name} - ${member.position}`} 
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70"></div>
+                  <img src={member.image} alt={`${member.name} - ${member.position}`} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70 rounded-full"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                     <h3 className="text-2xl font-bold">{member.name}</h3>
                     <p className="text-white/80">{member.position}</p>
@@ -129,17 +106,14 @@ const NuestroEquipo = () => {
                   <div>
                     <h4 className="font-medium text-gray-900 mb-3">Especialidades:</h4>
                     <ul className="space-y-2">
-                      {member.specialties.map((specialty, idx) => (
-                        <li key={idx} className="flex items-start">
+                      {member.specialties.map((specialty, idx) => <li key={idx} className="flex items-start">
                           <Check className="h-5 w-5 text-red-600 mr-2 mt-0.5 flex-shrink-0" />
                           <span className="text-gray-600">{specialty}</span>
-                        </li>
-                      ))}
+                        </li>)}
                     </ul>
                   </div>
                 </CardContent>
-              </Card>
-            ))}
+              </Card>)}
           </div>
         </div>
       </section>
@@ -199,8 +173,6 @@ const NuestroEquipo = () => {
       </section>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default NuestroEquipo;
