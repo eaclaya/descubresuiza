@@ -4,15 +4,8 @@ import { motion } from "framer-motion";
 import ImageCarousel from "./ImageCarousel";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import useEmblaCarousel from "embla-carousel-react";
-
 const FeaturesSection = () => {
   const features = [{
     icon: <MountainSnow className="w-10 h-10" />,
@@ -55,37 +48,29 @@ const FeaturesSection = () => {
     description: "Más de 65.000 km de senderos señalizados a través de paisajes impresionantes para todos los niveles.",
     details: "Rutas temáticas, excursiones guiadas y senderos alpinos con mapas detallados y aplicaciones de navegación."
   }];
-
-  const swissImages = [
-    {
-      url: "/lovable-uploads/9b192601-d91c-4cb0-a223-1049e991dd50.png",
-      alt: "Matterhorn reflejado en un lago alpino de Suiza",
-    },
-    {
-      url: "/lovable-uploads/8d56aa2f-d69f-4d8b-98d6-dabc5a1b38da.png",
-      alt: "Bandera suiza ondeando con los Alpes suizos de fondo",
-    },
-    {
-      url: "/lovable-uploads/c8e93392-4386-4e3b-90dd-5f921e699d0d.png",
-      alt: "Ciudad de Zúrich con la iglesia Grossmünster y el río",
-    },
-    {
-      url: "/lovable-uploads/0f347d2c-3948-4c40-9748-45af38e83013.png",
-      alt: "Castillo a orillas de un lago en los Alpes suizos",
-    },
-    {
-      url: "/lovable-uploads/b1ec4857-2d20-413c-a1ef-06f4d6c28851.png",
-      alt: "Cascada majestuosa en los Alpes suizos con cabaña tradicional",
-    },
-    {
-      url: "/lovable-uploads/22d7f98f-6688-411b-b7ff-542ed253550d.png",
-      alt: "Pueblo suizo cubierto de nieve en invierno",
-    },
-  ];
-
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+  const swissImages = [{
+    url: "/lovable-uploads/9b192601-d91c-4cb0-a223-1049e991dd50.png",
+    alt: "Matterhorn reflejado en un lago alpino de Suiza"
+  }, {
+    url: "/lovable-uploads/8d56aa2f-d69f-4d8b-98d6-dabc5a1b38da.png",
+    alt: "Bandera suiza ondeando con los Alpes suizos de fondo"
+  }, {
+    url: "/lovable-uploads/c8e93392-4386-4e3b-90dd-5f921e699d0d.png",
+    alt: "Ciudad de Zúrich con la iglesia Grossmünster y el río"
+  }, {
+    url: "/lovable-uploads/0f347d2c-3948-4c40-9748-45af38e83013.png",
+    alt: "Castillo a orillas de un lago en los Alpes suizos"
+  }, {
+    url: "/lovable-uploads/b1ec4857-2d20-413c-a1ef-06f4d6c28851.png",
+    alt: "Cascada majestuosa en los Alpes suizos con cabaña tradicional"
+  }, {
+    url: "/lovable-uploads/22d7f98f-6688-411b-b7ff-542ed253550d.png",
+    alt: "Pueblo suizo cubierto de nieve en invierno"
+  }];
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: true
+  });
   const autoplayIntervalRef = useRef(null);
-
   useEffect(() => {
     if (emblaApi) {
       const autoplay = () => {
@@ -95,25 +80,20 @@ const FeaturesSection = () => {
           emblaApi.scrollTo(0);
         }
       };
-
       autoplayIntervalRef.current = setInterval(autoplay, 5000);
-
       const onPointerDown = () => {
         if (autoplayIntervalRef.current) {
           clearInterval(autoplayIntervalRef.current);
         }
       };
-
       const onPointerUp = () => {
         if (autoplayIntervalRef.current) {
           clearInterval(autoplayIntervalRef.current);
         }
         autoplayIntervalRef.current = setInterval(autoplay, 5000);
       };
-
       emblaApi.on('pointerDown', onPointerDown);
       emblaApi.on('pointerUp', onPointerUp);
-
       return () => {
         if (autoplayIntervalRef.current) {
           clearInterval(autoplayIntervalRef.current);
@@ -124,8 +104,7 @@ const FeaturesSection = () => {
       };
     }
   }, [emblaApi]);
-
-  return <section id="features" className="py-20 bg-gray-50">
+  return <section id="features" className="bg-gray-50 py-[70px]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
@@ -221,26 +200,13 @@ const FeaturesSection = () => {
             <div className="relative h-[500px] rounded-lg overflow-hidden shadow-xl">
               <div ref={emblaRef} className="overflow-hidden w-full h-full">
                 <div className="flex h-full">
-                  {swissImages.map((image, index) => (
-                    <div key={index} className="flex-[0_0_100%] min-w-0 relative h-full">
-                      <img 
-                        src={image.url} 
-                        alt={image.alt} 
-                        className="w-full h-full object-cover" 
-                      />
-                    </div>
-                  ))}
+                  {swissImages.map((image, index) => <div key={index} className="flex-[0_0_100%] min-w-0 relative h-full">
+                      <img src={image.url} alt={image.alt} className="w-full h-full object-cover" />
+                    </div>)}
                 </div>
               </div>
               <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
-                {swissImages.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => emblaApi && emblaApi.scrollTo(index)}
-                    className="w-2 h-2 rounded-full bg-white/60 hover:bg-white transition-colors"
-                    aria-label={`Ver imagen ${index + 1}`}
-                  />
-                ))}
+                {swissImages.map((_, index) => <button key={index} onClick={() => emblaApi && emblaApi.scrollTo(index)} className="w-2 h-2 rounded-full bg-white/60 hover:bg-white transition-colors" aria-label={`Ver imagen ${index + 1}`} />)}
               </div>
             </div>
           </div>
@@ -248,5 +214,4 @@ const FeaturesSection = () => {
       </div>
     </section>;
 };
-
 export default FeaturesSection;
