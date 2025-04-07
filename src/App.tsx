@@ -1,6 +1,6 @@
 
-import React, { useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index_Updated";
 import NotFound from "./pages/NotFound";
 import PlaceholderPage from "./pages/PlaceholderPage";
@@ -10,30 +10,24 @@ import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
 import AIChatModal from "./components/chat/AIChatModal";
 import ZurichTour from "./pages/tours/Zurich";
 import Traslados from "./pages/servicios/Traslados";
-
-// ScrollToTop component to reset scroll position on route change
-const ScrollToTop: React.FC = () => {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
-  return null;
-};
+import ScrollToTop from "./components/ScrollToTop";
+import SwissProgressBar from "./components/SwissProgressBar";
 
 function App() {
   return (
     <Router>
       <ScrollToTop />
+      <SwissProgressBar />
+      
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/servicios" element={<Servicios />} />
         <Route path="/servicios/traslados" element={<Traslados />} />
         <Route path="/privacidad" element={<PoliticaPrivacidad />} />
         
-        {/* Tour de Zurich */}
+        {/* Tour de Zurich - rutas alternativas */}
         <Route path="/zurich" element={<ZurichTour />} />
+        <Route path="/tours/zurich" element={<ZurichTour />} />
         
         {/* Placeholder routes for pages in development */}
         <Route path="/sobre-nosotros" element={<PlaceholderPage />} />
