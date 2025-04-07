@@ -19,12 +19,11 @@ import { Calendar } from "@/components/ui/calendar";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import TourBookingForm from "@/components/tours/TourBookingForm";
 import TourImages from "@/components/tours/TourImages";
 import TourPricing, { TourPlan } from "@/components/tours/TourPricing";
 import TourItinerary, { ItineraryStop } from "@/components/tours/TourItinerary";
+import AddToCartButton from "@/components/tours/AddToCartButton";
 
-// Definir la interfaz para la estructura del tour desde Supabase
 interface SupabaseTour {
   id: string;
   title: string;
@@ -43,7 +42,6 @@ interface SupabaseTour {
   updated_at: string;
 }
 
-// Interfaz para las reseñas
 interface Review {
   id: string;
   user_name: string;
@@ -56,7 +54,6 @@ interface Review {
   images?: string[];
 }
 
-// Interfaz para las reseñas de Supabase
 interface SupabaseReview {
   id: string;
   tour_id: string;
@@ -71,24 +68,14 @@ interface SupabaseReview {
   images?: string[];
 }
 
-// Actualizamos las imágenes del tour de Zürich con las nuevas fotos subidas
-// Importante: Cambiamos el orden para que la primera sea la panorámica de la ciudad
 const zurichPhotos = ["/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png",
-// Vista panorámica de la ciudad (AHORA PRIMERA)
 "/lovable-uploads/a3fbecb4-68d2-44cd-9dab-9e0ae44f0d72.png",
-// Centro de Zúrich con el reloj
 "/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",
-// Grossmünster desde el río
 "/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png",
-// Vista panorámica del río y edificios
 "/lovable-uploads/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png",
-// Torres del Grossmünster
 "/lovable-uploads/64588727-f15f-4ad0-815d-ab6371eb72b0.png",
-// Cataratas del Rin
-"/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png" // Grossmünster desde el puente
-];
+"/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png"];
 
-// Tour Details de Zürich actualizado con información completa y las nuevas fotos
 const zurichDetails = {
   id: "zurich",
   title: "Tour de Zúrich, Fábrica de Chocolate Lindt y Cataratas del Rin",
@@ -136,7 +123,6 @@ const zurichDetails = {
   features: ["Visita a las Cataratas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt", "Degustación de chocolate premium", "Guía en español e inglés", "Transporte privado", "Grupos reducidos (máx. 7 personas)", "Conexión WiFi a bordo", "Vehículo con aire acondicionado", "Guía conductor con atención personalizada", "Recogida en el hotel", "Entradas incluidas", "Agua mineral incluida", "Seguro de viaje"],
   images: zurichPhotos,
   availableDates: [],
-  // Planes de tour actualizados con los 3 planes
   plans: [{
     id: "zurich-group",
     name: "Tour de Zúrich (Grupo)",
@@ -163,7 +149,6 @@ const zurichDetails = {
     type: "privado-foto",
     maxPeople: 7
   }],
-  // Paradas del itinerario actualizadas con ratings reales
   itineraryStops: [{
     id: "rheinfallquai",
     title: "Rheinfallquai - Cataratas del Rin",
@@ -201,7 +186,6 @@ const zurichDetails = {
   }]
 };
 
-// Reseñas reales de TripAdvisor actualizadas con comentarios auténticos de la URL proporcionada
 const tripAdvisorReviews: Review[] = [{
   id: "1",
   user_name: "Danielpaula G",
@@ -248,9 +232,9 @@ const tripAdvisorReviews: Review[] = [{
   tour_id: "zurich",
   helpful_count: 0
 }];
+
 const toursMap = {
   "zurich": zurichDetails,
-  // Mapear el ID específico del tour de Zürich para que se muestre correctamente
   "485042ff-9395-45ba-bae3-8f0926312733": zurichDetails
 };
 
@@ -267,17 +251,14 @@ const TourDetail = () => {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<TourPlan | null>(null);
 
-  // Agregamos console.logs para ayudar con la depuración
   console.log("TourDetail renderizado con tourId:", tourId);
   console.log("Current path:", location.pathname);
 
-  // Cargar datos del tour desde Supabase y combinarlos con datos locales
   useEffect(() => {
     const fetchTourData = async () => {
       setLoading(true);
       console.log("Iniciando fetchTourData, buscando tour con ID:", tourId);
       
-      // Si estamos en la ruta específica de Zürich
       if (location.pathname === '/tours/zurich') {
         console.log("Usando datos hardcodeados para Tour de Zürich");
         setTour(zurichDetails);
@@ -286,7 +267,6 @@ const TourDetail = () => {
         return;
       }
 
-      // Si tenemos datos hardcoded para este tour, los usamos primero
       const hardcodedTour = tourId ? toursMap[tourId as keyof typeof toursMap] : undefined;
       console.log("¿Encontró tour hardcoded?:", !!hardcodedTour);
       if (hardcodedTour) {
@@ -296,7 +276,6 @@ const TourDetail = () => {
       }
       
       try {
-        // Intentamos cargar datos de Supabase
         if (tourId) {
           console.log("Consultando Supabase para tour:", tourId);
           const { data, error } = await supabase.from('tours').select('*').eq('id', tourId).maybeSingle();
@@ -306,11 +285,9 @@ const TourDetail = () => {
           } else if (data) {
             console.log("Datos recibidos de Supabase:", data);
 
-            // Convertir available_dates de la base de datos a objetos Date
             const dates = data.available_dates ? data.available_dates.map((dateStr: string) => new Date(dateStr)) : [];
             setAvailableDates(dates);
 
-            // Combinar datos de Supabase con datos hardcoded si existen
             setTour(prev => {
               console.log("Actualizando tour con datos de Supabase, previo:", prev?.title);
               return {
@@ -318,13 +295,11 @@ const TourDetail = () => {
                 ...data,
                 images: prev && prev.images && prev.images.length > 0 ? prev.images : [data.image_url],
                 availableDates: dates,
-                // Asegurar que el rating no sea nulo para evitar errores en toFixed
                 rating: data.rating || 0,
                 reviewsCount: data.reviews_count || 0
               };
             });
 
-            // Intentamos cargar reseñas desde Supabase
             const { data: reviewsData, error: reviewsError } = await supabase.from('reviews').select('*').eq('tour_id', tourId);
             if (reviewsError) {
               console.error("Error fetchando reviews:", reviewsError);
@@ -345,13 +320,11 @@ const TourDetail = () => {
                 images: review.images || []
               }));
 
-              // Si no había reviews hardcoded, usamos las de Supabase
               if (!hardcodedTour) {
                 setReviews(formattedReviews);
               }
             }
           } else if (!hardcodedTour) {
-            // Si no hay datos ni en Supabase ni hardcoded
             console.log("No se encontró el tour en Supabase ni hardcoded");
             setTour({
               id: "",
@@ -379,7 +352,6 @@ const TourDetail = () => {
     fetchTourData();
   }, [tourId, location.pathname]);
 
-  // Añadir log adicional después de que se establezca el tour
   useEffect(() => {
     if (tour) {
       console.log("Tour actualizado:", tour.title);
@@ -387,33 +359,6 @@ const TourDetail = () => {
       console.log("Planes disponibles:", tour.plans?.length || 0);
     }
   }, [tour]);
-
-  const handleBooking = () => {
-    if (!date) {
-      toast({
-        title: "Fecha requerida",
-        description: "Por favor, selecciona una fecha para tu reserva",
-        variant: "destructive"
-      });
-      return;
-    }
-    setIsBookingOpen(true);
-  };
-
-  const handleSelectPlan = (plan: TourPlan) => {
-    console.log("Plan seleccionado:", plan.name);
-    setSelectedPlan(plan);
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-    setTimeout(() => setActiveTab("reservar"), 300);
-  };
-
-  const isDateAvailable = (date: Date) => {
-    if (!tour?.availableDates || tour.availableDates.length === 0) return true;
-    return tour.availableDates.some((availableDate: Date) => availableDate.getFullYear() === date.getFullYear() && availableDate.getMonth() === date.getMonth() && availableDate.getDate() === date.getDate());
-  };
 
   const handleVoteHelpful = (reviewId: string) => {
     setReviews(prevReviews => prevReviews.map(review => review.id === reviewId ? {
@@ -463,7 +408,6 @@ const TourDetail = () => {
     );
   }
 
-  // Asegurarse de que rating y reviewsCount nunca sean nulos
   const displayRating = tour.rating || 0;
   const displayReviewsCount = tour.reviewsCount || 0;
 
@@ -483,7 +427,6 @@ const TourDetail = () => {
       <Header />
       
       <main className="flex-grow pt-24 py-0">
-        {/* Breadcrumb navigation simplificado */}
         <div className="container mx-auto px-4 py-4">
           <nav className="flex text-sm">
             <Link to="/" className="text-gray-500 hover:text-red-600">Inicio</Link>
@@ -525,11 +468,10 @@ const TourDetail = () => {
               </div>
               
               <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-8">
-                <TabsList className="grid grid-cols-4 mb-4">
+                <TabsList className="grid grid-cols-3 mb-4">
                   <TabsTrigger value="descripcion">Descripción</TabsTrigger>
                   <TabsTrigger value="itinerario">Itinerario</TabsTrigger>
                   <TabsTrigger value="opiniones">Opiniones ({reviews.length})</TabsTrigger>
-                  <TabsTrigger value="reservar">Reservar</TabsTrigger>
                 </TabsList>
                 
                 <TabsContent value="descripcion" className="mt-0">
@@ -587,17 +529,20 @@ const TourDetail = () => {
                     </div>
                   </div>
                   
-                  {/* Planes de precios en la pestaña de descripción */}
-                  <TourPricing plans={tour.plans || [{
-                  id: "zurich-group",
-                  name: "Tour de Zúrich (Grupo)",
-                  regularPrice: 195,
-                  discountPrice: 170,
-                  description: "Tour en grupo reducido con guía experto, visitas a todos los puntos destacados y entradas incluidas.",
-                  type: "grupal",
-                  maxPeople: 7,
-                  isPromoted: true
-                }]} onSelectPlan={handleSelectPlan} />
+                  <TourPricing 
+                    plans={tour.plans || [{
+                      id: "zurich-group",
+                      name: "Tour de Zúrich (Grupo)",
+                      regularPrice: 195,
+                      discountPrice: 170,
+                      description: "Tour en grupo reducido con guía experto, visitas a todos los puntos destacados y entradas incluidas.",
+                      type: "grupal",
+                      maxPeople: 7,
+                      isPromoted: true
+                    }]} 
+                    tourId={tour.id} 
+                    tourTitle={tour.title}
+                  />
                 </TabsContent>
                 
                 <TabsContent value="itinerario" className="mt-0">
@@ -656,34 +601,6 @@ const TourDetail = () => {
                       </div>)}
                   </div>
                 </TabsContent>
-                
-                <TabsContent value="reservar" className="mt-0">
-                  <div className="bg-white p-6 rounded-lg border border-gray-200">
-                    <h2 className="text-2xl font-bold text-gray-900 mb-4">Reserva tu experiencia</h2>
-                    
-                    {/* Mostrar opciones de planes directamente en la pantalla de reservas */}
-                    <div className="mb-6">
-                      <h3 className="text-lg font-medium mb-4">Selecciona tu plan:</h3>
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        {tour.plans && tour.plans.map((plan: TourPlan) => <div key={plan.id} onClick={() => setSelectedPlan(plan)} className={`border rounded-lg p-4 cursor-pointer transition-all ${selectedPlan?.id === plan.id ? 'border-red-500 bg-red-50' : 'border-gray-200 hover:border-red-200 hover:bg-gray-50'}`}>
-                            <div className="flex justify-between items-start mb-2">
-                              <h4 className="font-medium">{plan.name}</h4>
-                              {plan.isPromoted && <Badge variant="secondary" className="bg-green-100 text-green-800 hover:bg-green-100">
-                                  Popular
-                                </Badge>}
-                            </div>
-                            <p className="text-sm text-gray-600 mb-3">{plan.description}</p>
-                            <div className="flex items-center">
-                              <span className="text-lg font-bold text-red-600">CHF {plan.discountPrice}</span>
-                              {plan.regularPrice > plan.discountPrice && <span className="ml-2 text-sm text-gray-500 line-through">CHF {plan.regularPrice}</span>}
-                            </div>
-                          </div>)}
-                      </div>
-                    </div>
-                    
-                    {selectedPlan && <TourBookingForm tourId={tour.id} tourTitle={tour.title} planId={selectedPlan.id} planName={selectedPlan.name} price={selectedPlan.discountPrice} />}
-                  </div>
-                </TabsContent>
               </Tabs>
             </div>
             
@@ -693,51 +610,57 @@ const TourDetail = () => {
                   <CardContent className="pt-6">
                     <h2 className="text-xl font-bold mb-4">Reserva este tour</h2>
                     
-                    <div className="space-y-4">
-                      <div>
-                        <Label htmlFor="date" className="mb-2 block">Fecha</Label>
-                        <Popover>
-                          <PopoverTrigger asChild>
-                            <Button variant="outline" className="w-full justify-start text-left font-normal">
-                              <CalendarIcon className="mr-2 h-4 w-4" />
-                              {date ? format(date, "PPP", {
-                              locale: es
-                            }) : <span className="text-gray-400">Selecciona una fecha</span>}
+                    <div className="space-y-4 mb-6">
+                      {selectedPlan ? (
+                        <div className="bg-gray-50 p-4 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <div>
+                              <h3 className="font-medium">{selectedPlan.name}</h3>
+                              <p className="text-sm text-gray-500">CHF {selectedPlan.discountPrice.toFixed(2)} por persona</p>
+                            </div>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => setSelectedPlan(null)}
+                              className="text-xs"
+                            >
+                              Cambiar
                             </Button>
-                          </PopoverTrigger>
-                          <PopoverContent className="w-auto p-0" align="start">
-                            <Calendar mode="single" selected={date} onSelect={setDate} initialFocus disabled={date => date < new Date() || tour.availableDates && tour.availableDates.length > 0 && !isDateAvailable(date)} />
-                          </PopoverContent>
-                        </Popover>
-                      </div>
-                      
-                      <div>
-                        <Label htmlFor="people" className="mb-2 block">Personas</Label>
-                        <div className="flex items-center">
-                          <Button type="button" variant="outline" size="icon" className="h-10 w-10 rounded-r-none" onClick={() => setPeople(prev => Math.max(1, prev - 1))} disabled={people <= 1}>
-                            -
-                          </Button>
-                          <Input id="people" type="number" value={people} onChange={e => setPeople(parseInt(e.target.value) || 1)} min={1} max={7} className="h-10 rounded-none text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
-                          <Button type="button" variant="outline" size="icon" className="h-10 w-10 rounded-l-none" onClick={() => setPeople(prev => Math.min(7, prev + 1))} disabled={people >= 7}>
-                            +
-                          </Button>
+                          </div>
                         </div>
-                      </div>
+                      ) : (
+                        <p className="text-gray-500 text-sm">Selecciona un plan en la pestaña de descripción para reservar tu tour.</p>
+                      )}
                     </div>
                   </CardContent>
                   
                   <CardFooter className="flex-col gap-4">
-                    <div className="flex justify-between items-center w-full">
-                      <span className="text-gray-500">Total</span>
-                      <div className="text-right">
-                        <div className="text-2xl font-bold">CHF {tour.price}</div>
-                        <div className="text-sm text-gray-500">por persona</div>
-                      </div>
-                    </div>
+                    {selectedPlan && (
+                      <>
+                        <div className="flex justify-between items-center w-full">
+                          <span className="text-gray-500">Total</span>
+                          <div className="text-right">
+                            <div className="text-2xl font-bold">CHF {selectedPlan.discountPrice.toFixed(2)}</div>
+                            <div className="text-sm text-gray-500">por persona</div>
+                          </div>
+                        </div>
+                        
+                        <AddToCartButton 
+                          tourId={tour.id}
+                          tourTitle={tour.title}
+                          plan={selectedPlan}
+                        />
+                      </>
+                    )}
                     
-                    <Button className="w-full" onClick={() => setActiveTab("reservar")}>
-                      Reservar ahora
-                    </Button>
+                    {!selectedPlan && (
+                      <Button 
+                        className="w-full" 
+                        onClick={() => setActiveTab("descripcion")}
+                      >
+                        Ver planes y precios
+                      </Button>
+                    )}
                   </CardFooter>
                 </Card>
               </div>

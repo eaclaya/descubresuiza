@@ -10,8 +10,8 @@ import {
   CardTitle 
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Button } from "@/components/ui/button";
 import { Users, Calendar, Camera } from "lucide-react";
+import AddToCartButton from "./AddToCartButton";
 
 export interface TourPlan {
   id: string;
@@ -26,10 +26,11 @@ export interface TourPlan {
 
 interface TourPricingProps {
   plans: TourPlan[];
-  onSelectPlan: (plan: TourPlan) => void;
+  tourId: string;
+  tourTitle: string;
 }
 
-const TourPricing: React.FC<TourPricingProps> = ({ plans, onSelectPlan }) => {
+const TourPricing: React.FC<TourPricingProps> = ({ plans, tourId, tourTitle }) => {
   if (!plans || plans.length === 0) {
     return (
       <div className="mt-8">
@@ -104,12 +105,11 @@ const TourPricing: React.FC<TourPricingProps> = ({ plans, onSelectPlan }) => {
             </CardContent>
             
             <CardFooter>
-              <Button 
-                className="w-full bg-red-600 hover:bg-red-700 text-white transition-colors duration-300" 
-                onClick={() => onSelectPlan(plan)}
-              >
-                Reservar
-              </Button>
+              <AddToCartButton 
+                tourId={tourId}
+                tourTitle={tourTitle}
+                plan={plan}
+              />
             </CardFooter>
           </Card>
         ))}

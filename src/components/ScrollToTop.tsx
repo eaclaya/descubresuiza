@@ -1,9 +1,10 @@
 
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Desplazar la vista hacia arriba cuando cambia la ruta
@@ -15,9 +16,9 @@ const ScrollToTop = () => {
     
     // Redirecciones específicas para ciertos tours
     if (pathname === '/zurich' || pathname === '/tour/485042ff-9395-45ba-bae3-8f0926312733') {
-      window.location.href = '/tours/zurich';
+      navigate('/tours/zurich', { replace: true });
     }
-  }, [pathname]);
+  }, [pathname, navigate]);
 
   return null;
 };
