@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { useParams, Link, useLocation } from "react-router-dom";
+import React, { useEffect } from "react";
+import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
@@ -205,7 +205,7 @@ const alpesDetails = {
         <h3 class="text-xl font-bold mb-3">Descripción General</h3>
         <p class="mb-4">Te acompañamos a hacer realidad tu sueño de explorar los Alpes suizos. Durante el tour, tendrás la oportunidad de descubrir algunos de los destinos más espectaculares de la región. Visitaremos el Lago Lungern, famoso por sus aguas turquesas y cristalinas, rodeado de frondosos bosques y majestuosas montañas, ideal para tomar fotografías y disfrutar de la naturaleza.</p>
         
-        <p class="mb-4">Luego, realizaremos una breve caminata hasta las Cataratas de Giessbach, donde podrás admirar las impresionantes vistas al lago y al encantador Hotel Giessbach. Continuaremos hacia Grindelwald, un pintoresco pueblo alpino situado en la región de Jungfrau, conocido por su paisaje montañoso y su proximidad a la cara norte del Eiger, donde podrás disfrutar de vistas panorámicas en teleférico, hacer compras o relajarte en un entorno único.</p>
+        <p class="mb-4">Luego, realizaremos una breve caminata hasta las Cataratas de Giessbach, donde podrás admirar las impresionantes vistas al lago y al histórico Hotel Giessbach. Continuaremos hacia Grindelwald, un pintoresco pueblo alpino situado en la región de Jungfrau, conocido por su paisaje montañoso y su proximidad a la cara norte del Eiger, donde podrás disfrutar de vistas panorámicas en teleférico, hacer compras o relajarte en un entorno único.</p>
         
         <p>Finalmente, llegaremos a Lauterbrunnen, un valle espectacular con 72 cascadas, acantilados y praderas exuberantes, ideal para un paseo relajante y para apreciar la belleza natural del lugar. Estos destinos han sido cuidadosamente seleccionados para ofrecerte lo mejor de Suiza, y, si lo deseas, podemos personalizar el itinerario añadiendo o eliminando paradas según tus intereses.</p>
       </div>
@@ -385,12 +385,13 @@ const toursMap = {
   "alpes": alpesDetails
 };
 
-const TourDetail = () => {
-  const {
-    tourId
-  } = useParams<{
-    tourId: string;
-  }>();
+interface TourDetailProps {
+  tourId?: string;
+}
+
+const TourDetail: React.FC<TourDetailProps> = ({ tourId }) => {
+  const params = useParams();
+  const currentTourId = tourId || params.tourId;
   const location = useLocation();
   const [tour, setTour] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -401,12 +402,12 @@ const TourDetail = () => {
   const [activeTab, setActiveTab] = useState("descripcion");
   const [reviews, setReviews] = useState<Review[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<TourPlan | null>(null);
-  console.log("TourDetail renderizado con tourId:", tourId);
+  console.log("TourDetail renderizado con tourId:", currentTourId);
   console.log("Current path:", location.pathname);
   useEffect(() => {
     const fetchTourData = async () => {
       setLoading(true);
-      console.log("Iniciando fetchTourData, buscando tour con ID:", tourId);
+      console.log("Iniciando fetchTourData, buscando tour con ID:", currentTourId);
       
       if (location.pathname === '/tours/zurich') {
         console.log("Usando datos hardcodeados para Tour de Zürich");
@@ -424,7 +425,7 @@ const TourDetail = () => {
         return;
       }
       
-      const hardcodedTour = tourId ? toursMap[tourId as keyof typeof toursMap] : undefined;
+      const hardcodedTour = currentTourId ? toursMap[currentTourId as keyof typeof toursMap] : undefined;
       console.log("¿Encontró tour hardcoded?:", !!hardcodedTour);
       if (hardcodedTour) {
         console.log("Usando tour hardcoded:", hardcodedTour.title);
@@ -432,12 +433,12 @@ const TourDetail = () => {
         setReviews(tripAdvisorReviews.filter(review => review.tour_id === "zurich"));
       }
       try {
-        if (tourId) {
-          console.log("Consultando Supabase para tour:", tourId);
+        if (currentTourId) {
+          console.log("Consultando Supabase para tour:", currentTourId);
           const {
             data,
             error
-          } = await supabase.from('tours').select('*').eq('id', tourId).maybeSingle();
+          } = await supabase.from('tours').select('*').eq('id', currentTourId).maybeSingle();
           if (error) {
             console.error("Error fetchando tour desde Supabase:", error);
           } else if (data) {
@@ -458,7 +459,7 @@ const TourDetail = () => {
             const {
               data: reviewsData,
               error: reviewsError
-            } = await supabase.from('reviews').select('*').eq('tour_id', tourId);
+            } = await supabase.from('reviews').select('*').eq('tour_id', currentTourId);
             if (reviewsError) {
               console.error("Error fetchando reviews:", reviewsError);
             } else if (reviewsData && reviewsData.length > 0) {
@@ -507,7 +508,7 @@ const TourDetail = () => {
       }
     };
     fetchTourData();
-  }, [tourId, location.pathname]);
+  }, [currentTourId, location.pathname]);
   useEffect(() => {
     if (tour) {
       console.log("Tour actualizado:", tour.title);
@@ -566,7 +567,7 @@ const TourDetail = () => {
         <meta property="og:description" content={tour.description} />
         <meta property="og:image" content={tour.images?.[0] || ""} />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href={`https://descubresuiza.com/tour/${tourId}`} />
+        <link rel="canonical" href={`https://descubresuiza.com/tour/${currentTourId}`} />
       </Helmet>
       
       <Header />
