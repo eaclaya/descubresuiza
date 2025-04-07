@@ -485,7 +485,12 @@ const TourDetail = ({ tourId: propsTourId }: { tourId?: string }) => {
               <h2 className="text-2xl font-bold mb-4">Ubicación</h2>
               <div className="bg-gray-100 rounded-lg overflow-hidden aspect-video">
                 {tourData.lat && tourData.lng ? (
-                  <TourMap lat={tourData.lat} lng={tourData.lng} zoom={10} />
+                  <TourMap 
+                    lat={tourData.lat} 
+                    lng={tourData.lng} 
+                    zoom={10} 
+                    locations={[]} 
+                  />
                 ) : (
                   <iframe 
                     src={tourData.mapUrl} 

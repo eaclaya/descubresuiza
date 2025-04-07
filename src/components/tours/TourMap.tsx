@@ -21,21 +21,28 @@ interface Location {
 }
 
 interface TourMapProps {
-  locations: Location[];
+  locations?: Location[];
   center?: Coordinates;
   zoom?: number;
+  lat?: number; // Add direct lat prop
+  lng?: number; // Add direct lng prop
 }
 
 const TourMap: React.FC<TourMapProps> = ({ 
-  locations, 
-  center = { lng: 8.5417, lat: 47.3769 }, // Centro por defecto en Zürich
-  zoom = 9 
+  locations = [], 
+  center,
+  zoom = 9,
+  lat,
+  lng
 }) => {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
   const [mapboxToken, setMapboxToken] = useState<string>("");
   const [tokenSubmitted, setTokenSubmitted] = useState<boolean>(false);
   const [mapLoaded, setMapLoaded] = useState<boolean>(false);
+  
+  // Determine final center coordinates from props
+  const finalCenter = center || (lat && lng ? { lat, lng } : { lng: 8.5417, lat: 47.3769 });
   
   // Inicializa el mapa cuando se proporciona el token
   useEffect(() => {
@@ -47,7 +54,7 @@ const TourMap: React.FC<TourMapProps> = ({
       map.current = new mapboxgl.Map({
         container: mapContainer.current,
         style: 'mapbox://styles/mapbox/streets-v11',
-        center: [center.lng, center.lat],
+        center: [finalCenter.lng, finalCenter.lat],
         zoom: zoom
       });
   
@@ -61,63 +68,74 @@ const TourMap: React.FC<TourMapProps> = ({
       map.current.on('load', () => {
         setMapLoaded(true);
         
-        // Agregar marcadores para cada ubicación
-        locations.forEach((location, index) => {
-          // Crear elemento personalizado como marcador
+        // If no locations provided but we have lat/lng, add a single marker
+        if (locations.length === 0 && (lat || center)) {
           const el = document.createElement('div');
           el.className = 'marker';
-          el.innerHTML = `<div class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-sm">${index + 1}</div>`;
+          el.innerHTML = `<div class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-sm">1</div>`;
           
-          // Crear y agregar el marcador al mapa
           new mapboxgl.Marker(el)
-            .setLngLat([location.coordinates.lng, location.coordinates.lat])
-            .setPopup(new mapboxgl.Popup({ offset: 25 })
-              .setHTML(`<h3 class="font-bold">${location.name}</h3><p>${location.description}</p>`))
+            .setLngLat([finalCenter.lng, finalCenter.lat])
             .addTo(map.current!);
-        });
-        
-        // Si hay más de una ubicación, crear una ruta entre ellas
-        if (locations.length > 1) {
-          // Crear una línea para conectar los puntos
-          const routeCoordinates = locations.map(location => 
-            [location.coordinates.lng, location.coordinates.lat]
-          );
+        } else {
+          // Agregar marcadores para cada ubicación
+          locations.forEach((location, index) => {
+            // Crear elemento personalizado como marcador
+            const el = document.createElement('div');
+            el.className = 'marker';
+            el.innerHTML = `<div class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-sm">${index + 1}</div>`;
+            
+            // Crear y agregar el marcador al mapa
+            new mapboxgl.Marker(el)
+              .setLngLat([location.coordinates.lng, location.coordinates.lat])
+              .setPopup(new mapboxgl.Popup({ offset: 25 })
+                .setHTML(`<h3 class="font-bold">${location.name}</h3><p>${location.description}</p>`))
+              .addTo(map.current!);
+          });
           
-          map.current!.addSource('route', {
-            'type': 'geojson',
-            'data': {
-              'type': 'Feature',
-              'properties': {},
-              'geometry': {
-                'type': 'LineString',
-                'coordinates': routeCoordinates
+          // Si hay más de una ubicación, crear una ruta entre ellas
+          if (locations.length > 1) {
+            // Crear una línea para conectar los puntos
+            const routeCoordinates = locations.map(location => 
+              [location.coordinates.lng, location.coordinates.lat]
+            );
+            
+            map.current!.addSource('route', {
+              'type': 'geojson',
+              'data': {
+                'type': 'Feature',
+                'properties': {},
+                'geometry': {
+                  'type': 'LineString',
+                  'coordinates': routeCoordinates
+                }
               }
-            }
-          });
-          
-          map.current!.addLayer({
-            'id': 'route',
-            'type': 'line',
-            'source': 'route',
-            'layout': {
-              'line-join': 'round',
-              'line-cap': 'round'
-            },
-            'paint': {
-              'line-color': '#e53e3e',
-              'line-width': 4,
-              'line-dasharray': [2, 1]
-            }
-          });
-          
-          // Ajustar el mapa para mostrar todas las ubicaciones
-          const bounds = new mapboxgl.LngLatBounds();
-          routeCoordinates.forEach(coord => bounds.extend(coord as [number, number]));
-          
-          map.current!.fitBounds(bounds, {
-            padding: { top: 50, bottom: 50, left: 50, right: 50 },
-            maxZoom: 15
-          });
+            });
+            
+            map.current!.addLayer({
+              'id': 'route',
+              'type': 'line',
+              'source': 'route',
+              'layout': {
+                'line-join': 'round',
+                'line-cap': 'round'
+              },
+              'paint': {
+                'line-color': '#e53e3e',
+                'line-width': 4,
+                'line-dasharray': [2, 1]
+              }
+            });
+            
+            // Ajustar el mapa para mostrar todas las ubicaciones
+            const bounds = new mapboxgl.LngLatBounds();
+            routeCoordinates.forEach(coord => bounds.extend(coord as [number, number]));
+            
+            map.current!.fitBounds(bounds, {
+              padding: { top: 50, bottom: 50, left: 50, right: 50 },
+              maxZoom: 15
+            });
+          }
         }
       });
     } catch (error) {
@@ -129,7 +147,7 @@ const TourMap: React.FC<TourMapProps> = ({
         map.current.remove();
       }
     };
-  }, [mapboxToken, tokenSubmitted, locations, center, zoom]);
+  }, [mapboxToken, tokenSubmitted, locations, finalCenter, zoom, lat, lng]);
   
   const handleTokenSubmit = (e: React.FormEvent) => {
     e.preventDefault();
