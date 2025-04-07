@@ -55,7 +55,7 @@ const MobileNav = ({
       path: "/tours", 
       text: "Tours",
       submenu: [
-        { path: "/tours/zurich", text: "Zurich" },
+        { path: "/zurich", text: "Zurich" }, // Actualizado para ir directamente a /zurich
         { path: "/tours/alpes", text: "Alpes Suizos" },
         { path: "/tours/privados", text: "Tours Privados" },
         { path: "/tours/grupos", text: "Tours en Grupo" }
@@ -72,7 +72,13 @@ const MobileNav = ({
       ] 
     },
     { path: "/blog", text: "Blog" },
-    { path: "/sobre-nosotros", text: "Sobre Nosotros" },
+    { 
+      path: "/sobre-nosotros", 
+      text: "Sobre Nosotros",
+      submenu: [
+        { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" } // Agregado enlace al equipo
+      ]
+    },
     { path: "/contacto", text: "Contacto" }
   ];
 
@@ -203,27 +209,25 @@ const MobileNav = ({
               
               {user ? (
                 <>
-                  <Button 
-                    variant="outline" 
-                    className="justify-start"
+                  <div 
+                    className="flex items-center justify-start p-3 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors cursor-pointer"
                     onClick={() => {
                       onDashboardClick();
                       onClose();
                     }}
                   >
-                    <User className="h-5 w-5 mr-3" />
-                    Mi Cuenta
-                  </Button>
-                  <Button 
-                    variant="outline"
-                    className="justify-start text-red-600 hover:text-red-700" 
+                    <User className="h-5 w-5 mr-3 text-gray-600" />
+                    <span>Mi Cuenta</span>
+                  </div>
+                  <div 
+                    className="flex items-center justify-start p-3 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors cursor-pointer text-red-600"
                     onClick={() => {
                       onSignOutClick();
                       onClose();
                     }}
                   >
-                    Cerrar Sesión
-                  </Button>
+                    <span>Cerrar Sesión</span>
+                  </div>
                 </>
               ) : (
                 <Button 

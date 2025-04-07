@@ -122,39 +122,37 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
             </Tooltip>
           </TooltipProvider>
           
-          {/* Menú desplegable con z-index superior y mejor posicionamiento */}
-          <div 
-            className={cn(
-              "absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50",
-              dropdownOpen ? "block" : "hidden"
-            )}
-            style={{ zIndex: 100 }}
-            role="menu"
-            aria-orientation="vertical"
-            aria-labelledby="user-menu-button"
-          >
-            <button 
-              onClick={handleDashboardClick} 
-              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
-              role="menuitem"
+          {/* Menú desplegable */}
+          {dropdownOpen && (
+            <div 
+              className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-[100]"
+              role="menu"
+              aria-orientation="vertical"
+              aria-labelledby="user-menu-button"
             >
-              Dashboard
-            </button>
-            <button 
-              onClick={handleReservationsClick} 
-              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
-              role="menuitem"
-            >
-              Mis Reservas
-            </button>
-            <button 
-              onClick={handleSignOut} 
-              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
-              role="menuitem"
-            >
-              Cerrar Sesión
-            </button>
-          </div>
+              <div 
+                onClick={handleDashboardClick} 
+                className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
+                role="menuitem"
+              >
+                Dashboard
+              </div>
+              <div 
+                onClick={handleReservationsClick} 
+                className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
+                role="menuitem"
+              >
+                Mis Reservas
+              </div>
+              <div 
+                onClick={handleSignOut} 
+                className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 cursor-pointer"
+                role="menuitem"
+              >
+                Cerrar Sesión
+              </div>
+            </div>
+          )}
         </div>
       ) : (
         <Button 

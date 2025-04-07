@@ -28,7 +28,7 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
       title: "Tours",
       path: "/tours",
       submenu: [
-        { title: "Tours en Zurich", path: "/tours/zurich" },
+        { title: "Tours en Zurich", path: "/zurich" }, // Actualizado para ir directamente a /zurich
         { title: "Tours Alpinos", path: "/tours/alpes" },
         { title: "Tours Privados", path: "/tours/privados" },
         { title: "Tours en Grupo", path: "/tours/grupos" }
@@ -70,6 +70,10 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
   const handleMouseLeave = () => {
     setActiveDropdown(null);
   };
+
+  const handleItemClick = () => {
+    setActiveDropdown(null);
+  };
   
   return (
     <nav className="hidden md:block ml-6">
@@ -89,6 +93,7 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
                   ? "text-gray-700" 
                   : "text-white hover:text-white/90"
               )}
+              onClick={handleItemClick}
             >
               {item.title}
               {item.submenu.length > 0 && (
@@ -104,7 +109,7 @@ const DesktopNav = ({ isScrolled, isHomePage }: DesktopNavProps) => {
                     key={subItem.title}
                     to={subItem.path}
                     className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
-                    onClick={() => setActiveDropdown(null)}
+                    onClick={handleItemClick}
                   >
                     {subItem.title}
                   </Link>
