@@ -24,7 +24,6 @@ import TourImages from "@/components/tours/TourImages";
 import TourPricing, { TourPlan } from "@/components/tours/TourPricing";
 import TourItinerary, { ItineraryStop } from "@/components/tours/TourItinerary";
 
-// Definir la interfaz para la estructura del tour desde Supabase
 interface SupabaseTour {
   id: string;
   title: string;
@@ -43,7 +42,6 @@ interface SupabaseTour {
   updated_at: string;
 }
 
-// Interfaz para las reseñas
 interface Review {
   id: string;
   user_name: string;
@@ -56,7 +54,6 @@ interface Review {
   images?: string[];
 }
 
-// Interfaz para las reseñas de Supabase
 interface SupabaseReview {
   id: string;
   tour_id: string;
@@ -71,24 +68,16 @@ interface SupabaseReview {
   images?: string[];
 }
 
-// Actualizamos las imágenes del tour de Zürich con las nuevas fotos subidas
-// Importante: Cambiamos el orden para que la primera sea la panorámica de la ciudad
-const zurichPhotos = ["/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png",
-// Vista panorámica de la ciudad (AHORA PRIMERA)
-"/lovable-uploads/a3fbecb4-68d2-44cd-9dab-9e0ae44f0d72.png",
-// Centro de Zúrich con el reloj
-"/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",
-// Grossmünster desde el río
-"/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png",
-// Vista panorámica del río y edificios
-"/lovable-uploads/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png",
-// Torres del Grossmünster
-"/lovable-uploads/64588727-f15f-4ad0-815d-ab6371eb72b0.png",
-// Cataratas del Rin
-"/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png" // Grossmünster desde el puente
+const zurichPhotos = [
+  "/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png",
+  "/lovable-uploads/a3fbecb4-68d2-44cd-9dab-9e0ae44f0d72.png",
+  "/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",
+  "/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png",
+  "/lovable-uploads/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png",
+  "/lovable-uploads/64588727-f15f-4ad0-815d-ab6371eb72b0.png",
+  "/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png"
 ];
 
-// Tour Details de Zürich actualizado con información completa y las nuevas fotos
 const zurichDetails = {
   id: "zurich",
   title: "Tour de Zúrich, Fábrica de Chocolate Lindt y Cataratas del Rin",
@@ -136,7 +125,6 @@ const zurichDetails = {
   features: ["Visita a las Cataratas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt", "Degustación de chocolate premium", "Guía en español e inglés", "Transporte privado", "Grupos reducidos (máx. 7 personas)", "Conexión WiFi a bordo", "Vehículo con aire acondicionado", "Guía conductor con atención personalizada", "Recogida en el hotel", "Entradas incluidas", "Agua mineral incluida", "Seguro de viaje"],
   images: zurichPhotos,
   availableDates: [],
-  // Planes de tour actualizados con los 3 planes
   plans: [{
     id: "zurich-group",
     name: "Tour de Zúrich (Grupo)",
@@ -163,7 +151,6 @@ const zurichDetails = {
     type: "privado-foto",
     maxPeople: 7
   }],
-  // Paradas del itinerario actualizadas con ratings reales
   itineraryStops: [{
     id: "rheinfallquai",
     title: "Rheinfallquai - Cataratas del Rin",
@@ -201,7 +188,6 @@ const zurichDetails = {
   }]
 };
 
-// Reseñas reales de TripAdvisor actualizadas con comentarios auténticos de la URL proporcionada
 const tripAdvisorReviews: Review[] = [{
   id: "1",
   user_name: "Danielpaula G",
@@ -248,11 +234,12 @@ const tripAdvisorReviews: Review[] = [{
   tour_id: "zurich",
   helpful_count: 0
 }];
+
 const toursMap = {
   "zurich": zurichDetails,
-  // Mapear el ID específico del tour de Zürich para que se muestre correctamente
   "485042ff-9395-45ba-bae3-8f0926312733": zurichDetails
 };
+
 const TourDetail = () => {
   const {
     tourId
@@ -269,17 +256,17 @@ const TourDetail = () => {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<TourPlan | null>(null);
 
-  // Agregamos console.logs para ayudar con la depuración
   console.log("TourDetail renderizado con tourId:", tourId);
 
-  // Cargar datos del tour desde Supabase y combinarlos con datos locales
   useEffect(() => {
     const fetchTourData = async () => {
       setLoading(true);
       console.log("Iniciando fetchTourData, buscando tour con ID:", tourId);
 
-      // Si tenemos datos hardcoded para este tour, los usamos primero
-      const hardcodedTour = tourId ? toursMap[tourId as keyof typeof toursMap] : undefined;
+      const effectiveTourId = window.location.pathname === '/zurich' ? 'zurich' : tourId;
+      console.log("ID efectivo del tour:", effectiveTourId);
+
+      const hardcodedTour = effectiveTourId ? toursMap[effectiveTourId as keyof typeof toursMap] : undefined;
       console.log("¿Encontró tour hardcoded?:", !!hardcodedTour);
       if (hardcodedTour) {
         console.log("Usando tour hardcoded:", hardcodedTour.title);
@@ -287,23 +274,22 @@ const TourDetail = () => {
         setReviews(tripAdvisorReviews.filter(review => review.tour_id === "zurich"));
       }
       try {
-        // Intentamos cargar datos de Supabase
-        if (tourId) {
-          console.log("Consultando Supabase para tour:", tourId);
-          const {
-            data,
-            error
-          } = await supabase.from('tours').select('*').eq('id', tourId).maybeSingle();
+        if (effectiveTourId) {
+          console.log("Consultando Supabase para tour:", effectiveTourId);
+          const { data, error } = await supabase
+            .from('tours')
+            .select('*')
+            .eq('id', effectiveTourId)
+            .maybeSingle();
+            
           if (error) {
             console.error("Error fetchando tour desde Supabase:", error);
           } else if (data) {
             console.log("Datos recibidos de Supabase:", data);
 
-            // Convertir available_dates de la base de datos a objetos Date
             const dates = data.available_dates ? data.available_dates.map((dateStr: string) => new Date(dateStr)) : [];
             setAvailableDates(dates);
 
-            // Combinar datos de Supabase con datos hardcoded si existen
             setTour(prev => {
               console.log("Actualizando tour con datos de Supabase, previo:", prev?.title);
               return {
@@ -311,13 +297,11 @@ const TourDetail = () => {
                 ...data,
                 images: prev && prev.images && prev.images.length > 0 ? prev.images : [data.image_url],
                 availableDates: dates,
-                // Asegurar que el rating no sea nulo para evitar errores en toFixed
                 rating: data.rating || 0,
                 reviewsCount: data.reviews_count || 0
               };
             });
 
-            // Intentamos cargar reseñas desde Supabase
             const {
               data: reviewsData,
               error: reviewsError
@@ -341,13 +325,11 @@ const TourDetail = () => {
                 images: review.images || []
               }));
 
-              // Si no había reviews hardcoded, usamos las de Supabase
               if (!hardcodedTour) {
                 setReviews(formattedReviews);
               }
             }
           } else if (!hardcodedTour) {
-            // Si no hay datos ni en Supabase ni hardcoded
             console.log("No se encontró el tour en Supabase ni hardcoded");
             setTour({
               id: "",
@@ -375,7 +357,6 @@ const TourDetail = () => {
     fetchTourData();
   }, [tourId]);
 
-  // Añadir log adicional después de que se establezca el tour
   useEffect(() => {
     if (tour) {
       console.log("Tour actualizado:", tour.title);
@@ -383,6 +364,7 @@ const TourDetail = () => {
       console.log("Planes disponibles:", tour.plans?.length || 0);
     }
   }, [tour]);
+
   const handleBooking = () => {
     if (!date) {
       toast({
@@ -394,6 +376,7 @@ const TourDetail = () => {
     }
     setIsBookingOpen(true);
   };
+
   const handleSelectPlan = (plan: TourPlan) => {
     console.log("Plan seleccionado:", plan.name);
     setSelectedPlan(plan);
@@ -403,10 +386,12 @@ const TourDetail = () => {
     });
     setTimeout(() => setActiveTab("reservar"), 300);
   };
+
   const isDateAvailable = (date: Date) => {
     if (!tour?.availableDates || tour.availableDates.length === 0) return true;
     return tour.availableDates.some((availableDate: Date) => availableDate.getFullYear() === date.getFullYear() && availableDate.getMonth() === date.getMonth() && availableDate.getDate() === date.getDate());
   };
+
   const handleVoteHelpful = (reviewId: string) => {
     setReviews(prevReviews => prevReviews.map(review => review.id === reviewId ? {
       ...review,
@@ -418,11 +403,13 @@ const TourDetail = () => {
       duration: 3000
     });
   };
+
   const renderStarRating = (rating: number) => {
     return <div className="flex items-center">
         {[...Array(5)].map((_, i) => <Star key={i} className={`h-4 w-4 ${i < Math.floor(rating) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} />)}
       </div>;
   };
+
   if (loading) {
     return <div className="min-h-screen flex flex-col">
         <Header />
@@ -432,6 +419,7 @@ const TourDetail = () => {
         <Footer />
       </div>;
   }
+
   if (!tour) {
     return <div className="min-h-screen flex flex-col">
         <Header />
@@ -448,9 +436,9 @@ const TourDetail = () => {
       </div>;
   }
 
-  // Asegurarse de que rating y reviewsCount nunca sean nulos
   const displayRating = tour.rating || 0;
   const displayReviewsCount = tour.reviewsCount || 0;
+
   return <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>{tour.title} | Descubre Suiza</title>
@@ -466,7 +454,6 @@ const TourDetail = () => {
       <Header />
       
       <main className="flex-grow pt-24 py-0">
-        {/* Breadcrumb navigation simplificado */}
         <div className="container mx-auto px-4 py-4">
           <nav className="flex text-sm">
             <Link to="/" className="text-gray-500 hover:text-red-600">Inicio</Link>
@@ -570,7 +557,6 @@ const TourDetail = () => {
                     </div>
                   </div>
                   
-                  {/* Planes de precios en la pestaña de descripción */}
                   <TourPricing plans={tour.plans || [{
                   id: "zurich-group",
                   name: "Tour de Zúrich (Grupo)",
@@ -644,7 +630,6 @@ const TourDetail = () => {
                   <div className="bg-white p-6 rounded-lg border border-gray-200">
                     <h2 className="text-2xl font-bold text-gray-900 mb-4">Reserva tu experiencia</h2>
                     
-                    {/* Mostrar opciones de planes directamente en la pantalla de reservas */}
                     <div className="mb-6">
                       <h3 className="text-lg font-medium mb-4">Selecciona tu plan:</h3>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -732,4 +717,5 @@ const TourDetail = () => {
       <Footer />
     </div>;
 };
+
 export default TourDetail;

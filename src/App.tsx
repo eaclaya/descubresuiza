@@ -67,7 +67,13 @@ const AppRoutes = () => {
     <Routes>
       <Route path="/" element={<Index_Updated />} />
       <Route path="/tours" element={<Tours />} />
+      
+      {/* Nueva ruta optimizada para Tour de Zürich */}
+      <Route path="/zurich" element={<TourDetail />} />
+      {/* Redirección desde la ruta antigua a la nueva */}
       <Route path="/tour/:tourId" element={<TourDetail />} />
+      <Route path="/tours/zurich" element={<Navigate to="/zurich" replace />} />
+      
       <Route path="/experiencias" element={<Experiencias />} />
       <Route path="/servicios" element={<Servicios />} />
       <Route path="/blog" element={<Blog />} />
@@ -118,7 +124,6 @@ const AppRoutes = () => {
       <Route path="/experiencias/gastronomia" element={<PlaceholderPage />} />
       
       {/* Rutas de submenu para tours con páginas placeholder */}
-      <Route path="/tours/zurich" element={<PlaceholderPage />} />
       <Route path="/tours/alpes" element={<PlaceholderPage />} />
       <Route path="/tours/privados" element={<PlaceholderPage />} />
       <Route path="/tours/grupos" element={<PlaceholderPage />} />
