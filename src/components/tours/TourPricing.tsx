@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Badge } from "@/components/ui/badge";
 import { 
@@ -12,6 +11,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Users, Calendar, Camera } from "lucide-react";
 import AddToCartButton from "./AddToCartButton";
+import { TourPlan } from './types';
 
 export interface TourPlan {
   id: string;

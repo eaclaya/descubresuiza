@@ -1,4 +1,3 @@
-
 import React from "react";
 import { 
   CalendarCheck, 
@@ -20,21 +19,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-
-export interface ItineraryStop {
-  id: string;
-  title: string;
-  duration: string;
-  description: string;
-  imageUrl?: string;
-  rating?: number;
-  reviewCount?: number;
-  includesEntry?: boolean;
-}
-
-interface TourItineraryProps {
-  stops: ItineraryStop[];
-}
+import { ItineraryStop, TourItineraryProps } from './types';
 
 const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
   const [expandedStops, setExpandedStops] = React.useState<{[key: string]: boolean}>({});
@@ -46,9 +31,7 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
     }));
   };
 
-  // Renderizar estrellas con valor decimal
   const renderRating = (rating: number = 0) => {
-    // Si no hay rating, no mostramos estrellas
     if (!rating) return null;
     
     return (
@@ -58,10 +41,8 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
             const difference = rating - (star - 1);
             
             if (difference >= 1) {
-              // Estrella completa
               return <Star key={star} className="h-3.5 w-3.5 text-amber-400 fill-amber-400" />;
             } else if (difference > 0 && difference < 1) {
-              // La última estrella es parcial, utilizamos un truco visual
               return (
                 <div key={star} className="relative">
                   <Star className="h-3.5 w-3.5 text-gray-300" />
@@ -71,7 +52,6 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
                 </div>
               );
             } else {
-              // Estrella vacía
               return <Star key={star} className="h-3.5 w-3.5 text-gray-300" />;
             }
           })}
@@ -96,18 +76,15 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
       </div>
       
       <div className="relative">
-        {/* Línea vertical del itinerario */}
         <div className="absolute left-3 top-4 bottom-4 w-0.5 bg-gray-200"></div>
         
         {stops.map((stop, index) => (
           <div key={stop.id} className="relative mb-8 last:mb-0">
             <div className="flex">
-              {/* Círculo numerado */}
               <div className="z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red-600 text-white font-medium text-sm">
                 {index + 1}
               </div>
               
-              {/* Contenido de la parada */}
               <Card className="ml-4 flex-1 border-gray-200">
                 <CardContent className="p-4">
                   <div className="flex flex-col md:flex-row gap-4">
