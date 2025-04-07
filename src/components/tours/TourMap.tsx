@@ -7,24 +7,6 @@ import { Button } from '@/components/ui/button';
 import { Info } from 'lucide-react';
 import { TourMapProps } from './types';
 
-interface Coordinates {
-  lng: number;
-  lat: number;
-}
-
-interface Location {
-  id: string;
-  name: string;
-  description: string;
-  coordinates: Coordinates;
-}
-
-interface TourMapProps {
-  locations: Location[];
-  center?: Coordinates;
-  zoom?: number;
-}
-
 const TourMap: React.FC<TourMapProps> = ({ 
   locations, 
   center = { lng: 8.5417, lat: 47.3769 }, // Centro por defecto en Zürich

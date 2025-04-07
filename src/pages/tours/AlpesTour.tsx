@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Helmet } from "react-helmet-async";
 import { Clock, Calendar, Users, Star, CheckCircle2, X, Mountain, Droplets, Camera, MapPin, Info } from "lucide-react";
@@ -151,7 +150,7 @@ const AlpesTour = () => {
       regularPrice: 250.00,
       discountPrice: 220.00,
       description: "Tour en grupo con guía, máximo 7 personas. Incluye entrada a Giessbach Falls.",
-      type: "grupal",
+      type: "grupal" as const,
       maxPeople: 7,
       isPromoted: true
     },
@@ -161,7 +160,7 @@ const AlpesTour = () => {
       regularPrice: 1100.00,
       discountPrice: 950.00,
       description: "Tour privado exclusivo para ti y tus acompañantes. Incluye entrada a Giessbach Falls.",
-      type: "privado",
+      type: "privado" as const,
       maxPeople: 7
     },
     {
@@ -170,7 +169,7 @@ const AlpesTour = () => {
       regularPrice: 1400.00,
       discountPrice: 1250.00,
       description: "Tour privado con sesión fotográfica profesional. Incluye entrada a Giessbach Falls y copia digital de todas las fotos.",
-      type: "privado-foto",
+      type: "privado-foto" as const,
       maxPeople: 7
     }
   ];
@@ -189,11 +188,11 @@ const AlpesTour = () => {
         <Breadcrumb className="mb-4">
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink as={Link} to="/">Inicio</BreadcrumbLink>
+              <BreadcrumbLink href="/">Inicio</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink as={Link} to="/tours">Tours</BreadcrumbLink>
+              <BreadcrumbLink href="/tours">Tours</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
