@@ -1,127 +1,91 @@
 
-import { useState, useEffect } from 'react';
-import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import React, { useState } from "react";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { ChevronLeft, ChevronRight, Camera } from "lucide-react";
 
 interface TourImagesProps {
   images: string[];
   title: string;
 }
 
-const TourImages = ({ images, title }: TourImagesProps) => {
-  const [mainImage, setMainImage] = useState<string>(images[0] || '');
-  const [isOpen, setIsOpen] = useState(false);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  
-  useEffect(() => {
-    // Update main image when images prop changes
-    if (images.length > 0 && !images.includes(mainImage)) {
-      setMainImage(images[0]);
-    }
-  }, [images, mainImage]);
-  
-  const handleThumbnailClick = (image: string, index: number) => {
-    setMainImage(image);
+const TourImages: React.FC<TourImagesProps> = ({ images, title }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const nextImage = () => {
+    setActiveIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
-  
-  const handleMainImageClick = () => {
-    const index = images.indexOf(mainImage);
-    setCurrentImageIndex(index >= 0 ? index : 0);
-    setIsOpen(true);
+
+  const prevImage = () => {
+    setActiveIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };
-  
-  const handlePrevious = () => {
-    setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+
+  const handleThumbnailClick = (index: number) => {
+    setActiveIndex(index);
   };
-  
-  const handleNext = () => {
-    setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-  };
-  
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowLeft') {
-      handlePrevious();
-    } else if (e.key === 'ArrowRight') {
-      handleNext();
-    } else if (e.key === 'Escape') {
-      setIsOpen(false);
-    }
-  };
-  
+
+  if (!images || images.length === 0) {
+    return (
+      <div className="bg-gray-200 rounded-lg overflow-hidden">
+        <AspectRatio ratio={16 / 9}>
+          <div className="w-full h-full flex items-center justify-center">
+            <Camera className="w-12 h-12 text-gray-400" />
+          </div>
+        </AspectRatio>
+      </div>
+    );
+  }
+
   return (
-    <div>
-      <div className="relative">
-        <img 
-          src={mainImage} 
-          alt={title} 
-          className="w-full h-[400px] object-cover rounded-lg cursor-pointer" 
-          onClick={handleMainImageClick}
-        />
-        <div className="absolute bottom-4 right-4 bg-black/60 text-white text-xs px-2 py-1 rounded">
-          {images.indexOf(mainImage) + 1} / {images.length}
+    <div className="space-y-2">
+      <div className="relative rounded-lg overflow-hidden">
+        <AspectRatio ratio={16 / 9}>
+          <img
+            src={images[activeIndex]}
+            alt={`${title} - Imagen ${activeIndex + 1}`}
+            className="object-cover w-full h-full"
+          />
+        </AspectRatio>
+        
+        <button
+          onClick={prevImage}
+          className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white rounded-full p-2 transition-colors"
+          aria-label="Imagen anterior"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        
+        <button
+          onClick={nextImage}
+          className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white rounded-full p-2 transition-colors"
+          aria-label="Siguiente imagen"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+        
+        <div className="absolute bottom-2 right-2 bg-black/50 text-white text-xs px-2 py-1 rounded">
+          {activeIndex + 1} / {images.length}
         </div>
       </div>
       
-      <div className="grid grid-cols-5 gap-2 mt-2">
-        {images.slice(0, 5).map((image, index) => (
-          <div 
-            key={index}
-            className={cn(
-              "h-20 cursor-pointer rounded-md overflow-hidden",
-              mainImage === image && "ring-2 ring-red-500"
-            )}
-            onClick={() => handleThumbnailClick(image, index)}
-          >
-            <img 
-              src={image} 
-              alt={`${title} - Imagen ${index + 1}`}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        ))}
-      </div>
-      
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent 
-          className="max-w-5xl h-[80vh] flex items-center justify-center p-0 bg-black border-none" 
-          onKeyDown={handleKeyDown}
-          onInteractOutside={() => setIsOpen(false)}
-        >
-          <button 
-            onClick={() => setIsOpen(false)} 
-            className="absolute top-4 right-4 z-10 bg-black/50 p-2 rounded-full text-white hover:bg-black/70 transition-colors"
-          >
-            <X className="h-6 w-6" />
-          </button>
-          
-          <div className="relative w-full h-full flex items-center justify-center">
-            <img 
-              src={images[currentImageIndex]} 
-              alt={`${title} - Imagen ${currentImageIndex + 1}`}
-              className="max-h-full max-w-full object-contain"
-            />
-            
-            <button 
-              onClick={(e) => { e.stopPropagation(); handlePrevious(); }} 
-              className="absolute left-4 bg-black/50 p-2 rounded-full text-white hover:bg-black/70 transition-colors"
+      {images.length > 1 && (
+        <div className="grid grid-cols-5 gap-2">
+          {images.map((image, index) => (
+            <div 
+              key={index} 
+              className={`rounded-md overflow-hidden cursor-pointer ${index === activeIndex ? 'ring-2 ring-red-500' : 'opacity-70'}`}
+              onClick={() => handleThumbnailClick(index)}
             >
-              <ChevronLeft className="h-6 w-6" />
-            </button>
-            
-            <button 
-              onClick={(e) => { e.stopPropagation(); handleNext(); }} 
-              className="absolute right-4 bg-black/50 p-2 rounded-full text-white hover:bg-black/70 transition-colors"
-            >
-              <ChevronRight className="h-6 w-6" />
-            </button>
-            
-            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/60 text-white px-3 py-1 rounded-full text-sm">
-              {currentImageIndex + 1} / {images.length}
+              <AspectRatio ratio={16 / 9}>
+                <img 
+                  src={image} 
+                  alt={`${title} - Miniatura ${index + 1}`} 
+                  className="object-cover w-full h-full"
+                />
+              </AspectRatio>
             </div>
-          </div>
-        </DialogContent>
-      </Dialog>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

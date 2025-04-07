@@ -889,9 +889,18 @@ const TourDetail = ({ tourId: propsTourId }: { tourId?: string }) => {
                   <CardTitle>Reserva este tour</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <TourPricing tourPlans={tour.tourPlans} tourId={tour.id} tourTitle={tour.title} />
+                  {tour.tourPlans && (
+                    <TourPricing 
+                      tourPlans={tour.tourPlans} 
+                      tourId={tour.id} 
+                      tourTitle={tour.title} 
+                    />
+                  )}
                   
-                  <TourBookingForm tourId={tour.id} tourTitle={tour.title} />
+                  <TourBookingForm 
+                    tourId={tour.id} 
+                    tourTitle={tour.title} 
+                  />
                 </CardContent>
               </Card>
             </div>
