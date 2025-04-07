@@ -33,18 +33,18 @@ interface TourPricingProps {
 const TourPricing: React.FC<TourPricingProps> = ({ plans, tourId, tourTitle }) => {
   if (!plans || plans.length === 0) {
     return (
-      <div className="mt-8">
-        <h2 className="text-2xl font-bold mb-6">Planes y Precios</h2>
+      <div className="mt-6">
+        <h2 className="text-2xl font-bold mb-4">Planes y Precios</h2>
         <p className="text-gray-500">No hay planes disponibles actualmente.</p>
       </div>
     );
   }
 
   return (
-    <div className="mt-8">
-      <h2 className="text-2xl font-bold mb-6">Planes y Precios</h2>
+    <div className="mt-6">
+      <h2 className="text-2xl font-bold mb-4">Planes y Precios</h2>
       
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {plans.map(plan => (
           <Card key={plan.id} className={`overflow-hidden transition-all duration-300 hover:shadow-lg ${plan.isPromoted ? 'border-red-200 shadow-md ring-1 ring-red-100' : ''}`}>
             {plan.isPromoted && (
@@ -53,26 +53,26 @@ const TourPricing: React.FC<TourPricingProps> = ({ plans, tourId, tourTitle }) =
               </div>
             )}
             
-            <CardHeader className="bg-gray-50 border-b border-gray-100">
+            <CardHeader className="bg-gray-50 border-b border-gray-100 py-4">
               <div className="flex justify-between items-start">
                 <div>
-                  <CardTitle className="text-lg">{plan.name}</CardTitle>
+                  <CardTitle className="text-lg font-bold">{plan.name}</CardTitle>
                   <CardDescription className="mt-1">
                     {plan.type === "grupal" && (
                       <span className="flex items-center">
-                        <Users className="h-4 w-4 mr-1 text-gray-400" />
+                        <Users className="h-4 w-4 mr-1 text-gray-500" />
                         Tour en grupo (máx. {plan.maxPeople} personas)
                       </span>
                     )}
                     {plan.type === "privado" && (
                       <span className="flex items-center">
-                        <Users className="h-4 w-4 mr-1 text-gray-400" />
+                        <Users className="h-4 w-4 mr-1 text-gray-500" />
                         Tour privado (máx. {plan.maxPeople} personas)
                       </span>
                     )}
                     {plan.type === "privado-foto" && (
                       <span className="flex items-center">
-                        <Camera className="h-4 w-4 mr-1 text-gray-400" />
+                        <Camera className="h-4 w-4 mr-1 text-gray-500" />
                         Tour privado con sesión fotográfica
                       </span>
                     )}
@@ -87,7 +87,7 @@ const TourPricing: React.FC<TourPricingProps> = ({ plans, tourId, tourTitle }) =
               </div>
             </CardHeader>
             
-            <CardContent className="pt-6">
+            <CardContent className="pt-4">
               <div className="flex items-baseline gap-2">
                 <span className="text-2xl font-bold">CHF {plan.discountPrice.toFixed(2)}</span>
                 {plan.discountPrice < plan.regularPrice && (
@@ -95,16 +95,16 @@ const TourPricing: React.FC<TourPricingProps> = ({ plans, tourId, tourTitle }) =
                 )}
               </div>
               
-              <p className="text-sm text-gray-600 mt-2">por persona</p>
+              <p className="text-sm text-gray-600 mt-1">por persona</p>
               
-              <Separator className="my-4" />
+              <Separator className="my-3" />
               
-              <div className="text-sm space-y-3">
+              <div className="text-sm space-y-2">
                 <p>{plan.description}</p>
               </div>
             </CardContent>
             
-            <CardFooter>
+            <CardFooter className="pt-0">
               <AddToCartButton 
                 tourId={tourId}
                 tourTitle={tourTitle}

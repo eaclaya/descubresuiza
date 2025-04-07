@@ -24,14 +24,14 @@ const LanguageSelector = ({
         className={cn(
           "flex items-center gap-1 transition-colors",
           isScrolled || !isHomePage
-            ? "text-gray-500 hover:text-red-600" 
-            : "text-gray-500 hover:text-red-600" // Cambiado de text-black/text-white a text-gray-500
+            ? "text-black hover:text-red-600" 
+            : "text-black hover:text-red-600" // Cambiado a texto negro para mejor visibilidad
         )} 
         aria-expanded="false" 
         aria-haspopup="true"
       >
         <Globe className="h-5 w-5" />
-        <span className="text-sm">{currentLanguage.code.toUpperCase()}</span>
+        <span className="text-sm font-medium">{currentLanguage.code.toUpperCase()}</span>
         <ChevronDown className="h-4 w-4" />
       </button>
       <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">

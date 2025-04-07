@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -13,7 +12,6 @@ import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
 
-// Idiomas disponibles
 const languages = [{
   code: 'es',
   name: 'Español'
@@ -31,7 +29,6 @@ const languages = [{
   name: 'Italiano'
 }];
 
-// Tipo para idioma
 type Language = {
   code: string;
   name: string;
@@ -49,7 +46,6 @@ const Header = () => {
   
   const isHomePage = location.pathname === "/";
 
-  // Obtener elementos del carrito del localStorage
   useEffect(() => {
     const updateCartCount = () => {
       try {
@@ -61,13 +57,9 @@ const Header = () => {
       }
     };
     
-    // Actualizar al montar el componente
     updateCartCount();
     
-    // Configurar un listener para el evento storage para detectar cambios en el localStorage
     window.addEventListener('storage', updateCartCount);
-    
-    // Evento personalizado para actualizaciones del carrito desde otros componentes
     window.addEventListener('cartUpdated', updateCartCount);
     
     return () => {
@@ -76,7 +68,6 @@ const Header = () => {
     };
   }, []);
 
-  // Controlar el efecto de scroll para la transparencia del header
   useEffect(() => {
     const handleScroll = () => {
       const offset = window.scrollY;
@@ -93,18 +84,14 @@ const Header = () => {
     };
   }, []);
 
-  // Cambiar idioma
   const changeLanguage = (lang: Language) => {
     setCurrentLanguage(lang);
-    // Aquí implementaríamos la lógica real de traducción
     console.log(`Idioma cambiado a: ${lang.name}`);
-    // Cerrar el menú móvil si está abierto
     if (isMenuOpen) {
       setIsMenuOpen(false);
     }
   };
 
-  // Manejar el cierre de sesión
   const handleSignOut = async () => {
     try {
       await signOut();
@@ -114,7 +101,6 @@ const Header = () => {
     }
   };
 
-  // Manejar navegación al login
   const handleLoginClick = () => {
     navigate('/login');
     if (isMenuOpen) {
@@ -122,7 +108,6 @@ const Header = () => {
     }
   };
 
-  // Manejar navegación al dashboard
   const handleDashboardClick = () => {
     navigate('/dashboard');
     if (isMenuOpen) {
@@ -132,14 +117,13 @@ const Header = () => {
 
   return (
     <>
-      {/* Header principal con navegación */}
       <header 
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
           scrolled 
             ? "bg-white shadow-md" 
             : isHomePage 
-              ? "bg-white" // Cambiado de bg-black/40 a bg-white para fondo blanco en home
+              ? "bg-white" 
               : "bg-white bg-opacity-95 backdrop-blur-sm"
         )}
       >
@@ -161,7 +145,6 @@ const Header = () => {
               </Link>
             </div>
             
-            {/* Desktop Navigation */}
             <DesktopNav isScrolled={scrolled} isHomePage={isHomePage} />
             
             <div className="hidden md:flex items-center space-x-4">
@@ -170,8 +153,8 @@ const Header = () => {
                 className={cn(
                   "p-2 rounded-full transition-colors hover:bg-gray-100/20",
                   scrolled || !isHomePage
-                    ? "text-gray-700 hover:text-red-600" 
-                    : "text-gray-700 hover:text-red-600" // Cambiado de text-white a text-gray-700
+                    ? "text-black hover:text-red-600" 
+                    : "text-black hover:text-red-600"
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
@@ -179,7 +162,6 @@ const Header = () => {
                 <Search className="h-5 w-5" />
               </button>
 
-              {/* Language selector component */}
               <LanguageSelector 
                 currentLanguage={currentLanguage}
                 languages={languages}
@@ -188,7 +170,6 @@ const Header = () => {
                 isHomePage={isHomePage}
               />
 
-              {/* User menu component with cart */}
               <UserMenu 
                 user={user}
                 onSignOut={handleSignOut}
@@ -206,15 +187,14 @@ const Header = () => {
               </Button>
             </div>
             
-            {/* Menú móvil */}
             <div className="md:hidden flex items-center">
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
                   "mr-4 p-2 rounded-full transition-colors hover:bg-gray-100/20",
                   scrolled || !isHomePage
-                    ? "text-gray-700 hover:text-red-600" 
-                    : "text-gray-700 hover:text-red-600" // Cambiado de text-white a text-gray-700
+                    ? "text-black hover:text-red-600" 
+                    : "text-black hover:text-red-600"
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
@@ -227,8 +207,8 @@ const Header = () => {
                 className={cn(
                   "p-2 rounded-full transition-colors hover:bg-gray-100/20",
                   scrolled || !isHomePage
-                    ? "text-gray-700 hover:text-red-600" 
-                    : "text-gray-700 hover:text-red-600" // Cambiado de text-white a text-gray-700
+                    ? "text-black hover:text-red-600" 
+                    : "text-black hover:text-red-600"
                 )} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
@@ -249,12 +229,10 @@ const Header = () => {
           </div>
         </div>
         
-        {/* Search bar component */}
         <AnimatePresence>
           {searchOpen && <SearchBar isOpen={searchOpen} />}
         </AnimatePresence>
         
-        {/* Mobile navigation component */}
         <AnimatePresence>
           {isMenuOpen && (
             <MobileNav 
@@ -273,7 +251,6 @@ const Header = () => {
         </AnimatePresence>
       </header>
 
-      {/* Espacio para que el contenido no quede debajo del header */}
       <div className="h-20"></div>
     </>
   );

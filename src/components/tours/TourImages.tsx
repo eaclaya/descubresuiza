@@ -86,7 +86,7 @@ const TourImages = ({ images, title }: TourImagesProps) => {
         <DialogContent 
           className="max-w-5xl h-[80vh] flex items-center justify-center p-0 bg-black border-none" 
           onKeyDown={handleKeyDown}
-          onInteractOutside={() => setIsOpen(false)} // Se agregó para mejorar la experiencia de cerrar el modal
+          onInteractOutside={() => setIsOpen(false)}
         >
           <button 
             onClick={() => setIsOpen(false)} 
