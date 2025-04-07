@@ -2,104 +2,115 @@
 import React, { useState } from 'react';
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface ImageGalleryProps {
   images: string[];
 }
 
 const ImageGallery: React.FC<ImageGalleryProps> = ({ images }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isOpen, setIsOpen] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [showFullscreen, setShowFullscreen] = useState(false);
 
-  const handleOpen = (index: number) => {
-    setActiveIndex(index);
-    setIsOpen(true);
+  const handlePrevious = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };
 
-  const nextImage = () => {
-    setActiveIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+  const handleNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
-  const prevImage = () => {
-    setActiveIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowLeft') {
-      prevImage();
-    } else if (e.key === 'ArrowRight') {
-      nextImage();
-    }
-  };
+  if (!images || images.length === 0) {
+    return (
+      <div className="h-64 bg-gray-200 flex items-center justify-center rounded-md">
+        <p className="text-gray-500">No hay imágenes disponibles</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="space-y-2">
-      <div className="relative overflow-hidden rounded-lg aspect-[16/9]">
-        <img
-          src={images[0]}
-          alt="Tour main image"
-          className="w-full h-full object-cover cursor-pointer"
-          onClick={() => handleOpen(0)}
-        />
-      </div>
-      
-      <div className="grid grid-cols-4 gap-2">
-        {images.slice(1, 5).map((image, index) => (
-          <div
-            key={index}
-            className="aspect-square rounded-md overflow-hidden cursor-pointer"
-            onClick={() => handleOpen(index + 1)}
-          >
-            <img 
-              src={image} 
-              alt={`Tour image ${index + 2}`}
-              className="w-full h-full object-cover hover:opacity-90 transition-opacity"
-            />
-          </div>
-        ))}
-      </div>
-      
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent 
-          className="max-w-5xl h-[80vh] flex items-center justify-center p-0 bg-black border-none" 
-          onKeyDown={handleKeyDown}
-          onInteractOutside={() => setIsOpen(false)}
+    <>
+      <div className="mt-4 relative">
+        <div 
+          className="aspect-[16/9] overflow-hidden rounded-lg cursor-pointer"
+          onClick={() => setShowFullscreen(true)}
         >
+          <img
+            src={images[0]}
+            alt={`Tour principal`}
+            className="w-full h-full object-cover hover:scale-105 transition-transform"
+          />
+        </div>
+        
+        {images.length > 1 && (
+          <div className="grid grid-cols-3 gap-2 mt-2">
+            {images.slice(1, 4).map((image, index) => (
+              <div 
+                key={index} 
+                className={cn(
+                  "aspect-[4/3] overflow-hidden rounded cursor-pointer",
+                  index === 2 && images.length > 4 && "relative"
+                )}
+                onClick={() => {
+                  setCurrentImageIndex(index + 1);
+                  setShowFullscreen(true);
+                }}
+              >
+                <img
+                  src={image}
+                  alt={`Tour thumbnail ${index + 1}`}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform"
+                />
+                {index === 2 && images.length > 4 && (
+                  <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                    <span className="text-white font-medium">+{images.length - 4}</span>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <Dialog open={showFullscreen} onOpenChange={setShowFullscreen}>
+        <DialogContent className="max-w-5xl bg-black bg-opacity-90 border-gray-800">
           <button 
-            onClick={() => setIsOpen(false)} 
-            className="absolute top-4 right-4 z-10 bg-black/50 p-2 rounded-full text-white hover:bg-black/70 transition-colors"
+            className="absolute right-4 top-4 z-10 text-white hover:text-gray-300"
+            onClick={() => setShowFullscreen(false)}
           >
             <X className="h-6 w-6" />
           </button>
           
-          <div className="relative w-full h-full flex items-center justify-center">
-            <img 
-              src={images[activeIndex]} 
-              alt={`Tour image ${activeIndex + 1}`}
+          <div className="relative h-[70vh] flex items-center justify-center">
+            <img
+              src={images[currentImageIndex]}
+              alt={`Tour image ${currentImageIndex + 1}`}
               className="max-h-full max-w-full object-contain"
             />
             
             <button 
-              onClick={(e) => { e.stopPropagation(); prevImage(); }} 
-              className="absolute left-4 bg-black/50 p-2 rounded-full text-white hover:bg-black/70 transition-colors"
+              className="absolute left-2 p-1 rounded-full bg-black bg-opacity-50 text-white hover:bg-opacity-70"
+              onClick={handlePrevious}
             >
-              <ChevronLeft className="h-6 w-6" />
+              <ChevronLeft className="h-8 w-8" />
             </button>
             
             <button 
-              onClick={(e) => { e.stopPropagation(); nextImage(); }} 
-              className="absolute right-4 bg-black/50 p-2 rounded-full text-white hover:bg-black/70 transition-colors"
+              className="absolute right-2 p-1 rounded-full bg-black bg-opacity-50 text-white hover:bg-opacity-70"
+              onClick={handleNext}
             >
-              <ChevronRight className="h-6 w-6" />
+              <ChevronRight className="h-8 w-8" />
             </button>
-            
-            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/60 text-white px-3 py-1 rounded-full text-sm">
-              {activeIndex + 1} / {images.length}
-            </div>
+          </div>
+          
+          <div className="text-center text-white mt-2">
+            {currentImageIndex + 1} / {images.length}
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 };
 
