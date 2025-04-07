@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -123,7 +124,7 @@ const Header = () => {
           scrolled 
             ? "bg-white shadow-md" 
             : isHomePage 
-              ? "bg-white" 
+              ? "bg-transparent" 
               : "bg-white bg-opacity-95 backdrop-blur-sm"
         )}
       >
@@ -145,21 +146,28 @@ const Header = () => {
               </Link>
             </div>
             
-            <DesktopNav isScrolled={scrolled} isHomePage={isHomePage} />
+            <DesktopNav 
+              isScrolled={scrolled} 
+              isHomePage={isHomePage} 
+              navTextColor={isHomePage && !scrolled ? "text-black" : "text-black"}
+            />
             
             <div className="hidden md:flex items-center space-x-4">
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
                   "p-2 rounded-full transition-colors hover:bg-gray-100/20",
-                  scrolled || !isHomePage
+                  isHomePage && !scrolled
                     ? "text-black hover:text-red-600" 
                     : "text-black hover:text-red-600"
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
-                <Search className="h-5 w-5" />
+                <Search className={cn(
+                  "h-5 w-5",
+                  isHomePage && !scrolled ? "text-black" : "text-black"
+                )} />
               </button>
 
               <LanguageSelector 
@@ -192,21 +200,24 @@ const Header = () => {
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
                   "mr-4 p-2 rounded-full transition-colors hover:bg-gray-100/20",
-                  scrolled || !isHomePage
+                  isHomePage && !scrolled
                     ? "text-black hover:text-red-600" 
                     : "text-black hover:text-red-600"
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
-                <Search className="h-5 w-5" />
+                <Search className={cn(
+                  "h-5 w-5",
+                  isHomePage && !scrolled ? "text-black" : "text-black"
+                )} />
               </button>
               
               <button 
                 type="button" 
                 className={cn(
                   "p-2 rounded-full transition-colors hover:bg-gray-100/20",
-                  scrolled || !isHomePage
+                  isHomePage && !scrolled
                     ? "text-black hover:text-red-600" 
                     : "text-black hover:text-red-600"
                 )} 
@@ -216,11 +227,29 @@ const Header = () => {
               >
                 <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
                 {isMenuOpen ? (
-                  <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg 
+                    className={cn(
+                      "h-6 w-6", 
+                      isHomePage && !scrolled ? "text-black" : "text-black"
+                    )} 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    fill="none" 
+                    viewBox="0 0 24 24" 
+                    stroke="currentColor"
+                  >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 ) : (
-                  <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg 
+                    className={cn(
+                      "h-6 w-6", 
+                      isHomePage && !scrolled ? "text-black" : "text-black"
+                    )} 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    fill="none" 
+                    viewBox="0 0 24 24" 
+                    stroke="currentColor"
+                  >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                   </svg>
                 )}
@@ -257,3 +286,4 @@ const Header = () => {
 };
 
 export default Header;
+
