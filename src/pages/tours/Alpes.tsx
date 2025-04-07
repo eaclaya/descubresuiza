@@ -31,7 +31,7 @@ import TourImages from "@/components/tours/TourImages";
 import TourItinerary from "@/components/tours/TourItinerary";
 import TourMap from "@/components/tours/TourMap";
 import TourPricing from "@/components/tours/TourPricing";
-import TourBookingForm from "@/components/tours/TourBookingForm";
+import { TourPlan, ItineraryStop, Coordinates, MapStop } from "@/components/tours/types";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 
@@ -48,7 +48,7 @@ const AlpesTour = () => {
   ];
 
   // Itinerario del tour
-  const tourItinerary = [
+  const tourItinerary: ItineraryStop[] = [
     {
       title: "Zurich (Inicio)",
       description: "Tras la recogida de todos los clientes, iniciamos el día en Zurich y nos dirigimos hacia el Lago Lungern. Se realizará una breve parada de 15 minutos en Owi Land, una estación de servicio con impresionantes vistas, ideal para un descanso o para comprar algo rápido.",
@@ -66,6 +66,7 @@ const AlpesTour = () => {
       description: "Caminata corta hasta las Cataratas de Giessbach para disfrutar de vistas espectaculares al lago y al histórico Hotel Giessbach.",
       duration: "1 hora • Entrada incluida",
       icon: <Activity className="h-5 w-5" />,
+      includesEntry: true,
     },
     {
       title: "Grindelwald",
@@ -88,34 +89,37 @@ const AlpesTour = () => {
   ];
 
   // Coordenadas de las ubicaciones para el mapa
-  const mapCoordinates = {
-    center: [8.3093, 46.7865], // Coordenadas aproximadas del centro de los Alpes suizos
+  const mapCoordinates: {
+    center: Coordinates;
+    stops: MapStop[];
+  } = {
+    center: { lat: 46.7865, lng: 8.3093 }, // Coordenadas aproximadas del centro de los Alpes suizos
     stops: [
       {
         name: "Zurich",
-        coordinates: [8.5417, 47.3769],
+        coordinates: { lat: 47.3769, lng: 8.5417 },
       },
       {
         name: "Lago Lungern",
-        coordinates: [8.1568, 46.7865],
+        coordinates: { lat: 46.7865, lng: 8.1568 },
       },
       {
         name: "Cataratas de Giessbach",
-        coordinates: [8.0315, 46.7364],
+        coordinates: { lat: 46.7364, lng: 8.0315 },
       },
       {
         name: "Grindelwald",
-        coordinates: [8.0337, 46.6246],
+        coordinates: { lat: 46.6246, lng: 8.0337 },
       },
       {
         name: "Lauterbrunnen",
-        coordinates: [7.9082, 46.5937],
+        coordinates: { lat: 46.5937, lng: 7.9082 },
       }
     ],
   };
 
   // Planes del tour
-  const tourPlans = [
+  const tourPlans: TourPlan[] = [
     {
       id: "alpes-group",
       name: "Tour de los Alpes (Grupo)",

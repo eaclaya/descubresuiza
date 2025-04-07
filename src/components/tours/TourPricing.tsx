@@ -12,17 +12,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Users, Calendar, Camera } from "lucide-react";
 import AddToCartButton from "./AddToCartButton";
-
-export interface TourPlan {
-  id: string;
-  name: string;
-  regularPrice: number;
-  discountPrice: number;
-  description: string;
-  type: "grupal" | "privado" | "privado-foto";
-  maxPeople: number;
-  isPromoted?: boolean;
-}
+import { TourPlan } from "./types";
 
 interface TourPricingProps {
   plans: TourPlan[];

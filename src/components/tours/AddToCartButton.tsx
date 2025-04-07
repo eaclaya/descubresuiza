@@ -1,10 +1,9 @@
 
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ShoppingCart } from 'lucide-react';
+import React from "react";
+import { useToast } from "@/components/ui/use-toast";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
-import { TourPlan } from './TourPricing';
+import { ShoppingCart } from "lucide-react";
+import { TourPlan } from "./types";
 
 interface AddToCartButtonProps {
   tourId: string;
@@ -12,70 +11,54 @@ interface AddToCartButtonProps {
   plan: TourPlan;
 }
 
-const AddToCartButton = ({ tourId, tourTitle, plan }: AddToCartButtonProps) => {
-  const [loading, setLoading] = useState(false);
+const AddToCartButton: React.FC<AddToCartButtonProps> = ({ tourId, tourTitle, plan }) => {
   const { toast } = useToast();
-  const navigate = useNavigate();
-  
-  const handleAddToCart = () => {
-    setLoading(true);
+
+  const addToCart = () => {
+    // Recuperar el carrito actual del localStorage
+    let currentCart = JSON.parse(localStorage.getItem('cart') || '[]');
     
-    try {
-      // Obtener el carrito actual o crear uno nuevo
-      const currentCart = JSON.parse(localStorage.getItem('cart') || '[]');
-      
-      // Crear el item para el carrito
-      const cartItem = {
-        id: `${tourId}-${plan.id}-${Date.now()}`,
-        tourId,
-        tourTitle,
-        planId: plan.id,
-        planName: plan.name,
-        price: plan.discountPrice,
-        quantity: 1,
-        addedAt: new Date().toISOString(),
-      };
-      
-      // Agregar al carrito
-      const newCart = [...currentCart, cartItem];
-      localStorage.setItem('cart', JSON.stringify(newCart));
-      
-      // Mostrar notificación de éxito
-      toast({
-        title: "¡Agregado al carrito!",
-        description: `${plan.name} ha sido agregado a tu carrito`,
-        duration: 3000,
-      });
-      
-      // Navegar al carrito pero sin el setTimeout que podría causar problemas
-      navigate('/carrito');
-    } catch (error) {
-      console.error("Error al agregar al carrito:", error);
-      toast({
-        title: "Error",
-        description: "No se pudo agregar al carrito. Intenta nuevamente.",
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
-    }
+    // Crear el nuevo ítem
+    const newItem = {
+      id: `${tourId}-${plan.id}-${Date.now()}`, // ID único para el ítem del carrito
+      tourId,
+      tourTitle,
+      planId: plan.id,
+      planName: plan.name,
+      price: plan.discountPrice,
+      regularPrice: plan.regularPrice,
+      type: plan.type,
+      maxPeople: plan.maxPeople,
+      quantity: 1,
+      addedAt: new Date().toISOString()
+    };
+    
+    // Añadir al carrito
+    currentCart.push(newItem);
+    
+    // Guardar en localStorage
+    localStorage.setItem('cart', JSON.stringify(currentCart));
+    
+    // Notificar al usuario
+    toast({
+      title: "¡Añadido al carrito!",
+      description: `${plan.name} ha sido añadido a tu carrito.`,
+      duration: 3000,
+    });
+    
+    // Disparar evento para actualizar contador del carrito
+    const event = new Event('cartUpdated');
+    window.dispatchEvent(event);
   };
   
   return (
-    <Button
-      onClick={handleAddToCart}
-      disabled={loading}
-      className="w-full bg-red-600 hover:bg-red-700 text-white transition-colors duration-300"
+    <Button 
+      onClick={addToCart}
+      className="w-full"
+      variant={plan.isPromoted ? "default" : "outline"}
     >
-      {loading ? (
-        <>
-          <span className="animate-spin mr-2">●</span> Agregando...
-        </>
-      ) : (
-        <>
-          <ShoppingCart className="mr-2 h-4 w-4" /> Agregar al carrito
-        </>
-      )}
+      <ShoppingCart className="mr-2 h-4 w-4" />
+      Añadir al carrito
     </Button>
   );
 };
