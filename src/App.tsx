@@ -10,6 +10,7 @@ import Index_Updated from "./pages/Index_Updated";
 import NotFound from "./pages/NotFound";
 import Tours from "./pages/Tours";
 import TourDetail from "./pages/TourDetail";
+import TourAlpesDetail from "./pages/TourAlpesDetail";
 import Contacto from "./pages/Contacto";
 import Experiencias from "./pages/Experiencias";
 import PaisajesAlpinos from "./pages/experiencias/PaisajesAlpinos";
@@ -90,8 +91,9 @@ const AppRoutes = () => {
       <Route path="/carrito" element={<Carrito />} />
       <Route path="/flota" element={<Flota />} />
       
-      {/* Ruta específica para Tour de Zurich - ahora solo mantenemos una ruta */}
+      {/* Rutas específicas de tours */}
       <Route path="/tours/zurich" element={<TourDetail />} /> 
+      <Route path="/tours/alpes" element={<TourAlpesDetail />} />
       
       {/* Redireccionamiento de la ruta antigua a la nueva */}
       <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
@@ -130,7 +132,6 @@ const AppRoutes = () => {
       <Route path="/faq" element={<FAQ />} />
 
       {/* Rutas de submenu para tours con páginas placeholder */}
-      <Route path="/tours/alpes" element={<PlaceholderPage />} />
       <Route path="/tours/privados" element={<PlaceholderPage />} />
       <Route path="/tours/grupos" element={<PlaceholderPage />} />
       

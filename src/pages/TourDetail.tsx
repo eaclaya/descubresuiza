@@ -23,6 +23,7 @@ import TourImages from "@/components/tours/TourImages";
 import TourPricing, { TourPlan } from "@/components/tours/TourPricing";
 import TourItinerary, { ItineraryStop } from "@/components/tours/TourItinerary";
 import AddToCartButton from "@/components/tours/AddToCartButton";
+
 interface SupabaseTour {
   id: string;
   title: string;
@@ -40,6 +41,7 @@ interface SupabaseTour {
   created_at: string;
   updated_at: string;
 }
+
 interface Review {
   id: string;
   user_name: string;
@@ -51,6 +53,7 @@ interface Review {
   helpful_count?: number;
   images?: string[];
 }
+
 interface SupabaseReview {
   id: string;
   tour_id: string;
@@ -64,7 +67,18 @@ interface SupabaseReview {
   helpful_count?: number;
   images?: string[];
 }
+
 const zurichPhotos = ["/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png", "/lovable-uploads/a3fbecb4-68d2-44cd-9dab-9e0ae44f0d72.png", "/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png", "/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png", "/lovable-uploads/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png", "/lovable-uploads/64588727-f15f-4ad0-815d-ab6371eb72b0.png", "/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png"];
+
+const alpesPhotos = [
+  "/lovable-uploads/9014f779-bd66-4f5a-b681-3b5351876e41.png",
+  "/lovable-uploads/0f347d2c-3948-4c40-9748-45af38e83013.png", 
+  "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg", 
+  "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+  "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
+  "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg"
+];
+
 const zurichDetails = {
   id: "zurich",
   title: "Tour de Zúrich, Fábrica de Chocolate Lindt y Cataratas del Rin",
@@ -174,7 +188,122 @@ const zurichDetails = {
     includesEntry: false
   }]
 };
-const tripAdvisorReviews: Review[] = [{
+
+const alpesDetails = {
+  id: "alpes",
+  title: "Tour de los Alpes Suizos",
+  price: 220,
+  duration: "1 día completo (8 horas)",
+  rating: 4.8,
+  reviewsCount: 22,
+  type: "grupal",
+  maxPeople: 7,
+  description: "Descubre los majestuosos Alpes suizos con un recorrido por paisajes impresionantes y los rincones más emblemáticos de la región, incluyendo el Lago Lungern, las Cataratas de Giessbach, Grindelwald y Lauterbrunnen.",
+  detailedDescription: `
+    <div class="space-y-6">
+      <div>
+        <h3 class="text-xl font-bold mb-3">Descripción General</h3>
+        <p class="mb-4">Te acompañamos a hacer realidad tu sueño de explorar los Alpes suizos. Durante el tour, tendrás la oportunidad de descubrir algunos de los destinos más espectaculares de la región. Visitaremos el Lago Lungern, famoso por sus aguas turquesas y cristalinas, rodeado de frondosos bosques y majestuosas montañas, ideal para tomar fotografías y disfrutar de la naturaleza.</p>
+        
+        <p class="mb-4">Luego, realizaremos una breve caminata hasta las Cataratas de Giessbach, donde podrás admirar las impresionantes vistas al lago y al encantador Hotel Giessbach. Continuaremos hacia Grindelwald, un pintoresco pueblo alpino situado en la región de Jungfrau, conocido por su paisaje montañoso y su proximidad a la cara norte del Eiger, donde podrás disfrutar de vistas panorámicas en teleférico, hacer compras o relajarte en un entorno único.</p>
+        
+        <p>Finalmente, llegaremos a Lauterbrunnen, un valle espectacular con 72 cascadas, acantilados y praderas exuberantes, ideal para un paseo relajante y para apreciar la belleza natural del lugar. Estos destinos han sido cuidadosamente seleccionados para ofrecerte lo mejor de Suiza, y, si lo deseas, podemos personalizar el itinerario añadiendo o eliminando paradas según tus intereses.</p>
+      </div>
+      
+      <div>
+        <h3 class="text-xl font-bold mb-3">Experiencia Premium</h3>
+        <p>Nuestros tours se realizan en vehículos tipo Van con capacidad para un máximo de 7 personas, lo que nos permite acceder a lugares inalcanzables en autobús. Además, hablamos inglés, español y alemán, asegurando una comunicación fluida durante todo el recorrido. Mantenemos una comunicación constante desde el momento de tu reserva para resolver cualquier inquietud y ajustar el itinerario a tus necesidades.</p>
+      </div>
+      
+      <div>
+        <h3 class="text-xl font-bold mb-3">Nuestro compromiso</h3>
+        <p>Nos caracterizamos por proporcionar una experiencia de viaje auténtica, cómoda y enriquecedora. No solo te mostraremos los puntos turísticos, sino que te sumergiremos en la cultura suiza, compartiendo anécdotas y secretos locales que no encontrarás en las guías tradicionales.</p>
+      </div>
+    </div>
+  `,
+  features: ["Visita al Lago Lungern", "Recorrido por las Cataratas de Giessbach", "Visita al pueblo alpino de Grindelwald", "Exploración del valle de Lauterbrunnen", "Guía en español, inglés y alemán", "Transporte privado", "Grupos reducidos (máx. 7 personas)", "Conexión WiFi a bordo", "Vehículo con aire acondicionado", "Guía conductor con atención personalizada", "Recogida en el hotel", "Entrada a Giessbach Falls incluida", "Agua mineral incluida", "Seguro de viaje"],
+  images: alpesPhotos,
+  availableDates: [],
+  plans: [{
+    id: "alpes-group",
+    name: "Tour de los Alpes (Grupo)",
+    regularPrice: 250,
+    discountPrice: 220,
+    description: "Tour en grupo reducido con guía experto, visitas a todos los puntos destacados y entrada a Giessbach Falls incluida. Máximo 7 personas.",
+    type: "grupal",
+    maxPeople: 7,
+    isPromoted: true
+  }, {
+    id: "alpes-private",
+    name: "Tour de los Alpes (Privado)",
+    regularPrice: 1100,
+    discountPrice: 950,
+    description: "Tour privado exclusivo para tu grupo con recorrido personalizable y atención completamente dedicada. Ideal para familias o grupos de amigos.",
+    type: "privado",
+    maxPeople: 7
+  }, {
+    id: "alpes-photo",
+    name: "Tour de los Alpes con Sesión Fotográfica",
+    regularPrice: 1400,
+    discountPrice: 1250,
+    description: "Tour privado que incluye sesión fotográfica profesional para capturar tus momentos más especiales en los Alpes. 50 fotos editadas incluidas.",
+    type: "privado-foto",
+    maxPeople: 7
+  }],
+  itineraryStops: [{
+    id: "zurich-start",
+    title: "Zurich - Inicio del recorrido",
+    duration: "2 horas",
+    description: "Tras la recogida de todos los clientes, iniciamos el día en Zurich y nos dirigimos hacia el Lago Lungern. Se realizará una breve parada de 15 minutos en Owi Land, una estación de servicio con impresionantes vistas, ideal para un descanso o para comprar algo rápido.",
+    imageUrl: "/lovable-uploads/86b75341-41fc-4085-8bc6-383fb6a3305b.png",
+    includesEntry: false
+  }, {
+    id: "lungern",
+    title: "Lago Lungern",
+    duration: "15 minutos",
+    description: "Comenzamos el tour en el Lago Lungern, conocido por sus aguas turquesas y su entorno natural. Disfrutaremos de sus paisajes y tendremos tiempo para tomar fotografías de este hermoso lugar rodeado de montañas.",
+    imageUrl: "/lovable-uploads/0f347d2c-3948-4c40-9748-45af38e83013.png",
+    rating: 4.7,
+    reviewCount: 3423,
+    includesEntry: false
+  }, {
+    id: "giessbach",
+    title: "Cataratas de Giessbach",
+    duration: "1 hora",
+    description: "Realizaremos una caminata corta hasta las Cataratas de Giessbach para disfrutar de vistas espectaculares al lago y al histórico Hotel Giessbach. Las cascadas son una maravilla natural que desciende en varios niveles desde las montañas hasta el lago.",
+    imageUrl: "/lovable-uploads/9014f779-bd66-4f5a-b681-3b5351876e41.png",
+    rating: 4.6,
+    reviewCount: 2856,
+    includesEntry: true
+  }, {
+    id: "grindelwald",
+    title: "Grindelwald",
+    duration: "2 horas",
+    description: "Llegada a Grindelwald, donde podrás tomar un teleférico para disfrutar de vistas panorámicas (entrada al teleférico no incluida) o explorar el encantador pueblo, hacer compras y degustar la oferta gastronómica local. Este pintoresco pueblo alpino situado en la región de Jungfrau es conocido por su paisaje montañoso y su proximidad a la cara norte del Eiger.",
+    imageUrl: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+    rating: 4.9,
+    reviewCount: 5423,
+    includesEntry: false
+  }, {
+    id: "lauterbrunnen",
+    title: "Lauterbrunnen",
+    duration: "30 minutos",
+    description: "Visita al pintoresco pueblo de Lauterbrunnen, famoso por sus 72 cascadas y paisajes alpinos. El tiempo de parada puede variar según la época del año. Este valle espectacular con acantilados y praderas exuberantes es ideal para un paseo relajante y para apreciar la belleza natural del lugar.",
+    imageUrl: "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
+    rating: 4.9,
+    reviewCount: 6104,
+    includesEntry: false
+  }, {
+    id: "zurich-return",
+    title: "Regreso a Zúrich",
+    duration: "2 horas",
+    description: "Tras un día lleno de emociones, regresamos a Zurich y devolvemos a los clientes en su alojamiento. Durante el trayecto, podrás relajarte y disfrutar de los últimos paisajes mientras compartimos más información sobre Suiza.",
+    imageUrl: "/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",
+    includesEntry: false
+  }]
+};
+
+const tripAdvisorReviews = [{
   id: "1",
   user_name: "Danielpaula G",
   avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e2/0f/default-avatar-2020-16.jpg?w=100&h=100&s=1",
@@ -220,10 +349,42 @@ const tripAdvisorReviews: Review[] = [{
   tour_id: "zurich",
   helpful_count: 0
 }];
+
+const alpesReviews: Review[] = [{
+  id: "alp1",
+  user_name: "Carmen_LR",
+  avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/26/9c/d9/b9/capture.jpg?w=100&h=100&s=1",
+  rating: 5,
+  comment: "Tour espectacular por los Alpes. Nuestro guía Boris conoce perfectamente la zona y nos enseñó lugares increíbles. El lago Lungern tiene un color turquesa impresionante y Lauterbrunnen es simplemente mágico con todas sus cascadas. Totalmente recomendable.",
+  date: "marzo 2024",
+  tour_id: "alpes",
+  helpful_count: 3
+}, {
+  id: "alp2",
+  user_name: "Miguel_A_M",
+  avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/e2/0f/default-avatar-2020-16.jpg?w=100&h=100&s=1",
+  rating: 5,
+  comment: "Una experiencia inolvidable. Grindelwald es impresionante y tuvimos la suerte de tener un día despejado con vistas perfectas a las montañas. El guía nos dio tiempo suficiente en cada parada y fue muy amable. El vehículo muy cómodo y limpio. Vale cada franco que pagamos.",
+  date: "febrero 2024",
+  tour_id: "alpes",
+  helpful_count: 1
+}, {
+  id: "alp3",
+  user_name: "Laura_BCN",
+  avatar_url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/f6/df/fd/default-avatar-2020-14.jpg?w=100&h=100&s=1",
+  rating: 4,
+  comment: "Muy buen tour para conocer los Alpes suizos en un día. Las cataratas de Giessbach son preciosas y menos turísticas que otros lugares. Me hubiera gustado más tiempo en Lauterbrunnen, pero entiendo que hay que repartir el tiempo. El guía muy profesional y atento.",
+  date: "enero 2024",
+  tour_id: "alpes",
+  helpful_count: 0
+}];
+
 const toursMap = {
   "zurich": zurichDetails,
-  "485042ff-9395-45ba-bae3-8f0926312733": zurichDetails
+  "485042ff-9395-45ba-bae3-8f0926312733": zurichDetails,
+  "alpes": alpesDetails
 };
+
 const TourDetail = () => {
   const {
     tourId
@@ -246,6 +407,7 @@ const TourDetail = () => {
     const fetchTourData = async () => {
       setLoading(true);
       console.log("Iniciando fetchTourData, buscando tour con ID:", tourId);
+      
       if (location.pathname === '/tours/zurich') {
         console.log("Usando datos hardcodeados para Tour de Zürich");
         setTour(zurichDetails);
@@ -253,6 +415,15 @@ const TourDetail = () => {
         setLoading(false);
         return;
       }
+      
+      if (location.pathname === '/tours/alpes') {
+        console.log("Usando datos hardcodeados para Tour de los Alpes");
+        setTour(alpesDetails);
+        setReviews(alpesReviews);
+        setLoading(false);
+        return;
+      }
+      
       const hardcodedTour = tourId ? toursMap[tourId as keyof typeof toursMap] : undefined;
       console.log("¿Encontró tour hardcoded?:", !!hardcodedTour);
       if (hardcodedTour) {
@@ -633,4 +804,5 @@ const TourDetail = () => {
       <Footer />
     </div>;
 };
+
 export default TourDetail;

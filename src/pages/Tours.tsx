@@ -55,6 +55,11 @@ const Tours = () => {
       group: { regular: 195, discount: 170 },
       private: { regular: 850, discount: 750 },
       photoSession: { regular: 1200, discount: 1050 }
+    },
+    "alpes": {
+      group: { regular: 250, discount: 220 },
+      private: { regular: 1100, discount: 950 },
+      photoSession: { regular: 1400, discount: 1250 }
     }
   };
 
@@ -72,14 +77,16 @@ const Tours = () => {
         }
         
         let zurichExists = false;
+        let alpesExists = false;
         let tours = [];
         
         if (data && data.length > 0) {
           zurichExists = data.some(tour => tour.title === "Tour de Zúrich" || tour.id === "zurich");
+          alpesExists = data.some(tour => tour.title === "Tour de los Alpes Suizos" || tour.id === "alpes");
           tours = data;
         }
         
-        if (!zurichExists) {
+        if (!zurichExists || !alpesExists) {
           const defaultTours = [
             {
               id: "zurich",
@@ -140,10 +147,35 @@ const Tours = () => {
               max_people: 8,
               rating: 4.6,
               reviewsCount: 19
+            },
+            {
+              id: "alpes",
+              title: "Tour de los Alpes Suizos",
+              description: "Descubre los majestuosos Alpes suizos con un recorrido por paisajes impresionantes y los rincones más emblemáticos de la región.",
+              price: 220,
+              regularPrice: 250,
+              duration: "1 día",
+              features: [
+                "Visita al Lago Lungern", 
+                "Cataratas de Giessbach", 
+                "Recorrido por Grindelwald",
+                "Valle de Lauterbrunnen"
+              ],
+              image_url: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+              type: "grupal",
+              max_people: 7,
+              rating: 4.8,
+              reviewsCount: 22
             }
           ];
           
-          tours = [...tours, ...defaultTours];
+          const toursToAdd = defaultTours.filter(defaultTour => {
+            if (defaultTour.id === "zurich" && zurichExists) return false;
+            if (defaultTour.id === "alpes" && alpesExists) return false;
+            return true;
+          });
+          
+          tours = [...tours, ...toursToAdd];
         }
         
         setTours(tours);
@@ -167,6 +199,25 @@ const Tours = () => {
             max_people: 7,
             rating: 4.9,
             reviewsCount: 28
+          },
+          {
+            id: "alpes",
+            title: "Tour de los Alpes Suizos",
+            description: "Descubre los majestuosos Alpes suizos con un recorrido por paisajes impresionantes y los rincones más emblemáticos de la región.",
+            price: 220,
+            regularPrice: 250,
+            duration: "1 día",
+            features: [
+              "Visita al Lago Lungern", 
+              "Cataratas de Giessbach", 
+              "Recorrido por Grindelwald",
+              "Valle de Lauterbrunnen"
+            ],
+            image_url: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+            type: "grupal",
+            max_people: 7,
+            rating: 4.8,
+            reviewsCount: 22
           }
         ]);
       } finally {
