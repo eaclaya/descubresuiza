@@ -1,9 +1,17 @@
+
 import { useState } from "react";
 import { ShieldCheck, Clock, Users, MountainSnow, CameraIcon, Compass } from "lucide-react";
 import { motion } from "framer-motion";
 import ImageCarousel from "./ImageCarousel";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const FeaturesSection = () => {
   const features = [{
@@ -47,6 +55,35 @@ const FeaturesSection = () => {
     description: "Más de 65.000 km de senderos señalizados a través de paisajes impresionantes para todos los niveles.",
     details: "Rutas temáticas, excursiones guiadas y senderos alpinos con mapas detallados y aplicaciones de navegación."
   }];
+
+  // Imágenes para el carousel
+  const swissImages = [
+    {
+      url: "/lovable-uploads/9b192601-d91c-4cb0-a223-1049e991dd50.png",
+      alt: "Matterhorn reflejado en un lago alpino de Suiza",
+    },
+    {
+      url: "/lovable-uploads/8d56aa2f-d69f-4d8b-98d6-dabc5a1b38da.png",
+      alt: "Bandera suiza ondeando con los Alpes suizos de fondo",
+    },
+    {
+      url: "/lovable-uploads/c8e93392-4386-4e3b-90dd-5f921e699d0d.png",
+      alt: "Ciudad de Zúrich con la iglesia Grossmünster y el río",
+    },
+    {
+      url: "/lovable-uploads/0f347d2c-3948-4c40-9748-45af38e83013.png",
+      alt: "Castillo a orillas de un lago en los Alpes suizos",
+    },
+    {
+      url: "/lovable-uploads/b1ec4857-2d20-413c-a1ef-06f4d6c28851.png",
+      alt: "Cascada majestuosa en los Alpes suizos con cabaña tradicional",
+    },
+    {
+      url: "/lovable-uploads/22d7f98f-6688-411b-b7ff-542ed253550d.png",
+      alt: "Pueblo suizo cubierto de nieve en invierno",
+    },
+  ];
+  
   return <section id="features" className="py-20 bg-gray-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
@@ -140,19 +177,26 @@ const FeaturesSection = () => {
               </div>
             </div>
             
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-lg overflow-hidden">
-                <img alt="Paisaje suizo" src="/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg" className="w-full h-full object-cover" />
-              </div>
-              <div className="rounded-lg overflow-hidden mt-6">
-                <img alt="Pueblo suizo" src="/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg" className="w-full h-full object-cover" />
-              </div>
-              <div className="rounded-lg overflow-hidden">
-                <img alt="Montañas suizas" className="w-full h-full object-cover" src="/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg" />
-              </div>
-              <div className="rounded-lg overflow-hidden mt-6">
-                <img alt="Noche en Suiza" className="w-full h-full object-cover" src="/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg" />
-              </div>
+            <div className="relative h-[500px] rounded-lg overflow-hidden shadow-xl">
+              <Carousel className="w-full">
+                <CarouselContent>
+                  {swissImages.map((image, index) => (
+                    <CarouselItem key={index}>
+                      <div className="p-1 h-[500px]">
+                        <img 
+                          src={image.url} 
+                          alt={image.alt} 
+                          className="w-full h-full object-cover rounded-lg" 
+                        />
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <div className="absolute inset-0 flex items-center justify-between p-4 pointer-events-none">
+                  <CarouselPrevious className="pointer-events-auto" />
+                  <CarouselNext className="pointer-events-auto" />
+                </div>
+              </Carousel>
             </div>
           </div>
         </div>
