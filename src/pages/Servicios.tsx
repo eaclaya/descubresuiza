@@ -16,6 +16,7 @@ const Servicios = () => {
           name="description" 
           content="Conoce todos los servicios que ofrecemos en Descubre Suiza: tours de Zúrich, Alpes Suizos, Appenzell, sesiones fotográficas, traslados y experiencias personalizadas." 
         />
+        <link rel="canonical" href="https://descubresuiza.com/servicios" />
       </Helmet>
       
       <Header />

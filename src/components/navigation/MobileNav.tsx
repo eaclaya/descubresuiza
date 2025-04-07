@@ -1,10 +1,10 @@
 
-import { useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Link, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ShoppingCart } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Fragment, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import { User, ShoppingCart, ChevronDown, Globe } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -14,13 +14,13 @@ interface MobileNavProps {
   onSignOutClick: () => void;
   user: any | null;
   currentLanguage: { code: string; name: string };
-  languages: Array<{ code: string; name: string }>;
+  languages: { code: string; name: string }[];
   onLanguageChange: (lang: { code: string; name: string }) => void;
   cartItemCount?: number;
 }
 
-const MobileNav = ({ 
-  isOpen, 
+const MobileNav = ({
+  isOpen,
   onClose,
   onLoginClick,
   onDashboardClick,
@@ -31,142 +31,216 @@ const MobileNav = ({
   onLanguageChange,
   cartItemCount = 0
 }: MobileNavProps) => {
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  const isActive = (path: string) => {
-    return location.pathname === path;
+  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
+  
+  // Toggle submenú
+  const toggleSubmenu = (path: string) => {
+    setOpenSubmenu(openSubmenu === path ? null : path);
   };
 
-  const handleNavigation = (path: string) => {
-    navigate(path);
-    onClose();
-  };
-
-  const navigationLinks = [
-    { path: "/", label: "Inicio" },
-    { path: "/experiencias", label: "Experiencias" },
-    { path: "/tours", label: "Tours" },
-    { path: "/servicios", label: "Servicios" },
-    { path: "/blog", label: "Blog" },
-    { path: "/sobre-nosotros", label: "Sobre Nosotros" },
-    { path: "/contacto", label: "Contacto" }
+  // Definir los elementos del menú con sus submenús
+  const navLinks = [
+    { path: "/", text: "Inicio" },
+    { 
+      path: "/experiencias", 
+      text: "Experiencias",
+      submenu: [
+        { path: "/experiencias/lagos", text: "Lagos Cristalinos" },
+        { path: "/experiencias/trenes", text: "Trenes Panorámicos" },
+        { path: "/experiencias/paisajes", text: "Paisajes Alpinos" },
+        { path: "/experiencias/gastronomia", text: "Gastronomía Local" }
+      ]
+    },
+    { 
+      path: "/tours", 
+      text: "Tours",
+      submenu: [
+        { path: "/tours/zurich", text: "Zurich" },
+        { path: "/tours/alpes", text: "Alpes Suizos" },
+        { path: "/tours/privados", text: "Tours Privados" },
+        { path: "/tours/grupos", text: "Tours en Grupo" }
+      ]
+    },
+    { 
+      path: "/servicios", 
+      text: "Servicios",
+      submenu: [
+        { path: "/servicios/traslados", text: "Traslados" },
+        { path: "/servicios/guias", text: "Guías Turísticos" },
+        { path: "/servicios/fotografias", text: "Sesiones Fotográficas" },
+        { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
+      ] 
+    },
+    { path: "/blog", text: "Blog" },
+    { path: "/sobre-nosotros", text: "Sobre Nosotros" },
+    { path: "/contacto", text: "Contacto" }
   ];
 
   return (
     <motion.div 
-      initial={{ opacity: 0, height: 0 }}
-      animate={{ opacity: 1, height: 'auto' }}
-      exit={{ opacity: 0, height: 0 }}
-      transition={{ duration: 0.3 }}
-      className="md:hidden bg-white shadow-lg"
+      className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden overflow-y-auto"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
     >
-      <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-        {navigationLinks.map(link => (
-          <Link 
-            key={link.path}
-            to={link.path} 
-            className={cn(
-              "block px-3 py-2 text-base font-medium rounded-md",
-              isActive(link.path) 
-                ? 'text-red-600 bg-red-50' 
-                : 'text-gray-700 hover:text-red-600 hover:bg-gray-50'
-            )}
-            onClick={onClose}
-            aria-current={isActive(link.path) ? "page" : undefined}
-          >
-            {link.label}
-          </Link>
-        ))}
-        
-        {/* Selector de idioma para móvil */}
-        <div className="pt-4 pb-2 border-t border-gray-200">
-          <p className="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-            Idioma
-          </p>
-          <div className="grid grid-cols-2 gap-2 mt-2 px-3">
-            {languages.map(lang => (
-              <button 
-                key={lang.code} 
-                onClick={() => onLanguageChange(lang)} 
-                className={`px-3 py-2 text-sm font-medium rounded-md text-center ${currentLanguage.code === lang.code ? "bg-red-50 text-red-600" : "text-gray-700 hover:bg-gray-50 hover:text-red-600"}`}
-                aria-pressed={currentLanguage.code === lang.code}
-              >
-                {lang.name}
-              </button>
+      <motion.div 
+        className="fixed inset-y-0 right-0 max-w-full w-[300px] bg-white shadow-xl overflow-y-auto"
+        initial={{ x: "100%" }}
+        animate={{ x: 0 }}
+        exit={{ x: "100%" }}
+        transition={{ type: "tween", duration: 0.3 }}
+      >
+        <div className="p-5">
+          <div className="flex items-center justify-between mb-6">
+            <h5 className="text-lg font-medium">Menú</h5>
+            <button 
+              onClick={onClose} 
+              className="p-2 rounded-md hover:bg-gray-100" 
+              aria-label="Cerrar menú"
+            >
+              <span className="sr-only">Cerrar menú</span>
+              <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          
+          <nav className="space-y-1">
+            {navLinks.map((link) => (
+              <Fragment key={link.path}>
+                {link.submenu ? (
+                  <div className="border-b border-gray-200 py-2">
+                    <button 
+                      className="flex items-center justify-between w-full py-2 px-3 text-left text-gray-800 hover:bg-gray-100 rounded-md transition-colors duration-150"
+                      onClick={() => toggleSubmenu(link.path)}
+                      aria-expanded={openSubmenu === link.path}
+                    >
+                      <span>{link.text}</span>
+                      <ChevronDown 
+                        className={cn(
+                          "h-4 w-4 transition-transform duration-200",
+                          openSubmenu === link.path ? "rotate-180" : ""
+                        )}
+                      />
+                    </button>
+                    
+                    {openSubmenu === link.path && (
+                      <motion.div 
+                        className="mt-1 ml-4 space-y-1"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        {link.submenu.map(subItem => (
+                          <Link 
+                            key={subItem.path}
+                            to={subItem.path} 
+                            className="block py-2 px-3 text-gray-600 hover:bg-gray-100 rounded-md transition-colors duration-150"
+                            onClick={onClose}
+                          >
+                            {subItem.text}
+                          </Link>
+                        ))}
+                      </motion.div>
+                    )}
+                  </div>
+                ) : (
+                  <Link 
+                    to={link.path} 
+                    className="block py-2 px-3 text-gray-800 hover:bg-gray-100 rounded-md transition-colors duration-150 border-b border-gray-200"
+                    onClick={onClose}
+                  >
+                    {link.text}
+                  </Link>
+                )}
+              </Fragment>
             ))}
+          </nav>
+          
+          <div className="mt-6 pt-6 border-t border-gray-200">
+            {/* Selector de idioma para móvil */}
+            <div className="mb-6">
+              <div className="flex items-center mb-3">
+                <Globe className="h-5 w-5 text-gray-500 mr-2" />
+                <span className="text-sm font-medium">Idioma</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {languages.map((lang) => (
+                  <button
+                    key={lang.code}
+                    className={cn(
+                      "py-2 px-3 text-sm rounded-md transition-colors",
+                      currentLanguage.code === lang.code 
+                        ? "bg-red-600 text-white" 
+                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    )}
+                    onClick={() => onLanguageChange(lang)}
+                  >
+                    {lang.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+            
+            {/* Botones de usuario y carrito para móvil */}
+            <div className="flex flex-col space-y-3">
+              <Link 
+                to="/carrito" 
+                className="flex items-center justify-between p-3 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors"
+                onClick={onClose}
+              >
+                <div className="flex items-center">
+                  <ShoppingCart className="h-5 w-5 text-gray-600 mr-3" />
+                  <span>Mi Carrito</span>
+                </div>
+                {cartItemCount > 0 && (
+                  <span className="bg-red-600 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">
+                    {cartItemCount}
+                  </span>
+                )}
+              </Link>
+              
+              {user ? (
+                <>
+                  <Button 
+                    variant="outline" 
+                    className="justify-start"
+                    onClick={() => {
+                      onDashboardClick();
+                      onClose();
+                    }}
+                  >
+                    <User className="h-5 w-5 mr-3" />
+                    Mi Cuenta
+                  </Button>
+                  <Button 
+                    variant="outline"
+                    className="justify-start text-red-600 hover:text-red-700" 
+                    onClick={() => {
+                      onSignOutClick();
+                      onClose();
+                    }}
+                  >
+                    Cerrar Sesión
+                  </Button>
+                </>
+              ) : (
+                <Button 
+                  onClick={() => {
+                    onLoginClick();
+                    onClose();
+                  }}
+                  className="bg-red-600 hover:bg-red-700 text-white"
+                >
+                  <User className="h-5 w-5 mr-2" />
+                  Iniciar Sesión
+                </Button>
+              )}
+            </div>
           </div>
         </div>
-        
-        <div className="pt-2">
-          {/* Carrito de compras */}
-          <Button
-            variant="outline"
-            className="w-full mb-2 flex items-center justify-center gap-2"
-            onClick={() => handleNavigation('/carrito')}
-          >
-            <ShoppingCart className="h-4 w-4" />
-            <span>Carrito</span>
-            {cartItemCount > 0 && (
-              <span className="bg-red-600 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">
-                {cartItemCount}
-              </span>
-            )}
-          </Button>
-
-          {user ? (
-            <>
-              <Button 
-                variant="outline" 
-                className="w-full mb-2" 
-                onClick={() => {
-                  onDashboardClick();
-                  onClose();
-                }}
-              >
-                Dashboard
-              </Button>
-              <Button 
-                variant="outline" 
-                className="w-full mb-2" 
-                onClick={() => {
-                  handleNavigation('/mis-reservas');
-                }}
-              >
-                Mis Reservas
-              </Button>
-              <Button 
-                variant="outline" 
-                className="w-full mb-2 border-red-200 text-red-600" 
-                onClick={() => {
-                  onSignOutClick();
-                  onClose();
-                }}
-              >
-                Cerrar Sesión
-              </Button>
-            </>
-          ) : (
-            <Button 
-              className="w-full bg-red-600 text-white hover:bg-red-700 mb-2" 
-              onClick={() => {
-                onLoginClick();
-                onClose();
-              }}
-            >
-              Iniciar Sesión
-            </Button>
-          )}
-          <Button 
-            className="w-full bg-red-600 text-white hover:bg-red-700" 
-            onClick={() => {
-              handleNavigation('/tours');
-            }}
-          >
-            Reservar ahora
-          </Button>
-        </div>
-      </div>
+      </motion.div>
     </motion.div>
   );
 };

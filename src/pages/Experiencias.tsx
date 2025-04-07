@@ -75,6 +75,7 @@ const Experiencias = () => {
           name="description" 
           content="Descubre experiencias inolvidables en Suiza: paisajes alpinos, lagos cristalinos, gastronomía local y mucho más. Tours guiados y actividades para todos los gustos." 
         />
+        <link rel="canonical" href="https://descubresuiza.com/experiencias" />
       </Helmet>
       
       <Header />

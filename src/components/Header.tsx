@@ -37,17 +37,6 @@ type Language = {
   name: string;
 };
 
-// Configuración de los títulos de las páginas para H1
-const pageTitles: Record<string, string> = {
-  "/": "",  // La página de inicio no tiene un H1 específico
-  "/experiencias": "Experiencias inolvidables en Suiza",
-  "/tours": "Tours exclusivos por Suiza",
-  "/servicios": "Nuestros servicios premium",
-  "/blog": "Blog de viajes y cultura suiza",
-  "/sobre-nosotros": "Sobre Descubre Suiza",
-  "/contacto": "Contacta con nosotros"
-};
-
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -59,7 +48,6 @@ const Header = () => {
   const [cartItemCount, setCartItemCount] = useState(0);
   
   const isHomePage = location.pathname === "/";
-  const currentPageTitle = pageTitles[location.pathname] || "";
 
   // Simular obtención de elementos del carrito (en producción, esto vendría del estado global o API)
   useEffect(() => {
@@ -267,19 +255,7 @@ const Header = () => {
       {/* Espacio para que el contenido no quede debajo del header */}
       <div className="h-16"></div>
 
-      {/* Títulos de página (H1) */}
-      {!isHomePage && currentPageTitle && (
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
-          className="container mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-6"
-        >
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 border-l-4 border-red-600 pl-4">
-            {currentPageTitle}
-          </h1>
-        </motion.div>
-      )}
+      {/* Eliminamos la generación de títulos H1 duplicados que estaba aquí previamente */}
     </>
   );
 };

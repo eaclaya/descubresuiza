@@ -101,6 +101,24 @@ const AppRoutes = () => {
       <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
       <Route path="/politica-cookies" element={<PoliticaCookies />} />
       <Route path="/faq" element={<FAQ />} />
+
+      {/* Rutas de submenu para experiencias */}
+      <Route path="/experiencias/lagos" element={<NotFound />} />
+      <Route path="/experiencias/trenes" element={<NotFound />} />
+      <Route path="/experiencias/paisajes" element={<NotFound />} />
+      <Route path="/experiencias/gastronomia" element={<NotFound />} />
+      
+      {/* Rutas de submenu para tours */}
+      <Route path="/tours/zurich" element={<NotFound />} />
+      <Route path="/tours/alpes" element={<NotFound />} />
+      <Route path="/tours/privados" element={<NotFound />} />
+      <Route path="/tours/grupos" element={<NotFound />} />
+      
+      {/* Rutas de submenu para servicios */}
+      <Route path="/servicios/traslados" element={<NotFound />} />
+      <Route path="/servicios/guias" element={<NotFound />} />
+      <Route path="/servicios/fotografias" element={<NotFound />} />
+      <Route path="/servicios/consultoria" element={<NotFound />} />
       
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />

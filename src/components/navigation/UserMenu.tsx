@@ -31,6 +31,10 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
   const handleCloseMenu = () => {
     setDropdownOpen(false);
   };
+
+  const handleCartClick = () => {
+    navigate('/carrito');
+  };
   
   return (
     <div className="flex items-center space-x-2">
@@ -47,7 +51,7 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
                   ? "text-gray-700 hover:text-red-600" 
                   : "text-black hover:text-white/80"
               )}
-              onClick={() => navigate('/carrito')}
+              onClick={handleCartClick}
               aria-label="Carrito de compras"
             >
               <ShoppingCart className="h-5 w-5" />
@@ -109,21 +113,21 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
           >
             <button 
               onClick={() => navigate('/dashboard')} 
-              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
               role="menuitem"
             >
               Dashboard
             </button>
             <button 
               onClick={() => navigate('/mis-reservas')} 
-              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
               role="menuitem"
             >
               Mis Reservas
             </button>
             <button 
               onClick={onSignOut} 
-              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+              className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
               role="menuitem"
             >
               Cerrar Sesión
