@@ -23,7 +23,7 @@ const TourPackDetail = () => {
         />
       </Helmet>
       
-      <TourDetail tourId="pack" />
+      <TourDetail tourId="pack" makeStickyBookingForm={true} />
     </>
   );
 };

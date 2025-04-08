@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { ChevronLeft, ChevronRight, Camera, ImageIcon } from "lucide-react";
@@ -44,7 +45,7 @@ const TourImages: React.FC<TourImagesProps> = ({
     return () => clearInterval(interval);
   }, []);
   if (!images || images.length === 0) {
-    return <div className="bg-gray-200 rounded-lg overflow-hidden">
+    return <div className="bg-gray-200 rounded-lg overflow-hidden max-w-xl">
         <AspectRatio ratio={16 / 9}>
           <div className="w-full h-full flex items-center justify-center">
             <Camera className="w-12 h-12 text-gray-400" />
@@ -52,7 +53,7 @@ const TourImages: React.FC<TourImagesProps> = ({
         </AspectRatio>
       </div>;
   }
-  return <div className="space-y-2">
+  return <div className="space-y-2 max-w-xl">
       <div className="relative rounded-xl overflow-hidden shadow-lg">
         <AspectRatio ratio={16 / 9} className="bg-gray-100">
           <AnimatePresence mode="wait">
@@ -91,7 +92,7 @@ const TourImages: React.FC<TourImagesProps> = ({
         </div>
       </div>
       
-      {images.length > 1 && <div className="grid grid-cols-7 gap-2">
+      {images.length > 1 && <div className="grid grid-cols-5 gap-2">
           {images.map((image, index) => <div key={index} className={`rounded-md overflow-hidden cursor-pointer transition-all ${index === activeIndex ? 'ring-2 ring-red-500 scale-[1.02]' : 'opacity-70 hover:opacity-100'}`} onClick={() => handleThumbnailClick(index)}>
               <AspectRatio ratio={16 / 9}>
                 <img src={image} alt={`${title} - Miniatura ${index + 1}`} className="object-cover w-full h-full" />

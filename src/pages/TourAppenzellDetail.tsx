@@ -1,6 +1,5 @@
 
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import TourDetail from "./TourDetail";
 
@@ -25,7 +24,7 @@ const TourAppenzellDetail = () => {
         />
       </Helmet>
       
-      <TourDetail tourId="appenzell" />
+      <TourDetail tourId="appenzell" makeStickyBookingForm={true} />
     </>
   );
 };
