@@ -177,7 +177,7 @@ const getTourData = (tourId: string): TourData => {
         id: "fabrica-lindt",
         title: "Fábrica de Chocolate Lindt",
         duration: "2 horas",
-        description: "Visitamos la famosa fábrica, donde conocerás el proceso de fabricación del chocolate y disfrutarás de degustaciones.",
+        description: "Visitamos la famosa fábrica, donde conocerás el proceso de elaboración del chocolate y disfrutarás de degustaciones.",
         imageUrl: "https://images.unsplash.com/photo-1621373284550-7f274472c327?q=80&w=1074&auto=format&fit=crop",
         rating: 4.7,
         reviewCount: 134,
@@ -287,7 +287,7 @@ const getTourData = (tourId: string): TourData => {
       id: "appenzell",
       title: "Tour de Appenzell",
       subtitle: "Tradición, naturaleza y autenticidad suiza",
-      description: "Disfruta de un día completo de aventura, cultura y gastronomía en la auténtica región suiza de Appenzell, uno de los destinos más pintorescos de Suiza. Experimenta el emocionante tobogán alpino Kronberg Schlitteln, visita el encantador pueblo de Appenzell, descubre la tradicional cervecería local Locher y finaliza con una dulce visita al museo del chocolate Chocolarium.",
+      description: "Disfruta de un día completo de aventura, cultura y gastronomía en la auténtica región suiza de Appenzell, uno de los destinos más pintorescos de Suiza. Experimenta el emocionante tobogán alpino Kronberg Schlitteln, visita el encantador pueblo de Appenzell, descubre la tradicional cervecería local Locher y finalmente con una dulce visita al museo del chocolate Chocolarium.",
       duration: "9 horas",
       location: "Appenzell, Suiza",
       maxPeople: 7,
@@ -609,30 +609,9 @@ const TourDetail = ({
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Columna de reserva si moveBookingFormUp es true */}
-            {moveBookingFormUp && (
-              <div className="lg:col-span-1">
-                <Card className={`${makeStickyBookingForm ? 'lg:sticky lg:top-6' : ''}`}>
-                  <CardHeader className="pb-3">
-                    <CardTitle>Reserva este tour</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    {tour.tourPlans && <TourPricing tourPlans={tour.tourPlans} tourId={tour.id} tourTitle={tour.title} />}
-                    
-                    <TourBookingForm tourId={tour.id} tourTitle={tour.title} />
-                  </CardContent>
-                </Card>
-              </div>
-            )}
-            
-            {/* Columna de imágenes y contenido principal siempre */}
-            <div className={`${moveBookingFormUp ? 'lg:col-span-2' : 'lg:col-span-2'}`}>
-              {/* Carrusel de imágenes */}
-              <div className="mb-8">
-                {tour.images && <TourImages images={tour.images} title={tour.title} />}
-              </div>
+            <div className="lg:col-span-2">
+              {tour.images && <TourImages images={tour.images} title={tour.title} />}
               
-              {/* Tabs con la información del tour */}
               <Tabs defaultValue="descripcion" value={activeTab} onValueChange={setActiveTab} className="mb-8">
                 <TabsList className="w-full grid grid-cols-3 mb-4">
                   <TabsTrigger value="descripcion">Descripción</TabsTrigger>
@@ -759,21 +738,18 @@ const TourDetail = ({
               </Tabs>
             </div>
             
-            {/* Columna de reserva si moveBookingFormUp es false */}
-            {!moveBookingFormUp && (
-              <div className="lg:col-span-1">
-                <Card className={`${makeStickyBookingForm ? 'lg:sticky lg:top-6' : ''}`}>
-                  <CardHeader className="pb-3">
-                    <CardTitle>Reserva este tour</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    {tour.tourPlans && <TourPricing tourPlans={tour.tourPlans} tourId={tour.id} tourTitle={tour.title} />}
-                    
-                    <TourBookingForm tourId={tour.id} tourTitle={tour.title} />
-                  </CardContent>
-                </Card>
-              </div>
-            )}
+            <div className="lg:col-span-1">
+              <Card className={`${makeStickyBookingForm ? 'lg:sticky lg:top-6' : ''}`}>
+                <CardHeader className="pb-3">
+                  <CardTitle>Reserva este tour</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {tour.tourPlans && <TourPricing tourPlans={tour.tourPlans} tourId={tour.id} tourTitle={tour.title} />}
+                  
+                  <TourBookingForm tourId={tour.id} tourTitle={tour.title} />
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </main>
