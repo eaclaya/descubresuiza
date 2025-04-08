@@ -12,6 +12,7 @@ import Tours from "./pages/Tours";
 import TourDetail from "./pages/TourDetail";
 import TourAlpesDetail from "./pages/TourAlpesDetail";
 import TourAppenzellDetail from "./pages/TourAppenzellDetail";
+import TourZurichDetail from "./pages/TourZurichDetail";
 import TourPackDetail from "./pages/TourPackDetail";
 import Contacto from "./pages/Contacto";
 import Experiencias from "./pages/Experiencias";
@@ -94,7 +95,7 @@ const AppRoutes = () => {
       <Route path="/flota" element={<Flota />} />
       
       {/* Rutas específicas de tours */}
-      <Route path="/tours/zurich" element={<TourDetail />} /> 
+      <Route path="/tours/zurich" element={<TourZurichDetail />} /> 
       <Route path="/tours/alpes" element={<TourAlpesDetail />} />
       <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
       <Route path="/tours/pack" element={<TourPackDetail />} />

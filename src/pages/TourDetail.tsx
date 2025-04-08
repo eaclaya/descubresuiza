@@ -111,7 +111,8 @@ interface TourData {
 }
 
 const getTourData = (tourId: string): TourData => {
-  if (tourId === 'zurich') {
+  // Modificamos esta línea para asegurar que coincida con la URL de zurich
+  if (tourId === 'zurich' || tourId === '485042ff-9395-45ba-bae3-8f0926312733') {
     return {
       id: "zurich",
       title: "Tour de Zúrich",
