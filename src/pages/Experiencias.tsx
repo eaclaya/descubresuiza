@@ -42,21 +42,21 @@ const Experiencias = () => {
     description: "Esquí, snowboard y trineos en algunas de las mejores estaciones de esquí del mundo con nieve garantizada.",
     details: "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles.",
     image: "https://images.unsplash.com/photo-1551867633-194f125bddfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    link: "/tours/personalizado"
+    link: "/tours/alpes"
   }, {
     icon: <Building className="w-10 h-10" />,
     title: "Ciudades Históricas",
     description: "Visita ciudades como Zúrich, Ginebra, Berna y Lucerna con su rica historia, arquitectura y cultura.",
     details: "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos.",
     image: "https://images.unsplash.com/photo-1515586838455-45dc4b37d6c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    link: "/tours"
+    link: "/tours/zurich"
   }, {
     icon: <Users className="w-10 h-10" />,
     title: "Cultura y Tradiciones",
     description: "Descubre las fascinantes tradiciones suizas, desde la fabricación de relojes hasta festivales folclóricos.",
     details: "Participación en celebraciones locales, demostraciones artesanales y eventos culturales auténticos.",
     image: "https://images.unsplash.com/photo-1434620881077-5a6a4d715e4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    link: "/tours/personalizado"
+    link: "/tours/appenzell"
   }, {
     icon: <Map className="w-10 h-10" />,
     title: "Rutas de Senderismo",

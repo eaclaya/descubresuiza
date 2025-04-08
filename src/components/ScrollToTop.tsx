@@ -12,10 +12,17 @@ const ScrollToTop = () => {
       window.scrollTo({
         top: 0,
         left: 0,
-        behavior: "instant" // Cambiado de "smooth" a "instant" para mejor experiencia
+        behavior: "instant" // Usamos "instant" en lugar de "smooth" para una mejor experiencia
       });
+    } else {
+      // Si hay hash, permitimos un pequeño retraso para el renderizado y luego hacemos scroll al elemento
+      setTimeout(() => {
+        const element = document.getElementById(hash.substring(1));
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
     }
-    // Si hay hash, dejamos que el navegador maneje el scroll al elemento
   }, [pathname, hash]);
   
   return null; // Este componente no renderiza nada visible

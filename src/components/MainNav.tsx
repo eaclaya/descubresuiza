@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Flame, HelpCircle } from "lucide-react";
+import { Flame, HelpCircle, Compass, Coffee } from "lucide-react";
 
 export function MainNav({
   className,
@@ -38,6 +38,43 @@ export function MainNav({
         Tour Personalizado
       </Link>
       <Link
+        to="/experiencias"
+        className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
+        title="Descubre experiencias inolvidables en Suiza"
+      >
+        Experiencias
+        <Compass className="h-3.5 w-3.5 ml-1" />
+      </Link>
+      <Link
+        to="/experiencias/paisajes"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Majestuosos paisajes alpinos suizos"
+      >
+        Paisajes Alpinos
+      </Link>
+      <Link
+        to="/experiencias/lagos"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Hermosos lagos cristalinos de Suiza"
+      >
+        Lagos
+      </Link>
+      <Link
+        to="/experiencias/trenes"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Viajes en trenes panorámicos por Suiza"
+      >
+        Trenes
+      </Link>
+      <Link
+        to="/experiencias/gastronomia"
+        className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
+        title="Delicias de la gastronomía suiza"
+      >
+        Gastronomía
+        <Coffee className="h-3.5 w-3.5 ml-1" />
+      </Link>
+      <Link
         to="/testimonios"
         className="text-sm font-medium transition-colors hover:text-red-600"
         title="Opiniones de nuestros clientes"
@@ -57,20 +94,6 @@ export function MainNav({
         title="Contáctanos"
       >
         Contacto
-      </Link>
-      <Link
-        to="/flota"
-        className="text-sm font-medium transition-colors hover:text-red-600"
-        title="Nuestra flota de vehículos"
-      >
-        Flota
-      </Link>
-      <Link
-        to="/experiencias"
-        className="text-sm font-medium transition-colors hover:text-red-600"
-        title="Descubre experiencias únicas en Suiza"
-      >
-        Experiencias
       </Link>
       <Link
         to="/blog"
