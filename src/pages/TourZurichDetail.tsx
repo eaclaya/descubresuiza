@@ -1,11 +1,8 @@
-
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import TourDetail from "./TourDetail";
 
-// Esta página es un wrapper que redirige al componente TourDetail con el ID específico
 const TourZurichDetail = () => {
-  // Aseguramos que cuando se cargue la página, se desplace hacia arriba
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -47,7 +44,11 @@ const TourZurichDetail = () => {
         <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/tours/zurich" />
       </Helmet>
       
-      <TourDetail tourId="zurich" makeStickyBookingForm={true} />
+      <TourDetail 
+        tourId="zurich" 
+        makeStickyBookingForm={true} 
+        tourImage="/lovable-uploads/ed41a584-8320-48ad-a714-1af1ce53d80a.png"
+      />
     </>
   );
 };
