@@ -21,6 +21,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+
 interface TourData {
   id: string;
   title: string;
@@ -72,6 +73,7 @@ interface TourData {
   notIncludedServices?: string[];
   tripAdvisorUrl?: string;
 }
+
 const getTourData = (tourId: string): TourData => {
   if (tourId === 'zurich' || tourId === '485042ff-9395-45ba-bae3-8f0926312733') {
     return {
@@ -434,27 +436,33 @@ const getTourData = (tourId: string): TourData => {
     features: []
   };
 };
+
 interface TourImagesProps {
   images: string[];
   title: string;
 }
+
 interface TourPricingProps {
   tourPlans: TourData['tourPlans'];
   tourId: string;
   tourTitle: string;
 }
+
 interface TourBookingFormProps {
   tourId: string;
   tourTitle: string;
 }
+
 const TourDetail = ({
   tourId: propsTourId,
   makeStickyBookingForm = false,
-  moveBookingFormUp = false
+  moveBookingFormUp = false,
+  tourImage
 }: {
   tourId?: string;
   makeStickyBookingForm?: boolean;
   moveBookingFormUp?: boolean;
+  tourImage?: string;
 }) => {
   const params = useParams();
   const {
@@ -466,17 +474,24 @@ const TourDetail = ({
   const [showFullDescription, setShowFullDescription] = useState(false);
   const [activeTab, setActiveTab] = useState("descripcion");
   const [showScrollTop, setShowScrollTop] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
     try {
       const tourData = getTourData(tourId);
+      
+      if (tourImage && tourData) {
+        tourData.mainImage = tourImage;
+      }
+      
       setTour(tourData);
     } catch (error) {
       console.error("Error al cargar los datos del tour:", error);
     } finally {
       setLoading(false);
     }
-  }, [tourId]);
+  }, [tourId, tourImage]);
+
   if (loading) {
     return <div className="min-h-screen flex flex-col">
         <Header />
@@ -492,6 +507,7 @@ const TourDetail = ({
         <Footer />
       </div>;
   }
+
   if (!tour) {
     return <div className="min-h-screen flex flex-col">
         <Header />
@@ -507,6 +523,7 @@ const TourDetail = ({
         <Footer />
       </div>;
   }
+
   return <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-grow">
@@ -722,4 +739,5 @@ const TourDetail = ({
       <Footer />
     </div>;
 };
+
 export default TourDetail;
