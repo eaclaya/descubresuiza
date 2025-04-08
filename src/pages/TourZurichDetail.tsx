@@ -25,11 +25,7 @@ const TourZurichDetail = () => {
         <link rel="canonical" href="https://descubresuiza.com/tours/zurich" />
       </Helmet>
       
-      <TourDetail 
-        tourId="zurich" 
-        makeStickyBookingForm={true} 
-        mainImage="/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png" 
-      />
+      <TourDetail tourId="zurich" makeStickyBookingForm={true} />
     </>
   );
 };

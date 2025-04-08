@@ -24,11 +24,7 @@ const TourAlpesDetail = () => {
         />
       </Helmet>
       
-      <TourDetail 
-        tourId="alpes" 
-        makeStickyBookingForm={true} 
-        mainImage="/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg" 
-      />
+      <TourDetail tourId="alpes" makeStickyBookingForm={true} />
     </>
   );
 };
