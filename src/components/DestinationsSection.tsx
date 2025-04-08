@@ -1,140 +1,129 @@
-
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from "react";
+import { ChevronRight, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { ArrowUpRight, MapPin } from "lucide-react";
-import ImageWithFallback from './ImageWithFallback';
-
-const destinations = [
-  {
-    id: 'zurich',
-    title: 'Zúrich',
-    description: 'Descubre la ciudad más grande de Suiza con su mezcla perfecta de historia, cultura y modernidad.',
-    image: '/lovable-uploads/8e88880f-0dee-4c96-86e3-3035dc71e32d.png', // Imagen característica de Zúrich
-    tourPath: '/tours/zurich',
-    location: 'Zúrich, Suiza'
-  },
-  {
-    id: 'alpes',
-    title: 'Alpes Suizos',
-    description: 'Explora los majestuosos Alpes Suizos, con paisajes impresionantes, montañas nevadas y encantadores pueblos alpinos.',
-    image: '/lovable-uploads/fd794002-121c-439b-ade9-bda9c734a8b3.png', // Imagen característica de los Alpes Suizos
-    tourPath: '/tours/alpes',
-    location: 'Alpes Suizos'
-  },
-  {
-    id: 'appenzell',
-    title: 'Appenzell',
-    description: 'Visita esta región tradicional con sus coloridas casas, paisajes verdes ondulantes y auténticas tradiciones suizas.',
-    image: '/lovable-uploads/4bbdf2a4-0694-4fb4-b75d-545d22f7b1c9.png', // Imagen característica de Appenzell
-    tourPath: '/tours/appenzell',
-    location: 'Appenzell, Suiza'
-  },
-  {
-    id: 'interlaken',
-    title: 'Interlaken',
-    description: 'Explora este paraíso entre dos lagos, puerta de entrada a algunas de las experiencias más emocionantes en los Alpes.',
-    image: '/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg', // Imagen característica de Interlaken
-    tourPath: '/tours/pack',
-    location: 'Interlaken, Suiza'
-  },
-  {
-    id: 'jungfrau',
-    title: 'Jungfrau',
-    description: 'Visita la "Cima de Europa" con sus impresionantes vistas panorámicas desde una de las montañas más emblemáticas de Suiza.',
-    image: '/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg', // Imagen característica de Jungfrau
-    tourPath: '/tours/pack',
-    location: 'Región de Jungfrau, Suiza'
-  },
-  {
-    id: 'lucerna',
-    title: 'Lucerna',
-    description: 'Disfruta de esta pintoresca ciudad medieval junto al lago, con su famoso puente de madera y encantador casco antiguo.',
-    image: '/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg', // Imagen característica de Lucerna
-    tourPath: '/tours/pack',
-    location: 'Lucerna, Suiza'
-  }
-];
-
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+const destinations = [{
+  id: 1,
+  name: "Zúrich",
+  image: "https://images.unsplash.com/photo-1515488764276-beab7607c1e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "La mayor ciudad de Suiza, combina un vibrante entorno urbano con hermosos paisajes naturales.",
+  link: "/tours/zurich"
+}, {
+  id: 2,
+  name: "Los Alpes Suizos",
+  image: "https://images.unsplash.com/photo-1531210483974-4f8c1f33fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "Majestuosas montañas con picos nevados, glaciares y vistas panorámicas impresionantes.",
+  link: "/tours/alpes"
+}, {
+  id: 3,
+  name: "Interlaken",
+  image: "https://images.unsplash.com/photo-1520681279154-51b3fb4ea0f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "Ciudad turística ubicada entre los lagos Thun y Brienz, puerta de entrada a las montañas.",
+  link: "/experiencias/lagos"
+}, {
+  id: 4,
+  name: "Lucerna",
+  image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "Pintoresca ciudad con el famoso Puente de la Capilla y rodeada por el lago de los Cuatro Cantones.",
+  link: "/experiencias"
+}, {
+  id: 5,
+  name: "Grindelwald",
+  image: "https://images.unsplash.com/photo-1531973486364-58a703d5734c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "Aldea alpina con vistas impresionantes al glaciar y la cara norte del Eiger.",
+  link: "/experiencias"
+}, {
+  id: 6,
+  name: "Berna",
+  image: "https://images.unsplash.com/photo-1576878176876-517cdb8006ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "La capital de Suiza con su hermoso casco antiguo, declarado Patrimonio de la Humanidad.",
+  link: "/experiencias"
+}, {
+  id: 7,
+  name: "Lausana",
+  image: "https://images.unsplash.com/photo-1582005450386-52b25f82d9bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "Ciudad olímpica a orillas del Lago Lemán, sede del Comité Olímpico Internacional.",
+  link: "/experiencias"
+}, {
+  id: 8,
+  name: "Zermatt",
+  image: "https://images.unsplash.com/photo-1565108140427-f2dec7ee78c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "Famoso pueblo alpino al pie del Matterhorn, conocido por sus estaciones de esquí.",
+  link: "/experiencias"
+}];
 const DestinationsSection = () => {
-  const [hoveredCard, setHoveredCard] = useState<string | null>(null);
-
-  return (
-    <section className="py-16 bg-gray-50">
+  const [currentPage, setCurrentPage] = useState(0);
+  const itemsPerPage = 4;
+  const totalPages = Math.ceil(destinations.length / itemsPerPage);
+  const nextPage = () => {
+    setCurrentPage(prev => prev === totalPages - 1 ? 0 : prev + 1);
+  };
+  const prevPage = () => {
+    setCurrentPage(prev => prev === 0 ? totalPages - 1 : prev - 1);
+  };
+  const paginatedDestinations = destinations.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage);
+  return <section className="bg-white py-[70px]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            Destinos Destacados en Suiza
+        <div className="text-center mb-16">
+          <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
+            Explora Suiza
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            Explora lo Mejor de Suiza
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Explora los lugares más emblemáticos de Suiza con nuestros tours personalizados y guías locales expertos.
+            Descubre los destinos más impresionantes que Suiza tiene para ofrecer, desde ciudades históricas hasta maravillas naturales en los Alpes.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {destinations.map((destination) => (
-            <Card 
-              key={destination.id}
-              className={`overflow-hidden transition-all duration-300 hover:shadow-lg ${
-                hoveredCard === destination.id ? 'ring-2 ring-red-500 transform scale-[1.02]' : ''
-              }`}
-              onMouseEnter={() => setHoveredCard(destination.id)}
-              onMouseLeave={() => setHoveredCard(null)}
-            >
-              <div className="relative">
-                <AspectRatio ratio={16 / 9}>
-                  <ImageWithFallback
-                    src={destination.image}
-                    alt={`Imagen de ${destination.title}`}
-                    className="object-cover w-full h-full rounded-t-lg"
-                  />
-                </AspectRatio>
-                <div className="absolute bottom-3 left-3 bg-white/90 py-1 px-3 rounded-full flex items-center">
-                  <MapPin className="w-4 h-4 text-red-600 mr-1" />
-                  <span className="text-xs font-medium">{destination.location}</span>
-                </div>
-              </div>
-                
-              <CardHeader className="pb-2">
-                <CardTitle className="text-xl">{destination.title}</CardTitle>
-              </CardHeader>
-                
-              <CardContent className="pb-4">
-                <p className="text-gray-600">{destination.description}</p>
-              </CardContent>
-                
-              <CardFooter>
-                <Button 
-                  asChild
-                  className="bg-red-600 hover:bg-red-700 transition-colors duration-300 w-full"
-                >
-                  <Link 
-                    to={destination.tourPath}
-                    className="flex items-center justify-center"
-                  >
-                    <span>Ver tour</span>
-                    <ArrowUpRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
+        <div className="relative">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {paginatedDestinations.map(destination => <motion.div key={destination.id} initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            duration: 0.5
+          }} className="group">
+                <Link to={destination.link} className="block">
+                  <div className="relative h-64 rounded-lg overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent z-10"></div>
+                    <img src={destination.image} alt={destination.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute bottom-0 left-0 right-0 p-4 z-20">
+                      <h3 className="text-xl font-bold text-white mb-1">{destination.name}</h3>
+                      <p className="text-sm text-white/80 line-clamp-2">{destination.description}</p>
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>)}
+          </div>
+
+          <div className="flex justify-center items-center mt-8 space-x-2">
+            <button onClick={prevPage} className="p-2 rounded-full bg-gray-200 hover:bg-gray-300 text-gray-800 transition-colors" aria-label="Destinos anteriores">
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+
+            {Array.from({
+            length: totalPages
+          }).map((_, index) => <button key={index} onClick={() => setCurrentPage(index)} className={`w-2.5 h-2.5 rounded-full transition-colors ${currentPage === index ? "bg-red-600" : "bg-gray-300 hover:bg-gray-400"}`} aria-label={`Página ${index + 1}`} />)}
+
+            <button onClick={nextPage} className="p-2 rounded-full bg-gray-200 hover:bg-gray-300 text-gray-800 transition-colors" aria-label="Siguientes destinos">
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         <div className="mt-12 text-center">
-          <Button 
-            asChild
-            variant="outline" 
-            className="border-red-600 text-red-600 hover:bg-red-50"
-          >
-            <Link to="/tours">Ver todos los tours</Link>
+          <Button asChild className="bg-red-600 hover:bg-red-700 text-white px-8 py-6">
+            <Link to="/experiencias">
+              Ver todos los destinos <ChevronRight className="ml-2 h-5 w-5" />
+            </Link>
           </Button>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default DestinationsSection;
