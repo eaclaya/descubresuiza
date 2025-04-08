@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -583,7 +582,19 @@ const TourDetail = ({
                   </span>
                 </div>}
                 
-              {tour.tripAdvisorUrl && (
+              {tourId === 'zurich' && (
+                <a 
+                  href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center text-green-600 hover:text-green-800 transition-colors"
+                >
+                  <span>Ver en TripAdvisor</span>
+                  <ExternalLink className="w-4 h-4 ml-1" />
+                </a>
+              )}
+              
+              {tourId !== 'zurich' && tour.tripAdvisorUrl && (
                 <a 
                   href={tour.tripAdvisorUrl} 
                   target="_blank" 
@@ -597,12 +608,31 @@ const TourDetail = ({
             </div>
           </div>
           
-          <div className="mb-8">
-            {tour.images && <TourImages images={tour.images} title={tour.title} />}
-          </div>
-          
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className={`lg:col-span-2 ${moveBookingFormUp ? "order-2 lg:order-1" : ""}`}>
+            {/* Columna de reserva si moveBookingFormUp es true */}
+            {moveBookingFormUp && (
+              <div className="lg:col-span-1">
+                <Card className={`${makeStickyBookingForm ? 'lg:sticky lg:top-6' : ''}`}>
+                  <CardHeader className="pb-3">
+                    <CardTitle>Reserva este tour</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    {tour.tourPlans && <TourPricing tourPlans={tour.tourPlans} tourId={tour.id} tourTitle={tour.title} />}
+                    
+                    <TourBookingForm tourId={tour.id} tourTitle={tour.title} />
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+            
+            {/* Columna de imágenes y contenido principal siempre */}
+            <div className={`${moveBookingFormUp ? 'lg:col-span-2' : 'lg:col-span-2'}`}>
+              {/* Carrusel de imágenes */}
+              <div className="mb-8">
+                {tour.images && <TourImages images={tour.images} title={tour.title} />}
+              </div>
+              
+              {/* Tabs con la información del tour */}
               <Tabs defaultValue="descripcion" value={activeTab} onValueChange={setActiveTab} className="mb-8">
                 <TabsList className="w-full grid grid-cols-3 mb-4">
                   <TabsTrigger value="descripcion">Descripción</TabsTrigger>
@@ -729,18 +759,21 @@ const TourDetail = ({
               </Tabs>
             </div>
             
-            <div className={`space-y-6 ${moveBookingFormUp ? "order-1 lg:order-2" : ""}`}>
-              <Card className={`${makeStickyBookingForm ? 'lg:sticky lg:top-6' : ''}`}>
-                <CardHeader className="pb-3">
-                  <CardTitle>Reserva este tour</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  {tour.tourPlans && <TourPricing tourPlans={tour.tourPlans} tourId={tour.id} tourTitle={tour.title} />}
-                  
-                  <TourBookingForm tourId={tour.id} tourTitle={tour.title} />
-                </CardContent>
-              </Card>
-            </div>
+            {/* Columna de reserva si moveBookingFormUp es false */}
+            {!moveBookingFormUp && (
+              <div className="lg:col-span-1">
+                <Card className={`${makeStickyBookingForm ? 'lg:sticky lg:top-6' : ''}`}>
+                  <CardHeader className="pb-3">
+                    <CardTitle>Reserva este tour</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    {tour.tourPlans && <TourPricing tourPlans={tour.tourPlans} tourId={tour.id} tourTitle={tour.title} />}
+                    
+                    <TourBookingForm tourId={tour.id} tourTitle={tour.title} />
+                  </CardContent>
+                </Card>
+              </div>
+            )}
           </div>
         </div>
       </main>
