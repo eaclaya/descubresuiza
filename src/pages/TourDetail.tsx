@@ -116,7 +116,7 @@ const getTourData = (tourId: string): TourData => {
       id: "zurich",
       title: "Tour de Zúrich",
       subtitle: "Descubre la esencia de la ciudad más vibrante de Suiza",
-      description: "Descubre Zúrich, la ciudad más grande de Suiza, en un tour completo que combina historia, cultura, gastronomía y naturaleza. Visitaremos las imponentes Cataratas del Rin, realizaremos un paseo por el centro histórico de Zúrich, y conoceremos la fábrica de chocolate Lindt para una experiencia dulce e inolvidable.",
+      description: "Descubre la belleza y el encanto de Zúrich con nuestro exclusivo tour. Iniciaremos el día visitando las impresionantes Cascadas del Rin, las cataratas más grandes de Europa, donde podrás admirar su majestuosidad y poder. A continuación, recorreremos a pie la vibrante ciudad de Zúrich, explorando sus calles adoquinadas y monumentos históricos, desde la Bahnhofstrasse hasta el casco antiguo, para que te sumerjas en su rica historia y ambiente único. \n\nDespués de una pausa para almorzar en un acogedor restaurante local, nos dirigiremos a la famosa fábrica de chocolate Lindt, donde aprenderás sobre el proceso de elaboración del chocolate y disfrutarás de una degustación exclusiva. Para finalizar, te llevaremos de regreso a tu hotel, asegurándonos de que vivas una jornada llena de recuerdos memorables. \n\nHablamos inglés y español para garantizar una comunicación fluida durante todo el recorrido. Además, personalizamos el itinerario según las preferencias de nuestros clientes; aunque tenemos un guion de viaje, nos adaptamos a tus gustos y necesidades. Nuestros tours se realizan en grupos pequeños (máximo 7 personas) para ofrecer una experiencia íntima y personalizada.",
       duration: "8 horas",
       location: "Zúrich, Suiza",
       maxPeople: 7,
@@ -124,12 +124,15 @@ const getTourData = (tourId: string): TourData => {
       reviewsCount: 28,
       languages: ["Español", "Inglés", "Alemán"],
       activities: ["Visita guiada", "Degustación", "Paseo fluvial"],
-      mainImage: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+      mainImage: "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png",
       images: [
-        "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
-        "https://images.unsplash.com/photo-1610547189313-1fbea2dcd059?q=80&w=1170&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1515488764276-beab7607c1e6?q=80&w=1074&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1549666269-d5a7d4e1bce6?q=80&w=1170&auto=format&fit=crop"
+        "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png",
+        "/lovable-uploads/fd794002-121c-439b-ade9-bda9c734a8b3.png",
+        "/lovable-uploads/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png",
+        "/lovable-uploads/db214420-a0c1-488d-b6a5-2cd59508991e.png",
+        "/lovable-uploads/8b9e4e47-c0a9-4a8a-9f2f-38a3969ea18b.png",
+        "/lovable-uploads/53133489-b160-4d46-a2b8-788d35bdf2f6.png",
+        "/lovable-uploads/8af22347-7a90-405e-9a8b-790e7c592700.png"
       ],
       features: [
         "Visita a las Cascadas del Rin", 
@@ -167,32 +170,52 @@ const getTourData = (tourId: string): TourData => {
         {
           id: "cascadas-rin",
           title: "Cascadas del Rin",
-          duration: "1.5 horas",
-          description: "Visita a las impresionantes Cataratas del Rin, las cataratas más grandes de Europa, donde podrás admirar la fuerza de la naturaleza y tomar fotografías espectaculares. Realizaremos un paseo panorámico y tendrás tiempo para explorar los miradores.",
-          imageUrl: "https://images.unsplash.com/photo-1578254954834-399d757e882e?q=80&w=1074&auto=format&fit=crop",
+          duration: "1 hora",
+          description: "Comenzamos el día con una visita a las impresionantes Cascadas del Rin, donde podrás admirar la fuerza y la belleza de estas majestuosas cataratas.",
+          imageUrl: "/lovable-uploads/8af22347-7a90-405e-9a8b-790e7c592700.png",
           rating: 4.8,
           reviewCount: 156,
           includesEntry: true
         },
         {
           id: "zurich-centro",
-          title: "Recorrido por el Centro de Zúrich",
-          duration: "3 horas",
-          description: "Paseo guiado por el centro histórico de Zúrich, donde conoceremos sus principales atracciones como la Bahnhofstrasse, considerada una de las calles comerciales más exclusivas del mundo, la Iglesia de Grossmünster, y el pintoresco barrio de Niederdorf.",
-          imageUrl: "https://images.unsplash.com/photo-1637159125558-10a1db3bd581?q=80&w=1064&auto=format&fit=crop",
+          title: "Recorrido por Zúrich",
+          duration: "2 horas",
+          description: "Continuamos con una visita a pie por la ciudad, recorriendo calles históricas y monumentos emblemáticos como la Bahnhofstrasse y el casco antiguo.",
+          imageUrl: "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png",
           rating: 4.9,
           reviewCount: 87,
+          includesEntry: false
+        },
+        {
+          id: "parada-almuerzo",
+          title: "Parada para Comer",
+          duration: "1 hora",
+          description: "Hacemos una pausa en un restaurante local para que disfrutes de la auténtica gastronomía suiza.",
+          imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1170&auto=format&fit=crop",
+          rating: 4.6,
+          reviewCount: 95,
           includesEntry: false
         },
         {
           id: "fabrica-lindt",
           title: "Fábrica de Chocolate Lindt",
           duration: "2 horas",
-          description: "Visita a la famosa fábrica de chocolate Lindt, donde descubrirás el proceso de elaboración del chocolate suizo y podrás disfrutar de una deliciosa degustación de sus variados productos. Una experiencia dulce y educativa para todos los sentidos.",
+          description: "Visitamos la famosa fábrica, donde conocerás el proceso de fabricación del chocolate y disfrutarás de degustaciones.",
           imageUrl: "https://images.unsplash.com/photo-1621373284550-7f274472c327?q=80&w=1074&auto=format&fit=crop",
           rating: 4.7,
           reviewCount: 134,
           includesEntry: true
+        },
+        {
+          id: "regreso-hotel",
+          title: "Regreso al Hotel",
+          duration: "1 hora",
+          description: "Finalizamos el día llevando de regreso a los clientes a su hotel en Zúrich, asegurándonos de que hayan disfrutado de cada momento.",
+          imageUrl: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1170&auto=format&fit=crop",
+          rating: 4.9,
+          reviewCount: 72,
+          includesEntry: false
         }
       ],
       includedServices: [
@@ -205,9 +228,7 @@ const getTourData = (tourId: string): TourData => {
       ],
       notIncludedServices: [
         "Almuerzo",
-        "Propina",
-        "Actividades opcionales",
-        "Seguro de viaje"
+        "Propina"
       ],
     };
   }
