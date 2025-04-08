@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 
-interface TourPlanOption {
+export interface TourPlanOption {
   regular: number;
   discount: number;
 }

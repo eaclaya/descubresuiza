@@ -140,7 +140,6 @@ const TourDetail: React.FC<TourDetailProps> = ({
         if (data) {
           setTour(data);
         } else {
-          // Si no se encuentra el tour en Supabase, usa datos predefinidos
           const defaultTours = [
             {
               id: "zurich",
@@ -287,6 +286,103 @@ const TourDetail: React.FC<TourDetailProps> = ({
     fetchTourData();
   }, [tourId]);
 
+  const getItineraryStops = () => {
+    if (tourId === 'zurich') {
+      return [
+        {
+          id: "cascadas-rin",
+          title: "Cascadas del Rin",
+          duration: "1 hora",
+          description: "Visita las impresionantes Cascadas del Rin, las cataratas más grandes de Europa. Disfruta de vistas panorámicas y siéntete pequeño ante la fuerza de la naturaleza.",
+          imageUrl: "https://images.unsplash.com/photo-1600001532782-65caca903b3e?q=80&w=1000",
+          rating: 4.8,
+          reviewCount: 245,
+          includesEntry: true
+        },
+        {
+          id: "centro-zurich",
+          title: "Centro histórico de Zúrich",
+          duration: "2 horas",
+          description: "Recorrido a pie por el centro histórico de Zúrich. Descubre sus calles medievales, la famosa Bahnhofstrasse, la iglesia Grossmünster y la orilla del lago.",
+          imageUrl: "https://images.unsplash.com/photo-1515488764276-beab7607c1e6?q=80&w=1287",
+          rating: 4.9,
+          reviewCount: 187
+        },
+        {
+          id: "fabrica-lindt",
+          title: "Fábrica de Chocolate Lindt",
+          duration: "1.5 horas",
+          description: "Visita al Lindt Home of Chocolate. Recorre el museo interactivo, aprende sobre el proceso de fabricación y disfruta de una degustación de chocolates premium.",
+          imageUrl: "https://images.unsplash.com/photo-1553452118-621e1f860f43?q=80&w=1287",
+          rating: 4.7,
+          reviewCount: 163,
+          includesEntry: true
+        }
+      ];
+    } else if (tourId === 'alpes') {
+      return [
+        {
+          id: "lago-lungern",
+          title: "Lago Lungern",
+          duration: "1 hora",
+          description: "Parada en el impresionante Lago Lungern, uno de los lagos alpinos más hermosos de Suiza, con sus aguas turquesas rodeadas de montañas.",
+          imageUrl: "https://images.unsplash.com/photo-1594069758873-e79e9075eb7d?q=80&w=1170",
+          rating: 4.9,
+          reviewCount: 125
+        },
+        {
+          id: "cataratas-giessbach",
+          title: "Cataratas de Giessbach",
+          duration: "1.5 horas",
+          description: "Visita a estas espectaculares cascadas que fluyen a través de 14 etapas hacia el Lago de Brienz, ofreciendo un paisaje de ensueño.",
+          imageUrl: "https://images.unsplash.com/photo-1565543314615-e9fa403fe5f8?q=80&w=1287",
+          rating: 4.7,
+          reviewCount: 98,
+          includesEntry: true
+        },
+        {
+          id: "grindelwald",
+          title: "Grindelwald",
+          duration: "2 horas",
+          description: "Visita al pintoresco pueblo alpino de Grindelwald, famoso por sus vistas a la cara norte del Eiger y su entorno de postal.",
+          imageUrl: "https://images.unsplash.com/photo-1531410039997-305813882ef8?q=80&w=1287",
+          rating: 4.9,
+          reviewCount: 187
+        },
+        {
+          id: "lauterbrunnen",
+          title: "Valle de Lauterbrunnen",
+          duration: "1.5 horas",
+          description: "Recorrido por el valle con 72 cascadas, incluyendo la famosa cascada Staubbach y los impresionantes acantilados verticales.",
+          imageUrl: "https://images.unsplash.com/photo-1580655653885-65763b2597d0?q=80&w=1287",
+          rating: 5.0,
+          reviewCount: 210
+        }
+      ];
+    } else {
+      return [
+        {
+          id: "stop-1",
+          title: "Primera parada",
+          duration: "1 hora",
+          description: "Descripción de la primera parada del tour.",
+          imageUrl: "https://images.unsplash.com/photo-1531410039997-305813882ef8?q=80&w=1287",
+          rating: 4.5,
+          reviewCount: 100
+        },
+        {
+          id: "stop-2",
+          title: "Segunda parada",
+          duration: "1.5 horas",
+          description: "Descripción de la segunda parada del tour.",
+          imageUrl: "https://images.unsplash.com/photo-1594069758873-e79e9075eb7d?q=80&w=1170",
+          rating: 4.7,
+          reviewCount: 120
+        }
+      ];
+    }
+  };
+
   const images = [
     "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
     "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
@@ -294,7 +390,23 @@ const TourDetail: React.FC<TourDetailProps> = ({
     "https://images.unsplash.com/photo-1516095094646-ecf0f6fa09e7?q=80&w=1287",
     "https://images.unsplash.com/photo-1508162172447-c76327eca45e?q=80&w=1170",
   ];
-  
+
+  const getTourPricingData = () => {
+    if (!tourId || !tourPlans[tourId as keyof typeof tourPlans]) return null;
+    
+    const tourPlanData = {
+      group: tourPlans[tourId as keyof typeof tourPlans].group,
+      private: tourPlans[tourId as keyof typeof tourPlans].private,
+      photoSession: tourPlans[tourId as keyof typeof tourPlans].photoSession,
+    };
+    
+    return {
+      tourPlans: tourPlanData,
+      tourId: tourId,
+      tourTitle: tour?.title || "Tour"
+    };
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
@@ -393,7 +505,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
                   </CardContent>
                 </Card>
                 
-                <TourItinerary />
+                <TourItinerary stops={getItineraryStops()} />
                 
                 <TourMap />
                 
@@ -465,7 +577,9 @@ const TourDetail: React.FC<TourDetailProps> = ({
               </div>
               
               <div className="lg:col-span-1">
-                <TourPricing tour={tour} tourPlans={tourPlans} />
+                {tour && getTourPricingData() && (
+                  <TourPricing {...getTourPricingData()!} />
+                )}
                 
                 <Card className={cn(
                   "sticky top-[70px]",
