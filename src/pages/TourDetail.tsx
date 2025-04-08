@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -468,10 +469,12 @@ interface TourBookingFormProps {
 
 const TourDetail = ({
   tourId: propsTourId,
-  makeStickyBookingForm = false
+  makeStickyBookingForm = false,
+  moveBookingFormUp = false
 }: {
   tourId?: string;
   makeStickyBookingForm?: boolean;
+  moveBookingFormUp?: boolean;
 }) => {
   const params = useParams();
   const { toast } = useToast();
@@ -599,7 +602,7 @@ const TourDetail = ({
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2">
+            <div className={`lg:col-span-2 ${moveBookingFormUp ? "order-2 lg:order-1" : ""}`}>
               <Tabs defaultValue="descripcion" value={activeTab} onValueChange={setActiveTab} className="mb-8">
                 <TabsList className="w-full grid grid-cols-3 mb-4">
                   <TabsTrigger value="descripcion">Descripción</TabsTrigger>
@@ -726,7 +729,7 @@ const TourDetail = ({
               </Tabs>
             </div>
             
-            <div className="space-y-6">
+            <div className={`space-y-6 ${moveBookingFormUp ? "order-1 lg:order-2" : ""}`}>
               <Card className={`${makeStickyBookingForm ? 'lg:sticky lg:top-6' : ''}`}>
                 <CardHeader className="pb-3">
                   <CardTitle>Reserva este tour</CardTitle>
