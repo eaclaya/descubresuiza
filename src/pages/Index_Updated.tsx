@@ -12,7 +12,6 @@ import DestinationsSection from "@/components/DestinationsSection";
 import { Button } from "@/components/ui/button";
 import { MessageSquare } from "lucide-react";
 import { useState } from "react";
-
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
@@ -36,17 +35,13 @@ const organizationSchema = {
   "telephone": "+41123456789",
   "email": "info@descubresuiza.com",
   "openingHours": "Mo-Fr 09:00-18:00",
-  "sameAs": [
-    "https://www.instagram.com/descubre_suiza/",
-    "https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html"
-  ],
+  "sameAs": ["https://www.instagram.com/descubre_suiza/", "https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html"],
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5.0",
     "reviewCount": "124"
   }
 };
-
 const tourSchema = {
   "@context": "https://schema.org",
   "@type": "TouristTrip",
@@ -61,58 +56,44 @@ const tourSchema = {
   },
   "itinerary": {
     "@type": "ItemList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "item": {
-          "@type": "TouristAttraction",
-          "name": "Alpes Suizos"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "item": {
-          "@type": "TouristAttraction",
-          "name": "Zúrich"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "item": {
-          "@type": "TouristAttraction",
-          "name": "Interlaken"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "item": {
-          "@type": "TouristAttraction",
-          "name": "Grindelwald"
-        }
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "TouristAttraction",
+        "name": "Alpes Suizos"
       }
-    ]
+    }, {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "TouristAttraction",
+        "name": "Zúrich"
+      }
+    }, {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "TouristAttraction",
+        "name": "Interlaken"
+      }
+    }, {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "TouristAttraction",
+        "name": "Grindelwald"
+      }
+    }]
   }
 };
-
 const Index = () => {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
-
-  return (
-    <>
+  return <>
       <Helmet>
         <title>Tours Privados en Suiza | Guías Locales | Descubre Suiza</title>
-        <meta 
-          name="description" 
-          content="Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia" 
-        />
-        <meta 
-          name="keywords" 
-          content="tours suiza, excursiones suiza, guía turístico suiza, alpes suizos, tours zúrich, tours privados suiza, tours en español suiza, visitar suiza, que ver en suiza" 
-        />
+        <meta name="description" content="Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia" />
+        <meta name="keywords" content="tours suiza, excursiones suiza, guía turístico suiza, alpes suizos, tours zúrich, tours privados suiza, tours en español suiza, visitar suiza, que ver en suiza" />
         <meta property="og:title" content="Tours Privados en Suiza | Guías Locales | Descubre Suiza" />
         <meta property="og:description" content="Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia" />
         <meta property="og:type" content="website" />
@@ -153,22 +134,11 @@ const Index = () => {
         <Footer />
         
         <div className="fixed bottom-6 right-6 z-50">
-          <Button 
-            onClick={() => setFeedbackOpen(true)}
-            className="rounded-full bg-red-600 hover:bg-red-700 text-white h-14 w-14 p-0 shadow-lg"
-            aria-label="Danos tu opinión"
-          >
-            <MessageSquare className="h-6 w-6" />
-          </Button>
+          
         </div>
         
-        <FeedbackForm 
-          open={feedbackOpen}
-          onOpenChange={setFeedbackOpen}
-        />
+        <FeedbackForm open={feedbackOpen} onOpenChange={setFeedbackOpen} />
       </div>
-    </>
-  );
+    </>;
 };
-
 export default Index;
