@@ -16,7 +16,7 @@ const HeroSection = () => {
       subtitle: "Experiencias únicas sobre las nubes"
     },
     {
-      image: "/lovable-uploads/3fc61a71-1403-4ff6-896b-71667f9a9b89.png",
+      image: "/lovable-uploads/12ab6c26-b4f6-418f-999c-8180d249ebea.png",
       title: "Descubre Zúrich",
       subtitle: "Historia, cultura y belleza junto al río Limmat"
     },
