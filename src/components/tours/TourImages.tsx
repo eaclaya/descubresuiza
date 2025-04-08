@@ -7,21 +7,25 @@ import { motion, AnimatePresence } from "framer-motion";
 interface TourImagesProps {
   images: string[];
   title: string;
+  mainImage?: string; // Añadimos una propiedad para la imagen principal
 }
 
 const TourImages: React.FC<TourImagesProps> = ({
   images,
-  title
+  title,
+  mainImage
 }) => {
+  // Usamos la imagen principal si está disponible, o la primera imagen del array
+  const allImages = mainImage ? [mainImage, ...images.filter(img => img !== mainImage)] : images;
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLoading, setIsLoading] = useState<boolean[]>([]);
 
   useEffect(() => {
     // Inicializar el estado de carga para cada imagen
-    if (images && images.length > 0) {
-      setIsLoading(new Array(images.length).fill(true));
+    if (allImages && allImages.length > 0) {
+      setIsLoading(new Array(allImages.length).fill(true));
     }
-  }, [images]);
+  }, [allImages]);
 
   const handleImageLoad = (index: number) => {
     setIsLoading(prev => {
@@ -32,11 +36,11 @@ const TourImages: React.FC<TourImagesProps> = ({
   };
 
   const nextImage = () => {
-    setActiveIndex(prev => prev === images.length - 1 ? 0 : prev + 1);
+    setActiveIndex(prev => prev === allImages.length - 1 ? 0 : prev + 1);
   };
 
   const prevImage = () => {
-    setActiveIndex(prev => prev === 0 ? images.length - 1 : prev - 1);
+    setActiveIndex(prev => prev === 0 ? allImages.length - 1 : prev - 1);
   };
 
   const handleThumbnailClick = (index: number) => {
@@ -52,7 +56,7 @@ const TourImages: React.FC<TourImagesProps> = ({
     return () => clearInterval(interval);
   }, []);
 
-  if (!images || images.length === 0) {
+  if (!allImages || allImages.length === 0) {
     return <div className="bg-gray-200 rounded-lg overflow-hidden w-full">
         <AspectRatio ratio={16 / 9}>
           <div className="w-full h-full flex items-center justify-center">
@@ -74,7 +78,7 @@ const TourImages: React.FC<TourImagesProps> = ({
             opacity: 0
           }} transition={{
             duration: 0.5
-          }} src={images[activeIndex]} alt={`${title} - Imagen ${activeIndex + 1}`} onLoad={() => handleImageLoad(activeIndex)} className="object-cover w-full h-full" />
+          }} src={allImages[activeIndex]} alt={`${title} - Imagen ${activeIndex + 1}`} onLoad={() => handleImageLoad(activeIndex)} className="object-cover w-full h-full" />
           </AnimatePresence>
 
           {isLoading[activeIndex] && <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
@@ -93,16 +97,16 @@ const TourImages: React.FC<TourImagesProps> = ({
         </button>
         
         <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-1.5">
-          {images.map((_, index) => <button key={index} onClick={() => handleThumbnailClick(index)} className={`w-2.5 h-2.5 rounded-full transition-all ${index === activeIndex ? "bg-white scale-125" : "bg-white/50 hover:bg-white/80"}`} aria-label={`Ir a imagen ${index + 1}`} />)}
+          {allImages.map((_, index) => <button key={index} onClick={() => handleThumbnailClick(index)} className={`w-2.5 h-2.5 rounded-full transition-all ${index === activeIndex ? "bg-white scale-125" : "bg-white/50 hover:bg-white/80"}`} aria-label={`Ir a imagen ${index + 1}`} />)}
         </div>
         
         <div className="absolute bottom-4 right-4 bg-black/50 text-white text-xs px-3 py-1.5 rounded-full">
-          {activeIndex + 1} / {images.length}
+          {activeIndex + 1} / {allImages.length}
         </div>
       </div>
       
-      {images.length > 1 && <div className="grid grid-cols-5 gap-2">
-          {images.map((image, index) => <div key={index} className={`rounded-md overflow-hidden cursor-pointer transition-all ${index === activeIndex ? 'ring-2 ring-red-500 scale-[1.02]' : 'opacity-70 hover:opacity-100'}`} onClick={() => handleThumbnailClick(index)}>
+      {allImages.length > 1 && <div className="grid grid-cols-5 gap-2">
+          {allImages.map((image, index) => <div key={index} className={`rounded-md overflow-hidden cursor-pointer transition-all ${index === activeIndex ? 'ring-2 ring-red-500 scale-[1.02]' : 'opacity-70 hover:opacity-100'}`} onClick={() => handleThumbnailClick(index)}>
               <AspectRatio ratio={16 / 9}>
                 <img src={image} alt={`${title} - Miniatura ${index + 1}`} className="object-cover w-full h-full" />
               </AspectRatio>
