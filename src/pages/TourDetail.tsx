@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -138,7 +139,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Cascadas del Rin",
         duration: "1 hora",
         description: "Comenzamos el día con una visita a las impresionantes Cascadas del Rin, donde podrás admirar la fuerza y la belleza de estas majestuosas cataratas.",
-        imageUrl: "/lovable-uploads/8af22347-7a90-405e-9a8b-790e7c592700.png",
+        imageUrl: "/lovable-uploads/357fa058-ff2e-4ff4-a13c-d27b63b7903a.png",
         rating: 4.8,
         reviewCount: 156,
         includesEntry: true
@@ -165,7 +166,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Fábrica de Chocolate Lindt",
         duration: "2 horas",
         description: "Visitamos la famosa fábrica, donde conocerás el proceso de elaboración del chocolate y disfrutarás de degustaciones.",
-        imageUrl: "https://images.unsplash.com/photo-1621373284550-7f274472c327?q=80&w=1074&auto=format&fit=crop",
+        imageUrl: "/lovable-uploads/b8ae24af-725e-47b9-bcf5-3e2f15767ff9.png",
         rating: 4.7,
         reviewCount: 134,
         includesEntry: true
@@ -174,7 +175,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Regreso al Hotel",
         duration: "1 hora",
         description: "Finalizamos el día llevando de regreso a los clientes a su hotel en Zúrich, asegurándonos de que hayan disfrutado de cada momento.",
-        imageUrl: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1170&auto=format&fit=crop",
+        imageUrl: "/lovable-uploads/57c8b800-6bb2-4812-ac1e-522e7a66951d.png",
         rating: 4.9,
         reviewCount: 72,
         includesEntry: false
