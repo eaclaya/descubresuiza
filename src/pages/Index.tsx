@@ -12,7 +12,7 @@ import DestinationsSection from "@/components/DestinationsSection";
 import { Button } from "@/components/ui/button";
 import { MessageSquare } from "lucide-react";
 import { useState } from "react";
-import ScrollToTop from "@/components/ScrollToTop";
+import SwissProgressBar from "@/components/SwissProgressBar";
 
 // Datos estructurados para SEO
 const organizationSchema = {
@@ -132,7 +132,6 @@ const Index = () => {
           {JSON.stringify(tourSchema)}
         </script>
         
-        {/* Hreflang tags para SEO multilingüe */}
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es" />
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en" />
         <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de" />
@@ -156,7 +155,7 @@ const Index = () => {
         <Footer />
         
         {/* Botón flotante para feedback */}
-        <div className="fixed bottom-6 right-6 z-50">
+        <div className="fixed bottom-6 right-24 z-50">
           <Button 
             onClick={() => setFeedbackOpen(true)}
             className="rounded-full bg-red-600 hover:bg-red-700 text-white h-14 w-14 p-0 shadow-lg"
@@ -165,8 +164,6 @@ const Index = () => {
             <MessageSquare className="h-6 w-6" />
           </Button>
         </div>
-        
-        <ScrollToTop />
         
         {/* Formulario de Feedback */}
         <FeedbackForm 

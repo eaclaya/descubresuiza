@@ -1,28 +1,19 @@
-import { useState, useEffect } from "react";
-import { ArrowUp } from "lucide-react";
+
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+
+// Este componente se encarga de hacer scroll hacia arriba cuando cambia la ruta
 const ScrollToTop = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const toggleVisibility = () => {
-    if (window.scrollY > 300) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
-  const scrollToTop = () => {
+  const { pathname } = useLocation();
+  
+  useEffect(() => {
     window.scrollTo({
       top: 0,
       behavior: "smooth"
     });
-  };
-  useEffect(() => {
-    window.addEventListener("scroll", toggleVisibility);
-    return () => {
-      window.removeEventListener("scroll", toggleVisibility);
-    };
-  }, []);
-  return <>
-      {isVisible}
-    </>;
+  }, [pathname]);
+  
+  return null; // Este componente no renderiza nada visible
 };
+
 export default ScrollToTop;
