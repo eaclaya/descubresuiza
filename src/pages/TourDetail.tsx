@@ -12,11 +12,7 @@ import TourBookingForm from "@/components/tours/TourBookingForm";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { 
-  CalendarCheck, Clock, MapPin, Users, Star, Heart, Share2, Camera, Compass, 
-  Coffee, Sun, Footprints, Bus, PhoneCall, Mail, MessageCircle, ChevronUp, 
-  ChevronDown, Languages, Snowflake, CheckCircle2, ExternalLink 
-} from "lucide-react";
+import { CalendarCheck, Clock, MapPin, Users, Star, Heart, Share2, Camera, Compass, Coffee, Sun, Footprints, Bus, PhoneCall, Mail, MessageCircle, ChevronUp, ChevronDown, Languages, Snowflake, CheckCircle2, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
@@ -25,7 +21,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-
 interface TourData {
   id: string;
   title: string;
@@ -77,7 +72,6 @@ interface TourData {
   notIncludedServices?: string[];
   tripAdvisorUrl?: string;
 }
-
 const getTourData = (tourId: string): TourData => {
   if (tourId === 'zurich' || tourId === '485042ff-9395-45ba-bae3-8f0926312733') {
     return {
@@ -112,40 +106,31 @@ const getTourData = (tourId: string): TourData => {
         }
       },
       tripAdvisorUrl: "https://www.tripadvisor.com/Attraction_Review-g188113-d12990957-Reviews-Descubre_Suiza-Zurich.html",
-      faq: [
-        {
-          question: "¿Está incluido el almuerzo?",
-          answer: "No, el almuerzo no está incluido, pero haremos una parada en un lugar con varias opciones gastronómicas donde podrás elegir según tus preferencias."
-        },
-        {
-          question: "¿Es adecuado para niños?",
-          answer: "Sí, este tour es apto para todas las edades. Los niños suelen disfrutar especialmente de la visita a la fábrica de chocolate Lindt."
-        },
-        {
-          question: "¿Qué debo llevar?",
-          answer: "Recomendamos ropa y calzado cómodo, protección solar, una botella de agua y, según la temporada, un paraguas o impermeable."
-        },
-        {
-          question: "¿El precio incluye las entradas?",
-          answer: "Sí, el precio incluye la entrada a la fábrica de chocolate Lindt y a las Cascadas del Rin."
-        },
-        {
-          question: "¿Cuál es el punto de encuentro?",
-          answer: "Te recogemos directamente en tu hotel en Zúrich o en cualquier punto acordado dentro de la ciudad."
-        },
-        {
-          question: "¿Qué ocurre en caso de mal tiempo?",
-          answer: "El tour se realiza con lluvia o sol. En caso de condiciones extremas, adaptamos el itinerario para incluir más actividades en interiores."
-        },
-        {
-          question: "¿Puedo personalizar el itinerario?",
-          answer: "Sí, especialmente en tours privados. Podemos adaptar el recorrido según tus intereses. Comunícanos tus preferencias al reservar."
-        },
-        {
-          question: "¿El tour es accesible para personas con movilidad reducida?",
-          answer: "Hacemos lo posible por adaptarnos, pero algunas partes del recorrido pueden presentar dificultades. Contacta con nosotros previamente para informarnos de tus necesidades específicas."
-        }
-      ],
+      faq: [{
+        question: "¿Está incluido el almuerzo?",
+        answer: "No, el almuerzo no está incluido, pero haremos una parada en un lugar con varias opciones gastronómicas donde podrás elegir según tus preferencias."
+      }, {
+        question: "¿Es adecuado para niños?",
+        answer: "Sí, este tour es apto para todas las edades. Los niños suelen disfrutar especialmente de la visita a la fábrica de chocolate Lindt."
+      }, {
+        question: "¿Qué debo llevar?",
+        answer: "Recomendamos ropa y calzado cómodo, protección solar, una botella de agua y, según la temporada, un paraguas o impermeable."
+      }, {
+        question: "¿El precio incluye las entradas?",
+        answer: "Sí, el precio incluye la entrada a la fábrica de chocolate Lindt y a las Cascadas del Rin."
+      }, {
+        question: "¿Cuál es el punto de encuentro?",
+        answer: "Te recogemos directamente en tu hotel en Zúrich o en cualquier punto acordado dentro de la ciudad."
+      }, {
+        question: "¿Qué ocurre en caso de mal tiempo?",
+        answer: "El tour se realiza con lluvia o sol. En caso de condiciones extremas, adaptamos el itinerario para incluir más actividades en interiores."
+      }, {
+        question: "¿Puedo personalizar el itinerario?",
+        answer: "Sí, especialmente en tours privados. Podemos adaptar el recorrido según tus intereses. Comunícanos tus preferencias al reservar."
+      }, {
+        question: "¿El tour es accesible para personas con movilidad reducida?",
+        answer: "Hacemos lo posible por adaptarnos, pero algunas partes del recorrido pueden presentar dificultades. Contacta con nosotros previamente para informarnos de tus necesidades específicas."
+      }],
       stops: [{
         id: "cascadas-rin",
         title: "Cascadas del Rin",
@@ -449,23 +434,19 @@ const getTourData = (tourId: string): TourData => {
     features: []
   };
 };
-
 interface TourImagesProps {
   images: string[];
   title: string;
 }
-
 interface TourPricingProps {
   tourPlans: TourData['tourPlans'];
   tourId: string;
   tourTitle: string;
 }
-
 interface TourBookingFormProps {
   tourId: string;
   tourTitle: string;
 }
-
 const TourDetail = ({
   tourId: propsTourId,
   makeStickyBookingForm = false,
@@ -476,14 +457,15 @@ const TourDetail = ({
   moveBookingFormUp?: boolean;
 }) => {
   const params = useParams();
-  const { toast } = useToast();
+  const {
+    toast
+  } = useToast();
   const tourId = propsTourId || params.id || "";
   const [tour, setTour] = useState<TourData | null>(null);
   const [loading, setLoading] = useState(true);
   const [showFullDescription, setShowFullDescription] = useState(false);
   const [activeTab, setActiveTab] = useState("descripcion");
   const [showScrollTop, setShowScrollTop] = useState(false);
-
   useEffect(() => {
     window.scrollTo(0, 0);
     try {
@@ -495,7 +477,6 @@ const TourDetail = ({
       setLoading(false);
     }
   }, [tourId]);
-
   if (loading) {
     return <div className="min-h-screen flex flex-col">
         <Header />
@@ -511,7 +492,6 @@ const TourDetail = ({
         <Footer />
       </div>;
   }
-
   if (!tour) {
     return <div className="min-h-screen flex flex-col">
         <Header />
@@ -527,7 +507,6 @@ const TourDetail = ({
         <Footer />
       </div>;
   }
-
   return <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-grow">
@@ -582,29 +561,15 @@ const TourDetail = ({
                   </span>
                 </div>}
                 
-              {tourId === 'zurich' && (
-                <a 
-                  href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex items-center text-green-600 hover:text-green-800 transition-colors"
-                >
+              {tourId === 'zurich' && <a href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" target="_blank" rel="noopener noreferrer" className="flex items-center text-green-600 hover:text-green-800 transition-colors">
                   <span>Ver en TripAdvisor</span>
                   <ExternalLink className="w-4 h-4 ml-1" />
-                </a>
-              )}
+                </a>}
               
-              {tourId !== 'zurich' && tour.tripAdvisorUrl && (
-                <a 
-                  href={tour.tripAdvisorUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex items-center text-green-600 hover:text-green-800 transition-colors"
-                >
+              {tourId !== 'zurich' && tour.tripAdvisorUrl && <a href={tour.tripAdvisorUrl} target="_blank" rel="noopener noreferrer" className="flex items-center text-green-600 hover:text-green-800 transition-colors">
                   <span>Ver en TripAdvisor</span>
                   <ExternalLink className="w-4 h-4 ml-1" />
-                </a>
-              )}
+                </a>}
             </div>
           </div>
           
@@ -613,7 +578,7 @@ const TourDetail = ({
               {tour.images && <TourImages images={tour.images} title={tour.title} />}
               
               <Tabs defaultValue="descripcion" value={activeTab} onValueChange={setActiveTab} className="mb-8">
-                <TabsList className="w-full grid grid-cols-3 mb-4">
+                <TabsList className="w-full grid grid-cols-3 mb-4 my-[15px]">
                   <TabsTrigger value="descripcion">Descripción</TabsTrigger>
                   <TabsTrigger value="itinerario">Itinerario</TabsTrigger>
                   <TabsTrigger value="incluido">Incluido/No incluido</TabsTrigger>
@@ -757,5 +722,4 @@ const TourDetail = ({
       <Footer />
     </div>;
 };
-
 export default TourDetail;
