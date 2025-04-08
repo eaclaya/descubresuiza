@@ -1,3 +1,4 @@
+
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
@@ -9,8 +10,6 @@ import Footer from "@/components/Footer";
 import FleetSection from "@/components/FleetSection";
 import FeedbackForm from "@/components/FeedbackForm";
 import DestinationsSection from "@/components/DestinationsSection";
-import { Button } from "@/components/ui/button";
-import { MessageSquare } from "lucide-react";
 import { useState } from "react";
 import SwissProgressBar from "@/components/SwissProgressBar";
 
@@ -20,7 +19,7 @@ const organizationSchema = {
   "@type": "TravelAgency",
   "name": "Descubre Suiza",
   "url": "https://descubresuiza.com",
-  "logo": "https://descubresuiza.com/logo.png",
+  "logo": "https://descubresuiza.com/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png",
   "description": "Tours privados en Suiza con guías locales expertos. Alpes Suizos, Zúrich, Interlaken, Grindelwald, tours personalizados y experiencias únicas con más de 15 años de experiencia.",
   "address": {
     "@type": "PostalAddress",
@@ -46,7 +45,8 @@ const organizationSchema = {
     "@type": "AggregateRating",
     "ratingValue": "5.0",
     "reviewCount": "124"
-  }
+  },
+  "priceRange": "€€€"
 };
 
 const tourSchema = {
@@ -56,9 +56,11 @@ const tourSchema = {
   "description": "Disfruta de los mejores tours y experiencias por Suiza con guías en español. Visita los Alpes, lagos, ciudades históricas y pueblos pintorescos.",
   "touristType": ["Couples", "Families", "Solo Travelers", "Groups"],
   "offers": {
-    "@type": "Offer",
-    "price": "1299",
+    "@type": "AggregateOffer",
+    "lowPrice": "499",
+    "highPrice": "1299",
     "priceCurrency": "EUR",
+    "offerCount": "4",
     "availability": "https://schema.org/InStock"
   },
   "itinerary": {
@@ -69,7 +71,8 @@ const tourSchema = {
         "position": 1,
         "item": {
           "@type": "TouristAttraction",
-          "name": "Alpes Suizos"
+          "name": "Alpes Suizos",
+          "description": "Descubre los impresionantes paisajes alpinos suizos, incluyendo Grindelwald y Lauterbrunnen."
         }
       },
       {
@@ -77,7 +80,8 @@ const tourSchema = {
         "position": 2,
         "item": {
           "@type": "TouristAttraction",
-          "name": "Zúrich"
+          "name": "Zúrich",
+          "description": "Visita Zúrich, la ciudad más grande de Suiza, incluyendo el casco antiguo y las Cascadas del Rin."
         }
       },
       {
@@ -85,7 +89,8 @@ const tourSchema = {
         "position": 3,
         "item": {
           "@type": "TouristAttraction",
-          "name": "Interlaken"
+          "name": "Appenzell",
+          "description": "Explora la auténtica Suiza rural de Appenzell, con sus tradiciones únicas y paisajes idílicos."
         }
       },
       {
@@ -93,11 +98,44 @@ const tourSchema = {
         "position": 4,
         "item": {
           "@type": "TouristAttraction",
-          "name": "Grindelwald"
+          "name": "Interlaken",
+          "description": "Descubre Interlaken, ubicada entre dos lagos y puerta de entrada a los Alpes."
         }
       }
     ]
   }
+};
+
+// FAQs estructuradas para SEO
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué idiomas hablan sus guías?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nuestros guías hablan español, inglés y alemán. Algunos guías también hablan italiano, francés y portugués."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto duran los tours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La mayoría de nuestros tours duran entre 7 y 8 horas, pero tenemos opciones de medio día (4-5 horas) y tours de varios días."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Incluyen los tours el transporte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, todos nuestros tours incluyen transporte privado en vehículos confortables con conductor-guía personal."
+      }
+    }
+  ]
 };
 
 const Index = () => {
@@ -106,32 +144,45 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Tours Privados en Suiza | Guías Locales | Descubre Suiza</title>
+        <title>Tours Privados en Suiza | Guías en Español | Descubre Suiza</title>
         <meta 
           name="description" 
           content="Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia" 
         />
         <meta 
           name="keywords" 
-          content="tours suiza, excursiones suiza, guía turístico suiza, alpes suizos, tours zúrich, tours privados suiza, tours en español suiza, visitar suiza, que ver en suiza" 
+          content="tours suiza, excursiones suiza, guía turístico suiza, alpes suizos, tours zúrich, tours privados suiza, tours en español suiza, visitar suiza, qué ver en suiza" 
         />
-        <meta property="og:title" content="Tours Privados en Suiza | Guías Locales | Descubre Suiza" />
-        <meta property="og:description" content="Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia" />
+        <meta property="og:title" content="Tours Privados en Suiza | Guías en Español | Descubre Suiza" />
+        <meta property="og:description" content="Tours privados en Suiza con guías locales expertos. Visita los Alpes Suizos, Zúrich, Interlaken y Appenzell. Experiencias personalizadas de calidad." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com" />
-        <meta property="og:image" content="/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
+        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
+        <meta property="og:image:alt" content="Tours privados en Suiza con guías expertos" />
+        <meta property="og:site_name" content="Descubre Suiza" />
+        
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Tours Privados en Suiza | Guías Locales | Descubre Suiza" />
-        <meta name="twitter:description" content="Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia" />
-        <meta name="twitter:image" content="/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
+        <meta name="twitter:title" content="Tours Privados en Suiza | Guías en Español | Descubre Suiza" />
+        <meta name="twitter:description" content="Tours privados en Suiza con guías locales expertos. Visita los Alpes Suizos, Zúrich, Interlaken y Appenzell. Experiencias personalizadas de calidad." />
+        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
+        
         <link rel="canonical" href="https://descubresuiza.com" />
+        
+        {/* Viewport para dispositivos móviles */}
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+        
+        {/* Datos estructurados */}
         <script type="application/ld+json">
           {JSON.stringify(organizationSchema)}
         </script>
         <script type="application/ld+json">
           {JSON.stringify(tourSchema)}
         </script>
+        <script type="application/ld+json">
+          {JSON.stringify(faqSchema)}
+        </script>
         
+        {/* Idiomas alternativos */}
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es" />
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en" />
         <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de" />
@@ -153,17 +204,6 @@ const Index = () => {
           <ReviewsSection />
         </main>
         <Footer />
-        
-        {/* Botón flotante para feedback */}
-        <div className="fixed bottom-6 right-24 z-50">
-          <Button 
-            onClick={() => setFeedbackOpen(true)}
-            className="rounded-full bg-red-600 hover:bg-red-700 text-white h-14 w-14 p-0 shadow-lg"
-            aria-label="Danos tu opinión"
-          >
-            <MessageSquare className="h-6 w-6" />
-          </Button>
-        </div>
         
         {/* Formulario de Feedback */}
         <FeedbackForm 

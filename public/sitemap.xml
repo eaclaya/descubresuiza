@@ -1,7 +1,9 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" 
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Página de inicio -->
   <url>
     <loc>https://descubresuiza.com/</loc>
     <lastmod>2023-12-15</lastmod>
@@ -11,7 +13,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en" />
     <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://descubresuiza.com" />
+    <image:image>
+      <image:loc>https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png</image:loc>
+      <image:title>Descubre Suiza - Tours privados con guías expertos</image:title>
+      <image:caption>Tours privados en Suiza con guías locales expertos</image:caption>
+    </image:image>
   </url>
+  
+  <!-- Página de tours -->
   <url>
     <loc>https://descubresuiza.com/tours</loc>
     <lastmod>2023-12-15</lastmod>
@@ -22,36 +32,71 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tours" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tours" />
   </url>
+  
+  <!-- Tour de Zúrich -->
   <url>
-    <loc>https://descubresuiza.com/tour/suiza-esencial</loc>
+    <loc>https://descubresuiza.com/tours/zurich</loc>
     <lastmod>2023-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/tour/suiza-esencial" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/tour/suiza-esencial" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tour/suiza-esencial" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tour/suiza-esencial" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/tours/zurich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/tours/zurich" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tours/zurich" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tours/zurich" />
+    <image:image>
+      <image:loc>https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png</image:loc>
+      <image:title>Tour de Zúrich - Visita Cascadas del Rin y Fábrica Lindt</image:title>
+      <image:caption>Tour privado de Zúrich con guía español</image:caption>
+    </image:image>
   </url>
+  
+  <!-- Tour de los Alpes Suizos -->
   <url>
-    <loc>https://descubresuiza.com/tour/suiza-panoramica</loc>
+    <loc>https://descubresuiza.com/tours/alpes</loc>
     <lastmod>2023-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/tour/suiza-panoramica" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/tour/suiza-panoramica" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tour/suiza-panoramica" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tour/suiza-panoramica" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/tours/alpes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/tours/alpes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tours/alpes" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tours/alpes" />
+    <image:image>
+      <image:loc>https://descubresuiza.com/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png</image:loc>
+      <image:title>Tour de los Alpes Suizos - Grindelwald y Lauterbrunnen</image:title>
+      <image:caption>Descubre los paisajes alpinos más impresionantes de Suiza</image:caption>
+    </image:image>
   </url>
+  
+  <!-- Tour de Appenzell -->
   <url>
-    <loc>https://descubresuiza.com/tour/gran-tour-suizo</loc>
+    <loc>https://descubresuiza.com/tours/appenzell</loc>
     <lastmod>2023-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/tour/gran-tour-suizo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/tour/gran-tour-suizo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tour/gran-tour-suizo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tour/gran-tour-suizo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/tours/appenzell" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/tours/appenzell" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tours/appenzell" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tours/appenzell" />
+    <image:image>
+      <image:loc>https://descubresuiza.com/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png</image:loc>
+      <image:title>Tour de Appenzell - Auténtica Suiza rural</image:title>
+      <image:caption>Descubre la tradición suiza en Appenzell</image:caption>
+    </image:image>
   </url>
+  
+  <!-- Pack Promocional de Tours -->
+  <url>
+    <loc>https://descubresuiza.com/tours/pack</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/tours/pack" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/tours/pack" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tours/pack" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tours/pack" />
+  </url>
+  
+  <!-- Experiencias -->
   <url>
     <loc>https://descubresuiza.com/experiencias</loc>
     <lastmod>2023-12-15</lastmod>
@@ -62,6 +107,8 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/experiencias" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/experiencias" />
   </url>
+  
+  <!-- Servicios -->
   <url>
     <loc>https://descubresuiza.com/servicios</loc>
     <lastmod>2023-12-15</lastmod>
@@ -72,6 +119,8 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/servicios" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/servicios" />
   </url>
+  
+  <!-- Blog -->
   <url>
     <loc>https://descubresuiza.com/blog</loc>
     <lastmod>2023-12-15</lastmod>
@@ -82,6 +131,8 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/blog" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/blog" />
   </url>
+  
+  <!-- Sobre nosotros -->
   <url>
     <loc>https://descubresuiza.com/sobre-nosotros</loc>
     <lastmod>2023-12-15</lastmod>
@@ -92,6 +143,20 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/uber-uns" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/a-propos" />
   </url>
+  
+  <!-- Nuestro Equipo -->
+  <url>
+    <loc>https://descubresuiza.com/nuestro-equipo</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/nuestro-equipo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/our-team" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/unser-team" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/notre-equipe" />
+  </url>
+  
+  <!-- Contacto -->
   <url>
     <loc>https://descubresuiza.com/contacto</loc>
     <lastmod>2023-12-15</lastmod>
@@ -102,6 +167,8 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/kontakt" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/contact" />
   </url>
+  
+  <!-- Flota -->
   <url>
     <loc>https://descubresuiza.com/flota</loc>
     <lastmod>2023-12-15</lastmod>
@@ -112,14 +179,62 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/flotte" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/flotte" />
   </url>
+  
+  <!-- Páginas legales y políticas -->
   <url>
-    <loc>https://descubresuiza.com/login</loc>
+    <loc>https://descubresuiza.com/politica-privacidad</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  
+  <url>
+    <loc>https://descubresuiza.com/terminos-condiciones</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  
+  <url>
+    <loc>https://descubresuiza.com/politica-cookies</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  
+  <url>
+    <loc>https://descubresuiza.com/faq</loc>
     <lastmod>2023-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/login" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/login" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/login" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/login" />
+  </url>
+  
+  <!-- Experiencias específicas -->
+  <url>
+    <loc>https://descubresuiza.com/experiencias/paisajes</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <url>
+    <loc>https://descubresuiza.com/experiencias/lagos</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <url>
+    <loc>https://descubresuiza.com/experiencias/trenes</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <url>
+    <loc>https://descubresuiza.com/experiencias/gastronomia</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

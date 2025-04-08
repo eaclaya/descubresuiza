@@ -13,15 +13,38 @@ const TourAlpesDetail = () => {
   return (
     <>
       <Helmet>
-        <title>Tour de los Alpes Suizos | Descubre Suiza</title>
+        <title>Tour de los Alpes Suizos | Grindelwald, Lauterbrunnen | Descubre Suiza</title>
         <meta 
           name="description" 
-          content="Disfruta de un recorrido por paisajes impresionantes y descubre los rincones más emblemáticos de los Alpes Suizos con nuestros guías expertos." 
+          content="Tour privado por los Alpes Suizos ✓ Visita Grindelwald y Lauterbrunnen ✓ Guías locales expertos ✓ Lago Lungern y Cataratas Giessbach ✓ 15+ años experiencia" 
         />
         <meta 
           name="keywords" 
-          content="alpes suizos, tour alpes suizos, grindelwald, lauterbrunnen, lago lungern, cataratas giessbach" 
+          content="alpes suizos, tour alpes suizos, grindelwald, lauterbrunnen, lago lungern, cataratas giessbach, tour privado montañas suizas" 
         />
+        <link rel="canonical" href="https://descubresuiza.com/tours/alpes" />
+        
+        {/* Open Graph Tags */}
+        <meta property="og:title" content="Tour de los Alpes Suizos | Grindelwald, Lauterbrunnen | Descubre Suiza" />
+        <meta property="og:description" content="Tour privado por los Alpes Suizos. Visita Grindelwald, Lauterbrunnen, el Lago Lungern y las Cataratas Giessbach. Experiencia auténtica con guías expertos." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://descubresuiza.com/tours/alpes" />
+        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png" />
+        
+        {/* Twitter Card Tags */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Tour de los Alpes Suizos | Grindelwald, Lauterbrunnen | Descubre Suiza" />
+        <meta name="twitter:description" content="Tour privado por los Alpes Suizos. Visita Grindelwald, Lauterbrunnen, el Lago Lungern y las Cataratas Giessbach. Experiencia auténtica con guías expertos." />
+        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png" />
+        
+        {/* Viewport para dispositivos móviles */}
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        
+        {/* Idiomas alternativos */}
+        <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/tours/alpes" />
+        <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/tours/alpes" />
+        <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/tours/alpes" />
+        <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/tours/alpes" />
       </Helmet>
       
       <TourDetail tourId="alpes" makeStickyBookingForm={true} />
