@@ -1,10 +1,8 @@
-
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import SpecsSection from "@/components/SpecsSection";
-import PricingSection from "@/components/PricingSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
@@ -15,7 +13,6 @@ import { Button } from "@/components/ui/button";
 import { MessageSquare } from "lucide-react";
 import { useState } from "react";
 
-// Datos estructurados para SEO
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
@@ -133,7 +130,6 @@ const Index = () => {
           {JSON.stringify(tourSchema)}
         </script>
         
-        {/* Hreflang tags para SEO multilingüe */}
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es" />
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en" />
         <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de" />
@@ -149,15 +145,13 @@ const Index = () => {
             <FeaturesSection />
           </div>
           <DestinationsSection />
+          <CTASection />
           <FleetSection />
           <SpecsSection />
-          <PricingSection />
           <ReviewsSection />
-          <CTASection />
         </main>
         <Footer />
         
-        {/* Botón flotante para feedback */}
         <div className="fixed bottom-6 right-6 z-50">
           <Button 
             onClick={() => setFeedbackOpen(true)}
@@ -168,7 +162,6 @@ const Index = () => {
           </Button>
         </div>
         
-        {/* Formulario de Feedback */}
         <FeedbackForm 
           open={feedbackOpen}
           onOpenChange={setFeedbackOpen}

@@ -1,30 +1,45 @@
 
-import { useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from "react";
+import { ArrowUp } from "lucide-react";
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
+  const [isVisible, setIsVisible] = useState(false);
 
-  useEffect(() => {
-    // Desplazar la vista hacia arriba cuando cambia la ruta
+  const toggleVisibility = () => {
+    if (window.scrollY > 300) {
+      setIsVisible(true);
+    } else {
+      setIsVisible(false);
+    }
+  };
+
+  const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      left: 0,
-      behavior: 'instant' // Cambiado de 'smooth' a 'instant' para un reinicio más inmediato
+      behavior: "smooth",
     });
-    
-    // Redirecciones específicas para ciertos tours
-    if (pathname === '/zurich' || pathname === '/tour/485042ff-9395-45ba-bae3-8f0926312733') {
-      navigate('/tours/zurich', { replace: true });
-    }
-    
-    // Actualizar conteo del carrito en el componente Header
-    const event = new Event('cartUpdated');
-    window.dispatchEvent(event);
-  }, [pathname, navigate]);
+  };
 
-  return null;
+  useEffect(() => {
+    window.addEventListener("scroll", toggleVisibility);
+    return () => {
+      window.removeEventListener("scroll", toggleVisibility);
+    };
+  }, []);
+
+  return (
+    <>
+      {isVisible && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-6 right-24 z-50 bg-red-600 text-white p-3 rounded-full shadow-lg transition-all hover:bg-red-700"
+          aria-label="Volver arriba"
+        >
+          <ArrowUp className="h-6 w-6" />
+        </button>
+      )}
+    </>
+  );
 };
 
 export default ScrollToTop;

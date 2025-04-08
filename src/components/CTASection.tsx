@@ -8,9 +8,13 @@ const CTASection = () => {
   const nextYear = currentYear + 1;
   
   return (
-    <section className="relative overflow-hidden bg-gradient-to-r from-red-700 to-red-900 py-24">
+    <section className="relative overflow-hidden bg-gradient-to-r from-red-700 to-red-900 py-24" id="custom-tour">
       <div className="absolute inset-0 bg-[url('/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg')] bg-cover bg-center opacity-20"></div>
       <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-2xl mx-auto text-center mb-12">
+          <h2 className="text-4xl font-bold text-white mb-4">Explora lo Mejor de Suiza</h2>
+        </div>
+        
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="text-white">
             <h2 className="text-4xl font-bold mb-6">¿Buscas una experiencia única en Suiza?</h2>
