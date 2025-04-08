@@ -4,12 +4,10 @@ import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, Check, ChevronDown, Users } from "lucide-react";
+import { CalendarIcon, ShoppingCart } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 
 export interface TourBookingFormProps {
@@ -23,11 +21,7 @@ export interface TourBookingFormProps {
 const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) => {
   const { toast } = useToast();
   const [date, setDate] = useState<Date>();
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
   const [numPeople, setNumPeople] = useState(1);
-  const [notes, setNotes] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [planId, setPlanId] = useState<string>();
   const [planName, setPlanName] = useState<string>();
@@ -48,12 +42,10 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
     };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
+  const handleAddToCart = () => {
     if (!date) {
       toast({
-        title: "Error en el formulario",
+        title: "Error",
         description: "Por favor selecciona una fecha para tu tour",
         variant: "destructive",
       });
@@ -62,30 +54,65 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
 
     if (!planId || !planName || !price) {
       toast({
-        title: "Error en el formulario",
+        title: "Error",
         description: "Por favor selecciona un plan",
         variant: "destructive",
       });
       return;
     }
-
+    
     setIsSubmitting(true);
     
-    // Simulación de envío del formulario
-    setTimeout(() => {
+    try {
+      // Obtener el carrito actual o crear uno nuevo
+      const currentCart = JSON.parse(localStorage.getItem('cart') || '[]');
+      
+      // Crear el item para el carrito
+      const cartItem = {
+        id: `${tourId}-${planId}-${Date.now()}`,
+        tourId,
+        tourTitle,
+        planId: planId,
+        planName: planName,
+        price: price,
+        date: date.toISOString(),
+        people: numPeople,
+        quantity: 1,
+        addedAt: new Date().toISOString(),
+      };
+      
+      // Agregar al carrito
+      const newCart = [...currentCart, cartItem];
+      localStorage.setItem('cart', JSON.stringify(newCart));
+      
+      // Mostrar notificación de éxito
       toast({
-        title: "¡Solicitud enviada!",
-        description: "Hemos recibido tu solicitud de reserva. Te contactaremos pronto.",
+        title: "¡Agregado al carrito!",
+        description: `${planName} ha sido agregado a tu carrito`,
+        duration: 3000,
       });
       
-      setIsSubmitting(false);
-      setName("");
-      setEmail("");
-      setPhone("");
-      setNumPeople(1);
-      setNotes("");
+      // Actualizar conteo del carrito
+      const event = new Event('cartUpdated');
+      window.dispatchEvent(event);
+      
+      // Limpiar formulario
       setDate(undefined);
-    }, 1500);
+      setNumPeople(1);
+      
+      setTimeout(() => {
+        setIsSubmitting(false);
+      }, 500);
+      
+    } catch (error) {
+      console.error("Error al agregar al carrito:", error);
+      toast({
+        title: "Error",
+        description: "No se pudo agregar al carrito. Intenta nuevamente.",
+        variant: "destructive",
+      });
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -93,9 +120,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
       {planId && planName && price ? (
         <div className="p-3 bg-green-50 border border-green-200 rounded-md mb-4">
           <div className="flex items-start">
-            <div className="mr-2">
-              <Check className="h-5 w-5 text-green-500 mt-0.5" />
-            </div>
+            <div className="mr-2 text-green-500 font-bold">✓</div>
             <div>
               <p className="font-medium">Plan seleccionado:</p>
               <p className="text-sm">{planName} - CHF {price}</p>
@@ -110,7 +135,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="date">Fecha del tour</Label>
           <Popover>
@@ -166,65 +191,22 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
           </div>
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="name">Nombre completo</Label>
-          <Input 
-            id="name" 
-            value={name} 
-            onChange={(e) => setName(e.target.value)}
-            required
-            placeholder="Tu nombre y apellido" 
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="email">Correo electrónico</Label>
-          <Input 
-            id="email" 
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            placeholder="tu@email.com" 
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="phone">Teléfono (con prefijo internacional)</Label>
-          <Input 
-            id="phone" 
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            required
-            placeholder="+41 XX XXX XX XX" 
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="notes">Notas o requisitos especiales (opcional)</Label>
-          <Textarea 
-            id="notes"
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder="¿Algún requisito especial para tu tour? Indícanos aquí." 
-            className="min-h-[100px]"
-          />
-        </div>
-
         <Button 
-          type="submit" 
+          onClick={handleAddToCart}
           className="w-full bg-red-600 hover:bg-red-700"
           disabled={isSubmitting || !date || !planId}
         >
-          {isSubmitting ? "Enviando..." : "Solicitar reserva"}
+          {isSubmitting ? (
+            <>
+              <span className="animate-spin mr-2">●</span> Agregando...
+            </>
+          ) : (
+            <>
+              <ShoppingCart className="mr-2 h-4 w-4" /> Agregar al carrito
+            </>
+          )}
         </Button>
-
-        <p className="text-xs text-gray-500 text-center">
-          Al enviar este formulario aceptas nuestra política de privacidad. 
-          Tu solicitud no es una confirmación de reserva. Te contactaremos para confirmar 
-          disponibilidad y realizar el pago.
-        </p>
-      </form>
+      </div>
     </div>
   );
 };

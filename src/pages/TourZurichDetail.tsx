@@ -22,9 +22,10 @@ const TourZurichDetail = () => {
           name="keywords" 
           content="tour zúrich, zurich tour, cascadas del rin, chocolate lindt, turismo zúrich" 
         />
+        <link rel="canonical" href="https://descubresuiza.com/tours/zurich" />
       </Helmet>
       
-      <TourDetail tourId="zurich" />
+      <TourDetail tourId="zurich" makeStickyBookingForm={true} />
     </>
   );
 };

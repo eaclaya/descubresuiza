@@ -12,7 +12,11 @@ import TourBookingForm from "@/components/tours/TourBookingForm";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { CalendarCheck, Clock, MapPin, Users, Star, Heart, Share2, Camera, Compass, Coffee, Sun, Footprints, Bus, PhoneCall, Mail, MessageCircle, ChevronUp, ChevronDown, Languages, Snowflake, CheckCircle2 } from "lucide-react";
+import { 
+  CalendarCheck, Clock, MapPin, Users, Star, Heart, Share2, Camera, Compass, 
+  Coffee, Sun, Footprints, Bus, PhoneCall, Mail, MessageCircle, ChevronUp, 
+  ChevronDown, Languages, Snowflake, CheckCircle2, ExternalLink 
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
@@ -21,6 +25,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+
 interface TourData {
   id: string;
   title: string;
@@ -70,9 +75,10 @@ interface TourData {
   }>;
   includedServices?: string[];
   notIncludedServices?: string[];
+  tripAdvisorUrl?: string;
 }
+
 const getTourData = (tourId: string): TourData => {
-  // Modificamos esta línea para asegurar que coincida con la URL de zurich
   if (tourId === 'zurich' || tourId === '485042ff-9395-45ba-bae3-8f0926312733') {
     return {
       id: "zurich",
@@ -83,7 +89,7 @@ const getTourData = (tourId: string): TourData => {
       location: "Zúrich, Suiza",
       maxPeople: 7,
       rating: 4.9,
-      reviewsCount: 28,
+      reviewsCount: 128,
       languages: ["Español", "Inglés", "Alemán"],
       activities: ["Visita guiada", "Degustación", "Paseo fluvial"],
       mainImage: "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png",
@@ -105,19 +111,41 @@ const getTourData = (tourId: string): TourData => {
           discount: 1050
         }
       },
-      faq: [{
-        question: "¿Está incluido el almuerzo?",
-        answer: "No, el almuerzo no está incluido, pero haremos una parada en un lugar con varias opciones gastronómicas donde podrás elegir según tus preferencias."
-      }, {
-        question: "¿Es adecuado para niños?",
-        answer: "Sí, este tour es apto para todas las edades. Los niños suelen disfrutar especialmente de la visita a la fábrica de chocolate Lindt."
-      }, {
-        question: "¿Qué debo llevar?",
-        answer: "Recomendamos ropa y calzado cómodo, protección solar, una botella de agua y, según la temporada, un paraguas o impermeable."
-      }, {
-        question: "¿El precio incluye las entradas?",
-        answer: "Sí, el precio incluye la entrada a la fábrica de chocolate Lindt y a las Cascadas del Rin."
-      }],
+      tripAdvisorUrl: "https://www.tripadvisor.com/Attraction_Review-g188113-d12990957-Reviews-Descubre_Suiza-Zurich.html",
+      faq: [
+        {
+          question: "¿Está incluido el almuerzo?",
+          answer: "No, el almuerzo no está incluido, pero haremos una parada en un lugar con varias opciones gastronómicas donde podrás elegir según tus preferencias."
+        },
+        {
+          question: "¿Es adecuado para niños?",
+          answer: "Sí, este tour es apto para todas las edades. Los niños suelen disfrutar especialmente de la visita a la fábrica de chocolate Lindt."
+        },
+        {
+          question: "¿Qué debo llevar?",
+          answer: "Recomendamos ropa y calzado cómodo, protección solar, una botella de agua y, según la temporada, un paraguas o impermeable."
+        },
+        {
+          question: "¿El precio incluye las entradas?",
+          answer: "Sí, el precio incluye la entrada a la fábrica de chocolate Lindt y a las Cascadas del Rin."
+        },
+        {
+          question: "¿Cuál es el punto de encuentro?",
+          answer: "Te recogemos directamente en tu hotel en Zúrich o en cualquier punto acordado dentro de la ciudad."
+        },
+        {
+          question: "¿Qué ocurre en caso de mal tiempo?",
+          answer: "El tour se realiza con lluvia o sol. En caso de condiciones extremas, adaptamos el itinerario para incluir más actividades en interiores."
+        },
+        {
+          question: "¿Puedo personalizar el itinerario?",
+          answer: "Sí, especialmente en tours privados. Podemos adaptar el recorrido según tus intereses. Comunícanos tus preferencias al reservar."
+        },
+        {
+          question: "¿El tour es accesible para personas con movilidad reducida?",
+          answer: "Hacemos lo posible por adaptarnos, pero algunas partes del recorrido pueden presentar dificultades. Contacta con nosotros previamente para informarnos de tus necesidades específicas."
+        }
+      ],
       stops: [{
         id: "cascadas-rin",
         title: "Cascadas del Rin",
@@ -134,7 +162,7 @@ const getTourData = (tourId: string): TourData => {
         description: "Continuamos con una visita a pie por la ciudad, recorriendo calles históricas y monumentos emblemáticos como la Bahnhofstrasse y el casco antiguo.",
         imageUrl: "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png",
         rating: 4.9,
-        reviewCount: 87,
+        reviewCount: 187,
         includesEntry: false
       }, {
         id: "parada-almuerzo",
@@ -167,7 +195,8 @@ const getTourData = (tourId: string): TourData => {
       includedServices: ["Conexión Wi-Fi a bordo", "Vehículo con aire acondicionado", "Guía conductor y atención personalizada", "Recogida en el hotel", "Entrada a la Fábrica de Chocolate Lindt", "Entrada a las Cascadas del Rin"],
       notIncludedServices: ["Almuerzo", "Propina"]
     };
-  } else if (tourId === 'alpes') {
+  }
+  if (tourId === 'alpes') {
     return {
       id: "alpes",
       title: "Tour de los Alpes Suizos",
@@ -252,7 +281,8 @@ const getTourData = (tourId: string): TourData => {
       includedServices: ["Transporte en vehículo confortable", "Guía de montaña especializado", "Wi-Fi a bordo", "Botella de agua de cortesía", "Entrada a las Cataratas de Giessbach"],
       notIncludedServices: ["Almuerzo", "Teleféricos opcionales", "Propina para el guía", "Equipo personal de senderismo"]
     };
-  } else if (tourId === 'appenzell') {
+  }
+  if (tourId === 'appenzell') {
     return {
       id: "appenzell",
       title: "Tour de Appenzell",
@@ -337,7 +367,8 @@ const getTourData = (tourId: string): TourData => {
       includedServices: ["Transporte privado con aire acondicionado", "Guía local experto", "Entrada al tobogán alpino Kronberg", "Visita y degustación en la Cervecería Locher", "Entrada al Chocolarium con degustación", "Wi-Fi a bordo"],
       notIncludedServices: ["Almuerzo", "Bebidas adicionales", "Artículos de compra personal", "Propina para el guía"]
     };
-  } else if (tourId === 'pack') {
+  }
+  if (tourId === 'pack') {
     return {
       id: "pack",
       title: "Pack Promocional 3 Tours Privados",
@@ -418,34 +449,39 @@ const getTourData = (tourId: string): TourData => {
     features: []
   };
 };
+
 interface TourImagesProps {
   images: string[];
   title: string;
 }
+
 interface TourPricingProps {
   tourPlans: TourData['tourPlans'];
   tourId: string;
   tourTitle: string;
 }
+
 interface TourBookingFormProps {
   tourId: string;
   tourTitle: string;
 }
+
 const TourDetail = ({
-  tourId: propsTourId
+  tourId: propsTourId,
+  makeStickyBookingForm = false
 }: {
   tourId?: string;
+  makeStickyBookingForm?: boolean;
 }) => {
   const params = useParams();
-  const {
-    toast
-  } = useToast();
+  const { toast } = useToast();
   const tourId = propsTourId || params.id || "";
   const [tour, setTour] = useState<TourData | null>(null);
   const [loading, setLoading] = useState(true);
   const [showFullDescription, setShowFullDescription] = useState(false);
   const [activeTab, setActiveTab] = useState("descripcion");
-  const [showScrollToTop, setShowScrollToTop] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
     try {
@@ -457,19 +493,7 @@ const TourDetail = ({
       setLoading(false);
     }
   }, [tourId]);
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowScrollToTop(window.scrollY > 300);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  };
+
   if (loading) {
     return <div className="min-h-screen flex flex-col">
         <Header />
@@ -485,6 +509,7 @@ const TourDetail = ({
         <Footer />
       </div>;
   }
+
   if (!tour) {
     return <div className="min-h-screen flex flex-col">
         <Header />
@@ -500,6 +525,7 @@ const TourDetail = ({
         <Footer />
       </div>;
   }
+
   return <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-grow">
@@ -553,6 +579,18 @@ const TourDetail = ({
                     {tour.rating.toFixed(1)} {tour.reviewsCount && `(${tour.reviewsCount})`}
                   </span>
                 </div>}
+                
+              {tour.tripAdvisorUrl && (
+                <a 
+                  href={tour.tripAdvisorUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center text-green-600 hover:text-green-800 transition-colors"
+                >
+                  <span>Ver en TripAdvisor</span>
+                  <ExternalLink className="w-4 h-4 ml-1" />
+                </a>
+              )}
             </div>
           </div>
           
@@ -638,7 +676,7 @@ const TourDetail = ({
                     </Card>}
                 </TabsContent>
                 
-                <TabsContent value="itinerario">
+                <TabsContent value="itinerario" id="itinerario">
                   <Card>
                     <CardHeader>
                       <CardTitle>Itinerario detallado</CardTitle>
@@ -689,7 +727,7 @@ const TourDetail = ({
             </div>
             
             <div className="space-y-6">
-              <Card className="sticky top-6">
+              <Card className={`${makeStickyBookingForm ? 'lg:sticky lg:top-6' : ''}`}>
                 <CardHeader className="pb-3">
                   <CardTitle>Reserva este tour</CardTitle>
                 </CardHeader>
@@ -704,11 +742,8 @@ const TourDetail = ({
         </div>
       </main>
       
-      {showScrollToTop && <button onClick={scrollToTop} className="fixed bottom-8 right-8 bg-red-600 text-white p-3 rounded-full shadow-lg hover:bg-red-700 transition-all z-10" aria-label="Volver arriba">
-          <ChevronUp className="w-6 h-6" />
-        </button>}
-      
       <Footer />
     </div>;
 };
+
 export default TourDetail;
