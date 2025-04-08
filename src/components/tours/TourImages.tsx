@@ -2,22 +2,25 @@ import React, { useState, useEffect } from "react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { ChevronLeft, ChevronRight, Camera, ImageIcon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+
 interface TourImagesProps {
   images: string[];
   title: string;
 }
+
 const TourImages: React.FC<TourImagesProps> = ({
   images,
   title
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLoading, setIsLoading] = useState<boolean[]>([]);
+
   useEffect(() => {
-    // Inicializar el estado de carga para cada imagen
     if (images && images.length > 0) {
       setIsLoading(new Array(images.length).fill(true));
     }
   }, [images]);
+
   const handleImageLoad = (index: number) => {
     setIsLoading(prev => {
       const newState = [...prev];
@@ -25,24 +28,27 @@ const TourImages: React.FC<TourImagesProps> = ({
       return newState;
     });
   };
+
   const nextImage = () => {
     setActiveIndex(prev => prev === images.length - 1 ? 0 : prev + 1);
   };
+
   const prevImage = () => {
     setActiveIndex(prev => prev === 0 ? images.length - 1 : prev - 1);
   };
+
   const handleThumbnailClick = (index: number) => {
     setActiveIndex(index);
   };
 
-  // Configurar autoplay
   useEffect(() => {
     const interval = setInterval(() => {
       nextImage();
-    }, 5000); // Cambia imagen cada 5 segundos
+    }, 5000);
 
     return () => clearInterval(interval);
   }, []);
+
   if (!images || images.length === 0) {
     return <div className="bg-gray-200 rounded-lg overflow-hidden">
         <AspectRatio ratio={16 / 9}>
@@ -52,7 +58,8 @@ const TourImages: React.FC<TourImagesProps> = ({
         </AspectRatio>
       </div>;
   }
-  return <div className="space-y-2">
+
+  return <div className="space-y-2 max-w-md mx-auto">
       <div className="relative rounded-xl overflow-hidden shadow-lg">
         <AspectRatio ratio={16 / 9} className="bg-gray-100">
           <AnimatePresence mode="wait">
@@ -100,4 +107,5 @@ const TourImages: React.FC<TourImagesProps> = ({
         </div>}
     </div>;
 };
+
 export default TourImages;
