@@ -1,3 +1,4 @@
+
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -5,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronRight, Mountain, Camera, Train, Utensils, Snowflake, Building, Users, Map } from "lucide-react";
 import { Link } from "react-router-dom";
 import SwissProgressBar from "@/components/SwissProgressBar";
+
 const Experiencias = () => {
   const features = [{
     icon: <Mountain className="w-10 h-10" />,
@@ -40,7 +42,7 @@ const Experiencias = () => {
     description: "Esquí, snowboard y trineos en algunas de las mejores estaciones de esquí del mundo con nieve garantizada.",
     details: "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles.",
     image: "https://images.unsplash.com/photo-1551867633-194f125bddfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    link: "/experiencias/paisajes"
+    link: "/tours/personalizado"
   }, {
     icon: <Building className="w-10 h-10" />,
     title: "Ciudades Históricas",
@@ -54,16 +56,18 @@ const Experiencias = () => {
     description: "Descubre las fascinantes tradiciones suizas, desde la fabricación de relojes hasta festivales folclóricos.",
     details: "Participación en celebraciones locales, demostraciones artesanales y eventos culturales auténticos.",
     image: "https://images.unsplash.com/photo-1434620881077-5a6a4d715e4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    link: "/experiencias"
+    link: "/tours/personalizado"
   }, {
     icon: <Map className="w-10 h-10" />,
     title: "Rutas de Senderismo",
     description: "Más de 65.000 km de senderos señalizados a través de paisajes impresionantes para todos los niveles.",
     details: "Rutas temáticas, excursiones guiadas y senderos alpinos con mapas detallados y aplicaciones de navegación.",
     image: "https://images.unsplash.com/photo-1464207687429-7505649dae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    link: "/experiencias/paisajes"
+    link: "/tours/personalizado"
   }];
-  return <div className="min-h-screen flex flex-col">
+
+  return (
+    <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Experiencias en Suiza | Descubre Suiza</title>
         <meta name="description" content="Descubre experiencias inolvidables en Suiza: paisajes alpinos, lagos cristalinos, gastronomía local y mucho más. Tours guiados y actividades para todos los gustos." />
@@ -93,9 +97,18 @@ const Experiencias = () => {
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {features.map((feature, index) => <div key={index} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all group feature-card">
+              {features.map((feature, index) => (
+                <div 
+                  key={index} 
+                  className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all group feature-card"
+                >
                   <div className="h-48 overflow-hidden img-hover-zoom">
-                    <img src={feature.image} alt={feature.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                    <img 
+                      src={feature.image} 
+                      alt={feature.title} 
+                      title={`Experiencia en Suiza: ${feature.title}`}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+                    />
                   </div>
                   <div className="p-6">
                     <div className="flex items-center mb-4">
@@ -107,13 +120,18 @@ const Experiencias = () => {
                     <p className="text-gray-600 mb-4">{feature.description}</p>
                     <p className="text-sm text-gray-500 mb-6">{feature.details}</p>
                     <Button className="w-full bg-white text-red-600 border border-red-600 hover:bg-red-50 flex justify-between items-center btn-hover-effect">
-                      <Link to={feature.link} className="flex justify-between items-center w-full">
+                      <Link 
+                        to={feature.link} 
+                        className="flex justify-between items-center w-full"
+                        title={`Descubre más sobre ${feature.title} en Suiza`}
+                      >
                         <span>Ver más detalles</span> 
                         <ChevronRight className="h-5 w-5" />
                       </Link>
                     </Button>
                   </div>
-                </div>)}
+                </div>
+              ))}
             </div>
             
             <div className="mt-20 text-center">
@@ -124,7 +142,12 @@ const Experiencias = () => {
                 Todas nuestras experiencias pueden adaptarse a tus preferencias y necesidades. Cuéntanos lo que te interesa y crearemos un itinerario perfecto para ti.
               </p>
               <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg">
-                <Link to="/contacto">Consulta sin compromiso</Link>
+                <Link 
+                  to="/tours/personalizado"
+                  title="Diseña tu experiencia personalizada en Suiza"
+                >
+                  Crear mi experiencia personalizada
+                </Link>
               </Button>
             </div>
           </div>
@@ -170,25 +193,50 @@ const Experiencias = () => {
                 </div>
                 
                 <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50">
-                  <Link to="/tours">Ver nuestros tours</Link>
+                  <Link 
+                    to="/tours"
+                    title="Explora todos nuestros tours disponibles en Suiza"
+                  >
+                    Ver nuestros tours
+                  </Link>
                 </Button>
               </div>
               
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4">
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1465919292275-c60ba49da6ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Experiencia en Suiza" className="w-full h-full object-cover" />
+                    <img 
+                      src="https://images.unsplash.com/photo-1465919292275-c60ba49da6ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                      alt="Experiencia en los Alpes Suizos" 
+                      title="Descubre la majestuosidad de los Alpes Suizos con nuestras experiencias"
+                      className="w-full h-full object-cover" 
+                    />
                   </div>
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1531973486364-5fa64260d75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Experiencia en Suiza" className="w-full h-full object-cover" />
+                    <img 
+                      src="https://images.unsplash.com/photo-1531973486364-5fa64260d75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                      alt="Experiencia cultural en Suiza" 
+                      title="Sumérgete en la cultura suiza con actividades auténticas"
+                      className="w-full h-full object-cover" 
+                    />
                   </div>
                 </div>
                 <div className="space-y-4 pt-8">
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Experiencia en Suiza" className="w-full h-full object-cover" />
+                    <img 
+                      src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                      alt="Lagos cristalinos en Suiza" 
+                      title="Navega por los impresionantes lagos cristalinos de Suiza"
+                      className="w-full h-full object-cover" 
+                    />
                   </div>
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Experiencia en Suiza" className="w-full h-full object-cover" />
+                    <img 
+                      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                      alt="Senderismo en los Alpes Suizos" 
+                      title="Rutas de senderismo para todas las edades y niveles"
+                      className="w-full h-full object-cover" 
+                    />
                   </div>
                 </div>
               </div>
@@ -198,6 +246,8 @@ const Experiencias = () => {
       </main>
       
       <Footer />
-    </div>;
+    </div>
+  );
 };
+
 export default Experiencias;

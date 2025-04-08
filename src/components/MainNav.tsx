@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Flame } from "lucide-react";
+import { Flame, HelpCircle } from "lucide-react";
 
 export function MainNav({
   className,
@@ -15,6 +15,7 @@ export function MainNav({
       <Link
         to="/tours"
         className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
+        title="Ver todos nuestros tours en Suiza"
       >
         Tours
         <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
@@ -25,44 +26,66 @@ export function MainNav({
       <Link
         to="/servicios"
         className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Nuestros servicios exclusivos"
       >
         Servicios
       </Link>
       <Link
+        to="/tours/personalizado"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Crea tu tour a medida"
+      >
+        Tour Personalizado
+      </Link>
+      <Link
+        to="/testimonios"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Opiniones de nuestros clientes"
+      >
+        Testimonios
+      </Link>
+      <Link
         to="/sobre-nosotros"
         className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Conoce nuestro equipo"
       >
         Sobre Nosotros
       </Link>
       <Link
         to="/contacto"
         className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Contáctanos"
       >
         Contacto
       </Link>
       <Link
         to="/flota"
         className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Nuestra flota de vehículos"
       >
         Flota
       </Link>
       <Link
         to="/experiencias"
         className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Descubre experiencias únicas en Suiza"
       >
         Experiencias
       </Link>
       <Link
         to="/blog"
         className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Artículos y consejos sobre Suiza"
       >
         Blog
       </Link>
       <Link
-        to="/"
-        className="text-sm font-medium transition-colors hover:text-red-600"
+        to="/faq"
+        className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
+        title="Preguntas frecuentes"
       >
-        Inicio
+        FAQ
+        <HelpCircle className="h-3.5 w-3.5 ml-1" />
       </Link>
     </nav>
   );
