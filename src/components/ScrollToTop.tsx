@@ -7,8 +7,7 @@ const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   
   useEffect(() => {
-    // Verificamos si la navegación es una nueva página (cambio de pathname)
-    // y scrolleamos automáticamente hacia arriba
+    // Si no hay hash (ancla) en la URL, hacemos scroll arriba
     if (!hash) {
       window.scrollTo({
         top: 0,
@@ -16,7 +15,7 @@ const ScrollToTop = () => {
         behavior: "instant" // Usamos "instant" en lugar de "smooth" para una mejor experiencia
       });
     } else {
-      // Si hay hash (ancla), permitimos un pequeño retraso para el renderizado y luego hacemos scroll al elemento
+      // Si hay hash, permitimos un pequeño retraso para el renderizado y luego hacemos scroll al elemento
       setTimeout(() => {
         const element = document.getElementById(hash.substring(1));
         if (element) {
@@ -24,10 +23,6 @@ const ScrollToTop = () => {
         }
       }, 100);
     }
-    
-    // Añadimos logs para depurar problemas de navegación
-    console.log("Navegación a:", pathname, hash ? `con ancla: ${hash}` : "sin ancla");
-    
   }, [pathname, hash]);
   
   return null; // Este componente no renderiza nada visible

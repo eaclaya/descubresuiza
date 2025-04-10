@@ -1,15 +1,16 @@
 
 import { Link } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ChevronLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-interface InspiracionHeaderProps {
+interface ExperienciasHeaderProps {
   title: string;
   description: string;
   image: string;
   icon: React.ReactNode;
 }
 
-const InspiracionHeader = ({ title, description, image, icon }: InspiracionHeaderProps) => {
+const ExperienciasHeader = ({ title, description, image, icon }: ExperienciasHeaderProps) => {
   return (
     <>
       {/* Breadcrumbs */}
@@ -18,7 +19,7 @@ const InspiracionHeader = ({ title, description, image, icon }: InspiracionHeade
           <nav className="flex text-sm">
             <Link to="/" className="text-gray-500 hover:text-red-600">Inicio</Link>
             <ChevronRight className="h-4 w-4 mx-1 text-gray-400 self-center" />
-            <Link to="/inspiracion" className="text-gray-500 hover:text-red-600">Inspiración de Viaje</Link>
+            <Link to="/experiencias" className="text-gray-500 hover:text-red-600">Experiencias</Link>
             <ChevronRight className="h-4 w-4 mx-1 text-gray-400 self-center" />
             <span className="text-gray-900 font-medium">{title}</span>
           </nav>
@@ -50,16 +51,14 @@ const InspiracionHeader = ({ title, description, image, icon }: InspiracionHeade
       
       {/* Back button */}
       <div className="container mx-auto px-4 mt-6">
-        <Link 
-          to="/inspiracion" 
-          className="inline-flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-red-600"
-        >
-          <ChevronRight className="h-4 w-4 rotate-180" /> 
-          Volver a Inspiración de Viaje
-        </Link>
+        <Button variant="outline" size="sm" className="flex items-center gap-1">
+          <Link to="/experiencias" className="flex items-center gap-1">
+            <ChevronLeft className="h-4 w-4" /> Volver a Experiencias
+          </Link>
+        </Button>
       </div>
     </>
   );
 };
 
-export default InspiracionHeader;
+export default ExperienciasHeader;

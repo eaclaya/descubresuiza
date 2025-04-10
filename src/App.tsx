@@ -18,6 +18,13 @@ import TourPersonalizado from "./pages/TourPersonalizado";
 import PersonalizadoPage from "./pages/tours/personalizado";
 import Testimonios from "./pages/Testimonios";
 import Contacto from "./pages/contacto";
+import Experiencias from "./pages/experiencias";
+import PaisajesAlpinos from "./pages/experiencias/PaisajesAlpinos";
+import LagosCristalinos from "./pages/experiencias/LagosCristalinos";
+import TrenesPanoramicos from "./pages/experiencias/TrenesPanoramicos";
+import GastronomiaLocal from "./pages/experiencias/GastronomiaLocal";
+import DeportesInvierno from "./pages/experiencias/DeportesInvierno";
+import CiudadesHistoricas from "./pages/experiencias/CiudadesHistoricas";
 import Servicios from "./pages/servicios";
 import Blog from "./pages/blog";
 import BlogPost from "./pages/BlogPost";
@@ -35,17 +42,11 @@ import TerminosCondiciones from "./pages/TerminosCondiciones";
 import PoliticaCookies from "./pages/PoliticaCookies";
 import FAQ from "./pages/FAQ";
 import CookieConsent from "./components/CookieConsent";
-import { useAuth } from "@/components/AuthContext";
+import { useAuth } from "./components/AuthContext";
 import MisReservas from "./pages/MisReservas";
 import Carrito from "./pages/Carrito";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import Flota from "./pages/flota";
-import InspiracionViaje from "./pages/inspiracion";
-import InspiracionArticulo from "./pages/inspiracion/InspiracionArticulo";
-import ZurichInspiracion from "./pages/inspiracion/ZurichInspiracion";
-import AlpesInspiracion from "./pages/inspiracion/AlpesInspiracion";
-import LagosSuizosInspiracion from "./pages/inspiracion/LagosSuizosInspiracion";
-import TrenesPanoramicosInspiracion from "./pages/inspiracion/TrenesPanoramicosInspiracion";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -80,31 +81,16 @@ const AppRoutes = () => {
       <Route path="/" element={<Index_Updated />} />
       <Route path="/tours" element={<Tours />} />
       <Route path="/tour/:tourId" element={<TourDetail />} />
-      
-      {/* Rutas de Inspiración de Viaje */}
-      <Route path="/inspiracion" element={<InspiracionViaje />} />
-      <Route path="/inspiracion/:articleId" element={<InspiracionArticulo />} />
-      <Route path="/inspiracion/zurich" element={<ZurichInspiracion />} />
-      <Route path="/inspiracion/alpes" element={<AlpesInspiracion />} />
-      <Route path="/inspiracion/lagos" element={<LagosSuizosInspiracion />} />
-      <Route path="/inspiracion/trenes" element={<TrenesPanoramicosInspiracion />} />
-      
+      <Route path="/experiencias" element={<Experiencias />} />
       <Route path="/testimonios" element={<Testimonios />} />
       
-      {/* Redireccionar /experiencias a /inspiracion */}
-      <Route path="/experiencias" element={<Navigate to="/inspiracion" replace />} />
-      <Route path="/experiencias/*" element={<Navigate to="/inspiracion" replace />} />
-      
-      {/* Redirección específica de subpáginas de experiencias a inspiración */}
-      <Route path="/experiencias/paisajes" element={<Navigate to="/inspiracion/alpes" replace />} />
-      <Route path="/experiencias/lagos" element={<Navigate to="/inspiracion/lagos" replace />} />
-      <Route path="/experiencias/trenes" element={<Navigate to="/inspiracion/trenes" replace />} />
-      <Route path="/experiencias/gastronomia" element={<Navigate to="/inspiracion" replace />} />
-      <Route path="/experiencias/invierno" element={<Navigate to="/inspiracion/alpes" replace />} />
-      <Route path="/experiencias/ciudades" element={<Navigate to="/inspiracion/zurich" replace />} />
-      
-      {/* Redireccion para la ruta /appenzell -> /tours/appenzell */}
-      <Route path="/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
+      {/* Rutas de experiencias detalladas */}
+      <Route path="/experiencias/paisajes" element={<PaisajesAlpinos />} />
+      <Route path="/experiencias/lagos" element={<LagosCristalinos />} />
+      <Route path="/experiencias/trenes" element={<TrenesPanoramicos />} />
+      <Route path="/experiencias/gastronomia" element={<GastronomiaLocal />} />
+      <Route path="/experiencias/invierno" element={<DeportesInvierno />} />
+      <Route path="/experiencias/ciudades" element={<CiudadesHistoricas />} />
       
       <Route path="/servicios" element={<Servicios />} />
       <Route path="/blog" element={<Blog />} />
@@ -170,7 +156,7 @@ const AppRoutes = () => {
       <Route path="/servicios/fotografias" element={<PlaceholderPage />} />
       <Route path="/servicios/consultoria" element={<PlaceholderPage />} />
       
-      {/* Ruta comodín que captura cualquier ruta no definida */}
+      {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
