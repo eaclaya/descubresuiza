@@ -1,3 +1,4 @@
+
 import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -18,6 +19,15 @@ interface MobileNavProps {
   cartItemCount?: number;
 }
 
+// Definición de la interfaz para los elementos del menú
+interface NavLinkItem {
+  path: string;
+  text: string;
+  highlight?: boolean;
+  submenu?: NavLinkItem[];
+  icon?: React.ComponentType<{ className?: string }>;
+}
+
 const MobileNav = ({
   isOpen,
   onClose,
@@ -36,7 +46,7 @@ const MobileNav = ({
     setOpenSubmenu(openSubmenu === path ? null : path);
   };
 
-  const navLinks = [
+  const navLinks: NavLinkItem[] = [
     { path: "/", text: "Inicio" },
     { 
       path: "/tours", 
