@@ -8,6 +8,9 @@ const TourAppenzellDetail = () => {
     window.scrollTo(0, 0);
   }, []);
   
+  // Definimos la imagen principal para el tour de Appenzell
+  const tourImage = "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png";
+  
   return (
     <>
       <Helmet>
@@ -20,9 +23,10 @@ const TourAppenzellDetail = () => {
           name="keywords" 
           content="appenzell suiza, kronberg schlitteln, brauerei locher, chocolarium, tour appenzell, cerveza suiza, chocolate suizo, tradiciones suizas" 
         />
+        <link rel="canonical" href="https://descubresuiza.com/tours/appenzell" />
       </Helmet>
       
-      <TourDetail tourId="appenzell" makeStickyBookingForm={true} />
+      <TourDetail tourId="appenzell" makeStickyBookingForm={true} tourImage={tourImage} />
     </>
   );
 };

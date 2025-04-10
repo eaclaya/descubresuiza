@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { Calendar as CalendarIcon, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -32,6 +31,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({
   const [planId, setPlanId] = useState<string>();
   const [planName, setPlanName] = useState<string>();
   const [price, setPrice] = useState<number>();
+  const [selectedTourImage, setSelectedTourImage] = useState<string | undefined>(tourImage);
 
   useEffect(() => {
     const handlePlanSelected = (e: Event) => {
@@ -39,6 +39,9 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({
       setPlanId(detail.planId);
       setPlanName(detail.planName);
       setPrice(detail.price);
+      if (detail.tourImage) {
+        setSelectedTourImage(detail.tourImage);
+      }
     };
 
     document.addEventListener("plan-selected", handlePlanSelected);
@@ -70,15 +73,13 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({
     setIsSubmitting(true);
     
     try {
-      // Obtener el carrito actual o crear uno nuevo
       const currentCart = JSON.parse(localStorage.getItem('cart') || '[]');
       
-      // Crear el item para el carrito
       const cartItem = {
         id: `${tourId}-${planId}-${Date.now()}`,
         tourId,
         tourTitle,
-        tourImage, // Usar la imagen definida en props
+        tourImage: selectedTourImage,
         planId: planId,
         planName: planName,
         price: price,
@@ -88,22 +89,18 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({
         addedAt: new Date().toISOString(),
       };
       
-      // Agregar al carrito
       const newCart = [...currentCart, cartItem];
       localStorage.setItem('cart', JSON.stringify(newCart));
       
-      // Mostrar notificación de éxito
       toast({
         title: "¡Agregado al carrito!",
         description: `${planName} ha sido agregado a tu carrito`,
         duration: 3000,
       });
       
-      // Actualizar conteo del carrito
       const event = new Event('cartUpdated');
       window.dispatchEvent(event);
       
-      // Limpiar formulario
       setDate(undefined);
       setNumPeople(1);
       

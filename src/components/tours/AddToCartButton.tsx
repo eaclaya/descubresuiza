@@ -17,7 +17,7 @@ interface TourPlan {
 interface AddToCartButtonProps {
   tourId: string;
   tourTitle: string;
-  tourImage: string; // Add image to props
+  tourImage: string;
   plan: TourPlan;
 }
 

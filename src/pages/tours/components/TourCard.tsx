@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
@@ -30,13 +29,13 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
     // Lógica para añadir a favoritos
   };
 
-  // Usamos image_url directamente ya que mainImage no está definido en el tipo Tour
+  // Usamos directamente tour.image_url como imagen principal del tour
   const tourImage = tour.image_url;
 
   return (
     <motion.div variants={variants}>
       <Card className="overflow-hidden h-full flex flex-col transition-all duration-300 hover:shadow-lg group">
-        <Link to={`/tour/${tour.id}`} className="relative">
+        <Link to={`/tours/${tour.id}`} className="relative">
           <AspectRatio ratio={3/2} className="relative overflow-hidden">
             <ImageWithFallback 
               src={tourImage} 

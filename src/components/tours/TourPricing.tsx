@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -21,9 +20,10 @@ export interface TourPricingProps {
   };
   tourId: string;
   tourTitle: string;
+  tourImage: string;
 }
 
-const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle }) => {
+const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle, tourImage }) => {
   const { toast } = useToast();
   const [selectedPlan, setSelectedPlan] = useState<string | null>(
     tourPlans.group ? "group" : tourPlans.private ? "private" : "photoSession"
@@ -190,13 +190,13 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle 
                 block: "start" 
               });
               
-              // Dispatch custom event for the booking form
               const event = new CustomEvent("plan-selected", { 
                 detail: { 
                   planId: selectedPlan,
                   planName: getPlanName(selectedPlan),
                   tourId: tourId,
                   tourTitle: tourTitle,
+                  tourImage: tourImage,
                   price: planPrice
                 } 
               });
