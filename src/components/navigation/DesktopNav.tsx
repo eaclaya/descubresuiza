@@ -23,12 +23,11 @@ const navItems: NavItem[] = [
     text: "Tours",
     highlight: true,
     submenu: [
-      { path: "/tours/zurich", text: "Zurich" },
+      { path: "/tours/zurich", text: "Zúrich" },
       { path: "/tours/alpes", text: "Alpes Suizos" },
       { path: "/tours/appenzell", text: "Appenzell" },
       { path: "/tours/pack", text: "Pack Promocional" },
-      { path: "/tours/privados", text: "Tours Privados" },
-      { path: "/tours/grupos", text: "Tours en Grupo" }
+      { path: "/tours/personalizado", text: "Tour Personalizado" }
     ]
   },
   { 

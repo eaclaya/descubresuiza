@@ -8,24 +8,25 @@ import { AuthProvider } from "@/components/AuthContext";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import Index_Updated from "./pages/Index_Updated";
 import NotFound from "./pages/NotFound";
-import Tours from "./pages/Tours";
+import Tours from "./pages/tours";
 import TourDetail from "./pages/TourDetail";
-import TourAlpesDetail from "./pages/TourAlpesDetail";
-import TourAppenzellDetail from "./pages/TourAppenzellDetail";
-import TourZurichDetail from "./pages/TourZurichDetail";
-import TourPackDetail from "./pages/TourPackDetail";
+import TourZurichDetail from "./pages/tours/zurich";
+import TourAlpesDetail from "./pages/tours/alpes";
+import TourAppenzellDetail from "./pages/tours/appenzell";
+import TourPackDetail from "./pages/tours/pack";
 import TourPersonalizado from "./pages/TourPersonalizado";
+import PersonalizadoPage from "./pages/tours/personalizado";
 import Testimonios from "./pages/Testimonios";
-import Contacto from "./pages/Contacto";
-import Experiencias from "./pages/Experiencias";
+import Contacto from "./pages/contacto";
+import Experiencias from "./pages/experiencias";
 import PaisajesAlpinos from "./pages/experiencias/PaisajesAlpinos";
 import LagosCristalinos from "./pages/experiencias/LagosCristalinos";
 import TrenesPanoramicos from "./pages/experiencias/TrenesPanoramicos";
 import GastronomiaLocal from "./pages/experiencias/GastronomiaLocal";
-import Servicios from "./pages/Servicios";
-import Blog from "./pages/Blog";
+import Servicios from "./pages/servicios";
+import Blog from "./pages/blog";
 import BlogPost from "./pages/BlogPost";
-import SobreNosotros from "./pages/SobreNosotros";
+import SobreNosotros from "./pages/sobre-nosotros";
 import NuestroEquipo from "./pages/NuestroEquipo";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
@@ -43,7 +44,7 @@ import { useAuth } from "./components/AuthContext";
 import MisReservas from "./pages/MisReservas";
 import Carrito from "./pages/Carrito";
 import PlaceholderPage from "./pages/PlaceholderPage";
-import Flota from "./pages/Flota";
+import Flota from "./pages/flota";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -102,7 +103,7 @@ const AppRoutes = () => {
       <Route path="/tours/alpes" element={<TourAlpesDetail />} />
       <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
       <Route path="/tours/pack" element={<TourPackDetail />} />
-      <Route path="/tours/personalizado" element={<TourPersonalizado />} />
+      <Route path="/tours/personalizado" element={<PersonalizadoPage />} />
       
       {/* Redireccionamiento de la ruta antigua a la nueva */}
       <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
@@ -144,10 +145,6 @@ const AppRoutes = () => {
       <Route path="/politica-cookies" element={<PoliticaCookies />} />
       <Route path="/faq" element={<FAQ />} />
 
-      {/* Rutas de submenu para tours con páginas placeholder */}
-      <Route path="/tours/privados" element={<PlaceholderPage />} />
-      <Route path="/tours/grupos" element={<PlaceholderPage />} />
-      
       {/* Rutas de submenu para servicios con páginas placeholder */}
       <Route path="/servicios/traslados" element={<PlaceholderPage />} />
       <Route path="/servicios/guias" element={<PlaceholderPage />} />

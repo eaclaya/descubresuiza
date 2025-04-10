@@ -1,0 +1,30 @@
+
+import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
+import TourDetail from "@/pages/TourDetail";
+
+const TourPackDetail = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  
+  return (
+    <>
+      <Helmet>
+        <title>Pack Promocional 3 Tours | Zúrich, Alpes y Appenzell | Descubre Suiza</title>
+        <meta 
+          name="description" 
+          content="Pack exclusivo de 3 tours privados en Suiza ✓ Visita Zúrich, los Alpes Suizos y Appenzell ✓ Guías expertos ✓ Ahorra hasta un 20% ✓ 15+ años experiencia" 
+        />
+        <meta 
+          name="keywords" 
+          content="pack tours suiza, zurich, alpes, appenzell, tour privado, paquete promocional, vacaciones suiza, descuento tours suiza" 
+        />
+      </Helmet>
+      
+      <TourDetail tourId="pack" makeStickyBookingForm={true} />
+    </>
+  );
+};
+
+export default TourPackDetail;
