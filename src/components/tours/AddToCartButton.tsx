@@ -25,6 +25,9 @@ const AddToCartButton = ({ tourId, tourTitle, plan, tourImage }: AddToCartButton
   const { toast } = useToast();
   const navigate = useNavigate();
   
+  // Imagen por defecto en caso de que no se proporcione una
+  const defaultImage = "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png";
+  
   const handleAddToCart = () => {
     setLoading(true);
     
@@ -42,7 +45,7 @@ const AddToCartButton = ({ tourId, tourTitle, plan, tourImage }: AddToCartButton
         price: plan.discountPrice,
         quantity: 1,
         addedAt: new Date().toISOString(),
-        tourImage: tourImage
+        tourImage: tourImage || defaultImage
       };
       
       // Agregar al carrito

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MapPin, Clock, Users, Star, ChevronDown } from "lucide-react";
+import { MapPin, Clock, Users, Star, ChevronRight } from "lucide-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Tour, TourPlans } from "../ToursPage";
 
@@ -23,6 +23,9 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
   const displayRegularPrice = tour.regularPrice || (pricing?.group?.regular || displayPrice);
   const isDiscounted = displayRegularPrice > displayPrice;
   
+  // Asegurarse de que siempre hay una imagen válida
+  const imageUrl = tour.image_url || "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png";
+  
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     // Lógica para añadir a favoritos
@@ -30,13 +33,17 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
 
   return (
     <motion.div variants={variants}>
-      <Card className="overflow-hidden h-full flex flex-col transition-all duration-300 hover:shadow-lg group">
-        <Link to={`/tour/${tour.id}`} className="relative">
-          <AspectRatio ratio={3/2} className="relative overflow-hidden">
+      <Card className="overflow-hidden h-full flex flex-col transition-all duration-300 hover:shadow-lg group border border-gray-200">
+        <Link to={`/tours/${tour.id}`} className="relative">
+          <AspectRatio ratio={4/3} className="relative overflow-hidden bg-gray-100">
             <img 
-              src={tour.image_url} 
+              src={imageUrl} 
               alt={tour.title} 
               className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+              onError={(e) => {
+                const target = e.target as HTMLImageElement;
+                target.src = "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png";
+              }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           </AspectRatio>
@@ -82,11 +89,11 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
         </Link>
         
         <CardContent className="p-6 flex-grow flex flex-col">
-          <Link to={`/tour/${tour.id}`} className="group">
-            <h3 className="text-xl font-bold mb-2 text-gray-900 group-hover:text-red-600 transition-colors line-clamp-2">{tour.title}</h3>
+          <Link to={`/tours/${tour.id}`} className="group">
+            <h3 className="text-lg font-bold mb-2 text-gray-900 group-hover:text-red-600 transition-colors line-clamp-2">{tour.title}</h3>
           </Link>
           
-          <div className="flex items-center text-gray-600 text-sm mb-4 gap-4">
+          <div className="flex flex-wrap items-center text-gray-600 text-sm mb-4 gap-x-4 gap-y-2">
             <div className="flex items-center">
               <Clock className="h-4 w-4 mr-1" />
               {tour.duration}
@@ -109,7 +116,7 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-baseline gap-2">
                 <div className="font-bold text-xl text-red-600">
-                  Desde {displayPrice} CHF
+                  {displayPrice} CHF
                 </div>
                 {isDiscounted && (
                   <span className="text-gray-500 text-sm line-through">{displayRegularPrice} CHF</span>
@@ -128,10 +135,10 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
             </div>
             
             <div className="mt-4">
-              <Link to={`/tour/${tour.id}`} className="block">
-                <Button className="w-full bg-red-600 hover:bg-red-700 shadow-sm">
-                  <ChevronDown className="h-4 w-4 mr-1.5" />
+              <Link to={`/tours/${tour.id}`} className="block">
+                <Button className="w-full bg-red-600 hover:bg-red-700 shadow-sm flex items-center justify-center gap-2">
                   Ver detalles
+                  <ChevronRight className="h-4 w-4" />
                 </Button>
               </Link>
             </div>

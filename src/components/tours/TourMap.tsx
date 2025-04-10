@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef } from 'react';
 
 interface TourMapProps {
@@ -49,7 +50,7 @@ const TourMap: React.FC<TourMapProps> = ({ lat, lng, zoom, locations = [] }) => 
   return (
     <div 
       ref={mapContainerRef}
-      className="w-full h-64 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center"
+      className="w-full h-64 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center shadow-sm"
       aria-label="Mapa de ubicación"
     >
       <div className="text-gray-400 text-center">
