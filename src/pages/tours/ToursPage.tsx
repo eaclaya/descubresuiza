@@ -127,12 +127,15 @@ const ToursPage = () => {
             description: tour.description || "",
             image_url: tour.image_url || "",
             price: tour.price || 0,
-            regularPrice: tour.regular_price,
+            // Since regularPrice doesn't exist in the schema, we derive it or set a default
+            regularPrice: tour.price ? tour.price * 1.2 : 0, // Set regularPrice as 20% more than price
             duration: tour.duration || "",
-            difficulty: (tour.difficulty as "easy" | "moderate" | "challenging") || "moderate",
-            category: tour.category || tour.type || "cultural", // Using type or category if available
-            city: tour.city || "zurich", // Default city if not provided
-            location: tour.location || "Suiza", // Default location if not provided
+            // These fields don't exist in the schema, so we derive them from other fields or set defaults
+            difficulty: (tour.type === 'challenging' ? 'challenging' : 
+                        tour.type === 'easy' ? 'easy' : 'moderate') as "easy" | "moderate" | "challenging",
+            category: tour.type || "cultural", // Using type as category
+            city: "zurich", // Default city
+            location: "Suiza", // Default location
             features: tour.features || [],
             max_people: tour.max_people,
             rating: tour.rating,
