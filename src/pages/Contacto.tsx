@@ -41,7 +41,7 @@ const Contacto = () => {
       </div>
       
       <main className="flex-grow">
-        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white py-[50px]">
+        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white py-[80px]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h1 className="text-4xl font-bold text-red-600 mb-4">Contacta con nosotros</h1>
