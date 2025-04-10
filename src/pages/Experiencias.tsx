@@ -126,16 +126,17 @@ const Experiencias = () => {
                     </div>
                     <p className="text-gray-600 mb-4">{feature.description}</p>
                     <p className="text-sm text-gray-500 mb-6">{feature.details}</p>
-                    <Button className="w-full bg-white text-red-600 border border-red-600 hover:bg-red-50 flex justify-between items-center">
-                      <Link 
-                        to={feature.link} 
-                        className="flex justify-between items-center w-full"
-                        title={`Descubre más sobre ${feature.title} en Suiza`}
-                      >
+                    {/* Aquí está el cambio: Colocar el Button dentro del componente Link */}
+                    <Link 
+                      to={feature.link} 
+                      className="w-full"
+                      title={`Descubre más sobre ${feature.title} en Suiza`}
+                    >
+                      <Button className="w-full bg-white text-red-600 border border-red-600 hover:bg-red-50 flex justify-between items-center">
                         <span>Ver más detalles</span> 
                         <ChevronRight className="h-5 w-5" />
-                      </Link>
-                    </Button>
+                      </Button>
+                    </Link>
                   </div>
                 </div>
               ))}

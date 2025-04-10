@@ -6,48 +6,46 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import useEmblaCarousel from "embla-carousel-react";
+
 const FeaturesSection = () => {
   const features = [{
     icon: <MountainSnow className="w-10 h-10" />,
     title: "Paisajes Alpinos",
     description: "Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento.",
-    details: "Excursiones guiadas a más de 3.000 metros de altitud con equipo profesional y guías expertos."
+    details: "Excursiones guiadas a más de 3.000 metros de altitud con equipo profesional y guías expertos.",
+    link: "/experiencias/paisajes"
   }, {
     icon: <CameraIcon className="w-10 h-10" />,
     title: "Lagos Cristalinos",
     description: "Explora los lagos más hermosos de Europa, perfectos para fotografía, navegación y momentos de relajación absoluta.",
-    details: "Paseos en barco tradicional, kayak y actividades acuáticas en entornos naturales protegidos."
+    details: "Paseos en barco tradicional, kayak y actividades acuáticas en entornos naturales protegidos.",
+    link: "/experiencias/lagos"
   }, {
     icon: <Compass className="w-10 h-10" />,
     title: "Trenes Panorámicos",
     description: "Viaja en los famosos trenes suizos que recorren rutas espectaculares entre montañas, valles y cascadas.",
-    details: "Experiencias en el Glacier Express, Bernina Express y GoldenPass con ventanas panorámicas y servicio premium."
+    details: "Experiencias en el Glacier Express, Bernina Express y GoldenPass con ventanas panorámicas y servicio premium.",
+    link: "/experiencias/trenes"
   }, {
     icon: <Users className="w-10 h-10" />,
     title: "Gastronomía Local",
     description: "Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza.",
-    details: "Degustaciones guiadas, clases de cocina y visitas a productores locales de queso y chocolate."
+    details: "Degustaciones guiadas, clases de cocina y visitas a productores locales de queso y chocolate.",
+    link: "/experiencias/gastronomia"
   }, {
     icon: <ShieldCheck className="w-10 h-10" />,
     title: "Deportes de Invierno",
     description: "Esquí, snowboard y trineos en algunas de las mejores estaciones de esquí del mundo con nieve garantizada.",
-    details: "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles."
+    details: "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles.",
+    link: "/experiencias/invierno"
   }, {
     icon: <Clock className="w-10 h-10" />,
     title: "Ciudades Históricas",
     description: "Visita ciudades como Zúrich, Ginebra, Berna y Lucerna con su rica historia, arquitectura y cultura.",
-    details: "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos."
-  }, {
-    icon: <Users className="w-10 h-10" />,
-    title: "Cultura y Tradiciones",
-    description: "Descubre las fascinantes tradiciones suizas, desde la fabricación de relojes hasta festivales folclóricos.",
-    details: "Participación en celebraciones locales, demostraciones artesanales y eventos culturales auténticos."
-  }, {
-    icon: <ImageCarousel className="w-10 h-10" />,
-    title: "Rutas de Senderismo",
-    description: "Más de 65.000 km de senderos señalizados a través de paisajes impresionantes para todos los niveles.",
-    details: "Rutas temáticas, excursiones guiadas y senderos alpinos con mapas detallados y aplicaciones de navegación."
+    details: "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos.",
+    link: "/experiencias/ciudades"
   }];
+
   const swissImages = [{
     url: "/lovable-uploads/9b192601-d91c-4cb0-a223-1049e991dd50.png",
     alt: "Matterhorn reflejado en un lago alpino de Suiza"
@@ -67,10 +65,13 @@ const FeaturesSection = () => {
     url: "/lovable-uploads/22d7f98f-6688-411b-b7ff-542ed253550d.png",
     alt: "Pueblo suizo cubierto de nieve en invierno"
   }];
+
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true
   });
+
   const autoplayIntervalRef = useRef(null);
+
   useEffect(() => {
     if (emblaApi) {
       const autoplay = () => {
@@ -104,6 +105,7 @@ const FeaturesSection = () => {
       };
     }
   }, [emblaApi]);
+
   return <section id="features" className="bg-gray-50 py-[70px]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
@@ -119,20 +121,24 @@ const FeaturesSection = () => {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.slice(0, 4).map((feature, index) => <div key={index} className="feature-card bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all">
+          {features.slice(0, 4).map((feature, index) => (
+            <div key={index} className="feature-card bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all">
               <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6 mx-auto text-red-600">
                 {feature.icon}
               </div>
               <h3 className="text-xl font-semibold mb-3 text-center">{feature.title}</h3>
               <p className="text-gray-600 text-center mb-4">{feature.description}</p>
               <p className="text-sm text-gray-500 text-center border-t border-gray-100 pt-4">{feature.details}</p>
-            </div>)}
+            </div>
+          ))}
         </div>
         
         <div className="mt-16 text-center">
-          <Button asChild className="bg-white text-red-600 border border-red-600 hover:bg-red-50 px-6 py-2">
-            <Link to="/experiencias">Ver más experiencias</Link>
-          </Button>
+          <Link to="/experiencias">
+            <Button className="bg-white text-red-600 border border-red-600 hover:bg-red-50 px-6 py-2">
+              Ver más experiencias
+            </Button>
+          </Link>
         </div>
         
         <div className="mt-20 pt-16 border-t border-gray-200">
@@ -214,4 +220,5 @@ const FeaturesSection = () => {
       </div>
     </section>;
 };
+
 export default FeaturesSection;

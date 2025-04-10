@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -107,12 +108,12 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
               </>
             )}
             
-            <Button className="w-full bg-red-600 hover:bg-red-700 mt-2" asChild>
-              <Link to={`/tours/${tour.id}`} className="flex items-center justify-center">
+            <Link to={`/tours/${tour.id}`} className="w-full block">
+              <Button className="w-full bg-red-600 hover:bg-red-700 mt-2 flex items-center justify-center">
                 Ver detalles
                 <ChevronDown className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
+              </Button>
+            </Link>
           </div>
         </CardContent>
       </Card>
