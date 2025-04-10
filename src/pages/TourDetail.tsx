@@ -205,7 +205,7 @@ const getTourData = (tourId: string): TourData => {
         "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png",
         "/lovable-uploads/647cedaf-debd-4bbd-876b-f4a3983d8dc6.png",
         "/lovable-uploads/497f7bfa-6ece-4620-8504-9302a4dd706b.png",
-        "/lovable-uploads/15aae6ab-8fc7-4232-b4c6-c7b0fd9db706b.png",
+        "/lovable-uploads/15aae6ab-8fc7-4232-b4c6-c7b0fd9db706.png",
         "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png"
       ],
       features: ["Visita al Lago Lungern", "Cataratas de Giessbach", "Recorrido por Grindelwald", "Valle de Lauterbrunnen", "Transporte cómodo con vistas panorámicas"],
@@ -474,82 +474,296 @@ interface TourPricingProps {
   tourTitle: string;
 }
 
-const TourDetail = ({ 
-  tourId: propsTourId, 
+interface TourBookingFormProps {
+  tourId: string;
+  tourTitle: string;
+}
+
+const TourDetail = ({
+  tourId: propsTourId,
   makeStickyBookingForm = false,
+  moveBookingFormUp = false,
   tourImage
-}: { 
-  tourId?: string; 
+}: {
+  tourId?: string;
   makeStickyBookingForm?: boolean;
+  moveBookingFormUp?: boolean;
   tourImage?: string;
 }) => {
-  const { tourId: paramTourId } = useParams<{ tourId: string }>();
-  const tourId = propsTourId || paramTourId || "";
-  
-  const tour = getTourData(tourId);
-  
-  const mainTourImage = tourImage || tour.mainImage;
-  
-  return (
-    <>
-      <Helmet>
-        <title>{tour.title}</title>
-        <meta name="description" content={tour.description} />
-      </Helmet>
+  const params = useParams();
+  const {
+    toast
+  } = useToast();
+  const tourId = propsTourId || params.id || "";
+  const [tour, setTour] = useState<TourData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [showFullDescription, setShowFullDescription] = useState(false);
+  const [activeTab, setActiveTab] = useState("descripcion");
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    try {
+      const tourData = getTourData(tourId);
       
+      if (tourImage && tourData) {
+        tourData.mainImage = tourImage;
+      }
+      
+      setTour(tourData);
+    } catch (error) {
+      console.error("Error al cargar los datos del tour:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, [tourId, tourImage]);
+
+  if (loading) {
+    return <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-grow container mx-auto px-4 py-8">
+          <div className="animate-pulse space-y-4">
+            <div className="h-8 bg-gray-200 rounded w-3/4"></div>
+            <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+            <div className="h-64 bg-gray-200 rounded"></div>
+            <div className="h-32 bg-gray-200 rounded"></div>
+            <div className="h-32 bg-gray-200 rounded"></div>
+          </div>
+        </main>
+        <Footer />
+      </div>;
+  }
+
+  if (!tour) {
+    return <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-grow container mx-auto px-4 py-8">
+          <div className="text-center py-10">
+            <h1 className="text-3xl font-bold text-red-600">Tour no encontrado</h1>
+            <p className="mt-4 text-gray-600">Lo sentimos, el tour que estás buscando no existe o ha sido eliminado.</p>
+            <Button className="mt-6">
+              <Link to="/tours">Ver todos los tours</Link>
+            </Button>
+          </div>
+        </main>
+        <Footer />
+      </div>;
+  }
+
+  return <div className="min-h-screen flex flex-col">
       <Header />
-      
-      <main>
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col items-center">
-            <h1 className="text-3xl font-bold mb-4">{tour.title}</h1>
-            <p className="text-lg text-gray-600 mb-8">{tour.description}</p>
+      <main className="flex-grow">
+        <div className="container mx-auto px-4 py-[10px]">
+          <Breadcrumb className="mb-6">
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/">Inicio</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/tours">Tours</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>{tour.title}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          
+          <div className="mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900">{tour.title}</h1>
+            {tour.subtitle && <p className="mt-2 text-xl text-gray-600">{tour.subtitle}</p>}
+            
+            <div className="flex flex-wrap items-center gap-4 mt-4">
+              {tour.duration && <div className="flex items-center text-gray-600">
+                  <Clock className="w-5 h-5 mr-1" />
+                  <span>{tour.duration}</span>
+                </div>}
+              
+              {tour.location && <div className="flex items-center text-gray-600">
+                  <MapPin className="w-5 h-5 mr-1" />
+                  <span>{tour.location}</span>
+                </div>}
+              
+              {tour.maxPeople && <div className="flex items-center text-gray-600">
+                  <Users className="w-5 h-5 mr-1" />
+                  <span>Máx. {tour.maxPeople} personas</span>
+                </div>}
+              
+              {tour.languages && tour.languages.length > 0 && <div className="flex items-center text-gray-600">
+                  <Languages className="w-5 h-5 mr-1" />
+                  <span>{tour.languages.join(", ")}</span>
+                </div>}
+              
+              {tour.rating && <div className="flex items-center">
+                  <div className="flex">
+                    {[...Array(5)].map((_, i) => <Star key={i} className={`w-4 h-4 ${i < Math.floor(tour.rating) ? "text-yellow-400 fill-yellow-400" : "text-gray-300"}`} />)}
+                  </div>
+                  <span className="ml-1 text-gray-600">
+                    {tour.rating.toFixed(1)} {tour.reviewsCount && `(${tour.reviewsCount})`}
+                  </span>
+                </div>}
+                
+              {tourId === 'zurich' && <a href="https://www.tripadvisor.es/Attraction_Review-g188113-d12990957-Reviews-Descubre_Suiza-Zurich.html" target="_blank" rel="noopener noreferrer" className="flex items-center text-green-600 hover:text-green-800 transition-colors">
+                  <span>Ver en TripAdvisor</span>
+                  <ExternalLink className="w-4 h-4 ml-1" />
+                </a>}
+              
+              {tourId !== 'zurich' && tour.tripAdvisorUrl && <a href={tour.tripAdvisorUrl} target="_blank" rel="noopener noreferrer" className="flex items-center text-green-600 hover:text-green-800 transition-colors">
+                  <span>Ver en TripAdvisor</span>
+                  <ExternalLink className="w-4 h-4 ml-1" />
+                </a>}
+            </div>
           </div>
           
-          <div className="flex flex-col items-center">
-            <div className="mb-8">
-              <TourMap 
-                lat={tour.lat}
-                lng={tour.lng}
-                stops={tour.stops}
-              />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
+              {tour.images && <TourImages images={tour.images} title={tour.title} />}
+              
+              <Tabs defaultValue="descripcion" value={activeTab} onValueChange={setActiveTab} className="mb-8">
+                <TabsList className="w-full grid grid-cols-3 mb-4 my-[15px]">
+                  <TabsTrigger value="descripcion">Descripción</TabsTrigger>
+                  <TabsTrigger value="itinerario">Itinerario</TabsTrigger>
+                  <TabsTrigger value="incluido">Incluido/No incluido</TabsTrigger>
+                </TabsList>
+                
+                <TabsContent value="descripcion" className="space-y-6">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Sobre este tour</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="relative">
+                        <div className={`prose max-w-none ${!showFullDescription ? "line-clamp-5" : ""}`}>
+                          <p>{tour.description}</p>
+                        </div>
+                        {tour.description.length > 300 && <button onClick={() => setShowFullDescription(!showFullDescription)} className="flex items-center mt-2 text-red-600 hover:text-red-800 font-medium">
+                            {showFullDescription ? <>Mostrar menos <ChevronUp className="ml-1 w-4 h-4" /></> : <>Mostrar más <ChevronDown className="ml-1 w-4 h-4" /></>}
+                          </button>}
+                      </div>
+                      
+                      {tour.features && tour.features.length > 0 && <div className="mt-6">
+                          <h3 className="font-semibold text-lg mb-3">Características del tour</h3>
+                          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            {tour.features.map((feature, index) => <li key={index} className="flex items-start">
+                                <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                                <span>{feature}</span>
+                              </li>)}
+                          </ul>
+                        </div>}
+                    </CardContent>
+                  </Card>
+                  
+                  {tour.activities && tour.activities.length > 0 && <Card>
+                      <CardHeader>
+                        <CardTitle>Actividades</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="flex flex-wrap gap-2">
+                          {tour.activities.map((activity, index) => <Badge key={index} variant="secondary" className="text-sm py-1.5">
+                              {activity}
+                            </Badge>)}
+                        </div>
+                      </CardContent>
+                    </Card>}
+                  
+                  {tour.location && <Card>
+                      <CardHeader>
+                        <CardTitle>Ubicación</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        {tour.lat && tour.lng && <TourMap lat={tour.lat} lng={tour.lng} zoom={10} locations={[]} />}
+                      </CardContent>
+                    </Card>}
+                  
+                  {tour.faq && tour.faq.length > 0 && <Card>
+                      <CardHeader>
+                        <CardTitle>Preguntas frecuentes</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          {tour.faq.map((faq, index) => <Collapsible key={index} className="border-b pb-2 last:border-b-0">
+                              <CollapsibleTrigger className="flex justify-between items-center w-full py-2 text-left font-medium hover:text-red-600">
+                                {faq.question}
+                                <ChevronDown className="w-5 h-5" />
+                              </CollapsibleTrigger>
+                              <CollapsibleContent className="pt-2 pb-4 text-gray-600">
+                                {faq.answer}
+                              </CollapsibleContent>
+                            </Collapsible>)}
+                        </div>
+                      </CardContent>
+                    </Card>}
+                </TabsContent>
+                
+                <TabsContent value="itinerario" id="itinerario">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Itinerario detallado</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {tour.stops && tour.stops.length > 0 ? <TourItinerary stops={tour.stops} /> : <p className="text-gray-600 italic">No hay información de itinerario disponible para este tour.</p>}
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+                
+                <TabsContent value="incluido">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>¿Qué incluye este tour?</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                          <h3 className="font-semibold text-lg mb-3 flex items-center text-green-600">
+                            <CheckCircle2 className="w-5 h-5 mr-2" />
+                            Incluido
+                          </h3>
+                          {tour.includedServices && tour.includedServices.length > 0 ? <ul className="space-y-2">
+                              {tour.includedServices.map((service, index) => <li key={index} className="flex items-start">
+                                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                                  <span>{service}</span>
+                                </li>)}
+                            </ul> : <p className="text-gray-500 italic">No hay información disponible.</p>}
+                        </div>
+                        
+                        <div>
+                          <h3 className="font-semibold text-lg mb-3 flex items-center text-gray-500">
+                            <ChevronDown className="w-5 h-5 mr-2" />
+                            No incluido
+                          </h3>
+                          {tour.notIncludedServices && tour.notIncludedServices.length > 0 ? <ul className="space-y-2">
+                              {tour.notIncludedServices.map((service, index) => <li key={index} className="flex items-start text-gray-600">
+                                  <span className="w-5 h-5 mr-2 flex-shrink-0 mt-0.5">-</span>
+                                  <span>{service}</span>
+                                </li>)}
+                            </ul> : <p className="text-gray-500 italic">No hay información disponible.</p>}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+              </Tabs>
             </div>
             
-            <div className="mb-8">
-              <TourItinerary 
-                stops={tour.stops}
-              />
-            </div>
-            
-            <div className="mb-8">
-              <TourImages 
-                images={tour.images}
-                title={tour.title}
-              />
-            </div>
-            
-            <div className="mb-8">
-              <TourPricing 
-                tourPlans={tour.tourPlans} 
-                tourId={tourId} 
-                tourTitle={tour.title}
-                tourImage={mainTourImage || tour.images?.[0] || ''}
-              />
-            </div>
-            
-            <div className="mb-8">
-              <TourBookingForm 
-                tourId={tourId}
-                makeStickyBookingForm={makeStickyBookingForm}
-              />
+            <div className="lg:col-span-1">
+              <Card className={`${makeStickyBookingForm ? 'lg:sticky lg:top-6' : ''}`}>
+                <CardHeader className="pb-3">
+                  <CardTitle>Reserva este tour</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {tour.tourPlans && <TourPricing tourPlans={tour.tourPlans} tourId={tour.id} tourTitle={tour.title} />}
+                  
+                  <TourBookingForm tourId={tour.id} tourTitle={tour.title} />
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>
       </main>
       
       <Footer />
-    </>
-  );
+    </div>;
 };
 
 export default TourDetail;

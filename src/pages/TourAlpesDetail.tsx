@@ -10,8 +10,6 @@ const TourAlpesDetail = () => {
     window.scrollTo(0, 0);
   }, []);
   
-  const tourImage = "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg";
-  
   return (
     <>
       <Helmet>
@@ -49,7 +47,7 @@ const TourAlpesDetail = () => {
         <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/tours/alpes" />
       </Helmet>
       
-      <TourDetail tourId="alpes" makeStickyBookingForm={true} tourImage={tourImage} />
+      <TourDetail tourId="alpes" makeStickyBookingForm={true} />
     </>
   );
 };

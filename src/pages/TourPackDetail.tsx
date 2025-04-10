@@ -9,8 +9,6 @@ const TourPackDetail = () => {
     window.scrollTo(0, 0);
   }, []);
   
-  const tourImage = "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png";
-  
   return (
     <>
       <Helmet>
@@ -48,7 +46,7 @@ const TourPackDetail = () => {
         <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/tours/pack" />
       </Helmet>
       
-      <TourDetail tourId="pack" makeStickyBookingForm={true} tourImage={tourImage} />
+      <TourDetail tourId="pack" makeStickyBookingForm={true} />
     </>
   );
 };

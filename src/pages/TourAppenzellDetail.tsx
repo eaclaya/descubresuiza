@@ -10,8 +10,6 @@ const TourAppenzellDetail = () => {
     window.scrollTo(0, 0);
   }, []);
   
-  const tourImage = "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png";
-  
   return (
     <>
       <Helmet>
@@ -49,7 +47,7 @@ const TourAppenzellDetail = () => {
         <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/tours/appenzell" />
       </Helmet>
       
-      <TourDetail tourId="appenzell" makeStickyBookingForm={true} tourImage={tourImage} />
+      <TourDetail tourId="appenzell" makeStickyBookingForm={true} />
     </>
   );
 };

@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,11 +10,12 @@ import Index_Updated from "./pages/Index_Updated";
 import NotFound from "./pages/NotFound";
 import Tours from "./pages/tours";
 import TourDetail from "./pages/TourDetail";
-import ZurichTourPage from "./pages/tours/zurich/ZurichTourPage";
-import AlpesTourPage from "./pages/tours/alpes/AlpesTourPage";
-import AppenzellTourPage from "./pages/tours/appenzell/AppenzellTourPage";
-import PackTourPage from "./pages/tours/pack/PackTourPage"; 
-import PersonalizadoTourPage from "./pages/tours/personalizado/PersonalizadoTourPage";
+import TourZurichDetail from "./pages/tours/zurich";
+import TourAlpesDetail from "./pages/tours/alpes";
+import TourAppenzellDetail from "./pages/tours/appenzell";
+import TourPackDetail from "./pages/tours/pack";
+import TourPersonalizado from "./pages/TourPersonalizado";
+import PersonalizadoPage from "./pages/tours/personalizado";
 import Testimonios from "./pages/Testimonios";
 import Contacto from "./pages/contacto";
 import Experiencias from "./pages/experiencias";
@@ -96,14 +98,14 @@ const AppRoutes = () => {
       <Route path="/carrito" element={<Carrito />} />
       <Route path="/flota" element={<Flota />} />
       
-      {/* Rutas específicas de tours con las nuevas páginas */}
-      <Route path="/tours/zurich" element={<ZurichTourPage />} /> 
-      <Route path="/tours/alpes" element={<AlpesTourPage />} />
-      <Route path="/tours/appenzell" element={<AppenzellTourPage />} />
-      <Route path="/tours/pack" element={<PackTourPage />} />
-      <Route path="/tours/personalizado" element={<PersonalizadoTourPage />} />
+      {/* Rutas específicas de tours */}
+      <Route path="/tours/zurich" element={<TourZurichDetail />} /> 
+      <Route path="/tours/alpes" element={<TourAlpesDetail />} />
+      <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
+      <Route path="/tours/pack" element={<TourPackDetail />} />
+      <Route path="/tours/personalizado" element={<PersonalizadoPage />} />
       
-      {/* Redireccionamiento de las rutas antiguas a las nuevas */}
+      {/* Redireccionamiento de la ruta antigua a la nueva */}
       <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
       <Route path="/tour/zurich" element={<Navigate to="/tours/zurich" replace />} />
       <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
