@@ -8,7 +8,6 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { MapPin, Clock, Users, Star, ChevronDown } from "lucide-react";
 import { Tour, TourPlans } from "../ToursPage";
 import ImageWithFallback from "@/components/ImageWithFallback";
-import { useState, useEffect } from "react";
 
 interface TourCardProps {
   tour: Tour;
@@ -24,27 +23,11 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
   const displayPrice = tour.price;
   const displayRegularPrice = tour.regularPrice || (pricing?.group?.regular || displayPrice);
   const isDiscounted = displayRegularPrice > displayPrice;
-  const [imageKey, setImageKey] = useState(Date.now());
   
-  // Force image refresh if tour changes
-  useEffect(() => {
-    setImageKey(Date.now());
-  }, [tour.id]);
-  
-  // Get the primary image for the tour
-  const getPrimaryImage = () => {
-    if (tour.images && tour.images.length > 0) {
-      return tour.images[0];
-    }
-    
-    if (tour.image_url) {
-      return tour.image_url;
-    }
-    
-    return "/placeholder.svg";
-  };
-
-  const mainImageUrl = getPrimaryImage();
+  // Determinar la imagen a mostrar (primera del array, luego image_url, o fallback)
+  const mainImageUrl = tour.images && tour.images.length > 0 
+    ? tour.images[0] 
+    : tour.image_url || "/placeholder.svg";
   
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -58,7 +41,6 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
         <Link to={`/tours/${tour.id}`} className="relative">
           <AspectRatio ratio={3/2} className="relative overflow-hidden">
             <ImageWithFallback
-              key={imageKey}
               src={mainImageUrl}
               alt={tour.title}
               className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"

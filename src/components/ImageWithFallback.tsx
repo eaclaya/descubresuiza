@@ -1,58 +1,77 @@
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
-interface ImageWithFallbackProps extends React.ImgHTMLAttributes<HTMLImageElement> {
-  fallbackSrc: string;
+interface ImageWithFallbackProps {
+  src: string;
+  alt: string;
+  fallbackSrc?: string;
+  className?: string;
+  width?: string | number;
+  height?: string | number;
+  onLoad?: () => void;
+  onError?: () => void;
 }
 
-const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
+const ImageWithFallback = ({
   src,
   alt,
-  fallbackSrc,
-  className,
-  ...props
-}) => {
-  const [imageSrc, setImageSrc] = useState<string | undefined>(src);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  fallbackSrc = "/placeholder.svg",
+  className = "",
+  width,
+  height,
+  onLoad,
+  onError,
+}: ImageWithFallbackProps) => {
+  const [imgSrc, setImgSrc] = useState<string>(src);
+  const [hasError, setHasError] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    setImageSrc(src);
-    setLoading(true);
-    setError(false);
+    // Reset state when src changes
+    if (src) {
+      setImgSrc(src);
+      setHasError(false);
+      setIsLoading(true);
+    }
   }, [src]);
 
-  // Add cache busting parameter to force image reload
-  const imageUrl = imageSrc ? `${imageSrc}?v=${Date.now()}` : fallbackSrc;
-
-  const handleError = () => {
-    if (!error) {
-      setError(true);
-      setImageSrc(fallbackSrc);
-    }
-    setLoading(false);
+  const handleImageLoad = () => {
+    setIsLoading(false);
+    if (onLoad) onLoad();
   };
 
-  const handleLoad = () => {
-    setLoading(false);
+  const handleImageError = () => {
+    if (!hasError && imgSrc !== fallbackSrc) {
+      console.warn(`Error loading image: ${imgSrc}, falling back to: ${fallbackSrc}`);
+      setImgSrc(fallbackSrc);
+      setHasError(true);
+      if (onError) onError();
+    } else if (hasError) {
+      console.error(`Even fallback image failed to load: ${fallbackSrc}`);
+      setIsLoading(false);
+    }
   };
 
   return (
-    <>
-      <img
-        src={imageUrl}
-        alt={alt || "Image"}
-        onError={handleError}
-        onLoad={handleLoad}
-        className={`${className || ""} ${loading ? "opacity-0" : "opacity-100"} transition-opacity duration-300`}
-        {...props}
-      />
-      {loading && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
-          <div className="w-10 h-10 border-4 border-gray-300 border-t-red-600 rounded-full animate-spin"></div>
+    <div className="relative w-full h-full">
+      {isLoading && (
+        <div 
+          className="absolute inset-0 flex items-center justify-center bg-gray-100"
+          style={{ width: width, height: height }}
+        >
+          <div className="animate-spin h-4 w-4 border-2 border-red-600 rounded-full border-t-transparent"></div>
         </div>
       )}
-    </>
+      <img
+        src={imgSrc}
+        alt={alt}
+        className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100 transition-opacity duration-300'}`}
+        width={width}
+        height={height}
+        onLoad={handleImageLoad}
+        onError={handleImageError}
+      />
+    </div>
   );
 };
 
