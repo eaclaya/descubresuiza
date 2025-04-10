@@ -252,7 +252,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Cataratas de Giessbach",
         duration: "2 horas",
         description: "Visitaremos las impresionantes Cataratas de Giessbach, que caen en 14 etapas hacia el Lago de Brienz. Realizaremos una caminata corta para admirar estas cascadas desde diferentes puntos y veremos el histórico Hotel Giessbach, una joya arquitectónica.",
-        imageUrl: "/lovable-uploads/647cedaf-debd-4bbd-876b-f4a3983d8dc6.png",
+        imageUrl: "/lovable-uploads/d11a3339-359e-4f27-ba32-bf529db915b4.png",
         rating: 4.8,
         reviewCount: 104,
         includesEntry: true
