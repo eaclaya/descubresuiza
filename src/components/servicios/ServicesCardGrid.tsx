@@ -15,6 +15,8 @@ interface ServiceCardProps {
   description: string;
   features: string[];
   highlight?: boolean;
+  linkTo: string;
+  linkText: string;
 }
 
 const ServiceFeatureItem: React.FC<ServiceFeature> = ({ feature }) => {
@@ -26,7 +28,7 @@ const ServiceFeatureItem: React.FC<ServiceFeature> = ({ feature }) => {
   );
 };
 
-const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, features, highlight }) => {
+const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, features, highlight, linkTo, linkText }) => {
   return (
     <div className={`bg-white rounded-xl shadow-sm hover:shadow-md transition-all p-6 border ${highlight ? "border-red-600" : "border-gray-100"} feature-card relative`}>
       {highlight && (
@@ -47,7 +49,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, fea
         ))}
       </ul>
       <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
-        <Link to={`/contacto`} className="w-full">Solicitar información</Link>
+        <Link to={linkTo} className="w-full">{linkText}</Link>
       </Button>
     </div>
   );
@@ -65,7 +67,9 @@ const ServicesCardGrid: React.FC = () => {
         "Recorridos panorámicos",
         "Actividades de montaña"
       ],
-      highlight: true
+      highlight: true,
+      linkTo: "/tours/alpes",
+      linkText: "Ver detalles del tour"
     },
     {
       icon: <Globe className="h-10 w-10" />,
@@ -76,7 +80,9 @@ const ServicesCardGrid: React.FC = () => {
         "Visita a fábricas de chocolate",
         "Cervezas artesanales",
         "Inmersión cultural suiza"
-      ]
+      ],
+      linkTo: "/tours/appenzell",
+      linkText: "Ver detalles del tour"
     },
     {
       icon: <Camera className="h-10 w-10" />,
@@ -87,7 +93,9 @@ const ServicesCardGrid: React.FC = () => {
         "Localizaciones icónicas",
         "Edición profesional incluida",
         "Entrega digital de alta calidad"
-      ]
+      ],
+      linkTo: "/servicios/fotografias",
+      linkText: "Reservar sesión"
     },
     {
       icon: <Car className="h-10 w-10" />,
@@ -98,7 +106,9 @@ const ServicesCardGrid: React.FC = () => {
         "Traslado al aeropuerto",
         "Traslado entre ciudades",
         "Servicio puntual y confortable"
-      ]
+      ],
+      linkTo: "/servicios/traslados",
+      linkText: "Reservar traslado"
     },
     {
       icon: <HeartHandshake className="h-10 w-10" />,
@@ -109,7 +119,9 @@ const ServicesCardGrid: React.FC = () => {
         "Atención multilingüe",
         "Flexibilidad en duración y destinos",
         "Experiencias exclusivas"
-      ]
+      ],
+      linkTo: "/tours/personalizado",
+      linkText: "Personalizar mi tour"
     },
     {
       icon: <Mountain className="h-10 w-10" />,
@@ -120,7 +132,9 @@ const ServicesCardGrid: React.FC = () => {
         "Deportes de invierno",
         "Vistas panorámicas",
         "Guías expertos en montaña"
-      ]
+      ],
+      linkTo: "/experiencias",
+      linkText: "Ver experiencias"
     }
   ];
 
@@ -134,6 +148,8 @@ const ServicesCardGrid: React.FC = () => {
           description={service.description}
           features={service.features}
           highlight={service.highlight}
+          linkTo={service.linkTo}
+          linkText={service.linkText}
         />
       ))}
     </div>
