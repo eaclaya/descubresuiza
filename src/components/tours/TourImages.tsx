@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { ChevronLeft, ChevronRight, Camera, ImageIcon } from "lucide-react";
@@ -12,18 +13,7 @@ const TourImages: React.FC<TourImagesProps> = ({
   images,
   title
 }) => {
-  // Iniciar con la tercera imagen del array si existe, de lo contrario con la segunda, y si no con la primera
-  const getStartIndex = () => {
-    if (images && images.length > 2) {
-      return 2; // Índice de la tercera imagen
-    } else if (images && images.length > 1) {
-      return 1; // Índice de la segunda imagen
-    }
-    return 0; // Índice de la primera imagen
-  };
-  
-  const startIndex = getStartIndex();
-  const [activeIndex, setActiveIndex] = useState(startIndex);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isLoading, setIsLoading] = useState<boolean[]>([]);
 
   useEffect(() => {
@@ -31,9 +21,6 @@ const TourImages: React.FC<TourImagesProps> = ({
     if (images && images.length > 0) {
       setIsLoading(new Array(images.length).fill(true));
     }
-    
-    // Establecer la imagen de prioridad como la activa inicialmente
-    setActiveIndex(getStartIndex());
   }, [images]);
 
   const handleImageLoad = (index: number) => {

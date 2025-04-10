@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Trash2, ShoppingBag, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -24,39 +24,15 @@ import {
 } from "@/components/ui/table";
 import { useNavigate } from "react-router-dom";
 
-// Actualización para usar la tercera imagen como principal
+// Datos de ejemplo para el carrito
 interface CartItem {
-  id: number | string;
-  name?: string;
-  description?: string;
+  id: number;
+  name: string;
+  description: string;
   price: number;
   quantity: number;
-  image?: string;
-  tourImage?: string;
-  tourImages?: string[];
-  tourId?: string;
-  tourTitle?: string;
-  planId?: string;
-  planName?: string;
-  addedAt?: string;
+  image: string;
 }
-
-// Helper function to get the main image from a tour
-const getMainImageFromTour = (item: CartItem): string => {
-  // Prioridad a la tercera imagen del array si existe
-  if (item.tourImages && Array.isArray(item.tourImages) && item.tourImages.length > 2) {
-    return item.tourImages[2];
-  } else if (item.tourImages && Array.isArray(item.tourImages) && item.tourImages.length > 1) {
-    return item.tourImages[1];
-  } else if (item.tourImages && Array.isArray(item.tourImages) && item.tourImages.length > 0) {
-    return item.tourImages[0];
-  } else if (item.tourImage) {
-    return item.tourImage;
-  } else if (item.image) {
-    return item.image;
-  }
-  return '/placeholder.svg';
-};
 
 const initialCartItems: CartItem[] = [
   {
@@ -84,18 +60,6 @@ export default function Carrito() {
   const [discountAmount, setDiscountAmount] = useState(0);
   const navigate = useNavigate();
 
-  // Cargar carrito desde localStorage al montar el componente
-  useEffect(() => {
-    try {
-      const savedCart = localStorage.getItem('cart');
-      if (savedCart) {
-        setCartItems(JSON.parse(savedCart));
-      }
-    } catch (error) {
-      console.error("Error al cargar el carrito:", error);
-    }
-  }, []);
-
   // Calcular subtotal
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
   
@@ -106,12 +70,7 @@ export default function Carrito() {
   // Total con descuento si aplica
   const total = subtotal + taxAmount - discountAmount;
 
-  // Helper function to convert id to number if needed
-  const getItemId = (id: number | string): number => {
-    return typeof id === 'string' ? parseInt(id, 10) : id;
-  };
-
-  const updateQuantity = (id: number | string, newQuantity: number) => {
+  const updateQuantity = (id: number, newQuantity: number) => {
     if (newQuantity < 1) return;
     
     setCartItems(items =>
@@ -121,7 +80,7 @@ export default function Carrito() {
     );
   };
 
-  const removeItem = (id: number | string) => {
+  const removeItem = (id: number) => {
     setCartItems(items => items.filter(item => item.id !== id));
   };
 
@@ -194,22 +153,16 @@ export default function Carrito() {
                           <TableCell className="font-medium">
                             <div className="flex items-center space-x-3">
                               <img 
-                                src={getMainImageFromTour(item)} 
-                                alt={item.name || item.tourTitle || "Tour"} 
+                                src={item.image} 
+                                alt={item.name} 
                                 className="w-16 h-16 object-cover rounded"
                                 onError={(e) => {
                                   (e.target as HTMLImageElement).src = "/placeholder.svg";
                                 }} 
                               />
                               <div>
-                                <p className="font-medium">{item.name || item.tourTitle || `Tour ${item.id}`}</p>
-                                <p className="text-sm text-gray-500 hidden sm:block">
-                                  {item.description 
-                                    ? item.description.substring(0, 50) + '...'
-                                    : item.planName 
-                                      ? `Plan: ${item.planName}`
-                                      : "Tour en Suiza"}
-                                </p>
+                                <p className="font-medium">{item.name}</p>
+                                <p className="text-sm text-gray-500 hidden sm:block">{item.description.substring(0, 50)}...</p>
                               </div>
                             </div>
                           </TableCell>

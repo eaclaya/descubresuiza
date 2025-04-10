@@ -467,14 +467,12 @@ const TourDetail = ({
   tourId: propsTourId,
   makeStickyBookingForm = false,
   moveBookingFormUp = false,
-  tourImage,
-  forceImageRefresh = false
+  tourImage
 }: {
   tourId?: string;
   makeStickyBookingForm?: boolean;
   moveBookingFormUp?: boolean;
   tourImage?: string;
-  forceImageRefresh?: boolean;
 }) => {
   const params = useParams();
   const {
@@ -486,7 +484,6 @@ const TourDetail = ({
   const [showFullDescription, setShowFullDescription] = useState(false);
   const [activeTab, setActiveTab] = useState("descripcion");
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [imageTimestamp, setImageTimestamp] = useState(Date.now());
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -498,16 +495,12 @@ const TourDetail = ({
       }
       
       setTour(tourData);
-
-      if (forceImageRefresh) {
-        setImageTimestamp(Date.now());
-      }
     } catch (error) {
       console.error("Error al cargar los datos del tour:", error);
     } finally {
       setLoading(false);
     }
-  }, [tourId, tourImage, forceImageRefresh]);
+  }, [tourId, tourImage]);
 
   if (loading) {
     return <div className="min-h-screen flex flex-col">
