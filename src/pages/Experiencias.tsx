@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, Mountain, Camera, Train, Utensils, Snowflake, Building, Users, Map } from "lucide-react";
+import { ChevronRight, Mountain, Camera, Train, Utensils, Snowflake, Building, Users, Map, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import SwissProgressBar from "@/components/SwissProgressBar";
 
@@ -42,14 +42,14 @@ const Experiencias = () => {
     description: "Esquí, snowboard y trineos en algunas de las mejores estaciones de esquí del mundo con nieve garantizada.",
     details: "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles.",
     image: "https://images.unsplash.com/photo-1551867633-194f125bddfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    link: "/tours/alpes"
+    link: "/experiencias/invierno"
   }, {
     icon: <Building className="w-10 h-10" />,
     title: "Ciudades Históricas",
     description: "Visita ciudades como Zúrich, Ginebra, Berna y Lucerna con su rica historia, arquitectura y cultura.",
     details: "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos.",
     image: "https://images.unsplash.com/photo-1515586838455-45dc4b37d6c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    link: "/tours/zurich"
+    link: "/experiencias/ciudades"
   }, {
     icon: <Users className="w-10 h-10" />,
     title: "Cultura y Tradiciones",
@@ -94,6 +94,13 @@ const Experiencias = () => {
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
                 Descubre lo mejor de Suiza con nuestras experiencias diseñadas para mostrarte la esencia de este país alpino, desde sus paisajes naturales hasta su rica cultura y tradiciones centenarias.
               </p>
+              <div className="mt-8">
+                <Button className="bg-red-600 hover:bg-red-700 text-white flex items-center gap-2">
+                  <Link to="/tours" className="flex items-center gap-2">
+                    Ver todos nuestros tours <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -102,14 +109,14 @@ const Experiencias = () => {
                   key={index} 
                   className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all group feature-card"
                 >
-                  <div className="h-48 overflow-hidden img-hover-zoom">
+                  <Link to={feature.link} className="block h-48 overflow-hidden img-hover-zoom">
                     <img 
                       src={feature.image} 
                       alt={feature.title} 
                       title={`Experiencia en Suiza: ${feature.title}`}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
                     />
-                  </div>
+                  </Link>
                   <div className="p-6">
                     <div className="flex items-center mb-4">
                       <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4 text-red-600">
@@ -119,7 +126,7 @@ const Experiencias = () => {
                     </div>
                     <p className="text-gray-600 mb-4">{feature.description}</p>
                     <p className="text-sm text-gray-500 mb-6">{feature.details}</p>
-                    <Button className="w-full bg-white text-red-600 border border-red-600 hover:bg-red-50 flex justify-between items-center btn-hover-effect">
+                    <Button className="w-full bg-white text-red-600 border border-red-600 hover:bg-red-50 flex justify-between items-center">
                       <Link 
                         to={feature.link} 
                         className="flex justify-between items-center w-full"
@@ -132,6 +139,14 @@ const Experiencias = () => {
                   </div>
                 </div>
               ))}
+            </div>
+            
+            <div className="mt-12 text-center">
+              <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50 flex items-center gap-2">
+                <Link to="/tours" className="flex items-center gap-2">
+                  Ver todas las experiencias <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
             </div>
             
             <div className="mt-20 text-center">
