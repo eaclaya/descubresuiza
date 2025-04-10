@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Tour, TourPlans } from "../ToursPage";
 import { supabase } from "@/integrations/supabase/client";
@@ -85,7 +86,18 @@ export const useTourData = () => {
           });
         }
         
-        setTours(fetchedTours);
+        // Asegurémonos de que todos los tours tengan la propiedad images como array
+        const normalizedTours = fetchedTours.map(tour => {
+          if (!tour.images || !Array.isArray(tour.images) || tour.images.length === 0) {
+            return {
+              ...tour,
+              images: tour.image_url ? [tour.image_url] : ["/placeholder.svg"]
+            };
+          }
+          return tour;
+        });
+        
+        setTours(normalizedTours);
       } catch (error) {
         console.error("Error al cargar tours:", error);
         setTours(getDefaultTours());

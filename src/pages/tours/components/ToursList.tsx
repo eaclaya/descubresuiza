@@ -38,6 +38,18 @@ export const ToursList = ({
       </div>;
   }
   
+  // Verificar que los tours tengan las imágenes correctas antes de renderizarlos
+  const toursWithImages = tours.map(tour => {
+    // Si no tiene array de imágenes, crearlo con la image_url
+    if (!tour.images || tour.images.length === 0) {
+      return {
+        ...tour,
+        images: tour.image_url ? [tour.image_url] : ["/placeholder.svg"]
+      };
+    }
+    return tour;
+  });
+  
   return (
     <>
       <motion.div 
@@ -46,7 +58,7 @@ export const ToursList = ({
         initial="hidden"
         animate="show"
       >
-        {tours.map((tour) => (
+        {toursWithImages.map((tour) => (
           <TourCard 
             key={tour.id} 
             tour={tour} 
