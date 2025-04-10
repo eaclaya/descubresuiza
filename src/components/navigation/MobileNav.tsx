@@ -1,4 +1,3 @@
-
 import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -73,13 +72,13 @@ const MobileNav = ({
     { path: "/contacto", text: "Contacto" },
     { path: "/flota", text: "Flota" },
     { 
-      path: "/experiencias", 
-      text: "Experiencias",
+      path: "/inspiracion", 
+      text: "Inspiración de Viaje",
       submenu: [
-        { path: "/experiencias/lagos", text: "Lagos Cristalinos" },
-        { path: "/experiencias/trenes", text: "Trenes Panorámicos" },
-        { path: "/experiencias/paisajes", text: "Paisajes Alpinos" },
-        { path: "/experiencias/gastronomia", text: "Gastronomía Local" }
+        { path: "/inspiracion/zurich", text: "Descubre Zúrich" },
+        { path: "/inspiracion/alpes", text: "Maravillas Alpinas" },
+        { path: "/inspiracion/lagos", text: "Lagos Suizos" },
+        { path: "/inspiracion/trenes", text: "Trenes Panorámicos" }
       ]
     },
     { path: "/blog", text: "Blog" },

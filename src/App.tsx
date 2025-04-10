@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -35,7 +34,7 @@ import TerminosCondiciones from "./pages/TerminosCondiciones";
 import PoliticaCookies from "./pages/PoliticaCookies";
 import FAQ from "./pages/FAQ";
 import CookieConsent from "./components/CookieConsent";
-import { useAuth } from "./components/AuthContext";
+import { useAuth } from "@/components/AuthContext";
 import MisReservas from "./pages/MisReservas";
 import Carrito from "./pages/Carrito";
 import PlaceholderPage from "./pages/PlaceholderPage";
@@ -84,15 +83,14 @@ const AppRoutes = () => {
       {/* Nuevas rutas de Inspiración de Viaje */}
       <Route path="/inspiracion" element={<InspiracionViaje />} />
       <Route path="/inspiracion/:articleId" element={<InspiracionArticulo />} />
-      <Route path="/inspiracion/zurich" element={<ZurichInspiracion />} />
-      <Route path="/inspiracion/alpes" element={<AlpesInspiracion />} />
-      <Route path="/inspiracion/lagos" element={<LagosSuizosInspiracion />} />
-      <Route path="/inspiracion/trenes" element={<TrenesPanoramicosInspiracion />} />
       
       <Route path="/testimonios" element={<Testimonios />} />
       
-      {/* Redirección de experiencias a inspiración */}
+      {/* Redireccionar /experiencias a /inspiracion */}
       <Route path="/experiencias" element={<Navigate to="/inspiracion" replace />} />
+      <Route path="/experiencias/*" element={<Navigate to="/inspiracion" replace />} />
+      
+      {/* Redirección específica de subpáginas de experiencias a inspiración */}
       <Route path="/experiencias/paisajes" element={<Navigate to="/inspiracion/alpes" replace />} />
       <Route path="/experiencias/lagos" element={<Navigate to="/inspiracion/lagos" replace />} />
       <Route path="/experiencias/trenes" element={<Navigate to="/inspiracion/trenes" replace />} />
