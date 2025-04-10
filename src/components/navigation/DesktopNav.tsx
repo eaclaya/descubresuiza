@@ -57,21 +57,13 @@ const navItems: NavItem[] = [
     text: "Sobre Nosotros",
     submenu: [
       { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" },
+      { path: "/testimonios", text: "Testimonios" },
+      { path: "/faq", text: "FAQ" }
     ]
   },
   { path: "/flota", text: "Flota" },
   { path: "/blog", text: "Blog" },
-  { path: "/contacto", text: "Contacto" },
-  { 
-    path: "/faq", 
-    text: "FAQ", 
-    icon: HelpCircle 
-  },
-  { 
-    path: "/testimonios", 
-    text: "Testimonios", 
-    icon: MessageSquareQuote 
-  }
+  { path: "/contacto", text: "Contacto" }
 ];
 
 export function DesktopNav({

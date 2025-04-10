@@ -37,6 +37,7 @@ const MobileNav = ({
   };
 
   const navLinks = [
+    { path: "/", text: "Inicio" },
     { 
       path: "/tours", 
       text: "Tours",
@@ -46,8 +47,7 @@ const MobileNav = ({
         { path: "/tours/alpes", text: "Alpes Suizos" },
         { path: "/tours/appenzell", text: "Appenzell" },
         { path: "/tours/pack", text: "Pack Promocional" },
-        { path: "/tours/privados", text: "Tours Privados" },
-        { path: "/tours/grupos", text: "Tours en Grupo" }
+        { path: "/tours/personalizado", text: "Tour Personalizado" }
       ]
     },
     { 
@@ -61,15 +61,6 @@ const MobileNav = ({
       ] 
     },
     { 
-      path: "/sobre-nosotros", 
-      text: "Sobre Nosotros",
-      submenu: [
-        { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" },
-      ]
-    },
-    { path: "/contacto", text: "Contacto" },
-    { path: "/flota", text: "Flota" },
-    { 
       path: "/experiencias", 
       text: "Experiencias",
       submenu: [
@@ -79,18 +70,18 @@ const MobileNav = ({
         { path: "/experiencias/gastronomia", text: "Gastronomía Local" }
       ]
     },
+    { 
+      path: "/sobre-nosotros", 
+      text: "Sobre Nosotros",
+      submenu: [
+        { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" },
+        { path: "/testimonios", text: "Testimonios" },
+        { path: "/faq", text: "FAQ" }
+      ]
+    },
+    { path: "/flota", text: "Flota" },
     { path: "/blog", text: "Blog" },
-    { 
-      path: "/faq", 
-      text: "Preguntas Frecuentes", 
-      icon: HelpCircle 
-    },
-    { 
-      path: "/testimonios", 
-      text: "Testimonios", 
-      icon: MessageSquareQuote 
-    },
-    { path: "/", text: "Inicio" }
+    { path: "/contacto", text: "Contacto" }
   ];
 
   return (
