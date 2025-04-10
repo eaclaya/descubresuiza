@@ -10,7 +10,7 @@ import Index_Updated from "./pages/Index_Updated";
 import NotFound from "./pages/NotFound";
 import Tours from "./pages/tours";
 import TourDetail from "./pages/TourDetail";
-import TourZurichDetail from "./pages/tours/zurich";
+import TourZurichDetail from "./pages/tours/zurich/ZurichTourPage";
 import TourAlpesDetail from "./pages/tours/alpes";
 import TourAppenzellDetail from "./pages/tours/appenzell";
 import TourPackDetail from "./pages/tours/pack";
@@ -111,6 +111,7 @@ const AppRoutes = () => {
       <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
       <Route path="/tour/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
       <Route path="/tour/pack" element={<Navigate to="/tours/pack" replace />} />
+      <Route path="/tour/personalizado" element={<Navigate to="/tours/personalizado" replace />} />
       
       {/* Rutas protegidas */}
       <Route path="/dashboard" element={

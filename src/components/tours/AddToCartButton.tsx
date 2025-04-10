@@ -35,10 +35,14 @@ const AddToCartButton = ({ tourId, tourTitle, plan, tourImage, tourImages }: Add
       
       // Determinar la imagen principal siguiendo la misma lógica que en TourCard
       const getMainImage = () => {
-        if (tourImages && Array.isArray(tourImages) && tourImages.length > 0) {
-          return tourImages[0]; // Siempre la primera imagen del array
+        if (tourImages && Array.isArray(tourImages) && tourImages.length >= 3) {
+          return tourImages[2]; // Preferentemente la tercera imagen
+        } else if (tourImages && Array.isArray(tourImages) && tourImages.length >= 2) {
+          return tourImages[1]; // O la segunda imagen si no hay tercera
+        } else if (tourImages && Array.isArray(tourImages) && tourImages.length > 0) {
+          return tourImages[0]; // O la primera imagen si no hay segunda
         } else if (tourImage) {
-          return tourImage;
+          return tourImage; // O la imagen individual si no hay array
         }
         return '/placeholder.svg'; // Imagen por defecto
       };
