@@ -1,21 +1,23 @@
+
 import React, { useState, useEffect } from "react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { ChevronLeft, ChevronRight, Camera, ImageIcon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-export interface TourImagesProps {
+interface TourImagesProps {
   images: string[];
-  title?: string; // Title is optional
+  title: string;
 }
 
 const TourImages: React.FC<TourImagesProps> = ({
   images,
-  title = "Tour en Suiza" // Default title if not provided
+  title
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLoading, setIsLoading] = useState<boolean[]>([]);
 
   useEffect(() => {
+    // Inicializar el estado de carga para cada imagen
     if (images && images.length > 0) {
       setIsLoading(new Array(images.length).fill(true));
     }
@@ -41,10 +43,11 @@ const TourImages: React.FC<TourImagesProps> = ({
     setActiveIndex(index);
   };
 
+  // Configurar autoplay
   useEffect(() => {
     const interval = setInterval(() => {
       nextImage();
-    }, 5000);
+    }, 5000); // Cambia imagen cada 5 segundos
 
     return () => clearInterval(interval);
   }, []);

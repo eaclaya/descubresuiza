@@ -6,34 +6,23 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from 'react-router-dom';
 
+// Define TourPlan type locally since it's not exported from TourPricing
 interface TourPlan {
   id: string;
   name: string;
   discountPrice: number;
 }
 
-export interface AddToCartButtonProps {
+interface AddToCartButtonProps {
   tourId: string;
-  tourTitle?: string;
-  tourName?: string;
-  price?: number;
-  plan?: TourPlan;
-  onAddToCart?: () => void;
+  tourTitle: string;
+  plan: TourPlan;
 }
 
-const AddToCartButton = ({ 
-  tourId, 
-  tourTitle = "",
-  tourName = "",
-  plan,
-  price,
-  onAddToCart 
-}: AddToCartButtonProps) => {
+const AddToCartButton = ({ tourId, tourTitle, plan }: AddToCartButtonProps) => {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
-  
-  const name = tourName || tourTitle;
   
   const handleAddToCart = () => {
     setLoading(true);
@@ -43,20 +32,13 @@ const AddToCartButton = ({
       const currentCart = JSON.parse(localStorage.getItem('cart') || '[]');
       
       // Crear el item para el carrito
-      const cartItem = plan ? {
+      const cartItem = {
         id: `${tourId}-${plan.id}-${Date.now()}`,
         tourId,
-        tourTitle: name,
+        tourTitle,
         planId: plan.id,
         planName: plan.name,
         price: plan.discountPrice,
-        quantity: 1,
-        addedAt: new Date().toISOString(),
-      } : {
-        id: `${tourId}-simple-${Date.now()}`,
-        tourId,
-        tourTitle: name,
-        price: price,
         quantity: 1,
         addedAt: new Date().toISOString(),
       };
@@ -68,20 +50,16 @@ const AddToCartButton = ({
       // Mostrar notificación de éxito
       toast({
         title: "¡Agregado al carrito!",
-        description: `${name} ha sido agregado a tu carrito`,
+        description: `${plan.name} ha sido agregado a tu carrito`,
         duration: 3000,
       });
       
-      if (onAddToCart) {
-        onAddToCart();
-      } else {
-        // Navegar al carrito con un pequeño retraso para que la notificación sea visible
-        setTimeout(() => {
-          // Asegurar que la página se desplaza al inicio al navegar
-          window.scrollTo(0, 0); 
-          navigate('/carrito');
-        }, 800);
-      }
+      // Navegar al carrito con un pequeño retraso para que la notificación sea visible
+      setTimeout(() => {
+        // Asegurar que la página se desplaza al inicio al navegar
+        window.scrollTo(0, 0); 
+        navigate('/carrito');
+      }, 800);
     } catch (error) {
       console.error("Error al agregar al carrito:", error);
       toast({

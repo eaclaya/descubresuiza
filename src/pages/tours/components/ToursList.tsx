@@ -2,24 +2,15 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { TourCard } from "./TourCard";
-import { Tour } from "../ToursPage";
-import { useState } from "react";
-import { 
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious
-} from "@/components/ui/pagination";
+import { Tour, TourPlans } from "../ToursPage";
 
-export interface ToursListProps {
+interface ToursListProps {
   loading: boolean;
   tours: Tour[];
   totalTours: number;
   container: any;
   item: any;
-  tourPrices: any;
+  tourPrices: TourPlans;
   resetFilters: () => void;
   showTotal?: boolean;
 }
@@ -34,24 +25,6 @@ export const ToursList = ({
   resetFilters,
   showTotal = true
 }: ToursListProps) => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const toursPerPage = 6;
-  
-  // Calculate pagination
-  const indexOfLastTour = currentPage * toursPerPage;
-  const indexOfFirstTour = indexOfLastTour - toursPerPage;
-  const currentTours = tours.slice(indexOfFirstTour, indexOfLastTour);
-  const totalPages = Math.ceil(tours.length / toursPerPage);
-
-  // Change page
-  const paginate = (pageNumber: number) => {
-    setCurrentPage(pageNumber);
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  };
-
   if (loading) {
     return (
       <div className="flex justify-center py-12">
@@ -77,7 +50,7 @@ export const ToursList = ({
         initial="hidden"
         animate="show"
       >
-        {currentTours.map((tour) => (
+        {tours.map((tour) => (
           <TourCard 
             key={tour.id} 
             tour={tour} 
@@ -88,43 +61,12 @@ export const ToursList = ({
       </motion.div>
       
       {showTotal && tours.length > 0 && (
-        <div className="flex flex-col items-center mt-8 gap-4">
+        <div className="flex justify-center mt-8">
           <p className="text-gray-500">
-            Mostrando {indexOfFirstTour + 1}-{indexOfLastTour > tours.length ? tours.length : indexOfLastTour} de {tours.length} tours disponibles
+            Mostrando {tours.length} de {totalTours} tours disponibles
           </p>
-          
-          {totalPages > 1 && (
-            <Pagination>
-              <PaginationContent>
-                {currentPage > 1 && (
-                  <PaginationItem>
-                    <PaginationPrevious onClick={() => paginate(currentPage - 1)} />
-                  </PaginationItem>
-                )}
-                
-                {Array.from({ length: totalPages }).map((_, index) => (
-                  <PaginationItem key={index}>
-                    <PaginationLink 
-                      isActive={currentPage === index + 1}
-                      onClick={() => paginate(index + 1)}
-                    >
-                      {index + 1}
-                    </PaginationLink>
-                  </PaginationItem>
-                ))}
-                
-                {currentPage < totalPages && (
-                  <PaginationItem>
-                    <PaginationNext onClick={() => paginate(currentPage + 1)} />
-                  </PaginationItem>
-                )}
-              </PaginationContent>
-            </Pagination>
-          )}
         </div>
       )}
     </>
   );
 };
-
-export default ToursList;

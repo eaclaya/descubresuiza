@@ -11,17 +11,14 @@ import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
 export interface TourBookingFormProps {
-  tourId?: string;
-  tourTitle?: string;
+  tourId: string;
+  tourTitle: string;
   planId?: string;
   planName?: string;
   price?: number;
 }
 
-const TourBookingForm: React.FC<TourBookingFormProps> = ({ 
-  tourId = "default-tour", 
-  tourTitle = "Tour en Suiza" 
-}) => {
+const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) => {
   const { toast } = useToast();
   const [date, setDate] = useState<Date>();
   const [numPeople, setNumPeople] = useState(1);
