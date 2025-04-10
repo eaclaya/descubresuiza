@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -76,7 +75,7 @@ interface TourData {
 }
 
 const getTourData = (tourId: string): TourData => {
-  if (tourId === 'zurich' || tourId === '485042ff-9395-45ba-bae3-8f0926312733') {
+  if (tourId === 'zurich') {
     return {
       id: "zurich",
       title: "Tour de Zúrich",
@@ -197,8 +196,18 @@ const getTourData = (tourId: string): TourData => {
       reviewsCount: 22,
       languages: ["Español", "Inglés", "Francés", "Alemán"],
       activities: ["Senderismo", "Fotografía paisajística", "Paseos en teleférico"],
-      mainImage: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
-      images: ["/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg", "https://images.unsplash.com/photo-1531958532341-bae9bc530136?q=80&w=1170&auto=format&fit=crop", "https://images.unsplash.com/photo-1515387784663-e2e29a23f69e?q=80&w=1074&auto=format&fit=crop", "https://images.unsplash.com/photo-1482512006008-9e8e1560b7c2?q=80&w=1169&auto=format&fit=crop"],
+      mainImage: "/lovable-uploads/4c9c0c5b-e11b-486c-8fe5-df285ce99659.png",
+      images: [
+        "/lovable-uploads/4c9c0c5b-e11b-486c-8fe5-df285ce99659.png",
+        "/lovable-uploads/02566a08-17d5-4903-ae02-6ec11d45f518.png",
+        "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png",
+        "/lovable-uploads/98ba6cb1-00d6-4539-8cd0-9f5683146698.png",
+        "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png",
+        "/lovable-uploads/647cedaf-debd-4bbd-876b-f4a3983d8dc6.png",
+        "/lovable-uploads/497f7bfa-6ece-4620-8504-9302a4dd706b.png",
+        "/lovable-uploads/15aae6ab-8fc7-4232-b4c6-c7b0fd9db706.png",
+        "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png"
+      ],
       features: ["Visita al Lago Lungern", "Cataratas de Giessbach", "Recorrido por Grindelwald", "Valle de Lauterbrunnen", "Transporte cómodo con vistas panorámicas"],
       lat: 46.6546,
       lng: 8.1090,
@@ -234,7 +243,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Lago Lungern",
         duration: "1.5 horas",
         description: "Comenzamos el recorrido en el espectacular Lago Lungern, conocido por sus aguas turquesas y rodeado de imponentes montañas. Tendremos tiempo para pasear por sus orillas, tomar fotografías y disfrutar de la tranquilidad del entorno.",
-        imageUrl: "https://images.unsplash.com/photo-1543039625-14cbd3802e7d?q=80&w=1074&auto=format&fit=crop",
+        imageUrl: "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png",
         rating: 4.7,
         reviewCount: 89,
         includesEntry: false
@@ -243,7 +252,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Cataratas de Giessbach",
         duration: "2 horas",
         description: "Visitaremos las impresionantes Cataratas de Giessbach, que caen en 14 etapas hacia el Lago de Brienz. Realizaremos una caminata corta para admirar estas cascadas desde diferentes puntos y veremos el histórico Hotel Giessbach, una joya arquitectónica.",
-        imageUrl: "https://images.unsplash.com/photo-1592527261191-c3bec0f5f297?q=80&w=987&auto=format&fit=crop",
+        imageUrl: "/lovable-uploads/647cedaf-debd-4bbd-876b-f4a3983d8dc6.png",
         rating: 4.8,
         reviewCount: 104,
         includesEntry: true
@@ -252,7 +261,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Pueblo de Grindelwald",
         duration: "2.5 horas",
         description: "Exploraremos el encantador pueblo alpino de Grindelwald, situado al pie del impresionante Eiger. Tiempo libre para almorzar, comprar recuerdos o tomar el teleférico opcional para disfrutar de panorámicas inigualables de los Alpes.",
-        imageUrl: "https://images.unsplash.com/photo-1583149577142-8a698307601f?q=80&w=1169&auto=format&fit=crop",
+        imageUrl: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png",
         rating: 4.9,
         reviewCount: 132,
         includesEntry: false
@@ -261,7 +270,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Valle de Lauterbrunnen",
         duration: "2 horas",
         description: "Finalizamos el día en el espectacular Valle de Lauterbrunnen, conocido como el 'valle de las 72 cascadas'. Admiraremos la cascada de Staubbach y pasearemos por este valle glaciar que inspiró a Tolkien para crear la Tierra Media.",
-        imageUrl: "https://images.unsplash.com/photo-1580918354483-2a50f4e9f1b6?q=80&w=1025&auto=format&fit=crop",
+        imageUrl: "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png",
         rating: 4.9,
         reviewCount: 156,
         includesEntry: false
