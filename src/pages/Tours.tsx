@@ -148,7 +148,7 @@ const Tours = () => {
                 "Recorrido a pie por Zúrich", 
                 "Visita a la Fábrica de Chocolate Lindt"
               ],
-              image_url: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
+              image_url: "/lovable-uploads/3d51085f-f731-4fdf-9929-5e9413906a5c.png",
               type: "grupal",
               max_people: 7,
               rating: 4.9,
@@ -265,7 +265,7 @@ const Tours = () => {
               "Recorrido a pie por Zúrich", 
               "Visita a la Fábrica de Chocolate Lindt"
             ],
-            image_url: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
+            image_url: "/lovable-uploads/3d51085f-f731-4fdf-9929-5e9413906a5c.png",
             type: "grupal",
             max_people: 7,
             rating: 4.9,
