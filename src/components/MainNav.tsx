@@ -13,58 +13,51 @@ export function MainNav({
       {...props}
     >
       <Link
-        to="/tours"
+        to="/tours/zurich"
         className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
-        title="Ver todos nuestros tours en Suiza"
+        title="Tour de Zúrich"
       >
-        Tours
+        Zúrich
         <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
           <Flame className="h-3 w-3 mr-0.5" />
           Lo más deseado
         </span>
       </Link>
       <Link
-        to="/servicios"
+        to="/tours/alpes"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title="Nuestros servicios exclusivos"
+        title="Tour de los Alpes Suizos"
       >
-        Servicios
+        Alpes Suizos
+      </Link>
+      <Link
+        to="/tours/appenzell"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Tour de Appenzell"
+      >
+        Appenzell
+      </Link>
+      <Link
+        to="/tours/pack"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Pack Promocional"
+      >
+        Pack Promocional
       </Link>
       <Link
         to="/tours/personalizado"
-        className="text-sm font-medium transition-colors hover:text-red-600"
+        className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
         title="Crea tu tour a medida"
       >
         Tour Personalizado
-      </Link>
-      <Link
-        to="/experiencias"
-        className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
-        title="Descubre experiencias inolvidables en Suiza"
-      >
-        Experiencias
         <Compass className="h-3.5 w-3.5 ml-1" />
       </Link>
       <Link
-        to="/experiencias/paisajes"
+        to="/experiencias"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title="Majestuosos paisajes alpinos suizos"
+        title="Descubre experiencias inolvidables en Suiza"
       >
-        Paisajes Alpinos
-      </Link>
-      <Link
-        to="/experiencias/lagos"
-        className="text-sm font-medium transition-colors hover:text-red-600"
-        title="Hermosos lagos cristalinos de Suiza"
-      >
-        Lagos
-      </Link>
-      <Link
-        to="/experiencias/trenes"
-        className="text-sm font-medium transition-colors hover:text-red-600"
-        title="Viajes en trenes panorámicos por Suiza"
-      >
-        Trenes
+        Experiencias
       </Link>
       <Link
         to="/experiencias/gastronomia"
