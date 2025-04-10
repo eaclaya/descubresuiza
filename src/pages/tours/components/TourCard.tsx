@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -70,7 +69,7 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
             {tour.rating && (
               <div className="flex items-center text-sm text-gray-500">
                 <Star className="h-4 w-4 mr-1 text-yellow-500 fill-yellow-500" />
-                <span>{tour.rating}/5 ({tour.reviews_count || 0} reseñas)</span>
+                <span>{tour.rating}/5 ({tour.reviewsCount || 0} reseñas)</span>
               </div>
             )}
           </div>
