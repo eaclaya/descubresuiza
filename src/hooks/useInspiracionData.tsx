@@ -1,5 +1,4 @@
-
-import { Train, Mountain, Camera, Boat } from "lucide-react";
+import { Train, Mountain, Camera, Sailboat } from "lucide-react";
 
 export interface InspiracionArticle {
   id: string;
@@ -32,7 +31,7 @@ export const useInspiracionData = () => {
       id: "lagos",
       title: "Lagos Suizos",
       shortDescription: "Descubre la belleza de los lagos cristalinos rodeados de paisajes naturales impresionantes.",
-      icon: <Camera className="w-10 h-10" />,
+      icon: <Sailboat className="w-10 h-10" />,
       image: "https://images.unsplash.com/photo-1482192505345-5655af888cc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
       path: "/inspiracion/lagos"
     },

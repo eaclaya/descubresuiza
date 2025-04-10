@@ -1,10 +1,9 @@
-
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Boat, ArrowRight, ChevronRight, Sailboat, Camera } from "lucide-react";
+import { Sailboat, ArrowRight, ChevronRight, Camera } from "lucide-react";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import InspiracionCTA from "@/components/inspiracion/InspiracionCTA";
 import InspiracionHeader from "@/components/inspiracion/InspiracionHeader";
@@ -64,7 +63,7 @@ export default function LagosSuizosInspiracion() {
           title="Lagos Suizos" 
           description="Un viaje por los espectaculares lagos de Suiza, auténticas joyas de aguas cristalinas rodeadas de paisajes alpinos."
           image="https://images.unsplash.com/photo-1482192505345-5655af888cc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
-          icon={<Boat className="h-12 w-12 text-white" />}
+          icon={<Sailboat className="h-12 w-12 text-white" />}
         />
         
         <section className="py-16 bg-white">
