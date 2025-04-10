@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Trash2, ShoppingBag, AlertCircle } from "lucide-react";
@@ -105,7 +106,12 @@ export default function Carrito() {
   // Total con descuento si aplica
   const total = subtotal + taxAmount - discountAmount;
 
-  const updateQuantity = (id: number, newQuantity: number) => {
+  // Helper function to convert id to number if needed
+  const getItemId = (id: number | string): number => {
+    return typeof id === 'string' ? parseInt(id, 10) : id;
+  };
+
+  const updateQuantity = (id: number | string, newQuantity: number) => {
     if (newQuantity < 1) return;
     
     setCartItems(items =>
@@ -115,7 +121,7 @@ export default function Carrito() {
     );
   };
 
-  const removeItem = (id: number) => {
+  const removeItem = (id: number | string) => {
     setCartItems(items => items.filter(item => item.id !== id));
   };
 
