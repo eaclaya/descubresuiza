@@ -78,12 +78,13 @@ export const useTourData = () => {
           });
           
           // Asegurarse de que todos los tours tengan un campo "images"
+          // y que la primera imagen sea siempre la principal
           fetchedTours = [...fetchedTours, ...toursToAdd].map(tour => {
             // Si el tour no tiene images, pero tiene image_url, usamos esa como primera imagen
-            if (!tour.images && tour.image_url) {
+            if (!tour.images || !Array.isArray(tour.images) || tour.images.length === 0) {
               return {
                 ...tour,
-                images: [tour.image_url]
+                images: tour.image_url ? [tour.image_url] : ['/placeholder.svg']
               };
             }
             return tour;
