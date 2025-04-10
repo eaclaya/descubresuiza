@@ -8,7 +8,7 @@ const TourZurichDetail = () => {
     window.scrollTo(0, 0);
   }, []);
   
-  // Usamos una imagen específica para este tour
+  // Definimos la primera imagen del tour como imagen principal
   const tourImage = "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png";
   
   return (
