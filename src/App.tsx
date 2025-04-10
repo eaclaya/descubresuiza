@@ -50,6 +50,7 @@ import Flota from "./pages/flota";
 import TransladosPage from "./pages/traslados/TransladosPage";
 import FotografiasPage from "./pages/servicios/fotografias/FotografiasPage";
 import ConsultoriaPage from "./pages/servicios/consultoria/ConsultoriaPage";
+import GuiasPage from "./pages/servicios/guias/GuiasPage";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -158,7 +159,7 @@ const AppRoutes = () => {
       <Route path="/servicios/traslados" element={<TransladosPage />} />
       <Route path="/servicios/fotografias" element={<FotografiasPage />} />
       <Route path="/servicios/consultoria" element={<ConsultoriaPage />} />
-      <Route path="/servicios/guias" element={<PlaceholderPage />} />
+      <Route path="/servicios/guias" element={<GuiasPage />} />
       
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
