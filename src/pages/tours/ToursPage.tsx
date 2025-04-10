@@ -1,3 +1,4 @@
+
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -153,15 +154,9 @@ const Tours = () => {
               <Tabs defaultValue="all" value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <div className="flex justify-center mb-8">
                   <TabsList className="bg-white shadow-sm">
-                    <TabsTrigger value="all" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">
-                      Todos los Tours
-                    </TabsTrigger>
-                    <TabsTrigger value="grupal" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">
-                      Tours Grupales
-                    </TabsTrigger>
-                    <TabsTrigger value="privado" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">
-                      Tours Privados
-                    </TabsTrigger>
+                    <TabsTrigger value="all" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">Todos los Tours</TabsTrigger>
+                    <TabsTrigger value="grupal" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">Tours Grupales</TabsTrigger>
+                    <TabsTrigger value="privado" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">Tours Privados</TabsTrigger>
                   </TabsList>
                 </div>
                 
