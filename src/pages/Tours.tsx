@@ -6,7 +6,7 @@ import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Clock, Users, Star, Search, Filter, Sliders, X, ChevronDown } from "lucide-react";
@@ -60,118 +60,6 @@ interface TourPlans {
   };
 }
 
-// Definición del componente TourCard
-const TourCard = ({ 
-  tour, 
-  pricing, 
-  variants 
-}: { 
-  tour: Tour; 
-  pricing: TourPlans[string]; 
-  variants: any;
-}) => {
-  return (
-    <motion.div 
-      className="h-full flex flex-col"
-      variants={variants}
-    >
-      <Card className="overflow-hidden h-full flex flex-col">
-        <div className="relative">
-          <AspectRatio ratio={16/9}>
-            <img 
-              src={tour.image_url} 
-              alt={tour.title} 
-              className="object-cover w-full h-full"
-            />
-          </AspectRatio>
-          {tour.regularPrice && tour.regularPrice > tour.price && (
-            <Badge className="absolute top-2 right-2 bg-red-600">
-              {Math.round((1 - tour.price / tour.regularPrice) * 100)}% DESCUENTO
-            </Badge>
-          )}
-          {tour.type && (
-            <Badge className="absolute top-2 left-2 bg-white text-black">
-              {tour.type === "grupal" ? "Tour Grupal" : "Tour Privado"}
-            </Badge>
-          )}
-        </div>
-        
-        <CardContent className="py-4 flex-grow">
-          <div className="flex items-center space-x-1 text-yellow-500 mb-2">
-            <Star className="fill-yellow-500 h-4 w-4" />
-            <span className="font-medium">{tour.rating?.toFixed(1) || "Nuevo"}</span>
-            {tour.reviewsCount && (
-              <span className="text-gray-500 text-sm">({tour.reviewsCount} opiniones)</span>
-            )}
-          </div>
-          
-          <h3 className="text-xl font-bold mb-2 line-clamp-2">{tour.title}</h3>
-          
-          <div className="flex items-center text-gray-500 mb-3 text-sm gap-x-4">
-            <div className="flex items-center">
-              <Clock className="h-4 w-4 mr-1" /> 
-              <span>{tour.duration}</span>
-            </div>
-            {tour.max_people && (
-              <div className="flex items-center">
-                <Users className="h-4 w-4 mr-1" /> 
-                <span>Máx. {tour.max_people} pers.</span>
-              </div>
-            )}
-            {tour.location && (
-              <div className="flex items-center">
-                <MapPin className="h-4 w-4 mr-1" /> 
-                <span>{tour.location}</span>
-              </div>
-            )}
-          </div>
-          
-          <p className="text-gray-600 mb-4 line-clamp-3">{tour.description}</p>
-          
-          <div>
-            <h4 className="font-medium text-sm mb-2">Incluye:</h4>
-            <ul className="space-y-1">
-              {tour.features.slice(0, 3).map((feature, index) => (
-                <li key={index} className="text-sm text-gray-600 flex items-start">
-                  <span className="text-red-600 mr-2">✓</span>
-                  <span className="line-clamp-1">{feature}</span>
-                </li>
-              ))}
-              {tour.features.length > 3 && (
-                <li className="text-sm text-gray-500 italic">
-                  Y {tour.features.length - 3} más...
-                </li>
-              )}
-            </ul>
-          </div>
-        </CardContent>
-        
-        <CardFooter className="pt-0 flex-col items-stretch border-t p-4 bg-gray-50 mt-auto">
-          <div className="flex justify-between items-center mb-3">
-            <div>
-              <span className="text-2xl font-bold text-red-600">
-                {tour.price} CHF
-              </span>
-              {tour.regularPrice && tour.regularPrice > tour.price && (
-                <span className="text-gray-500 line-through ml-2 text-sm">
-                  {tour.regularPrice} CHF
-                </span>
-              )}
-            </div>
-            <span className="text-sm text-gray-500">por persona</span>
-          </div>
-          
-          <Button className="w-full bg-red-600 hover:bg-red-700">
-            <Link to={`/tours/${tour.id}`} className="w-full flex justify-center">
-              Ver detalles
-            </Link>
-          </Button>
-        </CardFooter>
-      </Card>
-    </motion.div>
-  );
-};
-
 const Tours = () => {
   const [tours, setTours] = useState<Tour[]>([]);
   const [loading, setLoading] = useState(true);
@@ -202,17 +90,16 @@ const Tours = () => {
       group: { regular: 2550, discount: 1850 },
       private: { regular: 2550, discount: 1850 },
       photoSession: { regular: 3200, discount: 2450 }
-    },
-    "personalizado": {
-      group: { regular: 300, discount: 300 },
-      private: { regular: 1000, discount: 1000 },
     }
   };
 
   const locations = [
     "Zúrich", 
     "Alpes Suizos", 
-    "Appenzell"
+    "Appenzell", 
+    "Interlaken", 
+    "Lucerna", 
+    "Berna"
   ];
   
   const durations = [
@@ -239,7 +126,6 @@ const Tours = () => {
         let alpesExists = false;
         let appenzellExists = false;
         let packExists = false;
-        let personalizadoExists = false;
         let tours = [];
         
         if (data && data.length > 0) {
@@ -247,11 +133,10 @@ const Tours = () => {
           alpesExists = data.some(tour => tour.title === "Tour de los Alpes Suizos" || tour.id === "alpes");
           appenzellExists = data.some(tour => tour.title === "Tour de Appenzell" || tour.id === "appenzell");
           packExists = data.some(tour => tour.title === "Pack Promocional 3 Tours Privados" || tour.id === "pack");
-          personalizadoExists = data.some(tour => tour.title === "Tour Personalizado en Suiza" || tour.id === "personalizado");
           tours = data;
         }
         
-        if (!zurichExists || !alpesExists || !appenzellExists || !packExists || !personalizadoExists) {
+        if (!zurichExists || !alpesExists || !appenzellExists || !packExists) {
           const defaultTours = [
             {
               id: "zurich",
@@ -271,6 +156,51 @@ const Tours = () => {
               rating: 4.9,
               reviewsCount: 28,
               location: "Zúrich"
+            },
+            {
+              id: "interlaken",
+              title: "Tour de Interlaken y región de Jungfrau",
+              description: "Explora Interlaken, la puerta de entrada a los Alpes suizos, y maravíllate con sus impresionantes paisajes y actividades al aire libre en la región de Jungfrau.",
+              price: 190,
+              regularPrice: 210,
+              duration: "1 día",
+              features: ["Recorrido por el centro de Interlaken", "Visita al mirador de Harder Kulm", "Experiencia en barco por el lago Brienz"],
+              image_url: "https://images.unsplash.com/photo-1520100021585-8231b16c5221?q=80&w=1170",
+              type: "grupal",
+              max_people: 6,
+              rating: 4.8,
+              reviewsCount: 15,
+              location: "Interlaken"
+            },
+            {
+              id: "lucerna",
+              title: "Tour de Lucerna y Monte Pilatus",
+              description: "Visita la encantadora ciudad de Lucerna, con su famoso Puente de la Capilla y sube al impresionante Monte Pilatus para disfrutar de vistas panorámicas.",
+              price: 160,
+              regularPrice: 180,
+              duration: "1 día",
+              features: ["Visita al Puente de la Capilla", "Ascenso al Monte Pilatus", "Recorrido por el casco antiguo"],
+              image_url: "https://images.unsplash.com/photo-1574368726242-9d7ca8802d3f?q=80&w=1170",
+              type: "privado",
+              max_people: 4,
+              rating: 4.7,
+              reviewsCount: 23,
+              location: "Lucerna"
+            },
+            {
+              id: "berna",
+              title: "Tour de Berna, Capital de Suiza",
+              description: "Explora la pintoresca capital de Suiza, Patrimonio de la Humanidad por la UNESCO, con sus calles medievales y encantadoras fuentes históricas.",
+              price: 155,
+              regularPrice: 175,
+              duration: "6 horas",
+              features: ["Visita al casco histórico", "Torre del Reloj (Zytglogge)", "Foso de los osos"],
+              image_url: "https://images.unsplash.com/photo-1599828132297-12b789326f22?q=80&w=1035&auto=format&fit=crop",
+              type: "grupal",
+              max_people: 8,
+              rating: 4.6,
+              reviewsCount: 19,
+              location: "Berna"
             },
             {
               id: "alpes",
@@ -305,7 +235,7 @@ const Tours = () => {
                 "Cervecería Brauerei Locher",
                 "Museo del Chocolate Chocolarium"
               ],
-              image_url: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+              image_url: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?q=80&w=1170",
               type: "grupal",
               max_people: 7,
               rating: 4.7,
@@ -331,26 +261,6 @@ const Tours = () => {
               rating: 5.0,
               reviewsCount: 8,
               location: "Zúrich, Alpes y Appenzell"
-            },
-            {
-              id: "personalizado",
-              title: "Tour Personalizado en Suiza",
-              description: "Crea tu propia aventura en Suiza con nuestro servicio de tours personalizados a medida. Adaptamos cada detalle según tus preferencias y tiempo disponible.",
-              price: 300,
-              regularPrice: 300,
-              duration: "Personalizable",
-              features: [
-                "Itinerario a medida", 
-                "Guía privado multilingüe", 
-                "Transporte exclusivo",
-                "Experiencias únicas según tus intereses"
-              ],
-              image_url: "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
-              type: "privado",
-              max_people: 8,
-              rating: 5.0,
-              reviewsCount: 14,
-              location: "Toda Suiza"
             }
           ];
           
@@ -359,7 +269,6 @@ const Tours = () => {
             if (defaultTour.id === "alpes" && alpesExists) return false;
             if (defaultTour.id === "appenzell" && appenzellExists) return false;
             if (defaultTour.id === "pack" && packExists) return false;
-            if (defaultTour.id === "personalizado" && personalizadoExists) return false;
             return true;
           });
           
@@ -422,7 +331,7 @@ const Tours = () => {
               "Cervecería Brauerei Locher",
               "Museo del Chocolate Chocolarium"
             ],
-            image_url: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+            image_url: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?q=80&w=1170",
             type: "grupal",
             max_people: 7,
             rating: 4.7,
@@ -448,26 +357,6 @@ const Tours = () => {
             rating: 5.0,
             reviewsCount: 8,
             location: "Zúrich, Alpes y Appenzell"
-          },
-          {
-            id: "personalizado",
-            title: "Tour Personalizado en Suiza",
-            description: "Crea tu propia aventura en Suiza con nuestro servicio de tours personalizados a medida. Adaptamos cada detalle según tus preferencias y tiempo disponible.",
-            price: 300,
-            regularPrice: 300,
-            duration: "Personalizable",
-            features: [
-              "Itinerario a medida", 
-              "Guía privado multilingüe", 
-              "Transporte exclusivo",
-              "Experiencias únicas según tus intereses"
-            ],
-            image_url: "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
-            type: "privado",
-            max_people: 8,
-            rating: 5.0,
-            reviewsCount: 14,
-            location: "Toda Suiza"
           }
         ]);
       } finally {
@@ -621,11 +510,11 @@ const Tours = () => {
         <title>Tours en Suiza | Descubre Suiza</title>
         <meta 
           name="description" 
-          content="Explora nuestra selección de tours privados y grupales en Suiza. Visita Zúrich, los Alpes Suizos, Appenzell y descubre experiencias personalizadas con guías locales expertos." 
+          content="Explora nuestra selección de tours privados y grupales en Suiza. Visita Zúrich, Interlaken, los Alpes Suizos, las Cataratas del Rin, la fábrica de chocolate Lindt y mucho más con guías locales expertos." 
         />
         <meta 
           name="keywords" 
-          content="tours suiza, excursiones suiza, visitar zurich, alpes suizos, tours privados, tours grupales, tours personalizados" 
+          content="tours suiza, excursiones suiza, visitar zurich, cataratas del rin, chocolate lindt, alpes suizos, tours privados, tours grupales" 
         />
       </Helmet>
       
@@ -676,7 +565,7 @@ const Tours = () => {
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" className="border-white text-white hover:bg-red-700 hover:border-red-700">
-                  <Link to="/tours/personalizado" className="flex items-center">
+                  <Link to="/contacto" className="flex items-center">
                     Solicitar tour personalizado
                   </Link>
                 </Button>
@@ -878,16 +767,14 @@ const Tours = () => {
                       initial="hidden"
                       animate="show"
                     >
-                      {filteredTours
-                        .filter(tour => tour.type === "grupal")
-                        .map((tour) => (
-                          <TourCard 
-                            key={tour.id} 
-                            tour={tour} 
-                            pricing={tourPrices[tour.id]}
-                            variants={item}
-                          />
-                        ))}
+                      {filteredTours.map((tour) => (
+                        <TourCard 
+                          key={tour.id} 
+                          tour={tour} 
+                          pricing={tourPrices[tour.id]}
+                          variants={item}
+                        />
+                      ))}
                     </motion.div>
                   ) : (
                     <div className="text-center py-12">
@@ -909,16 +796,14 @@ const Tours = () => {
                       initial="hidden"
                       animate="show"
                     >
-                      {filteredTours
-                        .filter(tour => tour.type === "privado")
-                        .map((tour) => (
-                          <TourCard 
-                            key={tour.id} 
-                            tour={tour} 
-                            pricing={tourPrices[tour.id]}
-                            variants={item}
-                          />
-                        ))}
+                      {filteredTours.map((tour) => (
+                        <TourCard 
+                          key={tour.id} 
+                          tour={tour}
+                          pricing={tourPrices[tour.id]}
+                          variants={item}
+                        />
+                      ))}
                     </motion.div>
                   ) : (
                     <div className="text-center py-12">
@@ -931,10 +816,183 @@ const Tours = () => {
             </div>
           </div>
         </section>
+        
+        <section className="py-16 bg-gradient-to-r from-red-600 to-red-700 text-white">
+          <div className="container mx-auto px-4 text-center">
+            <motion.h2 
+              className="text-3xl font-bold mb-6"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              ¿No encuentras el tour perfecto?
+            </motion.h2>
+            <motion.p 
+              className="text-lg mb-8 max-w-2xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              Podemos diseñar un tour personalizado que se adapte perfectamente a tus intereses, presupuesto y tiempo disponible. Nuestro equipo de guías locales expertos estará encantado de ayudarte.
+            </motion.p>
+            <motion.div 
+              className="flex flex-wrap justify-center gap-4"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              <Link to="/contacto">
+                <Button size="lg" className="bg-white text-red-600 hover:bg-gray-100 shadow-md">
+                  Contáctanos para un tour personalizado
+                </Button>
+              </Link>
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-red-700 hover:border-red-700">
+                Ver preguntas frecuentes
+              </Button>
+            </motion.div>
+          </div>
+        </section>
       </main>
       
       <Footer />
     </div>
+  );
+};
+
+interface TourCardProps {
+  tour: Tour;
+  pricing?: {
+    group: { regular: number; discount: number };
+    private?: { regular: number; discount: number };
+    photoSession?: { regular: number; discount: number };
+  };
+  variants?: any;
+}
+
+const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
+  const displayPrice = tour.price;
+  const displayRegularPrice = tour.regularPrice || (pricing?.group?.regular || displayPrice);
+  const isDiscounted = displayRegularPrice > displayPrice;
+  
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    // Lógica para añadir a favoritos
+  };
+
+  return (
+    <motion.div variants={variants}>
+      <Card className="overflow-hidden h-full flex flex-col transition-all duration-300 hover:shadow-lg group">
+        <Link to={`/tour/${tour.id}`} className="relative">
+          <AspectRatio ratio={3/2} className="relative overflow-hidden">
+            <img 
+              src={tour.image_url} 
+              alt={tour.title} 
+              className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </AspectRatio>
+          
+          <div className="absolute top-0 left-0 w-full p-3 flex justify-between items-start">
+            <div className="flex gap-2">
+              {tour.type && (
+                <Badge className={`
+                  ${tour.type === 'grupal' ? 'bg-blue-600' : 'bg-purple-600'} 
+                  text-white hover:${tour.type === 'grupal' ? 'bg-blue-700' : 'bg-purple-700'}
+                `}>
+                  Tour {tour.type}
+                </Badge>
+              )}
+              
+              {isDiscounted && (
+                <Badge className="bg-green-600 text-white hover:bg-green-700">
+                  Oferta
+                </Badge>
+              )}
+            </div>
+            
+            <button 
+              onClick={handleFavoriteClick}
+              className="bg-white/80 hover:bg-white rounded-full p-1.5 transition-colors duration-200 text-gray-600 hover:text-red-600"
+              aria-label="Añadir a favoritos"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </button>
+          </div>
+          
+          {(tour.rating && tour.rating > 0) && (
+            <div className="absolute bottom-3 right-3">
+              <Badge className="bg-amber-500/90 text-white hover:bg-amber-600 flex items-center gap-1 shadow-sm">
+                <Star className="h-3 w-3 fill-white" />
+                <span>{tour.rating.toFixed(1)}</span>
+                {tour.reviewsCount && <span className="text-xs">({tour.reviewsCount})</span>}
+              </Badge>
+            </div>
+          )}
+        </Link>
+        
+        <CardContent className="p-6 flex-grow flex flex-col">
+          <Link to={`/tour/${tour.id}`} className="group">
+            <h3 className="text-xl font-bold mb-2 text-gray-900 group-hover:text-red-600 transition-colors line-clamp-2">{tour.title}</h3>
+          </Link>
+          
+          <div className="flex items-center text-gray-600 text-sm mb-4 gap-4">
+            <div className="flex items-center">
+              <Clock className="h-4 w-4 mr-1" />
+              {tour.duration}
+            </div>
+            <div className="flex items-center">
+              <MapPin className="h-4 w-4 mr-1" />
+              {tour.location || "Suiza"}
+            </div>
+            {tour.max_people && (
+              <div className="flex items-center">
+                <Users className="h-4 w-4 mr-1" />
+                Máx. {tour.max_people}
+              </div>
+            )}
+          </div>
+          
+          <p className="text-gray-600 mb-4 flex-grow line-clamp-3">{tour.description}</p>
+          
+          <div className="mt-auto">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-baseline gap-2">
+                <div className="font-bold text-xl text-red-600">
+                  Desde {displayPrice} CHF
+                </div>
+                {isDiscounted && (
+                  <span className="text-gray-500 text-sm line-through">{displayRegularPrice} CHF</span>
+                )}
+              </div>
+              <div className="text-gray-500 text-sm">por persona</div>
+            </div>
+            
+            <div className="space-y-2 mb-4">
+              {tour.features?.slice(0, 3).map((feature, idx) => (
+                <div key={idx} className="flex items-start text-sm">
+                  <span className="text-green-600 mr-1.5 mt-0.5">✓</span>
+                  <span className="text-gray-700">{feature}</span>
+                </div>
+              ))}
+            </div>
+            
+            <div className="mt-4">
+              <Link to={`/tour/${tour.id}`} className="block">
+                <Button className="w-full bg-red-600 hover:bg-red-700 shadow-sm">
+                  <ChevronDown className="h-4 w-4 mr-1.5" />
+                  Ver detalles
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </motion.div>
   );
 };
 
