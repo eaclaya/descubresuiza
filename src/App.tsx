@@ -47,6 +47,7 @@ import MisReservas from "./pages/MisReservas";
 import Carrito from "./pages/Carrito";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import Flota from "./pages/flota";
+import TransladosPage from "./pages/traslados";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -151,7 +152,7 @@ const AppRoutes = () => {
       <Route path="/faq" element={<FAQ />} />
 
       {/* Rutas de submenu para servicios con páginas placeholder */}
-      <Route path="/servicios/traslados" element={<PlaceholderPage />} />
+      <Route path="/servicios/traslados" element={<TransladosPage />} />
       <Route path="/servicios/guias" element={<PlaceholderPage />} />
       <Route path="/servicios/fotografias" element={<PlaceholderPage />} />
       <Route path="/servicios/consultoria" element={<PlaceholderPage />} />
