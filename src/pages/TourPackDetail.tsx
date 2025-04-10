@@ -28,13 +28,13 @@ const TourPackDetail = () => {
         <meta property="og:description" content="Pack exclusivo de 3 tours privados en Suiza. Visita Zúrich, los Alpes Suizos y Appenzell con guías expertos. Ahorra hasta un 20% con nuestro paquete promocional." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/tours/pack" />
-        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/6930c7d3-88a2-4e06-b8c8-5955ad800ec0.png" />
+        <meta property="og:image" content="/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png" />
         
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Pack Promocional 3 Tours | Zúrich, Alpes y Appenzell | Descubre Suiza" />
         <meta name="twitter:description" content="Pack exclusivo de 3 tours privados en Suiza. Visita Zúrich, los Alpes Suizos y Appenzell con guías expertos. Ahorra hasta un 20% con nuestro paquete." />
-        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/6930c7d3-88a2-4e06-b8c8-5955ad800ec0.png" />
+        <meta name="twitter:image" content="/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png" />
         
         {/* Viewport para dispositivos móviles */}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />

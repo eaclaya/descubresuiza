@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -385,8 +384,18 @@ const getTourData = (tourId: string): TourData => {
       reviewsCount: 8,
       languages: ["Español", "Inglés", "Alemán", "Francés"],
       activities: ["Visitas culturales", "Aventura en montaña", "Gastronomía", "Fotografía"],
-      mainImage: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
-      images: ["/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png", "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg", "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?q=80&w=1170", "https://images.unsplash.com/photo-1612870232378-1cd236255416?q=80&w=1087&auto=format&fit=crop"],
+      mainImage: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
+      images: [
+        "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png", 
+        "/lovable-uploads/9709428b-4943-440c-9352-eeb092e6e4cc.png", 
+        "/lovable-uploads/e239a4bd-5a81-4c2f-9048-3b64749b5617.png", 
+        "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
+        "/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png",
+        "/lovable-uploads/e239379e-0245-4899-a67f-1dca34c1250d.png",
+        "/lovable-uploads/387710b6-a3af-4e9a-b1f8-446b7c48d2b2.png",
+        "/lovable-uploads/3d24eb01-d79d-4282-b393-25ad958bccf1.png",
+        "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
+      ],
       features: ["Tour privado por Zúrich", "Exploración de los Alpes Suizos", "Descubrimiento de Appenzell", "Actividades y entradas incluidas", "Guía exclusivo multilingüe los 3 días"],
       lat: 47.3769,
       lng: 8.5417,
@@ -418,7 +427,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Día 1: Tour por Zúrich",
         duration: "8 horas",
         description: "Comenzamos nuestro programa de 3 días con una completa visita a Zúrich y sus alrededores. Visitaremos las impresionantes Cataratas del Rin, recorreremos el centro histórico de la ciudad y disfrutaremos de una deliciosa experiencia en la fábrica de chocolate Lindt.",
-        imageUrl: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+        imageUrl: "/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png",
         rating: 4.9,
         reviewCount: 28,
         includesEntry: true
@@ -427,7 +436,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Día 2: Tour por los Alpes Suizos",
         duration: "10 horas",
         description: "El segundo día nos aventuramos hacia los majestuosos Alpes suizos. Visitaremos el cristalino Lago Lungern, las Cataratas de Giessbach, el encantador pueblo de Grindelwald y el impresionante Valle de Lauterbrunnen con sus 72 cascadas.",
-        imageUrl: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+        imageUrl: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
         rating: 4.8,
         reviewCount: 22,
         includesEntry: true
@@ -436,7 +445,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Día 3: Tour por Appenzell",
         duration: "9 horas",
         description: "Finalizamos nuestro programa de 3 días descubriendo la auténtica Suiza rural en Appenzell. Disfrutaremos del emocionante tobogán alpino Kronberg, visitaremos el pintoresco pueblo, conoceremos la tradicional cervecería local y culminaremos con una dulce experiencia en el museo del chocolate.",
-        imageUrl: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?q=80&w=1170",
+        imageUrl: "/lovable-uploads/9709428b-4943-440c-9352-eeb092e6e4cc.png",
         rating: 4.7,
         reviewCount: 16,
         includesEntry: true
@@ -595,7 +604,7 @@ const TourDetail = ({
                   </span>
                 </div>}
                 
-              {tourId === 'zurich' && <a href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" target="_blank" rel="noopener noreferrer" className="flex items-center text-green-600 hover:text-green-800 transition-colors">
+              {tourId === 'zurich' && <a href="https://www.tripadvisor.es/Attraction_Review-g188113-d12990957-Reviews-Descubre_Suiza-Zurich.html" target="_blank" rel="noopener noreferrer" className="flex items-center text-green-600 hover:text-green-800 transition-colors">
                   <span>Ver en TripAdvisor</span>
                   <ExternalLink className="w-4 h-4 ml-1" />
                 </a>}
