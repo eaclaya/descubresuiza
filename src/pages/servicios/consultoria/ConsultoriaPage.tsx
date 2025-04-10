@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -9,7 +8,7 @@ import Header from "@/components/Header";
 import { 
   Briefcase, 
   TrendingUp, 
-  Lightbulb,  // Changed from LightBulb to Lightbulb
+  Lightbulb, 
   UserCheck, 
   Globe, 
   CalendarCheck, 
@@ -273,7 +272,7 @@ const ConsultoriaPage: React.FC = () => {
               
               <div className="text-center relative">
                 <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 text-red-600 relative z-10">
-                  <LightBulb className="h-8 w-8" />
+                  <Lightbulb className="h-8 w-8" />
                 </div>
                 <div className="hidden md:block absolute top-8 left-[60%] w-full h-0.5 bg-red-200 -z-0"></div>
                 <h3 className="text-xl font-bold mb-3">2. Análisis y Estrategia</h3>
