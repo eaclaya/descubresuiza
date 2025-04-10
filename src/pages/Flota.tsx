@@ -1,253 +1,146 @@
 
+import React from "react";
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
-import { 
-  ChevronLeft, 
-  ChevronRight, 
-  Star, 
-  CheckCircle2,
-  Award
-} from "lucide-react";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { FleetSection } from "@/components/FleetSection";
 
 const Flota = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  
-  const vehicleImages = [
-    "/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png",
-    "/lovable-uploads/47f89595-5460-482c-9ec1-41536299928b.png"
+  const fleetCategories = [
+    { id: "luxury", name: "Vehículos de Lujo" },
+    { id: "vans", name: "Minivans" },
+    { id: "buses", name: "Autocares" },
   ];
-  
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev === vehicleImages.length - 1 ? 0 : prev + 1));
-  };
-  
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? vehicleImages.length - 1 : prev - 1));
+
+  const fleetVehicles = {
+    luxury: [
+      {
+        id: "mercedes-s",
+        name: "Mercedes Clase S",
+        image: "/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png",
+        description: "Lujo y confort para hasta 3 pasajeros. Ideal para traslados VIP y recorridos privados por la ciudad.",
+        capacity: "3 pasajeros",
+        features: ["Asientos de cuero", "WiFi a bordo", "Minibar", "Climatización individual"]
+      },
+      {
+        id: "bmw-7",
+        name: "BMW Serie 7",
+        image: "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png",
+        description: "Elegancia y tecnología de vanguardia para sus traslados exclusivos por Suiza.",
+        capacity: "3 pasajeros",
+        features: ["Sistema de entretenimiento", "Asientos calefactados", "WiFi gratuito", "Cargadores USB"]
+      }
+    ],
+    vans: [
+      {
+        id: "mercedes-v",
+        name: "Mercedes Clase V",
+        image: "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png",
+        description: "Espacio y comodidad para grupos pequeños o familias que desean explorar Suiza.",
+        capacity: "7 pasajeros",
+        features: ["Amplio espacio para equipaje", "Asientos reclinables", "WiFi a bordo", "Climatización tri-zona"]
+      },
+      {
+        id: "vw-caravelle",
+        name: "Volkswagen Caravelle",
+        image: "/lovable-uploads/6b1baa40-a17f-466a-a2f0-c826dcf70a9c.png",
+        description: "La combinación perfecta de confort y funcionalidad para sus traslados grupales.",
+        capacity: "8 pasajeros",
+        features: ["Gran capacidad de equipaje", "Configuración flexible de asientos", "Climatizador", "Sistema multimedia"]
+      }
+    ],
+    buses: [
+      {
+        id: "mercedes-sprinter",
+        name: "Mercedes Sprinter",
+        image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
+        description: "La solución ideal para grupos medianos que desean viajar juntos con total comodidad.",
+        capacity: "16 pasajeros",
+        features: ["Asientos reclinables", "Aire acondicionado", "Sistema de audio", "Maletero amplio"]
+      },
+      {
+        id: "iveco-coach",
+        name: "Iveco Tourys",
+        image: "/lovable-uploads/73d17189-e053-4a89-b3bb-d15935eb6052.png",
+        description: "Autocar de tamaño medio con todas las comodidades para grupos turísticos.",
+        capacity: "22 pasajeros",
+        features: ["WiFi gratuito", "Asientos confortables", "Aire acondicionado", "Pantallas individuales"]
+      }
+    ]
   };
 
   return (
-    <>
+    <div className="container mx-auto py-12 px-4">
       <Helmet>
         <title>Nuestra Flota | Descubre Suiza</title>
-        <meta name="description" content="Conoce nuestra moderna flota de vehículos Mercedes-Benz equipados con todas las comodidades para tu viaje por Suiza." />
+        <meta name="description" content="Conoce nuestra exclusiva flota de vehículos para tus traslados y tours en Suiza. Vehículos de lujo, minivans y autocares equipados con la última tecnología." />
       </Helmet>
-      
-      <Header />
-      
-      <main className="pt-10">
-        {/* Banner principal */}
-        <section className="bg-gradient-to-r from-red-700 to-red-900 py-16 md:py-24">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center text-white">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">Nuestra Flota de Vehículos</h1>
-              <p className="text-xl md:text-2xl">Viaja con estilo y confort en los mejores vehículos por toda Suiza</p>
-            </div>
-          </div>
-        </section>
 
-        {/* Sección principal de la flota */}
-        <section className="py-20 bg-gradient-to-b from-white to-blue-50">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
-              <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
-                Viaja con Estilo y Confort
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                Nuestra Flota de Vehículos
-              </h2>
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Disfruta de la mejor experiencia de viaje en nuestra moderna flota de vehículos Mercedes-Benz, equipados con todas las comodidades para tu viaje por Suiza.
-              </p>
-            </motion.div>
-            
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center mb-16">
-              <div className="relative overflow-hidden rounded-xl shadow-lg h-[400px]">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent z-10"></div>
-                
-                <div className="relative w-full h-full">
-                  {vehicleImages.map((img, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0 }}
-                      animate={{ 
-                        opacity: currentSlide === index ? 1 : 0,
-                        scale: currentSlide === index ? 1 : 1.1
-                      }}
-                      transition={{ duration: 0.7 }}
-                      className="absolute inset-0"
-                      style={{ display: currentSlide === index ? 'block' : 'none' }}
-                    >
-                      <img 
-                        src={img} 
-                        alt={`Mercedes-Benz Vehículo ${index + 1}`} 
-                        className="w-full h-full object-cover"
-                      />
-                    </motion.div>
-                  ))}
-                </div>
-                
-                <button 
-                  onClick={prevSlide}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-md transition-all duration-300"
-                  aria-label="Vehículo anterior"
-                >
-                  <ChevronLeft className="w-6 h-6" />
-                </button>
-                
-                <button 
-                  onClick={nextSlide}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-md transition-all duration-300"
-                  aria-label="Siguiente vehículo"
-                >
-                  <ChevronRight className="w-6 h-6" />
-                </button>
-                
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-20">
-                  {vehicleImages.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentSlide(index)}
-                      className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                        currentSlide === index ? "bg-white w-8" : "bg-white/60"
-                      }`}
-                      aria-label={`Ir al vehículo ${index + 1}`}
-                    ></button>
-                  ))}
-                </div>
-              </div>
-              
-              <motion.div 
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-              >
-                <h3 className="text-2xl font-bold mb-4 text-gray-800">Flota Premium Mercedes-Benz</h3>
-                <p className="text-gray-600 mb-6">
-                  En Descubre Suiza, la calidad y el confort son nuestra prioridad. Nuestra flota de vehículos Mercedes-Benz combina elegancia y funcionalidad para que tu experiencia en Suiza sea perfecta desde el primer momento.
-                </p>
-                
-                <div className="space-y-4 mb-8">
-                  <div className="flex items-start space-x-3">
-                    <CheckCircle2 className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-semibold text-gray-800">Máximo Confort</h4>
-                      <p className="text-sm text-gray-600">Asientos ergonómicos, climatización avanzada y generoso espacio interior para que disfrutes cada kilómetro.</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-3">
-                    <CheckCircle2 className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-semibold text-gray-800">Tecnología de Vanguardia</h4>
-                      <p className="text-sm text-gray-600">Conectividad WiFi, sistema de navegación GPS y entretenimiento a bordo para que no te falte nada.</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-3">
-                    <CheckCircle2 className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-semibold text-gray-800">Seguridad Garantizada</h4>
-                      <p className="text-sm text-gray-600">Vehículos equipados con los más avanzados sistemas de seguridad y conductores profesionales.</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-3">
-                    <CheckCircle2 className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-semibold text-gray-800">Capacidad Adaptable</h4>
-                      <p className="text-sm text-gray-600">Diferentes modelos y configuraciones para grupos de todos los tamaños, desde parejas hasta grupos de hasta 8 personas.</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="flex items-center">
-                  <Award className="text-yellow-500 w-5 h-5 mr-2" />
-                  <span className="text-sm text-gray-700 font-medium">Servicio de Calidad Certificada</span>
-                </div>
-              </motion.div>
-            </div>
-            
-            {/* Testimonio */}
-            <div className="bg-white rounded-xl shadow-md overflow-hidden">
-              <div className="p-6 md:p-8">
-                <div className="flex items-center mb-4">
-                  <div className="flex items-center mr-4">
-                    <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
-                    <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
-                    <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
-                    <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
-                    <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
-                  </div>
-                  <span className="text-gray-700 font-medium">5.0/5 en TripAdvisor</span>
-                </div>
-                
-                <blockquote className="italic text-gray-600 mb-4">
-                  "Los vehículos de Descubre Suiza son impecables, cómodos y modernos. Nuestro conductor fue muy profesional y los niños quedaron encantados con el WiFi y el espacio. Sin duda, la mejor forma de recorrer los Alpes."
-                </blockquote>
-                
-                <div className="flex items-center">
-                  <img 
-                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" 
-                    alt="María López" 
-                    className="w-10 h-10 rounded-full object-cover mr-3"
-                  />
-                  <div>
-                    <p className="font-medium text-gray-800">María López</p>
-                    <p className="text-sm text-gray-500">Tour de los Alpes Suizos</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+      <div className="text-center mb-12">
+        <h1 className="text-4xl font-bold mb-4">Nuestra Flota</h1>
+        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          Descubre nuestra selección de vehículos premium para hacer de tu experiencia en Suiza algo inolvidable. Todos nuestros vehículos son de última generación y están equipados con la mejor tecnología para garantizar tu comodidad y seguridad.
+        </p>
+      </div>
+
+      <Tabs defaultValue="luxury" className="w-full">
+        <TabsList className="grid w-full grid-cols-3 mb-8">
+          {fleetCategories.map(category => (
+            <TabsTrigger key={category.id} value={category.id}>{category.name}</TabsTrigger>
+          ))}
+        </TabsList>
         
-        {/* Sección de información adicional */}
-        <section className="py-16 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl font-bold text-center mb-12">Preguntas frecuentes sobre nuestra flota</h2>
-              
-              <div className="space-y-6">
-                <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-semibold mb-2">¿Los vehículos incluyen WiFi?</h3>
-                  <p className="text-gray-600">Sí, todos nuestros vehículos están equipados con WiFi gratuito para que puedas mantenerte conectado durante todo el recorrido.</p>
-                </div>
-                
-                <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-semibold mb-2">¿Puedo solicitar un vehículo específico?</h3>
-                  <p className="text-gray-600">Por supuesto. Al momento de hacer tu reserva puedes indicar tus preferencias y haremos todo lo posible por asignarte el vehículo que prefieras según disponibilidad.</p>
-                </div>
-                
-                <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-semibold mb-2">¿Los conductores hablan varios idiomas?</h3>
-                  <p className="text-gray-600">Todos nuestros conductores hablan español e inglés. También contamos con conductores que dominan italiano, francés y alemán.</p>
-                </div>
-              </div>
-              
-              <div className="text-center mt-12">
-                <Link to="/contacto">
-                  <Button className="bg-red-600 hover:bg-red-700 text-white">
-                    Consultar disponibilidad
-                  </Button>
-                </Link>
-              </div>
+        {Object.entries(fleetVehicles).map(([categoryId, vehicles]) => (
+          <TabsContent key={categoryId} value={categoryId}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {vehicles.map(vehicle => (
+                <Card key={vehicle.id} className="overflow-hidden border-2 hover:border-red-600 transition-all">
+                  <div className="aspect-[16/9] overflow-hidden">
+                    <img src={vehicle.image} alt={vehicle.name} className="w-full h-full object-cover" />
+                  </div>
+                  <CardContent className="p-6">
+                    <div className="mb-4">
+                      <h3 className="text-2xl font-bold mb-2">{vehicle.name}</h3>
+                      <p className="text-gray-600 mb-4">{vehicle.description}</p>
+                      <p className="font-semibold mb-2">Capacidad: {vehicle.capacity}</p>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-semibold mb-2">Características:</h4>
+                      <ul className="list-disc pl-5 space-y-1">
+                        {vehicle.features.map((feature, index) => (
+                          <li key={index} className="text-gray-600">{feature}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    
+                    <Button className="mt-6 w-full">Consultar Disponibilidad</Button>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
-          </div>
-        </section>
-      </main>
+          </TabsContent>
+        ))}
+      </Tabs>
+
+      <div className="mt-16">
+        <FleetSection />
+      </div>
       
-      <Footer />
-    </>
+      <div className="mt-16 bg-gray-50 p-8 rounded-xl">
+        <h2 className="text-3xl font-bold mb-4 text-center">¿Necesitas un Vehículo Específico?</h2>
+        <p className="text-center text-lg mb-6">
+          Si no encuentras el vehículo que necesitas o tienes requisitos especiales, no dudes en contactarnos.
+          Podemos proporcionarte opciones personalizadas para satisfacer tus necesidades.
+        </p>
+        <div className="flex justify-center">
+          <Button size="lg" className="bg-red-600 hover:bg-red-700">
+            Contactar para Opciones Personalizadas
+          </Button>
+        </div>
+      </div>
+    </div>
   );
 };
 
