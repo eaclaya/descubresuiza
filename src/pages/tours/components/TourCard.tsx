@@ -1,11 +1,11 @@
 
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MapPin, Clock, Users, Star, ChevronDown } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { MapPin, Clock, Users, Star, ChevronDown } from "lucide-react";
 import { Tour, TourPlans } from "../ToursPage";
 import ImageWithFallback from "@/components/ImageWithFallback";
 
@@ -24,42 +24,27 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
   const displayRegularPrice = tour.regularPrice || (pricing?.group?.regular || displayPrice);
   const isDiscounted = displayRegularPrice > displayPrice;
   
-  // Determinar la imagen principal de forma correcta y prioritaria
-  // 1. Primera imagen del array images (si existe y tiene elementos)
-  // 2. Si no, usar image_url como fallback
-  // 3. Si ninguno existe, usar imagen por defecto
-  const getMainImage = () => {
-    if (tour.images && Array.isArray(tour.images) && tour.images.length > 0) {
-      return tour.images[0]; // Usamos siempre la primera imagen del array
-    } else if (tour.image_url) {
-      return tour.image_url;
-    }
-    return "/placeholder.svg"; // Imagen por defecto
-  };
+  // Determinar la imagen a mostrar (primera del array, luego image_url, o fallback)
+  const mainImageUrl = tour.images && tour.images.length > 0 
+    ? tour.images[0] 
+    : tour.image_url || "/placeholder.svg";
   
-  const mainImage = getMainImage();
-  
-  // Para depuración - esto nos ayudará a entender qué imágenes se están asignando
-  console.log(`Tour ${tour.id} - ${tour.title}: usando imagen principal:`, mainImage);
-  if (tour.images) {
-    console.log(`Tour ${tour.id} - Todas las imágenes:`, tour.images);
-  }
-
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     // Lógica para añadir a favoritos
+    console.log("Añadido a favoritos:", tour.id);
   };
 
   return (
     <motion.div variants={variants}>
       <Card className="overflow-hidden h-full flex flex-col transition-all duration-300 hover:shadow-lg group">
-        <Link to={`/tour/${tour.id}`} className="relative">
+        <Link to={`/tours/${tour.id}`} className="relative">
           <AspectRatio ratio={3/2} className="relative overflow-hidden">
-            <ImageWithFallback 
-              src={mainImage}
-              alt={tour.title} 
-              fallbackSrc="/placeholder.svg"
+            <ImageWithFallback
+              src={mainImageUrl}
+              alt={tour.title}
               className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+              fallbackSrc="/placeholder.svg"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           </AspectRatio>
@@ -105,7 +90,7 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
         </Link>
         
         <CardContent className="p-6 flex-grow flex flex-col">
-          <Link to={`/tour/${tour.id}`} className="group">
+          <Link to={`/tours/${tour.id}`} className="group">
             <h3 className="text-xl font-bold mb-2 text-gray-900 group-hover:text-red-600 transition-colors line-clamp-2">{tour.title}</h3>
           </Link>
           
@@ -151,10 +136,10 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
             </div>
             
             <div className="mt-4">
-              <Link to={`/tour/${tour.id}`} className="block">
+              <Link to={`/tours/${tour.id}`} className="block">
                 <Button className="w-full bg-red-600 hover:bg-red-700 shadow-sm">
-                  <ChevronDown className="h-4 w-4 mr-1.5" />
                   Ver detalles
+                  <ChevronDown className="h-4 w-4 ml-1.5" />
                 </Button>
               </Link>
             </div>
