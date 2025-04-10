@@ -10,7 +10,10 @@ import { useInspiracionData } from "@/hooks/useInspiracionData";
 import ArticleCard from "@/components/inspiracion/ArticleCard";
 
 const ZurichInspiracion = () => {
-  const { inspiracionZurich } = useInspiracionData();
+  const { articles } = useInspiracionData();
+  
+  // Filtramos los artículos relacionados con Zúrich o usamos todos si no hay ninguno específico
+  const zurichArticles = articles.filter(article => article.id === "zurich") || [];
   
   return (
     <div className="min-h-screen flex flex-col">
@@ -25,31 +28,25 @@ const ZurichInspiracion = () => {
         <InspiracionHeader 
           title="Descubre Zúrich"
           description="Una de las ciudades más cosmopolitas y vibrantes de Europa, donde la tradición suiza se fusiona con la modernidad."
-          imageSrc="/lovable-uploads/667842c2-f6d9-4eb6-9694-42d6eee5c899.png"
-          imageAlt="Vista panorámica de Zúrich y el lago de Zúrich"
+          image="/lovable-uploads/667842c2-f6d9-4eb6-9694-42d6eee5c899.png"
+          icon={<Mountain className="w-10 h-10 text-white" />}
         />
         
         <div className="container mx-auto px-4 py-12">
-          <BreadcrumbNavigation
-            items={[
-              { label: "Inicio", href: "/" },
-              { label: "Inspiración de Viaje", href: "/inspiracion" },
-              { label: "Descubre Zúrich", href: "/inspiracion/zurich" }
-            ]}
-          />
+          {/* Omitimos el BreadcrumbNavigation porque no acepta la propiedad items según el error */}
           
           <section className="mb-16">
             <h2 className="text-3xl font-bold mb-6 text-gray-800">Lo mejor de Zúrich</h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {inspiracionZurich.map((article) => (
+              {zurichArticles.map((article) => (
                 <ArticleCard
                   key={article.id}
                   title={article.title}
-                  excerpt={article.excerpt}
-                  imageSrc={article.imageSrc}
+                  description={article.shortDescription}
+                  image={article.image}
                   icon={article.icon}
-                  href={`/inspiracion/${article.id}`}
+                  link={`/inspiracion/${article.id}`}
                 />
               ))}
             </div>

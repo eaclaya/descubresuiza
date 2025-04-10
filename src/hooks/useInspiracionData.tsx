@@ -1,3 +1,4 @@
+
 import { Train, Mountain, Camera, Sailboat } from "lucide-react";
 
 export interface InspiracionArticle {
