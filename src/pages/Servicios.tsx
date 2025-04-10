@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,19 +5,12 @@ import ServicesHeader from "@/components/servicios/ServicesHeader";
 import ServicesCardGrid from "@/components/servicios/ServicesCardGrid";
 import ServicesFeatures from "@/components/servicios/ServicesFeatures";
 import ServicesCTA from "@/components/servicios/ServicesCTA";
-
 const Servicios = () => {
   return <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Servicios y Tours en Suiza | Guías y Experiencias Premium | Descubre Suiza</title>
-        <meta 
-          name="description" 
-          content="Tours privados y servicios premium en Suiza ✓ Zúrich, Alpes, Appenzell ✓ Sesiones fotográficas ✓ Traslados ✓ Experiencias personalizadas ✓ Guías locales expertos" 
-        />
-        <meta 
-          name="keywords"
-          content="servicios turísticos suiza, tours privados suiza, guías suiza, traslados suiza, fotografía profesional suiza, experiencias personalizadas suiza"
-        />
+        <meta name="description" content="Tours privados y servicios premium en Suiza ✓ Zúrich, Alpes, Appenzell ✓ Sesiones fotográficas ✓ Traslados ✓ Experiencias personalizadas ✓ Guías locales expertos" />
+        <meta name="keywords" content="servicios turísticos suiza, tours privados suiza, guías suiza, traslados suiza, fotografía profesional suiza, experiencias personalizadas suiza" />
         <link rel="canonical" href="https://descubresuiza.com/servicios" />
         
         {/* Open Graph Tags */}
@@ -55,7 +47,7 @@ const Servicios = () => {
           </div>
         </section>
         
-        <section className="py-16 bg-white">
+        <section className="bg-white py-[60px]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <ServicesFeatures />
           </div>
@@ -71,5 +63,4 @@ const Servicios = () => {
       <Footer />
     </div>;
 };
-
 export default Servicios;
