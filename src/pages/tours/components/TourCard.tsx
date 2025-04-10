@@ -29,17 +29,16 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
         <div className="relative">
           <AspectRatio ratio={16 / 9}>
             <ImageWithFallback 
-              src={tour.tourImages && tour.tourImages.length >= 3 ? tour.tourImages[2] : 
-                   tour.tourImages && tour.tourImages.length >= 2 ? tour.tourImages[1] : 
-                   tour.tourImages && tour.tourImages.length > 0 ? tour.tourImages[0] : 
-                   tour.image || "/placeholder.svg"}
+              src={tour.images && tour.images.length >= 3 ? tour.images[2] : 
+                   tour.images && tour.images.length >= 2 ? tour.images[1] : 
+                   tour.images && tour.images.length > 0 ? tour.images[0] : 
+                   tour.image_url || "/placeholder.svg"}
               alt={`Tour de ${tour.title}`}
-              title={`Tour de ${tour.title} - Descubre Suiza`}
               className="object-cover w-full h-full rounded-t-md"
               fallbackSrc="/placeholder.svg"
             />
           </AspectRatio>
-          {tour.featured && (
+          {tour.type === "featured" && (
             <Badge className="absolute top-2 right-2 bg-red-600">Destacado</Badge>
           )}
         </div>
@@ -61,17 +60,17 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
               </div>
             )}
             
-            {tour.groupSize && (
+            {tour.max_people && (
               <div className="flex items-center text-sm text-gray-500">
                 <Users className="h-4 w-4 mr-1 text-red-500" />
-                <span>Hasta {tour.groupSize} personas</span>
+                <span>Hasta {tour.max_people} personas</span>
               </div>
             )}
             
             {tour.rating && (
               <div className="flex items-center text-sm text-gray-500">
                 <Star className="h-4 w-4 mr-1 text-yellow-500 fill-yellow-500" />
-                <span>{tour.rating}/5 ({tour.reviews} reseñas)</span>
+                <span>{tour.rating}/5 ({tour.reviews_count || 0} reseñas)</span>
               </div>
             )}
           </div>
@@ -110,7 +109,7 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
             )}
             
             <Button className="w-full bg-red-600 hover:bg-red-700 mt-2" asChild>
-              <Link to={`/tours/${tour.slug}`} className="flex items-center justify-center">
+              <Link to={`/tours/${tour.id}`} className="flex items-center justify-center">
                 Ver detalles
                 <ChevronDown className="ml-2 h-4 w-4" />
               </Link>
