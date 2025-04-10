@@ -150,6 +150,7 @@ const Header = () => {
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
+            {/* Logo */}
             <div className="flex-shrink-0">
               <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
                 <motion.div 
@@ -166,12 +167,16 @@ const Header = () => {
               </Link>
             </div>
             
-            <DesktopNav 
-              isScrolled={scrolled} 
-              isHomePage={isHomePage} 
-              navTextColor={textColorClass}
-            />
+            {/* Desktop Navigation - center aligned */}
+            <div className="flex-grow flex justify-center mx-4">
+              <DesktopNav 
+                isScrolled={scrolled} 
+                isHomePage={isHomePage} 
+                navTextColor={textColorClass}
+              />
+            </div>
             
+            {/* Right side actions */}
             <div className="hidden md:flex items-center space-x-4">
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
@@ -210,6 +215,7 @@ const Header = () => {
               </Button>
             </div>
             
+            {/* Mobile navigation toggle */}
             <div className="md:hidden flex items-center">
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 

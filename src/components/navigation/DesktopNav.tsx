@@ -19,6 +19,7 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
+  { path: "/", text: "Inicio" },
   { 
     path: "/tours", 
     text: "Tours",
@@ -42,15 +43,6 @@ const navItems: NavItem[] = [
     ] 
   },
   { 
-    path: "/sobre-nosotros", 
-    text: "Sobre Nosotros",
-    submenu: [
-      { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" },
-    ]
-  },
-  { path: "/contacto", text: "Contacto" },
-  { path: "/flota", text: "Flota" },
-  { 
     path: "/experiencias", 
     text: "Experiencias",
     submenu: [
@@ -60,18 +52,26 @@ const navItems: NavItem[] = [
       { path: "/experiencias/gastronomia", text: "Gastronomía Local" }
     ]
   },
+  { 
+    path: "/sobre-nosotros", 
+    text: "Sobre Nosotros",
+    submenu: [
+      { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" },
+    ]
+  },
+  { path: "/flota", text: "Flota" },
   { path: "/blog", text: "Blog" },
+  { path: "/contacto", text: "Contacto" },
   { 
     path: "/faq", 
-    text: "Preguntas Frecuentes", 
+    text: "FAQ", 
     icon: HelpCircle 
   },
   { 
     path: "/testimonios", 
     text: "Testimonios", 
     icon: MessageSquareQuote 
-  },
-  { path: "/", text: "Inicio" }
+  }
 ];
 
 export function DesktopNav({
@@ -99,29 +99,29 @@ export function DesktopNav({
 
   return (
     <nav
-      className={cn("hidden lg:flex items-center space-x-4 lg:space-x-6", className)}
+      className={cn("hidden lg:flex items-center justify-center flex-wrap space-x-6 lg:space-x-8", className)}
       {...props}
     >
       {navItems.map((item) => (
         <div 
           key={item.path}
-          className="relative"
+          className="relative py-1"
           onMouseEnter={() => handleMouseEnter(item.path)}
           onMouseLeave={handleMouseLeave}
         >
           <Link
             to={item.path}
             className={cn(
-              "flex items-center text-sm font-medium transition-colors hover:text-red-600",
+              "flex items-center text-sm font-medium transition-colors hover:text-red-600 whitespace-nowrap",
               textColorClass
             )}
           >
-            {item.icon && <item.icon className="mr-2 h-4 w-4" />}
+            {item.icon && <item.icon className="mr-1.5 h-4 w-4" />}
             {item.text}
             {item.highlight && (
-              <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600 mr-1">
+              <span className="ml-1.5 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
                 <Flame className="h-3 w-3 mr-0.5" />
-                Lo más deseado
+                Popular
               </span>
             )}
             {item.submenu && (
