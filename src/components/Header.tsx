@@ -1,7 +1,8 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Search, Globe } from "lucide-react";
+import { Search, Globe, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
@@ -39,6 +40,7 @@ const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [currentLanguage, setCurrentLanguage] = useState<Language>(languages[0]);
   const [scrolled, setScrolled] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
@@ -75,6 +77,13 @@ const Header = () => {
         setScrolled(true);
       } else {
         setScrolled(false);
+      }
+      
+      // Show/hide scroll to top button
+      if (offset > 300) {
+        setShowScrollTop(true);
+      } else {
+        setShowScrollTop(false);
       }
     };
     
@@ -115,19 +124,28 @@ const Header = () => {
     }
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
   const textColorClass = isHomePage && !scrolled ? "text-black" : "text-black";
   const iconColorClass = isHomePage && !scrolled ? "text-black" : "text-black";
+  
+  const headerBgClass = scrolled 
+    ? "bg-white shadow-md" 
+    : isHomePage 
+      ? "bg-transparent" 
+      : "bg-white bg-opacity-95 backdrop-blur-sm";
 
   return (
     <>
       <header 
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          scrolled 
-            ? "bg-white shadow-md" 
-            : isHomePage 
-              ? "bg-transparent" 
-              : "bg-white bg-opacity-95 backdrop-blur-sm"
+          headerBgClass
         )}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -185,7 +203,7 @@ const Header = () => {
               />
               
               <Button 
-                className="bg-red-600 text-white hover:bg-red-700 font-medium px-6"
+                className="bg-red-600 hover:bg-red-700 text-white font-medium px-6"
                 onClick={() => navigate('/tours')}
               >
                 Reservar ahora
@@ -261,6 +279,23 @@ const Header = () => {
       </header>
 
       <div className="h-20"></div>
+      
+      {/* Botón para volver arriba */}
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ duration: 0.3 }}
+            className="fixed bottom-6 right-6 bg-red-600 text-white p-3 rounded-full shadow-lg z-40 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500"
+            onClick={scrollToTop}
+            aria-label="Volver arriba"
+          >
+            <ChevronUp size={20} />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </>
   );
 };

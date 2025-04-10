@@ -132,17 +132,28 @@ export function DesktopNav({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute left-0 mt-2 w-60 bg-white rounded-md shadow-lg z-50 py-2"
+                  className="absolute left-0 mt-2 w-60 bg-white rounded-md shadow-lg z-50 py-1"
                 >
-                  {item.submenu.map((subItem) => (
-                    <Link
-                      key={subItem.path}
-                      to={subItem.path}
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600"
-                    >
-                      {subItem.text}
-                    </Link>
-                  ))}
+                  {/* Triángulo indicador */}
+                  <div className="absolute top-0 left-4 transform -translate-y-2 rotate-45 bg-white w-3 h-3 z-0"></div>
+                  
+                  {/* Contenido del submenú */}
+                  <div className="relative z-10 rounded-md overflow-hidden">
+                    <div className="bg-gradient-to-r from-red-500 to-red-600 py-2 px-4">
+                      <h3 className="text-white text-sm font-medium">{item.text}</h3>
+                    </div>
+                    <div className="bg-white py-1">
+                      {item.submenu.map((subItem) => (
+                        <Link
+                          key={subItem.path}
+                          to={subItem.path}
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 transition-colors"
+                        >
+                          {subItem.text}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>

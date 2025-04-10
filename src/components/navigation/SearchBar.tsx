@@ -1,134 +1,143 @@
 
-import { Search } from "lucide-react";
+import { useState, useEffect, useRef, FormEvent } from "react";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { Search, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 
 interface SearchBarProps {
   isOpen: boolean;
 }
 
-// Simulación de resultados de búsqueda para demostración
-// En producción, esto vendría de una API o base de datos
-const mockSearchResults = {
-  "suiza": [
-    { title: "Tour por Zúrich", url: "/tours/zurich" },
-    { title: "Experiencias en Alpes Suizos", url: "/experiencias/alpes" },
-    { title: "Mejores lugares para visitar en Suiza", url: "/blog/lugares-suiza" }
-  ],
-  "zurich": [
-    { title: "Tour por Zúrich", url: "/tours/zurich" },
-    { title: "Un día en Zúrich", url: "/blog/un-dia-zurich" }
-  ],
-  "alpes": [
-    { title: "Excursión a los Alpes", url: "/tours/alpes" },
-    { title: "Experiencias en Alpes Suizos", url: "/experiencias/alpes" }
-  ]
-};
-
 const SearchBar = ({ isOpen }: SearchBarProps) => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [results, setResults] = useState<Array<{ title: string; url: string }>>([]);
-  const [isSearching, setIsSearching] = useState(false);
-  const [noResults, setNoResults] = useState(false);
+  const [query, setQuery] = useState("");
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!searchTerm.trim()) {
-      setResults([]);
-      setNoResults(false);
-      return;
+  // Datos de ejemplo para sugerencias
+  const searchData = [
+    "Tour de Zúrich",
+    "Alpes Suizos",
+    "Appenzell",
+    "Pack Promocional",
+    "Tour Personalizado",
+    "Traslados",
+    "Lagos Cristalinos",
+    "Trenes Panorámicos",
+    "Paisajes Alpinos",
+    "Gastronomía Local",
+    "Escursiones en Berna",
+    "Viajes Grupales",
+    "Traslados Aeropuerto",
+  ];
+
+  useEffect(() => {
+    if (isOpen && inputRef.current) {
+      inputRef.current.focus();
     }
-    
-    setIsSearching(true);
-    
-    // Simular llamada a API con un pequeño retraso
-    setTimeout(() => {
-      const term = searchTerm.toLowerCase();
-      
-      // Buscar en nuestros resultados mock
-      // En producción, aquí haría una llamada a la API o base de datos
-      const foundResults = Object.entries(mockSearchResults)
-        .filter(([key]) => key.includes(term))
-        .flatMap(([, values]) => values);
-      
-      setResults(foundResults);
-      setNoResults(foundResults.length === 0);
-      setIsSearching(false);
-    }, 300);
+  }, [isOpen]);
+
+  const handleSearch = (e: FormEvent) => {
+    e.preventDefault();
+    if (query.trim()) {
+      navigate(`/search?q=${encodeURIComponent(query)}`);
+      setQuery("");
+      setSuggestions([]);
+    }
   };
 
-  const handleResultClick = (url: string) => {
-    setSearchTerm("");
-    setResults([]);
-    navigate(url);
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setQuery(value);
+    
+    if (value.length > 2) {
+      const filtered = searchData.filter(item => 
+        item.toLowerCase().includes(value.toLowerCase())
+      ).slice(0, 5);
+      setSuggestions(filtered);
+    } else {
+      setSuggestions([]);
+    }
+  };
+
+  const selectSuggestion = (suggestion: string) => {
+    setQuery(suggestion);
+    setSuggestions([]);
+    navigate(`/search?q=${encodeURIComponent(suggestion)}`);
   };
 
   return (
     <motion.div 
       initial={{ opacity: 0, height: 0 }}
-      animate={{ opacity: 1, height: 'auto' }}
+      animate={{ opacity: 1, height: "auto" }}
       exit={{ opacity: 0, height: 0 }}
       transition={{ duration: 0.3 }}
-      className="border-t border-gray-100 py-3 bg-white"
+      className="border-t border-gray-200 py-4 bg-white shadow-md"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <form onSubmit={handleSearch} className="relative">
           <input 
+            ref={inputRef}
             type="text" 
+            value={query}
+            onChange={handleInputChange}
             placeholder="Buscar destinos, tours, actividades..." 
-            className="w-full px-4 py-2 pr-10 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-transparent" 
+            className="w-full px-4 py-3 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-transparent shadow-sm" 
             aria-label="Buscar en el sitio" 
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            autoComplete="off"
           />
-          <Button
-            type="submit"
-            variant="ghost"
-            size="icon"
-            className="absolute right-1 top-1/2 transform -translate-y-1/2"
-            aria-label="Buscar"
-          >
-            <Search className="h-5 w-5 text-gray-400" aria-hidden="true" />
-          </Button>
-        </form>
-        
-        {/* Resultados de búsqueda */}
-        {(results.length > 0 || noResults || isSearching) && (
-          <div className="absolute z-50 left-0 right-0 bg-white shadow-lg rounded-b-md border border-gray-200 mt-1 max-h-80 overflow-y-auto">
-            {isSearching && (
-              <div className="p-4 text-center">
-                <div className="animate-spin w-6 h-6 border-t-2 border-red-600 border-r-2 rounded-full mx-auto"></div>
-                <p className="text-sm text-gray-500 mt-2">Buscando...</p>
-              </div>
+          <div className="absolute right-3 top-3 flex items-center">
+            {query && (
+              <button 
+                type="button"
+                onClick={() => setQuery("")}
+                className="p-1 mr-1 text-gray-400 hover:text-gray-600"
+                aria-label="Limpiar búsqueda"
+              >
+                <X className="h-5 w-5" />
+              </button>
             )}
-            
-            {!isSearching && noResults && (
-              <div className="p-4 text-center">
-                <p className="text-sm text-gray-500">No se encontraron resultados para "{searchTerm}"</p>
-              </div>
-            )}
-            
-            {!isSearching && results.length > 0 && (
-              <ul className="py-2">
-                {results.map((result, index) => (
+            <button
+              type="submit"
+              className="p-1 text-red-600 hover:text-red-700"
+              aria-label="Buscar"
+            >
+              <Search className="h-5 w-5" />
+            </button>
+          </div>
+          
+          {/* Sugerencias de búsqueda */}
+          {suggestions.length > 0 && (
+            <div className="absolute z-50 mt-1 w-full bg-white rounded-lg border border-gray-200 shadow-lg">
+              <ul>
+                {suggestions.map((suggestion, index) => (
                   <li key={index}>
                     <button
-                      className="block w-full text-left px-4 py-2 hover:bg-gray-100 transition-colors text-sm"
-                      onClick={() => handleResultClick(result.url)}
+                      type="button"
+                      onClick={() => selectSuggestion(suggestion)}
+                      className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-red-600"
                     >
-                      {result.title}
+                      {suggestion}
                     </button>
                   </li>
                 ))}
               </ul>
-            )}
-          </div>
-        )}
+            </div>
+          )}
+        </form>
+        
+        {/* Búsquedas populares */}
+        <div className="mt-3 flex flex-wrap gap-2">
+          <span className="text-sm text-gray-500">Búsquedas populares:</span>
+          {["Alpes Suizos", "Zúrich", "Traslados", "Tour Personalizado"].map((term, index) => (
+            <button
+              key={index}
+              onClick={() => selectSuggestion(term)}
+              className="text-sm bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-full text-gray-700 hover:text-red-600 transition-colors"
+            >
+              {term}
+            </button>
+          ))}
+        </div>
       </div>
     </motion.div>
   );
