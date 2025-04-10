@@ -11,7 +11,7 @@ import TourPricing from "@/components/tours/TourPricing";
 import TourBookingForm from "@/components/tours/TourBookingForm";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CalendarCheck, Clock, MapPin, Users, Star, Heart, Share2, Camera, Compass, Coffee, Sun, Footprints, Bus, PhoneCall, Mail, MessageCircle, ChevronUp, ChevronDown, Languages, Snowflake, CheckCircle2, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -463,22 +463,6 @@ const getTourData = (tourId: string): TourData => {
   };
 };
 
-interface TourImagesProps {
-  images: string[];
-  title: string;
-}
-
-interface TourPricingProps {
-  tourPlans: TourData['tourPlans'];
-  tourId: string;
-  tourTitle: string;
-}
-
-interface TourBookingFormProps {
-  tourId: string;
-  tourTitle: string;
-}
-
 const TourDetail = ({
   tourId: propsTourId,
   makeStickyBookingForm = false,
@@ -494,7 +478,7 @@ const TourDetail = ({
   const {
     toast
   } = useToast();
-  const tourId = propsTourId || params.id || "";
+  const tourId = propsTourId || params.tourId || "";
   const [tour, setTour] = useState<TourData | null>(null);
   const [loading, setLoading] = useState(true);
   const [showFullDescription, setShowFullDescription] = useState(false);
@@ -672,7 +656,7 @@ const TourDetail = ({
                         <CardTitle>Ubicación</CardTitle>
                       </CardHeader>
                       <CardContent>
-                        {tour.lat && tour.lng && <TourMap lat={tour.lat} lng={tour.lng} zoom={10} locations={[]} />}
+                        {tour.lat && tour.lng && <TourMap lat={tour.lat} lng={tour.lng} zoom={10} />}
                       </CardContent>
                     </Card>}
                   
@@ -752,9 +736,19 @@ const TourDetail = ({
                   <CardTitle>Reserva este tour</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  {tour.tourPlans && <TourPricing tourPlans={tour.tourPlans} tourId={tour.id} tourTitle={tour.title} />}
+                  {tour.tourPlans && (
+                    <TourPricing 
+                      tourPlans={tour.tourPlans} 
+                      tourId={tour.id} 
+                      tourTitle={tour.title} 
+                      tourImage={tour.mainImage || tourImage}
+                    />
+                  )}
                   
-                  <TourBookingForm tourId={tour.id} tourTitle={tour.title} />
+                  <TourBookingForm 
+                    tourId={tour.id} 
+                    tourTitle={tour.title}
+                  />
                 </CardContent>
               </Card>
             </div>

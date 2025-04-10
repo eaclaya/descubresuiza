@@ -17,9 +17,10 @@ interface AddToCartButtonProps {
   tourId: string;
   tourTitle: string;
   plan: TourPlan;
+  tourImage?: string;
 }
 
-const AddToCartButton = ({ tourId, tourTitle, plan }: AddToCartButtonProps) => {
+const AddToCartButton = ({ tourId, tourTitle, plan, tourImage }: AddToCartButtonProps) => {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -41,6 +42,7 @@ const AddToCartButton = ({ tourId, tourTitle, plan }: AddToCartButtonProps) => {
         price: plan.discountPrice,
         quantity: 1,
         addedAt: new Date().toISOString(),
+        tourImage: tourImage
       };
       
       // Agregar al carrito

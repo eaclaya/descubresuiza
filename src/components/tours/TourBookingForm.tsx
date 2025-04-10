@@ -16,6 +16,7 @@ export interface TourBookingFormProps {
   planId?: string;
   planName?: string;
   price?: number;
+  tourImage?: string;
 }
 
 const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) => {
@@ -26,6 +27,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
   const [planId, setPlanId] = useState<string>();
   const [planName, setPlanName] = useState<string>();
   const [price, setPrice] = useState<number>();
+  const [tourImage, setTourImage] = useState<string>();
 
   useEffect(() => {
     const handlePlanSelected = (e: Event) => {
@@ -33,6 +35,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
       setPlanId(detail.planId);
       setPlanName(detail.planName);
       setPrice(detail.price);
+      setTourImage(detail.tourImage);
     };
 
     document.addEventListener("plan-selected", handlePlanSelected);
@@ -79,6 +82,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
         people: numPeople,
         quantity: 1,
         addedAt: new Date().toISOString(),
+        tourImage: tourImage
       };
       
       // Agregar al carrito

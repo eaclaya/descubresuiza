@@ -21,9 +21,10 @@ export interface TourPricingProps {
   };
   tourId: string;
   tourTitle: string;
+  tourImage?: string;
 }
 
-const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle }) => {
+const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle, tourImage }) => {
   const { toast } = useToast();
   const [selectedPlan, setSelectedPlan] = useState<string | null>(
     tourPlans.group ? "group" : tourPlans.private ? "private" : "photoSession"
@@ -197,7 +198,8 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle 
                   planName: getPlanName(selectedPlan),
                   tourId: tourId,
                   tourTitle: tourTitle,
-                  price: planPrice
+                  price: planPrice,
+                  tourImage: tourImage
                 } 
               });
               document.dispatchEvent(event);
