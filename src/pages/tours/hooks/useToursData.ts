@@ -47,6 +47,9 @@ export const useTourData = () => {
           throw error;
         }
         
+        // Force clean any existing cache for images
+        localStorage.removeItem('tour-images-cache');
+        
         // Comprueba si existen los tours predeterminados
         let zurichExists = false;
         let alpesExists = false;
@@ -77,13 +80,13 @@ export const useTourData = () => {
             return true;
           });
           
-          // Asegurarse de que todos los tours tengan un campo "images"
+          // Ensure all tours have proper image arrays
           fetchedTours = [...fetchedTours, ...toursToAdd].map(tour => {
-            // Si el tour no tiene images, pero tiene image_url, usamos esa como primera imagen
-            if (!tour.images && tour.image_url) {
+            // If the tour doesn't have images, but has image_url, use that as the first image
+            if (!tour.images || tour.images.length === 0) {
               return {
                 ...tour,
-                images: [tour.image_url]
+                images: tour.image_url ? [tour.image_url] : ["/placeholder.svg"]
               };
             }
             return tour;
@@ -193,7 +196,7 @@ const getDefaultTours = (): Tour[] => {
         "Descubrimiento de Appenzell",
         "Guía exclusivo multilingüe los 3 días"
       ],
-      image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+      image_url: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
       images: [
         "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
         "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",

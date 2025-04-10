@@ -14,7 +14,6 @@ import TourZurichDetail from "./pages/tours/zurich";
 import TourAlpesDetail from "./pages/tours/alpes";
 import TourAppenzellDetail from "./pages/tours/appenzell";
 import TourPackDetail from "./pages/tours/pack";
-import TourPersonalizado from "./pages/TourPersonalizado";
 import PersonalizadoPage from "./pages/tours/personalizado";
 import Testimonios from "./pages/Testimonios";
 import Contacto from "./pages/contacto";
@@ -79,6 +78,7 @@ const AppRoutes = () => {
       <Route path="/" element={<Index_Updated />} />
       <Route path="/tours" element={<Tours />} />
       <Route path="/tour/:tourId" element={<TourDetail />} />
+      <Route path="/tours/:tourId" element={<TourDetail />} /> {/* Additional route to handle both URL patterns */}
       <Route path="/experiencias" element={<Experiencias />} />
       <Route path="/testimonios" element={<Testimonios />} />
       
@@ -105,12 +105,13 @@ const AppRoutes = () => {
       <Route path="/tours/pack" element={<TourPackDetail />} />
       <Route path="/tours/personalizado" element={<PersonalizadoPage />} />
       
-      {/* Redireccionamiento de la ruta antigua a la nueva */}
+      {/* Redireccionamiento de rutas antiguas a nuevas */}
       <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
       <Route path="/tour/zurich" element={<Navigate to="/tours/zurich" replace />} />
       <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
       <Route path="/tour/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
       <Route path="/tour/pack" element={<Navigate to="/tours/pack" replace />} />
+      <Route path="/tour/personalizado" element={<Navigate to="/tours/personalizado" replace />} />
       
       {/* Rutas protegidas */}
       <Route path="/dashboard" element={
@@ -145,11 +146,11 @@ const AppRoutes = () => {
       <Route path="/politica-cookies" element={<PoliticaCookies />} />
       <Route path="/faq" element={<FAQ />} />
 
-      {/* Rutas de submenu para servicios con páginas placeholder */}
-      <Route path="/servicios/traslados" element={<PlaceholderPage />} />
-      <Route path="/servicios/guias" element={<PlaceholderPage />} />
-      <Route path="/servicios/fotografias" element={<PlaceholderPage />} />
-      <Route path="/servicios/consultoria" element={<PlaceholderPage />} />
+      {/* Rutas de submenu para servicios con páginas más completas */}
+      <Route path="/servicios/traslados" element={<Servicios />} />
+      <Route path="/servicios/guias" element={<Servicios />} />
+      <Route path="/servicios/fotografias" element={<Servicios />} />
+      <Route path="/servicios/consultoria" element={<Servicios />} />
       
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />

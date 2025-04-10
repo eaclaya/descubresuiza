@@ -6,11 +6,21 @@ import { motion } from "framer-motion";
 import { Star, Quote, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const Testimonios = () => {
   const [activeTab, setActiveTab] = useState("todos");
+  const [isLoading, setIsLoading] = useState(true);
+  
+  useEffect(() => {
+    // Simulate data loading with a timeout
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 800);
+    
+    return () => clearTimeout(timer);
+  }, []);
   
   // Reviews con datos y fotos del equipo real (algunos testimonios son reales, otros ejemplos)
   const reviews = [
@@ -141,6 +151,18 @@ const Testimonios = () => {
     ? reviews 
     : reviews.filter(review => review.category === activeTab);
 
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <div className="flex-grow flex items-center justify-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
@@ -150,25 +172,6 @@ const Testimonios = () => {
           content="Lee opiniones reales de clientes que han disfrutado nuestros tours en Suiza ✓ Testimonios verificados ✓ Tours privados en Zúrich, Alpes y más ✓ Calificación 5/5 estrellas"
         />
         <link rel="canonical" href="https://descubresuiza.com/testimonios" />
-        
-        {/* Open Graph Tags */}
-        <meta property="og:title" content="Testimonios de Clientes | Opiniones sobre Descubre Suiza" />
-        <meta property="og:description" content="Lee opiniones reales de clientes que han disfrutado nuestros tours en Suiza. Testimonios verificados de nuestros tours privados en Zúrich, Alpes Suizos y Appenzell." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://descubresuiza.com/testimonios" />
-        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/6930c7d3-88a2-4e06-b8c8-5955ad800ec0.png" />
-        
-        {/* Twitter Card Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Testimonios de Clientes | Opiniones sobre Descubre Suiza" />
-        <meta name="twitter:description" content="Lee opiniones reales de clientes que han disfrutado nuestros tours en Suiza. Testimonios verificados de nuestros tours privados." />
-        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/6930c7d3-88a2-4e06-b8c8-5955ad800ec0.png" />
-        
-        {/* Idiomas alternativos */}
-        <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/testimonios" />
-        <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/testimonios" />
-        <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/testimonios" />
-        <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/testimonios" />
       </Helmet>
 
       <Header />
@@ -246,10 +249,14 @@ const Testimonios = () => {
                   <div className="flex items-center mb-4">
                     <div className="w-12 h-12 rounded-full overflow-hidden mr-3">
                       <img 
-                        src={review.avatar} 
+                        src={`${review.avatar}?v=${Date.now()}`}
                         alt={`Foto de perfil de ${review.name}`} 
                         title={`${review.name} - Cliente de Descubre Suiza`}
                         className="w-full h-full object-cover"
+                        onError={(e) => {
+                          // @ts-ignore
+                          e.target.src = "/placeholder.svg";
+                        }}
                       />
                     </div>
                     <div>
