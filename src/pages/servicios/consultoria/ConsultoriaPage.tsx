@@ -9,7 +9,7 @@ import Header from "@/components/Header";
 import { 
   Briefcase, 
   TrendingUp, 
-  LightBulb, 
+  Lightbulb,  // Changed from LightBulb to Lightbulb
   UserCheck, 
   Globe, 
   CalendarCheck, 
