@@ -19,24 +19,15 @@ export interface TourBookingFormProps {
   tourImage?: string;
 }
 
-const TourBookingForm: React.FC<TourBookingFormProps> = ({ 
-  tourId, 
-  tourTitle, 
-  planId: initialPlanId, 
-  planName: initialPlanName,
-  price: initialPrice,
-  tourImage: initialTourImage
-}) => {
+const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) => {
   const { toast } = useToast();
   const [date, setDate] = useState<Date>();
   const [numPeople, setNumPeople] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [planId, setPlanId] = useState<string | undefined>(initialPlanId);
-  const [planName, setPlanName] = useState<string | undefined>(initialPlanName);
-  const [price, setPrice] = useState<number | undefined>(initialPrice);
-  const [tourImage, setTourImage] = useState<string | undefined>(
-    initialTourImage || "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png"
-  );
+  const [planId, setPlanId] = useState<string>();
+  const [planName, setPlanName] = useState<string>();
+  const [price, setPrice] = useState<number>();
+  const [tourImage, setTourImage] = useState<string>();
 
   useEffect(() => {
     const handlePlanSelected = (e: Event) => {
@@ -44,7 +35,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({
       setPlanId(detail.planId);
       setPlanName(detail.planName);
       setPrice(detail.price);
-      setTourImage(detail.tourImage || "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png");
+      setTourImage(detail.tourImage);
     };
 
     document.addEventListener("plan-selected", handlePlanSelected);
@@ -91,7 +82,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({
         people: numPeople,
         quantity: 1,
         addedAt: new Date().toISOString(),
-        tourImage: tourImage || "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png"
+        tourImage: tourImage
       };
       
       // Agregar al carrito

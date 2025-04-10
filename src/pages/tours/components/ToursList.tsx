@@ -42,11 +42,6 @@ export const ToursList = ({
     );
   }
 
-  // Elimina duplicados basados en el ID
-  const uniqueTours = tours.filter((tour, index, self) =>
-    index === self.findIndex((t) => t.id === tour.id)
-  );
-
   return (
     <>
       <motion.div 
@@ -55,7 +50,7 @@ export const ToursList = ({
         initial="hidden"
         animate="show"
       >
-        {uniqueTours.map((tour) => (
+        {tours.map((tour) => (
           <TourCard 
             key={tour.id} 
             tour={tour} 
@@ -65,10 +60,10 @@ export const ToursList = ({
         ))}
       </motion.div>
       
-      {showTotal && uniqueTours.length > 0 && (
+      {showTotal && tours.length > 0 && (
         <div className="flex justify-center mt-8">
           <p className="text-gray-500">
-            Mostrando {uniqueTours.length} de {totalTours} tours disponibles
+            Mostrando {tours.length} de {totalTours} tours disponibles
           </p>
         </div>
       )}
