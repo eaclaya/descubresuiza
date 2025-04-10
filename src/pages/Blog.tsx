@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -7,7 +6,7 @@ import { Search, Calendar, User, Tag, ArrowRight, Filter, Clock, Eye, ChevronRig
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
-import { TourCard } from "./tours/components/TourCard";
+import { TourCard, BlogPost } from "./tours/components/TourCard";
 import { motion } from "framer-motion";
 
 // Categorías del blog
@@ -16,7 +15,7 @@ const categories = [
 ];
 
 // Posts del blog
-const blogPosts = [
+const blogPosts: BlogPost[] = [
   {
     id: 1,
     title: "Los 10 paisajes más impresionantes de los Alpes Suizos",
@@ -89,7 +88,7 @@ const blogPosts = [
     id: 6,
     title: "Festivales tradicionales suizos que no te puedes perder",
     excerpt: "Conoce las celebraciones más coloridas y auténticas de Suiza, desde carnavales alpinos hasta fiestas de la vendimia y combates de vacas.",
-    description: "Suiza es un país rico en tradiciones y festividades que se remontan a siglos atrás. Estos festivales, muchos de ellos declarados Patrimonio Cultural Inmaterial por la UNESCO, ofrecen una ventana única a la cultura, la historia y las costumbres locales.",
+    description: "Suiza es un país rico en tradiciones y festivales que se remontan a siglos atrás. Estos festivales, muchos de ellos declarados Patrimonio Cultural Inmaterial por la UNESCO, ofrecen una ventana única a la cultura, la historia y las costumbres locales.",
     category: "Festivales",
     image_url: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=1050&q=80",
     author: "Sebas Rodríguez",
@@ -227,9 +226,9 @@ const Blog = () => {
   const filteredPosts = blogPosts.filter(post => {
     const matchesCategory = activeCategory === "Todos" || post.category === activeCategory;
     const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                          post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          post.author.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          post.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
+                          post.excerpt?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          post.author?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          post.tags?.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
     
     return matchesCategory && matchesSearch;
   });
@@ -240,7 +239,7 @@ const Blog = () => {
   // Últimos posts (los 3 más recientes que no sean featured)
   const latestPosts = blogPosts
     .filter(post => post.type !== "featured")
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .sort((a, b) => new Date(b.date || "").getTime() - new Date(a.date || "").getTime())
     .slice(0, 3);
 
   // Posts populares (ordenados por vistas)
@@ -577,7 +576,7 @@ const Blog = () => {
                 <h2 className="text-xl font-bold mb-4">Etiquetas Populares</h2>
                 <div className="flex flex-wrap gap-2">
                   {Array.from(
-                    new Set(blogPosts.flatMap(post => post.tags))
+                    new Set(blogPosts.flatMap(post => post.tags || []))
                   ).slice(0, 15).map((tag, index) => (
                     <button
                       key={index}

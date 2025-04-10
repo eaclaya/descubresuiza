@@ -9,8 +9,29 @@ import { MapPin, Clock, Users, Star, ChevronDown, Eye } from "lucide-react";
 import { Tour } from "../ToursPage";
 import ImageWithFallback from "@/components/ImageWithFallback";
 
+// New interface for blog posts
+export interface BlogPost {
+  id: number;
+  title: string;
+  excerpt?: string;
+  description?: string;
+  category?: string;
+  image_url?: string;
+  author?: string;
+  date?: string;
+  readTime?: string;
+  viewCount?: number;
+  tags?: string[];
+  type?: string;
+  images?: string[];
+  location?: string;
+  max_people?: number;
+  rating?: number;
+  reviewsCount?: number;
+}
+
 interface TourCardProps {
-  tour: Tour;
+  tour: Tour | BlogPost;
   pricing?: {
     group: { regular: number; discount: number };
     private?: { regular: number; discount: number };
@@ -21,6 +42,11 @@ interface TourCardProps {
 }
 
 export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) => {
+  // Function to determine if the object is a blog post
+  const isBlogPost = (item: Tour | BlogPost): item is BlogPost => {
+    return blogStyle === true;
+  };
+
   return (
     <motion.div
       variants={variants}
@@ -43,7 +69,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
             <Badge className="absolute top-2 right-2 bg-red-600">Destacado</Badge>
           )}
           
-          {blogStyle && (
+          {blogStyle && isBlogPost(tour) && (
             <div className="absolute top-2 left-2">
               <Badge className="bg-white text-red-600 border border-red-200">{tour.category || "Turismo"}</Badge>
             </div>
@@ -84,7 +110,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
             </div>
           )}
           
-          {blogStyle && (
+          {blogStyle && isBlogPost(tour) && (
             <div className="mt-2">
               <p className="text-sm text-gray-600 line-clamp-3">{tour.excerpt || tour.description}</p>
               <div className="flex items-center justify-between mt-3">
