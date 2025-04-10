@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -25,6 +24,7 @@ import TrenesPanoramicos from "./pages/experiencias/TrenesPanoramicos";
 import GastronomiaLocal from "./pages/experiencias/GastronomiaLocal";
 import DeportesInvierno from "./pages/experiencias/DeportesInvierno";
 import CiudadesHistoricas from "./pages/experiencias/CiudadesHistoricas";
+import CulturaYTradiciones from "./pages/experiencias/CulturaYTradiciones";
 import Servicios from "./pages/servicios";
 import Blog from "./pages/blog";
 import BlogPost from "./pages/BlogPost";
@@ -94,6 +94,7 @@ const AppRoutes = () => {
       <Route path="/experiencias/gastronomia" element={<GastronomiaLocal />} />
       <Route path="/experiencias/invierno" element={<DeportesInvierno />} />
       <Route path="/experiencias/ciudades" element={<CiudadesHistoricas />} />
+      <Route path="/experiencias/cultura" element={<CulturaYTradiciones />} />
       
       <Route path="/servicios" element={<Servicios />} />
       <Route path="/blog" element={<Blog />} />

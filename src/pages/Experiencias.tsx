@@ -56,7 +56,7 @@ const Experiencias = () => {
     description: "Descubre las fascinantes tradiciones suizas, desde la fabricación de relojes hasta festivales folclóricos.",
     details: "Participación en celebraciones locales, demostraciones artesanales y eventos culturales auténticos.",
     image: "https://images.unsplash.com/photo-1434620881077-5a6a4d715e4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    link: "/tours/appenzell"
+    link: "/experiencias/cultura"
   }, {
     icon: <Map className="w-10 h-10" />,
     title: "Rutas de Senderismo",
