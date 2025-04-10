@@ -47,6 +47,11 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
     return blogStyle === true;
   };
 
+  // Function to determine if the object is a tour
+  const isTour = (item: Tour | BlogPost): item is Tour => {
+    return !blogStyle && 'price' in item && 'duration' in item && 'features' in item;
+  };
+
   return (
     <motion.div
       variants={variants}
@@ -78,7 +83,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
         <CardContent className="pt-4">
           <h3 className="text-xl font-bold truncate">{tour.title}</h3>
           
-          {!blogStyle && (
+          {!blogStyle && isTour(tour) && (
             <div className="mt-2 space-y-2">
               {tour.location && (
                 <div className="flex items-center text-sm text-gray-500">
@@ -127,7 +132,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
           )}
           
           <div className="mt-4 space-y-3">
-            {!blogStyle && pricing && (
+            {!blogStyle && isTour(tour) && pricing && (
               <>
                 {pricing.group && (
                   <div className="flex justify-between items-baseline">
