@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Tour, TourPlans } from "../ToursPage";
 import { supabase } from "@/integrations/supabase/client";
@@ -47,7 +46,6 @@ export const useTourData = () => {
           throw error;
         }
         
-        // Comprueba si existen los tours predeterminados
         let zurichExists = false;
         let alpesExists = false;
         let appenzellExists = false;
@@ -64,7 +62,6 @@ export const useTourData = () => {
           fetchedTours = data;
         }
         
-        // Si falta alguno de los tours predeterminados, agregar datos por defecto
         if (!zurichExists || !alpesExists || !appenzellExists || !packExists || !personalizadoExists) {
           const defaultTours = getDefaultTours();
           
@@ -77,9 +74,7 @@ export const useTourData = () => {
             return true;
           });
           
-          // Asegurarse de que todos los tours tengan un campo "images"
           fetchedTours = [...fetchedTours, ...toursToAdd].map(tour => {
-            // Si el tour no tiene images, pero tiene image_url, usamos esa como primera imagen
             if (!tour.images && tour.image_url) {
               return {
                 ...tour,
@@ -93,7 +88,6 @@ export const useTourData = () => {
         setTours(fetchedTours);
       } catch (error) {
         console.error("Error al cargar tours:", error);
-        // Datos fallback con imágenes definidas correctamente
         setTours(getDefaultTours());
       } finally {
         setLoading(false);
@@ -106,7 +100,6 @@ export const useTourData = () => {
   return { tours, loading, tourPrices };
 };
 
-// Función para obtener tours por defecto
 const getDefaultTours = (): Tour[] => {
   return [
     {
@@ -121,9 +114,9 @@ const getDefaultTours = (): Tour[] => {
         "Recorrido a pie por Zúrich", 
         "Visita a la Fábrica de Chocolate Lindt"
       ],
-      image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+      image_url: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
       images: [
-        "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+        "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
         "/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png"
       ],
       type: "grupal",

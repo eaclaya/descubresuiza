@@ -37,13 +37,13 @@ const TourZurichDetail = () => {
         <meta property="og:description" content="Tour por Zúrich, Vive una experiencia única recorriendo los principales atractivos de Zúrich, Cascadas del Rin y fábrica de chocolate Lindt con guías expertos." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/tours/zurich" />
-        <meta property="og:image" content="/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png" />
+        <meta property="og:image" content="/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png" />
         
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Tour de Zúrich | La Ciudad Más Grande de Suiza | Descubre Suiza" />
         <meta name="twitter:description" content="Tour por Zúrich, Vive una experiencia única recorriendo los principales atractivos de Zúrich, Cascadas del Rin y fábrica de chocolate Lindt con guías expertos." />
-        <meta name="twitter:image" content="/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png" />
+        <meta name="twitter:image" content="/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png" />
         
         {/* Viewport para dispositivos móviles */}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -55,7 +55,7 @@ const TourZurichDetail = () => {
         <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/tours/zurich" />
       </Helmet>
       
-      <TourDetail tourId="zurich" makeStickyBookingForm={true} />
+      <TourDetail tourId="zurich" makeStickyBookingForm={true} tourImage="/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png" />
     </>
   );
 };

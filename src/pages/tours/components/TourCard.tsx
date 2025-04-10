@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -28,10 +29,7 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
         <div className="relative">
           <AspectRatio ratio={16 / 9}>
             <ImageWithFallback 
-              src={tour.images && tour.images.length >= 3 ? tour.images[2] : 
-                   tour.images && tour.images.length >= 2 ? tour.images[1] : 
-                   tour.images && tour.images.length > 0 ? tour.images[0] : 
-                   tour.image_url || "/placeholder.svg"}
+              src={tour.image_url || (tour.images && tour.images.length > 0 ? tour.images[0] : "/placeholder.svg")}
               alt={`Tour de ${tour.title}`}
               className="object-cover w-full h-full rounded-t-md"
               fallbackSrc="/placeholder.svg"
