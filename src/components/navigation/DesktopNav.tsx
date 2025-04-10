@@ -1,8 +1,7 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { ChevronDown, Flame, HelpCircle, MessageSquareQuote, Users, Car, Info } from "lucide-react";
+import { ChevronDown, Flame, HelpCircle, MessageSquareQuote, Users, Car, Info, Camera, Map, Utensils, Mountain, Landmark, Music } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type SubmenuItem = {
@@ -39,19 +38,15 @@ const navItems: NavItem[] = [
     submenu: [
       { path: "/servicios/traslados", text: "Traslados" },
       { path: "/servicios/guias", text: "Guías Turísticos" },
-      { path: "/servicios/fotografias", text: "Sesiones Fotográficas" },
-      { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
+      { path: "/servicios/fotografias", text: "Sesiones Fotográficas", icon: Camera },
+      { path: "/servicios/consultoria", text: "Consultoría de Viaje" },
+      { path: "/experiencias", text: "Experiencias", icon: Mountain },
+      { path: "/experiencias/lagos", text: "Lagos Cristalinos", icon: Map },
+      { path: "/experiencias/trenes", text: "Trenes Panorámicos", icon: Landmark },
+      { path: "/experiencias/paisajes", text: "Paisajes Alpinos", icon: Mountain },
+      { path: "/experiencias/gastronomia", text: "Gastronomía Local", icon: Utensils },
+      { path: "/experiencias/cultura", text: "Cultura y Tradiciones", icon: Music }
     ] 
-  },
-  { 
-    path: "/experiencias", 
-    text: "Experiencias",
-    submenu: [
-      { path: "/experiencias/lagos", text: "Lagos Cristalinos" },
-      { path: "/experiencias/trenes", text: "Trenes Panorámicos" },
-      { path: "/experiencias/paisajes", text: "Paisajes Alpinos" },
-      { path: "/experiencias/gastronomia", text: "Gastronomía Local" }
-    ]
   },
   { 
     path: "/sobre-nosotros", 
