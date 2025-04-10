@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { ChevronDown, Flame } from "lucide-react";
+import { ChevronDown, Flame, HelpCircle, MessageSquareQuote } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type SubmenuItem = {
@@ -15,6 +15,7 @@ type NavItem = {
   text: string;
   highlight?: boolean;
   submenu?: SubmenuItem[];
+  icon?: React.ComponentType;
 };
 
 const navItems: NavItem[] = [
@@ -60,6 +61,16 @@ const navItems: NavItem[] = [
     ]
   },
   { path: "/blog", text: "Blog" },
+  { 
+    path: "/faq", 
+    text: "Preguntas Frecuentes", 
+    icon: HelpCircle 
+  },
+  { 
+    path: "/testimonios", 
+    text: "Testimonios", 
+    icon: MessageSquareQuote 
+  },
   { path: "/", text: "Inicio" }
 ];
 
@@ -84,7 +95,6 @@ export function DesktopNav({
     setActiveSubmenu(null);
   };
 
-  // Determinar el color del texto según la condición
   const textColorClass = isHomePage && !isScrolled ? "text-black" : navTextColor;
 
   return (
@@ -106,6 +116,7 @@ export function DesktopNav({
               textColorClass
             )}
           >
+            {item.icon && <item.icon className="mr-2 h-4 w-4" />}
             {item.text}
             {item.highlight && (
               <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600 mr-1">
@@ -118,7 +129,7 @@ export function DesktopNav({
                 className={cn(
                   "ml-1 h-4 w-4 transition-transform duration-200",
                   activeSubmenu === item.path && "rotate-180",
-                  textColorClass // Aplicar el mismo color de texto al ícono
+                  textColorClass
                 )} 
               />
             )}
@@ -134,10 +145,8 @@ export function DesktopNav({
                   transition={{ duration: 0.2 }}
                   className="absolute left-0 mt-2 w-60 bg-white rounded-md shadow-lg z-50 py-1"
                 >
-                  {/* Triángulo indicador */}
                   <div className="absolute top-0 left-4 transform -translate-y-2 rotate-45 bg-white w-3 h-3 z-0"></div>
                   
-                  {/* Contenido del submenú */}
                   <div className="relative z-10 rounded-md overflow-hidden">
                     <div className="bg-gradient-to-r from-red-500 to-red-600 py-2 px-4">
                       <h3 className="text-white text-sm font-medium">{item.text}</h3>

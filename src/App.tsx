@@ -35,8 +35,8 @@ import Dashboard from "./pages/Dashboard";
 import AdminBlog from "./pages/admin/AdminBlog";
 import AdminGaleria from "./pages/admin/AdminGaleria";
 import AdminConfiguracion from "./pages/admin/AdminConfiguracion";
-import ScrollToTop from "./components/ScrollToTop";
-import SwissProgressBar from "./components/SwissProgressBar";
+import ScrollToTop from "@/components/ScrollToTop";
+import SwissProgressBar from "@/components/SwissProgressBar";
 import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
 import TerminosCondiciones from "./pages/TerminosCondiciones";
 import PoliticaCookies from "./pages/PoliticaCookies";
@@ -160,6 +160,10 @@ const AppRoutes = () => {
       <Route path="/servicios/fotografias" element={<FotografiasPage />} />
       <Route path="/servicios/consultoria" element={<ConsultoriaPage />} />
       <Route path="/servicios/guias" element={<GuiasPage />} />
+      
+      {/* New routes for FAQ and Testimonios */}
+      <Route path="/faq" element={<FAQ />} />
+      <Route path="/testimonios" element={<Testimonios />} />
       
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />

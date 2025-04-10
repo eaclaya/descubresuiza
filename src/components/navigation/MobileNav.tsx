@@ -1,9 +1,8 @@
-
 import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { User, ShoppingCart, ChevronDown, Globe, Flame } from 'lucide-react';
+import { User, ShoppingCart, ChevronDown, Globe, Flame, HelpCircle, MessageSquareQuote } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface MobileNavProps {
@@ -33,12 +32,10 @@ const MobileNav = ({
 }: MobileNavProps) => {
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
   
-  // Toggle submenú
   const toggleSubmenu = (path: string) => {
     setOpenSubmenu(openSubmenu === path ? null : path);
   };
 
-  // Definir los elementos del menú con sus submenús - nuevo orden
   const navLinks = [
     { 
       path: "/tours", 
@@ -83,6 +80,16 @@ const MobileNav = ({
       ]
     },
     { path: "/blog", text: "Blog" },
+    { 
+      path: "/faq", 
+      text: "Preguntas Frecuentes", 
+      icon: HelpCircle 
+    },
+    { 
+      path: "/testimonios", 
+      text: "Testimonios", 
+      icon: MessageSquareQuote 
+    },
     { path: "/", text: "Inicio" }
   ];
 
@@ -127,6 +134,7 @@ const MobileNav = ({
                       aria-expanded={openSubmenu === link.path}
                     >
                       <div className="flex items-center">
+                        {link.icon && <link.icon className="mr-3 h-5 w-5 text-black" />}
                         <span className="text-base font-medium text-black">{link.text}</span>
                         {link.highlight && (
                           <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
@@ -135,16 +143,18 @@ const MobileNav = ({
                           </span>
                         )}
                       </div>
-                      <ChevronDown 
-                        className={cn(
-                          "h-5 w-5 transition-transform duration-200 text-black",
-                          openSubmenu === link.path ? "rotate-180" : ""
-                        )}
-                      />
+                      {link.submenu && (
+                        <ChevronDown 
+                          className={cn(
+                            "h-5 w-5 transition-transform duration-200 text-black",
+                            openSubmenu === link.path ? "rotate-180" : ""
+                          )}
+                        />
+                      )}
                     </button>
                     
                     <AnimatePresence>
-                      {openSubmenu === link.path && (
+                      {openSubmenu === link.path && link.submenu && (
                         <motion.div 
                           className="ml-4 space-y-1 mt-1 mb-2"
                           initial={{ height: 0, opacity: 0 }}
@@ -172,6 +182,7 @@ const MobileNav = ({
                     className="flex items-center py-3 px-4 text-base font-medium text-black hover:bg-gray-50 hover:text-red-600 rounded-lg transition-colors duration-150"
                     onClick={onClose}
                   >
+                    {link.icon && <link.icon className="mr-3 h-5 w-5 text-black" />}
                     {link.text}
                   </Link>
                 )}
@@ -180,7 +191,6 @@ const MobileNav = ({
           </nav>
           
           <div className="mt-6 pt-6 border-t border-gray-200">
-            {/* Selector de idioma para móvil */}
             <div className="mb-6">
               <div className="flex items-center mb-4">
                 <Globe className="h-5 w-5 text-black mr-3" />
@@ -204,7 +214,6 @@ const MobileNav = ({
               </div>
             </div>
             
-            {/* Botones de usuario y carrito para móvil */}
             <div className="space-y-4">
               <Link 
                 to="/carrito" 
