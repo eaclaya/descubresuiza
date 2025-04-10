@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Filter, Search } from "lucide-react";
-import ToursList from "./components/ToursList";
+import { ToursList } from "./components/ToursList";
 import TourFilters, { FilterState } from "./components/TourFilters";
 import { TourSearch } from "./components/TourSearch";
 import { Button } from "@/components/ui/button";

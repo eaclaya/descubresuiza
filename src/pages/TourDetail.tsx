@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -8,12 +9,19 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MapPin, Clock, Users, Star, CheckCircle2 } from "lucide-react";
-import { AddToCartButton } from "@/components/tours/AddToCartButton";
+import AddToCartButton from "@/components/tours/AddToCartButton";
 import TourItinerary, { TourStop } from "@/components/tours/TourItinerary";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+
+// Define props interface for the component
+export interface TourDetailProps {
+  tourId?: string;
+  makeStickyBookingForm?: boolean;
+  tourImage?: string;
+}
 
 interface Tour {
   id: string;
@@ -46,8 +54,9 @@ interface TourPlan {
   discountPrice: number;
 }
 
-const TourDetail = () => {
-  const { tourId } = useParams<{ tourId: string }>();
+const TourDetail: React.FC<TourDetailProps> = ({ tourId, makeStickyBookingForm, tourImage }) => {
+  const { tourId: urlTourId } = useParams<{ tourId: string }>();
+  const activeTourId = tourId || urlTourId;
   const [tour, setTour] = useState<Tour | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedPlan, setSelectedPlan] = useState<TourPlan | null>(null);

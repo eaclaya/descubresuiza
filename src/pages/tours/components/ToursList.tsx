@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { TourCard } from "./TourCard";
 import { Tour } from "../ToursPage";
 
-interface ToursListProps {
+export interface ToursListProps {
   loading: boolean;
   tours: Tour[];
   totalTours: number;
@@ -70,3 +70,5 @@ export const ToursList = ({
     </>
   );
 };
+
+export default ToursList;

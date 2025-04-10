@@ -12,7 +12,7 @@ interface TourPlan {
   discountPrice: number;
 }
 
-interface AddToCartButtonProps {
+export interface AddToCartButtonProps {
   tourId: string;
   tourTitle?: string;
   tourName?: string;

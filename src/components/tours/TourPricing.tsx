@@ -21,8 +21,8 @@ export interface TourPricingProps {
   };
   tourId?: string;
   tourTitle?: string;
-  basePrice?: number;
-  currency?: string;
+  basePrice?: number; // Added basePrice prop
+  currency?: string; // Added currency prop
 }
 
 const TourPricing: React.FC<TourPricingProps> = ({ 
