@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -106,6 +107,10 @@ const AppRoutes = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/carrito" element={<Carrito />} />
       <Route path="/flota" element={<Flota />} />
+      
+      {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
+      <Route path="/faq" element={<FAQ />} />
+      <Route path="/testimonios" element={<Testimonios />} />
       
       {/* Rutas específicas de tours */}
       <Route path="/tours/zurich" element={<TourZurichDetail />} /> 

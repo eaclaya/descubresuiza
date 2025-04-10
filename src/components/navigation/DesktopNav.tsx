@@ -2,12 +2,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { ChevronDown, Flame, HelpCircle, MessageSquareQuote } from "lucide-react";
+import { ChevronDown, Flame, HelpCircle, MessageSquareQuote, Users, Car, Info } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type SubmenuItem = {
   path: string;
   text: string;
+  icon?: React.ComponentType<{ className?: string }>;
 };
 
 type NavItem = {
@@ -55,13 +56,14 @@ const navItems: NavItem[] = [
   { 
     path: "/sobre-nosotros", 
     text: "Sobre Nosotros",
+    icon: Info,
     submenu: [
-      { path: "/nuestro-equipo", text: "Conoce a nuestro equipo" },
-      { path: "/testimonios", text: "Testimonios" },
-      { path: "/faq", text: "FAQ" }
+      { path: "/nuestro-equipo", text: "Conoce a nuestro equipo", icon: Users },
+      { path: "/testimonios", text: "Testimonios", icon: MessageSquareQuote },
+      { path: "/faq", text: "FAQ", icon: HelpCircle },
+      { path: "/flota", text: "Nuestra Flota", icon: Car }
     ]
   },
-  { path: "/flota", text: "Flota" },
   { path: "/blog", text: "Blog" },
   { path: "/contacto", text: "Contacto" }
 ];
@@ -91,7 +93,7 @@ export function DesktopNav({
 
   return (
     <nav
-      className={cn("hidden lg:flex items-center justify-center flex-wrap space-x-6 lg:space-x-8", className)}
+      className={cn("hidden lg:flex items-center justify-center flex-wrap space-x-8 lg:space-x-10", className)}
       {...props}
     >
       {navItems.map((item) => (
@@ -135,7 +137,7 @@ export function DesktopNav({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute left-0 mt-2 w-60 bg-white rounded-md shadow-lg z-50 py-1"
+                  className="absolute left-0 mt-2 w-64 bg-white rounded-md shadow-lg z-50 py-1"
                 >
                   <div className="absolute top-0 left-4 transform -translate-y-2 rotate-45 bg-white w-3 h-3 z-0"></div>
                   
@@ -148,8 +150,9 @@ export function DesktopNav({
                         <Link
                           key={subItem.path}
                           to={subItem.path}
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 transition-colors"
+                          className="flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 transition-colors"
                         >
+                          {subItem.icon && <subItem.icon className="mr-2 h-4 w-4 text-gray-500" />}
                           {subItem.text}
                         </Link>
                       ))}

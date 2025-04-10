@@ -167,8 +167,8 @@ const Header = () => {
               </Link>
             </div>
             
-            {/* Desktop Navigation - center aligned */}
-            <div className="flex-grow flex justify-center mx-4">
+            {/* Desktop Navigation - center aligned with more space */}
+            <div className="flex-grow flex justify-center mx-6 lg:mx-8">
               <DesktopNav 
                 isScrolled={scrolled} 
                 isHomePage={isHomePage} 
@@ -177,7 +177,7 @@ const Header = () => {
             </div>
             
             {/* Right side actions */}
-            <div className="hidden md:flex items-center space-x-4">
+            <div className="hidden md:flex items-center space-x-4 lg:space-x-5">
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
@@ -215,11 +215,11 @@ const Header = () => {
               </Button>
             </div>
             
-            {/* Mobile navigation toggle */}
-            <div className="md:hidden flex items-center">
+            {/* Mobile navigation toggle with more space */}
+            <div className="md:hidden flex items-center space-x-4">
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("mr-4 p-2 rounded-full transition-colors hover:bg-gray-100/20", 
+                className={cn("p-2 rounded-full transition-colors hover:bg-gray-100/20", 
                   iconColorClass, "hover:text-red-600")} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
