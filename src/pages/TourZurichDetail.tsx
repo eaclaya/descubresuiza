@@ -1,3 +1,4 @@
+
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import TourDetail from "./TourDetail";
@@ -6,6 +7,9 @@ const TourZurichDetail = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+  
+  // Usamos una imagen específica para este tour
+  const tourImage = "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png";
   
   return (
     <>
@@ -26,13 +30,13 @@ const TourZurichDetail = () => {
         <meta property="og:description" content="Tour privado de Zúrich con guía local. Visita las Cascadas del Rin y la fábrica de chocolate Lindt. Experiencia auténtica con guías expertos." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/tours/zurich" />
-        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
+        <meta property="og:image" content={tourImage} />
         
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Tour de Zúrich | Visita Guiada en Español | Descubre Suiza" />
         <meta name="twitter:description" content="Tour privado de Zúrich con guía local. Visita las Cascadas del Rin y la fábrica de chocolate Lindt. Experiencia auténtica con guías expertos." />
-        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
+        <meta name="twitter:image" content={tourImage} />
         
         {/* Viewport para dispositivos móviles */}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -47,7 +51,7 @@ const TourZurichDetail = () => {
       <TourDetail 
         tourId="zurich" 
         makeStickyBookingForm={true} 
-        tourImage="/lovable-uploads/ed41a584-8320-48ad-a714-1af1ce53d80a.png"
+        tourImage={tourImage}
       />
     </>
   );

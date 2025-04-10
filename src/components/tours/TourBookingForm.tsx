@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import ImageWithFallback from "@/components/ImageWithFallback";
 
 export interface TourBookingFormProps {
   tourId: string;
@@ -77,7 +78,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({
         id: `${tourId}-${planId}-${Date.now()}`,
         tourId,
         tourTitle,
-        tourImage, // Include the tour image
+        tourImage, // Usar la imagen definida en props
         planId: planId,
         planName: planName,
         price: price,

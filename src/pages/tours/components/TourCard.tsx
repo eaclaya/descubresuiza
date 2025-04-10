@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { MapPin, Clock, Users, Star, ChevronRight } from "lucide-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Tour, TourPlans } from "../ToursPage";
+import ImageWithFallback from "@/components/ImageWithFallback";
+import PrivateTourBadge from "@/components/tours/PrivateTourBadge";
 
 interface TourCardProps {
   tour: Tour;
@@ -28,15 +30,19 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
     // Lógica para añadir a favoritos
   };
 
+  // Usamos el mainImage si existe, sino usamos image_url
+  const tourImage = tour.mainImage || tour.image_url;
+
   return (
     <motion.div variants={variants}>
       <Card className="overflow-hidden h-full flex flex-col transition-all duration-300 hover:shadow-lg group">
         <Link to={`/tour/${tour.id}`} className="relative">
           <AspectRatio ratio={3/2} className="relative overflow-hidden">
-            <img 
-              src={tour.image_url} 
+            <ImageWithFallback 
+              src={tourImage} 
               alt={tour.title} 
               className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+              fallbackSrc="/placeholder.svg"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           </AspectRatio>
@@ -44,12 +50,7 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
           <div className="absolute top-0 left-0 w-full p-3 flex justify-between items-start">
             <div className="flex gap-2">
               {tour.type && (
-                <Badge className={`
-                  ${tour.type === 'grupal' ? 'bg-blue-600' : 'bg-purple-600'} 
-                  text-white hover:${tour.type === 'grupal' ? 'bg-blue-700' : 'bg-purple-700'}
-                `}>
-                  Tour {tour.type === 'privado' ? 'privado' : 'grupal'}
-                </Badge>
+                <PrivateTourBadge type={tour.type} />
               )}
               
               {isDiscounted && (

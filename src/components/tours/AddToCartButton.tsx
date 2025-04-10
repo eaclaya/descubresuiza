@@ -5,6 +5,7 @@ import { ShoppingCart } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from 'react-router-dom';
+import ImageWithFallback from "@/components/ImageWithFallback";
 
 // Define TourPlan type locally since it's not exported from TourPricing
 interface TourPlan {
@@ -32,12 +33,12 @@ const AddToCartButton = ({ tourId, tourTitle, tourImage, plan }: AddToCartButton
       // Obtener el carrito actual o crear uno nuevo
       const currentCart = JSON.parse(localStorage.getItem('cart') || '[]');
       
-      // Crear el item para el carrito
+      // Crear el item para el carrito con la imagen correcta
       const cartItem = {
         id: `${tourId}-${plan.id}-${Date.now()}`,
         tourId,
         tourTitle,
-        tourImage, // Add image to cart item
+        tourImage, // Aseguramos que se use la imagen correcta
         planId: plan.id,
         planName: plan.name,
         price: plan.discountPrice,
