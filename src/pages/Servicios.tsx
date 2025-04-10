@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -10,15 +9,15 @@ import {
   CheckCircle2,
   ArrowRight
 } from "lucide-react";
-import { ServicesHeader } from "@/components/servicios/ServicesHeader";
-import { ServicesCardGrid } from "@/components/servicios/ServicesCardGrid";
-import { ServicesFeatures } from "@/components/servicios/ServicesFeatures";
-import { ServicesCTA } from "@/components/servicios/ServicesCTA";
+import ServicesHeader from "@/components/servicios/ServicesHeader";
+import ServicesCardGrid from "@/components/servicios/ServicesCardGrid";
+import ServicesFeatures from "@/components/servicios/ServicesFeatures";
+import ServicesCTA from "@/components/servicios/ServicesCTA";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
-import { FeedbackForm } from "@/components/FeedbackForm";
+import FeedbackForm from "@/components/FeedbackForm";
 
 const Servicios = () => {
   const services = [

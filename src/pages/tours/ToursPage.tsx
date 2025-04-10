@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -18,16 +19,47 @@ import {
 } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 
-interface Tour {
+// Define and export the Tour and TourPlans interfaces
+export interface Tour {
   id: string;
+  title: string;
   name: string;
   description: string;
   image_url: string;
   price: number;
+  regularPrice?: number;
   duration: string;
   difficulty: "easy" | "moderate" | "challenging";
   category: string;
   city: string;
+  location?: string;
+  features?: string[];
+  max_people?: number;
+  rating?: number;
+  reviewsCount?: number;
+  type?: string;
+  // Add additional fields from the database
+  available_dates?: string[];
+  created_at?: string;
+  detailed_description?: string;
+  updated_at?: string;
+}
+
+export interface TourPlans {
+  [tourId: string]: {
+    group: { regular: number; discount: number };
+    private?: { regular: number; discount: number };
+    photoSession?: { regular: number; discount: number };
+  };
+}
+
+// Define TourFiltersProps to match usage
+export interface TourFiltersProps {
+  filters: FilterState;
+  setFilters: React.Dispatch<React.SetStateAction<FilterState>>;
+  tourCategories: { value: string; label: string; }[];
+  tourCities: { value: string; label: string; }[];
+  tourDifficulties: { value: string; label: string; }[];
 }
 
 interface FilterState {
@@ -73,9 +105,37 @@ const ToursPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
   const [filters, setFilters] = useState(initialFilterState);
+  const [loading, setLoading] = useState(true);
+  const [totalTours, setTotalTours] = useState(0);
+
+  // Animation variants
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const item = {
+    hidden: { y: 20, opacity: 0 },
+    show: { y: 0, opacity: 1 }
+  };
+
+  // Sample tour prices for the ToursList component
+  const tourPrices: TourPlans = {};
+
+  // Function to reset filters
+  const resetFilters = () => {
+    setFilters(initialFilterState);
+    setSearchTerm("");
+  };
 
   useEffect(() => {
     const fetchTours = async () => {
+      setLoading(true);
       try {
         const { data, error } = await supabase
           .from("tours")
@@ -86,11 +146,38 @@ const ToursPage = () => {
         }
 
         if (data) {
-          setTours(data);
-          setFilteredTours(data);
+          // Map the database data to our Tour interface
+          const mappedTours: Tour[] = data.map(tour => ({
+            id: tour.id,
+            title: tour.title || "",
+            name: tour.title || "", // Using title as name if not provided
+            description: tour.description || "",
+            image_url: tour.image_url || "",
+            price: tour.price || 0,
+            duration: tour.duration || "",
+            difficulty: (tour.difficulty as "easy" | "moderate" | "challenging") || "moderate",
+            category: tour.type || "cultural", // Using type as category if not provided
+            city: "zurich", // Default city
+            location: "Suiza", // Default location
+            features: tour.features || [],
+            max_people: tour.max_people,
+            rating: tour.rating,
+            reviewsCount: tour.reviews_count,
+            type: tour.type,
+            available_dates: tour.available_dates,
+            created_at: tour.created_at,
+            detailed_description: tour.detailed_description,
+            updated_at: tour.updated_at
+          }));
+
+          setTours(mappedTours);
+          setFilteredTours(mappedTours);
+          setTotalTours(mappedTours.length);
         }
       } catch (error) {
         console.error("Failed to fetch tours:", error);
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -102,7 +189,7 @@ const ToursPage = () => {
 
     if (searchTerm) {
       results = results.filter((tour) =>
-        tour.name.toLowerCase().includes(searchTerm.toLowerCase())
+        tour.title.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
@@ -166,7 +253,15 @@ const ToursPage = () => {
         )}
 
         {filteredTours.length > 0 ? (
-          <ToursList tours={filteredTours} />
+          <ToursList 
+            tours={filteredTours}
+            loading={loading}
+            totalTours={totalTours}
+            container={container}
+            item={item}
+            tourPrices={tourPrices}
+            resetFilters={resetFilters}
+          />
         ) : (
           <div className="text-center">
             <p className="text-lg text-gray-600">

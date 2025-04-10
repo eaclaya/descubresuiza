@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { TourCard } from "./TourCard";
-import { Tour, TourPlans } from "../ToursPage";
+import { Tour } from "../ToursPage";
 
 interface ToursListProps {
   loading: boolean;
@@ -10,7 +10,7 @@ interface ToursListProps {
   totalTours: number;
   container: any;
   item: any;
-  tourPrices: TourPlans;
+  tourPrices: any;
   resetFilters: () => void;
   showTotal?: boolean;
 }

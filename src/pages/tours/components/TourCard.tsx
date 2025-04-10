@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { MapPin, Clock, Users, Star, ChevronDown } from "lucide-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { Tour, TourPlans } from "../ToursPage";
+import { Tour } from "../ToursPage";
 
 interface TourCardProps {
   tour: Tour;

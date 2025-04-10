@@ -5,12 +5,12 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AddToCartButton } from "@/components/tours/AddToCartButton";
-import { TourPricing } from "@/components/tours/TourPricing";
-import { TourItinerary } from "@/components/tours/TourItinerary";
-import { TourImages } from "@/components/tours/TourImages";
-import { TourBookingForm } from "@/components/tours/TourBookingForm";
-import { TourMap } from "@/components/tours/TourMap";
+import AddToCartButton from "@/components/tours/AddToCartButton";
+import TourPricing from "@/components/tours/TourPricing";
+import TourItinerary from "@/components/tours/TourItinerary";
+import TourImages from "@/components/tours/TourImages";
+import TourBookingForm from "@/components/tours/TourBookingForm";
+import TourMap from "@/components/tours/TourMap";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/use-toast";
 import { 
