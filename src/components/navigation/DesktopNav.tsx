@@ -1,7 +1,8 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { ChevronDown, Flame } from "lucide-react";
+import { ChevronDown, Flame, Wand2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type SubmenuItem = {
@@ -13,6 +14,7 @@ type NavItem = {
   path: string;
   text: string;
   highlight?: boolean;
+  icon?: React.ReactNode;
   submenu?: SubmenuItem[];
 };
 
@@ -110,6 +112,9 @@ export function DesktopNav({
                 <Flame className="h-3 w-3 mr-0.5" />
                 Lo más deseado
               </span>
+            )}
+            {item.path === "/tours/personalizado" && (
+              <Wand2 className="h-3.5 w-3.5 ml-1" />
             )}
             {item.submenu && (
               <ChevronDown 

@@ -2,7 +2,7 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Check, Mountain, Globe, MapPin, Camera, Car, HeartHandshake } from "lucide-react";
+import { Check, Mountain, Globe, MapPin, Camera, Car, HeartHandshake, Wand2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 interface ServiceFeature {
@@ -15,6 +15,7 @@ interface ServiceCardProps {
   description: string;
   features: string[];
   highlight?: boolean;
+  link?: string;
 }
 
 const ServiceFeatureItem: React.FC<ServiceFeature> = ({ feature }) => {
@@ -26,7 +27,7 @@ const ServiceFeatureItem: React.FC<ServiceFeature> = ({ feature }) => {
   );
 };
 
-const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, features, highlight }) => {
+const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, features, highlight, link }) => {
   return (
     <div className={`bg-white rounded-xl shadow-sm hover:shadow-md transition-all p-6 border ${highlight ? "border-red-600" : "border-gray-100"} feature-card relative`}>
       {highlight && (
@@ -47,7 +48,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, fea
         ))}
       </ul>
       <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
-        <Link to={`/contacto`} className="w-full">Solicitar información</Link>
+        <Link to={link || "/contacto"} className="w-full">Solicitar información</Link>
       </Button>
     </div>
   );
@@ -65,7 +66,8 @@ const ServicesCardGrid: React.FC = () => {
         "Recorridos panorámicos",
         "Actividades de montaña"
       ],
-      highlight: true
+      highlight: true,
+      link: "/tours/alpes"
     },
     {
       icon: <Globe className="h-10 w-10" />,
@@ -76,7 +78,8 @@ const ServicesCardGrid: React.FC = () => {
         "Visita a fábricas de chocolate",
         "Cervezas artesanales",
         "Inmersión cultural suiza"
-      ]
+      ],
+      link: "/tours/appenzell"
     },
     {
       icon: <Camera className="h-10 w-10" />,
@@ -87,7 +90,8 @@ const ServicesCardGrid: React.FC = () => {
         "Localizaciones icónicas",
         "Edición profesional incluida",
         "Entrega digital de alta calidad"
-      ]
+      ],
+      link: "/servicios/fotografias"
     },
     {
       icon: <Car className="h-10 w-10" />,
@@ -98,10 +102,11 @@ const ServicesCardGrid: React.FC = () => {
         "Traslado al aeropuerto",
         "Traslado entre ciudades",
         "Servicio puntual y confortable"
-      ]
+      ],
+      link: "/servicios/traslados"
     },
     {
-      icon: <HeartHandshake className="h-10 w-10" />,
+      icon: <Wand2 className="h-10 w-10" />,
       title: "Tours Personalizados",
       description: "Diseñamos experiencias a medida según tus preferencias y necesidades específicas para crear un viaje verdaderamente único en Suiza.",
       features: [
@@ -109,7 +114,8 @@ const ServicesCardGrid: React.FC = () => {
         "Atención multilingüe",
         "Flexibilidad en duración y destinos",
         "Experiencias exclusivas"
-      ]
+      ],
+      link: "/tours/personalizado"
     },
     {
       icon: <Mountain className="h-10 w-10" />,
@@ -120,7 +126,8 @@ const ServicesCardGrid: React.FC = () => {
         "Deportes de invierno",
         "Vistas panorámicas",
         "Guías expertos en montaña"
-      ]
+      ],
+      link: "/experiencias/paisajes"
     }
   ];
 
@@ -134,6 +141,7 @@ const ServicesCardGrid: React.FC = () => {
           description={service.description}
           features={service.features}
           highlight={service.highlight}
+          link={service.link}
         />
       ))}
     </div>

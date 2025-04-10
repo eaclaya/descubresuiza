@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Flame, HelpCircle, Compass, Coffee } from "lucide-react";
+import { Flame, HelpCircle, Compass, Wand2 } from "lucide-react";
 
 export function MainNav({
   className,
@@ -53,10 +53,11 @@ export function MainNav({
       </Link>
       <Link
         to="/tours/personalizado"
-        className="text-sm font-medium transition-colors hover:text-red-600"
+        className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
         title="Crea tu tour a medida"
       >
         Tour Personalizado
+        <Wand2 className="h-3.5 w-3.5 ml-1" />
       </Link>
       <Link
         to="/experiencias"

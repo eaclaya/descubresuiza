@@ -1,5 +1,6 @@
+
 import { Button } from "@/components/ui/button";
-import { Check, Calendar, Clock, MapPin, Users, Mail, Wand } from "lucide-react";
+import { Check, Calendar, Clock, MapPin, Users, Mail, Wand2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const PricingSection = () => {
@@ -21,7 +22,7 @@ const PricingSection = () => {
     features: ["Visita al Valle de Lauterbrunnen", "Paseo por Grindelwald", "Vistas panorámicas de montañas", "Lago Lungern", "Cataratas Giessbach", "Guía privado en español", "Transporte incluido"],
     groupSize: "Privado (1-6 personas)",
     isPopular: false,
-    image: "/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png",
+    image: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
     link: "/tours/alpes"
   }, {
     name: "Tour de Appenzell",
@@ -31,7 +32,7 @@ const PricingSection = () => {
     features: ["Recorrido por el pueblo tradicional", "Visita a fábrica de cerveza", "Degustación de quesos locales", "Chocolarium", "Guía privado en español", "Transporte incluido"],
     groupSize: "Privado (1-6 personas)",
     isPopular: false,
-    image: "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png",
+    image: "/lovable-uploads/DSC01240.jpg",
     link: "/tours/appenzell"
   }, {
     name: "Pack Promocional 3 Tours",
@@ -124,8 +125,9 @@ const PricingSection = () => {
         </div>
         
         <div className="mt-12 text-center">
-          <Button asChild className="bg-red-600 hover:bg-red-700 text-white">
+          <Button asChild className="bg-red-600 hover:bg-red-700 text-white flex items-center gap-2">
             <Link to="/tours/personalizado">
+              <Wand2 className="h-4 w-4" />
               Crear tour personalizado
             </Link>
           </Button>
