@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -292,8 +293,14 @@ const getTourData = (tourId: string): TourData => {
       reviewsCount: 16,
       languages: ["Español", "Inglés", "Alemán"],
       activities: ["Aventura", "Gastronomía", "Cultura local"],
-      mainImage: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?q=80&w=1170",
-      images: ["https://images.unsplash.com/photo-1458668383970-8ddd3927deed?q=80&w=1170", "https://images.unsplash.com/photo-1543051932-6ef9fecfbc1a?q=80&w=1170&auto=format&fit=crop", "https://images.unsplash.com/photo-1577217534079-41d6bb68ac50?q=80&w=1025&auto=format&fit=crop", "https://images.unsplash.com/photo-1578853734077-ba26a2644550?q=80&w=1170&auto=format&fit=crop"],
+      mainImage: "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png",
+      images: [
+        "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png",
+        "/lovable-uploads/e26957ee-4a8f-4c4b-9922-58f0406399f0.png",
+        "/lovable-uploads/206648a2-3c73-4407-a679-47d7eb763a51.png",
+        "/lovable-uploads/48825854-afed-4b9b-84c2-349da716daac.png",
+        "/lovable-uploads/fe8995d3-1cfc-4c5d-9fc6-9c37c004a1dd.png"
+      ],
       features: ["Tobogán alpino Kronberg Schlitteln", "Pueblo de Appenzell", "Cervecería Brauerei Locher", "Museo del Chocolate Chocolarium", "Gastronomía local"],
       lat: 47.3333,
       lng: 9.4000,
@@ -329,7 +336,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Tobogán Alpino Kronberg Schlitteln",
         duration: "2 horas",
         description: "Comienza el día con una emocionante actividad en Kronberg Schlitteln en Jakobsbad. Este tobogán alpino ofrece diversión y adrenalina con vistas panorámicas impresionantes. Una experiencia única para todas las edades que te hará sentir la emoción de deslizarte por los Alpes suizos.",
-        imageUrl: "https://images.unsplash.com/photo-1548124542-8b6381d17c94?q=80&w=1170&auto=format&fit=crop",
+        imageUrl: "/lovable-uploads/206648a2-3c73-4407-a679-47d7eb763a51.png",
         rating: 4.8,
         reviewCount: 67,
         includesEntry: true
@@ -338,7 +345,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Pueblo de Appenzell",
         duration: "2.5 horas",
         description: "Explora las pintorescas calles del tradicional pueblo de Appenzell, famoso por sus casas coloridas y fachadas pintadas. Descubrirás tiendas de artesanía local, la plaza central con su ayuntamiento histórico y tendrás tiempo para disfrutar del ambiente auténtico de este rincón suizo.",
-        imageUrl: "https://images.unsplash.com/photo-1584813506063-44ef447301a8?q=80&w=1170&auto=format&fit=crop",
+        imageUrl: "/lovable-uploads/e26957ee-4a8f-4c4b-9922-58f0406399f0.png",
         rating: 4.7,
         reviewCount: 93,
         includesEntry: false
@@ -347,7 +354,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Cervecería Brauerei Locher",
         duration: "1.5 horas",
         description: "Visita a la tradicional cervecería Brauerei Locher, donde se produce la famosa cerveza Appenzeller. Conocerás el proceso de elaboración artesanal que mantiene más de 130 años de tradición y podrás degustar algunas de sus variedades más emblemáticas.",
-        imageUrl: "https://images.unsplash.com/photo-1585959304940-e912098302d9?q=80&w=1022&auto=format&fit=crop",
+        imageUrl: "/lovable-uploads/fe8995d3-1cfc-4c5d-9fc6-9c37c004a1dd.png",
         rating: 4.6,
         reviewCount: 71,
         includesEntry: true
@@ -356,7 +363,7 @@ const getTourData = (tourId: string): TourData => {
         title: "Museo del Chocolate Chocolarium",
         duration: "2 horas",
         description: "Finaliza el día con una dulce visita al Chocolarium, un fascinante museo interactivo donde descubrirás todos los secretos del chocolate suizo. Podrás participar en talleres, conocer el proceso de elaboración y, por supuesto, disfrutar de deliciosas degustaciones.",
-        imageUrl: "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?q=80&w=1169&auto=format&fit=crop",
+        imageUrl: "/lovable-uploads/48825854-afed-4b9b-84c2-349da716daac.png",
         rating: 4.9,
         reviewCount: 108,
         includesEntry: true

@@ -29,13 +29,13 @@ const TourAppenzellDetail = () => {
         <meta property="og:description" content="Tour privado por Appenzell. Descubre la auténtica Suiza rural visitando Kronberg Schlitteln, la cervecería Brauerei Locher y el Chocolarium. Experiencia completa." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/tours/appenzell" />
-        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png" />
+        <meta property="og:image" content="/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png" />
         
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Tour de Appenzell | Suiza Tradicional | Descubre Suiza" />
         <meta name="twitter:description" content="Tour privado por Appenzell. Descubre la auténtica Suiza rural visitando Kronberg Schlitteln, la cervecería Brauerei Locher y el Chocolarium." />
-        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png" />
+        <meta name="twitter:image" content="/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png" />
         
         {/* Viewport para dispositivos móviles */}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
