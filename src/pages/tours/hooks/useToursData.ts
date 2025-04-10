@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Tour, TourPlans } from "../ToursPage";
 import { supabase } from "@/integrations/supabase/client";
@@ -47,7 +46,6 @@ export const useTourData = () => {
           throw error;
         }
         
-        // Comprueba si existen los tours predeterminados
         let zurichExists = false;
         let alpesExists = false;
         let appenzellExists = false;
@@ -64,7 +62,6 @@ export const useTourData = () => {
           fetchedTours = data;
         }
         
-        // Si falta alguno de los tours predeterminados, agregar datos por defecto
         if (!zurichExists || !alpesExists || !appenzellExists || !packExists || !personalizadoExists) {
           const defaultTours = getDefaultTours();
           
@@ -77,24 +74,28 @@ export const useTourData = () => {
             return true;
           });
           
-          // Asegurarse de que todos los tours tengan un campo "images"
-          // y que la primera imagen sea siempre la principal
           fetchedTours = [...fetchedTours, ...toursToAdd].map(tour => {
-            // Si el tour no tiene images, pero tiene image_url, usamos esa como primera imagen
-            if (!tour.images || !Array.isArray(tour.images) || tour.images.length === 0) {
+            if (tour.images && Array.isArray(tour.images) && tour.images.length > 0) {
+              return tour;
+            }
+            
+            if (tour.image_url) {
               return {
                 ...tour,
-                images: tour.image_url ? [tour.image_url] : ['/placeholder.svg']
+                images: [tour.image_url]
               };
             }
-            return tour;
+            
+            return {
+              ...tour,
+              images: ['/placeholder.svg']
+            };
           });
         }
         
         setTours(fetchedTours);
       } catch (error) {
         console.error("Error al cargar tours:", error);
-        // Datos fallback con imágenes definidas correctamente
         setTours(getDefaultTours());
       } finally {
         setLoading(false);
@@ -107,7 +108,6 @@ export const useTourData = () => {
   return { tours, loading, tourPrices };
 };
 
-// Función para obtener tours por defecto
 const getDefaultTours = (): Tour[] => {
   return [
     {

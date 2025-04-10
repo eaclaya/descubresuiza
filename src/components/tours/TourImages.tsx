@@ -13,13 +13,22 @@ const TourImages: React.FC<TourImagesProps> = ({
   images,
   title
 }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  // Iniciar con la segunda imagen del array si existe, de lo contrario con la primera
+  const startIndex = images && images.length > 1 ? 1 : 0;
+  const [activeIndex, setActiveIndex] = useState(startIndex);
   const [isLoading, setIsLoading] = useState<boolean[]>([]);
 
   useEffect(() => {
     // Inicializar el estado de carga para cada imagen
     if (images && images.length > 0) {
       setIsLoading(new Array(images.length).fill(true));
+    }
+    
+    // Establecer la segunda imagen como la activa inicialmente si existe
+    if (images && images.length > 1) {
+      setActiveIndex(1);
+    } else {
+      setActiveIndex(0);
     }
   }, [images]);
 

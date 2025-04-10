@@ -35,9 +35,11 @@ const AddToCartButton = ({ tourId, tourTitle, plan, tourImage, tourImages }: Add
       
       // Determinar la imagen principal siguiendo una lógica consistente
       const getMainImage = () => {
-        // Prioridad a la primera imagen del array si existe
-        if (tourImages && Array.isArray(tourImages) && tourImages.length > 0) {
-          return tourImages[0]; // Siempre la primera imagen del array
+        // Prioridad a la segunda imagen del array si existe
+        if (tourImages && Array.isArray(tourImages) && tourImages.length > 1) {
+          return tourImages[1]; // Usamos la segunda imagen como principal
+        } else if (tourImages && Array.isArray(tourImages) && tourImages.length > 0) {
+          return tourImages[0]; // Si no hay segunda imagen, usamos la primera
         } else if (tourImage) {
           return tourImage;
         }
