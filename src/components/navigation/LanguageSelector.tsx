@@ -1,80 +1,50 @@
 
-import { useState } from "react";
-import { Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence } from "framer-motion";
-
-interface LanguageItem {
-  code: string;
-  name: string;
-}
+import { Globe, ChevronDown } from "lucide-react";
 
 interface LanguageSelectorProps {
-  currentLanguage: LanguageItem;
-  languages: LanguageItem[];
-  onLanguageChange: (lang: LanguageItem) => void;
-  isScrolled?: boolean;
-  isHomePage?: boolean;
+  currentLanguage: { code: string; name: string };
+  languages: Array<{ code: string; name: string }>;
+  onLanguageChange: (lang: { code: string; name: string }) => void;
+  isScrolled: boolean;
+  isHomePage: boolean;
 }
 
-const LanguageSelector = ({
-  currentLanguage,
-  languages,
+const LanguageSelector = ({ 
+  currentLanguage, 
+  languages, 
   onLanguageChange,
   isScrolled,
   isHomePage
 }: LanguageSelectorProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-  
-  const iconColorClass = isHomePage && !isScrolled ? "text-black" : "text-black";
-
   return (
-    <div className="relative">
+    <div className="relative group">
       <button 
+        type="button" 
         className={cn(
-          "flex items-center p-2 rounded-full transition-colors hover:bg-gray-100/20",
-          iconColorClass, "hover:text-red-600"
-        )}
-        onClick={() => setIsOpen(!isOpen)}
-        aria-expanded={isOpen}
-        aria-label="Seleccionar idioma"
+          "flex items-center gap-1 transition-colors",
+          isScrolled || !isHomePage
+            ? "text-black hover:text-red-600" 
+            : "text-black hover:text-red-600" // Cambiado a texto negro para mejor visibilidad
+        )} 
+        aria-expanded="false" 
+        aria-haspopup="true"
       >
-        <Globe className={cn("h-5 w-5 mr-1", iconColorClass)} />
-        <span className={cn("text-sm font-medium", iconColorClass)}>
-          {currentLanguage.code.toUpperCase()}
-        </span>
+        <Globe className="h-5 w-5" />
+        <span className="text-sm font-medium">{currentLanguage.code.toUpperCase()}</span>
+        <ChevronDown className="h-4 w-4" />
       </button>
-      
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{ duration: 0.2 }}
-            className="absolute right-0 mt-1 w-36 bg-white rounded-md shadow-lg py-1 z-50"
-            onMouseLeave={() => setIsOpen(false)}
+      <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
+        {languages.map(lang => (
+          <button 
+            key={lang.code} 
+            onClick={() => onLanguageChange(lang)} 
+            className={`block w-full text-left px-4 py-2 text-sm ${currentLanguage.code === lang.code ? "bg-red-50 text-red-600" : "text-gray-700 hover:bg-gray-100"}`}
           >
-            {languages.map((lang) => (
-              <button
-                key={lang.code}
-                className={cn(
-                  "flex items-center w-full px-4 py-2 text-sm text-left",
-                  currentLanguage.code === lang.code 
-                    ? "bg-red-50 text-red-600 font-medium" 
-                    : "text-gray-700 hover:bg-gray-100"
-                )}
-                onClick={() => {
-                  onLanguageChange(lang);
-                  setIsOpen(false);
-                }}
-              >
-                {lang.name}
-              </button>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {lang.name}
+          </button>
+        ))}
+      </div>
     </div>
   );
 };
