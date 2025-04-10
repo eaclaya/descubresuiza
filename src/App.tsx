@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -80,9 +81,13 @@ const AppRoutes = () => {
       <Route path="/tours" element={<Tours />} />
       <Route path="/tour/:tourId" element={<TourDetail />} />
       
-      {/* Nuevas rutas de Inspiración de Viaje */}
+      {/* Rutas de Inspiración de Viaje */}
       <Route path="/inspiracion" element={<InspiracionViaje />} />
       <Route path="/inspiracion/:articleId" element={<InspiracionArticulo />} />
+      <Route path="/inspiracion/zurich" element={<ZurichInspiracion />} />
+      <Route path="/inspiracion/alpes" element={<AlpesInspiracion />} />
+      <Route path="/inspiracion/lagos" element={<LagosSuizosInspiracion />} />
+      <Route path="/inspiracion/trenes" element={<TrenesPanoramicosInspiracion />} />
       
       <Route path="/testimonios" element={<Testimonios />} />
       
@@ -165,7 +170,7 @@ const AppRoutes = () => {
       <Route path="/servicios/fotografias" element={<PlaceholderPage />} />
       <Route path="/servicios/consultoria" element={<PlaceholderPage />} />
       
-      {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+      {/* Ruta comodín que captura cualquier ruta no definida */}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
