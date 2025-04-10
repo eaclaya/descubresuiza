@@ -15,7 +15,7 @@ type NavItem = {
   text: string;
   highlight?: boolean;
   submenu?: SubmenuItem[];
-  icon?: React.ComponentType;
+  icon?: React.ComponentType<{ className?: string }>;
 };
 
 const navItems: NavItem[] = [
