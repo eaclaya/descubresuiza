@@ -126,9 +126,9 @@ const getDefaultTours = (): Tour[] => {
         "Recorrido a pie por Zúrich", 
         "Visita a la Fábrica de Chocolate Lindt"
       ],
-      image_url: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
+      image_url: "/lovable-uploads/5b57e7b1-7af7-4d29-8c20-9a5a4f5d1831.png",
       images: [
-        "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
+        "/lovable-uploads/5b57e7b1-7af7-4d29-8c20-9a5a4f5d1831.png",
         "/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png"
       ],
       type: "grupal",
