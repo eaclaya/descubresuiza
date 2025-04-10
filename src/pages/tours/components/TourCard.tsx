@@ -5,8 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { MapPin, Clock, Users, Star, ChevronDown } from "lucide-react";
-import { Tour, TourPlans } from "../ToursPage";
+import { MapPin, Clock, Users, Star, ChevronDown, Eye } from "lucide-react";
+import { Tour } from "../ToursPage";
 import ImageWithFallback from "@/components/ImageWithFallback";
 
 interface TourCardProps {
@@ -17,9 +17,10 @@ interface TourCardProps {
     photoSession?: { regular: number; discount: number };
   };
   variants?: any;
+  blogStyle?: boolean;
 }
 
-export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
+export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) => {
   return (
     <motion.div
       variants={variants}
@@ -41,42 +42,66 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
           {tour.type === "featured" && (
             <Badge className="absolute top-2 right-2 bg-red-600">Destacado</Badge>
           )}
+          
+          {blogStyle && (
+            <div className="absolute top-2 left-2">
+              <Badge className="bg-white text-red-600 border border-red-200">{tour.category || "Turismo"}</Badge>
+            </div>
+          )}
         </div>
         <CardContent className="pt-4">
           <h3 className="text-xl font-bold truncate">{tour.title}</h3>
           
-          <div className="mt-2 space-y-2">
-            {tour.location && (
-              <div className="flex items-center text-sm text-gray-500">
-                <MapPin className="h-4 w-4 mr-1 text-red-500" />
-                <span>{tour.location}</span>
+          {!blogStyle && (
+            <div className="mt-2 space-y-2">
+              {tour.location && (
+                <div className="flex items-center text-sm text-gray-500">
+                  <MapPin className="h-4 w-4 mr-1 text-red-500" />
+                  <span>{tour.location}</span>
+                </div>
+              )}
+              
+              {tour.duration && (
+                <div className="flex items-center text-sm text-gray-500">
+                  <Clock className="h-4 w-4 mr-1 text-red-500" />
+                  <span>{tour.duration}</span>
+                </div>
+              )}
+              
+              {tour.max_people && (
+                <div className="flex items-center text-sm text-gray-500">
+                  <Users className="h-4 w-4 mr-1 text-red-500" />
+                  <span>Hasta {tour.max_people} personas</span>
+                </div>
+              )}
+              
+              {tour.rating && (
+                <div className="flex items-center text-sm text-gray-500">
+                  <Star className="h-4 w-4 mr-1 text-yellow-500 fill-yellow-500" />
+                  <span>{tour.rating}/5 ({tour.reviewsCount || 0} reseñas)</span>
+                </div>
+              )}
+            </div>
+          )}
+          
+          {blogStyle && (
+            <div className="mt-2">
+              <p className="text-sm text-gray-600 line-clamp-3">{tour.excerpt || tour.description}</p>
+              <div className="flex items-center justify-between mt-3">
+                <div className="flex items-center text-xs text-gray-500">
+                  <Clock className="h-3 w-3 mr-1" />
+                  <span>{tour.readTime || "5 min"} lectura</span>
+                </div>
+                <div className="flex items-center text-xs text-gray-500">
+                  <Eye className="h-3 w-3 mr-1" />
+                  <span>{tour.viewCount || Math.floor(Math.random() * 1000) + 100} vistas</span>
+                </div>
               </div>
-            )}
-            
-            {tour.duration && (
-              <div className="flex items-center text-sm text-gray-500">
-                <Clock className="h-4 w-4 mr-1 text-red-500" />
-                <span>{tour.duration}</span>
-              </div>
-            )}
-            
-            {tour.max_people && (
-              <div className="flex items-center text-sm text-gray-500">
-                <Users className="h-4 w-4 mr-1 text-red-500" />
-                <span>Hasta {tour.max_people} personas</span>
-              </div>
-            )}
-            
-            {tour.rating && (
-              <div className="flex items-center text-sm text-gray-500">
-                <Star className="h-4 w-4 mr-1 text-yellow-500 fill-yellow-500" />
-                <span>{tour.rating}/5 ({tour.reviewsCount || 0} reseñas)</span>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
           
           <div className="mt-4 space-y-3">
-            {pricing && (
+            {!blogStyle && pricing && (
               <>
                 {pricing.group && (
                   <div className="flex justify-between items-baseline">
@@ -108,9 +133,9 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
               </>
             )}
             
-            <Link to={`/tours/${tour.id}`} className="w-full block">
+            <Link to={blogStyle ? `/blog/${tour.id}` : `/tours/${tour.id}`} className="w-full block">
               <Button className="w-full bg-red-600 hover:bg-red-700 mt-2 flex items-center justify-center">
-                Ver detalles
+                {blogStyle ? "Leer artículo" : "Ver detalles"}
                 <ChevronDown className="ml-2 h-4 w-4" />
               </Button>
             </Link>

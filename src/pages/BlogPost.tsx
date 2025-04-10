@@ -1,12 +1,14 @@
 
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ChevronLeft, Calendar, User, Clock, Tag, Share2, Facebook, Twitter, Linkedin, Copy, ArrowRight } from "lucide-react";
+import { ChevronLeft, Calendar, User, Clock, Tag, Share2, Facebook, Twitter, Linkedin, Copy, ArrowRight, MessageCircle, Bookmark, ThumbsUp, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
+import { motion } from "framer-motion";
+import { useState } from "react";
 
 // Datos de artículos de blog (estos deberían venir de una API o base de datos)
 const blogPosts = [
@@ -68,7 +70,10 @@ const blogPosts = [
       <p class="mb-4">Suiza es un paraíso para los amantes de la naturaleza y la fotografía. Estos 10 paisajes son solo una muestra de la belleza natural que ofrece este pequeño país alpino. ¿Has visitado alguno de estos lugares? ¿Cuál te gustaría conocer primero?</p>
     `,
     tags: ["Alpes", "Montañas", "Paisajes", "Naturaleza", "Lagos", "Glaciares"],
-    relatedPosts: [2, 7, 4]
+    relatedPosts: [2, 7, 4],
+    likes: 245,
+    comments: 37,
+    shares: 82
   },
   {
     id: 2,
@@ -134,13 +139,11 @@ const blogPosts = [
       <p class="mb-4">Viajar en tren por Suiza es mucho más que un medio de transporte: es una experiencia en sí misma y una forma maravillosa de apreciar los paisajes de este hermoso país. La combinación de eficiencia, comodidad y vistas espectaculares hace que el sistema ferroviario suizo sea una razón más para visitar este destino alpino. ¿Has tenido la oportunidad de viajar en alguno de estos trenes panorámicos? ¿Cuál te gustaría probar?</p>
     `,
     tags: ["Transporte", "Trenes", "Swiss Pass", "Rutas", "Consejos", "Glacier Express"],
-    relatedPosts: [1, 4, 7]
-  }
-];
-
-// Más artículos para los relacionados
-const allPosts = [
-  ...blogPosts,
+    relatedPosts: [1, 4, 7],
+    likes: 189,
+    comments: 24,
+    shares: 67
+  },
   {
     id: 3,
     title: "La fondue suiza: historia, variantes y mejores lugares para probarla",
@@ -148,20 +151,28 @@ const allPosts = [
     category: "Gastronomía",
     image: "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1050&q=80",
     author: "Álvaro García",
+    authorImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80",
     date: "18 marzo, 2023",
     readTime: "6 min",
-    tags: ["Gastronomía", "Fondue", "Restaurantes", "Queso"]
+    tags: ["Gastronomía", "Fondue", "Restaurantes", "Queso"],
+    likes: 156,
+    comments: 19,
+    shares: 45
   },
   {
     id: 4,
     title: "Zúrich: qué ver y hacer en 48 horas",
     excerpt: "Guía para aprovechar al máximo un fin de semana en la ciudad más grande de Suiza. Descubre sus rincones, museos y mejores restaurantes.",
-    category: "Turismo",
+    category: "Ciudades",
     image: "https://images.unsplash.com/photo-1515488764276-beab7607c1e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1050&q=80",
     author: "Sandra Pérez",
+    authorImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80",
     date: "5 febrero, 2023",
     readTime: "8 min",
-    tags: ["Zúrich", "Ciudad", "Fin de semana", "Turismo"]
+    tags: ["Zúrich", "Ciudad", "Fin de semana", "Turismo"],
+    likes: 134,
+    comments: 16,
+    shares: 41
   },
   {
     id: 7,
@@ -170,15 +181,62 @@ const allPosts = [
     category: "Naturaleza",
     image: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1050&q=80",
     author: "Jorge Martínez",
+    authorImage: "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80",
     date: "15 noviembre, 2022",
     readTime: "9 min",
-    tags: ["Senderismo", "Rutas", "Montaña", "Deportes"]
+    tags: ["Senderismo", "Rutas", "Montaña", "Deportes"],
+    likes: 178,
+    comments: 21,
+    shares: 53
+  }
+];
+
+// Más artículos para los relacionados
+const allPosts = [
+  ...blogPosts,
+  {
+    id: 5,
+    title: "La historia de los relojes suizos: tradición y excelencia",
+    excerpt: "Un fascinante recorrido por la historia de la relojería suiza, sus marcas emblemáticas y por qué es sinónimo de calidad en todo el mundo.",
+    category: "Historia",
+    image: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1050&q=80",
+    author: "Roger Federer",
+    authorImage: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80",
+    date: "20 enero, 2023",
+    readTime: "10 min",
+    tags: ["Relojes", "Historia", "Artesanía", "Lujo"]
+  },
+  {
+    id: 6,
+    title: "Festivales tradicionales suizos que no te puedes perder",
+    excerpt: "Conoce las celebraciones más coloridas y auténticas de Suiza, desde carnavales alpinos hasta fiestas de la vendimia y combates de vacas.",
+    category: "Festivales",
+    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=1050&q=80",
+    author: "Sebas Rodríguez",
+    authorImage: "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80",
+    date: "7 diciembre, 2022",
+    readTime: "7 min",
+    tags: ["Festivales", "Tradiciones", "Cultura", "Eventos"]
+  },
+  {
+    id: 8,
+    title: "El chocolate suizo: cata, variedades y fábricas que puedes visitar",
+    excerpt: "Una deliciosa guía sobre el chocolate suizo, su historia, las principales marcas y las mejores experiencias para los amantes del cacao.",
+    category: "Gastronomía",
+    image: "https://images.unsplash.com/photo-1511381939415-e44015466834?ixlib=rb-4.0.3&auto=format&fit=crop&w=1050&q=80",
+    author: "Sandra Pérez",
+    authorImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80",
+    date: "3 octubre, 2022",
+    readTime: "6 min",
+    tags: ["Chocolate", "Gastronomía", "Tours", "Degustación"]
   }
 ];
 
 const BlogPost = () => {
   const { postId } = useParams();
   const navigate = useNavigate();
+  const [isLiked, setIsLiked] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
   
   // Encontrar el post actual
   const post = blogPosts.find(post => post.id === Number(postId));
@@ -220,6 +278,16 @@ const BlogPost = () => {
       window.open(shareLink, '_blank', 'width=600,height=400');
     }
   };
+
+  const handleLike = () => {
+    setIsLiked(!isLiked);
+    toast.success(isLiked ? 'Has quitado tu like' : 'Has dado like al artículo');
+  };
+
+  const handleSave = () => {
+    setIsSaved(!isSaved);
+    toast.success(isSaved ? 'Artículo eliminado de guardados' : 'Artículo guardado en tu perfil');
+  };
   
   return (
     <div className="min-h-screen bg-gray-50">
@@ -244,18 +312,28 @@ const BlogPost = () => {
       <main className="pt-20 pb-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumbs y botón de volver */}
-          <div className="flex items-center text-sm mb-8">
+          <motion.div 
+            className="flex items-center text-sm mb-8"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
             <Link to="/" className="text-gray-500 hover:text-red-600">Inicio</Link>
             <span className="mx-2 text-gray-400">/</span>
             <Link to="/blog" className="text-gray-500 hover:text-red-600">Blog</Link>
             <span className="mx-2 text-gray-400">/</span>
             <span className="text-gray-700 truncate max-w-[200px]">{post.title}</span>
-          </div>
+          </motion.div>
           
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Contenido principal */}
             <div className="lg:w-3/4">
-              <article className="bg-white rounded-xl shadow-md overflow-hidden">
+              <motion.article 
+                className="bg-white rounded-xl shadow-md overflow-hidden"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
                 {/* Imagen principal */}
                 <div className="h-[300px] sm:h-[400px] md:h-[500px] relative">
                   <img 
@@ -301,9 +379,28 @@ const BlogPost = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center text-sm text-gray-500">
-                      <Clock className="h-4 w-4 mr-1" />
-                      <span>{post.readTime} de lectura</span>
+                    <div className="flex items-center space-x-4">
+                      <div className="flex items-center text-sm text-gray-500">
+                        <Clock className="h-4 w-4 mr-1" />
+                        <span>{post.readTime} de lectura</span>
+                      </div>
+                      
+                      <div className="flex items-center space-x-2">
+                        <button 
+                          onClick={handleLike}
+                          className={`p-2 rounded-full ${isLiked ? 'bg-red-50 text-red-500' : 'bg-gray-100 text-gray-500'} hover:bg-red-50 hover:text-red-500 transition-colors`}
+                          aria-label="Me gusta"
+                        >
+                          <ThumbsUp className="h-4 w-4" />
+                        </button>
+                        <button 
+                          onClick={handleSave}
+                          className={`p-2 rounded-full ${isSaved ? 'bg-blue-50 text-blue-500' : 'bg-gray-100 text-gray-500'} hover:bg-blue-50 hover:text-blue-500 transition-colors`}
+                          aria-label="Guardar"
+                        >
+                          <Bookmark className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -318,54 +415,118 @@ const BlogPost = () => {
                   {/* Etiquetas */}
                   <div className="mt-10 flex flex-wrap gap-2">
                     {post.tags.map((tag, index) => (
-                      <span key={index} className="inline-flex items-center px-3 py-1 rounded-full text-sm bg-gray-100 text-gray-700">
+                      <Link 
+                        key={index}
+                        to={`/blog?tag=${tag}`}
+                        className="inline-flex items-center px-3 py-1 rounded-full text-sm bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors"
+                      >
                         <Tag className="h-3 w-3 mr-1" />
                         {tag}
-                      </span>
+                      </Link>
                     ))}
                   </div>
                   
-                  {/* Compartir */}
-                  <div className="mt-10 pt-6 border-t">
-                    <p className="font-medium mb-3">Comparte este artículo:</p>
-                    <div className="flex space-x-2">
-                      <button 
-                        onClick={() => handleShare('facebook')}
-                        className="p-2 rounded-full bg-blue-600 text-white hover:bg-blue-700"
-                        aria-label="Compartir en Facebook"
-                      >
-                        <Facebook className="h-5 w-5" />
-                      </button>
-                      <button 
-                        onClick={() => handleShare('twitter')}
-                        className="p-2 rounded-full bg-sky-500 text-white hover:bg-sky-600"
-                        aria-label="Compartir en Twitter"
-                      >
-                        <Twitter className="h-5 w-5" />
-                      </button>
-                      <button 
-                        onClick={() => handleShare('linkedin')}
-                        className="p-2 rounded-full bg-blue-700 text-white hover:bg-blue-800"
-                        aria-label="Compartir en LinkedIn"
-                      >
-                        <Linkedin className="h-5 w-5" />
-                      </button>
-                      <button 
-                        onClick={() => handleShare('copy')}
-                        className="p-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300"
-                        aria-label="Copiar enlace"
-                      >
-                        <Copy className="h-5 w-5" />
-                      </button>
+                  {/* Interacción social */}
+                  <div className="mt-8 p-6 bg-gray-50 rounded-lg border border-gray-100">
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <div className="flex items-center gap-6">
+                        <button 
+                          onClick={handleLike}
+                          className="flex items-center space-x-1 text-gray-700 hover:text-red-600 transition-colors"
+                        >
+                          <ThumbsUp className={`h-5 w-5 ${isLiked ? 'text-red-500 fill-red-500' : ''}`} />
+                          <span className="font-medium">{isLiked ? post.likes + 1 : post.likes}</span>
+                        </button>
+                        <button 
+                          className="flex items-center space-x-1 text-gray-700 hover:text-blue-600 transition-colors"
+                        >
+                          <MessageCircle className="h-5 w-5" />
+                          <span className="font-medium">{post.comments}</span>
+                        </button>
+                        <button 
+                          onClick={handleSave}
+                          className="flex items-center space-x-1 text-gray-700 hover:text-amber-600 transition-colors"
+                        >
+                          <Bookmark className={`h-5 w-5 ${isSaved ? 'text-amber-500 fill-amber-500' : ''}`} />
+                          <span className="sr-only">Guardar</span>
+                        </button>
+                      </div>
+                      
+                      <div className="flex items-center">
+                        <span className="text-sm font-medium mr-2 text-gray-700">Compartir:</span>
+                        <div className="flex space-x-2">
+                          <button 
+                            onClick={() => handleShare('facebook')}
+                            className="p-2 rounded-full bg-blue-600 text-white hover:bg-blue-700"
+                            aria-label="Compartir en Facebook"
+                          >
+                            <Facebook className="h-4 w-4" />
+                          </button>
+                          <button 
+                            onClick={() => handleShare('twitter')}
+                            className="p-2 rounded-full bg-sky-500 text-white hover:bg-sky-600"
+                            aria-label="Compartir en Twitter"
+                          >
+                            <Twitter className="h-4 w-4" />
+                          </button>
+                          <button 
+                            onClick={() => handleShare('linkedin')}
+                            className="p-2 rounded-full bg-blue-700 text-white hover:bg-blue-800"
+                            aria-label="Compartir en LinkedIn"
+                          >
+                            <Linkedin className="h-4 w-4" />
+                          </button>
+                          <button 
+                            onClick={() => handleShare('copy')}
+                            className="p-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300"
+                            aria-label="Copiar enlace"
+                          >
+                            <Copy className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Autor info */}
+                  <div className="mt-10 p-6 bg-gray-50 rounded-lg border border-gray-100 flex flex-col md:flex-row items-center md:items-start gap-6">
+                    <img 
+                      src={post.authorImage} 
+                      alt={post.author} 
+                      className="w-20 h-20 rounded-full"
+                    />
+                    <div>
+                      <h3 className="text-lg font-bold mb-2">{post.author}</h3>
+                      <p className="text-gray-600 mb-3">
+                        Especialista en tours por Suiza con más de 10 años de experiencia mostrando los tesoros escondidos de este hermoso país alpino.
+                      </p>
+                      <div className="flex space-x-2">
+                        <Button size="sm" className="bg-red-600 hover:bg-red-700">
+                          Seguir
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-red-200 text-red-600">
+                          Ver perfil
+                        </Button>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </article>
+              </motion.article>
               
               {/* Artículos relacionados */}
               {relatedPosts.length > 0 && (
-                <div className="mt-10">
-                  <h2 className="text-2xl font-bold mb-6">Artículos relacionados</h2>
+                <motion.div 
+                  className="mt-10"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.4, duration: 0.6 }}
+                >
+                  <div className="flex justify-between items-center mb-6">
+                    <h2 className="text-2xl font-bold">Artículos relacionados</h2>
+                    <Link to="/blog" className="text-red-600 hover:text-red-700 flex items-center text-sm font-medium">
+                      Ver todos <ChevronRight className="h-4 w-4 ml-1" />
+                    </Link>
+                  </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {relatedPosts.map((relatedPost) => (
                       <div key={relatedPost.id} className="bg-white rounded-lg overflow-hidden shadow-md transition-transform hover:shadow-lg hover:-translate-y-1">
@@ -392,15 +553,45 @@ const BlogPost = () => {
                       </div>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               )}
+
+              {/* Comentarios - Solo un teaser */}
+              <motion.div 
+                className="mt-10 bg-white rounded-xl shadow-md p-6"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5, duration: 0.6 }}
+              >
+                <h3 className="text-xl font-bold mb-4">Comentarios ({post.comments})</h3>
+                <div className="flex items-center gap-4 border-b pb-6 mb-6">
+                  <img 
+                    src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                    alt="Usuario" 
+                    className="w-10 h-10 rounded-full"
+                  />
+                  <input 
+                    type="text" 
+                    placeholder="Escribe un comentario..." 
+                    className="w-full rounded-full border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"
+                  />
+                </div>
+                <Button className="w-full bg-red-600 hover:bg-red-700">
+                  Iniciar sesión para comentar
+                </Button>
+              </motion.div>
             </div>
             
             {/* Sidebar */}
             <div className="lg:w-1/4">
               <div className="sticky top-28">
                 {/* Sobre el autor */}
-                <div className="bg-white rounded-xl shadow-md p-6 mb-6">
+                <motion.div 
+                  className="bg-white rounded-xl shadow-md p-6 mb-6"
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6 }}
+                >
                   <h2 className="text-lg font-bold mb-4">Sobre el autor</h2>
                   <div className="flex items-center mb-4">
                     <img 
@@ -416,16 +607,25 @@ const BlogPost = () => {
                   <p className="text-sm text-gray-600 mb-4">
                     Especialista en tours por Suiza con más de 10 años de experiencia mostrando los tesoros escondidos de este hermoso país alpino.
                   </p>
-                  <Button variant="outline" className="w-full text-red-600 border-red-200">
+                  <Button variant="outline" className="w-full text-red-600 border-red-200 hover:bg-red-50">
                     Ver perfil
                   </Button>
-                </div>
+                </motion.div>
                 
                 {/* Artículos populares */}
-                <div className="bg-white rounded-xl shadow-md p-6 mb-6">
+                <motion.div 
+                  className="bg-white rounded-xl shadow-md p-6 mb-6"
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.2, duration: 0.6 }}
+                >
                   <h2 className="text-lg font-bold mb-4">Artículos populares</h2>
                   <div className="space-y-4">
-                    {blogPosts.slice(0, 3).map((popularPost) => (
+                    {blogPosts
+                      .filter(p => p.id !== post.id)
+                      .sort((a, b) => (b.likes || 0) - (a.likes || 0))
+                      .slice(0, 3)
+                      .map((popularPost) => (
                       <div key={popularPost.id} className="flex items-start">
                         <img 
                           src={popularPost.image} 
@@ -441,13 +641,22 @@ const BlogPost = () => {
                       </div>
                     ))}
                   </div>
-                </div>
+                  <Link to="/blog" className="text-red-600 hover:text-red-700 flex items-center justify-center text-sm font-medium mt-4">
+                    Ver más artículos 
+                    <ChevronRight className="h-4 w-4 ml-1" />
+                  </Link>
+                </motion.div>
                 
                 {/* Etiquetas */}
-                <div className="bg-white rounded-xl shadow-md p-6">
+                <motion.div 
+                  className="bg-white rounded-xl shadow-md p-6"
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.4, duration: 0.6 }}
+                >
                   <h2 className="text-lg font-bold mb-4">Etiquetas</h2>
                   <div className="flex flex-wrap gap-2">
-                    {Array.from(new Set(blogPosts.flatMap(post => post.tags))).slice(0, 12).map((tag, index) => (
+                    {Array.from(new Set(blogPosts.flatMap(p => p.tags))).slice(0, 12).map((tag, index) => (
                       <Link 
                         key={index} 
                         to={`/blog?tag=${tag}`}
@@ -457,7 +666,25 @@ const BlogPost = () => {
                       </Link>
                     ))}
                   </div>
-                </div>
+                </motion.div>
+
+                {/* Anuncio de tour */}
+                <motion.div 
+                  className="bg-gradient-to-r from-red-600 to-red-700 rounded-xl shadow-md p-6 text-white mt-6"
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.6, duration: 0.6 }}
+                >
+                  <h2 className="text-lg font-bold mb-2">¿Te gustaría visitar Suiza?</h2>
+                  <p className="text-sm mb-4 text-white/90">
+                    Descubre nuestros tours guiados por los lugares más impresionantes de Suiza.
+                  </p>
+                  <Link to="/tours">
+                    <Button className="w-full bg-white text-red-600 hover:bg-gray-100">
+                      Ver tours disponibles
+                    </Button>
+                  </Link>
+                </motion.div>
               </div>
             </div>
           </div>
