@@ -30,8 +30,8 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
     // Lógica para añadir a favoritos
   };
 
-  // Usamos el mainImage si existe, sino usamos image_url
-  const tourImage = tour.mainImage || tour.image_url;
+  // Usamos image_url directamente ya que mainImage no está definido en el tipo Tour
+  const tourImage = tour.image_url;
 
   return (
     <motion.div variants={variants}>
