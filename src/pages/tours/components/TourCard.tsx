@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { MapPin, Clock, Users, Star, ChevronDown } from "lucide-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Tour, TourPlans } from "../ToursPage";
+import ImageWithFallback from "@/components/ImageWithFallback";
 
 interface TourCardProps {
   tour: Tour;
@@ -23,6 +24,11 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
   const displayRegularPrice = tour.regularPrice || (pricing?.group?.regular || displayPrice);
   const isDiscounted = displayRegularPrice > displayPrice;
   
+  // Determinar la imagen principal
+  const mainImage = tour.images && tour.images.length > 0 
+    ? tour.images[0] 
+    : tour.image_url || '/placeholder.svg';
+  
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     // Lógica para añadir a favoritos
@@ -33,9 +39,10 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
       <Card className="overflow-hidden h-full flex flex-col transition-all duration-300 hover:shadow-lg group">
         <Link to={`/tour/${tour.id}`} className="relative">
           <AspectRatio ratio={3/2} className="relative overflow-hidden">
-            <img 
-              src={tour.image_url} 
+            <ImageWithFallback 
+              src={mainImage}
               alt={tour.title} 
+              fallbackSrc="/placeholder.svg"
               className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>

@@ -139,6 +139,10 @@ const Tours = () => {
                 "Visita a la Fábrica de Chocolate Lindt"
               ],
               image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+              images: [
+                "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+                "/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png"
+              ],
               type: "grupal",
               max_people: 7,
               rating: 4.9,
@@ -159,6 +163,10 @@ const Tours = () => {
                 "Valle de Lauterbrunnen"
               ],
               image_url: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+              images: [
+                "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+                "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png"
+              ],
               type: "grupal",
               max_people: 7,
               rating: 4.8,
@@ -178,7 +186,11 @@ const Tours = () => {
                 "Cervecería Brauerei Locher",
                 "Museo del Chocolate Chocolarium"
               ],
-              image_url: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+              image_url: "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg",
+              images: [
+                "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg",
+                "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg"
+              ],
               type: "grupal",
               max_people: 7,
               rating: 4.7,
@@ -199,6 +211,11 @@ const Tours = () => {
                 "Guía exclusivo multilingüe los 3 días"
               ],
               image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+              images: [
+                "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
+                "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+                "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg"
+              ],
               type: "privado",
               max_people: 6,
               rating: 5.0,
@@ -219,6 +236,10 @@ const Tours = () => {
                 "Experiencias únicas según tus intereses"
               ],
               image_url: "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
+              images: [
+                "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
+                "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg"
+              ],
               type: "privado",
               max_people: 8,
               rating: 5.0,
@@ -236,12 +257,23 @@ const Tours = () => {
             return true;
           });
           
-          tours = [...tours, ...toursToAdd];
+          // Asegurarse de que todos los tours tengan un campo "images"
+          tours = [...tours, ...toursToAdd].map(tour => {
+            // Si el tour no tiene images, pero tiene image_url, usamos esa como primera imagen
+            if (!tour.images && tour.image_url) {
+              return {
+                ...tour,
+                images: [tour.image_url]
+              };
+            }
+            return tour;
+          });
         }
         
         setTours(tours);
       } catch (error) {
         console.error("Error al cargar tours:", error);
+        // Datos fallback con imágenes definidas correctamente
         setTours([
           {
             id: "zurich",
@@ -256,6 +288,9 @@ const Tours = () => {
               "Visita a la Fábrica de Chocolate Lindt"
             ],
             image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+            images: [
+              "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png"
+            ],
             type: "grupal",
             max_people: 7,
             rating: 4.9,
@@ -276,6 +311,9 @@ const Tours = () => {
               "Valle de Lauterbrunnen"
             ],
             image_url: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+            images: [
+              "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg"
+            ],
             type: "grupal",
             max_people: 7,
             rating: 4.8,
@@ -295,7 +333,10 @@ const Tours = () => {
               "Cervecería Brauerei Locher",
               "Museo del Chocolate Chocolarium"
             ],
-            image_url: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+            image_url: "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg",
+            images: [
+              "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg"
+            ],
             type: "grupal",
             max_people: 7,
             rating: 4.7,
@@ -315,7 +356,10 @@ const Tours = () => {
               "Descubrimiento de Appenzell",
               "Guía exclusivo multilingüe los 3 días"
             ],
-            image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+            image_url: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
+            images: [
+              "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg"
+            ],
             type: "privado",
             max_people: 6,
             rating: 5.0,

@@ -18,9 +18,10 @@ interface AddToCartButtonProps {
   tourTitle: string;
   plan: TourPlan;
   tourImage?: string;
+  tourImages?: string[];
 }
 
-const AddToCartButton = ({ tourId, tourTitle, plan, tourImage }: AddToCartButtonProps) => {
+const AddToCartButton = ({ tourId, tourTitle, plan, tourImage, tourImages }: AddToCartButtonProps) => {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -32,6 +33,11 @@ const AddToCartButton = ({ tourId, tourTitle, plan, tourImage }: AddToCartButton
       // Obtener el carrito actual o crear uno nuevo
       const currentCart = JSON.parse(localStorage.getItem('cart') || '[]');
       
+      // Determinar la imagen principal
+      const mainImage = tourImages && tourImages.length > 0 
+        ? tourImages[0] 
+        : tourImage || '/placeholder.svg';
+      
       // Crear el item para el carrito
       const cartItem = {
         id: `${tourId}-${plan.id}-${Date.now()}`,
@@ -42,7 +48,8 @@ const AddToCartButton = ({ tourId, tourTitle, plan, tourImage }: AddToCartButton
         price: plan.discountPrice,
         quantity: 1,
         addedAt: new Date().toISOString(),
-        tourImage: tourImage
+        tourImage: mainImage,
+        tourImages: tourImages
       };
       
       // Agregar al carrito
