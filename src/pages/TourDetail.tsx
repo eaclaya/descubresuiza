@@ -473,3 +473,83 @@ interface TourPricingProps {
   tourId: string;
   tourTitle: string;
 }
+
+const TourDetail = ({ 
+  tourId: propsTourId, 
+  makeStickyBookingForm = false,
+  tourImage
+}: { 
+  tourId?: string; 
+  makeStickyBookingForm?: boolean;
+  tourImage?: string;
+}) => {
+  const { tourId: paramTourId } = useParams<{ tourId: string }>();
+  const tourId = propsTourId || paramTourId || "";
+  
+  const tour = getTourData(tourId);
+  
+  const mainTourImage = tourImage || tour.mainImage;
+  
+  return (
+    <>
+      <Helmet>
+        <title>{tour.title}</title>
+        <meta name="description" content={tour.description} />
+      </Helmet>
+      
+      <Header />
+      
+      <main>
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col items-center">
+            <h1 className="text-3xl font-bold mb-4">{tour.title}</h1>
+            <p className="text-lg text-gray-600 mb-8">{tour.description}</p>
+          </div>
+          
+          <div className="flex flex-col items-center">
+            <div className="mb-8">
+              <TourMap 
+                lat={tour.lat}
+                lng={tour.lng}
+                stops={tour.stops}
+              />
+            </div>
+            
+            <div className="mb-8">
+              <TourItinerary 
+                stops={tour.stops}
+              />
+            </div>
+            
+            <div className="mb-8">
+              <TourImages 
+                images={tour.images}
+                title={tour.title}
+              />
+            </div>
+            
+            <div className="mb-8">
+              <TourPricing 
+                tourPlans={tour.tourPlans} 
+                tourId={tourId} 
+                tourTitle={tour.title}
+                tourImage={mainTourImage || tour.images?.[0] || ''}
+              />
+            </div>
+            
+            <div className="mb-8">
+              <TourBookingForm 
+                tourId={tourId}
+                makeStickyBookingForm={makeStickyBookingForm}
+              />
+            </div>
+          </div>
+        </div>
+      </main>
+      
+      <Footer />
+    </>
+  );
+};
+
+export default TourDetail;

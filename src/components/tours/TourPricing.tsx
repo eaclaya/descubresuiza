@@ -1,22 +1,28 @@
-import React, { useState } from "react";
-import { Check, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { useToast } from "@/hooks/use-toast";
+import React, { useState, useEffect } from "react";
+import { Check, X, ChevronDown, ChevronUp } from "lucide-react";
+import { Button } from "../ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../ui/collapsible";
+import { motion } from "framer-motion";
+import { toast } from "../ui/use-toast";
+import { cn } from "@/lib/utils";
+import AddToCartButton from "./AddToCartButton";
 
-interface TourPlanOption {
-  regular: number;
-  discount: number;
-}
-
-export interface TourPricingProps {
+interface TourPricingProps {
   tourPlans: {
-    group?: TourPlanOption;
-    private?: TourPlanOption;
-    photoSession?: TourPlanOption;
+    group?: {
+      regular: number;
+      discount: number;
+    };
+    private?: {
+      regular: number;
+      discount: number;
+    };
+    photoSession?: {
+      regular: number;
+      discount: number;
+    };
   };
   tourId: string;
   tourTitle: string;
@@ -24,190 +30,212 @@ export interface TourPricingProps {
 }
 
 const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle, tourImage }) => {
-  const { toast } = useToast();
-  const [selectedPlan, setSelectedPlan] = useState<string | null>(
-    tourPlans.group ? "group" : tourPlans.private ? "private" : "photoSession"
-  );
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const [isPlanOpen, setIsPlanOpen] = useState(false);
+  const [isPrivateOpen, setIsPrivateOpen] = useState(false);
+  const [isPhotoSessionOpen, setIsPhotoSessionOpen] = useState(false);
 
-  const getPrice = (planType: string) => {
-    if (!planType || !tourPlans[planType as keyof typeof tourPlans]) return { regular: 0, discount: 0 };
-    return tourPlans[planType as keyof typeof tourPlans] as TourPlanOption;
-  };
-
-  const getPlanName = (planType: string): string => {
-    switch (planType) {
-      case "group":
-        return "Tour en grupo";
-      case "private":
-        return "Tour privado";
-      case "photoSession":
-        return "Tour con fotógrafo";
-      default:
-        return "Plan desconocido";
-    }
-  };
-
-  const handleSelectionChange = (planType: string) => {
-    setSelectedPlan(planType);
+  const handlePlanSelect = (plan: string, priceType: string) => {
+    if (!tourPlans[plan]) return;
+    
+    const price = priceType === 'discount' ? tourPlans[plan].discount : tourPlans[plan].regular;
+    
+    // Creamos un evento personalizado con los datos del tour seleccionado
+    const event = new CustomEvent('plan-selected', {
+      detail: {
+        tourId,
+        plan,
+        priceType,
+        price,
+        tourTitle,
+        tourImage  // Incluimos la imagen del tour en el evento
+      }
+    });
+    
+    // Disparamos el evento para que lo escuchen otros componentes
+    document.dispatchEvent(event);
     
     toast({
       title: "Plan seleccionado",
-      description: `Has seleccionado: ${getPlanName(planType)}`,
-      duration: 3000,
+      description: `Has seleccionado el tour ${tourTitle} con el plan ${plan.charAt(0).toUpperCase() + plan.slice(1)}`,
+      variant: "default",
     });
   };
-
-  const calculateSavings = (regular: number, discount: number): number => {
-    return regular - discount;
-  };
-
-  const calculatePercentage = (regular: number, discount: number): number => {
-    return Math.round(((regular - discount) / regular) * 100);
-  };
-
+  
   return (
-    <div className="space-y-4">
-      <h3 className="text-lg font-semibold">Selecciona una opción:</h3>
-      
-      <RadioGroup 
-        value={selectedPlan || undefined} 
-        onValueChange={handleSelectionChange}
-        className="gap-3"
-      >
-        {Object.keys(tourPlans).map((planType) => {
-          const prices = getPrice(planType);
-          const planName = getPlanName(planType);
-          const savings = calculateSavings(prices.regular, prices.discount);
-          const percentage = calculatePercentage(prices.regular, prices.discount);
-          
-          return (
-            <div key={planType} className="relative">
-              <Card className={`border p-4 ${selectedPlan === planType ? 'border-red-500 bg-red-50' : 'border-gray-200'}`}>
-                <RadioGroupItem 
-                  value={planType} 
-                  id={`plan-${planType}`} 
-                  className="absolute top-4 right-4"
-                />
-                <div className="flex flex-col">
-                  <div className="flex justify-between items-start">
-                    <Label 
-                      htmlFor={`plan-${planType}`}
-                      className="text-base font-medium cursor-pointer"
-                    >
-                      {planName}
-                    </Label>
-                  </div>
-                  
-                  {prices && (
-                    <div className="mt-2">
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-2xl font-bold text-red-600">
-                          CHF {prices.discount}
-                        </span>
-                        {prices.regular > prices.discount && (
-                          <span className="text-sm text-gray-500 line-through">
-                            CHF {prices.regular}
-                          </span>
-                        )}
-                        
-                        {savings > 0 && (
-                          <Badge variant="secondary" className="ml-2">
-                            -{percentage}%
-                          </Badge>
-                        )}
-                      </div>
-                      
-                      <div className="mt-3 text-sm text-gray-500">
-                        {planType === "group" && (
-                          <ul className="space-y-1">
-                            <li className="flex items-center">
-                              <Check className="w-4 h-4 text-green-500 mr-2" />
-                              Grupo pequeño (máx. 7 personas)
-                            </li>
-                            <li className="flex items-center">
-                              <Check className="w-4 h-4 text-green-500 mr-2" />
-                              Guía multilingüe
-                            </li>
-                            <li className="flex items-center">
-                              <X className="w-4 h-4 text-red-500 mr-2" />
-                              Sin personalización
-                            </li>
-                          </ul>
-                        )}
-                        
-                        {planType === "private" && (
-                          <ul className="space-y-1">
-                            <li className="flex items-center">
-                              <Check className="w-4 h-4 text-green-500 mr-2" />
-                              Exclusivo para ti y tus acompañantes
-                            </li>
-                            <li className="flex items-center">
-                              <Check className="w-4 h-4 text-green-500 mr-2" />
-                              Personaliza el itinerario
-                            </li>
-                            <li className="flex items-center">
-                              <Check className="w-4 h-4 text-green-500 mr-2" />
-                              Elige tu idioma preferido
-                            </li>
-                          </ul>
-                        )}
-                        
-                        {planType === "photoSession" && (
-                          <ul className="space-y-1">
-                            <li className="flex items-center">
-                              <Check className="w-4 h-4 text-green-500 mr-2" />
-                              Tour privado con todas sus ventajas
-                            </li>
-                            <li className="flex items-center">
-                              <Check className="w-4 h-4 text-green-500 mr-2" />
-                              Fotógrafo profesional incluido
-                            </li>
-                            <li className="flex items-center">
-                              <Check className="w-4 h-4 text-green-500 mr-2" />
-                              Recibe 50+ fotos editadas
-                            </li>
-                          </ul>
-                        )}
-                      </div>
-                    </div>
+    <Card className="w-full">
+      <CardHeader>
+        <CardTitle>Precios y Planes</CardTitle>
+        <CardDescription>
+          Elige el plan que mejor se adapte a tus necesidades.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-4">
+        {tourPlans?.group && (
+          <Collapsible open={isPlanOpen} onOpenChange={setIsPlanOpen}>
+            <div className="flex items-center justify-between py-2">
+              <h3 className="text-lg font-semibold">Tour en Grupo</h3>
+              <CollapsibleTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  {isPlanOpen ? (
+                    <>
+                      Menos <ChevronUp className="h-4 w-4" />
+                    </>
+                  ) : (
+                    <>
+                      Más <ChevronDown className="h-4 w-4" />
+                    </>
                   )}
-                </div>
-              </Card>
+                </Button>
+              </CollapsibleTrigger>
             </div>
-          );
-        })}
-      </RadioGroup>
-      
-      {selectedPlan && (
-        <div className="mt-6">
-          <Button 
-            className="w-full bg-red-600 hover:bg-red-700"
-            onClick={() => {
-              const planPrice = getPrice(selectedPlan).discount;
-              
-              document.getElementById("booking-form")?.scrollIntoView({ 
-                behavior: "smooth",
-                block: "start" 
-              });
-              
-              const event = new CustomEvent("plan-selected", { 
-                detail: { 
-                  planId: selectedPlan,
-                  planName: getPlanName(selectedPlan),
-                  tourId: tourId,
-                  tourTitle: tourTitle,
-                  tourImage: tourImage,
-                  price: planPrice
-                } 
-              });
-              document.dispatchEvent(event);
-            }}
-          >
-            Continuar con la reserva
-          </Button>
-        </div>
-      )}
-    </div>
+            <CollapsibleContent>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Card className="bg-muted shadow-sm">
+                  <CardHeader>
+                    <CardTitle>Precio Regular</CardTitle>
+                    <CardDescription>Por persona</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">
+                      {tourPlans.group.regular} CHF
+                    </div>
+                    <Button onClick={() => handlePlanSelect('group', 'regular')} className="w-full mt-4 bg-red-600 hover:bg-red-700 text-white">
+                      Seleccionar Plan
+                    </Button>
+                  </CardContent>
+                </Card>
+                <Card className="bg-muted shadow-sm">
+                  <CardHeader>
+                    <CardTitle>Precio con Descuento</CardTitle>
+                    <CardDescription>Por persona (oferta limitada)</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">
+                      {tourPlans.group.discount} CHF
+                    </div>
+                    <Button onClick={() => handlePlanSelect('group', 'discount')} className="w-full mt-4 bg-red-600 hover:bg-red-700 text-white">
+                      Seleccionar Plan
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
+        )}
+
+        {tourPlans?.private && (
+          <Collapsible open={isPrivateOpen} onOpenChange={setIsPrivateOpen}>
+            <div className="flex items-center justify-between py-2">
+              <h3 className="text-lg font-semibold">Tour Privado</h3>
+              <CollapsibleTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  {isPrivateOpen ? (
+                    <>
+                      Menos <ChevronUp className="h-4 w-4" />
+                    </>
+                  ) : (
+                    <>
+                      Más <ChevronDown className="h-4 w-4" />
+                    </>
+                  )}
+                </Button>
+              </CollapsibleTrigger>
+            </div>
+            <CollapsibleContent>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Card className="bg-muted shadow-sm">
+                  <CardHeader>
+                    <CardTitle>Precio Regular</CardTitle>
+                    <CardDescription>Para un grupo de hasta 7 personas</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">
+                      {tourPlans.private.regular} CHF
+                    </div>
+                    <Button onClick={() => handlePlanSelect('private', 'regular')} className="w-full mt-4 bg-red-600 hover:bg-red-700 text-white">
+                      Seleccionar Plan
+                    </Button>
+                  </CardContent>
+                </Card>
+                <Card className="bg-muted shadow-sm">
+                  <CardHeader>
+                    <CardTitle>Precio con Descuento</CardTitle>
+                    <CardDescription>Para un grupo de hasta 7 personas (oferta limitada)</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">
+                      {tourPlans.private.discount} CHF
+                    </div>
+                    <Button onClick={() => handlePlanSelect('private', 'discount')} className="w-full mt-4 bg-red-600 hover:bg-red-700 text-white">
+                      Seleccionar Plan
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
+        )}
+
+        {tourPlans?.photoSession && (
+          <Collapsible open={isPhotoSessionOpen} onOpenChange={setIsPhotoSessionOpen}>
+            <div className="flex items-center justify-between py-2">
+              <h3 className="text-lg font-semibold">Tour con Sesión de Fotos</h3>
+              <CollapsibleTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  {isPhotoSessionOpen ? (
+                    <>
+                      Menos <ChevronUp className="h-4 w-4" />
+                    </>
+                  ) : (
+                    <>
+                      Más <ChevronDown className="h-4 w-4" />
+                    </>
+                  )}
+                </Button>
+              </CollapsibleTrigger>
+            </div>
+            <CollapsibleContent>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Card className="bg-muted shadow-sm">
+                  <CardHeader>
+                    <CardTitle>Precio Regular</CardTitle>
+                    <CardDescription>Incluye fotógrafo profesional</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">
+                      {tourPlans.photoSession.regular} CHF
+                    </div>
+                    <Button onClick={() => handlePlanSelect('photoSession', 'regular')} className="w-full mt-4 bg-red-600 hover:bg-red-700 text-white">
+                      Seleccionar Plan
+                    </Button>
+                  </CardContent>
+                </Card>
+                <Card className="bg-muted shadow-sm">
+                  <CardHeader>
+                    <CardTitle>Precio con Descuento</CardTitle>
+                    <CardDescription>Incluye fotógrafo profesional (oferta limitada)</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">
+                      {tourPlans.photoSession.discount} CHF
+                    </div>
+                    <Button onClick={() => handlePlanSelect('photoSession', 'discount')} className="w-full mt-4 bg-red-600 hover:bg-red-700 text-white">
+                      Seleccionar Plan
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
+        )}
+      </CardContent>
+      <CardFooter>
+        {selectedPlan && (
+          <AddToCartButton tourId={tourId} plan={selectedPlan} price={tourPlans[selectedPlan]?.regular || 0} tourTitle={tourTitle} tourImage={tourImage} />
+        )}
+      </CardFooter>
+    </Card>
   );
 };
 

@@ -8,6 +8,8 @@ const TourPersonalizadoPage = () => {
     window.scrollTo(0, 0);
   }, []);
   
+  const tourImage = "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png";
+  
   return (
     <>
       <Helmet>
@@ -22,7 +24,7 @@ const TourPersonalizadoPage = () => {
         />
       </Helmet>
       
-      <TourDetail tourId="personalizado" makeStickyBookingForm={true} />
+      <TourDetail tourId="personalizado" makeStickyBookingForm={true} tourImage={tourImage} />
     </>
   );
 };
