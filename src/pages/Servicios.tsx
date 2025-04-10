@@ -32,7 +32,7 @@ const Servicios = () => {
         {/* Idiomas alternativos */}
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/servicios" />
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/servicios" />
-        <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/servicios" />
+        <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/servicios" className="py-0" />
         <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/servicios" />
         <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com/servicios" />
       </Helmet>
@@ -47,7 +47,7 @@ const Servicios = () => {
           </div>
         </section>
         
-        <section className="bg-white py-[60px]">
+        <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <ServicesFeatures />
           </div>
