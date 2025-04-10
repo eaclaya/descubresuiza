@@ -22,16 +22,18 @@ const ImageWithFallback = ({
   onLoad,
   onError,
 }: ImageWithFallbackProps) => {
-  const [imgSrc, setImgSrc] = useState<string>(src || fallbackSrc);
+  const [imgSrc, setImgSrc] = useState<string>(src);
   const [hasError, setHasError] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  // Reset state if src changes
   useEffect(() => {
-    setImgSrc(src || fallbackSrc);
-    setHasError(false);
-    setIsLoading(true);
-  }, [src, fallbackSrc]);
+    // Reset state when src changes
+    if (src) {
+      setImgSrc(src);
+      setHasError(false);
+      setIsLoading(true);
+    }
+  }, [src]);
 
   const handleImageLoad = () => {
     setIsLoading(false);
@@ -39,16 +41,15 @@ const ImageWithFallback = ({
   };
 
   const handleImageError = () => {
-    console.warn(`Error loading image: ${imgSrc}`);
     if (!hasError && imgSrc !== fallbackSrc) {
+      console.warn(`Error loading image: ${imgSrc}, falling back to: ${fallbackSrc}`);
       setImgSrc(fallbackSrc);
       setHasError(true);
       if (onError) onError();
     } else if (hasError) {
-      // Si hasta el fallback falla, usamos una cadena vacía para no repetir el error
+      console.error(`Even fallback image failed to load: ${fallbackSrc}`);
       setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   return (
@@ -58,7 +59,7 @@ const ImageWithFallback = ({
           className="absolute inset-0 flex items-center justify-center bg-gray-100"
           style={{ width: width, height: height }}
         >
-          <div className="animate-pulse h-4 w-4 bg-gray-300 rounded-full"></div>
+          <div className="animate-spin h-4 w-4 border-2 border-red-600 rounded-full border-t-transparent"></div>
         </div>
       )}
       <img

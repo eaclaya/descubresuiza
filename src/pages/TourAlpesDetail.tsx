@@ -8,6 +8,14 @@ const TourAlpesDetail = () => {
   // Aseguramos que cuando se cargue la página, se desplace hacia arriba
   useEffect(() => {
     window.scrollTo(0, 0);
+    
+    // Limpiar cualquier cache potencial
+    const clearImageCache = () => {
+      const now = new Date().getTime();
+      localStorage.setItem('alpes-image-cache-bust', now.toString());
+    };
+    
+    clearImageCache();
   }, []);
   
   return (
@@ -29,13 +37,13 @@ const TourAlpesDetail = () => {
         <meta property="og:description" content="Tour privado por los Alpes Suizos. Visita Grindelwald, Lauterbrunnen, el Lago Lungern y las Cataratas Giessbach. Experiencia auténtica con guías expertos." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/tours/alpes" />
-        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png" />
+        <meta property="og:image" content="/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg" />
         
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Tour de los Alpes Suizos | Grindelwald, Lauterbrunnen | Descubre Suiza" />
         <meta name="twitter:description" content="Tour privado por los Alpes Suizos. Visita Grindelwald, Lauterbrunnen, el Lago Lungern y las Cataratas Giessbach. Experiencia auténtica con guías expertos." />
-        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png" />
+        <meta name="twitter:image" content="/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg" />
         
         {/* Viewport para dispositivos móviles */}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />

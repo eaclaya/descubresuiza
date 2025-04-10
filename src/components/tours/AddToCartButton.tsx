@@ -33,10 +33,17 @@ const AddToCartButton = ({ tourId, tourTitle, plan, tourImage, tourImages }: Add
       // Obtener el carrito actual o crear uno nuevo
       const currentCart = JSON.parse(localStorage.getItem('cart') || '[]');
       
-      // Determinar la imagen principal
-      const mainImage = tourImages && tourImages.length > 0 
-        ? tourImages[0] 
-        : tourImage || '/placeholder.svg';
+      // Determinar la imagen principal siguiendo la misma lógica que en TourCard
+      const getMainImage = () => {
+        if (tourImages && Array.isArray(tourImages) && tourImages.length > 0) {
+          return tourImages[0]; // Siempre la primera imagen del array
+        } else if (tourImage) {
+          return tourImage;
+        }
+        return '/placeholder.svg'; // Imagen por defecto
+      };
+      
+      const mainImage = getMainImage();
       
       // Crear el item para el carrito
       const cartItem = {

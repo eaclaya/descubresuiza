@@ -24,11 +24,27 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
   const displayRegularPrice = tour.regularPrice || (pricing?.group?.regular || displayPrice);
   const isDiscounted = displayRegularPrice > displayPrice;
   
-  // Determinar la imagen principal
-  const mainImage = tour.images && tour.images.length > 0 
-    ? tour.images[0] 
-    : tour.image_url || '/placeholder.svg';
+  // Determinar la imagen principal de forma correcta y prioritaria
+  // 1. Primera imagen del array images (si existe y tiene elementos)
+  // 2. Si no, usar image_url como fallback
+  // 3. Si ninguno existe, usar imagen por defecto
+  const getMainImage = () => {
+    if (tour.images && Array.isArray(tour.images) && tour.images.length > 0) {
+      return tour.images[0]; // Usamos siempre la primera imagen del array
+    } else if (tour.image_url) {
+      return tour.image_url;
+    }
+    return "/placeholder.svg"; // Imagen por defecto
+  };
   
+  const mainImage = getMainImage();
+  
+  // Para depuración - esto nos ayudará a entender qué imágenes se están asignando
+  console.log(`Tour ${tour.id} - ${tour.title}: usando imagen principal:`, mainImage);
+  if (tour.images) {
+    console.log(`Tour ${tour.id} - Todas las imágenes:`, tour.images);
+  }
+
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault();
     // Lógica para añadir a favoritos
