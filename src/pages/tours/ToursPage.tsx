@@ -2,12 +2,11 @@
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Filter, Search } from "lucide-react";
-import { ToursList } from "./components/ToursList";
-import { TourFilters } from "./components/TourFilters";
+import ToursList from "./components/ToursList";
+import TourFilters, { FilterState } from "./components/TourFilters";
 import { TourSearch } from "./components/TourSearch";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { FilterState } from "./components/TourFilters";
 
 // Define and export the Tour and TourPlans interfaces
 export interface Tour {
@@ -131,8 +130,8 @@ const ToursPage = () => {
             duration: tour.duration || "",
             difficulty: (tour.difficulty as "easy" | "moderate" | "challenging") || "moderate",
             category: tour.type || "cultural", // Using type as category if not provided
-            city: "zurich", // Default city
-            location: "Suiza", // Default location
+            city: tour.city || "zurich", // Default city if not provided
+            location: tour.location || "Suiza", // Default location
             features: tour.features || [],
             max_people: tour.max_people,
             rating: tour.rating,

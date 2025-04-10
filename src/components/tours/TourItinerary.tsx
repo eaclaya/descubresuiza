@@ -9,18 +9,19 @@ import {
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Clock, Star, MapPin, CheckCircle2 } from "lucide-react";
 
-interface TourStop {
+export interface TourStop {
   day: number;
   title: string;
   description: string;
   image?: string;
+  imageUrl?: string; // Added to support both image and imageUrl formats
   duration?: string;
   rating?: number;
   reviewCount?: number;
   includesEntry?: boolean;
 }
 
-interface TourItineraryProps {
+export interface TourItineraryProps {
   stops?: TourStop[];
   itinerary?: { 
     day: number; 
@@ -72,12 +73,12 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ stops, itinerary }) => {
             
             <AccordionContent className="pt-2 pb-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {(item.image || item.image) && (
+                {(item.image || item.imageUrl) && (
                   <div className="md:col-span-1">
                     <div className="rounded-md overflow-hidden">
                       <AspectRatio ratio={4 / 3}>
                         <img 
-                          src={item.image} 
+                          src={item.image || item.imageUrl} 
                           alt={item.title} 
                           className="object-cover w-full h-full"
                         />
@@ -86,7 +87,7 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ stops, itinerary }) => {
                   </div>
                 )}
                 
-                <div className={(item.image || item.image) ? "md:col-span-2" : "md:col-span-3"}>
+                <div className={(item.image || item.imageUrl) ? "md:col-span-2" : "md:col-span-3"}>
                   <p className="text-gray-600">{item.description}</p>
                   
                   {item.includesEntry && (
