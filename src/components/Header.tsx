@@ -1,44 +1,31 @@
 
 import { useState, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Search, Globe, ChevronUp } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/AuthContext";
-import { motion, AnimatePresence } from "framer-motion";
-import ImageWithFallback from "./ImageWithFallback";
+import { AnimatePresence } from "framer-motion";
 import { DesktopNav } from "./navigation/DesktopNav";
 import MobileNav from "./navigation/MobileNav";
+import HeaderLogo from "./navigation/HeaderLogo";
+import SearchButton from "./navigation/SearchButton";
 import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
+import ScrollToTopButton from "./navigation/ScrollToTopButton";
+import ReservationButton from "./navigation/ReservationButton";
 
-const languages = [{
-  code: 'es',
-  name: 'Español'
-}, {
-  code: 'en',
-  name: 'English'
-}, {
-  code: 'de',
-  name: 'Deutsch'
-}, {
-  code: 'fr',
-  name: 'Français'
-}, {
-  code: 'it',
-  name: 'Italiano'
-}];
-
-type Language = {
-  code: string;
-  name: string;
-};
+const languages = [
+  { code: 'es', name: 'Español' },
+  { code: 'en', name: 'English' },
+  { code: 'de', name: 'Deutsch' },
+  { code: 'fr', name: 'Français' },
+  { code: 'it', name: 'Italiano' }
+];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [currentLanguage, setCurrentLanguage] = useState<Language>(languages[0]);
+  const [currentLanguage, setCurrentLanguage] = useState(languages[0]);
   const [scrolled, setScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const location = useLocation();
@@ -48,6 +35,7 @@ const Header = () => {
   
   const isHomePage = location.pathname === "/";
 
+  // Update cart count from localStorage
   useEffect(() => {
     const updateCartCount = () => {
       try {
@@ -70,35 +58,22 @@ const Header = () => {
     };
   }, []);
 
+  // Handle scroll events
   useEffect(() => {
     const handleScroll = () => {
       const offset = window.scrollY;
-      if (offset > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-      
-      // Show/hide scroll to top button
-      if (offset > 300) {
-        setShowScrollTop(true);
-      } else {
-        setShowScrollTop(false);
-      }
+      setScrolled(offset > 50);
+      setShowScrollTop(offset > 300);
     };
     
     window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const changeLanguage = (lang: Language) => {
+  const changeLanguage = (lang: { code: string; name: string }) => {
     setCurrentLanguage(lang);
     console.log(`Idioma cambiado a: ${lang.name}`);
-    if (isMenuOpen) {
-      setIsMenuOpen(false);
-    }
+    if (isMenuOpen) setIsMenuOpen(false);
   };
 
   const handleSignOut = async () => {
@@ -112,23 +87,12 @@ const Header = () => {
 
   const handleLoginClick = () => {
     navigate('/login');
-    if (isMenuOpen) {
-      setIsMenuOpen(false);
-    }
+    if (isMenuOpen) setIsMenuOpen(false);
   };
 
   const handleDashboardClick = () => {
     navigate('/dashboard');
-    if (isMenuOpen) {
-      setIsMenuOpen(false);
-    }
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    if (isMenuOpen) setIsMenuOpen(false);
   };
 
   const textColorClass = isHomePage && !scrolled ? "text-black" : "text-black";
@@ -137,7 +101,7 @@ const Header = () => {
   const headerBgClass = scrolled 
     ? "bg-white shadow-md" 
     : isHomePage 
-      ? "bg-transparent" 
+      ? "bg-white bg-opacity-95" 
       : "bg-white bg-opacity-95 backdrop-blur-sm";
 
   return (
@@ -152,19 +116,7 @@ const Header = () => {
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
             <div className="flex-shrink-0">
-              <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
-                <motion.div 
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 10 }}
-                >
-                  <ImageWithFallback 
-                    src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
-                    alt="Logo Descubre Suiza" 
-                    className="h-14 w-auto"
-                    fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png"
-                  />
-                </motion.div>
-              </Link>
+              <HeaderLogo />
             </div>
             
             {/* Desktop Navigation - center aligned with more space */}
@@ -178,17 +130,11 @@ const Header = () => {
             
             {/* Right side actions */}
             <div className="hidden md:flex items-center space-x-4 lg:space-x-5">
-              <button 
+              <SearchButton 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn(
-                  "p-2 rounded-full transition-colors hover:bg-gray-100/20",
-                  iconColorClass, "hover:text-red-600"
-                )} 
-                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
-                aria-expanded={searchOpen}
-              >
-                <Search className={cn("h-5 w-5", iconColorClass)} />
-              </button>
+                isOpen={searchOpen}
+                iconColor={iconColorClass}
+              />
 
               <LanguageSelector 
                 currentLanguage={currentLanguage}
@@ -207,25 +153,16 @@ const Header = () => {
                 cartItemCount={cartItemCount}
               />
               
-              <Button 
-                className="bg-red-600 hover:bg-red-700 text-white font-medium px-6"
-                onClick={() => navigate('/tours')}
-              >
-                Reservar ahora
-              </Button>
+              <ReservationButton />
             </div>
             
             {/* Mobile navigation toggle with more space */}
             <div className="md:hidden flex items-center space-x-4">
-              <button 
+              <SearchButton 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("p-2 rounded-full transition-colors hover:bg-gray-100/20", 
-                  iconColorClass, "hover:text-red-600")} 
-                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
-                aria-expanded={searchOpen}
-              >
-                <Search className={cn("h-5 w-5", iconColorClass)} />
-              </button>
+                isOpen={searchOpen}
+                iconColor={iconColorClass}
+              />
               
               <button 
                 type="button" 
@@ -287,21 +224,7 @@ const Header = () => {
       <div className="h-20"></div>
       
       {/* Botón para volver arriba */}
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed bottom-6 right-6 bg-red-600 text-white p-3 rounded-full shadow-lg z-40 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500"
-            onClick={scrollToTop}
-            aria-label="Volver arriba"
-          >
-            <ChevronUp size={20} />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      <ScrollToTopButton isVisible={showScrollTop} />
     </>
   );
 };

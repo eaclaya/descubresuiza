@@ -89,7 +89,7 @@ const AppRoutes = () => {
       <Route path="/experiencias" element={<Experiencias />} />
       <Route path="/testimonios" element={<Testimonios />} />
       
-      {/* Rutas de experiencias detalladas */}
+      {/* Rutas de experiencias detalladas sin duplicados */}
       <Route path="/experiencias/paisajes" element={<PaisajesAlpinos />} />
       <Route path="/experiencias/lagos" element={<LagosCristalinos />} />
       <Route path="/experiencias/trenes" element={<TrenesPanoramicos />} />
@@ -106,13 +106,8 @@ const AppRoutes = () => {
       <Route path="/contacto" element={<Contacto />} />
       <Route path="/login" element={<Login />} />
       <Route path="/carrito" element={<Carrito />} />
-      <Route path="/flota" element={<Flota />} />
       
-      {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
-      <Route path="/faq" element={<FAQ />} />
-      <Route path="/testimonios" element={<Testimonios />} />
-      
-      {/* Rutas específicas de tours */}
+      {/* Rutas específicas de tours sin duplicados */}
       <Route path="/tours/zurich" element={<TourZurichDetail />} /> 
       <Route path="/tours/alpes" element={<TourAlpesDetail />} />
       <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
@@ -165,10 +160,7 @@ const AppRoutes = () => {
       <Route path="/servicios/fotografias" element={<FotografiasPage />} />
       <Route path="/servicios/consultoria" element={<ConsultoriaPage />} />
       <Route path="/servicios/guias" element={<GuiasPage />} />
-      
-      {/* New routes for FAQ and Testimonios */}
-      <Route path="/faq" element={<FAQ />} />
-      <Route path="/testimonios" element={<Testimonios />} />
+      <Route path="/flota" element={<Flota />} />
       
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
