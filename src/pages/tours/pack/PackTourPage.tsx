@@ -238,7 +238,8 @@ const PackTourPage = () => {
               "/lovable-uploads/8f830740-6246-4170-b41b-8f3c5e6e9d45.png",
               "/lovable-uploads/e239a4bd-5a81-4c2f-9048-3b64749b5617.png",
               "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png"
-            ]} 
+            ]}
+            title="Pack Promocional Descubre Suiza"
           />
 
           <div className="mt-8">
@@ -504,7 +505,10 @@ const PackTourPage = () => {
             
             <Card>
               <CardContent className="p-6">
-                <TourBookingForm />
+                <TourBookingForm 
+                  tourId="pack-promo"
+                  tourTitle={`Pack ${currentPack.name}`}
+                />
               </CardContent>
             </Card>
           </div>
@@ -516,11 +520,11 @@ const PackTourPage = () => {
         <div className="h-96 mb-8 rounded-xl overflow-hidden">
           <TourMap 
             locations={[
-              { name: "Zúrich", coordinates: [8.5417, 47.3769] },
-              { name: "Lucerna", coordinates: [8.3093, 47.0502] },
-              { name: "Monte Titlis", coordinates: [8.4249, 46.7707] },
-              { name: "Berna", coordinates: [7.4474, 46.9480] },
-              { name: "Interlaken", coordinates: [7.8632, 46.6863] }
+              { coordinates: [8.5417, 47.3769], title: "Zúrich" },
+              { coordinates: [8.3093, 47.0502], title: "Lucerna" },
+              { coordinates: [8.4249, 46.7707], title: "Monte Titlis" },
+              { coordinates: [7.4474, 46.9480], title: "Berna" },
+              { coordinates: [7.8632, 46.6863], title: "Interlaken" }
             ]} 
           />
         </div>

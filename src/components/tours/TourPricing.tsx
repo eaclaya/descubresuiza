@@ -14,23 +14,44 @@ interface TourPlanOption {
 }
 
 export interface TourPricingProps {
-  tourPlans: {
+  tourPlans?: {
     group?: TourPlanOption;
     private?: TourPlanOption;
     photoSession?: TourPlanOption;
   };
-  tourId: string;
-  tourTitle: string;
+  tourId?: string;
+  tourTitle?: string;
+  basePrice?: number;
+  currency?: string;
 }
 
-const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle }) => {
+const TourPricing: React.FC<TourPricingProps> = ({ 
+  tourPlans = {}, 
+  tourId = "", 
+  tourTitle = "",
+  basePrice,
+  currency = "CHF"
+}) => {
   const { toast } = useToast();
+  
+  // Use empty object as default if tourPlans is not provided
+  const plans = basePrice ? {
+    basic: { regular: basePrice * 1.2, discount: basePrice }
+  } : tourPlans;
+  
   const [selectedPlan, setSelectedPlan] = useState<string | null>(
-    tourPlans.group ? "group" : tourPlans.private ? "private" : "photoSession"
+    Object.keys(plans)[0] || null
   );
 
   const getPrice = (planType: string) => {
-    if (!planType || !tourPlans[planType as keyof typeof tourPlans]) return { regular: 0, discount: 0 };
+    if (basePrice && planType === 'basic') {
+      return { regular: basePrice * 1.2, discount: basePrice };
+    }
+    
+    if (!planType || !tourPlans || !tourPlans[planType as keyof typeof tourPlans]) {
+      return { regular: 0, discount: 0 };
+    }
+    
     return tourPlans[planType as keyof typeof tourPlans] as TourPlanOption;
   };
 
@@ -42,6 +63,8 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle 
         return "Tour privado";
       case "photoSession":
         return "Tour con fotógrafo";
+      case "basic":
+        return "Plan Básico";
       default:
         return "Plan desconocido";
     }
@@ -74,7 +97,7 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle 
         onValueChange={handleSelectionChange}
         className="gap-3"
       >
-        {Object.keys(tourPlans).map((planType) => {
+        {Object.keys(plans).map((planType) => {
           const prices = getPrice(planType);
           const planName = getPlanName(planType);
           const savings = calculateSavings(prices.regular, prices.discount);
@@ -102,11 +125,11 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle 
                     <div className="mt-2">
                       <div className="flex items-baseline gap-2">
                         <span className="text-2xl font-bold text-red-600">
-                          CHF {prices.discount}
+                          {currency} {prices.discount}
                         </span>
                         {prices.regular > prices.discount && (
                           <span className="text-sm text-gray-500 line-through">
-                            CHF {prices.regular}
+                            {currency} {prices.regular}
                           </span>
                         )}
                         
@@ -165,6 +188,23 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle 
                             <li className="flex items-center">
                               <Check className="w-4 h-4 text-green-500 mr-2" />
                               Recibe 50+ fotos editadas
+                            </li>
+                          </ul>
+                        )}
+                        
+                        {planType === "basic" && (
+                          <ul className="space-y-1">
+                            <li className="flex items-center">
+                              <Check className="w-4 h-4 text-green-500 mr-2" />
+                              Acceso a todas las atracciones principales
+                            </li>
+                            <li className="flex items-center">
+                              <Check className="w-4 h-4 text-green-500 mr-2" />
+                              Guía en español
+                            </li>
+                            <li className="flex items-center">
+                              <Check className="w-4 h-4 text-green-500 mr-2" />
+                              Transporte incluido
                             </li>
                           </ul>
                         )}

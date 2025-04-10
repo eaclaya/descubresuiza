@@ -4,17 +4,53 @@ import { MapPin, Navigation, Maximize, Minimize } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
+interface Location {
+  lat?: number;
+  lng?: number;
+  coordinates?: [number, number]; // Format [longitude, latitude]
+  title?: string;
+  name?: string;
+}
+
 interface TourMapProps {
   lat?: number;
   lng?: number;
   zoom?: number;
-  locations?: Array<{ lat: number; lng: number; title: string }>;
+  locations?: Location[];
 }
 
 const TourMap: React.FC<TourMapProps> = ({ lat, lng, zoom = 8, locations = [] }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [mapKey, setMapKey] = useState<string>("");
   const mapContainerRef = useRef<HTMLDivElement>(null);
+  
+  // Process locations to normalize coordinate format
+  const processedLocations = locations.map(location => {
+    // If we have coordinates in the format [longitude, latitude]
+    if (location.coordinates) {
+      return {
+        lng: location.coordinates[0],
+        lat: location.coordinates[1],
+        title: location.title || location.name || "Ubicación" 
+      };
+    }
+    
+    // If we have lat/lng directly
+    if (location.lat !== undefined && location.lng !== undefined) {
+      return {
+        lat: location.lat,
+        lng: location.lng,
+        title: location.title || location.name || "Ubicación"
+      };
+    }
+    
+    // Default location if none provided
+    return {
+      lat: lat || 46.8182,
+      lng: lng || 8.2275,
+      title: location.title || location.name || "Ubicación"
+    };
+  });
 
   // Function to load Google Maps API dynamically
   useEffect(() => {
@@ -34,7 +70,11 @@ const TourMap: React.FC<TourMapProps> = ({ lat, lng, zoom = 8, locations = [] })
     }, 300);
   };
 
-  if (!lat || !lng) {
+  // Use first location if lat/lng not provided
+  const mapLat = lat || (processedLocations.length > 0 ? processedLocations[0].lat : 46.8182); // Default to center of Switzerland
+  const mapLng = lng || (processedLocations.length > 0 ? processedLocations[0].lng : 8.2275);
+
+  if (!mapLat || !mapLng) {
     return (
       <div className="h-64 w-full bg-gray-200 rounded-lg flex items-center justify-center">
         <div className="text-center space-y-2">
@@ -79,7 +119,7 @@ const TourMap: React.FC<TourMapProps> = ({ lat, lng, zoom = 8, locations = [] })
                   size="icon"
                   className="bg-white/80 hover:bg-white shadow-md"
                   onClick={() => {
-                    window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`, '_blank');
+                    window.open(`https://www.google.com/maps/dir/?api=1&destination=${mapLat},${mapLng}`, '_blank');
                   }}
                 >
                   <Navigation className="h-4 w-4" />
@@ -102,15 +142,15 @@ const TourMap: React.FC<TourMapProps> = ({ lat, lng, zoom = 8, locations = [] })
             height="100%"
             style={{ border: 0 }}
             loading="lazy"
-            src={`https://www.google.com/maps/embed/v1/place?key=${mapKey}&q=${lat},${lng}&zoom=${zoom}`}
+            src={`https://www.google.com/maps/embed/v1/place?key=${mapKey}&q=${mapLat},${mapLng}&zoom=${zoom}`}
           ></iframe>
           
           {/* Location markers would be rendered here in a real implementation */}
-          {locations.length > 0 && isExpanded && (
+          {processedLocations.length > 0 && isExpanded && (
             <div className="absolute bottom-4 left-4 bg-white/90 p-3 rounded-lg shadow-md max-w-xs max-h-48 overflow-y-auto">
               <h4 className="font-medium mb-2">Puntos de interés</h4>
               <ul className="space-y-1">
-                {locations.map((location, index) => (
+                {processedLocations.map((location, index) => (
                   <li key={index} className="flex items-center text-sm">
                     <MapPin className="h-3 w-3 mr-1 text-red-500" />
                     {location.title}

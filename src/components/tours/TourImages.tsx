@@ -6,12 +6,12 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface TourImagesProps {
   images: string[];
-  title: string;
+  title?: string; // Make title optional since some components don't provide it
 }
 
 const TourImages: React.FC<TourImagesProps> = ({
   images,
-  title
+  title = "Tour en Suiza" // Default title if not provided
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLoading, setIsLoading] = useState<boolean[]>([]);

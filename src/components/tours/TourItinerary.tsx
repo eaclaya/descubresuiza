@@ -10,21 +10,30 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Clock, Star, MapPin, CheckCircle2 } from "lucide-react";
 
 interface TourStop {
-  id: string;
+  day: number;
   title: string;
-  duration: string;
   description: string;
-  imageUrl?: string;
+  image?: string;
+  duration?: string;
   rating?: number;
   reviewCount?: number;
   includesEntry?: boolean;
 }
 
 interface TourItineraryProps {
-  stops: TourStop[];
+  stops?: TourStop[];
+  itinerary?: { 
+    day: number; 
+    title: string; 
+    description: string; 
+    image: string;
+  }[];
 }
 
-const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
+const TourItinerary: React.FC<TourItineraryProps> = ({ stops, itinerary }) => {
+  // Use stops if provided, otherwise use itinerary
+  const itineraryItems = stops || itinerary || [];
+  
   return (
     <div className="space-y-2">
       <p className="text-gray-600 mb-4">
@@ -32,26 +41,28 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
       </p>
       
       <Accordion type="single" collapsible className="w-full">
-        {stops.map((stop, index) => (
-          <AccordionItem key={stop.id} value={stop.id} className="border-b">
+        {itineraryItems.map((item, index) => (
+          <AccordionItem key={`day-${item.day || index}`} value={`day-${item.day || index}`} className="border-b">
             <AccordionTrigger className="hover:no-underline py-4">
               <div className="flex items-start gap-3 text-left">
                 <div className="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center flex-shrink-0">
-                  {index + 1}
+                  {item.day || index + 1}
                 </div>
                 <div>
-                  <h4 className="font-medium text-gray-900">{stop.title}</h4>
+                  <h4 className="font-medium text-gray-900">{item.title}</h4>
                   <div className="flex items-center gap-4 text-sm text-gray-500 mt-1">
-                    <div className="flex items-center">
-                      <Clock className="w-4 h-4 mr-1" />
-                      <span>{stop.duration}</span>
-                    </div>
+                    {item.duration && (
+                      <div className="flex items-center">
+                        <Clock className="w-4 h-4 mr-1" />
+                        <span>{item.duration}</span>
+                      </div>
+                    )}
                     
-                    {stop.rating && (
+                    {item.rating && (
                       <div className="flex items-center">
                         <Star className="w-4 h-4 mr-1 text-yellow-400 fill-yellow-400" />
-                        <span>{stop.rating.toFixed(1)}</span>
-                        {stop.reviewCount && <span className="text-gray-400 ml-1">({stop.reviewCount})</span>}
+                        <span>{item.rating.toFixed(1)}</span>
+                        {item.reviewCount && <span className="text-gray-400 ml-1">({item.reviewCount})</span>}
                       </div>
                     )}
                   </div>
@@ -61,13 +72,13 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
             
             <AccordionContent className="pt-2 pb-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {stop.imageUrl && (
+                {(item.image || item.image) && (
                   <div className="md:col-span-1">
                     <div className="rounded-md overflow-hidden">
                       <AspectRatio ratio={4 / 3}>
                         <img 
-                          src={stop.imageUrl} 
-                          alt={stop.title} 
+                          src={item.image} 
+                          alt={item.title} 
                           className="object-cover w-full h-full"
                         />
                       </AspectRatio>
@@ -75,10 +86,10 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
                   </div>
                 )}
                 
-                <div className={stop.imageUrl ? "md:col-span-2" : "md:col-span-3"}>
-                  <p className="text-gray-600">{stop.description}</p>
+                <div className={(item.image || item.image) ? "md:col-span-2" : "md:col-span-3"}>
+                  <p className="text-gray-600">{item.description}</p>
                   
-                  {stop.includesEntry && (
+                  {item.includesEntry && (
                     <div className="flex items-center mt-3 text-green-600">
                       <CheckCircle2 className="w-5 h-5 mr-2" />
                       <span className="text-sm">Entrada incluida</span>

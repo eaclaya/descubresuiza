@@ -1,23 +1,13 @@
 
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { Filter, Search } from "lucide-react";
-import { TourCard } from "./components/TourCard";
 import { ToursList } from "./components/ToursList";
 import { TourFilters } from "./components/TourFilters";
 import { TourSearch } from "./components/TourSearch";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
+import { FilterState } from "./components/TourFilters";
 
 // Define and export the Tour and TourPlans interfaces
 export interface Tour {
@@ -51,22 +41,6 @@ export interface TourPlans {
     private?: { regular: number; discount: number };
     photoSession?: { regular: number; discount: number };
   };
-}
-
-// Define TourFiltersProps to match usage
-export interface TourFiltersProps {
-  filters: FilterState;
-  setFilters: React.Dispatch<React.SetStateAction<FilterState>>;
-  tourCategories: { value: string; label: string; }[];
-  tourCities: { value: string; label: string; }[];
-  tourDifficulties: { value: string; label: string; }[];
-}
-
-interface FilterState {
-  category: string;
-  city: string;
-  difficulty: string;
-  priceRange: [number, number];
 }
 
 const initialFilterState: FilterState = {
@@ -104,7 +78,7 @@ const ToursPage = () => {
   const [filteredTours, setFilteredTours] = useState<Tour[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
-  const [filters, setFilters] = useState(initialFilterState);
+  const [filters, setFilters] = useState<FilterState>(initialFilterState);
   const [loading, setLoading] = useState(true);
   const [totalTours, setTotalTours] = useState(0);
 
