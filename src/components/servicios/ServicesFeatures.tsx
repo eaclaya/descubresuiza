@@ -1,10 +1,7 @@
-
 import React from "react";
 import { Clock, Globe, HeartHandshake, CreditCard } from "lucide-react";
-
 const ServicesFeatures: React.FC = () => {
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+  return <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <div>
         <h2 className="text-3xl font-bold mb-6">¿Por qué elegir nuestros servicios?</h2>
         <p className="text-gray-600 mb-8">
@@ -64,22 +61,12 @@ const ServicesFeatures: React.FC = () => {
       
       <div className="relative">
         <div className="rounded-2xl overflow-hidden shadow-md">
-          <img 
-            src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
-            alt="Paisaje suizo con montañas" 
-            className="w-full h-full object-cover"
-          />
+          <img src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Paisaje suizo con montañas" className="w-full h-full object-cover" />
         </div>
         <div className="absolute -bottom-6 -left-6 w-1/2 rounded-lg overflow-hidden shadow-md">
-          <img 
-            src="https://images.unsplash.com/photo-1508964942882-e2cd3dd94fbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
-            alt="Experiencia en Suiza" 
-            className="w-full h-full object-cover"
-          />
+          
         </div>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default ServicesFeatures;
