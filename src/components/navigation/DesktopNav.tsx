@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -27,8 +26,7 @@ const navItems: NavItem[] = [
       { path: "/tours/alpes", text: "Alpes Suizos" },
       { path: "/tours/appenzell", text: "Appenzell" },
       { path: "/tours/pack", text: "Pack Promocional" },
-      { path: "/tours/privados", text: "Tours Privados" },
-      { path: "/tours/grupos", text: "Tours en Grupo" }
+      { path: "/tours/personalizado", text: "Tour Personalizado en Suiza" }
     ]
   },
   { 
@@ -85,7 +83,6 @@ export function DesktopNav({
     setActiveSubmenu(null);
   };
 
-  // Determinar el color del texto según la condición
   const textColorClass = isHomePage && !isScrolled ? "text-black" : navTextColor;
 
   return (
@@ -119,7 +116,7 @@ export function DesktopNav({
                 className={cn(
                   "ml-1 h-4 w-4 transition-transform duration-200",
                   activeSubmenu === item.path && "rotate-180",
-                  textColorClass // Aplicar el mismo color de texto al ícono
+                  textColorClass
                 )} 
               />
             )}

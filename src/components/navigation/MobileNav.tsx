@@ -1,4 +1,3 @@
-
 import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -33,12 +32,10 @@ const MobileNav = ({
 }: MobileNavProps) => {
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
   
-  // Toggle submenú
   const toggleSubmenu = (path: string) => {
     setOpenSubmenu(openSubmenu === path ? null : path);
   };
 
-  // Definir los elementos del menú con sus submenús - nuevo orden
   const navLinks = [
     { 
       path: "/tours", 
@@ -49,8 +46,7 @@ const MobileNav = ({
         { path: "/tours/alpes", text: "Alpes Suizos" },
         { path: "/tours/appenzell", text: "Appenzell" },
         { path: "/tours/pack", text: "Pack Promocional" },
-        { path: "/tours/privados", text: "Tours Privados" },
-        { path: "/tours/grupos", text: "Tours en Grupo" }
+        { path: "/tours/personalizado", text: "Tour Personalizado en Suiza" }
       ]
     },
     { 
@@ -180,7 +176,6 @@ const MobileNav = ({
           </nav>
           
           <div className="mt-6 pt-6 border-t border-gray-200">
-            {/* Selector de idioma para móvil */}
             <div className="mb-6">
               <div className="flex items-center mb-4">
                 <Globe className="h-5 w-5 text-black mr-3" />
@@ -204,7 +199,6 @@ const MobileNav = ({
               </div>
             </div>
             
-            {/* Botones de usuario y carrito para móvil */}
             <div className="space-y-4">
               <Link 
                 to="/carrito" 
