@@ -4,11 +4,9 @@ import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MapPin, Clock, Users, Star, ChevronRight } from "lucide-react";
+import { MapPin, Clock, Users, Star, ChevronDown } from "lucide-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Tour, TourPlans } from "../ToursPage";
-import ImageWithFallback from "@/components/ImageWithFallback";
-import PrivateTourBadge from "@/components/tours/PrivateTourBadge";
 
 interface TourCardProps {
   tour: Tour;
@@ -30,19 +28,15 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
     // Lógica para añadir a favoritos
   };
 
-  // Usamos image_url directamente ya que mainImage no está definido en el tipo Tour
-  const tourImage = tour.image_url;
-
   return (
     <motion.div variants={variants}>
       <Card className="overflow-hidden h-full flex flex-col transition-all duration-300 hover:shadow-lg group">
         <Link to={`/tour/${tour.id}`} className="relative">
           <AspectRatio ratio={3/2} className="relative overflow-hidden">
-            <ImageWithFallback 
-              src={tourImage} 
+            <img 
+              src={tour.image_url} 
               alt={tour.title} 
               className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-              fallbackSrc="/placeholder.svg"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           </AspectRatio>
@@ -50,7 +44,12 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
           <div className="absolute top-0 left-0 w-full p-3 flex justify-between items-start">
             <div className="flex gap-2">
               {tour.type && (
-                <PrivateTourBadge type={tour.type} />
+                <Badge className={`
+                  ${tour.type === 'grupal' ? 'bg-blue-600' : 'bg-purple-600'} 
+                  text-white hover:${tour.type === 'grupal' ? 'bg-blue-700' : 'bg-purple-700'}
+                `}>
+                  Tour {tour.type}
+                </Badge>
               )}
               
               {isDiscounted && (
@@ -130,9 +129,9 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
             
             <div className="mt-4">
               <Link to={`/tour/${tour.id}`} className="block">
-                <Button className="w-full bg-red-600 hover:bg-red-700 shadow-sm flex justify-between">
-                  <span>Ver detalles</span>
-                  <ChevronRight className="h-4 w-4 ml-1.5" />
+                <Button className="w-full bg-red-600 hover:bg-red-700 shadow-sm">
+                  <ChevronDown className="h-4 w-4 mr-1.5" />
+                  Ver detalles
                 </Button>
               </Link>
             </div>

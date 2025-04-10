@@ -8,9 +8,6 @@ const TourZurichDetail = () => {
     window.scrollTo(0, 0);
   }, []);
   
-  // Definimos la primera imagen del tour como imagen principal
-  const tourImage = "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png";
-  
   return (
     <>
       <Helmet>
@@ -29,7 +26,7 @@ const TourZurichDetail = () => {
       <TourDetail 
         tourId="zurich" 
         makeStickyBookingForm={true} 
-        tourImage={tourImage}
+        tourImage="/lovable-uploads/ed41a584-8320-48ad-a714-1af1ce53d80a.png"
       />
     </>
   );

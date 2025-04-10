@@ -5,7 +5,6 @@ import { ShoppingCart } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from 'react-router-dom';
-import ImageWithFallback from "@/components/ImageWithFallback";
 
 // Define TourPlan type locally since it's not exported from TourPricing
 interface TourPlan {
@@ -17,11 +16,10 @@ interface TourPlan {
 interface AddToCartButtonProps {
   tourId: string;
   tourTitle: string;
-  tourImage: string; // Add image to props
   plan: TourPlan;
 }
 
-const AddToCartButton = ({ tourId, tourTitle, tourImage, plan }: AddToCartButtonProps) => {
+const AddToCartButton = ({ tourId, tourTitle, plan }: AddToCartButtonProps) => {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -33,12 +31,11 @@ const AddToCartButton = ({ tourId, tourTitle, tourImage, plan }: AddToCartButton
       // Obtener el carrito actual o crear uno nuevo
       const currentCart = JSON.parse(localStorage.getItem('cart') || '[]');
       
-      // Crear el item para el carrito con la imagen correcta
+      // Crear el item para el carrito
       const cartItem = {
         id: `${tourId}-${plan.id}-${Date.now()}`,
         tourId,
         tourTitle,
-        tourImage, // Aseguramos que se use la imagen correcta
         planId: plan.id,
         planName: plan.name,
         price: plan.discountPrice,
@@ -53,7 +50,7 @@ const AddToCartButton = ({ tourId, tourTitle, tourImage, plan }: AddToCartButton
       // Mostrar notificación de éxito
       toast({
         title: "¡Agregado al carrito!",
-        description: `${tourTitle} - ${plan.name} ha sido agregado a tu carrito`,
+        description: `${plan.name} ha sido agregado a tu carrito`,
         duration: 3000,
       });
       
