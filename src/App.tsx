@@ -98,6 +98,9 @@ const AppRoutes = () => {
       <Route path="/experiencias/invierno" element={<Navigate to="/inspiracion/alpes" replace />} />
       <Route path="/experiencias/ciudades" element={<Navigate to="/inspiracion/zurich" replace />} />
       
+      {/* Redireccion para la ruta /appenzell -> /tours/appenzell */}
+      <Route path="/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
+      
       <Route path="/servicios" element={<Servicios />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:postId" element={<BlogPost />} />
