@@ -26,7 +26,7 @@ const TourZurichDetail = () => {
       <TourDetail 
         tourId="zurich" 
         makeStickyBookingForm={true} 
-        tourImage="/lovable-uploads/5b57e7b1-7af7-4d29-8c20-9a5a4f5d1831.png"
+        tourImage="/lovable-uploads/ed41a584-8320-48ad-a714-1af1ce53d80a.png"
       />
     </>
   );
