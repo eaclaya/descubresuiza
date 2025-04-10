@@ -47,7 +47,8 @@ import MisReservas from "./pages/MisReservas";
 import Carrito from "./pages/Carrito";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import Flota from "./pages/flota";
-import TransladosPage from "./pages/traslados";
+import TransladosPage from "./pages/traslados/TransladosPage";
+import FotografiasPage from "./pages/servicios/fotografias/FotografiasPage";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -151,10 +152,10 @@ const AppRoutes = () => {
       <Route path="/politica-cookies" element={<PoliticaCookies />} />
       <Route path="/faq" element={<FAQ />} />
 
-      {/* Rutas de submenu para servicios con páginas placeholder */}
+      {/* Rutas de submenu para servicios con páginas específicas */}
       <Route path="/servicios/traslados" element={<TransladosPage />} />
+      <Route path="/servicios/fotografias" element={<FotografiasPage />} />
       <Route path="/servicios/guias" element={<PlaceholderPage />} />
-      <Route path="/servicios/fotografias" element={<PlaceholderPage />} />
       <Route path="/servicios/consultoria" element={<PlaceholderPage />} />
       
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
