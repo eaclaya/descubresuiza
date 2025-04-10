@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -95,7 +96,10 @@ const Tours = () => {
   const locations = [
     "Zúrich", 
     "Alpes Suizos", 
-    "Appenzell"
+    "Appenzell", 
+    "Interlaken", 
+    "Lucerna", 
+    "Berna"
   ];
   
   const durations = [
@@ -122,7 +126,6 @@ const Tours = () => {
         let alpesExists = false;
         let appenzellExists = false;
         let packExists = false;
-        let personalizadoExists = false;
         let tours = [];
         
         if (data && data.length > 0) {
@@ -130,11 +133,10 @@ const Tours = () => {
           alpesExists = data.some(tour => tour.title === "Tour de los Alpes Suizos" || tour.id === "alpes");
           appenzellExists = data.some(tour => tour.title === "Tour de Appenzell" || tour.id === "appenzell");
           packExists = data.some(tour => tour.title === "Pack Promocional 3 Tours Privados" || tour.id === "pack");
-          personalizadoExists = data.some(tour => tour.title === "Tour Personalizado en Suiza" || tour.id === "personalizado");
           tours = data;
         }
         
-        if (!zurichExists || !alpesExists || !appenzellExists || !packExists || !personalizadoExists) {
+        if (!zurichExists || !alpesExists || !appenzellExists || !packExists) {
           const defaultTours = [
             {
               id: "zurich",
@@ -148,12 +150,57 @@ const Tours = () => {
                 "Recorrido a pie por Zúrich", 
                 "Visita a la Fábrica de Chocolate Lindt"
               ],
-              image_url: "/lovable-uploads/3d51085f-f731-4fdf-9929-5e9413906a5c.png",
+              image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
               type: "grupal",
               max_people: 7,
               rating: 4.9,
               reviewsCount: 28,
               location: "Zúrich"
+            },
+            {
+              id: "interlaken",
+              title: "Tour de Interlaken y región de Jungfrau",
+              description: "Explora Interlaken, la puerta de entrada a los Alpes suizos, y maravíllate con sus impresionantes paisajes y actividades al aire libre en la región de Jungfrau.",
+              price: 190,
+              regularPrice: 210,
+              duration: "1 día",
+              features: ["Recorrido por el centro de Interlaken", "Visita al mirador de Harder Kulm", "Experiencia en barco por el lago Brienz"],
+              image_url: "https://images.unsplash.com/photo-1520100021585-8231b16c5221?q=80&w=1170",
+              type: "grupal",
+              max_people: 6,
+              rating: 4.8,
+              reviewsCount: 15,
+              location: "Interlaken"
+            },
+            {
+              id: "lucerna",
+              title: "Tour de Lucerna y Monte Pilatus",
+              description: "Visita la encantadora ciudad de Lucerna, con su famoso Puente de la Capilla y sube al impresionante Monte Pilatus para disfrutar de vistas panorámicas.",
+              price: 160,
+              regularPrice: 180,
+              duration: "1 día",
+              features: ["Visita al Puente de la Capilla", "Ascenso al Monte Pilatus", "Recorrido por el casco antiguo"],
+              image_url: "https://images.unsplash.com/photo-1574368726242-9d7ca8802d3f?q=80&w=1170",
+              type: "privado",
+              max_people: 4,
+              rating: 4.7,
+              reviewsCount: 23,
+              location: "Lucerna"
+            },
+            {
+              id: "berna",
+              title: "Tour de Berna, Capital de Suiza",
+              description: "Explora la pintoresca capital de Suiza, Patrimonio de la Humanidad por la UNESCO, con sus calles medievales y encantadoras fuentes históricas.",
+              price: 155,
+              regularPrice: 175,
+              duration: "6 horas",
+              features: ["Visita al casco histórico", "Torre del Reloj (Zytglogge)", "Foso de los osos"],
+              image_url: "https://images.unsplash.com/photo-1599828132297-12b789326f22?q=80&w=1035&auto=format&fit=crop",
+              type: "grupal",
+              max_people: 8,
+              rating: 4.6,
+              reviewsCount: 19,
+              location: "Berna"
             },
             {
               id: "alpes",
@@ -188,7 +235,7 @@ const Tours = () => {
                 "Cervecería Brauerei Locher",
                 "Museo del Chocolate Chocolarium"
               ],
-              image_url: "/lovable-uploads/DSC01240.jpg",
+              image_url: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?q=80&w=1170",
               type: "grupal",
               max_people: 7,
               rating: 4.7,
@@ -208,32 +255,12 @@ const Tours = () => {
                 "Descubrimiento de Appenzell",
                 "Guía exclusivo multilingüe los 3 días"
               ],
-              image_url: "/lovable-uploads/Lauterbrunnen4.jpg",
+              image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
               type: "privado",
               max_people: 6,
               rating: 5.0,
               reviewsCount: 8,
               location: "Zúrich, Alpes y Appenzell"
-            },
-            {
-              id: "personalizado",
-              title: "Tour Personalizado en Suiza",
-              description: "Diseña tu propio viaje por Suiza, con itinerarios a medida según tus preferencias, tiempo y presupuesto. Tú eliges qué quieres ver y nosotros lo hacemos realidad.",
-              price: 850,
-              regularPrice: 950,
-              duration: "Flexible",
-              features: [
-                "Itinerario 100% personalizado", 
-                "Guía privado multilingüe", 
-                "Transporte exclusivo Mercedes",
-                "Asesoramiento especializado"
-              ],
-              image_url: "https://images.unsplash.com/photo-1486299267070-83823f5448dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-              type: "privado",
-              max_people: 6,
-              rating: 5.0,
-              reviewsCount: 12,
-              location: "A elección del cliente"
             }
           ];
           
@@ -242,7 +269,6 @@ const Tours = () => {
             if (defaultTour.id === "alpes" && alpesExists) return false;
             if (defaultTour.id === "appenzell" && appenzellExists) return false;
             if (defaultTour.id === "pack" && packExists) return false;
-            if (defaultTour.id === "personalizado" && personalizadoExists) return false;
             return true;
           });
           
@@ -265,7 +291,7 @@ const Tours = () => {
               "Recorrido a pie por Zúrich", 
               "Visita a la Fábrica de Chocolate Lindt"
             ],
-            image_url: "/lovable-uploads/3d51085f-f731-4fdf-9929-5e9413906a5c.png",
+            image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
             type: "grupal",
             max_people: 7,
             rating: 4.9,
@@ -305,7 +331,7 @@ const Tours = () => {
               "Cervecería Brauerei Locher",
               "Museo del Chocolate Chocolarium"
             ],
-            image_url: "/lovable-uploads/DSC01240.jpg",
+            image_url: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?q=80&w=1170",
             type: "grupal",
             max_people: 7,
             rating: 4.7,
@@ -325,32 +351,12 @@ const Tours = () => {
               "Descubrimiento de Appenzell",
               "Guía exclusivo multilingüe los 3 días"
             ],
-            image_url: "/lovable-uploads/Lauterbrunnen4.jpg",
+            image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
             type: "privado",
             max_people: 6,
             rating: 5.0,
             reviewsCount: 8,
             location: "Zúrich, Alpes y Appenzell"
-          },
-          {
-            id: "personalizado",
-            title: "Tour Personalizado en Suiza",
-            description: "Diseña tu propio viaje por Suiza, con itinerarios a medida según tus preferencias, tiempo y presupuesto. Tú eliges qué quieres ver y nosotros lo hacemos realidad.",
-            price: 850,
-            regularPrice: 950,
-            duration: "Flexible",
-            features: [
-              "Itinerario 100% personalizado", 
-              "Guía privado multilingüe", 
-              "Transporte exclusivo Mercedes",
-              "Asesoramiento especializado"
-            ],
-            image_url: "https://images.unsplash.com/photo-1486299267070-83823f5448dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            type: "privado",
-            max_people: 6,
-            rating: 5.0,
-            reviewsCount: 12,
-            location: "A elección del cliente"
           }
         ]);
       } finally {
@@ -364,10 +370,12 @@ const Tours = () => {
   const filterTours = () => {
     let filtered = [...tours];
     
+    // Filtrado por tipo (pestaña activa)
     if (activeTab !== "all") {
       filtered = filtered.filter(tour => tour.type === activeTab);
     }
     
+    // Filtrado por término de búsqueda
     if (searchTerm.trim() !== "") {
       const term = searchTerm.toLowerCase();
       filtered = filtered.filter(tour => 
@@ -377,6 +385,7 @@ const Tours = () => {
       );
     }
     
+    // Filtrado por ubicación
     if (selectedLocations.length > 0) {
       filtered = filtered.filter(tour => 
         tour.location && selectedLocations.some(location => 
@@ -385,6 +394,7 @@ const Tours = () => {
       );
     }
     
+    // Filtrado por duración
     if (selectedDurations.length > 0) {
       filtered = filtered.filter(tour => {
         if (!tour.duration) return false;
@@ -415,10 +425,12 @@ const Tours = () => {
       });
     }
     
+    // Filtrado por rango de precio
     filtered = filtered.filter(tour => 
       tour.price >= priceRange[0] && tour.price <= priceRange[1]
     );
     
+    // Ordenamiento
     switch (sortOrder) {
       case "price_asc":
         filtered.sort((a, b) => a.price - b.price);
@@ -476,6 +488,7 @@ const Tours = () => {
   const filteredTours = filterTours();
   const hasActiveFilters = selectedLocations.length > 0 || selectedDurations.length > 0 || priceRange[0] > 0 || priceRange[1] < 3000 || searchTerm.trim() !== "";
 
+  // Variantes para animación
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -497,11 +510,11 @@ const Tours = () => {
         <title>Tours en Suiza | Descubre Suiza</title>
         <meta 
           name="description" 
-          content="Explora nuestra selección de tours privados y grupales en Suiza. Visita Zúrich, los Alpes Suizos, Appenzell y disfruta de experiencias personalizadas con guías locales expertos." 
+          content="Explora nuestra selección de tours privados y grupales en Suiza. Visita Zúrich, Interlaken, los Alpes Suizos, las Cataratas del Rin, la fábrica de chocolate Lindt y mucho más con guías locales expertos." 
         />
         <meta 
           name="keywords" 
-          content="tours suiza, excursiones suiza, visitar zurich, alpes suizos, appenzell, tours privados, tours grupales, tour personalizado" 
+          content="tours suiza, excursiones suiza, visitar zurich, cataratas del rin, chocolate lindt, alpes suizos, tours privados, tours grupales" 
         />
       </Helmet>
       
@@ -552,8 +565,8 @@ const Tours = () => {
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" className="border-white text-white hover:bg-red-700 hover:border-red-700">
-                  <Link to="/tours/personalizado" className="flex items-center">
-                    Tour personalizado
+                  <Link to="/contacto" className="flex items-center">
+                    Solicitar tour personalizado
                   </Link>
                 </Button>
               </motion.div>
@@ -618,6 +631,7 @@ const Tours = () => {
                     <div className="py-4">
                       <ScrollArea className="h-[70vh]">
                         <div className="space-y-6 pr-4">
+                          {/* Filtro por ubicación */}
                           <div>
                             <h3 className="text-lg font-medium mb-3">Ubicación</h3>
                             <div className="space-y-2">
@@ -636,6 +650,7 @@ const Tours = () => {
                           
                           <Separator />
                           
+                          {/* Filtro por duración */}
                           <div>
                             <h3 className="text-lg font-medium mb-3">Duración</h3>
                             <div className="space-y-2">
@@ -654,6 +669,7 @@ const Tours = () => {
                           
                           <Separator />
                           
+                          {/* Filtro por rango de precio */}
                           <div>
                             <h3 className="text-lg font-medium mb-3">Rango de precio</h3>
                             <div className="flex items-center justify-between mb-2">
@@ -666,6 +682,7 @@ const Tours = () => {
                               </div>
                             </div>
                             <div className="py-4">
+                              {/* Aquí iría un componente Slider que no implementamos por simplicidad */}
                               <p className="text-sm text-gray-500 italic">
                                 Nota: En esta versión demostrativa, el rango de precio es fijo.
                               </p>
@@ -827,16 +844,14 @@ const Tours = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <Link to="/tours/personalizado">
+              <Link to="/contacto">
                 <Button size="lg" className="bg-white text-red-600 hover:bg-gray-100 shadow-md">
-                  Crear tour personalizado
+                  Contáctanos para un tour personalizado
                 </Button>
               </Link>
-              <Link to="/faq">
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-red-700 hover:border-red-700">
-                  Ver preguntas frecuentes
-                </Button>
-              </Link>
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-red-700 hover:border-red-700">
+                Ver preguntas frecuentes
+              </Button>
             </motion.div>
           </div>
         </section>

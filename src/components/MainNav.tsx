@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Flame, HelpCircle, Compass, Wand2 } from "lucide-react";
+import { Flame, HelpCircle, Compass, Coffee } from "lucide-react";
 
 export function MainNav({
   className,
@@ -24,40 +24,18 @@ export function MainNav({
         </span>
       </Link>
       <Link
-        to="/tours/zurich"
+        to="/servicios"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title="Tour por Zúrich"
+        title="Nuestros servicios exclusivos"
       >
-        Zúrich
-      </Link>
-      <Link
-        to="/tours/alpes"
-        className="text-sm font-medium transition-colors hover:text-red-600"
-        title="Tour por los Alpes Suizos"
-      >
-        Alpes Suizos
-      </Link>
-      <Link
-        to="/tours/appenzell"
-        className="text-sm font-medium transition-colors hover:text-red-600"
-        title="Tour por Appenzell"
-      >
-        Appenzell
-      </Link>
-      <Link
-        to="/tours/pack"
-        className="text-sm font-medium transition-colors hover:text-red-600"
-        title="Pack promocional de tours"
-      >
-        Pack Promocional
+        Servicios
       </Link>
       <Link
         to="/tours/personalizado"
-        className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
+        className="text-sm font-medium transition-colors hover:text-red-600"
         title="Crea tu tour a medida"
       >
         Tour Personalizado
-        <Wand2 className="h-3.5 w-3.5 ml-1" />
       </Link>
       <Link
         to="/experiencias"
@@ -66,6 +44,42 @@ export function MainNav({
       >
         Experiencias
         <Compass className="h-3.5 w-3.5 ml-1" />
+      </Link>
+      <Link
+        to="/experiencias/paisajes"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Majestuosos paisajes alpinos suizos"
+      >
+        Paisajes Alpinos
+      </Link>
+      <Link
+        to="/experiencias/lagos"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Hermosos lagos cristalinos de Suiza"
+      >
+        Lagos
+      </Link>
+      <Link
+        to="/experiencias/trenes"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Viajes en trenes panorámicos por Suiza"
+      >
+        Trenes
+      </Link>
+      <Link
+        to="/experiencias/gastronomia"
+        className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
+        title="Delicias de la gastronomía suiza"
+      >
+        Gastronomía
+        <Coffee className="h-3.5 w-3.5 ml-1" />
+      </Link>
+      <Link
+        to="/testimonios"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Opiniones de nuestros clientes"
+      >
+        Testimonios
       </Link>
       <Link
         to="/sobre-nosotros"

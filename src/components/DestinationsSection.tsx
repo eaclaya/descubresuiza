@@ -3,39 +3,55 @@ import { ChevronRight, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-
 const destinations = [{
   id: 1,
   name: "Zúrich",
-  image: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
+  image: "https://images.unsplash.com/photo-1515488764276-beab7607c1e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
   description: "La mayor ciudad de Suiza, combina un vibrante entorno urbano con hermosos paisajes naturales.",
   link: "/tours/zurich"
 }, {
   id: 2,
   name: "Los Alpes Suizos",
-  image: "/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png",
+  image: "https://images.unsplash.com/photo-1531210483974-4f8c1f33fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
   description: "Majestuosas montañas con picos nevados, glaciares y vistas panorámicas impresionantes.",
   link: "/tours/alpes"
 }, {
   id: 3,
-  name: "Appenzell",
-  image: "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png",
-  description: "Una de las regiones más tradicionales de Suiza, famosa por su cultura, quesos y paisajes idílicos.",
-  link: "/tours/appenzell"
+  name: "Interlaken",
+  image: "https://images.unsplash.com/photo-1520681279154-51b3fb4ea0f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "Ciudad turística ubicada entre los lagos Thun y Brienz, puerta de entrada a las montañas.",
+  link: "/experiencias/lagos"
 }, {
   id: 4,
-  name: "Pack Promocional",
-  image: "/lovable-uploads/Lauterbrunnen4.jpg",
-  description: "Disfruta de tres tours en uno y ahorra un 20% sobre el precio individual.",
-  link: "/tours/pack"
+  name: "Lucerna",
+  image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "Pintoresca ciudad con el famoso Puente de la Capilla y rodeada por el lago de los Cuatro Cantones.",
+  link: "/experiencias"
 }, {
   id: 5,
-  name: "Tour Personalizado",
-  image: "https://images.unsplash.com/photo-1486299267070-83823f5448dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-  description: "Crea tu propio itinerario a medida según tus preferencias y tiempo disponible.",
-  link: "/tours/personalizado"
+  name: "Grindelwald",
+  image: "https://images.unsplash.com/photo-1531973486364-58a703d5734c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "Aldea alpina con vistas impresionantes al glaciar y la cara norte del Eiger.",
+  link: "/experiencias"
+}, {
+  id: 6,
+  name: "Berna",
+  image: "https://images.unsplash.com/photo-1576878176876-517cdb8006ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "La capital de Suiza con su hermoso casco antiguo, declarado Patrimonio de la Humanidad.",
+  link: "/experiencias"
+}, {
+  id: 7,
+  name: "Lausana",
+  image: "https://images.unsplash.com/photo-1582005450386-52b25f82d9bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "Ciudad olímpica a orillas del Lago Lemán, sede del Comité Olímpico Internacional.",
+  link: "/experiencias"
+}, {
+  id: 8,
+  name: "Zermatt",
+  image: "https://images.unsplash.com/photo-1565108140427-f2dec7ee78c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+  description: "Famoso pueblo alpino al pie del Matterhorn, conocido por sus estaciones de esquí.",
+  link: "/experiencias"
 }];
-
 const DestinationsSection = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const itemsPerPage = 4;
@@ -54,10 +70,10 @@ const DestinationsSection = () => {
             Explora Suiza
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-            Descubre Nuestros Tours
+            Explora lo Mejor de Suiza
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Explora los destinos más impresionantes de Suiza con nuestros tours diseñados para ofrecerte una experiencia inolvidable.
+            Descubre los destinos más impresionantes que Suiza tiene para ofrecer, desde ciudades históricas hasta maravillas naturales en los Alpes.
           </p>
         </div>
 
@@ -110,5 +126,4 @@ const DestinationsSection = () => {
       </div>
     </section>;
 };
-
 export default DestinationsSection;

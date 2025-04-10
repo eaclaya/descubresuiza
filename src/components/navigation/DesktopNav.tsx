@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { ChevronDown, Flame, Wand2 } from "lucide-react";
+import { ChevronDown, Flame } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type SubmenuItem = {
@@ -14,7 +14,6 @@ type NavItem = {
   path: string;
   text: string;
   highlight?: boolean;
-  icon?: React.ReactNode;
   submenu?: SubmenuItem[];
 };
 
@@ -28,7 +27,8 @@ const navItems: NavItem[] = [
       { path: "/tours/alpes", text: "Alpes Suizos" },
       { path: "/tours/appenzell", text: "Appenzell" },
       { path: "/tours/pack", text: "Pack Promocional" },
-      { path: "/tours/personalizado", text: "Tour Personalizado en Suiza" }
+      { path: "/tours/privados", text: "Tours Privados" },
+      { path: "/tours/grupos", text: "Tours en Grupo" }
     ]
   },
   { 
@@ -85,6 +85,7 @@ export function DesktopNav({
     setActiveSubmenu(null);
   };
 
+  // Determinar el color del texto según la condición
   const textColorClass = isHomePage && !isScrolled ? "text-black" : navTextColor;
 
   return (
@@ -113,15 +114,12 @@ export function DesktopNav({
                 Lo más deseado
               </span>
             )}
-            {item.path === "/tours/personalizado" && (
-              <Wand2 className="h-3.5 w-3.5 ml-1" />
-            )}
             {item.submenu && (
               <ChevronDown 
                 className={cn(
                   "ml-1 h-4 w-4 transition-transform duration-200",
                   activeSubmenu === item.path && "rotate-180",
-                  textColorClass
+                  textColorClass // Aplicar el mismo color de texto al ícono
                 )} 
               />
             )}
