@@ -127,11 +127,12 @@ const ToursPage = () => {
             description: tour.description || "",
             image_url: tour.image_url || "",
             price: tour.price || 0,
+            regularPrice: tour.regular_price,
             duration: tour.duration || "",
             difficulty: (tour.difficulty as "easy" | "moderate" | "challenging") || "moderate",
-            category: tour.type || "cultural", // Using type as category if not provided
+            category: tour.category || tour.type || "cultural", // Using type or category if available
             city: tour.city || "zurich", // Default city if not provided
-            location: tour.location || "Suiza", // Default location
+            location: tour.location || "Suiza", // Default location if not provided
             features: tour.features || [],
             max_people: tour.max_people,
             rating: tour.rating,

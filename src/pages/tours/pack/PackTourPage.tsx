@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -519,12 +518,12 @@ const PackTourPage = () => {
         <h2 className="text-2xl font-bold mb-6">Ubicaciones que visitarás</h2>
         <div className="h-96 mb-8 rounded-xl overflow-hidden">
           <TourMap 
-            locations={[
-              { coordinates: [8.5417, 47.3769], title: "Zúrich" },
-              { coordinates: [8.3093, 47.0502], title: "Lucerna" },
-              { coordinates: [8.4249, 46.7707], title: "Monte Titlis" },
-              { coordinates: [7.4474, 46.9480], title: "Berna" },
-              { coordinates: [7.8632, 46.6863], title: "Interlaken" }
+            markers={[
+              { lat: 47.3769, lng: 8.5417, title: "Zúrich" },
+              { lat: 47.0502, lng: 8.3093, title: "Lucerna" },
+              { lat: 46.7707, lng: 8.4249, title: "Monte Titlis" },
+              { lat: 46.9480, lng: 7.4474, title: "Berna" },
+              { lat: 46.6863, lng: 7.8632, title: "Interlaken" }
             ]} 
           />
         </div>
