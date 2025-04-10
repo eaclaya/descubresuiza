@@ -16,10 +16,11 @@ interface TourPlan {
 interface AddToCartButtonProps {
   tourId: string;
   tourTitle: string;
+  tourImage: string; // Add image to props
   plan: TourPlan;
 }
 
-const AddToCartButton = ({ tourId, tourTitle, plan }: AddToCartButtonProps) => {
+const AddToCartButton = ({ tourId, tourTitle, tourImage, plan }: AddToCartButtonProps) => {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -36,6 +37,7 @@ const AddToCartButton = ({ tourId, tourTitle, plan }: AddToCartButtonProps) => {
         id: `${tourId}-${plan.id}-${Date.now()}`,
         tourId,
         tourTitle,
+        tourImage, // Add image to cart item
         planId: plan.id,
         planName: plan.name,
         price: plan.discountPrice,
@@ -50,7 +52,7 @@ const AddToCartButton = ({ tourId, tourTitle, plan }: AddToCartButtonProps) => {
       // Mostrar notificación de éxito
       toast({
         title: "¡Agregado al carrito!",
-        description: `${plan.name} ha sido agregado a tu carrito`,
+        description: `${tourTitle} - ${plan.name} ha sido agregado a tu carrito`,
         duration: 3000,
       });
       

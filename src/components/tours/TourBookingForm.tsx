@@ -1,24 +1,29 @@
 
 import React, { useState, useEffect } from "react";
+import { Calendar as CalendarIcon, ShoppingCart } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
-import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, ShoppingCart } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
 export interface TourBookingFormProps {
   tourId: string;
   tourTitle: string;
+  tourImage?: string;
   planId?: string;
   planName?: string;
   price?: number;
 }
 
-const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) => {
+const TourBookingForm: React.FC<TourBookingFormProps> = ({ 
+  tourId, 
+  tourTitle,
+  tourImage
+}) => {
   const { toast } = useToast();
   const [date, setDate] = useState<Date>();
   const [numPeople, setNumPeople] = useState(1);
@@ -72,6 +77,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
         id: `${tourId}-${planId}-${Date.now()}`,
         tourId,
         tourTitle,
+        tourImage, // Include the tour image
         planId: planId,
         planName: planName,
         price: price,

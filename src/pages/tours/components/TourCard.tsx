@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MapPin, Clock, Users, Star, ChevronDown } from "lucide-react";
+import { MapPin, Clock, Users, Star, ChevronRight } from "lucide-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Tour, TourPlans } from "../ToursPage";
 
@@ -48,7 +48,7 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
                   ${tour.type === 'grupal' ? 'bg-blue-600' : 'bg-purple-600'} 
                   text-white hover:${tour.type === 'grupal' ? 'bg-blue-700' : 'bg-purple-700'}
                 `}>
-                  Tour {tour.type}
+                  Tour {tour.type === 'privado' ? 'privado' : 'grupal'}
                 </Badge>
               )}
               
@@ -129,9 +129,9 @@ export const TourCard = ({ tour, pricing, variants }: TourCardProps) => {
             
             <div className="mt-4">
               <Link to={`/tour/${tour.id}`} className="block">
-                <Button className="w-full bg-red-600 hover:bg-red-700 shadow-sm">
-                  <ChevronDown className="h-4 w-4 mr-1.5" />
-                  Ver detalles
+                <Button className="w-full bg-red-600 hover:bg-red-700 shadow-sm flex justify-between">
+                  <span>Ver detalles</span>
+                  <ChevronRight className="h-4 w-4 ml-1.5" />
                 </Button>
               </Link>
             </div>
