@@ -50,13 +50,11 @@ export const ToursList = ({
         initial="hidden"
         animate="show"
       >
+        {/* Se han eliminado las cards de tours, pero se mantiene la estructura */}
         {tours.map((tour) => (
-          <TourCard 
-            key={tour.id} 
-            tour={tour} 
-            pricing={tourPrices[tour.id]}
-            variants={item}
-          />
+          <div key={tour.id} className="border border-dashed border-gray-300 rounded p-4 flex items-center justify-center">
+            <p className="text-gray-500">Tour {tour.id} - Vista eliminada</p>
+          </div>
         ))}
       </motion.div>
       
