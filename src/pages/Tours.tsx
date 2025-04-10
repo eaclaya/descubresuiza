@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -5,7 +6,7 @@ import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Clock, Users, Star, Search, Filter, Sliders, X, ChevronDown } from "lucide-react";
@@ -58,6 +59,118 @@ interface TourPlans {
     photoSession?: { regular: number; discount: number };
   };
 }
+
+// Definición del componente TourCard
+const TourCard = ({ 
+  tour, 
+  pricing, 
+  variants 
+}: { 
+  tour: Tour; 
+  pricing: TourPlans[string]; 
+  variants: any;
+}) => {
+  return (
+    <motion.div 
+      className="h-full flex flex-col"
+      variants={variants}
+    >
+      <Card className="overflow-hidden h-full flex flex-col">
+        <div className="relative">
+          <AspectRatio ratio={16/9}>
+            <img 
+              src={tour.image_url} 
+              alt={tour.title} 
+              className="object-cover w-full h-full"
+            />
+          </AspectRatio>
+          {tour.regularPrice && tour.regularPrice > tour.price && (
+            <Badge className="absolute top-2 right-2 bg-red-600">
+              {Math.round((1 - tour.price / tour.regularPrice) * 100)}% DESCUENTO
+            </Badge>
+          )}
+          {tour.type && (
+            <Badge className="absolute top-2 left-2 bg-white text-black">
+              {tour.type === "grupal" ? "Tour Grupal" : "Tour Privado"}
+            </Badge>
+          )}
+        </div>
+        
+        <CardContent className="py-4 flex-grow">
+          <div className="flex items-center space-x-1 text-yellow-500 mb-2">
+            <Star className="fill-yellow-500 h-4 w-4" />
+            <span className="font-medium">{tour.rating?.toFixed(1) || "Nuevo"}</span>
+            {tour.reviewsCount && (
+              <span className="text-gray-500 text-sm">({tour.reviewsCount} opiniones)</span>
+            )}
+          </div>
+          
+          <h3 className="text-xl font-bold mb-2 line-clamp-2">{tour.title}</h3>
+          
+          <div className="flex items-center text-gray-500 mb-3 text-sm gap-x-4">
+            <div className="flex items-center">
+              <Clock className="h-4 w-4 mr-1" /> 
+              <span>{tour.duration}</span>
+            </div>
+            {tour.max_people && (
+              <div className="flex items-center">
+                <Users className="h-4 w-4 mr-1" /> 
+                <span>Máx. {tour.max_people} pers.</span>
+              </div>
+            )}
+            {tour.location && (
+              <div className="flex items-center">
+                <MapPin className="h-4 w-4 mr-1" /> 
+                <span>{tour.location}</span>
+              </div>
+            )}
+          </div>
+          
+          <p className="text-gray-600 mb-4 line-clamp-3">{tour.description}</p>
+          
+          <div>
+            <h4 className="font-medium text-sm mb-2">Incluye:</h4>
+            <ul className="space-y-1">
+              {tour.features.slice(0, 3).map((feature, index) => (
+                <li key={index} className="text-sm text-gray-600 flex items-start">
+                  <span className="text-red-600 mr-2">✓</span>
+                  <span className="line-clamp-1">{feature}</span>
+                </li>
+              ))}
+              {tour.features.length > 3 && (
+                <li className="text-sm text-gray-500 italic">
+                  Y {tour.features.length - 3} más...
+                </li>
+              )}
+            </ul>
+          </div>
+        </CardContent>
+        
+        <CardFooter className="pt-0 flex-col items-stretch border-t p-4 bg-gray-50 mt-auto">
+          <div className="flex justify-between items-center mb-3">
+            <div>
+              <span className="text-2xl font-bold text-red-600">
+                {tour.price} CHF
+              </span>
+              {tour.regularPrice && tour.regularPrice > tour.price && (
+                <span className="text-gray-500 line-through ml-2 text-sm">
+                  {tour.regularPrice} CHF
+                </span>
+              )}
+            </div>
+            <span className="text-sm text-gray-500">por persona</span>
+          </div>
+          
+          <Button className="w-full bg-red-600 hover:bg-red-700">
+            <Link to={`/tours/${tour.id}`} className="w-full flex justify-center">
+              Ver detalles
+            </Link>
+          </Button>
+        </CardFooter>
+      </Card>
+    </motion.div>
+  );
+};
 
 const Tours = () => {
   const [tours, setTours] = useState<Tour[]>([]);
@@ -760,4 +873,69 @@ const Tours = () => {
                     </div>
                   ) : filteredTours.length > 0 ? (
                     <motion.div 
-                      className="grid grid-cols-1 md:grid-
+                      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                      variants={container}
+                      initial="hidden"
+                      animate="show"
+                    >
+                      {filteredTours
+                        .filter(tour => tour.type === "grupal")
+                        .map((tour) => (
+                          <TourCard 
+                            key={tour.id} 
+                            tour={tour} 
+                            pricing={tourPrices[tour.id]}
+                            variants={item}
+                          />
+                        ))}
+                    </motion.div>
+                  ) : (
+                    <div className="text-center py-12">
+                      <p className="text-gray-500 mb-4">No se encontraron tours grupales que coincidan con tu búsqueda.</p>
+                      <Button variant="outline" onClick={resetFilters}>Limpiar filtros</Button>
+                    </div>
+                  )}
+                </TabsContent>
+                
+                <TabsContent value="privado" className="mt-0">
+                  {loading ? (
+                    <div className="flex justify-center py-12">
+                      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+                    </div>
+                  ) : filteredTours.length > 0 ? (
+                    <motion.div 
+                      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                      variants={container}
+                      initial="hidden"
+                      animate="show"
+                    >
+                      {filteredTours
+                        .filter(tour => tour.type === "privado")
+                        .map((tour) => (
+                          <TourCard 
+                            key={tour.id} 
+                            tour={tour} 
+                            pricing={tourPrices[tour.id]}
+                            variants={item}
+                          />
+                        ))}
+                    </motion.div>
+                  ) : (
+                    <div className="text-center py-12">
+                      <p className="text-gray-500 mb-4">No se encontraron tours privados que coincidan con tu búsqueda.</p>
+                      <Button variant="outline" onClick={resetFilters}>Limpiar filtros</Button>
+                    </div>
+                  )}
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </section>
+      </main>
+      
+      <Footer />
+    </div>
+  );
+};
+
+export default Tours;
