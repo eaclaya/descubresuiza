@@ -7,6 +7,8 @@ import TourFilters, { FilterState } from "./components/TourFilters";
 import { TourSearch } from "./components/TourSearch";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 // Define and export the Tour and TourPlans interfaces
 export interface Tour {
@@ -98,7 +100,31 @@ const ToursPage = () => {
   };
 
   // Sample tour prices for the ToursList component
-  const tourPrices: TourPlans = {};
+  const tourPrices: TourPlans = {
+    "zurich": {
+      group: { regular: 195, discount: 170 },
+      private: { regular: 850, discount: 750 },
+      photoSession: { regular: 1200, discount: 1050 }
+    },
+    "alpes": {
+      group: { regular: 250, discount: 220 },
+      private: { regular: 950, discount: 850 },
+      photoSession: { regular: 1400, discount: 1250 }
+    },
+    "appenzell": {
+      group: { regular: 180, discount: 160 },
+      private: { regular: 800, discount: 720 },
+      photoSession: { regular: 1150, discount: 1000 }
+    },
+    "pack": {
+      group: { regular: 550, discount: 450 },
+      private: { regular: 2300, discount: 1950 },
+      photoSession: { regular: 3200, discount: 2800 }
+    },
+    "personalizado": {
+      group: { regular: 300, discount: 260 }
+    }
+  };
 
   // Function to reset filters
   const resetFilters = () => {
@@ -147,9 +173,133 @@ const ToursPage = () => {
             updated_at: tour.updated_at
           }));
 
-          setTours(mappedTours);
-          setFilteredTours(mappedTours);
-          setTotalTours(mappedTours.length);
+          // Add some example tours if there aren't any
+          if (mappedTours.length === 0) {
+            const exampleTours: Tour[] = [
+              {
+                id: "zurich",
+                title: "Tour de Zúrich",
+                name: "Tour de Zúrich",
+                description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura, gastronomía y naturaleza en un tour inolvidable por la ciudad.",
+                image_url: "/lovable-uploads/ed41a584-8320-48ad-a714-1af1ce53d80a.png",
+                price: 170,
+                regularPrice: 195,
+                duration: "1 día",
+                difficulty: "moderate",
+                category: "cultural",
+                city: "zurich",
+                location: "Zúrich, Suiza",
+                max_people: 7,
+                rating: 4.9,
+                reviewsCount: 28,
+                type: "grupal",
+                features: [
+                  "Visita a las Cascadas del Rin",
+                  "Recorrido a pie por Zúrich",
+                  "Visita a la Fábrica de Chocolate Lindt"
+                ]
+              },
+              {
+                id: "alpes",
+                title: "Tour a los Alpes Suizos",
+                name: "Tour a los Alpes Suizos",
+                description: "Explora los majestuosos Alpes Suizos con este increíble tour que te llevará a los lugares más impresionantes de la región.",
+                image_url: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png",
+                price: 220,
+                regularPrice: 250,
+                duration: "1 día",
+                difficulty: "moderate",
+                category: "adventure",
+                city: "interlaken",
+                location: "Alpes Suizos",
+                max_people: 6,
+                rating: 5.0,
+                reviewsCount: 34,
+                type: "grupal",
+                features: [
+                  "Visita al Monte Titlis",
+                  "Teleférico a la cima",
+                  "Glaciar y puente colgante"
+                ]
+              },
+              {
+                id: "appenzell",
+                title: "Tour a Appenzell",
+                name: "Tour a Appenzell",
+                description: "Descubre la región más tradicional de Suiza con este tour a Appenzell, donde podrás conocer sus costumbres, paisajes y gastronomía.",
+                image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+                price: 160,
+                regularPrice: 180,
+                duration: "1 día",
+                difficulty: "easy",
+                category: "cultural",
+                city: "appenzell",
+                location: "Appenzell, Suiza",
+                max_people: 7,
+                rating: 4.8,
+                reviewsCount: 19,
+                type: "grupal",
+                features: [
+                  "Visita a fábrica de quesos",
+                  "Recorrido por el pueblo típico",
+                  "Degustación de productos locales"
+                ]
+              },
+              {
+                id: "pack",
+                title: "Pack Promocional 3 Tours",
+                name: "Pack Promocional 3 Tours",
+                description: "Aprovecha este pack promocional que incluye los tours de Zúrich, Alpes Suizos y Appenzell a un precio especial.",
+                image_url: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
+                price: 450,
+                regularPrice: 550,
+                duration: "3 días",
+                difficulty: "moderate",
+                category: "cultural",
+                city: "zurich",
+                location: "Suiza",
+                max_people: 6,
+                rating: 5.0,
+                reviewsCount: 12,
+                type: "grupal",
+                features: [
+                  "3 Tours completos",
+                  "20% de descuento",
+                  "Transporte entre ciudades"
+                ]
+              },
+              {
+                id: "personalizado",
+                title: "Tour Personalizado",
+                name: "Tour Personalizado",
+                description: "Crea tu propio itinerario y disfruta de un tour a medida según tus preferencias y tiempo disponible.",
+                image_url: "/lovable-uploads/73d17189-e053-4a89-b3bb-d15935eb6052.png",
+                price: 260,
+                regularPrice: 300,
+                duration: "Variable",
+                difficulty: "easy",
+                category: "personalizado",
+                city: "zurich",
+                location: "A elección",
+                max_people: 4,
+                rating: 5.0,
+                reviewsCount: 8,
+                type: "personalizado",
+                features: [
+                  "Itinerario personalizado",
+                  "Guía privado",
+                  "Transporte incluido"
+                ]
+              }
+            ];
+            setTours(exampleTours);
+            setFilteredTours(exampleTours);
+            setTotalTours(exampleTours.length);
+          } else {
+            setTours(mappedTours);
+            setFilteredTours(mappedTours);
+            setTotalTours(mappedTours.length);
+          }
         }
       } catch (error) {
         console.error("Failed to fetch tours:", error);
@@ -196,6 +346,8 @@ const ToursPage = () => {
         <meta name="description" content="Descubre nuestros tours exclusivos por Suiza: Visita Zúrich, los Alpes Suizos, Appenzell y más. Tours personalizados y en grupo por Suiza." />
         <meta name="keywords" content="tours suiza, viaje suiza, tour zurich, alpes suizos, turismo suiza" />
       </Helmet>
+      
+      <Header />
       
       <div className="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
         <div className="md:flex md:items-center md:justify-between mb-8">
@@ -247,6 +399,8 @@ const ToursPage = () => {
           </div>
         )}
       </div>
+      
+      <Footer />
     </>
   );
 };
