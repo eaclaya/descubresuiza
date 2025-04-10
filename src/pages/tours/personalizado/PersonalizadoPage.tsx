@@ -43,7 +43,7 @@ const PersonalizadoPage = () => {
         <meta property="og:description" content="Diseña tu propio tour en Suiza con expertos locales. Tours completamente personalizados según tus intereses, tiempo y presupuesto." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/tours/personalizado" />
-        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/a54bde6b-7354-4aa3-aab0-2da71df82eda.png" />
+        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/518e23a1-0e57-48c5-86b5-75da53e07e13.png" />
       </Helmet>
       
       <Header />
@@ -83,9 +83,9 @@ const PersonalizadoPage = () => {
               
               <div className="w-full max-w-4xl">
                 <img
-                  src="/lovable-uploads/a54bde6b-7354-4aa3-aab0-2da71df82eda.png"
-                  alt="Tour personalizado en Suiza con vistas panorámicas"
-                  title="Diseña tu propia aventura en Suiza"
+                  src="/lovable-uploads/518e23a1-0e57-48c5-86b5-75da53e07e13.png"
+                  alt="Tour personalizado en Suiza con vistas panorámicas del Matterhorn"
+                  title="Diseña tu propia aventura en los Alpes Suizos"
                   className="w-full h-auto rounded-xl shadow-lg"
                 />
               </div>
@@ -209,29 +209,29 @@ const PersonalizadoPage = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4">
                   <img 
-                    src="https://images.unsplash.com/photo-1515488764276-beab7607c1d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                    alt="Grupo familiar en un tour personalizado en los Alpes Suizos" 
+                    src="/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" 
+                    alt="Familia disfrutando de un paseo por la ciudad vieja de Zúrich" 
                     title="Disfruta de momentos familiares inolvidables en Suiza"
                     className="rounded-lg shadow-md h-40 w-full object-cover sm:h-48 lg:h-64"
                   />
                   <img 
-                    src="https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                    alt="Vista panorámica de un lago suizo durante un tour a medida" 
-                    title="Descubre los paisajes más impresionantes con nuestros tours personalizados"
+                    src="/lovable-uploads/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png" 
+                    alt="Castillo de Chillon junto al lago Lemán en Suiza" 
+                    title="Descubre los castillos históricos de Suiza"
                     className="rounded-lg shadow-md h-48 w-full object-cover lg:h-60"
                   />
                 </div>
                 <div className="space-y-4 mt-6">
                   <img 
-                    src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                    alt="Montañas majestuosas durante un tour personalizado en Suiza" 
+                    src="/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png" 
+                    alt="Impresionantes montañas alpinas durante un tour personalizado en Suiza" 
                     title="Tours exclusivos por los Alpes Suizos"
                     className="rounded-lg shadow-md h-48 w-full object-cover lg:h-60"
                   />
                   <img 
-                    src="https://images.unsplash.com/photo-1516550893923-42d28e5677af?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                    alt="Experiencia gastronómica personalizada en un tour privado" 
-                    title="Experiencias gastronómicas únicas en Suiza"
+                    src="/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png" 
+                    alt="Valle alpino con cascada y pueblos tradicionales suizos" 
+                    title="Experiencias únicas en los valles suizos"
                     className="rounded-lg shadow-md h-40 w-full object-cover sm:h-48 lg:h-64"
                   />
                 </div>
@@ -256,47 +256,47 @@ const PersonalizadoPage = () => {
                 {
                   title: "Ciudades históricas",
                   description: "Zürich, Berna, Lucerna, Ginebra y más, con visitas guiadas a medida.",
-                  image: "https://images.unsplash.com/photo-1515488764276-beab7607c1d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  image: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png"
                 },
                 {
                   title: "Alpes suizos",
                   description: "Jungfraujoch, Zermatt, Interlaken y otros destinos alpinos impresionantes.",
-                  image: "https://images.unsplash.com/photo-1452440635861-98ba9abd1a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  image: "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
                 },
                 {
                   title: "Experiencias gastronómicas",
                   description: "Degustaciones de chocolates, quesos, vinos y platos tradicionales suizos.",
-                  image: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  image: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png"
                 },
                 {
                   title: "Actividades de aventura",
                   description: "Senderismo, esquí, parapente, rafting y más experiencias emocionantes.",
-                  image: "https://images.unsplash.com/photo-1527234534933-54912a56daec?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  image: "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png"
                 },
                 {
                   title: "Cultura y tradiciones",
                   description: "Festivales locales, museos, talleres artesanales y experiencias culturales auténticas.",
-                  image: "https://images.unsplash.com/photo-1434620881077-5a6a4d715e4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  image: "/lovable-uploads/c8e93392-4386-4e3b-90dd-5f921e699d0d.png"
                 },
                 {
                   title: "Tesoros escondidos",
                   description: "Pueblos pintorescos, miradores secretos y rutas poco conocidas pero espectaculares.",
-                  image: "https://images.unsplash.com/photo-1508487459906-40b56c2a8a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  image: "/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png"
                 },
                 {
                   title: "Trenes panorámicos",
                   description: "Glacier Express, Bernina Express y otras rutas ferroviarias con vistas impresionantes.",
-                  image: "https://images.unsplash.com/photo-1540026285379-27158cb77f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  image: "/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png"
                 },
                 {
                   title: "Lagos suizos",
                   description: "Paseos en barco, actividades acuáticas y visitas a pueblos lacustres.",
-                  image: "https://images.unsplash.com/photo-1482192505345-5655af888cc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png"
                 },
                 {
                   title: "Fotografía especializada",
                   description: "Tours diseñados para capturar las mejores imágenes con consejos profesionales.",
-                  image: "https://images.unsplash.com/photo-1455894127589-22f75500213a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  image: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png"
                 }
               ].map((item, index) => (
                 <motion.div 
