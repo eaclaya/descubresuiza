@@ -3,7 +3,7 @@ import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { User, ShoppingCart, ChevronDown, Globe, Flame, HelpCircle, MessageSquareQuote, Info, Users, Car, Camera } from 'lucide-react';
+import { User, ShoppingCart, ChevronDown, Globe, Flame, HelpCircle, MessageSquareQuote, Info, Users, Car, Camera, Wand2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface MobileNavProps {
@@ -25,6 +25,7 @@ interface NavLinkItem {
   highlight?: boolean;
   submenu?: NavLinkItem[];
   icon?: React.ComponentType<{ className?: string }>;
+  special?: boolean;
 }
 
 const MobileNav = ({
@@ -55,9 +56,14 @@ const MobileNav = ({
         { path: "/tours/zurich", text: "Zurich" },
         { path: "/tours/alpes", text: "Alpes Suizos" },
         { path: "/tours/appenzell", text: "Appenzell" },
-        { path: "/tours/pack", text: "Pack Promocional" },
-        { path: "/tours/personalizado", text: "Tour Personalizado" }
+        { path: "/tours/pack", text: "Pack Promocional" }
       ]
+    },
+    { 
+      path: "/tours/personalizado", 
+      text: "Tour Personalizado", 
+      icon: Wand2,
+      special: true 
     },
     { 
       path: "/servicios", 
@@ -168,6 +174,15 @@ const MobileNav = ({
                       )}
                     </AnimatePresence>
                   </>
+                ) : link.special ? (
+                  <Link 
+                    to={link.path} 
+                    className="flex items-center py-3 px-4 my-2 text-base font-bold text-white bg-gradient-to-r from-swiss-red-400 to-swiss-red-600 hover:from-swiss-red-500 hover:to-swiss-red-700 shadow-md rounded-lg transition-all duration-150"
+                    onClick={onClose}
+                  >
+                    {link.icon && <link.icon className="mr-3 h-5 w-5 text-white" />}
+                    {link.text}
+                  </Link>
                 ) : (
                   <Link 
                     to={link.path} 

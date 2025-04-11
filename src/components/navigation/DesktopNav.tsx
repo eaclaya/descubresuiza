@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { ChevronDown, Flame, HelpCircle, MessageSquareQuote, Users, Car, Info, Camera } from "lucide-react";
+import { ChevronDown, Flame, HelpCircle, MessageSquareQuote, Users, Car, Info, Camera, Wand2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
@@ -18,6 +18,7 @@ type NavItem = {
   highlight?: boolean;
   submenu?: SubmenuItem[];
   icon?: React.ComponentType<{ className?: string }>;
+  special?: boolean;
 };
 
 const navItems: NavItem[] = [
@@ -30,9 +31,14 @@ const navItems: NavItem[] = [
       { path: "/tours/zurich", text: "Zúrich" },
       { path: "/tours/alpes", text: "Alpes Suizos" },
       { path: "/tours/appenzell", text: "Appenzell" },
-      { path: "/tours/pack", text: "Pack Promocional" },
-      { path: "/tours/personalizado", text: "Tour Personalizado" }
+      { path: "/tours/pack", text: "Pack Promocional" }
     ]
+  },
+  { 
+    path: "/tours/personalizado", 
+    text: "Tour Personalizado", 
+    icon: Wand2,
+    special: true 
   },
   { 
     path: "/servicios", 
@@ -94,34 +100,49 @@ export function DesktopNav({
           onMouseEnter={() => handleMouseEnter(item.path)}
           onMouseLeave={handleMouseLeave}
         >
-          <Link
-            to={item.path}
-            className={cn(
-              "flex items-center text-sm font-medium transition-colors hover:text-red-600 whitespace-nowrap",
-              textColorClass
-            )}
-            aria-expanded={activeSubmenu === item.path}
-            aria-haspopup={item.submenu ? "true" : "false"}
-          >
-            {item.icon && <item.icon className="mr-1 h-4 w-4" aria-hidden="true" />}
-            {item.text}
-            {item.highlight && (
-              <span className="ml-1 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
-                <Flame className="h-3 w-3 mr-0.5" aria-hidden="true" />
-                <span>Popular</span>
-              </span>
-            )}
-            {item.submenu && (
-              <ChevronDown 
-                className={cn(
-                  "ml-1 h-4 w-4 transition-transform duration-200",
-                  activeSubmenu === item.path && "rotate-180",
-                  textColorClass
-                )} 
-                aria-hidden="true"
-              />
-            )}
-          </Link>
+          {item.special ? (
+            <Link
+              to={item.path}
+              className={cn(
+                "flex items-center text-sm font-medium transition-colors whitespace-nowrap px-3 py-1.5 rounded-full",
+                "bg-gradient-to-r from-swiss-red-400 to-swiss-red-600 text-white hover:from-swiss-red-500 hover:to-swiss-red-700 shadow-md hover:shadow-lg transform hover:scale-105 transition-all"
+              )}
+              aria-expanded={activeSubmenu === item.path}
+              aria-haspopup={item.submenu ? "true" : "false"}
+            >
+              {item.icon && <item.icon className="mr-1 h-4 w-4" aria-hidden="true" />}
+              <span className="font-bold">{item.text}</span>
+            </Link>
+          ) : (
+            <Link
+              to={item.path}
+              className={cn(
+                "flex items-center text-sm font-medium transition-colors hover:text-red-600 whitespace-nowrap",
+                textColorClass
+              )}
+              aria-expanded={activeSubmenu === item.path}
+              aria-haspopup={item.submenu ? "true" : "false"}
+            >
+              {item.icon && <item.icon className="mr-1 h-4 w-4" aria-hidden="true" />}
+              {item.text}
+              {item.highlight && (
+                <span className="ml-1 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
+                  <Flame className="h-3 w-3 mr-0.5" aria-hidden="true" />
+                  <span>Popular</span>
+                </span>
+              )}
+              {item.submenu && (
+                <ChevronDown 
+                  className={cn(
+                    "ml-1 h-4 w-4 transition-transform duration-200",
+                    activeSubmenu === item.path && "rotate-180",
+                    textColorClass
+                  )} 
+                  aria-hidden="true"
+                />
+              )}
+            </Link>
+          )}
           
           {item.submenu && (
             <AnimatePresence>
