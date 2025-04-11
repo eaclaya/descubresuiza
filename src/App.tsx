@@ -18,14 +18,6 @@ import TourPersonalizado from "./pages/TourPersonalizado";
 import PersonalizadoPage from "./pages/tours/personalizado";
 import Testimonios from "./pages/Testimonios";
 import Contacto from "./pages/contacto";
-import Experiencias from "./pages/experiencias";
-import PaisajesAlpinos from "./pages/experiencias/PaisajesAlpinos";
-import LagosCristalinos from "./pages/experiencias/LagosCristalinos";
-import TrenesPanoramicos from "./pages/experiencias/TrenesPanoramicos";
-import GastronomiaLocal from "./pages/experiencias/GastronomiaLocal";
-import DeportesInvierno from "./pages/experiencias/DeportesInvierno";
-import CiudadesHistoricas from "./pages/experiencias/CiudadesHistoricas";
-import CulturaYTradiciones from "./pages/experiencias/CulturaYTradiciones";
 import Servicios from "./pages/servicios";
 import Blog from "./pages/blog";
 import BlogPost from "./pages/BlogPost";
@@ -91,28 +83,9 @@ const AppRoutes = () => {
         <Route path="/tours" element={<Tours />} />
         <Route path="/tour/:tourId" element={<TourDetail />} />
         
-        {/* Blog de experiencias */}
-        <Route path="/experiencias" element={<Experiencias />} />
+        {/* Blog */}
         <Route path="/blog" element={<Blog />} />
         <Route path="/testimonios" element={<Testimonios />} />
-        
-        {/* Rutas de artículos del blog de experiencias */}
-        <Route path="/experiencias/paisajes" element={<PaisajesAlpinos />} />
-        <Route path="/experiencias/lagos" element={<LagosCristalinos />} />
-        <Route path="/experiencias/trenes" element={<TrenesPanoramicos />} />
-        <Route path="/experiencias/gastronomia" element={<GastronomiaLocal />} />
-        <Route path="/experiencias/invierno" element={<DeportesInvierno />} />
-        <Route path="/experiencias/ciudades" element={<CiudadesHistoricas />} />
-        <Route path="/experiencias/cultura" element={<CulturaYTradiciones />} />
-        
-        {/* Nuevas rutas para el blog */}
-        <Route path="/blog/paisajes" element={<PaisajesAlpinos />} />
-        <Route path="/blog/lagos" element={<LagosCristalinos />} />
-        <Route path="/blog/trenes" element={<TrenesPanoramicos />} />
-        <Route path="/blog/gastronomia" element={<GastronomiaLocal />} />
-        <Route path="/blog/invierno" element={<DeportesInvierno />} />
-        <Route path="/blog/ciudades" element={<CiudadesHistoricas />} />
-        <Route path="/blog/cultura" element={<CulturaYTradiciones />} />
         
         <Route path="/servicios" element={<Servicios />} />
         <Route path="/blog/:postId" element={<BlogPost />} />
@@ -180,6 +153,10 @@ const AppRoutes = () => {
         <Route path="/servicios/fotografias" element={<FotografiasPage />} />
         <Route path="/servicios/consultoria" element={<ConsultoriaPage />} />
         <Route path="/servicios/guias" element={<GuiasPage />} />
+        
+        {/* Redireccionamiento de rutas de experiencias a la página 404 */}
+        <Route path="/experiencias" element={<NotFound />} />
+        <Route path="/experiencias/*" element={<NotFound />} />
         
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
