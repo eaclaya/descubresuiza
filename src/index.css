@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -85,7 +86,7 @@
   }
   
   main {
-    padding-top: 20px;
+    padding-top: 40px;
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -349,34 +350,64 @@
 
 /* Custom para arreglar el espacio entre header y contenido */
 .page-content {
-  padding-top: 20px;
+  padding-top: 40px;
 }
 
 .section-after-header {
-  padding-top: 0;
+  padding-top: 40px;
 }
 
 @media (min-width: 768px) {
   .section-after-header {
-    padding-top: 0;
+    padding-top: 40px;
   }
 }
 
 /* Para secciones que necesitan estar más cerca del header */
 .tight-header-section {
-  padding-top: 0;
+  padding-top: 25px;
 }
 
 /* Nuevas utilidades para espaciado de páginas */
 .header-offset {
-  margin-top: 20px;
+  margin-top: 40px;
 }
 
 .no-header-gap {
   margin-top: 0;
-  padding-top: 20px;
+  padding-top: 40px;
 }
 
 .content-wrapper {
-  padding-top: 20px;
+  padding-top: 40px;
+}
+
+/* Utilities para ajustar el espaciado después del header */
+.pt-header {
+  padding-top: 46px;
+}
+
+.mt-header {
+  margin-top: 46px;
+}
+
+/* Ajustes para espacios de página después del header */
+.page-after-header {
+  padding-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .page-after-header {
+    padding-top: 3rem;
+  }
+}
+
+/* Ajuste específico para la barra de progreso */
+.swiss-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 100;
 }

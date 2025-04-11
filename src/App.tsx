@@ -37,7 +37,6 @@ import AdminBlog from "./pages/admin/AdminBlog";
 import AdminGaleria from "./pages/admin/AdminGaleria";
 import AdminConfiguracion from "./pages/admin/AdminConfiguracion";
 import ScrollToTop from "@/components/ScrollToTop";
-import SwissProgressBar from "@/components/SwissProgressBar";
 import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
 import TerminosCondiciones from "./pages/TerminosCondiciones";
 import PoliticaCookies from "./pages/PoliticaCookies";
@@ -53,6 +52,7 @@ import FotografiasPage from "./pages/servicios/fotografias/FotografiasPage";
 import ConsultoriaPage from "./pages/servicios/consultoria/ConsultoriaPage";
 import GuiasPage from "./pages/servicios/guias/GuiasPage";
 import Header from "./components/Header";
+import SwissProgressBar from "./components/SwissProgressBar";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -84,6 +84,7 @@ const queryClient = new QueryClient({
 const AppRoutes = () => {
   return (
     <>
+      <SwissProgressBar />
       <Header />
       <Routes>
         <Route path="/" element={<Index_Updated />} />
@@ -183,7 +184,6 @@ const App = () => (
         <AuthProvider>
           <TooltipProvider>
             <ScrollToTop />
-            <SwissProgressBar />
             <Toaster />
             <Sonner />
             <AppRoutes />

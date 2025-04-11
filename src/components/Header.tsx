@@ -131,16 +131,16 @@ const Header = () => {
 
   return (
     <>
-      <header className={cn("fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full", headerBgClass)} style={{ height: '20px' }}>
+      <header className={cn("fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full py-3", headerBgClass)}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center" style={{ height: '20px' }}>
+          <div className="flex justify-between items-center">
             <div className="flex-shrink-0">
               <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
                 <motion.div whileHover={{ scale: 1.05 }} transition={{ type: 'spring', stiffness: 400, damping: 10 }}>
                   <ImageWithFallback 
                     src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
                     alt="Logo Descubre Suiza" 
-                    className="h-5 w-auto" 
+                    className="h-8 w-auto" 
                     fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
                   />
                 </motion.div>
@@ -158,7 +158,7 @@ const Header = () => {
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
-                <Search className={cn("h-3 w-3", iconColorClass)} />
+                <Search className={cn("h-5 w-5", iconColorClass)} />
               </button>
 
               <LanguageSelector 
@@ -179,7 +179,7 @@ const Header = () => {
               />
               
               <Button 
-                className="bg-red-600 hover:bg-red-700 text-white font-medium px-2 py-0.5 text-xs" 
+                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
                 onClick={() => navigate('/tours')} 
                 size="sm"
               >
@@ -194,7 +194,7 @@ const Header = () => {
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
-                <Search className={cn("h-3 w-3", iconColorClass)} />
+                <Search className={cn("h-5 w-5", iconColorClass)} />
               </button>
               
               <button 
@@ -206,11 +206,11 @@ const Header = () => {
               >
                 <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
                 {isMenuOpen ? (
-                  <svg className={cn("h-3 w-3", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 ) : (
-                  <svg className={cn("h-3 w-3", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                   </svg>
                 )}
