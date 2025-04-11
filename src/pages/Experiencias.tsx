@@ -74,7 +74,7 @@ const Experiencias = () => {
       
       {/* Swiss Progress Bar below header */}
       <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
-        <SwissProgressBar />
+        <SwissProgressBar className="py-[30px]" />
       </div>
       
       <main className="flex-grow">
