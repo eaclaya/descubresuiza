@@ -51,7 +51,7 @@ const PersonalizadoPage = () => {
     toast({
       title: "¡Gracias por tu interés!",
       description: "Te enviaremos novedades sobre tours personalizados.",
-      variant: "success",
+      variant: "default", // Cambiado de "success" a "default" ya que "success" no es un tipo válido
     });
   };
 
