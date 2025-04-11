@@ -2,7 +2,8 @@
 import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
-const SwissProgressBar = () => {
+// Ajustamos el componente para permitir decidir si se muestra o no
+const SwissProgressBar = ({ showInHeader = false }) => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -25,6 +26,11 @@ const SwissProgressBar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Si no se debe mostrar en el header, devolvemos null
+  if (!showInHeader) {
+    return null;
+  }
 
   return (
     <motion.div

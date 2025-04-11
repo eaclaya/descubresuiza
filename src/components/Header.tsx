@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -13,6 +12,7 @@ import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
 import { useIsMobile } from "@/hooks/use-mobile";
+import SwissProgressBar from "./SwissProgressBar";
 
 const languages = [
   { code: 'es', name: 'Español' }, 
@@ -294,6 +294,8 @@ const Header = () => {
           </motion.div>
         )}
       </AnimatePresence>
+      
+      {/* Eliminamos la barra de progreso horizontal del header */}
     </>
   );
 };
