@@ -8,23 +8,26 @@ interface ExperienciasHeaderProps {
   description: string;
   image: string;
   icon: React.ReactNode;
+  hideBreadcrumbs?: boolean;
 }
 
-const ExperienciasHeader = ({ title, description, image, icon }: ExperienciasHeaderProps) => {
+const ExperienciasHeader = ({ title, description, image, icon, hideBreadcrumbs = false }: ExperienciasHeaderProps) => {
   return (
     <>
-      {/* Breadcrumbs */}
-      <div className="bg-gray-50 py-2">
-        <div className="container mx-auto px-4">
-          <nav className="flex text-sm">
-            <Link to="/" className="text-gray-500 hover:text-red-600">Inicio</Link>
-            <ChevronRight className="h-4 w-4 mx-1 text-gray-400 self-center" />
-            <Link to="/experiencias" className="text-gray-500 hover:text-red-600">Experiencias</Link>
-            <ChevronRight className="h-4 w-4 mx-1 text-gray-400 self-center" />
-            <span className="text-gray-900 font-medium">{title}</span>
-          </nav>
+      {/* Breadcrumbs - only show if not hidden */}
+      {!hideBreadcrumbs && (
+        <div className="bg-gray-50 py-2">
+          <div className="container mx-auto px-4">
+            <nav className="flex text-sm">
+              <Link to="/" className="text-gray-500 hover:text-red-600">Inicio</Link>
+              <ChevronRight className="h-4 w-4 mx-1 text-gray-400 self-center" />
+              <Link to="/experiencias" className="text-gray-500 hover:text-red-600">Experiencias</Link>
+              <ChevronRight className="h-4 w-4 mx-1 text-gray-400 self-center" />
+              <span className="text-gray-900 font-medium">{title}</span>
+            </nav>
+          </div>
         </div>
-      </div>
+      )}
       
       {/* Hero Section */}
       <section className="relative h-96 md:h-[500px] overflow-hidden">

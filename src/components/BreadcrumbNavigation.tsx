@@ -16,6 +16,10 @@ interface RouteMapping {
 }
 
 const BreadcrumbNavigation = () => {
+  // Commenting out the breadcrumb functionality to hide it on all pages
+  return null; // Don't render the breadcrumb navigation at all
+  
+  /* Original code kept for reference
   const location = useLocation();
   const pathNames = location.pathname.split('/').filter((path) => path);
   
@@ -84,6 +88,7 @@ const BreadcrumbNavigation = () => {
       </Breadcrumb>
     </div>
   );
+  */
 };
 
 export default BreadcrumbNavigation;

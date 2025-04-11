@@ -1,3 +1,4 @@
+
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -64,6 +65,7 @@ export default function GastronomiaLocal() {
           description="Una experiencia culinaria a través de sabores auténticos suizos que podrás descubrir en tu visita."
           image="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
           icon={<Utensils className="h-12 w-12 text-white" />}
+          hideBreadcrumbs={true}
         />
         
         <section className="py-16 bg-white">
