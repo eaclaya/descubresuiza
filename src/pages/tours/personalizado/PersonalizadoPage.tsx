@@ -1,4 +1,3 @@
-
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -111,7 +110,7 @@ const PersonalizadoPage = () => {
                 transition={{ duration: 0.5 }}
                 className="inline-block px-4 py-1.5 bg-gradient-to-r from-red-600 to-red-500 text-white text-sm font-semibold rounded-full mb-3 shadow-md"
               >
-                <Sparkles className="h-4 w-4 inline mr-1" /> Experiencia Premium
+                <Sparkles className="h-4 w-4 inline mr-1" aria-hidden="true" /> Experiencia Premium
               </motion.div>
               
               <motion.h1 
@@ -140,19 +139,19 @@ const PersonalizadoPage = () => {
                 className="flex flex-wrap justify-center gap-6 mb-10"
               >
                 <div className="flex items-center space-x-2 text-sm font-medium bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
-                  <Clock className="h-5 w-5 text-red-500" />
+                  <Clock className="h-5 w-5 text-red-500" aria-hidden="true" />
                   <span>Duración flexible</span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm font-medium bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
-                  <Users className="h-5 w-5 text-red-500" />
+                  <Users className="h-5 w-5 text-red-500" aria-hidden="true" />
                   <span>Grupos personalizados</span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm font-medium bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
-                  <Settings className="h-5 w-5 text-red-500" />
+                  <Settings className="h-5 w-5 text-red-500" aria-hidden="true" />
                   <span>100% configurable</span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm font-medium bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
-                  <Star className="h-5 w-5 text-yellow-500" />
+                  <Star className="h-5 w-5 text-yellow-500" aria-hidden="true" />
                   <span className="font-semibold">5.0/5</span>
                   <span className="text-gray-600">(146 reseñas)</span>
                 </div>
@@ -189,21 +188,22 @@ const PersonalizadoPage = () => {
               >
                 <Button 
                   size="lg" 
-                  className="bg-red-600 hover:bg-red-700 text-white shadow-lg group"
+                  variant="swiss"
+                  className="text-base shadow-lg group focus:ring-2 focus:ring-red-400 focus:ring-offset-2"
                 >
                   <Link to="/contacto" className="flex items-center">
                     Diseñar mi tour ahora
-                    <ChevronRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <ChevronRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button 
                   size="lg" 
-                  variant="outline" 
-                  className="border-red-600 text-red-600 hover:bg-red-50"
+                  variant="swissOutline"
+                  className="text-base hover:bg-red-50"
                 >
                   <Link to="#como-funciona" className="flex items-center">
                     Ver cómo funciona
-                    <ChevronRight className="ml-2 h-4 w-4" />
+                    <ChevronRight className="ml-2 h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Button>
               </motion.div>
@@ -320,10 +320,10 @@ const PersonalizadoPage = () => {
                 >
                   <Card className="border-none shadow-md hover:shadow-xl transition-all h-full">
                     <CardContent className="pt-6 flex flex-col h-full">
-                      <div className="rounded-full bg-gradient-to-br from-red-500 to-red-600 p-4 w-16 h-16 mb-4 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+                      <div className="rounded-full bg-gradient-to-br from-swiss-red-500 to-swiss-red-600 p-4 w-16 h-16 mb-4 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform" aria-hidden="true">
                         {feature.icon}
                       </div>
-                      <h3 className="text-xl font-semibold mb-2 group-hover:text-red-600 transition-colors">{feature.title}</h3>
+                      <h3 className="text-xl font-semibold mb-2 group-hover:text-swiss-red-600 transition-colors">{feature.title}</h3>
                       <p className="text-gray-600">{feature.description}</p>
                     </CardContent>
                   </Card>
@@ -334,7 +334,7 @@ const PersonalizadoPage = () => {
         </section>
         
         {/* ¿Cómo funciona? - Proceso mejorado con Timeline */}
-        <section id="como-funciona" className="py-16 bg-white">
+        <section id="como-funciona" className="py-16 bg-white scroll-mt-20">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -384,7 +384,7 @@ const PersonalizadoPage = () => {
                       viewport={{ once: true }}
                     >
                       <div className="relative">
-                        <div className="bg-gradient-to-br from-red-500 to-red-600 rounded-full w-14 h-14 flex items-center justify-center shadow-lg">
+                        <div className="bg-gradient-to-br from-swiss-red-500 to-swiss-red-600 rounded-full w-14 h-14 flex items-center justify-center shadow-lg">
                           {step.icon}
                         </div>
                         {index < 3 && (
@@ -404,11 +404,13 @@ const PersonalizadoPage = () => {
                 
                 <div className="mt-10">
                   <Button 
-                    size="lg" 
-                    className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg shadow-lg"
+                    size="xl" 
+                    variant="swiss"
+                    className="shadow-lg font-medium"
+                    aria-label="Solicitar tour personalizado"
                   >
                     <Link to="/contacto" className="flex items-center">
-                      <Send className="mr-2 h-5 w-5" />
+                      <Send className="mr-2 h-5 w-5" aria-hidden="true" />
                       Solicitar mi tour personalizado
                     </Link>
                   </Button>
@@ -534,7 +536,7 @@ const PersonalizadoPage = () => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
                         <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                        <p className="text-white/90 text-sm">{item.description}</p>
+                        <p className="text-gray-600">{item.description}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -588,7 +590,7 @@ const PersonalizadoPage = () => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
                         <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                        <p className="text-white/90 text-sm">{item.description}</p>
+                        <p className="text-gray-600">{item.description}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -642,7 +644,7 @@ const PersonalizadoPage = () => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
                         <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                        <p className="text-white/90 text-sm">{item.description}</p>
+                        <p className="text-gray-600">{item.description}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -696,7 +698,7 @@ const PersonalizadoPage = () => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
                         <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                        <p className="text-white/90 text-sm">{item.description}</p>
+                        <p className="text-gray-600">{item.description}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -888,7 +890,7 @@ const PersonalizadoPage = () => {
         </section>
         
         {/* Sección "Perfecto para" - Nuevo */}
-        <section className="py-16 bg-gradient-to-br from-red-600 via-red-500 to-red-700 text-white">
+        <section className="py-16 bg-gradient-to-br from-swiss-red-600 via-swiss-red-500 to-swiss-red-700 text-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div 
               initial="hidden"
@@ -988,10 +990,13 @@ const PersonalizadoPage = () => {
                   placeholder="Tu correo electrónico"
                   className="flex-1 p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
                   required
+                  aria-label="Correo electrónico"
                 />
                 <Button 
                   type="submit" 
-                  className="bg-red-600 hover:bg-red-700 text-white sm:whitespace-nowrap"
+                  variant="swiss"
+                  className="sm:whitespace-nowrap"
+                  aria-label="Suscribirse"
                 >
                   Me quiero inspirar
                 </Button>
@@ -1025,20 +1030,20 @@ const PersonalizadoPage = () => {
                   <div className="space-y-4 sm:space-y-0 sm:flex sm:gap-4">
                     <Button 
                       size="lg" 
-                      className="w-full sm:w-auto bg-white text-blue-900 hover:bg-blue-50"
+                      className="w-full sm:w-auto bg-white text-blue-900 hover:bg-blue-50 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-800"
                     >
                       <Link to="/contacto" className="flex items-center">
-                        <Send className="mr-2 h-5 w-5" />
+                        <Send className="mr-2 h-5 w-5" aria-hidden="true" />
                         Solicitar propuesta
                       </Link>
                     </Button>
                     <Button 
                       size="lg" 
                       variant="outline" 
-                      className="w-full sm:w-auto border-white text-white hover:bg-blue-800/50"
+                      className="w-full sm:w-auto border-white text-white hover:bg-blue-800/50 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-800"
                     >
                       <Link to="/contacto" className="flex items-center">
-                        <Clock8 className="mr-2 h-5 w-5" />
+                        <Clock8 className="mr-2 h-5 w-5" aria-hidden="true" />
                         Programar llamada
                       </Link>
                     </Button>
