@@ -93,6 +93,7 @@ const AppRoutes = () => {
         
         {/* Blog de experiencias */}
         <Route path="/experiencias" element={<Experiencias />} />
+        <Route path="/blog" element={<Blog />} />
         <Route path="/testimonios" element={<Testimonios />} />
         
         {/* Rutas de artículos del blog de experiencias */}
@@ -104,8 +105,16 @@ const AppRoutes = () => {
         <Route path="/experiencias/ciudades" element={<CiudadesHistoricas />} />
         <Route path="/experiencias/cultura" element={<CulturaYTradiciones />} />
         
+        {/* Nuevas rutas para el blog */}
+        <Route path="/blog/paisajes" element={<PaisajesAlpinos />} />
+        <Route path="/blog/lagos" element={<LagosCristalinos />} />
+        <Route path="/blog/trenes" element={<TrenesPanoramicos />} />
+        <Route path="/blog/gastronomia" element={<GastronomiaLocal />} />
+        <Route path="/blog/invierno" element={<DeportesInvierno />} />
+        <Route path="/blog/ciudades" element={<CiudadesHistoricas />} />
+        <Route path="/blog/cultura" element={<CulturaYTradiciones />} />
+        
         <Route path="/servicios" element={<Servicios />} />
-        <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:postId" element={<BlogPost />} />
         <Route path="/sobre-nosotros" element={<SobreNosotros />} />
         <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
