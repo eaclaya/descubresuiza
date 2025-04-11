@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -157,7 +156,6 @@ const Header = () => {
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            {/* Logo */}
             <div className="flex-shrink-0">
               <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
                 <motion.div 
@@ -174,7 +172,6 @@ const Header = () => {
               </Link>
             </div>
             
-            {/* Desktop Navigation - solo visible en pantallas muy grandes (xl) */}
             <div className={cn(
               "hidden xl:flex-grow xl:flex xl:justify-center",
               isMobile ? "hidden" : "xl:mx-4"
@@ -186,7 +183,6 @@ const Header = () => {
               />
             </div>
             
-            {/* Right side actions - adaptado para mostrar menos elementos en pantallas medianas */}
             <div className={cn(
               "hidden xl:flex items-center space-x-2 lg:space-x-4"
             )}>
@@ -228,7 +224,6 @@ const Header = () => {
               </Button>
             </div>
             
-            {/* Mobile navigation toggle - ahora visible en pantallas hasta xl */}
             <div className={cn(
               "flex items-center space-x-3 xl:hidden"
             )}>
@@ -277,7 +272,6 @@ const Header = () => {
           </div>
         </div>
         
-        {/* Search Bar - fixed position below header */}
         <div className="absolute w-full">
           <AnimatePresence>
             {searchOpen && <SearchBar isOpen={searchOpen} />}
@@ -302,10 +296,8 @@ const Header = () => {
         </AnimatePresence>
       </header>
 
-      {/* Espacio para que el contenido no quede debajo del header - REDUCIDO */}
-      <div className="h-16"></div>
+      <div className="h-12"></div>
       
-      {/* Botón para volver arriba */}
       <AnimatePresence>
         {showScrollTop && (
           <motion.button

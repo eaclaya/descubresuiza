@@ -10,6 +10,7 @@ import FleetSection from "@/components/FleetSection";
 import FeedbackForm from "@/components/FeedbackForm";
 import DestinationsSection from "@/components/DestinationsSection";
 import { useState } from "react";
+import SwissProgressBar from "@/components/SwissProgressBar";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -88,10 +89,11 @@ const tourSchema = {
   }
 };
 
-const Index = () => {
+const Index_Updated = () => {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
-  
-  return <>
+
+  return (
+    <>
       <Helmet>
         <title>Tours Privados en Suiza | Guías Locales | Descubre Suiza</title>
         <meta name="description" content="Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia" />
@@ -120,7 +122,7 @@ const Index = () => {
         <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com" />
       </Helmet>
       
-      <div className="min-h-screen">
+      <div className="min-h-screen pt-12">
         <Header />
         <main>
           <HeroSection />
@@ -135,9 +137,13 @@ const Index = () => {
         </main>
         <Footer />
         
-        <FeedbackForm open={feedbackOpen} onOpenChange={setFeedbackOpen} />
+        <FeedbackForm 
+          open={feedbackOpen}
+          onOpenChange={setFeedbackOpen}
+        />
       </div>
-    </>;
+    </>
+  );
 };
 
-export default Index;
+export default Index_Updated;
