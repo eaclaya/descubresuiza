@@ -88,7 +88,7 @@ const PersonalizadoPage = () => {
       </Helmet>
       
       <main className="flex-grow">
-        <section className="bg-gradient-to-b from-white via-blue-50 to-sky-100 pt-24 pb-20 relative overflow-hidden">
+        <section className="bg-gradient-to-b from-white via-blue-50 to-sky-100 pt-16 pb-20 relative overflow-hidden">
           <div className="absolute inset-0 z-0">
             <svg className="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg">
               <defs>
