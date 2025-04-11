@@ -1,3 +1,4 @@
+
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -5,8 +6,10 @@ import ServicesHeader from "@/components/servicios/ServicesHeader";
 import ServicesCardGrid from "@/components/servicios/ServicesCardGrid";
 import ServicesFeatures from "@/components/servicios/ServicesFeatures";
 import ServicesCTA from "@/components/servicios/ServicesCTA";
+
 const Servicios = () => {
-  return <div className="min-h-screen flex flex-col">
+  return (
+    <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Servicios y Tours en Suiza | Guías y Experiencias Premium | Descubre Suiza</title>
         <meta name="description" content="Tours privados y servicios premium en Suiza ✓ Zúrich, Alpes, Appenzell ✓ Sesiones fotográficas ✓ Traslados ✓ Experiencias personalizadas ✓ Guías locales expertos" />
@@ -30,6 +33,7 @@ const Servicios = () => {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         {/* Idiomas alternativos */}
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/servicios" />
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/servicios" />
         <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/servicios" className="py-0" />
@@ -40,7 +44,7 @@ const Servicios = () => {
       <Header />
       
       <main className="flex-grow">
-        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white py-[60px]">
+        <section className="pt-20 pb-16 bg-gradient-to-b from-gray-50 to-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <ServicesHeader />
             <ServicesCardGrid />
@@ -61,6 +65,8 @@ const Servicios = () => {
       </main>
       
       <Footer />
-    </div>;
+    </div>
+  );
 };
+
 export default Servicios;

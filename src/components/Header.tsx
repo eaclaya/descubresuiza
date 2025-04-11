@@ -12,26 +12,20 @@ import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
 import { useIsMobile } from "@/hooks/use-mobile";
-const languages = [{
-  code: 'es',
-  name: 'Español'
-}, {
-  code: 'en',
-  name: 'English'
-}, {
-  code: 'de',
-  name: 'Deutsch'
-}, {
-  code: 'fr',
-  name: 'Français'
-}, {
-  code: 'it',
-  name: 'Italiano'
-}];
+
+const languages = [
+  { code: 'es', name: 'Español' }, 
+  { code: 'en', name: 'English' }, 
+  { code: 'de', name: 'Deutsch' }, 
+  { code: 'fr', name: 'Français' }, 
+  { code: 'it', name: 'Italiano' }
+];
+
 type Language = {
   code: string;
   name: string;
 };
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -40,13 +34,11 @@ const Header = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const {
-    user,
-    signOut
-  } = useAuth();
+  const { user, signOut } = useAuth();
   const [cartItemCount, setCartItemCount] = useState(0);
   const isMobile = useIsMobile();
   const isHomePage = location.pathname === "/";
+
   useEffect(() => {
     const updateCartCount = () => {
       try {
@@ -57,6 +49,7 @@ const Header = () => {
         setCartItemCount(0);
       }
     };
+
     updateCartCount();
     window.addEventListener('storage', updateCartCount);
     window.addEventListener('cartUpdated', updateCartCount);
@@ -65,6 +58,7 @@ const Header = () => {
       window.removeEventListener('cartUpdated', updateCartCount);
     };
   }, []);
+
   useEffect(() => {
     const handleScroll = () => {
       const offset = window.scrollY;
@@ -86,10 +80,12 @@ const Header = () => {
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
   useEffect(() => {
     setIsMenuOpen(false);
     setSearchOpen(false);
   }, [location.pathname]);
+
   const changeLanguage = (lang: Language) => {
     setCurrentLanguage(lang);
     console.log(`Idioma cambiado a: ${lang.name}`);
@@ -97,6 +93,7 @@ const Header = () => {
       setIsMenuOpen(false);
     }
   };
+
   const handleSignOut = async () => {
     try {
       await signOut();
@@ -105,41 +102,46 @@ const Header = () => {
       console.error("Error al cerrar sesión:", error);
     }
   };
+
   const handleLoginClick = () => {
     navigate('/login');
     if (isMenuOpen) {
       setIsMenuOpen(false);
     }
   };
+
   const handleDashboardClick = () => {
     navigate('/dashboard');
     if (isMenuOpen) {
       setIsMenuOpen(false);
     }
   };
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
       behavior: 'smooth'
     });
   };
+
   const textColorClass = isHomePage && !scrolled ? "text-black" : "text-black";
   const iconColorClass = isHomePage && !scrolled ? "text-black" : "text-black";
   const headerBgClass = scrolled ? "bg-white shadow-md" : isHomePage ? "bg-transparent" : "bg-white bg-opacity-95 backdrop-blur-sm";
-  return <>
+
+  return (
+    <>
       <header className={cn("fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full", headerBgClass)}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex justify-between items-center h-14">
             <div className="flex-shrink-0">
               <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
-                <motion.div whileHover={{
-                scale: 1.05
-              }} transition={{
-                type: 'spring',
-                stiffness: 400,
-                damping: 10
-              }}>
-                  <ImageWithFallback src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" alt="Logo Descubre Suiza" className="h-10 w-auto" fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" />
+                <motion.div whileHover={{ scale: 1.05 }} transition={{ type: 'spring', stiffness: 400, damping: 10 }}>
+                  <ImageWithFallback 
+                    src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
+                    alt="Logo Descubre Suiza" 
+                    className="h-8 w-auto" 
+                    fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
+                  />
                 </motion.div>
               </Link>
             </div>
@@ -149,31 +151,68 @@ const Header = () => {
             </div>
             
             <div className={cn("hidden xl:flex items-center space-x-2 lg:space-x-4")}>
-              <button onClick={() => setSearchOpen(!searchOpen)} className={cn("p-1.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} aria-expanded={searchOpen}>
+              <button 
+                onClick={() => setSearchOpen(!searchOpen)} 
+                className={cn("p-1.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
+                aria-expanded={searchOpen}
+              >
                 <Search className={cn("h-5 w-5", iconColorClass)} />
               </button>
 
-              <LanguageSelector currentLanguage={currentLanguage} languages={languages} onLanguageChange={changeLanguage} isScrolled={scrolled} isHomePage={isHomePage} />
+              <LanguageSelector 
+                currentLanguage={currentLanguage} 
+                languages={languages} 
+                onLanguageChange={changeLanguage} 
+                isScrolled={scrolled} 
+                isHomePage={isHomePage} 
+              />
 
-              <UserMenu user={user} onSignOut={handleSignOut} onLoginClick={handleLoginClick} isScrolled={scrolled} isHomePage={isHomePage} cartItemCount={cartItemCount} />
+              <UserMenu 
+                user={user} 
+                onSignOut={handleSignOut} 
+                onLoginClick={handleLoginClick} 
+                isScrolled={scrolled} 
+                isHomePage={isHomePage} 
+                cartItemCount={cartItemCount} 
+              />
               
-              <Button className="bg-red-600 hover:bg-red-700 text-white font-medium px-4" onClick={() => navigate('/tours')} size="sm">
+              <Button 
+                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4" 
+                onClick={() => navigate('/tours')} 
+                size="sm"
+              >
                 Reservar
               </Button>
             </div>
             
             <div className={cn("flex items-center space-x-3 xl:hidden")}>
-              <button onClick={() => setSearchOpen(!searchOpen)} className={cn("p-1.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} aria-expanded={searchOpen}>
+              <button 
+                onClick={() => setSearchOpen(!searchOpen)} 
+                className={cn("p-1.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
+                aria-expanded={searchOpen}
+              >
                 <Search className={cn("h-5 w-5", iconColorClass)} />
               </button>
               
-              <button type="button" className={cn("p-1.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} onClick={() => setIsMenuOpen(!isMenuOpen)} aria-expanded={isMenuOpen} aria-label="Menú principal">
+              <button 
+                type="button" 
+                className={cn("p-1.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
+                onClick={() => setIsMenuOpen(!isMenuOpen)} 
+                aria-expanded={isMenuOpen} 
+                aria-label="Menú principal"
+              >
                 <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
-                {isMenuOpen ? <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                {isMenuOpen ? (
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg> : <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  </svg>
+                ) : (
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>}
+                  </svg>
+                )}
               </button>
             </div>
           </div>
@@ -186,28 +225,40 @@ const Header = () => {
         </div>
         
         <AnimatePresence>
-          {isMenuOpen && <MobileNav isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} onLoginClick={handleLoginClick} onDashboardClick={handleDashboardClick} onSignOutClick={handleSignOut} user={user} currentLanguage={currentLanguage} languages={languages} onLanguageChange={changeLanguage} cartItemCount={cartItemCount} />}
+          {isMenuOpen && (
+            <MobileNav 
+              isOpen={isMenuOpen} 
+              onClose={() => setIsMenuOpen(false)} 
+              onLoginClick={handleLoginClick} 
+              onDashboardClick={handleDashboardClick} 
+              onSignOutClick={handleSignOut} 
+              user={user} 
+              currentLanguage={currentLanguage} 
+              languages={languages} 
+              onLanguageChange={changeLanguage} 
+              cartItemCount={cartItemCount} 
+            />
+          )}
         </AnimatePresence>
       </header>
-
-      
       
       <AnimatePresence>
-        {showScrollTop && <motion.button initial={{
-        opacity: 0,
-        y: 20
-      }} animate={{
-        opacity: 1,
-        y: 0
-      }} exit={{
-        opacity: 0,
-        y: 20
-      }} transition={{
-        duration: 0.3
-      }} className="fixed bottom-6 right-6 bg-red-600 text-white p-3 rounded-full shadow-lg z-40 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500" onClick={scrollToTop} aria-label="Volver arriba">
+        {showScrollTop && (
+          <motion.button 
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            exit={{ opacity: 0, y: 20 }} 
+            transition={{ duration: 0.3 }} 
+            className="fixed bottom-6 right-6 bg-red-600 text-white p-3 rounded-full shadow-lg z-40 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500" 
+            onClick={scrollToTop} 
+            aria-label="Volver arriba"
+          >
             <ChevronUp size={20} />
-          </motion.button>}
+          </motion.button>
+        )}
       </AnimatePresence>
-    </>;
+    </>
+  );
 };
+
 export default Header;
