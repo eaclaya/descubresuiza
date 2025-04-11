@@ -124,7 +124,8 @@ const getDefaultTours = (): Tour[] => {
       image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
       images: [
         "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
-        "/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png"
+        "/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png",
+        "/lovable-uploads/ed41a584-8320-48ad-a714-1af1ce53d80a.png"
       ],
       type: "grupal",
       max_people: 7,
@@ -148,7 +149,8 @@ const getDefaultTours = (): Tour[] => {
       image_url: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
       images: [
         "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
-        "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png"
+        "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",
+        "/lovable-uploads/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png"
       ],
       type: "grupal",
       max_people: 7,
@@ -172,7 +174,8 @@ const getDefaultTours = (): Tour[] => {
       image_url: "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg",
       images: [
         "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg",
-        "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg"
+        "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+        "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg"
       ],
       type: "grupal",
       max_people: 7,
@@ -193,7 +196,7 @@ const getDefaultTours = (): Tour[] => {
         "Descubrimiento de Appenzell",
         "Guía exclusivo multilingüe los 3 días"
       ],
-      image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+      image_url: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
       images: [
         "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
         "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
@@ -221,7 +224,8 @@ const getDefaultTours = (): Tour[] => {
       image_url: "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
       images: [
         "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
-        "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg"
+        "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg",
+        "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg"
       ],
       type: "privado",
       max_people: 8,

@@ -22,7 +22,11 @@ const TourPackDetail = () => {
         />
       </Helmet>
       
-      <TourDetail tourId="pack" makeStickyBookingForm={true} />
+      <TourDetail 
+        tourId="pack" 
+        makeStickyBookingForm={true}
+        tourImage="/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg"
+      />
     </>
   );
 };

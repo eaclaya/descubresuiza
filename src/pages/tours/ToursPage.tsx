@@ -177,8 +177,8 @@ const Tours = () => {
                 <TabsContent value="grupal" className="mt-0">
                   <ToursList 
                     loading={loading}
-                    tours={filteredTours}
-                    totalTours={tours.length}
+                    tours={filteredTours.filter(tour => tour.type === 'grupal')}
+                    totalTours={tours.filter(tour => tour.type === 'grupal').length}
                     container={container}
                     item={item}
                     tourPrices={tourPrices}
@@ -191,8 +191,8 @@ const Tours = () => {
                 <TabsContent value="privado" className="mt-0">
                   <ToursList 
                     loading={loading}
-                    tours={filteredTours}
-                    totalTours={tours.length}
+                    tours={filteredTours.filter(tour => tour.type === 'privado')}
+                    totalTours={tours.filter(tour => tour.type === 'privado').length}
                     container={container}
                     item={item}
                     tourPrices={tourPrices}
