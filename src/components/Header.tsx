@@ -33,6 +33,7 @@ const Header = () => {
   const [currentLanguage, setCurrentLanguage] = useState<Language>(languages[0]);
   const [scrolled, setScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
@@ -63,6 +64,11 @@ const Header = () => {
   useEffect(() => {
     const handleScroll = () => {
       const offset = window.scrollY;
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = Math.min(offset / totalHeight, 1);
+      
+      setScrollProgress(progress);
+      
       if (offset > 50) {
         setScrolled(true);
       } else {
@@ -76,6 +82,7 @@ const Header = () => {
         setShowScrollTop(false);
       }
     };
+    
     window.addEventListener('scroll', handleScroll);
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -131,16 +138,16 @@ const Header = () => {
 
   return (
     <>
-      <header className={cn("fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full py-3", headerBgClass)}>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center">
+      <header className={cn("fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full py-2", headerBgClass)} style={{height: "80px"}}>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full">
+          <div className="flex justify-between items-center h-full">
             <div className="flex-shrink-0">
               <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
                 <motion.div whileHover={{ scale: 1.05 }} transition={{ type: 'spring', stiffness: 400, damping: 10 }}>
                   <ImageWithFallback 
                     src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
                     alt="Logo Descubre Suiza" 
-                    className="h-8 w-auto" 
+                    className="h-10 w-auto" 
                     fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
                   />
                 </motion.div>
@@ -245,17 +252,46 @@ const Header = () => {
       
       <AnimatePresence>
         {showScrollTop && (
-          <motion.button 
+          <motion.div 
             initial={{ opacity: 0, y: 20 }} 
             animate={{ opacity: 1, y: 0 }} 
             exit={{ opacity: 0, y: 20 }} 
             transition={{ duration: 0.3 }} 
-            className="fixed bottom-6 right-6 bg-red-600 text-white p-3 rounded-full shadow-lg z-40 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500" 
-            onClick={scrollToTop} 
-            aria-label="Volver arriba"
+            className="fixed bottom-6 right-6 z-40 flex flex-col items-center"
           >
-            <ChevronUp size={20} />
-          </motion.button>
+            <div className="relative w-12 h-12">
+              <svg 
+                className="w-12 h-12 transform -rotate-90" 
+                viewBox="0 0 36 36"
+              >
+                <circle 
+                  className="stroke-current text-gray-300" 
+                  strokeWidth="2" 
+                  fill="transparent" 
+                  r="16" 
+                  cx="18" 
+                  cy="18"
+                />
+                <circle 
+                  className="stroke-current text-red-600" 
+                  strokeWidth="2" 
+                  strokeLinecap="round" 
+                  strokeDasharray={`${scrollProgress * 100}, 100`} 
+                  fill="transparent" 
+                  r="16" 
+                  cx="18" 
+                  cy="18" 
+                />
+              </svg>
+              <button
+                className="absolute top-0 left-0 right-0 bottom-0 bg-red-600 text-white rounded-full shadow-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center"
+                onClick={scrollToTop} 
+                aria-label="Volver arriba"
+              >
+                <ChevronUp size={20} />
+              </button>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

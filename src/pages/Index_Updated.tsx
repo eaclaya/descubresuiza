@@ -1,6 +1,5 @@
 
 import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import SpecsSection from "@/components/SpecsSection";
@@ -11,7 +10,6 @@ import FleetSection from "@/components/FleetSection";
 import FeedbackForm from "@/components/FeedbackForm";
 import DestinationsSection from "@/components/DestinationsSection";
 import { useState } from "react";
-import SwissProgressBar from "@/components/SwissProgressBar";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -124,8 +122,7 @@ const Index_Updated = () => {
       </Helmet>
       
       <div className="min-h-screen">
-        <Header />
-        <main className="content-wrapper">
+        <main className="content-wrapper pt-0">
           <HeroSection />
           <div id="features">
             <FeaturesSection />

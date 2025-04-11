@@ -3,7 +3,7 @@ import React from "react";
 
 const ServicesHeader: React.FC = () => {
   return (
-    <div className="text-center mb-12 mt-10">
+    <div className="text-center mb-12 pt-10">
       <div className="inline-block bg-red-100 text-red-800 text-sm font-medium px-3 py-1 rounded-full mb-3">
         Desde 2008
       </div>

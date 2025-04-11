@@ -41,9 +41,7 @@ const Servicios = () => {
         <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com/servicios" />
       </Helmet>
       
-      <Header />
-      
-      <main className="flex-grow content-wrapper pt-16">
+      <main className="flex-grow pt-20">
         <section className="py-8 bg-gradient-to-b from-gray-50 to-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <ServicesHeader />
