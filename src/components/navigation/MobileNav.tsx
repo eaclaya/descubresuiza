@@ -1,3 +1,4 @@
+
 import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -79,7 +80,7 @@ const MobileNav = ({
         { path: "/flota", text: "Nuestra Flota", icon: Car }
       ]
     },
-    { path: "/blog", text: "Blog" },
+    { path: "/experiencias", text: "Experiencias en Suiza" },
     { path: "/contacto", text: "Contacto" }
   ];
 

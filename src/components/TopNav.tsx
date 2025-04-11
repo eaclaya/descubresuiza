@@ -201,13 +201,6 @@ const TopNav = () => {
                 Inicio
               </Link>
               <Link 
-                to="/experiencias" 
-                className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Experiencias
-              </Link>
-              <Link 
                 to="/tours" 
                 className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50"
                 onClick={() => setIsMenuOpen(false)}
@@ -222,11 +215,11 @@ const TopNav = () => {
                 Servicios
               </Link>
               <Link 
-                to="/blog" 
+                to="/experiencias" 
                 className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Blog
+                Experiencias en Suiza
               </Link>
               <Link 
                 to="/sobre-nosotros" 

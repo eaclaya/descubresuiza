@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -53,7 +54,7 @@ const navItems: NavItem[] = [
       { path: "/flota", text: "Nuestra Flota", icon: Car }
     ]
   },
-  { path: "/blog", text: "Blog" },
+  { path: "/experiencias", text: "Experiencias en Suiza" },
   { path: "/contacto", text: "Contacto" }
 ];
 

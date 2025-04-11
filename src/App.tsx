@@ -14,13 +14,12 @@ import TourZurichDetail from "./pages/tours/zurich/ZurichTourPage";
 import TourAlpesDetail from "./pages/tours/alpes";
 import TourAppenzellDetail from "./pages/tours/appenzell";
 import TourPackDetail from "./pages/tours/pack";
-import TourPersonalizado from "./pages/TourPersonalizado";
+import TourPersonalizado from "./pages/tours/personalizado";
 import PersonalizadoPage from "./pages/tours/personalizado";
 import Testimonios from "./pages/Testimonios";
 import Contacto from "./pages/contacto";
 import Servicios from "./pages/servicios";
-import Blog from "./pages/blog";
-import BlogPost from "./pages/BlogPost";
+import ExperienciasEnSuiza from "./pages/experiencias";
 import SobreNosotros from "./pages/sobre-nosotros";
 import NuestroEquipo from "./pages/NuestroEquipo";
 import Login from "./pages/Login";
@@ -83,12 +82,11 @@ const AppRoutes = () => {
         <Route path="/tours" element={<Tours />} />
         <Route path="/tour/:tourId" element={<TourDetail />} />
         
-        {/* Blog */}
-        <Route path="/blog" element={<Blog />} />
+        {/* Nueva sección Experiencias en Suiza en lugar de Blog */}
+        <Route path="/experiencias" element={<ExperienciasEnSuiza />} />
         <Route path="/testimonios" element={<Testimonios />} />
         
         <Route path="/servicios" element={<Servicios />} />
-        <Route path="/blog/:postId" element={<BlogPost />} />
         <Route path="/sobre-nosotros" element={<SobreNosotros />} />
         <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
         <Route path="/contacto" element={<Contacto />} />
@@ -114,6 +112,10 @@ const AppRoutes = () => {
         <Route path="/tour/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
         <Route path="/tour/pack" element={<Navigate to="/tours/pack" replace />} />
         <Route path="/tour/personalizado" element={<Navigate to="/tours/personalizado" replace />} />
+        
+        {/* Redireccionamiento de la ruta de blog a experiencias */}
+        <Route path="/blog" element={<Navigate to="/experiencias" replace />} />
+        <Route path="/blog/*" element={<Navigate to="/experiencias" replace />} />
         
         {/* Rutas protegidas */}
         <Route path="/dashboard" element={
@@ -153,10 +155,6 @@ const AppRoutes = () => {
         <Route path="/servicios/fotografias" element={<FotografiasPage />} />
         <Route path="/servicios/consultoria" element={<ConsultoriaPage />} />
         <Route path="/servicios/guias" element={<GuiasPage />} />
-        
-        {/* Redireccionamiento de rutas de experiencias a la página 404 */}
-        <Route path="/experiencias" element={<NotFound />} />
-        <Route path="/experiencias/*" element={<NotFound />} />
         
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />

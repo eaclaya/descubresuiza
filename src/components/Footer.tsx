@@ -66,8 +66,8 @@ const Footer = () => {
               <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Suiza Panorámica</Link></li>
               <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Gran Tour Suizo</Link></li>
               <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Trenes panorámicos</Link></li>
-              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Aventura en los Alpes</Link></li>
-              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Rutas gastronómicas</Link></li>
+              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Experiencias en Suiza</Link></li>
+              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Cultura y Tradiciones</Link></li>
               <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Tours personalizados</Link></li>
             </ul>
           </div>
@@ -77,7 +77,7 @@ const Footer = () => {
             <ul className="space-y-2">
               <li><Link to="/sobre-nosotros" className="text-sm text-gray-600 hover:text-red-600">Sobre nosotros</Link></li>
               <li><Link to="/faq" className="text-sm text-gray-600 hover:text-red-600">FAQ</Link></li>
-              <li><Link to="/blog" className="text-sm text-gray-600 hover:text-red-600">Blog de viajes</Link></li>
+              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Experiencias en Suiza</Link></li>
               <li><Link to="/#testimonios" className="text-sm text-gray-600 hover:text-red-600">Testimonios</Link></li>
               <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Contacto</Link></li>
               <li><Link to="/terminos-condiciones" className="text-sm text-gray-600 hover:text-red-600">Términos y condiciones</Link></li>
