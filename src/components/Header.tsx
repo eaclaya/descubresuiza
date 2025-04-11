@@ -12,7 +12,6 @@ import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
 import { useIsMobile } from "@/hooks/use-mobile";
-import SwissProgressBar from "./SwissProgressBar";
 
 const languages = [
   { code: 'es', name: 'Español' }, 
@@ -272,7 +271,7 @@ const Header = () => {
                   cy="18"
                 />
                 <circle 
-                  className="stroke-current text-red-600" 
+                  className="stroke-current text-sky-500" 
                   strokeWidth="3" 
                   strokeLinecap="round" 
                   strokeDasharray={`${scrollProgress}, 100`} 
@@ -284,7 +283,7 @@ const Header = () => {
                 />
               </svg>
               <button
-                className="absolute top-0 left-0 right-0 bottom-0 bg-red-600 text-white rounded-full shadow-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center"
+                className="absolute top-0 left-0 right-0 bottom-0 bg-red-600 text-white rounded-full shadow-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-sky-500 flex items-center justify-center"
                 onClick={scrollToTop} 
                 aria-label="Volver arriba"
                 style={{ width: "calc(100% - 6px)", height: "calc(100% - 6px)", margin: "3px" }}
@@ -295,8 +294,6 @@ const Header = () => {
           </motion.div>
         )}
       </AnimatePresence>
-      
-      {/* Eliminamos la barra de progreso horizontal del header */}
     </>
   );
 };
