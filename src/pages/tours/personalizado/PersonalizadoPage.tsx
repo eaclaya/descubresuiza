@@ -213,44 +213,47 @@ const PersonalizadoPage = () => {
         {/* Video Promocional */}
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto text-center">
-              <motion.div 
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="mb-6"
-              >
-                <Badge className="bg-red-100 text-red-600 hover:bg-red-100 mb-4">DESCUBRE</Badge>
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-                  La esencia de un tour personalizado
-                </h2>
-                <p className="mt-4 text-lg text-gray-600">
-                  Siente la libertad de explorar Suiza a tu manera, con acompañamiento experto en cada paso
-                </p>
-              </motion.div>
-              
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl"
-              >
-                <div className="absolute inset-0 bg-gray-900/40 flex items-center justify-center z-10">
-                  <div className="bg-white/90 backdrop-blur-sm p-1 rounded-full">
-                    <div className="bg-red-600 rounded-full p-4 cursor-pointer hover:bg-red-700 transition-colors">
-                      <PlayCircle className="h-12 w-12 text-white" />
-                    </div>
+            <motion.div 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="mb-6"
+            >
+              <Badge className="bg-red-100 text-red-600 hover:bg-red-100 mb-4">DESCUBRE</Badge>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+                La esencia de un tour personalizado
+              </h2>
+              <p className="mt-4 text-lg text-gray-600">
+                Siente la libertad de explorar Suiza a tu manera, con acompañamiento experto en cada paso
+              </p>
+            </motion.div>
+            
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl"
+            >
+              <div className="absolute inset-0 bg-gray-900/40 flex items-center justify-center z-10">
+                <div className="bg-white/90 backdrop-blur-sm p-1 rounded-full">
+                  <div className="bg-red-600 rounded-full p-4 cursor-pointer hover:bg-red-700 transition-colors">
+                    <PlayCircle className="h-12 w-12 text-white" />
                   </div>
                 </div>
-                <img 
-                  src="/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png" 
-                  alt="Descubre la experiencia de un tour personalizado en Suiza"
-                  className="w-full h-full object-cover"
-                />
-              </motion.div>
-            </div>
+              </div>
+              <iframe 
+                width="100%" 
+                height="100%" 
+                src="https://www.youtube.com/embed/ZR44rf8Q89g" 
+                title="Tour Personalizado en Suiza" 
+                frameBorder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowFullScreen
+                className="w-full h-full"
+              />
+            </motion.div>
           </div>
         </section>
         
