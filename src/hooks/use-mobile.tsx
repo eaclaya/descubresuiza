@@ -1,8 +1,8 @@
 
 import * as React from "react"
 
-// Aumentamos el breakpoint para que el menú móvil aparezca antes
-const MOBILE_BREAKPOINT = 1024 // Cambio de 768 a 1024 (lg en Tailwind)
+// Ajustamos el breakpoint para una experiencia más balanceada
+const MOBILE_BREAKPOINT = 1024 // Mantiene el breakpoint en 1024 (lg en Tailwind)
 
 export function useIsMobile() {
   const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)

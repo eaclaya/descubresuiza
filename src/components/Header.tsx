@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -95,7 +94,6 @@ const Header = () => {
     };
   }, []);
 
-  // Cerrar menús cuando cambiemos de página
   useEffect(() => {
     setIsMenuOpen(false);
     setSearchOpen(false);
@@ -177,8 +175,8 @@ const Header = () => {
             
             {/* Desktop Navigation - solo visible en pantallas muy grandes (xl) */}
             <div className={cn(
-              "flex-grow flex justify-center",
-              isMobile ? "hidden" : "mx-4 lg:mx-6"
+              "hidden xl:flex-grow xl:flex xl:justify-center",
+              isMobile ? "hidden" : "xl:mx-4"
             )}>
               <DesktopNav 
                 isScrolled={scrolled} 
@@ -189,8 +187,7 @@ const Header = () => {
             
             {/* Right side actions - adaptado para mostrar menos elementos en pantallas medianas */}
             <div className={cn(
-              "flex items-center space-x-2 lg:space-x-4",
-              isMobile ? "hidden" : "hidden xl:flex" // Solo visible en pantallas xl o mayores
+              "hidden xl:flex items-center space-x-2 lg:space-x-4"
             )}>
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
@@ -230,10 +227,9 @@ const Header = () => {
               </Button>
             </div>
             
-            {/* Mobile navigation toggle - ahora visible en pantallas medianas también */}
+            {/* Mobile navigation toggle - ahora visible en pantallas hasta xl */}
             <div className={cn(
-              "flex items-center space-x-3",
-              isMobile ? "" : "xl:hidden" // Visible hasta pantallas xl
+              "flex items-center space-x-3 xl:hidden"
             )}>
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
