@@ -72,7 +72,7 @@ const SearchBar = ({ isOpen }: SearchBarProps) => {
       animate={{ opacity: 1, height: "auto" }}
       exit={{ opacity: 0, height: 0 }}
       transition={{ duration: 0.3 }}
-      className="border-t border-gray-200 py-4 bg-white shadow-md"
+      className="border-t border-gray-200 py-4 bg-white shadow-md w-full left-0 right-0"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <form onSubmit={handleSearch} className="relative">

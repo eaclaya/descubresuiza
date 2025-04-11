@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Search, Globe, ChevronUp } from "lucide-react";
+import { Search, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
@@ -12,6 +12,7 @@ import MobileNav from "./navigation/MobileNav";
 import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const languages = [{
   code: 'es',
@@ -45,6 +46,7 @@ const Header = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
   const [cartItemCount, setCartItemCount] = useState(0);
+  const isMobile = useIsMobile();
   
   const isHomePage = location.pathname === "/";
 
@@ -92,6 +94,12 @@ const Header = () => {
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  // Cerrar menús cuando cambiemos de página
+  useEffect(() => {
+    setIsMenuOpen(false);
+    setSearchOpen(false);
+  }, [location.pathname]);
 
   const changeLanguage = (lang: Language) => {
     setCurrentLanguage(lang);
@@ -144,7 +152,7 @@ const Header = () => {
     <>
       <header 
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full",
           headerBgClass
         )}
       >
@@ -160,15 +168,18 @@ const Header = () => {
                   <ImageWithFallback 
                     src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
                     alt="Logo Descubre Suiza" 
-                    className="h-14 w-auto"
+                    className="h-12 w-auto"
                     fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png"
                   />
                 </motion.div>
               </Link>
             </div>
             
-            {/* Desktop Navigation - center aligned with more space */}
-            <div className="flex-grow flex justify-center mx-6 lg:mx-8">
+            {/* Desktop Navigation */}
+            <div className={cn(
+              "flex-grow flex justify-center",
+              isMobile ? "mx-2" : "mx-4 lg:mx-6"
+            )}>
               <DesktopNav 
                 isScrolled={scrolled} 
                 isHomePage={isHomePage} 
@@ -177,11 +188,11 @@ const Header = () => {
             </div>
             
             {/* Right side actions */}
-            <div className="hidden md:flex items-center space-x-4 lg:space-x-5">
+            <div className="hidden md:flex items-center space-x-2 lg:space-x-4">
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
-                  "p-2 rounded-full transition-colors hover:bg-gray-100/20",
+                  "p-1.5 rounded-full transition-colors hover:bg-gray-100",
                   iconColorClass, "hover:text-red-600"
                 )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
@@ -208,18 +219,19 @@ const Header = () => {
               />
               
               <Button 
-                className="bg-red-600 hover:bg-red-700 text-white font-medium px-6"
+                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4"
                 onClick={() => navigate('/tours')}
+                size="sm"
               >
-                Reservar ahora
+                Reservar
               </Button>
             </div>
             
-            {/* Mobile navigation toggle with more space */}
-            <div className="md:hidden flex items-center space-x-4">
+            {/* Mobile navigation toggle */}
+            <div className="md:hidden flex items-center space-x-3">
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("p-2 rounded-full transition-colors hover:bg-gray-100/20", 
+                className={cn("p-1.5 rounded-full transition-colors hover:bg-gray-100/20", 
                   iconColorClass, "hover:text-red-600")} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
@@ -229,7 +241,7 @@ const Header = () => {
               
               <button 
                 type="button" 
-                className={cn("p-2 rounded-full transition-colors hover:bg-gray-100/20", 
+                className={cn("p-1.5 rounded-full transition-colors hover:bg-gray-100/20", 
                   iconColorClass, "hover:text-red-600")} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
@@ -238,7 +250,7 @@ const Header = () => {
                 <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
                 {isMenuOpen ? (
                   <svg 
-                    className={cn("h-6 w-6", iconColorClass)} 
+                    className={cn("h-5 w-5", iconColorClass)} 
                     xmlns="http://www.w3.org/2000/svg" 
                     fill="none" 
                     viewBox="0 0 24 24" 
@@ -248,7 +260,7 @@ const Header = () => {
                   </svg>
                 ) : (
                   <svg 
-                    className={cn("h-6 w-6", iconColorClass)} 
+                    className={cn("h-5 w-5", iconColorClass)} 
                     xmlns="http://www.w3.org/2000/svg" 
                     fill="none" 
                     viewBox="0 0 24 24" 
@@ -262,9 +274,12 @@ const Header = () => {
           </div>
         </div>
         
-        <AnimatePresence>
-          {searchOpen && <SearchBar isOpen={searchOpen} />}
-        </AnimatePresence>
+        {/* Search Bar - fixed position below header */}
+        <div className="absolute w-full">
+          <AnimatePresence>
+            {searchOpen && <SearchBar isOpen={searchOpen} />}
+          </AnimatePresence>
+        </div>
         
         <AnimatePresence>
           {isMenuOpen && (
@@ -284,6 +299,7 @@ const Header = () => {
         </AnimatePresence>
       </header>
 
+      {/* Espacio para que el contenido no quede debajo del header */}
       <div className="h-20"></div>
       
       {/* Botón para volver arriba */}

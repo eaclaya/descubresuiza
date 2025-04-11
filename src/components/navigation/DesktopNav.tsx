@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -88,7 +89,7 @@ export function DesktopNav({
 
   return (
     <nav
-      className={cn("hidden lg:flex items-center justify-center flex-wrap space-x-8 lg:space-x-10", className)}
+      className={cn("hidden lg:flex items-center space-x-4 lg:space-x-8 flex-wrap justify-center", className)}
       {...props}
     >
       {navItems.map((item) => (
@@ -140,7 +141,7 @@ export function DesktopNav({
                     <div className="bg-gradient-to-r from-red-500 to-red-600 py-2 px-4">
                       <h3 className="text-white text-sm font-medium">{item.text}</h3>
                     </div>
-                    <div className="bg-white py-1">
+                    <div className="bg-white py-1 max-h-[70vh] overflow-y-auto">
                       {item.submenu.map((subItem) => (
                         <Link
                           key={subItem.path}
