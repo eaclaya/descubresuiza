@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
@@ -9,37 +10,46 @@ import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import FleetSection from "@/components/FleetSection";
 import DestinationsSection from "@/components/DestinationsSection";
-import { organizationSchema, tourSchema, faqSchema } from "@/utils/schemaData";
+import { 
+  organizationSchema, 
+  tourSchema, 
+  faqSchema, 
+  homePageSchema 
+} from "@/utils/schemaData";
 
 const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Tours Privados en Suiza | Guías en Español | Descubre Suiza</title>
+        <title>Tours Privados en Suiza | Descubre Suiza | Guías en Español</title>
         <meta 
           name="description" 
-          content="Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia" 
+          content="Descubre Suiza con tours privados, guías locales expertos en español. Alpes Suizos, Zúrich, Interlaken, Grindelwald. Tours personalizados y experiencias únicas. 15+ años de experiencia." 
         />
         <meta 
           name="keywords" 
-          content="tours suiza, excursiones suiza, guía turístico suiza, alpes suizos, tours zúrich, tours privados suiza, tours en español suiza, visitar suiza, qué ver en suiza" 
+          content="descubre suiza, tours suiza, excursiones suiza, guía turístico suiza, alpes suizos, tours zúrich, tours privados suiza, tours en español suiza, visitar suiza, qué ver en suiza" 
         />
-        <meta property="og:title" content="Tours Privados en Suiza | Guías en Español | Descubre Suiza" />
-        <meta property="og:description" content="Tours privados en Suiza con guías locales expertos. Visita los Alpes Suizos, Zúrich, Interlaken y Appenzell. Experiencias personalizadas de calidad." />
+        <meta property="og:title" content="Tours Privados en Suiza | Descubre Suiza | Guías en Español" />
+        <meta property="og:description" content="Descubre Suiza con tours privados y guías locales expertos. Visita los Alpes Suizos, Zúrich, Interlaken y Appenzell. Experiencias personalizadas de calidad." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com" />
         <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
-        <meta property="og:image:alt" content="Tours privados en Suiza con guías expertos" />
+        <meta property="og:image:alt" content="Descubre Suiza - Tours privados con guías expertos" />
         <meta property="og:site_name" content="Descubre Suiza" />
         
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Tours Privados en Suiza | Guías en Español | Descubre Suiza" />
-        <meta name="twitter:description" content="Tours privados en Suiza con guías locales expertos. Visita los Alpes Suizos, Zúrich, Interlaken y Appenzell. Experiencias personalizadas de calidad." />
+        <meta name="twitter:title" content="Tours Privados en Suiza | Descubre Suiza | Guías en Español" />
+        <meta name="twitter:description" content="Descubre Suiza con tours privados y guías locales expertos. Visita los Alpes Suizos, Zúrich, Interlaken y Appenzell. Experiencias personalizadas de calidad." />
         <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
         
         <link rel="canonical" href="https://descubresuiza.com" />
         
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+        <meta name="geo.region" content="CH" />
+        <meta name="geo.placename" content="Zurich" />
+        <meta name="geo.position" content="47.3769;8.5417" />
+        <meta name="ICBM" content="47.3769, 8.5417" />
         
         <script type="application/ld+json">
           {JSON.stringify(organizationSchema)}
@@ -49,6 +59,9 @@ const Index = () => {
         </script>
         <script type="application/ld+json">
           {JSON.stringify(faqSchema)}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(homePageSchema)}
         </script>
         
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es" />

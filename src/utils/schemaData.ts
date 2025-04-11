@@ -10,7 +10,16 @@ export const organizationSchema = {
   "description": "Tours privados y personalizados por Suiza con guías locales expertos en español",
   "address": {
     "@type": "PostalAddress",
-    "addressCountry": "Switzerland"
+    "streetAddress": "Bahnhofstrasse 10",
+    "addressLocality": "Zurich",
+    "addressRegion": "ZH",
+    "postalCode": "8001",
+    "addressCountry": "CH"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "47.3769",
+    "longitude": "8.5417"
   },
   "contactPoint": {
     "@type": "ContactPoint",
@@ -38,7 +47,8 @@ export const tourSchema = {
   },
   "provider": {
     "@type": "TravelAgency",
-    "name": "Descubre Suiza"
+    "name": "Descubre Suiza",
+    "url": "https://descubresuiza.com"
   }
 };
 
@@ -69,6 +79,184 @@ export const faqSchema = {
         "@type": "Answer",
         "text": "Puede reservar directamente a través de nuestra página web, enviarnos un email, o contactarnos por teléfono o WhatsApp para coordinar los detalles de su visita."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuestan los tours por Suiza?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Los precios de nuestros tours varían según la duración, el destino y el número de personas. Ofrecemos opciones para todos los presupuestos, con tours desde 200 CHF por grupo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué lugares de Suiza son imprescindibles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Entre los destinos imprescindibles de Suiza están Zúrich, los Alpes Suizos (Grindelwald, Lauterbrunnen), el Lago de los Cuatro Cantones, Interlaken, Lucerna, y la región tradicional de Appenzell."
+      }
     }
   ]
+};
+
+// Schema específico para la página de inicio
+export const homePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Descubre Suiza - Tours Privados con Guías Expertos en Español",
+  "description": "Experimenta la auténtica Suiza con nuestros tours privados. Guías locales expertos, excursiones personalizadas y las mejores experiencias en Zúrich, Alpes y más destinos.",
+  "url": "https://descubresuiza.com",
+  "keywords": "tours suiza, excursiones suiza, guía turístico suiza, descubre suiza, vacaciones suiza, visitar suiza, experiencias suiza",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Descubre Suiza",
+    "url": "https://descubresuiza.com"
+  }
+};
+
+// Esquema específico para tour de Zúrich
+export const zurichTourSchema = {
+  "@context": "https://schema.org",
+  "@type": "TouristTrip",
+  "name": "Tour de Zúrich - Visita Guiada por la Ciudad más Grande de Suiza",
+  "description": "Tour privado por Zúrich con guía local experto. Visita los principales atractivos de la ciudad, las Cascadas del Rin y la fábrica de chocolate Lindt.",
+  "touristType": ["Families", "Couples", "Solo travelers", "Groups"],
+  "itinerary": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Centro histórico de Zúrich"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Cascadas del Rin"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Fábrica de chocolate Lindt"
+      }
+    ]
+  },
+  "provider": {
+    "@type": "TravelAgency",
+    "name": "Descubre Suiza",
+    "url": "https://descubresuiza.com"
+  }
+};
+
+// Esquema específico para tour de Alpes
+export const alpesTourSchema = {
+  "@context": "https://schema.org",
+  "@type": "TouristTrip",
+  "name": "Tour de los Alpes Suizos - Grindelwald y Lauterbrunnen",
+  "description": "Tour privado por los majestuosos Alpes Suizos. Visita Grindelwald, Lauterbrunnen, el Lago Lungern y las impresionantes Cataratas de Giessbach.",
+  "touristType": ["Families", "Couples", "Solo travelers", "Groups"],
+  "itinerary": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Grindelwald"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Lauterbrunnen"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Lago Lungern"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Cataratas de Giessbach"
+      }
+    ]
+  },
+  "provider": {
+    "@type": "TravelAgency",
+    "name": "Descubre Suiza",
+    "url": "https://descubresuiza.com"
+  }
+};
+
+// Esquema específico para tour de Appenzell
+export const appenzellTourSchema = {
+  "@context": "https://schema.org",
+  "@type": "TouristTrip",
+  "name": "Tour de Appenzell - Suiza Tradicional y Rural",
+  "description": "Descubre la auténtica Suiza rural con nuestro tour privado por Appenzell. Visita Kronberg Schlitteln, la cervecería Brauerei Locher y el Chocolarium.",
+  "touristType": ["Families", "Couples", "Solo travelers", "Groups"],
+  "itinerary": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Appenzell"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Kronberg Schlitteln"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Brauerei Locher"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Chocolarium"
+      }
+    ]
+  },
+  "provider": {
+    "@type": "TravelAgency",
+    "name": "Descubre Suiza",
+    "url": "https://descubresuiza.com"
+  }
+};
+
+// Esquema específico para pack de tours
+export const packTourSchema = {
+  "@context": "https://schema.org",
+  "@type": "TouristTrip",
+  "name": "Pack Promocional 3 Tours - Zúrich, Alpes y Appenzell",
+  "description": "Pack exclusivo de 3 tours privados en Suiza. Visita Zúrich, los Alpes Suizos y Appenzell con guías expertos y ahorra hasta un 20% con nuestro paquete promocional.",
+  "touristType": ["Families", "Couples", "Solo travelers", "Groups"],
+  "itinerary": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Tour de Zúrich"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tour de los Alpes Suizos"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Tour de Appenzell"
+      }
+    ]
+  },
+  "provider": {
+    "@type": "TravelAgency",
+    "name": "Descubre Suiza",
+    "url": "https://descubresuiza.com"
+  }
 };

@@ -25,6 +25,13 @@ Allow: /*.gif
 Allow: /*.webp
 Allow: /lovable-uploads/
 
+# Explicitly allow important content directories
+Allow: /tours/
+Allow: /servicios/
+Allow: /blog/
+Allow: /sobre-nosotros/
+Allow: /experiencias/
+
 # Sitemap location
 Sitemap: https://descubresuiza.com/sitemap.xml
 
