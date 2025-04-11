@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+
+import React from "react";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
@@ -10,6 +11,7 @@ import Footer from "@/components/Footer";
 import FleetSection from "@/components/FleetSection";
 import FeedbackForm from "@/components/FeedbackForm";
 import DestinationsSection from "@/components/DestinationsSection";
+import { organizationSchema, tourSchema, faqSchema } from "@/utils/schemaData";
 
 const Index = () => {
   return (
