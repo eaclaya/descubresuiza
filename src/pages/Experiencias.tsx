@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { ChevronRight, Mountain, Camera, Train, Utensils, Snowflake, Building, Users, Map, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import SwissProgressBar from "@/components/SwissProgressBar";
-
 const Experiencias = () => {
   const features = [{
     icon: <Mountain className="w-10 h-10" />,
@@ -65,9 +63,7 @@ const Experiencias = () => {
     image: "https://images.unsplash.com/photo-1464207687429-7505649dae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     link: "/tours/personalizado"
   }];
-
-  return (
-    <div className="min-h-screen flex flex-col">
+  return <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Experiencias en Suiza | Descubre Suiza</title>
         <meta name="description" content="Descubre experiencias inolvidables en Suiza: paisajes alpinos, lagos cristalinos, gastronomía local y mucho más. Tours guiados y actividades para todos los gustos." />
@@ -82,7 +78,7 @@ const Experiencias = () => {
       </div>
       
       <main className="flex-grow">
-        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white py-[50px]">
+        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white py-[60px]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
@@ -104,18 +100,9 @@ const Experiencias = () => {
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {features.map((feature, index) => (
-                <div 
-                  key={index} 
-                  className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all group feature-card"
-                >
+              {features.map((feature, index) => <div key={index} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all group feature-card">
                   <Link to={feature.link} className="block h-48 overflow-hidden img-hover-zoom">
-                    <img 
-                      src={feature.image} 
-                      alt={feature.title} 
-                      title={`Experiencia en Suiza: ${feature.title}`}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
-                    />
+                    <img src={feature.image} alt={feature.title} title={`Experiencia en Suiza: ${feature.title}`} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                   </Link>
                   <div className="p-6">
                     <div className="flex items-center mb-4">
@@ -127,19 +114,14 @@ const Experiencias = () => {
                     <p className="text-gray-600 mb-4">{feature.description}</p>
                     <p className="text-sm text-gray-500 mb-6">{feature.details}</p>
                     {/* Aquí está el cambio: Colocar el Button dentro del componente Link */}
-                    <Link 
-                      to={feature.link} 
-                      className="w-full"
-                      title={`Descubre más sobre ${feature.title} en Suiza`}
-                    >
+                    <Link to={feature.link} className="w-full" title={`Descubre más sobre ${feature.title} en Suiza`}>
                       <Button className="w-full bg-white text-red-600 border border-red-600 hover:bg-red-50 flex justify-between items-center">
                         <span>Ver más detalles</span> 
                         <ChevronRight className="h-5 w-5" />
                       </Button>
                     </Link>
                   </div>
-                </div>
-              ))}
+                </div>)}
             </div>
             
             <div className="mt-12 text-center">
@@ -158,10 +140,7 @@ const Experiencias = () => {
                 Todas nuestras experiencias pueden adaptarse a tus preferencias y necesidades. Cuéntanos lo que te interesa y crearemos un itinerario perfecto para ti.
               </p>
               <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg">
-                <Link 
-                  to="/tours/personalizado"
-                  title="Diseña tu experiencia personalizada en Suiza"
-                >
+                <Link to="/tours/personalizado" title="Diseña tu experiencia personalizada en Suiza">
                   Crear mi experiencia personalizada
                 </Link>
               </Button>
@@ -209,10 +188,7 @@ const Experiencias = () => {
                 </div>
                 
                 <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50">
-                  <Link 
-                    to="/tours"
-                    title="Explora todos nuestros tours disponibles en Suiza"
-                  >
+                  <Link to="/tours" title="Explora todos nuestros tours disponibles en Suiza">
                     Ver nuestros tours
                   </Link>
                 </Button>
@@ -221,38 +197,18 @@ const Experiencias = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4">
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img 
-                      src="https://images.unsplash.com/photo-1465919292275-c60ba49da6ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                      alt="Experiencia en los Alpes Suizos" 
-                      title="Descubre la majestuosidad de los Alpes Suizos con nuestras experiencias"
-                      className="w-full h-full object-cover" 
-                    />
+                    <img src="https://images.unsplash.com/photo-1465919292275-c60ba49da6ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Experiencia en los Alpes Suizos" title="Descubre la majestuosidad de los Alpes Suizos con nuestras experiencias" className="w-full h-full object-cover" />
                   </div>
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img 
-                      src="https://images.unsplash.com/photo-1531973486364-5fa64260d75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                      alt="Experiencia cultural en Suiza" 
-                      title="Sumérgete en la cultura suiza con actividades auténticas"
-                      className="w-full h-full object-cover" 
-                    />
+                    <img src="https://images.unsplash.com/photo-1531973486364-5fa64260d75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Experiencia cultural en Suiza" title="Sumérgete en la cultura suiza con actividades auténticas" className="w-full h-full object-cover" />
                   </div>
                 </div>
                 <div className="space-y-4 pt-8">
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img 
-                      src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                      alt="Lagos cristalinos en Suiza" 
-                      title="Navega por los impresionantes lagos cristalinos de Suiza"
-                      className="w-full h-full object-cover" 
-                    />
+                    <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lagos cristalinos en Suiza" title="Navega por los impresionantes lagos cristalinos de Suiza" className="w-full h-full object-cover" />
                   </div>
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img 
-                      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                      alt="Senderismo en los Alpes Suizos" 
-                      title="Rutas de senderismo para todas las edades y niveles"
-                      className="w-full h-full object-cover" 
-                    />
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Senderismo en los Alpes Suizos" title="Rutas de senderismo para todas las edades y niveles" className="w-full h-full object-cover" />
                   </div>
                 </div>
               </div>
@@ -262,8 +218,6 @@ const Experiencias = () => {
       </main>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default Experiencias;
