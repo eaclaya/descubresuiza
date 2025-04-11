@@ -90,10 +90,12 @@ const AppRoutes = () => {
         <Route path="/" element={<Index_Updated />} />
         <Route path="/tours" element={<Tours />} />
         <Route path="/tour/:tourId" element={<TourDetail />} />
+        
+        {/* Blog de experiencias */}
         <Route path="/experiencias" element={<Experiencias />} />
         <Route path="/testimonios" element={<Testimonios />} />
         
-        {/* Rutas de experiencias detalladas */}
+        {/* Rutas de artículos del blog de experiencias */}
         <Route path="/experiencias/paisajes" element={<PaisajesAlpinos />} />
         <Route path="/experiencias/lagos" element={<LagosCristalinos />} />
         <Route path="/experiencias/trenes" element={<TrenesPanoramicos />} />
