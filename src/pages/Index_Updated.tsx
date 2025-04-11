@@ -1,3 +1,4 @@
+
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
@@ -122,9 +123,9 @@ const Index_Updated = () => {
         <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com" />
       </Helmet>
       
-      <div className="min-h-screen pt-12">
+      <div className="min-h-screen">
         <Header />
-        <main>
+        <main className="content-wrapper">
           <HeroSection />
           <div id="features">
             <FeaturesSection />

@@ -6,11 +6,11 @@ const ServicesHeader: React.FC = () => {
   return (
     <>
       {/* Swiss Progress Bar below header */}
-      <div className="fixed top-14 left-0 right-0 z-40">
+      <div className="fixed top-5 left-0 right-0 z-40">
         <SwissProgressBar />
       </div>
       
-      <div className="text-center mb-12 pt-14">
+      <div className="text-center mb-12 pt-0">
         <div className="inline-block bg-red-100 text-red-800 text-sm font-medium px-3 py-1 rounded-full mb-3">
           Desde 2008
         </div>

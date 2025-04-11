@@ -43,8 +43,8 @@ const Servicios = () => {
       
       <Header />
       
-      <main className="flex-grow">
-        <section className="pt-20 pb-16 bg-gradient-to-b from-gray-50 to-white">
+      <main className="flex-grow content-wrapper">
+        <section className="pt-8 pb-16 bg-gradient-to-b from-gray-50 to-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <ServicesHeader />
             <ServicesCardGrid />
