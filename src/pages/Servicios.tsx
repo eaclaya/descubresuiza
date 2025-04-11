@@ -6,8 +6,6 @@ import ServicesHeader from "@/components/servicios/ServicesHeader";
 import ServicesCardGrid from "@/components/servicios/ServicesCardGrid";
 import ServicesFeatures from "@/components/servicios/ServicesFeatures";
 import ServicesCTA from "@/components/servicios/ServicesCTA";
-import SwissProgressBar from "@/components/SwissProgressBar";
-import ScrollToTopButton from "@/components/ScrollToTopButton";
 
 const Servicios = () => {
   return (
@@ -35,15 +33,13 @@ const Servicios = () => {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         {/* Idiomas alternativos */}
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/servicios" />
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/servicios" />
-        <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/servicios" />
+        <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/servicios" className="py-0" />
         <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/servicios" />
         <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com/servicios" />
       </Helmet>
-      
-      <Header />
-      <SwissProgressBar />
       
       <main className="flex-grow pt-20">
         <section className="py-8 bg-gradient-to-b from-gray-50 to-white">
@@ -67,7 +63,6 @@ const Servicios = () => {
       </main>
       
       <Footer />
-      <ScrollToTopButton />
     </div>
   );
 };

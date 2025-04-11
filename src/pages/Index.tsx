@@ -10,9 +10,8 @@ import Footer from "@/components/Footer";
 import FleetSection from "@/components/FleetSection";
 import FeedbackForm from "@/components/FeedbackForm";
 import DestinationsSection from "@/components/DestinationsSection";
-import SwissProgressBar from "@/components/SwissProgressBar";
-import ScrollToTopButton from "@/components/ScrollToTopButton";
 import { useState } from "react";
+import SwissProgressBar from "@/components/SwissProgressBar";
 
 // Datos estructurados para SEO
 const organizationSchema = {
@@ -193,8 +192,6 @@ const Index = () => {
       
       <div className="min-h-screen">
         <Header />
-        <SwissProgressBar />
-        
         <main>
           <HeroSection />
           <div id="features">
@@ -206,9 +203,7 @@ const Index = () => {
           <SpecsSection />
           <ReviewsSection />
         </main>
-        
         <Footer />
-        <ScrollToTopButton />
         
         {/* Formulario de Feedback */}
         <FeedbackForm 

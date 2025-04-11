@@ -1,7 +1,7 @@
 
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { MapPin, Car, Calendar, CheckCircle, Clock, Users, Building, CreditCard, Shield } from "lucide-react";
+import { MapPin, Car, Calendar, CheckCircle, LucideIcon, Clock, Users, Building, CreditCard, Shield } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -11,8 +11,6 @@ import { Label } from "@/components/ui/label";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
-import ScrollToTopButton from "@/components/ScrollToTopButton";
-import ImageWithFallback from "@/components/ImageWithFallback";
 
 type VehicleType = {
   id: string;
@@ -92,35 +90,16 @@ const TransladosPage = () => {
         <meta name="description" content="Servicios exclusivos de traslados en Suiza ✓ Aeropuerto-hotel ✓ Entre ciudades ✓ Conductores profesionales bilingües ✓ Vehículos de lujo Mercedes-Benz ✓ Precio fijo sin sorpresas" />
         <meta name="keywords" content="traslados suiza, transfer aeropuerto zurich, transporte privado suiza, taxi aeropuerto suiza, transfer vip suiza" />
         <link rel="canonical" href="https://descubresuiza.com/servicios/traslados" />
-        
-        {/* Open Graph Tags para compartir en redes sociales */}
-        <meta property="og:title" content="Servicio de Traslados en Suiza | Transporte Privado | Descubre Suiza" />
-        <meta property="og:description" content="Servicios exclusivos de traslados en Suiza entre el aeropuerto y hoteles o entre ciudades. Conductores profesionales bilingües, vehículos de lujo Mercedes-Benz y precio fijo sin sorpresas." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://descubresuiza.com/servicios/traslados" />
-        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png" />
-        
-        {/* Twitter Card */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Servicio de Traslados en Suiza | Transporte Privado | Descubre Suiza" />
-        <meta name="twitter:description" content="Servicios exclusivos de traslados en Suiza entre aeropuerto y hoteles o entre ciudades. Conductores bilingües y vehículos de lujo." />
-        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png" />
-        
-        {/* Viewport para dispositivos móviles */}
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-        
-        {/* Idiomas alternativos */}
-        <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/servicios/traslados" />
-        <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/services/transfers" />
-        <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/dienstleistungen/transfers" />
-        <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/services/transferts" />
-        <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com/servicios/traslados" />
       </Helmet>
       
       <Header />
-      <SwissProgressBar />
       
-      <main className="flex-grow pt-20">
+      {/* Swiss Progress Bar below header */}
+      <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
+        <SwissProgressBar />
+      </div>
+      
+      <main className="flex-grow pt-24 md:pt-32">
         {/* Hero Section */}
         <section className="bg-gradient-to-b from-red-700 to-red-900 py-16 md:py-24 text-white">
           <div className="container mx-auto px-4">
@@ -132,8 +111,8 @@ const TransladosPage = () => {
               <p className="text-lg md:text-xl mb-8 text-white/90">
                 La forma más cómoda y elegante de desplazarte por Suiza. Vehículos de lujo con conductores profesionales que conocen cada rincón del país.
               </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                <Button asChild className="bg-white text-red-700 hover:bg-red-50">
+              <div className="flex justify-center">
+                <Button asChild className="bg-white text-red-700 hover:bg-red-50 mr-4">
                   <Link to="#reservar">Reservar Ahora</Link>
                 </Button>
                 <Button asChild variant="outline" className="border-white text-white hover:bg-white/10">
@@ -270,11 +249,10 @@ const TransladosPage = () => {
                   className="bg-white rounded-xl overflow-hidden shadow-md"
                 >
                   <div className="aspect-video w-full overflow-hidden">
-                    <ImageWithFallback 
+                    <img 
                       src={vehicle.image} 
-                      alt={`Vehículo ${vehicle.name} para traslados en Suiza`}
+                      alt={vehicle.name} 
                       className="w-full h-full object-cover"
-                      fallbackSrc="/placeholder.svg"
                     />
                   </div>
                   <div className="p-6">
@@ -525,7 +503,6 @@ const TransladosPage = () => {
       </main>
       
       <Footer />
-      <ScrollToTopButton />
     </div>
   );
 };

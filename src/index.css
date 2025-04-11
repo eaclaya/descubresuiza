@@ -382,15 +382,6 @@
 
 .content-wrapper {
   padding-top: var(--header-height);
-  width: 100%;
-}
-
-.section-padding {
-  @apply py-12 md:py-16 lg:py-20;
-}
-
-.container-padding {
-  @apply px-4 sm:px-6 lg:px-8;
 }
 
 /* Utilities para ajustar el espaciado después del header */
@@ -438,24 +429,47 @@
 
 /* Scroll to top button with progress */
 .scroll-top-button {
-  @apply fixed bottom-6 right-6 z-50 flex flex-col items-center;
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .scroll-progress-circle {
-  @apply w-12 h-12 relative;
+  width: 48px;
+  height: 48px;
+  position: relative;
 }
 
 .progress-background {
-  @apply stroke-gray-200 fill-transparent;
+  stroke: #e5e7eb;
+  fill: transparent;
 }
 
 .progress-indicator {
-  @apply stroke-red-600 stroke-2 fill-transparent origin-center;
+  stroke: #dc2626;
+  stroke-linecap: round;
+  fill: transparent;
+  transform-origin: center;
   transform: rotate(-90deg);
 }
 
 .scroll-button {
-  @apply absolute inset-0 flex items-center justify-center bg-red-600 text-white rounded-full shadow-lg hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #dc2626;
+  color: white;
+  border-radius: 9999px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
 .scroll-button:hover {
@@ -470,7 +484,7 @@
 /* Ajustes para el menú móvil */
 @media (max-width: 767px) {
   .mobile-menu-item {
-    @apply py-3 px-4;
+    padding: 0.75rem 1rem;
   }
   
   .mobile-menu-submenu {
@@ -485,48 +499,17 @@
 
 /* Consistencia para botones */
 .btn-primary {
-  @apply bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 shadow-sm;
+  @apply bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors;
 }
 
 .btn-secondary {
-  @apply bg-white hover:bg-gray-50 text-red-600 font-medium px-4 py-2 rounded border border-red-600 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 shadow-sm;
+  @apply bg-white hover:bg-gray-100 text-red-600 font-medium px-4 py-2 rounded border border-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors;
 }
 
 .btn-outline {
-  @apply bg-transparent hover:bg-red-50 text-red-600 font-medium px-4 py-2 rounded border border-red-600 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+  @apply bg-transparent hover:bg-red-50 text-red-600 font-medium px-4 py-2 rounded border border-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors;
 }
 
 .btn-ghost {
-  @apply bg-transparent hover:bg-gray-100 text-gray-700 font-medium px-4 py-2 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
-}
-
-.btn-cta {
-  @apply bg-red-600 hover:bg-red-700 text-white font-medium px-6 py-3 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 shadow-md text-base;
-}
-
-/* Fixed Swiss Progress Bar */
-.swiss-progress-bar {
-  @apply fixed top-0 left-0 right-0 h-1.5 bg-red-600 origin-left z-[100];
-}
-
-/* Responsive adjustments */
-@media (max-width: 767px) {
-  :root {
-    --header-height: var(--header-height-mobile);
-  }
-  
-  .page-after-header,
-  .section-after-header,
-  .pt-header,
-  .content-wrapper {
-    padding-top: var(--header-height-mobile);
-  }
-  
-  .mobile-menu-item {
-    @apply py-3 px-4;
-  }
-  
-  .mobile-nav-link {
-    @apply py-3 px-4 text-base block w-full text-left hover:bg-gray-100 transition-colors rounded;
-  }
+  @apply bg-transparent hover:bg-gray-100 text-gray-700 font-medium px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors;
 }
