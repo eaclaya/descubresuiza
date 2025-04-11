@@ -9,7 +9,6 @@ import TourItinerary from "@/components/tours/TourItinerary";
 import TourImages from "@/components/tours/TourImages";
 import TourPricing from "@/components/tours/TourPricing";
 import TourBookingForm from "@/components/tours/TourBookingForm";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CalendarCheck, Clock, MapPin, Users, Star, Heart, Share2, Camera, Compass, Coffee, Sun, Footprints, Bus, PhoneCall, Mail, MessageCircle, ChevronUp, ChevronDown, Languages, Snowflake, CheckCircle2, ExternalLink } from "lucide-react";
@@ -538,22 +537,6 @@ const TourDetail = ({
       <Header />
       <main className="flex-grow">
         <div className="container mx-auto px-4 py-[10px]">
-          <Breadcrumb className="mb-6">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink href="/">Inicio</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink href="/tours">Tours</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>{tour.title}</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-          
           <div className="mb-6">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900">{tour.title}</h1>
             {tour.subtitle && <p className="mt-2 text-xl text-gray-600">{tour.subtitle}</p>}
