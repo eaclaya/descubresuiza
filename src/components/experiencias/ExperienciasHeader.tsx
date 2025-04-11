@@ -9,10 +9,10 @@ interface ExperienciasHeaderProps {
   image: string;
   icon: React.ReactNode;
   hideBreadcrumbs?: boolean;
-  className?: string; // Added className prop to fix type error
+  className?: string;
 }
 
-const ExperienciasHeader = ({ title, description, image, icon, hideBreadcrumbs = false, className }: ExperienciasHeaderProps) => {
+const ExperienciasHeader = ({ title, description, image, icon, hideBreadcrumbs = true, className }: ExperienciasHeaderProps) => {
   return (
     <>
       {/* Breadcrumbs - only show if not hidden */}

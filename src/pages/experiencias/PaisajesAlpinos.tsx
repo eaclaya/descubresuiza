@@ -1,3 +1,4 @@
+
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -55,7 +56,7 @@ export default function PaisajesAlpinos() {
       <Header />
       
       <div className="fixed top-16 left-0 right-0 z-40 md:top-20">
-        <SwissProgressBar />
+        <SwissProgressBar showInHeader={true} />
       </div>
       
       <main className="flex-grow pt-16">

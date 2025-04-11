@@ -16,10 +16,10 @@ interface RouteMapping {
 }
 
 const BreadcrumbNavigation = () => {
-  // Commenting out the breadcrumb functionality to hide it on all pages
-  return null; // Don't render the breadcrumb navigation at all
+  // No renderizamos el componente de navegación de breadcrumbs en absoluto
+  return null;
   
-  /* Original code kept for reference
+  /* El código original se mantiene como referencia pero no se ejecuta
   const location = useLocation();
   const pathNames = location.pathname.split('/').filter((path) => path);
   

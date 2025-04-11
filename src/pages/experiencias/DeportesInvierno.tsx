@@ -56,7 +56,7 @@ export default function DeportesInvierno() {
       <Header />
       
       <div className="fixed top-16 left-0 right-0 z-40 md:top-20">
-        <SwissProgressBar />
+        <SwissProgressBar showInHeader={true} />
       </div>
       
       <main className="flex-grow pt-16">
