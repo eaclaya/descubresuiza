@@ -67,7 +67,7 @@ const Header = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = Math.min(offset / totalHeight, 1);
       
-      setScrollProgress(progress);
+      setScrollProgress(progress * 100);
       
       if (offset > 50) {
         setScrolled(true);
@@ -75,7 +75,6 @@ const Header = () => {
         setScrolled(false);
       }
 
-      // Show/hide scroll to top button
       if (offset > 300) {
         setShowScrollTop(true);
       } else {
@@ -261,12 +260,12 @@ const Header = () => {
           >
             <div className="relative w-12 h-12">
               <svg 
-                className="w-12 h-12 transform -rotate-90" 
+                className="w-12 h-12 absolute" 
                 viewBox="0 0 36 36"
               >
                 <circle 
                   className="stroke-current text-gray-300" 
-                  strokeWidth="2" 
+                  strokeWidth="3" 
                   fill="transparent" 
                   r="16" 
                   cx="18" 
@@ -274,19 +273,21 @@ const Header = () => {
                 />
                 <circle 
                   className="stroke-current text-red-600" 
-                  strokeWidth="2" 
+                  strokeWidth="3" 
                   strokeLinecap="round" 
-                  strokeDasharray={`${scrollProgress * 100}, 100`} 
+                  strokeDasharray={`${scrollProgress}, 100`} 
                   fill="transparent" 
                   r="16" 
                   cx="18" 
                   cy="18" 
+                  transform="rotate(-90 18 18)"
                 />
               </svg>
               <button
                 className="absolute top-0 left-0 right-0 bottom-0 bg-red-600 text-white rounded-full shadow-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center"
                 onClick={scrollToTop} 
                 aria-label="Volver arriba"
+                style={{ width: "calc(100% - 6px)", height: "calc(100% - 6px)", margin: "3px" }}
               >
                 <ChevronUp size={20} />
               </button>
