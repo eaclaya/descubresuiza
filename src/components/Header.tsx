@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -155,7 +156,7 @@ const Header = () => {
         )}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
+          <div className="flex justify-between items-center h-16">
             {/* Logo */}
             <div className="flex-shrink-0">
               <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
@@ -166,7 +167,7 @@ const Header = () => {
                   <ImageWithFallback 
                     src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
                     alt="Logo Descubre Suiza" 
-                    className="h-12 w-auto"
+                    className="h-10 w-auto"
                     fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png"
                   />
                 </motion.div>
@@ -301,8 +302,8 @@ const Header = () => {
         </AnimatePresence>
       </header>
 
-      {/* Espacio para que el contenido no quede debajo del header */}
-      <div className="h-20"></div>
+      {/* Espacio para que el contenido no quede debajo del header - REDUCIDO */}
+      <div className="h-16"></div>
       
       {/* Botón para volver arriba */}
       <AnimatePresence>
