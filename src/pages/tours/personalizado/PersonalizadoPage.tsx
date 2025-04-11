@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -44,7 +45,26 @@ const PersonalizadoPage = () => {
   }, []);
 
   const { toast } = useToast();
+  const videoRef = useRef(null);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   
+  const handlePlayVideo = () => {
+    if (videoRef.current) {
+      // If not already playing, send postMessage to play
+      if (!videoPlaying) {
+        videoRef.current.contentWindow.postMessage(
+          JSON.stringify({
+            event: "command",
+            func: "playVideo",
+            args: [],
+          }),
+          "*"
+        );
+        setVideoPlaying(true);
+      }
+    }
+  };
+
   const handleSubscribe = (e) => {
     e.preventDefault();
     toast({
@@ -236,17 +256,19 @@ const PersonalizadoPage = () => {
               variants={fadeInUp}
               className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl"
             >
-              <div className="absolute inset-0 bg-gray-900/40 flex items-center justify-center z-10">
-                <div className="bg-white/90 backdrop-blur-sm p-1 rounded-full">
+              <div className="absolute inset-0 bg-gray-900/40 flex items-center justify-center z-10" 
+                   style={{ display: videoPlaying ? 'none' : 'flex' }}>
+                <div className="bg-white/90 backdrop-blur-sm p-1 rounded-full" onClick={handlePlayVideo}>
                   <div className="bg-red-600 rounded-full p-4 cursor-pointer hover:bg-red-700 transition-colors">
                     <PlayCircle className="h-12 w-12 text-white" />
                   </div>
                 </div>
               </div>
               <iframe 
+                ref={videoRef}
                 width="100%" 
                 height="100%" 
-                src="https://www.youtube.com/embed/ZR44rf8Q89g" 
+                src="https://www.youtube.com/embed/ZR44rf8Q89g?enablejsapi=1" 
                 title="Tour Personalizado en Suiza" 
                 frameBorder="0" 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
