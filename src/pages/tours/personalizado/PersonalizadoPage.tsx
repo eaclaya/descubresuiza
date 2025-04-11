@@ -50,7 +50,7 @@ const PersonalizadoPage = () => {
     toast({
       title: "¡Gracias por tu interés!",
       description: "Te enviaremos novedades sobre tours personalizados.",
-      variant: "default", // Cambiado de "success" a "default" ya que "success" no es un tipo válido
+      variant: "default",
     });
   };
 
@@ -88,8 +88,7 @@ const PersonalizadoPage = () => {
       </Helmet>
       
       <main className="flex-grow">
-        {/* Hero Section - Mejorado con gradiente más atractivo y elementos animados */}
-        <section className="bg-gradient-to-b from-white via-blue-50 to-sky-100 pt-32 pb-20 relative overflow-hidden">
+        <section className="bg-gradient-to-b from-white via-blue-50 to-sky-100 pt-24 pb-20 relative overflow-hidden">
           <div className="absolute inset-0 z-0">
             <svg className="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg">
               <defs>
