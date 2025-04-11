@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Search, ChevronUp } from "lucide-react";
+import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
@@ -32,8 +32,6 @@ const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [currentLanguage, setCurrentLanguage] = useState<Language>(languages[0]);
   const [scrolled, setScrolled] = useState(false);
-  const [showScrollTop, setShowScrollTop] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
@@ -64,22 +62,11 @@ const Header = () => {
   useEffect(() => {
     const handleScroll = () => {
       const offset = window.scrollY;
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = Math.min(offset / totalHeight, 1);
-      
-      setScrollProgress(progress);
       
       if (offset > 50) {
         setScrolled(true);
       } else {
         setScrolled(false);
-      }
-
-      // Show/hide scroll to top button
-      if (offset > 300) {
-        setShowScrollTop(true);
-      } else {
-        setShowScrollTop(false);
       }
     };
     
@@ -125,20 +112,16 @@ const Header = () => {
     }
   };
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-
   const textColorClass = isHomePage && !scrolled ? "text-black" : "text-black";
   const iconColorClass = isHomePage && !scrolled ? "text-black" : "text-black";
   const headerBgClass = scrolled ? "bg-white shadow-md" : isHomePage ? "bg-transparent" : "bg-white bg-opacity-95 backdrop-blur-sm";
 
   return (
     <>
-      <header className={cn("fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full py-2", headerBgClass)} style={{height: "80px"}}>
+      <header 
+        className={cn("fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full", headerBgClass)} 
+        style={{height: "80px"}} // Fijamos la altura exacta en 80px
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full">
           <div className="flex justify-between items-center h-full">
             <div className="flex-shrink-0">
@@ -147,7 +130,7 @@ const Header = () => {
                   <ImageWithFallback 
                     src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
                     alt="Logo Descubre Suiza" 
-                    className="h-10 w-auto" 
+                    className="h-12 w-auto" 
                     fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
                   />
                 </motion.div>
@@ -158,10 +141,10 @@ const Header = () => {
               <DesktopNav isScrolled={scrolled} isHomePage={isHomePage} navTextColor={textColorClass} />
             </div>
             
-            <div className={cn("hidden xl:flex items-center space-x-2 lg:space-x-4")}>
+            <div className={cn("hidden xl:flex items-center space-x-4")}>
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
+                className={cn("p-2 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
@@ -186,7 +169,7 @@ const Header = () => {
               />
               
               <Button 
-                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
+                className="bg-red-600 hover:bg-red-700 text-white font-medium px-6 py-2" 
                 onClick={() => navigate('/tours')} 
                 size="sm"
               >
@@ -197,7 +180,7 @@ const Header = () => {
             <div className={cn("flex items-center space-x-3 xl:hidden")}>
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
+                className={cn("p-2 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
@@ -206,18 +189,18 @@ const Header = () => {
               
               <button 
                 type="button" 
-                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
+                className={cn("p-2 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
                 aria-label="Menú principal"
               >
                 <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
                 {isMenuOpen ? (
-                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className={cn("h-6 w-6", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 ) : (
-                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className={cn("h-6 w-6", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                   </svg>
                 )}
@@ -249,51 +232,6 @@ const Header = () => {
           )}
         </AnimatePresence>
       </header>
-      
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            exit={{ opacity: 0, y: 20 }} 
-            transition={{ duration: 0.3 }} 
-            className="fixed bottom-6 right-6 z-40 flex flex-col items-center"
-          >
-            <div className="relative w-12 h-12">
-              <svg 
-                className="w-12 h-12 transform -rotate-90" 
-                viewBox="0 0 36 36"
-              >
-                <circle 
-                  className="stroke-current text-gray-300" 
-                  strokeWidth="2" 
-                  fill="transparent" 
-                  r="16" 
-                  cx="18" 
-                  cy="18"
-                />
-                <circle 
-                  className="stroke-current text-red-600" 
-                  strokeWidth="2" 
-                  strokeLinecap="round" 
-                  strokeDasharray={`${scrollProgress * 100}, 100`} 
-                  fill="transparent" 
-                  r="16" 
-                  cx="18" 
-                  cy="18" 
-                />
-              </svg>
-              <button
-                className="absolute top-0 left-0 right-0 bottom-0 bg-red-600 text-white rounded-full shadow-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center"
-                onClick={scrollToTop} 
-                aria-label="Volver arriba"
-              >
-                <ChevronUp size={20} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   );
 };

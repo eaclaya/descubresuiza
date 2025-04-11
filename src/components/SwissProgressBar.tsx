@@ -23,17 +23,20 @@ const SwissProgressBar = () => {
     };
     
     window.addEventListener("scroll", handleScroll);
+    handleScroll(); // Check initial state
+    
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-1 bg-red-600 origin-left z-[100]"
+      className="fixed top-0 left-0 right-0 h-1.5 bg-red-600 origin-left z-[100]"
       style={{ 
         scaleX,
         opacity: isVisible ? 1 : 0,
         transition: "opacity 0.3s ease"
       }}
+      aria-hidden="true"
     />
   );
 };
