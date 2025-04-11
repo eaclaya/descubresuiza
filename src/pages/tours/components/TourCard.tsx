@@ -52,6 +52,14 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
     return !blogStyle && 'price' in item && 'duration' in item && 'features' in item;
   };
 
+  // Function to get the main image
+  const getMainImage = () => {
+    if (tour.images && tour.images.length > 0) {
+      return tour.images[0];
+    }
+    return tour.image_url || "/placeholder.svg";
+  };
+
   return (
     <motion.div
       variants={variants}
@@ -61,10 +69,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
         <div className="relative">
           <AspectRatio ratio={16 / 9}>
             <ImageWithFallback 
-              src={tour.images && tour.images.length >= 3 ? tour.images[2] : 
-                   tour.images && tour.images.length >= 2 ? tour.images[1] : 
-                   tour.images && tour.images.length > 0 ? tour.images[0] : 
-                   tour.image_url || "/placeholder.svg"}
+              src={getMainImage()}
               alt={`Tour de ${tour.title}`}
               className="object-cover w-full h-full rounded-t-md"
               fallbackSrc="/placeholder.svg"
@@ -81,38 +86,42 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
           )}
         </div>
         <CardContent className="pt-4">
-          <h3 className="text-xl font-bold truncate">{tour.title}</h3>
+          <h3 className="text-xl font-bold mb-2">{tour.title}</h3>
           
           {!blogStyle && isTour(tour) && (
-            <div className="mt-2 space-y-2">
-              {tour.location && (
-                <div className="flex items-center text-sm text-gray-500">
-                  <MapPin className="h-4 w-4 mr-1 text-red-500" />
-                  <span>{tour.location}</span>
-                </div>
-              )}
+            <>
+              <p className="text-gray-600 mb-3 line-clamp-3">{tour.description}</p>
               
-              {tour.duration && (
-                <div className="flex items-center text-sm text-gray-500">
-                  <Clock className="h-4 w-4 mr-1 text-red-500" />
-                  <span>{tour.duration}</span>
-                </div>
-              )}
-              
-              {tour.max_people && (
-                <div className="flex items-center text-sm text-gray-500">
-                  <Users className="h-4 w-4 mr-1 text-red-500" />
-                  <span>Hasta {tour.max_people} personas</span>
-                </div>
-              )}
-              
-              {tour.rating && (
-                <div className="flex items-center text-sm text-gray-500">
-                  <Star className="h-4 w-4 mr-1 text-yellow-500 fill-yellow-500" />
-                  <span>{tour.rating}/5 ({tour.reviewsCount || 0} reseñas)</span>
-                </div>
-              )}
-            </div>
+              <div className="mt-4 space-y-2">
+                {tour.location && (
+                  <div className="flex items-center text-sm text-gray-500">
+                    <MapPin className="h-4 w-4 mr-1 text-red-500" />
+                    <span>{tour.location}</span>
+                  </div>
+                )}
+                
+                {tour.duration && (
+                  <div className="flex items-center text-sm text-gray-500">
+                    <Clock className="h-4 w-4 mr-1 text-red-500" />
+                    <span>{tour.duration}</span>
+                  </div>
+                )}
+                
+                {tour.max_people && (
+                  <div className="flex items-center text-sm text-gray-500">
+                    <Users className="h-4 w-4 mr-1 text-red-500" />
+                    <span>Hasta {tour.max_people} personas</span>
+                  </div>
+                )}
+                
+                {tour.rating && (
+                  <div className="flex items-center text-sm text-gray-500">
+                    <Star className="h-4 w-4 mr-1 text-yellow-500 fill-yellow-500" />
+                    <span>{tour.rating}/5 ({tour.reviewsCount || 0} reseñas)</span>
+                  </div>
+                )}
+              </div>
+            </>
           )}
           
           {blogStyle && isBlogPost(tour) && (
@@ -131,39 +140,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
             </div>
           )}
           
-          <div className="mt-4 space-y-3">
-            {!blogStyle && isTour(tour) && pricing && (
-              <>
-                {pricing.group && (
-                  <div className="flex justify-between items-baseline">
-                    <span className="text-sm text-gray-600">Tour grupal:</span>
-                    <div className="text-right">
-                      <span className="text-lg font-bold text-red-600">CHF {pricing.group.discount}</span>
-                      {pricing.group.regular > pricing.group.discount && (
-                        <span className="text-sm text-gray-400 line-through ml-2">
-                          CHF {pricing.group.regular}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                )}
-                
-                {pricing.private && (
-                  <div className="flex justify-between items-baseline">
-                    <span className="text-sm text-gray-600">Tour privado:</span>
-                    <div className="text-right">
-                      <span className="text-lg font-bold text-red-600">CHF {pricing.private.discount}</span>
-                      {pricing.private.regular > pricing.private.discount && (
-                        <span className="text-sm text-gray-400 line-through ml-2">
-                          CHF {pricing.private.regular}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </>
-            )}
-            
+          <div className="mt-4">
             <Link to={blogStyle ? `/blog/${tour.id}` : `/tours/${tour.id}`} className="w-full block">
               <Button className="w-full bg-red-600 hover:bg-red-700 mt-2 flex items-center justify-center">
                 {blogStyle ? "Leer artículo" : "Ver detalles"}

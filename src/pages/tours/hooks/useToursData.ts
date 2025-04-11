@@ -77,13 +77,13 @@ export const useTourData = () => {
             return true;
           });
           
-          // Asegurarse de que todos los tours tengan un campo "images"
+          // Asegurarse de que todos los tours tengan imágenes consistentes
           fetchedTours = [...fetchedTours, ...toursToAdd].map(tour => {
             // Si el tour no tiene images, pero tiene image_url, usamos esa como primera imagen
-            if (!tour.images && tour.image_url) {
+            if (!tour.images || tour.images.length === 0) {
               return {
                 ...tour,
-                images: [tour.image_url]
+                images: tour.image_url ? [tour.image_url] : ["/placeholder.svg"]
               };
             }
             return tour;
@@ -112,14 +112,15 @@ const getDefaultTours = (): Tour[] => {
     {
       id: "zurich",
       title: "Tour de Zúrich",
-      description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura, gastronomía y naturaleza en un tour inolvidable por la ciudad...",
+      description: "Descubre la vibrante ciudad de Zúrich, una combinación perfecta de historia, cultura y modernidad. Recorre sus calles medievales, visita las impresionantes Cascadas del Rin y disfruta de una deliciosa experiencia chocolatera en la Fábrica Lindt.",
       price: 170,
       regularPrice: 195,
-      duration: "1 día",
+      duration: "1 día (8 horas)",
       features: [
         "Visita a las Cascadas del Rin", 
-        "Recorrido a pie por Zúrich", 
-        "Visita a la Fábrica de Chocolate Lindt"
+        "Recorrido a pie por el centro histórico", 
+        "Visita a la Fábrica de Chocolate Lindt",
+        "Tiempo libre para compras"
       ],
       image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
       images: [
@@ -136,15 +137,15 @@ const getDefaultTours = (): Tour[] => {
     {
       id: "alpes",
       title: "Tour de los Alpes Suizos",
-      description: "Descubre los majestuosos Alpes suizos con un recorrido por paisajes impresionantes y los rincones más emblemáticos de la región.",
+      description: "Una experiencia inolvidable en el corazón de los Alpes suizos. Admira paisajes que quitan el aliento, lagos cristalinos, cascadas espectaculares y pintorescos pueblos de montaña. Disfruta del aire puro y la majestuosidad de la naturaleza suiza.",
       price: 220,
       regularPrice: 250,
-      duration: "1 día",
+      duration: "1 día (10 horas)",
       features: [
-        "Visita al Lago Lungern", 
-        "Cataratas de Giessbach", 
-        "Recorrido por Grindelwald",
-        "Valle de Lauterbrunnen"
+        "Visita al Lago Lungern de aguas turquesas", 
+        "Impresionantes Cataratas de Giessbach", 
+        "Recorrido por el pueblo de Grindelwald",
+        "Valle de Lauterbrunnen y sus 72 cascadas"
       ],
       image_url: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
       images: [
@@ -161,15 +162,15 @@ const getDefaultTours = (): Tour[] => {
     {
       id: "appenzell",
       title: "Tour de Appenzell",
-      description: "Disfruta de un día completo de aventura, cultura y gastronomía en la auténtica región suiza de Appenzell, uno de los destinos más pintorescos de Suiza.",
+      description: "Descubre la región más tradicional de Suiza en un recorrido por Appenzell. Admira sus casas coloridas con fachadas pintadas a mano, prueba su famoso queso local, visita una cervecería tradicional y diviértete en el tobogán alpino con vistas panorámicas impresionantes.",
       price: 180,
       regularPrice: 205,
-      duration: "1 día",
+      duration: "1 día (9 horas)",
       features: [
-        "Tobogán alpino Kronberg Schlitteln", 
-        "Pueblo de Appenzell", 
-        "Cervecería Brauerei Locher",
-        "Museo del Chocolate Chocolarium"
+        "Diversión en el tobogán alpino Kronberg", 
+        "Visita al pintoresco pueblo de Appenzell", 
+        "Degustación en la Cervecería Brauerei Locher",
+        "Experiencia en el Museo del Chocolate Chocolarium"
       ],
       image_url: "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg",
       images: [
@@ -186,21 +187,21 @@ const getDefaultTours = (): Tour[] => {
     {
       id: "pack",
       title: "Pack Promocional 3 Tours Privados",
-      description: "¡Descubre lo mejor de Suiza en tan solo 3 días con nuestro exclusivo pack promocional! Combina Zúrich, Alpes y Appenzell en una experiencia completa.",
+      description: "La experiencia definitiva de Suiza en tres días inolvidables. Este pack exclusivo combina nuestros tres mejores tours: Zúrich, Alpes Suizos y Appenzell. Disfruta de atención personalizada, flexibilidad en el itinerario y la comodidad de un guía privado dedicado exclusivamente a tu grupo.",
       price: 1850,
       regularPrice: 2550,
-      duration: "3 días",
+      duration: "3 días (24 horas totales)",
       features: [
-        "Tour privado por Zúrich", 
-        "Exploración de los Alpes Suizos", 
-        "Descubrimiento de Appenzell",
+        "Tour privado por Zúrich con todas las atracciones principales", 
+        "Día completo explorando las maravillas de los Alpes Suizos", 
+        "Experiencia auténtica en la tradicional región de Appenzell",
         "Guía exclusivo multilingüe los 3 días"
       ],
       image_url: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
       images: [
         "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
         "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
-        "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg"
+        "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg"
       ],
       type: "privado",
       max_people: 6,
@@ -211,15 +212,15 @@ const getDefaultTours = (): Tour[] => {
     {
       id: "personalizado",
       title: "Tour Personalizado en Suiza",
-      description: "Crea tu propia aventura en Suiza con nuestro servicio de tours personalizados a medida. Adaptamos cada detalle según tus preferencias y tiempo disponible.",
+      description: "Tu visión, nuestro conocimiento local. Crea un tour completamente a medida según tus intereses, tiempo disponible y preferencias. Tanto si buscas aventura, gastronomía, historia o fotografía, diseñaremos juntos la experiencia perfecta adaptada exclusivamente a ti.",
       price: 300,
       regularPrice: 300,
-      duration: "Personalizable",
+      duration: "Personalizable (4-12 horas)",
       features: [
-        "Itinerario a medida", 
-        "Guía privado multilingüe", 
-        "Transporte exclusivo",
-        "Experiencias únicas según tus intereses"
+        "Itinerario totalmente a medida", 
+        "Guía privado multilingüe dedicado a tu grupo", 
+        "Transporte exclusivo y confortable",
+        "Experiencias únicas según tus intereses específicos"
       ],
       image_url: "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
       images: [

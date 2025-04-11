@@ -27,17 +27,17 @@ export const ToursList = ({
 }: ToursListProps) => {
   if (loading) {
     return (
-      <div className="flex justify-center py-12">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+      <div className="flex justify-center py-16">
+        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-red-600"></div>
       </div>
     );
   }
   
   if (tours.length === 0) {
     return (
-      <div className="text-center py-12">
-        <p className="text-gray-500 mb-4">No se encontraron tours que coincidan con tu búsqueda.</p>
-        <Button variant="outline" onClick={resetFilters}>Limpiar filtros</Button>
+      <div className="text-center py-16">
+        <p className="text-gray-500 text-xl mb-6">No se encontraron tours que coincidan con tu búsqueda.</p>
+        <Button variant="outline" onClick={resetFilters} className="px-8 py-2">Limpiar filtros</Button>
       </div>
     );
   }
@@ -61,7 +61,7 @@ export const ToursList = ({
       </motion.div>
       
       {showTotal && tours.length > 0 && (
-        <div className="flex justify-center mt-8">
+        <div className="flex justify-center mt-10">
           <p className="text-gray-500">
             Mostrando {tours.length} de {totalTours} tours disponibles
           </p>
