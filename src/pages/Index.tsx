@@ -1,4 +1,4 @@
-
+import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
@@ -10,137 +10,8 @@ import Footer from "@/components/Footer";
 import FleetSection from "@/components/FleetSection";
 import FeedbackForm from "@/components/FeedbackForm";
 import DestinationsSection from "@/components/DestinationsSection";
-import { useState } from "react";
-import SwissProgressBar from "@/components/SwissProgressBar";
-
-// Datos estructurados para SEO
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "TravelAgency",
-  "name": "Descubre Suiza",
-  "url": "https://descubresuiza.com",
-  "logo": "https://descubresuiza.com/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png",
-  "description": "Tours privados en Suiza con guías locales expertos. Alpes Suizos, Zúrich, Interlaken, Grindelwald, tours personalizados y experiencias únicas con más de 15 años de experiencia.",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Bahnhofstrasse, 15",
-    "addressLocality": "Zürich",
-    "addressRegion": "ZH",
-    "postalCode": "8001",
-    "addressCountry": "CH"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 47.3769,
-    "longitude": 8.5417
-  },
-  "telephone": "+41123456789",
-  "email": "info@descubresuiza.com",
-  "openingHours": "Mo-Fr 09:00-18:00",
-  "sameAs": [
-    "https://www.instagram.com/descubre_suiza/",
-    "https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html"
-  ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": "124"
-  },
-  "priceRange": "€€€"
-};
-
-const tourSchema = {
-  "@context": "https://schema.org",
-  "@type": "TouristTrip",
-  "name": "Tours Privados en Suiza",
-  "description": "Disfruta de los mejores tours y experiencias por Suiza con guías en español. Visita los Alpes, lagos, ciudades históricas y pueblos pintorescos.",
-  "touristType": ["Couples", "Families", "Solo Travelers", "Groups"],
-  "offers": {
-    "@type": "AggregateOffer",
-    "lowPrice": "499",
-    "highPrice": "1299",
-    "priceCurrency": "EUR",
-    "offerCount": "4",
-    "availability": "https://schema.org/InStock"
-  },
-  "itinerary": {
-    "@type": "ItemList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "item": {
-          "@type": "TouristAttraction",
-          "name": "Alpes Suizos",
-          "description": "Descubre los impresionantes paisajes alpinos suizos, incluyendo Grindelwald y Lauterbrunnen."
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "item": {
-          "@type": "TouristAttraction",
-          "name": "Zúrich",
-          "description": "Visita Zúrich, la ciudad más grande de Suiza, incluyendo el casco antiguo y las Cascadas del Rin."
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "item": {
-          "@type": "TouristAttraction",
-          "name": "Appenzell",
-          "description": "Explora la auténtica Suiza rural de Appenzell, con sus tradiciones únicas y paisajes idílicos."
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "item": {
-          "@type": "TouristAttraction",
-          "name": "Interlaken",
-          "description": "Descubre Interlaken, ubicada entre dos lagos y puerta de entrada a los Alpes."
-        }
-      }
-    ]
-  }
-};
-
-// FAQs estructuradas para SEO
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿Qué idiomas hablan sus guías?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Nuestros guías hablan español, inglés y alemán. Algunos guías también hablan italiano, francés y portugués."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cuánto duran los tours?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "La mayoría de nuestros tours duran entre 7 y 8 horas, pero tenemos opciones de medio día (4-5 horas) y tours de varios días."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Incluyen los tours el transporte?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí, todos nuestros tours incluyen transporte privado en vehículos confortables con conductor-guía personal."
-      }
-    }
-  ]
-};
 
 const Index = () => {
-  const [feedbackOpen, setFeedbackOpen] = useState(false);
-
   return (
     <>
       <Helmet>
@@ -168,10 +39,8 @@ const Index = () => {
         
         <link rel="canonical" href="https://descubresuiza.com" />
         
-        {/* Viewport para dispositivos móviles */}
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
         
-        {/* Datos estructurados */}
         <script type="application/ld+json">
           {JSON.stringify(organizationSchema)}
         </script>
@@ -182,7 +51,6 @@ const Index = () => {
           {JSON.stringify(faqSchema)}
         </script>
         
-        {/* Idiomas alternativos */}
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es" />
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en" />
         <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de" />
@@ -190,9 +58,9 @@ const Index = () => {
         <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com" />
       </Helmet>
       
-      <div className="min-h-screen">
+      <div className="min-h-screen flex flex-col">
         <Header />
-        <main>
+        <main className="flex-grow">
           <HeroSection />
           <div id="features">
             <FeaturesSection />
@@ -205,11 +73,9 @@ const Index = () => {
         </main>
         <Footer />
         
-        {/* Formulario de Feedback */}
-        <FeedbackForm 
-          open={feedbackOpen}
-          onOpenChange={setFeedbackOpen}
-        />
+        <div className="fixed bottom-6 right-6 z-50">
+          <FeedbackForm />
+        </div>
       </div>
     </>
   );
