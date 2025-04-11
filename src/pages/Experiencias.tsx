@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronRight, Mountain, Camera, Train, Utensils, Snowflake, Building, Users, Map, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import SwissProgressBar from "@/components/SwissProgressBar";
+
 const Experiencias = () => {
   const features = [{
     icon: <Mountain className="w-10 h-10" />,
@@ -75,7 +75,7 @@ const Experiencias = () => {
       
       {/* Swiss Progress Bar below header - Adjusted position */}
       <div className="fixed top-16 left-0 right-0 z-40 md:top-20">
-        <SwissProgressBar className="py-4" />
+        <SwissProgressBar showInHeader={true} />
       </div>
       
       <main className="flex-grow">
@@ -114,7 +114,6 @@ const Experiencias = () => {
                     </div>
                     <p className="text-gray-600 mb-4">{feature.description}</p>
                     <p className="text-sm text-gray-500 mb-6">{feature.details}</p>
-                    {/* Aquí está el cambio: Colocar el Button dentro del componente Link */}
                     <Link to={feature.link} className="w-full" title={`Descubre más sobre ${feature.title} en Suiza`}>
                       <Button className="w-full bg-white text-red-600 border border-red-600 hover:bg-red-50 flex justify-between items-center">
                         <span>Ver más detalles</span> 

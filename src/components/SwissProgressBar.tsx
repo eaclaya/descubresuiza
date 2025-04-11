@@ -2,8 +2,13 @@
 import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
+interface SwissProgressBarProps {
+  showInHeader?: boolean;
+  className?: string;
+}
+
 // Ajustamos el componente para permitir decidir si se muestra o no
-const SwissProgressBar = ({ showInHeader = false }) => {
+const SwissProgressBar = ({ showInHeader = false, className }: SwissProgressBarProps) => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -34,7 +39,7 @@ const SwissProgressBar = ({ showInHeader = false }) => {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-1 bg-red-600 origin-left z-[100]"
+      className={`fixed top-0 left-0 right-0 h-1 bg-red-600 origin-left z-[100] ${className || ""}`}
       style={{ 
         scaleX,
         opacity: isVisible ? 1 : 0,
