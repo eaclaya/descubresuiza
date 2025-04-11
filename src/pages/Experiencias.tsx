@@ -32,6 +32,7 @@ const Experiencias = () => {
   const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState("");
   const [email, setEmail] = useState("");
+  const [activeTab, setActiveTab] = useState("all");
   
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -249,82 +250,21 @@ const Experiencias = () => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row justify-between mb-10">
               <h2 className="text-3xl font-bold mb-4 md:mb-0">Últimos artículos</h2>
-              <Tabs defaultValue="all" className="w-full md:w-auto">
+              <Tabs defaultValue="all" value={activeTab} onValueChange={setActiveTab} className="w-full md:w-auto">
                 <TabsList className="bg-gray-100">
                   <TabsTrigger value="all">Todos</TabsTrigger>
                   {categories.map((category) => (
-                    <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
+                    <TabsTrigger key={category} value={category.toLowerCase()}>{category}</TabsTrigger>
                   ))}
                 </TabsList>
               </Tabs>
             </div>
             
-            <TabsContent value="all" className="mt-0">
-              {filteredPosts.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {filteredPosts.map((post) => (
-                    <Link to={`/experiencias/${post.id}`} key={post.id} className="group">
-                      <article className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col">
-                        <div className="relative h-56 overflow-hidden">
-                          <img 
-                            src={post.image} 
-                            alt={post.title} 
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                          />
-                          <Badge className="absolute top-4 left-4 bg-white/80 text-gray-800">
-                            {post.category}
-                          </Badge>
-                        </div>
-                        <div className="p-6 flex-1 flex flex-col">
-                          <div className="flex items-center text-sm text-gray-500 mb-3">
-                            <Calendar className="h-4 w-4 mr-1" />
-                            <span>{post.date}</span>
-                            <span className="mx-2">•</span>
-                            <Clock className="h-4 w-4 mr-1" />
-                            <span>{post.readingTime} de lectura</span>
-                          </div>
-                          <h3 className="text-xl font-bold mb-3 group-hover:text-red-600 transition-colors">{post.title}</h3>
-                          <p className="text-gray-600 mb-4 flex-1">{post.description}</p>
-                          <div className="flex flex-wrap gap-2 mb-4">
-                            {post.tags.slice(0, 3).map((tag) => (
-                              <Badge key={tag} variant="outline" className="bg-gray-50">
-                                {tag}
-                              </Badge>
-                            ))}
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center">
-                              <div className="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 mr-2">
-                                {post.icon}
-                              </div>
-                              <span className="text-sm font-medium">Descubre Suiza</span>
-                            </div>
-                            <span className="text-red-600 text-sm font-medium flex items-center">
-                              Leer más <ArrowRight className="ml-1 h-3 w-3" />
-                            </span>
-                          </div>
-                        </div>
-                      </article>
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center py-16">
-                  <h3 className="text-xl font-medium mb-2">No se encontraron resultados</h3>
-                  <p className="text-gray-600 mb-4">Intenta con otros términos de búsqueda</p>
-                  <Button variant="outline" onClick={() => setSearchTerm("")}>
-                    Ver todos los artículos
-                  </Button>
-                </div>
-              )}
-            </TabsContent>
-            
-            {categories.map((category) => (
-              <TabsContent key={category} value={category} className="mt-0">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {experienciasPosts
-                    .filter(post => post.category === category)
-                    .map((post) => (
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsContent value="all" className="mt-0">
+                {filteredPosts.length > 0 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {filteredPosts.map((post) => (
                       <Link to={`/experiencias/${post.id}`} key={post.id} className="group">
                         <article className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col">
                           <div className="relative h-56 overflow-hidden">
@@ -333,6 +273,9 @@ const Experiencias = () => {
                               alt={post.title} 
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                             />
+                            <Badge className="absolute top-4 left-4 bg-white/80 text-gray-800">
+                              {post.category}
+                            </Badge>
                           </div>
                           <div className="p-6 flex-1 flex flex-col">
                             <div className="flex items-center text-sm text-gray-500 mb-3">
@@ -366,9 +309,69 @@ const Experiencias = () => {
                         </article>
                       </Link>
                     ))}
-                </div>
+                  </div>
+                ) : (
+                  <div className="text-center py-16">
+                    <h3 className="text-xl font-medium mb-2">No se encontraron resultados</h3>
+                    <p className="text-gray-600 mb-4">Intenta con otros términos de búsqueda</p>
+                    <Button variant="outline" onClick={() => setSearchTerm("")}>
+                      Ver todos los artículos
+                    </Button>
+                  </div>
+                )}
               </TabsContent>
-            ))}
+              
+              {categories.map((category) => (
+                <TabsContent key={category} value={category.toLowerCase()} className="mt-0">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {experienciasPosts
+                      .filter(post => post.category === category)
+                      .map((post) => (
+                        <Link to={`/experiencias/${post.id}`} key={post.id} className="group">
+                          <article className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col">
+                            <div className="relative h-56 overflow-hidden">
+                              <img 
+                                src={post.image} 
+                                alt={post.title} 
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                              />
+                            </div>
+                            <div className="p-6 flex-1 flex flex-col">
+                              <div className="flex items-center text-sm text-gray-500 mb-3">
+                                <Calendar className="h-4 w-4 mr-1" />
+                                <span>{post.date}</span>
+                                <span className="mx-2">•</span>
+                                <Clock className="h-4 w-4 mr-1" />
+                                <span>{post.readingTime} de lectura</span>
+                              </div>
+                              <h3 className="text-xl font-bold mb-3 group-hover:text-red-600 transition-colors">{post.title}</h3>
+                              <p className="text-gray-600 mb-4 flex-1">{post.description}</p>
+                              <div className="flex flex-wrap gap-2 mb-4">
+                                {post.tags.slice(0, 3).map((tag) => (
+                                  <Badge key={tag} variant="outline" className="bg-gray-50">
+                                    {tag}
+                                  </Badge>
+                                ))}
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center">
+                                  <div className="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 mr-2">
+                                    {post.icon}
+                                  </div>
+                                  <span className="text-sm font-medium">Descubre Suiza</span>
+                                </div>
+                                <span className="text-red-600 text-sm font-medium flex items-center">
+                                  Leer más <ArrowRight className="ml-1 h-3 w-3" />
+                                </span>
+                              </div>
+                            </div>
+                          </article>
+                        </Link>
+                      ))}
+                  </div>
+                </TabsContent>
+              ))}
+            </Tabs>
           </div>
         </section>
         
