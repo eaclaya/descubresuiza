@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -7,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Utensils, ArrowRight, ChevronRight, Apple, UtensilsCrossed } from "lucide-react";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import ServicesCTA from "@/components/servicios/ServicesCTA";
+import ExperienciasHeader from "@/components/experiencias/ExperienciasHeader";
 
 export default function GastronomiaLocal() {
   const specialties = [
@@ -54,33 +54,17 @@ export default function GastronomiaLocal() {
       
       <Header />
       
-      <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
+      <div className="fixed top-16 left-0 right-0 z-40 md:top-20">
         <SwissProgressBar />
       </div>
       
-      <main className="flex-grow pt-32">
-        {/* Hero Section */}
-        <section className="relative h-96 md:h-[500px] overflow-hidden">
-          <img 
-            src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
-            alt="Gastronomía Suiza" 
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/40"></div>
-          <div className="absolute inset-0 flex items-center justify-center text-center">
-            <div className="container mx-auto px-4">
-              <div className="flex items-center justify-center mb-4">
-                <div className="bg-white/20 p-4 rounded-full backdrop-blur-sm">
-                  <Utensils className="h-12 w-12 text-white" />
-                </div>
-              </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Gastronomía Local</h1>
-              <p className="text-xl text-white/90 max-w-2xl mx-auto">
-                Una experiencia culinaria a través de sabores auténticos suizos que podrás descubrir en tu visita.
-              </p>
-            </div>
-          </div>
-        </section>
+      <main className="flex-grow pt-16">
+        <ExperienciasHeader
+          title="Gastronomía Local"
+          description="Una experiencia culinaria a través de sabores auténticos suizos que podrás descubrir en tu visita."
+          image="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+          icon={<Utensils className="h-12 w-12 text-white" />}
+        />
         
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">

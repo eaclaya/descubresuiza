@@ -1,3 +1,4 @@
+
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -72,13 +73,13 @@ const Experiencias = () => {
       
       <Header />
       
-      {/* Swiss Progress Bar below header */}
-      <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
-        <SwissProgressBar className="py-[30px]" />
+      {/* Swiss Progress Bar below header - Adjusted position */}
+      <div className="fixed top-16 left-0 right-0 z-40 md:top-20">
+        <SwissProgressBar className="py-4" />
       </div>
       
       <main className="flex-grow">
-        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white py-[60px]">
+        <section className="pt-16 pb-20 bg-gradient-to-b from-gray-50 to-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">

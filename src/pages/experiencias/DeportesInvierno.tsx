@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -56,11 +55,11 @@ export default function DeportesInvierno() {
       
       <Header />
       
-      <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
+      <div className="fixed top-16 left-0 right-0 z-40 md:top-20">
         <SwissProgressBar />
       </div>
       
-      <main className="flex-grow pt-32">
+      <main className="flex-grow pt-16">
         <ExperienciasHeader 
           title="Deportes de Invierno" 
           description="Esquí, snowboard y trineos en algunas de las mejores estaciones del mundo con nieve garantizada y monitores españoles."
@@ -203,7 +202,6 @@ export default function DeportesInvierno() {
           </div>
         </section>
         
-        {/* CTA Section */}
         <section className="py-16 bg-blue-600 text-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <ServicesCTA />
