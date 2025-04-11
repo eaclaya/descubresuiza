@@ -9,9 +9,10 @@ interface ExperienciasHeaderProps {
   image: string;
   icon: React.ReactNode;
   hideBreadcrumbs?: boolean;
+  className?: string; // Added className prop to fix type error
 }
 
-const ExperienciasHeader = ({ title, description, image, icon, hideBreadcrumbs = false }: ExperienciasHeaderProps) => {
+const ExperienciasHeader = ({ title, description, image, icon, hideBreadcrumbs = false, className }: ExperienciasHeaderProps) => {
   return (
     <>
       {/* Breadcrumbs - only show if not hidden */}
@@ -30,7 +31,7 @@ const ExperienciasHeader = ({ title, description, image, icon, hideBreadcrumbs =
       )}
       
       {/* Hero Section */}
-      <section className="relative h-96 md:h-[500px] overflow-hidden">
+      <section className={`relative h-96 md:h-[500px] overflow-hidden ${className || ''}`}>
         <img 
           src={image} 
           alt={`${title} en Suiza`} 

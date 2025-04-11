@@ -55,16 +55,17 @@ export default function CiudadesHistoricas() {
       
       <Header />
       
-      <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
+      <div className="fixed top-16 left-0 right-0 z-40 md:top-20">
         <SwissProgressBar />
       </div>
       
-      <main className="flex-grow pt-32">
+      <main className="flex-grow pt-16">
         <ExperienciasHeader 
           title="Ciudades Históricas" 
           description="Visita las fascinantes ciudades de Suiza con su rica historia, arquitectura única y vibrante cultura."
           image="https://images.unsplash.com/photo-1515586838455-45dc4b37d6c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
           icon={<Building className="h-12 w-12 text-white" />}
+          hideBreadcrumbs={true}
         />
         
         <section className="py-16 bg-white">

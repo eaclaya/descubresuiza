@@ -55,16 +55,17 @@ export default function CulturaYTradiciones() {
       
       <Header />
       
-      <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
+      <div className="fixed top-16 left-0 right-0 z-40 md:top-20">
         <SwissProgressBar />
       </div>
       
-      <main className="flex-grow pt-32">
+      <main className="flex-grow pt-16">
         <ExperienciasHeader 
           title="Cultura y Tradiciones" 
           description="Descubre las fascinantes tradiciones suizas, desde la fabricación de relojes hasta festivales folclóricos centenarios."
           image="https://images.unsplash.com/photo-1434620881077-5a6a4d715e4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
           icon={<Users className="h-12 w-12 text-white" />}
+          hideBreadcrumbs={true}
         />
         
         <section className="py-16 bg-white">
