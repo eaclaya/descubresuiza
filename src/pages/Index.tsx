@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
@@ -9,7 +8,6 @@ import ReviewsSection from "@/components/ReviewsSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import FleetSection from "@/components/FleetSection";
-import FeedbackForm from "@/components/FeedbackForm";
 import DestinationsSection from "@/components/DestinationsSection";
 import { organizationSchema, tourSchema, faqSchema } from "@/utils/schemaData";
 
@@ -74,10 +72,6 @@ const Index = () => {
           <ReviewsSection />
         </main>
         <Footer />
-        
-        <div className="fixed bottom-6 right-6 z-50">
-          <FeedbackForm />
-        </div>
       </div>
     </>
   );
