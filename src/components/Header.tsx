@@ -175,10 +175,10 @@ const Header = () => {
               </Link>
             </div>
             
-            {/* Desktop Navigation */}
+            {/* Desktop Navigation - solo visible en pantallas muy grandes (xl) */}
             <div className={cn(
               "flex-grow flex justify-center",
-              isMobile ? "mx-2" : "mx-4 lg:mx-6"
+              isMobile ? "hidden" : "mx-4 lg:mx-6"
             )}>
               <DesktopNav 
                 isScrolled={scrolled} 
@@ -187,8 +187,11 @@ const Header = () => {
               />
             </div>
             
-            {/* Right side actions */}
-            <div className="hidden md:flex items-center space-x-2 lg:space-x-4">
+            {/* Right side actions - adaptado para mostrar menos elementos en pantallas medianas */}
+            <div className={cn(
+              "flex items-center space-x-2 lg:space-x-4",
+              isMobile ? "hidden" : "hidden xl:flex" // Solo visible en pantallas xl o mayores
+            )}>
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
@@ -227,8 +230,11 @@ const Header = () => {
               </Button>
             </div>
             
-            {/* Mobile navigation toggle */}
-            <div className="md:hidden flex items-center space-x-3">
+            {/* Mobile navigation toggle - ahora visible en pantallas medianas también */}
+            <div className={cn(
+              "flex items-center space-x-3",
+              isMobile ? "" : "xl:hidden" // Visible hasta pantallas xl
+            )}>
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn("p-1.5 rounded-full transition-colors hover:bg-gray-100/20", 

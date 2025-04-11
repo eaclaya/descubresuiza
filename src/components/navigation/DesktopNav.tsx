@@ -89,7 +89,7 @@ export function DesktopNav({
 
   return (
     <nav
-      className={cn("hidden lg:flex items-center space-x-4 lg:space-x-8 flex-wrap justify-center", className)}
+      className={cn("flex items-center space-x-2 xl:space-x-4 2xl:space-x-8 flex-wrap justify-center", className)}
       {...props}
     >
       {navItems.map((item) => (
@@ -106,10 +106,10 @@ export function DesktopNav({
               textColorClass
             )}
           >
-            {item.icon && <item.icon className="mr-1.5 h-4 w-4" />}
+            {item.icon && <item.icon className="mr-1 h-4 w-4" />}
             {item.text}
             {item.highlight && (
-              <span className="ml-1.5 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
+              <span className="ml-1 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
                 <Flame className="h-3 w-3 mr-0.5" />
                 Popular
               </span>

@@ -18,7 +18,6 @@ interface MobileNavProps {
   cartItemCount?: number;
 }
 
-// Definición de la interfaz para los elementos del menú
 interface NavLinkItem {
   path: string;
   text: string;
@@ -92,14 +91,14 @@ const MobileNav = ({
 
   return (
     <motion.div 
-      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 md:hidden overflow-hidden"
+      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 overflow-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
       <motion.div 
-        className="fixed inset-y-0 right-0 max-w-full w-[85%] bg-white shadow-xl overflow-y-auto"
+        className="fixed inset-y-0 right-0 max-w-full w-[85%] sm:w-[400px] bg-white shadow-xl overflow-y-auto"
         initial={{ x: "100%" }}
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
