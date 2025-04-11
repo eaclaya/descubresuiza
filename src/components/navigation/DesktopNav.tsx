@@ -1,8 +1,7 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { ChevronDown, Flame, HelpCircle, MessageSquareQuote, Users, Car, Info, Camera, Map, Utensils, Mountain, Landmark, Music } from "lucide-react";
+import { ChevronDown, Flame, HelpCircle, MessageSquareQuote, Users, Car, Info, Camera } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type SubmenuItem = {
@@ -40,13 +39,7 @@ const navItems: NavItem[] = [
       { path: "/servicios/traslados", text: "Traslados" },
       { path: "/servicios/guias", text: "Guías Turísticos" },
       { path: "/servicios/fotografias", text: "Sesiones Fotográficas", icon: Camera },
-      { path: "/servicios/consultoria", text: "Consultoría de Viaje" },
-      { path: "/experiencias", text: "Experiencias", icon: Mountain },
-      { path: "/experiencias/lagos", text: "Lagos Cristalinos", icon: Map },
-      { path: "/experiencias/trenes", text: "Trenes Panorámicos", icon: Landmark },
-      { path: "/experiencias/paisajes", text: "Paisajes Alpinos", icon: Mountain },
-      { path: "/experiencias/gastronomia", text: "Gastronomía Local", icon: Utensils },
-      { path: "/experiencias/cultura", text: "Cultura y Tradiciones", icon: Music }
+      { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
     ] 
   },
   { 
