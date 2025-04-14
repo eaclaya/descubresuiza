@@ -9,14 +9,6 @@ const TourAlpesDetail = () => {
   // Aseguramos que cuando se cargue la página, se desplace hacia arriba
   useEffect(() => {
     window.scrollTo(0, 0);
-    
-    // Limpiar cualquier cache potencial
-    const clearImageCache = () => {
-      const now = new Date().getTime();
-      localStorage.setItem('alpes-image-cache-bust', now.toString());
-    };
-    
-    clearImageCache();
   }, []);
   
   return (

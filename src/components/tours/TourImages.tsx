@@ -17,9 +17,17 @@ const TourImages: React.FC<TourImagesProps> = ({
   const [isLoading, setIsLoading] = useState<boolean[]>([]);
 
   useEffect(() => {
-    // Inicializar el estado de carga para cada imagen
+    // Inicializar el estado de carga para cada imagen y precargar las imágenes
     if (images && images.length > 0) {
       setIsLoading(new Array(images.length).fill(true));
+      
+      // Precargar imágenes
+      images.forEach((src, index) => {
+        const img = new Image();
+        img.src = src;
+        img.onload = () => handleImageLoad(index);
+        img.onerror = () => handleImageLoad(index); // En caso de error, también marcamos como cargada
+      });
     }
   }, [images]);
 

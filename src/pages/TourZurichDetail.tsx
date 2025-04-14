@@ -9,14 +9,6 @@ const TourZurichDetail = () => {
   // Aseguramos que cuando se cargue la página, se desplace hacia arriba
   useEffect(() => {
     window.scrollTo(0, 0);
-    
-    // Limpiar cualquier cache potencial (esto ayuda si hay datos en localStorage)
-    const clearImageCache = () => {
-      const now = new Date().getTime();
-      localStorage.setItem('zurich-image-cache-bust', now.toString());
-    };
-    
-    clearImageCache();
   }, []);
   
   return (
