@@ -70,6 +70,7 @@ const ImageWithFallback = ({
         height={height}
         onLoad={handleImageLoad}
         onError={handleImageError}
+        loading="lazy"
       />
     </div>
   );

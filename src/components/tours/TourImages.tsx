@@ -70,7 +70,7 @@ const TourImages: React.FC<TourImagesProps> = ({
       </div>;
   }
 
-  return <div className="space-y-2 w-full">
+  return <div className="space-y-3 w-full">
       <div className="relative rounded-xl overflow-hidden shadow-lg">
         <AspectRatio ratio={16 / 9} className="bg-gray-100">
           <AnimatePresence mode="wait">
@@ -143,6 +143,7 @@ const TourImages: React.FC<TourImagesProps> = ({
                   alt={`${title} - Miniatura ${index + 1} - Tour en Suiza`} 
                   title={`Miniatura ${index + 1}: ${title}`}
                   className="object-cover w-full h-full" 
+                  loading="lazy"
                 />
               </AspectRatio>
             </div>

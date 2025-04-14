@@ -77,20 +77,32 @@ export const useTourData = () => {
             return true;
           });
           
-          // Asegurarse de que todos los tours tengan imágenes consistentes
-          fetchedTours = [...fetchedTours, ...toursToAdd].map(tour => {
-            // Si el tour no tiene images, pero tiene image_url, usamos esa como primera imagen
-            if (!tour.images || tour.images.length === 0) {
-              return {
-                ...tour,
-                images: tour.image_url ? [tour.image_url] : ["/placeholder.svg"]
-              };
-            }
-            return tour;
-          });
+          fetchedTours = [...fetchedTours, ...toursToAdd];
         }
         
-        setTours(fetchedTours);
+        // Asegurarse de que todos los tours tengan imágenes consistentes y correctas
+        const processedTours = fetchedTours.map(tour => {
+          // Si el tour no tiene images, pero tiene image_url, usamos esa como primera imagen
+          if (!tour.images || !Array.isArray(tour.images) || tour.images.length === 0) {
+            return {
+              ...tour,
+              images: tour.image_url ? [tour.image_url] : ["/placeholder.svg"]
+            };
+          }
+          
+          // Asegurarse de que el image_url coincida con la primera imagen
+          // Esto garantiza consistencia entre la tarjeta y el detalle
+          if (tour.images[0] !== tour.image_url) {
+            return {
+              ...tour,
+              image_url: tour.images[0]
+            };
+          }
+          
+          return tour;
+        });
+        
+        setTours(processedTours);
       } catch (error) {
         console.error("Error al cargar tours:", error);
         // Datos fallback con imágenes definidas correctamente
