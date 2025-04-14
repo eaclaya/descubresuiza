@@ -1,6 +1,8 @@
+
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface TourHeroProps {
   title: string;
@@ -78,8 +80,9 @@ export const TourHero = ({
               size="lg" 
               variant="swissOutline" 
               className="border-white bg-white text-black hover:bg-red-500 hover:text-white active:bg-red-500 active:text-white"
+              asChild
             >
-              Solicitar tour personalizado
+              <Link to="/tours/personalizado">Solicitar tour personalizado</Link>
             </Button>
           </motion.div>
         </motion.div>

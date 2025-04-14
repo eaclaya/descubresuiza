@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { MapPin, Clock, Users, Star, ChevronRight, Heart } from "lucide-react";
 import { Tour } from "../ToursPage";
 import ImageWithFallback from "@/components/ImageWithFallback";
@@ -70,6 +69,9 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
     setIsFavorite(!isFavorite);
   };
 
+  // Verificamos si es el tour personalizado para darle un tratamiento especial
+  const isCustomTour = tour.id === "personalizado";
+
   return (
     <motion.div
       variants={variants}
@@ -79,15 +81,13 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
     >
       <Card className="overflow-hidden border-none shadow-lg hover:shadow-xl transition-shadow duration-300 h-full flex flex-col group bg-white">
         <div className="relative">
-          <AspectRatio ratio={16 / 9} className="bg-gray-100 overflow-hidden">
-            <ImageWithFallback 
-              src={getMainImage()}
-              alt={`Tour de ${tour.title}`}
-              className={`object-cover w-full h-full rounded-t-md transition-all duration-700 ${isHovered ? 'scale-110' : 'scale-100'}`}
-              fallbackSrc="/placeholder.svg"
-            />
-            <div className={`absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}></div>
-          </AspectRatio>
+          <img 
+            src={getMainImage()}
+            alt={`Tour de ${tour.title}`}
+            className={`w-full h-full object-cover transition-all duration-700 rounded-t-md ${isHovered ? 'scale-110' : 'scale-100'}`}
+            style={{ aspectRatio: '16/9' }}
+          />
+          <div className={`absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}></div>
           
           {/* Featured badge */}
           {tour.type === "featured" && (
@@ -124,7 +124,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
           </button>
           
           {/* Rating badge */}
-          {!blogStyle && isTour(tour) && tour.rating && (
+          {!blogStyle && isTour(tour) && tour.rating && !isCustomTour && (
             <div className="absolute bottom-2 right-2">
               <Badge className="bg-amber-500/90 text-white flex items-center gap-1 shadow-sm">
                 <Star className="h-3 w-3 fill-white" />
@@ -140,7 +140,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
             <h3 className="text-xl font-bold mb-2 text-gray-900 line-clamp-2 hover:text-red-600 transition-colors">{tour.title}</h3>
           </Link>
           
-          {!blogStyle && isTour(tour) && (
+          {!blogStyle && isTour(tour) && !isCustomTour && (
             <>
               <p className="text-gray-600 mb-3 text-sm line-clamp-2">{tour.description}</p>
               
