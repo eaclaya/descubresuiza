@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Tour, TourPlans } from "../ToursPage";
 import { supabase } from "@/integrations/supabase/client";
@@ -63,7 +62,6 @@ export const useTourData = () => {
           throw error;
         }
         
-        // Comprueba si existen los tours predeterminados
         let zurichExists = false;
         let alpesExists = false;
         let appenzellExists = false;
@@ -86,7 +84,6 @@ export const useTourData = () => {
           fetchedTours = data;
         }
         
-        // Si falta alguno de los tours predeterminados, agregar datos por defecto
         if (!zurichExists || !alpesExists || !appenzellExists || !packExists || !personalizadoExists || 
             !interlakenExists || !lucernaExists || !bernaExists) {
           const defaultTours = getDefaultTours();
@@ -106,9 +103,7 @@ export const useTourData = () => {
           fetchedTours = [...fetchedTours, ...toursToAdd];
         }
         
-        // Asegurarse de que todos los tours tengan imágenes consistentes y correctas
         const processedTours = fetchedTours.map(tour => {
-          // Si el tour no tiene images, pero tiene image_url, usamos esa como primera imagen
           if (!tour.images || !Array.isArray(tour.images) || tour.images.length === 0) {
             return {
               ...tour,
@@ -116,8 +111,6 @@ export const useTourData = () => {
             };
           }
           
-          // Asegurarse de que el image_url coincida con la primera imagen
-          // Esto garantiza consistencia entre la tarjeta y el detalle
           if (tour.images[0] !== tour.image_url) {
             return {
               ...tour,
@@ -132,7 +125,6 @@ export const useTourData = () => {
       } catch (error) {
         console.error("Error al cargar tours:", error);
         toast.error("Error al cargar los tours. Mostrando datos predeterminados.");
-        // Datos fallback con imágenes definidas correctamente
         setTours(getDefaultTours());
       } finally {
         setLoading(false);
@@ -145,7 +137,6 @@ export const useTourData = () => {
   return { tours, loading, tourPrices };
 };
 
-// Función para obtener tours por defecto
 const getDefaultTours = (): Tour[] => {
   return [
     {
@@ -161,9 +152,9 @@ const getDefaultTours = (): Tour[] => {
         "Visita a la Fábrica de Chocolate Lindt",
         "Tiempo libre para compras"
       ],
-      image_url: "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+      image_url: "/lovable-uploads/d16938ab-a4f7-452e-89fe-e7012f915289.png",
       images: [
-        "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
+        "/lovable-uploads/d16938ab-a4f7-452e-89fe-e7012f915289.png",
         "/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png",
         "/lovable-uploads/ed41a584-8320-48ad-a714-1af1ce53d80a.png"
       ],
