@@ -16,6 +16,9 @@ interface ToursListProps {
   showTotal?: boolean;
 }
 
+// Lista de tours a mostrar (por ID)
+const ALLOWED_TOURS = ["zurich", "alpes", "appenzell", "pack", "personalizado"];
+
 export const ToursList = ({
   loading,
   tours,
@@ -26,6 +29,9 @@ export const ToursList = ({
   resetFilters,
   showTotal = true
 }: ToursListProps) => {
+  // Filtrar solo los tours permitidos
+  const filteredTours = tours.filter(tour => ALLOWED_TOURS.includes(tour.id));
+  
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-20">
@@ -35,7 +41,7 @@ export const ToursList = ({
     );
   }
   
-  if (tours.length === 0) {
+  if (filteredTours.length === 0) {
     return (
       <div className="text-center py-16 bg-white rounded-lg shadow-sm">
         <div className="flex justify-center mb-6">
@@ -62,7 +68,7 @@ export const ToursList = ({
         initial="hidden"
         animate="show"
       >
-        {tours.map((tour) => (
+        {filteredTours.map((tour) => (
           <TourCard 
             key={tour.id} 
             tour={tour} 
@@ -72,10 +78,10 @@ export const ToursList = ({
         ))}
       </motion.div>
       
-      {showTotal && tours.length > 0 && (
+      {showTotal && filteredTours.length > 0 && (
         <div className="flex justify-center mt-10">
           <p className="text-gray-600">
-            Mostrando {tours.length} de {totalTours} tours disponibles
+            Mostrando {filteredTours.length} de {filteredTours.length} tours disponibles
           </p>
         </div>
       )}

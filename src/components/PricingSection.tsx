@@ -125,12 +125,12 @@ const PricingSection = () => {
                         <span className="text-lg font-medium text-gray-900">Personaliza tu experiencia</span>
                       </div>
                       <Button 
-                        className="w-full bg-red-600 hover:bg-red-700 flex items-center justify-center gap-2"
+                        className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold shadow-md py-6 text-base"
                         asChild
                       >
-                        <Link to="/contacto">
-                          <Mail className="h-4 w-4" />
-                          Contactar
+                        <Link to="/contacto" className="flex items-center justify-center gap-2">
+                          <Mail className="h-5 w-5" />
+                          Solicitar tour personalizado
                         </Link>
                       </Button>
                     </div>
