@@ -1,11 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+
 interface TourHeroProps {
   title: string;
   subtitle?: string;
   bgImageUrl: string;
 }
+
 export const TourHero = ({
   title,
   subtitle,
@@ -19,6 +21,7 @@ export const TourHero = ({
       });
     }
   };
+
   return <section className="relative h-[60vh] bg-gradient-to-r from-red-600 to-red-700 text-white overflow-hidden">
       <div className="absolute inset-0 opacity-30">
         <img src={bgImageUrl} alt={title} className="w-full h-full object-cover" />
@@ -68,17 +71,20 @@ export const TourHero = ({
           duration: 0.5,
           delay: 0.3
         }}>
-            <Button size="lg" className="bg-white text-red-600 hover:bg-gray-100 shadow-lg">
+            <Button size="lg" className="bg-white text-black border-white mr-4 hover:bg-red-50">
               Ver todos los tours
             </Button>
-            <Button size="lg" variant="outline" className="border-white hover:bg-red-700 hover:border-red-700 text-black">
+            <Button 
+              size="lg" 
+              variant="swissOutline" 
+              className="border-white bg-white text-black hover:bg-red-500 hover:text-white active:bg-red-500 active:text-white"
+            >
               Solicitar tour personalizado
             </Button>
           </motion.div>
         </motion.div>
       </div>
       
-      {/* Botón para desplazarse hacia abajo */}
       <div className="absolute bottom-8 left-0 right-0 flex justify-center">
         <motion.div initial={{
         opacity: 0,
