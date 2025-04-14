@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Flame, HelpCircle, Compass, Coffee } from "lucide-react";
+import { Flame } from "lucide-react";
 
 export function MainNav({
   className,
