@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { ChevronLeft, ChevronRight, Camera, ImageIcon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import ImageWithFallback from "@/components/ImageWithFallback";
 
 interface TourImagesProps {
   images: string[];
@@ -15,19 +16,16 @@ const TourImages: React.FC<TourImagesProps> = ({
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLoading, setIsLoading] = useState<boolean[]>([]);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+
+  // Minimum swipe distance
+  const minSwipeDistance = 50;
 
   useEffect(() => {
-    // Inicializar el estado de carga para cada imagen y precargar las imágenes
+    // Initialize loading states
     if (images && images.length > 0) {
       setIsLoading(new Array(images.length).fill(true));
-      
-      // Precargar imágenes
-      images.forEach((src, index) => {
-        const img = new Image();
-        img.src = src;
-        img.onload = () => handleImageLoad(index);
-        img.onerror = () => handleImageLoad(index); // En caso de error, también marcamos como cargada
-      });
     }
   }, [images]);
 
@@ -51,53 +49,89 @@ const TourImages: React.FC<TourImagesProps> = ({
     setActiveIndex(index);
   };
 
-  // Configurar autoplay
+  // Touch event handlers
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+    
+    if (isLeftSwipe) {
+      nextImage();
+    } else if (isRightSwipe) {
+      prevImage();
+    }
+    
+    setTouchStart(null);
+    setTouchEnd(null);
+  };
+
+  // Auto-advance carousel
   useEffect(() => {
     const interval = setInterval(() => {
       nextImage();
-    }, 5000); // Cambia imagen cada 5 segundos
+    }, 6000); // Change every 6 seconds for better user experience
 
     return () => clearInterval(interval);
   }, []);
 
   if (!images || images.length === 0) {
-    return <div className="bg-gray-200 rounded-lg overflow-hidden w-full">
+    return (
+      <div className="bg-gray-200 rounded-xl overflow-hidden w-full shadow-md">
         <AspectRatio ratio={16 / 9}>
-          <div className="w-full h-full flex items-center justify-center">
-            <Camera className="w-12 h-12 text-gray-400" aria-hidden="true" />
+          <div className="w-full h-full flex items-center justify-center bg-gray-100">
+            <Camera className="w-16 h-16 text-gray-400" aria-hidden="true" />
           </div>
         </AspectRatio>
-      </div>;
+      </div>
+    );
   }
 
-  return <div className="space-y-3 w-full">
-      <div className="relative rounded-xl overflow-hidden shadow-lg">
-        <AspectRatio ratio={16 / 9} className="bg-gray-100">
-          <AnimatePresence mode="wait">
-            <motion.img 
-              key={activeIndex} 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              exit={{ opacity: 0 }} 
-              transition={{ duration: 0.5 }} 
-              src={images[activeIndex]} 
-              alt={`${title} - Imagen ${activeIndex + 1} - Tours privados en Suiza`} 
-              title={`${title} - Descubre este maravilloso destino en Suiza`}
-              onLoad={() => handleImageLoad(activeIndex)} 
-              className="object-cover w-full h-full" 
-            />
-          </AnimatePresence>
-
-          {isLoading[activeIndex] && <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
-              <div className="animate-pulse">
-                <ImageIcon className="h-10 w-10 text-gray-400" aria-hidden="true" />
-              </div>
-            </div>}
+  return (
+    <div className="space-y-4 w-full">
+      <div className="relative rounded-xl overflow-hidden shadow-lg group">
+        <AspectRatio ratio={16 / 9} className="bg-gray-50">
+          <div 
+            className="w-full h-full"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeIndex}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.5 }}
+                className="w-full h-full"
+              >
+                <ImageWithFallback 
+                  src={images[activeIndex]} 
+                  alt={`${title} - Imagen ${activeIndex + 1} de ${images.length} - Tours privados en Suiza`} 
+                  title={`${title} - Descubre este maravilloso destino en Suiza`}
+                  onLoad={() => handleImageLoad(activeIndex)} 
+                  className="object-cover w-full h-full"
+                  fallbackSrc="/placeholder.svg"
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </AspectRatio>
         
+        {/* Navigation arrows - only show on hover on desktop, always visible on mobile */}
         <button 
           onClick={prevImage} 
-          className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full p-3 transition-colors z-10" 
+          className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full p-3 transition-all opacity-0 group-hover:opacity-100 md:opacity-100 z-10 transform hover:scale-110" 
           aria-label="Imagen anterior"
           title="Ver imagen anterior"
         >
@@ -106,14 +140,15 @@ const TourImages: React.FC<TourImagesProps> = ({
         
         <button 
           onClick={nextImage} 
-          className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full p-3 transition-colors z-10" 
+          className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full p-3 transition-all opacity-0 group-hover:opacity-100 md:opacity-100 z-10 transform hover:scale-110" 
           aria-label="Siguiente imagen"
           title="Ver siguiente imagen"
         >
           <ChevronRight className="w-6 h-6" aria-hidden="true" />
         </button>
         
-        <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-1.5">
+        {/* Image indicators */}
+        <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-1.5 z-10">
           {images.map((_, index) => (
             <button 
               key={index} 
@@ -125,31 +160,36 @@ const TourImages: React.FC<TourImagesProps> = ({
           ))}
         </div>
         
-        <div className="absolute bottom-4 right-4 bg-black/50 text-white text-xs px-3 py-1.5 rounded-full">
+        {/* Image counter */}
+        <div className="absolute bottom-4 right-4 bg-black/50 text-white text-xs px-3 py-1.5 rounded-full backdrop-blur-sm">
           {activeIndex + 1} / {images.length}
         </div>
       </div>
       
-      {images.length > 1 && <div className="grid grid-cols-5 gap-2">
+      {/* Thumbnails */}
+      {images.length > 1 && (
+        <div className="grid grid-cols-5 gap-2 px-1">
           {images.map((image, index) => (
             <div 
               key={index} 
-              className={`rounded-md overflow-hidden cursor-pointer transition-all ${index === activeIndex ? 'ring-2 ring-red-500 scale-[1.02]' : 'opacity-70 hover:opacity-100'}`} 
+              className={`rounded-lg overflow-hidden cursor-pointer transition-all ${index === activeIndex ? 'ring-2 ring-red-500 scale-[1.03]' : 'opacity-70 hover:opacity-100'}`} 
               onClick={() => handleThumbnailClick(index)}
             >
               <AspectRatio ratio={16 / 9}>
-                <img 
+                <ImageWithFallback
                   src={image} 
                   alt={`${title} - Miniatura ${index + 1} - Tour en Suiza`} 
                   title={`Miniatura ${index + 1}: ${title}`}
                   className="object-cover w-full h-full" 
-                  loading="lazy"
+                  fallbackSrc="/placeholder.svg"
                 />
               </AspectRatio>
             </div>
           ))}
-        </div>}
-    </div>;
+        </div>
+      )}
+    </div>
+  );
 };
 
 export default TourImages;

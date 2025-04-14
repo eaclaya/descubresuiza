@@ -53,19 +53,19 @@ const ImageWithFallback = ({
   };
 
   return (
-    <div className="relative w-full h-full">
+    <div className="relative w-full h-full overflow-hidden">
       {isLoading && (
         <div 
           className="absolute inset-0 flex items-center justify-center bg-gray-100"
           style={{ width: width, height: height }}
         >
-          <div className="animate-spin h-4 w-4 border-2 border-red-600 rounded-full border-t-transparent"></div>
+          <div className="animate-spin h-6 w-6 border-3 border-red-600 rounded-full border-t-transparent"></div>
         </div>
       )}
       <img
         src={imgSrc}
         alt={alt}
-        className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100 transition-opacity duration-300'}`}
+        className={`${className} transition-all duration-500 ${isLoading ? 'opacity-0' : 'opacity-100'}`}
         width={width}
         height={height}
         onLoad={handleImageLoad}

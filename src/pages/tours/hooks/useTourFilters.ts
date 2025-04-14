@@ -1,5 +1,5 @@
 
-import { useState, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { Tour } from "../ToursPage";
 
 export const useTourFilters = (tours: Tour[]) => {
@@ -9,62 +9,38 @@ export const useTourFilters = (tours: Tour[]) => {
   const [selectedLocations, setSelectedLocations] = useState<string[]>([]);
   const [selectedDurations, setSelectedDurations] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 3000]);
+  const [filteredTours, setFilteredTours] = useState<Tour[]>(tours);
   
-  const locations = [
-    "Zúrich", 
-    "Alpes Suizos", 
-    "Appenzell"
-  ];
-  
+  // Extract unique locations and durations
+  const locations = [...new Set(tours.map(tour => tour.location).filter(Boolean))];
   const durations = [
     "Medio día", 
     "1 día", 
     "2-3 días", 
     "Semana completa"
   ];
-  
-  const handleLocationChange = (location: string) => {
-    setSelectedLocations(prev => 
-      prev.includes(location) 
-        ? prev.filter(l => l !== location) 
-        : [...prev, location]
-    );
-  };
-  
-  const handleDurationChange = (duration: string) => {
-    setSelectedDurations(prev => 
-      prev.includes(duration) 
-        ? prev.filter(d => d !== duration) 
-        : [...prev, duration]
-    );
-  };
-  
-  const resetFilters = () => {
-    setSelectedLocations([]);
-    setSelectedDurations([]);
-    setPriceRange([0, 3000]);
-    setSearchTerm("");
-  };
-  
-  const filteredTours = useMemo(() => {
+
+  // Apply filters whenever dependencies change
+  useEffect(() => {
     let filtered = [...tours];
     
-    // Filtrado por tipo (pestaña activa)
+    // Filter by tab (tour type)
     if (activeTab !== "all") {
       filtered = filtered.filter(tour => tour.type === activeTab);
     }
     
-    // Filtrado por término de búsqueda
+    // Filter by search term
     if (searchTerm.trim() !== "") {
       const term = searchTerm.toLowerCase();
       filtered = filtered.filter(tour => 
         tour.title.toLowerCase().includes(term) || 
         tour.description.toLowerCase().includes(term) ||
+        (tour.location && tour.location.toLowerCase().includes(term)) ||
         (tour.features && tour.features.some(feature => feature.toLowerCase().includes(term)))
       );
     }
     
-    // Filtrado por ubicación
+    // Filter by location
     if (selectedLocations.length > 0) {
       filtered = filtered.filter(tour => 
         tour.location && selectedLocations.some(location => 
@@ -73,7 +49,7 @@ export const useTourFilters = (tours: Tour[]) => {
       );
     }
     
-    // Filtrado por duración
+    // Filter by duration
     if (selectedDurations.length > 0) {
       filtered = filtered.filter(tour => {
         if (!tour.duration) return false;
@@ -104,12 +80,12 @@ export const useTourFilters = (tours: Tour[]) => {
       });
     }
     
-    // Filtrado por rango de precio
+    // Filter by price range
     filtered = filtered.filter(tour => 
       tour.price >= priceRange[0] && tour.price <= priceRange[1]
     );
     
-    // Ordenamiento
+    // Apply sorting
     switch (sortOrder) {
       case "price_asc":
         filtered.sort((a, b) => a.price - b.price);
@@ -134,19 +110,48 @@ export const useTourFilters = (tours: Tour[]) => {
         break;
       case "recommended":
       default:
-        filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+        // First sort by featured, then by rating
+        filtered.sort((a, b) => {
+          if (a.type === "featured" && b.type !== "featured") return -1;
+          if (a.type !== "featured" && b.type === "featured") return 1;
+          return (b.rating || 0) - (a.rating || 0);
+        });
         break;
     }
     
-    return filtered;
-  }, [tours, activeTab, searchTerm, selectedLocations, selectedDurations, priceRange, sortOrder]);
+    setFilteredTours(filtered);
+  }, [tours, activeTab, searchTerm, sortOrder, selectedLocations, selectedDurations, priceRange]);
+  
+  const handleLocationChange = (location: string) => {
+    setSelectedLocations(prev => 
+      prev.includes(location) 
+        ? prev.filter(l => l !== location) 
+        : [...prev, location]
+    );
+  };
+  
+  const handleDurationChange = (duration: string) => {
+    setSelectedDurations(prev => 
+      prev.includes(duration) 
+        ? prev.filter(d => d !== duration) 
+        : [...prev, duration]
+    );
+  };
+  
+  const resetFilters = () => {
+    setSelectedLocations([]);
+    setSelectedDurations([]);
+    setPriceRange([0, 3000]);
+    setSearchTerm("");
+    setSortOrder("recommended");
+  };
   
   const hasActiveFilters = selectedLocations.length > 0 || 
                           selectedDurations.length > 0 || 
                           priceRange[0] > 0 || 
                           priceRange[1] < 3000 || 
                           searchTerm.trim() !== "";
-
+  
   return {
     activeTab,
     setActiveTab,
@@ -156,10 +161,11 @@ export const useTourFilters = (tours: Tour[]) => {
     setSortOrder,
     selectedLocations,
     selectedDurations,
+    priceRange,
+    setPriceRange,
+    filteredTours,
     locations,
     durations,
-    priceRange,
-    filteredTours,
     hasActiveFilters,
     handleLocationChange,
     handleDurationChange,

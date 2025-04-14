@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { Tour, TourPlans } from "../ToursPage";
 import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 export const useTourData = () => {
   const [tours, setTours] = useState<Tour[]>([]);
@@ -31,6 +32,21 @@ export const useTourData = () => {
     "personalizado": {
       group: { regular: 300, discount: 300 },
       private: { regular: 1000, discount: 1000 },
+    },
+    "interlaken": {
+      group: { regular: 210, discount: 190 },
+      private: { regular: 900, discount: 800 },
+      photoSession: { regular: 1300, discount: 1150 }
+    },
+    "lucerna": {
+      group: { regular: 180, discount: 160 },
+      private: { regular: 800, discount: 700 },
+      photoSession: { regular: 1200, discount: 1050 }
+    },
+    "berna": {
+      group: { regular: 175, discount: 155 },
+      private: { regular: 750, discount: 650 },
+      photoSession: { regular: 1100, discount: 950 }
     }
   };
 
@@ -53,19 +69,26 @@ export const useTourData = () => {
         let appenzellExists = false;
         let packExists = false;
         let personalizadoExists = false;
+        let interlakenExists = false;
+        let lucernaExists = false;
+        let bernaExists = false;
         let fetchedTours = [];
         
         if (data && data.length > 0) {
-          zurichExists = data.some(tour => tour.title === "Tour de Zúrich" || tour.id === "zurich");
-          alpesExists = data.some(tour => tour.title === "Tour de los Alpes Suizos" || tour.id === "alpes");
-          appenzellExists = data.some(tour => tour.title === "Tour de Appenzell" || tour.id === "appenzell");
-          packExists = data.some(tour => tour.title === "Pack Promocional 3 Tours Privados" || tour.id === "pack");
-          personalizadoExists = data.some(tour => tour.title === "Tour Personalizado en Suiza" || tour.id === "personalizado");
+          zurichExists = data.some(tour => tour.id === "zurich");
+          alpesExists = data.some(tour => tour.id === "alpes");
+          appenzellExists = data.some(tour => tour.id === "appenzell");
+          packExists = data.some(tour => tour.id === "pack");
+          personalizadoExists = data.some(tour => tour.id === "personalizado");
+          interlakenExists = data.some(tour => tour.id === "interlaken");
+          lucernaExists = data.some(tour => tour.id === "lucerna");
+          bernaExists = data.some(tour => tour.id === "berna");
           fetchedTours = data;
         }
         
         // Si falta alguno de los tours predeterminados, agregar datos por defecto
-        if (!zurichExists || !alpesExists || !appenzellExists || !packExists || !personalizadoExists) {
+        if (!zurichExists || !alpesExists || !appenzellExists || !packExists || !personalizadoExists || 
+            !interlakenExists || !lucernaExists || !bernaExists) {
           const defaultTours = getDefaultTours();
           
           const toursToAdd = defaultTours.filter(defaultTour => {
@@ -74,6 +97,9 @@ export const useTourData = () => {
             if (defaultTour.id === "appenzell" && appenzellExists) return false;
             if (defaultTour.id === "pack" && packExists) return false;
             if (defaultTour.id === "personalizado" && personalizadoExists) return false;
+            if (defaultTour.id === "interlaken" && interlakenExists) return false;
+            if (defaultTour.id === "lucerna" && lucernaExists) return false;
+            if (defaultTour.id === "berna" && bernaExists) return false;
             return true;
           });
           
@@ -105,6 +131,7 @@ export const useTourData = () => {
         setTours(processedTours);
       } catch (error) {
         console.error("Error al cargar tours:", error);
+        toast.error("Error al cargar los tours. Mostrando datos predeterminados.");
         // Datos fallback con imágenes definidas correctamente
         setTours(getDefaultTours());
       } finally {
@@ -245,6 +272,81 @@ const getDefaultTours = (): Tour[] => {
       rating: 5.0,
       reviewsCount: 14,
       location: "Toda Suiza"
+    },
+    {
+      id: "interlaken",
+      title: "Tour de Interlaken y región de Jungfrau",
+      description: "Explora Interlaken, la puerta de entrada a los Alpes suizos, y maravíllate con sus impresionantes paisajes y actividades al aire libre en la región de Jungfrau. Un día completo lleno de experiencias increíbles en un entorno natural incomparable.",
+      price: 190,
+      regularPrice: 210,
+      duration: "1 día (9 horas)",
+      features: [
+        "Recorrido por el centro de Interlaken", 
+        "Visita al mirador de Harder Kulm", 
+        "Experiencia en barco por el lago Brienz",
+        "Exploración del valle de Lauterbrunnen"
+      ],
+      image_url: "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
+      images: [
+        "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
+        "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",
+        "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg"
+      ],
+      type: "grupal",
+      max_people: 6,
+      rating: 4.8,
+      reviewsCount: 15,
+      location: "Interlaken"
+    },
+    {
+      id: "lucerna",
+      title: "Tour de Lucerna y Monte Pilatus",
+      description: "Visita la encantadora ciudad de Lucerna, con su famoso Puente de la Capilla, y sube al impresionante Monte Pilatus para disfrutar de vistas panorámicas 360° de los Alpes Suizos. Una combinación perfecta de cultura e historia suiza con belleza natural.",
+      price: 160,
+      regularPrice: 180,
+      duration: "1 día (8 horas)",
+      features: [
+        "Visita al famoso Puente de la Capilla", 
+        "Ascenso al Monte Pilatus", 
+        "Recorrido por el casco antiguo de Lucerna",
+        "Paseo en barco por el Lago de los Cuatro Cantones (opcional)"
+      ],
+      image_url: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
+      images: [
+        "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
+        "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
+        "/lovable-uploads/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png"
+      ],
+      type: "privado",
+      max_people: 4,
+      rating: 4.7,
+      reviewsCount: 23,
+      location: "Lucerna"
+    },
+    {
+      id: "berna",
+      title: "Tour de Berna, Capital de Suiza",
+      description: "Explora la pintoresca capital de Suiza, Patrimonio de la Humanidad por la UNESCO, con sus calles medievales y encantadoras fuentes históricas. Descubre por qué Berna es considerada una de las ciudades con mejor calidad de vida del mundo.",
+      price: 155,
+      regularPrice: 175,
+      duration: "6 horas",
+      features: [
+        "Visita al casco histórico medieval", 
+        "Torre del Reloj (Zytglogge)", 
+        "Foso de los osos (Bärengraben)",
+        "Visita al Palacio Federal"
+      ],
+      image_url: "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
+      images: [
+        "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
+        "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
+        "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg"
+      ],
+      type: "grupal",
+      max_people: 8,
+      rating: 4.6,
+      reviewsCount: 19,
+      location: "Berna"
     }
   ];
 };
