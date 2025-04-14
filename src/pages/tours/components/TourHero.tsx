@@ -71,7 +71,7 @@ export const TourHero = ({
             <Button size="lg" className="bg-white text-red-600 hover:bg-gray-100 shadow-lg">
               Ver todos los tours
             </Button>
-            <Button size="lg" variant="outline" className="border-white hover:bg-red-700 hover:border-red-700 text-zinc-950">
+            <Button size="lg" variant="outline" className="border-white hover:bg-red-700 hover:border-red-700 text-black">
               Solicitar tour personalizado
             </Button>
           </motion.div>
