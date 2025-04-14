@@ -10,6 +10,7 @@ interface ImageWithFallbackProps {
   height?: string | number;
   onLoad?: () => void;
   onError?: () => void;
+  title?: string; // Añadimos el prop title a la interfaz
 }
 
 const ImageWithFallback = ({
@@ -21,6 +22,7 @@ const ImageWithFallback = ({
   height,
   onLoad,
   onError,
+  title, // Añadimos el título a los props desestructurados
 }: ImageWithFallbackProps) => {
   const [imgSrc, setImgSrc] = useState<string>(src);
   const [hasError, setHasError] = useState<boolean>(false);
@@ -65,6 +67,7 @@ const ImageWithFallback = ({
       <img
         src={imgSrc}
         alt={alt}
+        title={title} // Añadimos el atributo title a la imagen
         className={`${className} transition-all duration-500 ${isLoading ? 'opacity-0' : 'opacity-100'}`}
         width={width}
         height={height}
