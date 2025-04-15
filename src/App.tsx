@@ -42,6 +42,7 @@ import TransladosPage from "./pages/traslados/TransladosPage";
 import FotografiasPage from "./pages/servicios/fotografias/FotografiasPage";
 import ConsultoriaPage from "./pages/servicios/consultoria/ConsultoriaPage";
 import GuiasPage from "./pages/servicios/guias/GuiasPage";
+import Header from "./components/Header";
 import SwissProgressBar from "./components/SwissProgressBar";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
@@ -75,6 +76,7 @@ const AppRoutes = () => {
   return (
     <>
       <SwissProgressBar />
+      <Header />
       <Routes>
         <Route path="/" element={<Index_Updated />} />
         <Route path="/tours" element={<Tours />} />
@@ -139,44 +141,6 @@ const AppRoutes = () => {
         <Route path="/admin/configuracion" element={
           <ProtectedRoute>
             <AdminConfiguracion />
-          </ProtectedRoute>
-        } />
-        
-        {/* Páginas de notificaciones y seguridad */}
-        <Route path="/notificaciones" element={
-          <ProtectedRoute>
-            <PlaceholderPage 
-              title="Notificaciones" 
-              description="Aquí podrás ver todas tus notificaciones y configurar tus preferencias de comunicación." 
-              icon="bell"
-            />
-          </ProtectedRoute>
-        } />
-        <Route path="/seguridad" element={
-          <ProtectedRoute>
-            <PlaceholderPage 
-              title="Seguridad de la cuenta" 
-              description="Administra la seguridad de tu cuenta y actualiza tus credenciales." 
-              icon="shield"
-            />
-          </ProtectedRoute>
-        } />
-        <Route path="/profile/edit" element={
-          <ProtectedRoute>
-            <PlaceholderPage 
-              title="Editar perfil" 
-              description="Actualiza tu información personal y preferencias." 
-              icon="user"
-            />
-          </ProtectedRoute>
-        } />
-        <Route path="/lealtad" element={
-          <ProtectedRoute>
-            <PlaceholderPage 
-              title="Programa de Lealtad" 
-              description="Conoce los beneficios de nuestro programa de lealtad y cómo conseguir más puntos." 
-              icon="award"
-            />
           </ProtectedRoute>
         } />
         

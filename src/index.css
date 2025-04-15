@@ -36,13 +36,6 @@
     
     --header-height: 80px;
     --header-height-mobile: 70px;
-    
-    /* Color suizo */
-    --swiss-red: 0 100% 40%;
-    --swiss-red-400: 0 91% 60%;
-    --swiss-red-500: 0 91% 50%;
-    --swiss-red-600: 0 91% 43%;
-    --swiss-red-700: 0 91% 38%;
   }
 
   .dark {
@@ -95,25 +88,10 @@
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
     height: 100%;
-    margin: 0;
-    padding: 0;
-  }
-
-  #root {
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
   }
   
   main {
-    padding-top: 0;
-    flex: 1;
-  }
-  
-  @media (max-width: 767px) {
-    main {
-      padding-top: 0;
-    }
+    padding-top: var(--header-height);
   }
   
   h1, h2, h3, h4, h5, h6 {
