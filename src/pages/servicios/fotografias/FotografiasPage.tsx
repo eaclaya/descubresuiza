@@ -7,7 +7,6 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { Calendar, Camera, Check, CreditCard, Clock, MapPin } from "lucide-react";
 import SwissProgressBar from "@/components/SwissProgressBar";
-
 const FotografiasPage: React.FC = () => {
   return <>
       <Helmet>
@@ -349,7 +348,7 @@ const FotografiasPage: React.FC = () => {
                 <Link to="/contacto" className="w-full">Reservar sesión ahora</Link>
               </Button>
               <Button variant="outline" className="border-white text-white hover:bg-red-700 text-lg py-6">
-                <Link to="/servicios" className="w-full text-white">Ver todos los servicios</Link>
+                <Link to="/servicios" className="w-full">Ver todos los servicios</Link>
               </Button>
             </div>
           </div>

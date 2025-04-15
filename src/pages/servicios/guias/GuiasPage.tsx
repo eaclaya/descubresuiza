@@ -1,3 +1,4 @@
+
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { MapPin, Clock, Languages, Award, UserCheck, ScreenShare, ShieldCheck, MessageSquareHeart, BookOpen } from "lucide-react";
@@ -12,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import ImageWithFallback from "@/components/ImageWithFallback";
 
+// Guide interface
 interface GuideProfile {
   id: number;
   name: string;
@@ -23,6 +25,7 @@ interface GuideProfile {
   description: string;
 }
 
+// Testimonial interface
 interface Testimonial {
   id: number;
   name: string;
@@ -34,6 +37,7 @@ interface Testimonial {
 }
 
 const GuiasPage = () => {
+  // Sample guides data
   const guides: GuideProfile[] = [
     {
       id: 1,
@@ -77,6 +81,7 @@ const GuiasPage = () => {
     },
   ];
 
+  // Sample testimonials
   const testimonials: Testimonial[] = [
     {
       id: 1,
@@ -107,6 +112,7 @@ const GuiasPage = () => {
     }
   ];
 
+  // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -136,17 +142,20 @@ const GuiasPage = () => {
         <meta name="keywords" content="guías turísticos suiza, guías locales suiza, guías profesionales suiza, guías bilingües, guías español suiza" />
         <link rel="canonical" href="https://descubresuiza.com/servicios/guias" />
         
+        {/* Open Graph Tags */}
         <meta property="og:title" content="Guías Profesionales en Suiza | Descubre Suiza" />
         <meta property="og:description" content="Contrata guías turísticos profesionales bilingües para descubrir Suiza con expertos locales que te ofrecerán una experiencia única y personalizada." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/servicios/guias" />
         <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
         
+        {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Guías Profesionales en Suiza | Descubre Suiza" />
         <meta name="twitter:description" content="Contrata guías turísticos profesionales bilingües para descubrir Suiza con expertos locales que te ofrecerán una experiencia única y personalizada." />
         <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
         
+        {/* Idiomas alternativos */}
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/servicios/guias" />
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/servicios/guias" />
         <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/servicios/guias" />
@@ -156,11 +165,13 @@ const GuiasPage = () => {
       
       <Header />
       
+      {/* Swiss Progress Bar below header */}
       <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
         <SwissProgressBar />
       </div>
       
       <main className="flex-grow">
+        {/* Hero Section */}
         <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
@@ -173,6 +184,7 @@ const GuiasPage = () => {
               </p>
             </div>
             
+            {/* Features Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
               <motion.div 
                 className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center"
@@ -222,6 +234,7 @@ const GuiasPage = () => {
           </div>
         </section>
         
+        {/* Meet Our Guides Section */}
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
@@ -297,6 +310,7 @@ const GuiasPage = () => {
           </div>
         </section>
         
+        {/* Services and Benefits */}
         <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto">
@@ -376,6 +390,7 @@ const GuiasPage = () => {
           </div>
         </section>
         
+        {/* Testimonials */}
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
@@ -424,13 +439,14 @@ const GuiasPage = () => {
             </div>
             
             <div className="text-center mt-10">
-              <Button variant="outline" className="border-white text-white hover:bg-red-700 text-lg py-6">
+              <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50">
                 Ver más testimonios
               </Button>
             </div>
           </div>
         </section>
         
+        {/* CTA Section */}
         <section className="py-16 bg-red-600 text-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-4xl mx-auto">
@@ -444,7 +460,7 @@ const GuiasPage = () => {
                   <Link to="/contacto" className="w-full">Solicitar guía</Link>
                 </Button>
                 <Button variant="outline" className="border-white text-white hover:bg-red-700 text-lg py-6">
-                  <Link to="/tours" className="w-full text-white">Ver todos los tours</Link>
+                  <Link to="/tours" className="w-full">Ver todos los tours</Link>
                 </Button>
               </div>
               
