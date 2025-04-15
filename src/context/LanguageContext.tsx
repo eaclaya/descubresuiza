@@ -20,6 +20,7 @@ type LanguageContextType = {
   currentLanguage: Language;
   changeLanguage: (lang: Language) => void;
   getLocalizedPath: (path: string) => string;
+  languages: Language[];  // Added this property to the type
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -131,7 +132,8 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     <LanguageContext.Provider value={{ 
       currentLanguage, 
       changeLanguage,
-      getLocalizedPath
+      getLocalizedPath,
+      languages     // Added languages to the context value
     }}>
       {children}
     </LanguageContext.Provider>

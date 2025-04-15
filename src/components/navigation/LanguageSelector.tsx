@@ -11,7 +11,7 @@ interface LanguageSelectorProps {
 }
 
 const LanguageSelector = ({ isScrolled, isHomePage }: LanguageSelectorProps) => {
-  const { currentLanguage, changeLanguage } = useLanguage();
+  const { currentLanguage, changeLanguage, languages } = useLanguage();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -26,8 +26,6 @@ const LanguageSelector = ({ isScrolled, isHomePage }: LanguageSelectorProps) => 
     changeLanguage(lang);
     setIsDropdownOpen(false);
   };
-
-  const { languages } = useLanguage();
 
   return (
     <div ref={dropdownRef} className="relative">
@@ -51,7 +49,7 @@ const LanguageSelector = ({ isScrolled, isHomePage }: LanguageSelectorProps) => 
         )} />
       </button>
       
-      {isDropdownOpen && (
+      {isDropdownOpen && languages && (
         <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg py-1 z-50">
           {languages.map(lang => (
             <button 

@@ -1,4 +1,3 @@
-
 import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -214,22 +213,24 @@ const MobileNav = ({
                 <Globe className="h-5 w-5 text-gray-600 mr-3" />
                 <span className="text-base font-medium text-black">Idioma</span>
               </div>
-              <div className="grid grid-cols-3 gap-2">
-                {languages.map((lang) => (
-                  <button
-                    key={lang.code}
-                    className={cn(
-                      "py-2 px-3 text-sm rounded-md transition-colors",
-                      currentLanguage.code === lang.code 
-                        ? "bg-red-600 text-white" 
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                    )}
-                    onClick={() => handleLanguageChange(lang)}
-                  >
-                    {lang.name}
-                  </button>
-                ))}
-              </div>
+              {languages && (
+                <div className="grid grid-cols-3 gap-2">
+                  {languages.map((lang) => (
+                    <button
+                      key={lang.code}
+                      className={cn(
+                        "py-2 px-3 text-sm rounded-md transition-colors",
+                        currentLanguage.code === lang.code 
+                          ? "bg-red-600 text-white" 
+                          : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      )}
+                      onClick={() => handleLanguageChange(lang)}
+                    >
+                      {lang.name}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             
             <div className="space-y-3">
