@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Trash2, ShoppingBag, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -23,42 +23,59 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useNavigate } from "react-router-dom";
+import { useToast } from "@/hooks/use-toast";
 
-// Datos de ejemplo para el carrito
+// Definición del tipo CartItem para representar los elementos del carrito
 interface CartItem {
-  id: number;
-  name: string;
-  description: string;
+  id: string;
+  tourId: string;
+  tourTitle: string;
+  planId: string;
+  planName: string;
   price: number;
   quantity: number;
-  image: string;
+  addedAt: string;
+  tourImage: string;
+  date?: string;
+  people?: number;
 }
 
-const initialCartItems: CartItem[] = [
-  {
-    id: 1,
-    name: "Tour por Zúrich",
-    description: "Recorrido guiado por los principales puntos de interés de Zúrich",
-    price: 149,
-    quantity: 1,
-    image: "/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png",
-  },
-  {
-    id: 2,
-    name: "Excursión Alpes Suizos",
-    description: "Visita a los impresionantes paisajes alpinos con transporte incluido",
-    price: 249,
-    quantity: 1,
-    image: "/lovable-uploads/17365199-0b9f-41a2-a12d-f1f8e9e96e2a.png",
-  }
-];
-
 export default function Carrito() {
-  const [cartItems, setCartItems] = useState<CartItem[]>(initialCartItems);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [couponCode, setCouponCode] = useState("");
   const [couponApplied, setCouponApplied] = useState(false);
   const [discountAmount, setDiscountAmount] = useState(0);
   const navigate = useNavigate();
+  const { toast } = useToast();
+
+  // Cargar items del carrito desde localStorage al montar el componente
+  useEffect(() => {
+    const loadCartItems = () => {
+      try {
+        const storedCart = localStorage.getItem('cart');
+        if (storedCart) {
+          const parsedCart = JSON.parse(storedCart);
+          setCartItems(parsedCart);
+        }
+      } catch (error) {
+        console.error("Error al cargar el carrito:", error);
+        toast({
+          title: "Error",
+          description: "No se pudieron cargar los productos del carrito",
+          variant: "destructive",
+        });
+      }
+    };
+
+    loadCartItems();
+    
+    // Escuchar cambios en el carrito (si se actualiza en otra pestaña)
+    window.addEventListener('storage', loadCartItems);
+    
+    return () => {
+      window.removeEventListener('storage', loadCartItems);
+    };
+  }, [toast]);
 
   // Calcular subtotal
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -70,18 +87,45 @@ export default function Carrito() {
   // Total con descuento si aplica
   const total = subtotal + taxAmount - discountAmount;
 
-  const updateQuantity = (id: number, newQuantity: number) => {
+  const updateQuantity = (id: string, newQuantity: number) => {
     if (newQuantity < 1) return;
     
-    setCartItems(items =>
-      items.map(item =>
+    try {
+      const updatedItems = cartItems.map(item =>
         item.id === id ? { ...item, quantity: newQuantity } : item
-      )
-    );
+      );
+      
+      setCartItems(updatedItems);
+      localStorage.setItem('cart', JSON.stringify(updatedItems));
+    } catch (error) {
+      console.error("Error al actualizar cantidad:", error);
+      toast({
+        title: "Error",
+        description: "No se pudo actualizar la cantidad",
+        variant: "destructive",
+      });
+    }
   };
 
-  const removeItem = (id: number) => {
-    setCartItems(items => items.filter(item => item.id !== id));
+  const removeItem = (id: string) => {
+    try {
+      const updatedItems = cartItems.filter(item => item.id !== id);
+      setCartItems(updatedItems);
+      localStorage.setItem('cart', JSON.stringify(updatedItems));
+      
+      toast({
+        title: "Producto eliminado",
+        description: "El tour ha sido eliminado del carrito",
+        duration: 3000,
+      });
+    } catch (error) {
+      console.error("Error al eliminar item:", error);
+      toast({
+        title: "Error",
+        description: "No se pudo eliminar el producto",
+        variant: "destructive",
+      });
+    }
   };
 
   const applyCoupon = () => {
@@ -90,17 +134,43 @@ export default function Carrito() {
       const discount = subtotal * 0.1; // 10% de descuento
       setDiscountAmount(discount);
       setCouponApplied(true);
+      
+      toast({
+        title: "Cupón aplicado",
+        description: "Se ha aplicado un 10% de descuento",
+        duration: 3000,
+      });
     } else {
       setDiscountAmount(0);
       setCouponApplied(false);
-      alert("Código de cupón inválido");
+      
+      toast({
+        title: "Código inválido",
+        description: "El código de cupón introducido no es válido",
+        variant: "destructive",
+      });
     }
   };
 
   const handleCheckout = () => {
     // En una aplicación real, aquí redireccionaríamos al proceso de pago
-    alert("Redirigiendo al procesador de pago...");
+    toast({
+      title: "Procesando pago",
+      description: "Redirigiendo al procesador de pago...",
+      duration: 3000,
+    });
     // navigate("/checkout");
+  };
+
+  // Formatear fecha si existe
+  const formatDate = (dateString?: string) => {
+    if (!dateString) return "";
+    try {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+    } catch (error) {
+      return "";
+    }
   };
 
   return (
@@ -153,16 +223,22 @@ export default function Carrito() {
                           <TableCell className="font-medium">
                             <div className="flex items-center space-x-3">
                               <img 
-                                src={item.image} 
-                                alt={item.name} 
+                                src={item.tourImage} 
+                                alt={item.tourTitle} 
                                 className="w-16 h-16 object-cover rounded"
                                 onError={(e) => {
                                   (e.target as HTMLImageElement).src = "/placeholder.svg";
                                 }} 
                               />
                               <div>
-                                <p className="font-medium">{item.name}</p>
-                                <p className="text-sm text-gray-500 hidden sm:block">{item.description.substring(0, 50)}...</p>
+                                <p className="font-medium">{item.tourTitle}</p>
+                                <p className="text-sm text-gray-500">{item.planName}</p>
+                                {item.date && (
+                                  <p className="text-xs text-gray-400 mt-1">
+                                    Fecha: {formatDate(item.date)}
+                                    {item.people && ` | ${item.people} ${item.people > 1 ? 'personas' : 'persona'}`}
+                                  </p>
+                                )}
                               </div>
                             </div>
                           </TableCell>
@@ -279,6 +355,7 @@ export default function Carrito() {
                   <Button 
                     className="w-full bg-red-600 hover:bg-red-700 text-white"
                     onClick={handleCheckout}
+                    disabled={cartItems.length === 0}
                   >
                     Completar Compra
                   </Button>
@@ -289,7 +366,7 @@ export default function Carrito() {
                 <h3 className="font-semibold mb-2">Métodos de pago aceptados:</h3>
                 <p>Tarjetas de crédito, PayPal, Transferencia bancaria</p>
                 <p className="mt-2">
-                  Para reservas de grupos grandes o personalizadas, por favor
+                  Para reservas de grupos grandes o personalizadas, por favor{" "}
                   <Button variant="link" className="p-0 h-auto text-red-600" onClick={() => navigate('/contacto')}>contáctanos directamente</Button>.
                 </p>
               </div>
@@ -300,3 +377,4 @@ export default function Carrito() {
     </div>
   );
 }
+
