@@ -5,24 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { 
-  Briefcase, 
-  TrendingUp, 
-  Lightbulb, 
-  UserCheck, 
-  Globe, 
-  CalendarCheck, 
-  Building, 
-  BadgeCheck,
-  MessageSquareText,
-  HandshakeIcon,
-  FileText
-} from "lucide-react";
+import { Briefcase, TrendingUp, Lightbulb, UserCheck, Globe, CalendarCheck, Building, BadgeCheck, MessageSquareText, HandshakeIcon, FileText } from "lucide-react";
 import SwissProgressBar from "@/components/SwissProgressBar";
-
 const ConsultoriaPage: React.FC = () => {
-  return (
-    <>
+  return <>
       <Helmet>
         <title>Consultoría para Viajes a Suiza | Descubre Suiza</title>
         <meta name="description" content="Servicios de consultoría especializada para planificar tu viaje o establecimiento en Suiza. Asesoramiento profesional personalizado para turismo, negocios y relocalización." />
@@ -50,11 +36,7 @@ const ConsultoriaPage: React.FC = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
               <div className="rounded-2xl overflow-hidden shadow-lg">
-                <img 
-                  src="https://images.unsplash.com/photo-1523287409476-a6c929cb4121?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
-                  alt="Consultoría personalizada en Suiza" 
-                  className="w-full h-[400px] object-cover"
-                />
+                <img alt="Consultoría personalizada en Suiza" className="w-full h-[400px] object-cover" src="/lovable-uploads/9c2c77e9-2192-4f6a-b4ac-69fadc0830dc.jpg" />
               </div>
               <div className="space-y-6">
                 <div>
@@ -497,8 +479,6 @@ const ConsultoriaPage: React.FC = () => {
       </section>
       
       <Footer />
-    </>
-  );
+    </>;
 };
-
 export default ConsultoriaPage;
