@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -40,7 +39,7 @@ const ExperienciasEnSuiza = () => {
       <section className="relative h-[70vh] min-h-[500px] overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10"></div>
         <img 
-          src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+          src="/lovable-uploads/79a4a6ce-4011-4cdc-9b80-8463ae92b068.png" 
           alt="Paisaje alpino de Suiza" 
           className="absolute inset-0 w-full h-full object-cover"
         />
