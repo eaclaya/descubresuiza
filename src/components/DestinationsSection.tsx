@@ -37,7 +37,7 @@ const destinations = [
   {
     id: 5,
     name: "Grindelwald",
-    image: "https://images.unsplash.com/photo-1531973486364-58a703d5734c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image: "/lovable-uploads/bc26a535-21fb-4932-b466-6c6c02c3f0d9.png",
     description: "Aldea alpina con vistas impresionantes al glaciar y la cara norte del Eiger.",
     link: "/experiencias"
   },
