@@ -162,7 +162,7 @@ const GuiasPage = () => {
       
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white">
+        <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white py-[80px]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <div className="inline-block bg-red-100 text-red-800 text-sm font-medium px-3 py-1 rounded-full mb-3">
