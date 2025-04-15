@@ -25,42 +25,42 @@ const destinations = [
     name: "Interlaken",
     image: "/lovable-uploads/221b27b7-d736-4f11-9425-109fce9391ff.png",
     description: "Ciudad turística ubicada entre los lagos Thun y Brienz, puerta de entrada a las montañas.",
-    link: "/experiencias/lagos"
+    link: "/tours/personalizado"
   },
   {
     id: 4,
     name: "Lucerna",
     image: "/lovable-uploads/8e081e22-9636-4136-8172-703fc79b9b48.png",
     description: "Pintoresca ciudad con el famoso Puente de la Capilla y rodeada por el lago de los Cuatro Cantones.",
-    link: "/experiencias"
+    link: "/tours/personalizado"
   },
   {
     id: 5,
     name: "Grindelwald",
     image: "/lovable-uploads/bc26a535-21fb-4932-b466-6c6c02c3f0d9.png",
     description: "Aldea alpina con vistas impresionantes al glaciar y la cara norte del Eiger.",
-    link: "/experiencias"
+    link: "/tours/personalizado"
   },
   {
     id: 6,
     name: "Berna",
     image: "/lovable-uploads/b973532c-c1ca-4f8b-930c-0ccda7c26c59.png",
     description: "La capital de Suiza con su hermoso casco antiguo, declarado Patrimonio de la Humanidad.",
-    link: "/experiencias"
+    link: "/tours/personalizado"
   },
   {
     id: 7,
     name: "Lausana",
     image: "/lovable-uploads/de7ad7f8-0ca6-457f-b085-ff3ac124b117.png",
     description: "Ciudad olímpica a orillas del Lago Lemán, sede del Comité Olímpico Internacional.",
-    link: "/experiencias"
+    link: "/tours/personalizado"
   },
   {
     id: 8,
     name: "Zermatt",
     image: "/lovable-uploads/e007e3e6-e530-4d83-9181-5dc0ec89a7ba.png",
     description: "Famoso pueblo alpino al pie del Matterhorn, conocido por sus estaciones de esquí.",
-    link: "/experiencias"
+    link: "/tours/personalizado"
   }
 ];
 
