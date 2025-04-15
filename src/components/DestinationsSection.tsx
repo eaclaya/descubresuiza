@@ -30,7 +30,7 @@ const destinations = [
   {
     id: 4,
     name: "Lucerna",
-    image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image: "/lovable-uploads/8e081e22-9636-4136-8172-703fc79b9b48.png",
     description: "Pintoresca ciudad con el famoso Puente de la Capilla y rodeada por el lago de los Cuatro Cantones.",
     link: "/experiencias"
   },
