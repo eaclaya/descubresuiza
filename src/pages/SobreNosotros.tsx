@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
-
 const SobreNosotros = () => {
   return <div className="min-h-screen bg-gray-50">
       <Helmet>
@@ -27,14 +26,10 @@ const SobreNosotros = () => {
       </div>
       
       {/* Hero Section - Nueva imagen espectacular */}
-      <section className="relative bg-red-600 text-white py-20 md:py-32 overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-black opacity-40"></div>
-          <img 
-            src="/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png" 
-            alt="Puente ferroviario en paisaje invernal suizo" 
-            className="w-full h-full object-cover" 
-          />
+      <section className="relative bg-red-600 text-white py-20 overflow-hidden mx-0 px-0 md:py-[222px]">
+        <div className="absolute inset-0 overflow-hidden my-0 py-0 px-0 mx-0">
+          <div className="absolute inset-0 bg-black opacity-40 py-0 mx-0 px-0"></div>
+          <img src="/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png" alt="Puente ferroviario en paisaje invernal suizo" className="w-full h-full object-cover" />
         </div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
