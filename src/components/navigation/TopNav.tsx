@@ -5,7 +5,6 @@ import { Bell, MessageSquare, Settings, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/components/AuthContext";
-import { useLanguage } from "@/i18n/LangContext";
 
 interface TopNavProps {
   notificationsCount?: number;
@@ -13,15 +12,14 @@ interface TopNavProps {
 
 export function TopNav({ notificationsCount = 0 }: TopNavProps) {
   const { isAdmin } = useAuth();
-  const { t } = useLanguage();
 
   const navItems = [
-    { href: "/tours", label: t('tours'), icon: <Globe className="h-4 w-4 mr-1" /> },
-    { href: "/blog", label: t('blog'), icon: <MessageSquare className="h-4 w-4 mr-1" /> },
+    { href: "/tours", label: "Tours", icon: <Globe className="h-4 w-4 mr-1" /> },
+    { href: "/blog", label: "Blog", icon: <MessageSquare className="h-4 w-4 mr-1" /> },
   ];
 
   if (isAdmin) {
-    navItems.push({ href: "/admin/dashboard", label: t('admin'), icon: <Settings className="h-4 w-4 mr-1" /> });
+    navItems.push({ href: "/admin/dashboard", label: "Admin", icon: <Settings className="h-4 w-4 mr-1" /> });
   }
 
   return (
@@ -51,7 +49,7 @@ export function TopNav({ notificationsCount = 0 }: TopNavProps) {
         <Link to="/notificaciones">
           <Button variant="ghost" size="sm" className="text-gray-700 hover:text-red-600 hover:bg-red-50 relative">
             <Bell className="h-4 w-4" />
-            <span className="sr-only">{t('notifications')}</span>
+            <span className="sr-only">Notificaciones</span>
             {notificationsCount > 0 && (
               <Badge className="absolute -top-1 -right-1 px-1 min-w-[18px] h-[18px] text-[10px] flex items-center justify-center bg-red-600">
                 {notificationsCount}
