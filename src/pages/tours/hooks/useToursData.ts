@@ -252,9 +252,9 @@ const getDefaultTours = (): Tour[] => {
         "Transporte exclusivo y confortable",
         "Experiencias únicas según tus intereses específicos"
       ],
-      image_url: "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
+      image_url: "/lovable-uploads/50316183-8164-48da-ab9c-d5533c4e0eac.png",
       images: [
-        "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
+        "/lovable-uploads/50316183-8164-48da-ab9c-d5533c4e0eac.png",
         "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg",
         "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg"
       ],
