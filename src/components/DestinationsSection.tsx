@@ -58,7 +58,7 @@ const destinations = [
   {
     id: 8,
     name: "Zermatt",
-    image: "https://images.unsplash.com/photo-1565108140427-f2dec7ee78c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image: "/lovable-uploads/e007e3e6-e530-4d83-9181-5dc0ec89a7ba.png",
     description: "Famoso pueblo alpino al pie del Matterhorn, conocido por sus estaciones de esquí.",
     link: "/experiencias"
   }
