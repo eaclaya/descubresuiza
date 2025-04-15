@@ -1,0 +1,84 @@
+
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { FavoriteTour } from "@/hooks/use-favorite-tours";
+import { Clock } from "lucide-react";
+
+interface FavoritesListProps {
+  favorites: FavoriteTour[];
+  loading: boolean;
+}
+
+export function FavoritesList({ favorites, loading }: FavoritesListProps) {
+  const navigate = useNavigate();
+
+  if (loading) {
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[1, 2].map((i) => (
+          <div key={i} className="border rounded-lg overflow-hidden bg-white">
+            <Skeleton className="h-32 w-full" />
+            <div className="p-4 space-y-3">
+              <Skeleton className="h-5 w-3/4" />
+              <Skeleton className="h-4 w-1/2" />
+              <div className="flex justify-between items-center mt-2">
+                <Skeleton className="h-5 w-16" />
+                <Skeleton className="h-9 w-20" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (favorites.length === 0) {
+    return (
+      <div className="text-center py-8">
+        <p className="text-gray-500 mb-4">No tienes tours favoritos guardados.</p>
+        <Button 
+          onClick={() => navigate("/tours")}
+          className="bg-red-600 hover:bg-red-700"
+        >
+          Explorar Tours
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {favorites.map((tour) => (
+        <div key={tour.id} className="border rounded-lg overflow-hidden bg-white">
+          <div className="h-32 bg-gray-200 relative">
+            <img 
+              src={tour.image} 
+              alt={tour.title} 
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = "/placeholder.svg";
+              }}
+            />
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold line-clamp-1">{tour.title}</h3>
+            <div className="flex items-center text-sm text-gray-500 mt-1">
+              <Clock className="mr-1 h-4 w-4" />
+              <span>Duración: {tour.duration}</span>
+            </div>
+            <div className="flex justify-between items-center mt-3">
+              <span className="font-semibold">CHF {tour.price.toFixed(2)}</span>
+              <Button 
+                size="sm" 
+                onClick={() => navigate(`/tours/${tour.id}`)}
+              >
+                Ver Tour
+              </Button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

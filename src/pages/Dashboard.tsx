@@ -1,21 +1,35 @@
 
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { Navigate, Link } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { CalendarDays, Map, ClipboardList, Settings, Edit, ImagePlus, FileText, LogOut } from "lucide-react";
+import { Settings, LogOut } from "lucide-react";
 import { useAuth } from "@/components/AuthContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { ReservationsList } from "@/components/dashboard/ReservationsList";
+import { FavoritesList } from "@/components/dashboard/FavoritesList";
+import { HistoryList } from "@/components/dashboard/HistoryList";
+import { useReservations } from "@/hooks/use-reservations";
+import { useFavoriteTours } from "@/hooks/use-favorite-tours";
+import { useNavigate } from "react-router-dom";
 
 const Dashboard = () => {
   const { user, isAdmin, signOut, loading } = useAuth();
   const [activeTab, setActiveTab] = useState("reservas");
   const [userName, setUserName] = useState<string>("");
   const [avatarUrl, setAvatarUrl] = useState<string>("");
+  const navigate = useNavigate();
+  
+  // Obtener reservas y favoritos usando nuestros hooks personalizados
+  const { reservations, loading: loadingReservations, cancelReservation } = useReservations();
+  const { favoriteTours, loading: loadingFavorites } = useFavoriteTours();
+
+  // Filtrar reservas completadas para el historial
+  const completedReservations = reservations.filter(res => res.status === "completada");
   
   useEffect(() => {
     // Obtener metadatos del usuario del objeto user
@@ -28,7 +42,7 @@ const Dashboard = () => {
       const fullName = firstName && lastName ? `${firstName} ${lastName}` : "";
       
       // Establecer nombre de usuario (usar email como respaldo)
-      setUserName(fullName || user.email || "Usuario");
+      setUserName(fullName || metadata.name || user.email || "Usuario");
       
       // Establecer URL de avatar si está disponible en los metadatos
       setAvatarUrl(metadata.avatar_url || "");
@@ -56,6 +70,16 @@ const Dashboard = () => {
   const handleSignOut = async () => {
     await signOut();
     // La redirección se maneja automáticamente por el AuthContext
+  };
+
+  // Función para editar perfil
+  const handleEditProfile = () => {
+    navigate("/profile/edit");
+  };
+
+  // Función para navegar a la página de administración
+  const handleAdminNavigation = (path: string) => {
+    navigate(path);
   };
 
   return (
@@ -90,7 +114,12 @@ const Dashboard = () => {
                     <h3 className="text-lg font-semibold mb-1">{userName}</h3>
                     <p className="text-sm text-gray-500 mb-4">{user.email}</p>
                     
-                    <Button variant="outline" size="sm" className="w-full mb-2">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="w-full mb-2"
+                      onClick={handleEditProfile}
+                    >
                       <Settings className="mr-2 h-4 w-4" />
                       Editar Perfil
                     </Button>
@@ -109,24 +138,30 @@ const Dashboard = () => {
                       <div className="w-full mt-4 border-t pt-4">
                         <p className="text-sm font-semibold text-red-600 mb-3">Administración</p>
                         <div className="space-y-2">
-                          <Link to="/admin/blog">
-                            <Button variant="outline" size="sm" className="w-full justify-start">
-                              <FileText className="mr-2 h-4 w-4" />
-                              Gestionar Blog
-                            </Button>
-                          </Link>
-                          <Link to="/admin/galeria">
-                            <Button variant="outline" size="sm" className="w-full justify-start">
-                              <ImagePlus className="mr-2 h-4 w-4" />
-                              Gestionar Galería
-                            </Button>
-                          </Link>
-                          <Link to="/admin/configuracion">
-                            <Button variant="outline" size="sm" className="w-full justify-start">
-                              <Settings className="mr-2 h-4 w-4" />
-                              Configuración
-                            </Button>
-                          </Link>
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="w-full justify-start"
+                            onClick={() => handleAdminNavigation("/admin/blog")}
+                          >
+                            Gestionar Blog
+                          </Button>
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="w-full justify-start"
+                            onClick={() => handleAdminNavigation("/admin/galeria")}
+                          >
+                            Gestionar Galería
+                          </Button>
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="w-full justify-start"
+                            onClick={() => handleAdminNavigation("/admin/configuracion")}
+                          >
+                            Configuración
+                          </Button>
                         </div>
                       </div>
                     )}
@@ -139,16 +174,13 @@ const Dashboard = () => {
             <div className="md:w-3/4">
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <TabsList className="w-full mb-6 grid grid-cols-3">
-                  <TabsTrigger value="reservas" className="text-sm">
-                    <ClipboardList className="h-4 w-4 mr-2" />
+                  <TabsTrigger value="reservas">
                     Mis Reservas
                   </TabsTrigger>
-                  <TabsTrigger value="favoritos" className="text-sm">
-                    <Map className="h-4 w-4 mr-2" />
+                  <TabsTrigger value="favoritos">
                     Favoritos
                   </TabsTrigger>
-                  <TabsTrigger value="historial" className="text-sm">
-                    <CalendarDays className="h-4 w-4 mr-2" />
+                  <TabsTrigger value="historial">
                     Historial
                   </TabsTrigger>
                 </TabsList>
@@ -162,55 +194,11 @@ const Dashboard = () => {
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <div className="space-y-4">
-                        <div className="p-4 border rounded-lg bg-white">
-                          <div className="flex flex-col sm:flex-row justify-between mb-4">
-                            <div>
-                              <h3 className="font-semibold text-lg">Tour a Zermatt</h3>
-                              <p className="text-sm text-gray-500">15 de Junio, 2023</p>
-                            </div>
-                            <div className="mt-2 sm:mt-0">
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                Confirmado
-                              </span>
-                            </div>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <div className="text-sm">
-                              <p>2 personas</p>
-                              <p className="font-semibold mt-1">Total: 299 CHF</p>
-                            </div>
-                            <div>
-                              <Button variant="outline" size="sm" className="mr-2">Ver Detalles</Button>
-                              <Button variant="outline" size="sm" className="border-red-200 text-red-600 hover:bg-red-50">Cancelar</Button>
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <div className="p-4 border rounded-lg bg-white">
-                          <div className="flex flex-col sm:flex-row justify-between mb-4">
-                            <div>
-                              <h3 className="font-semibold text-lg">Experiencia en Interlaken</h3>
-                              <p className="text-sm text-gray-500">22 de Julio, 2023</p>
-                            </div>
-                            <div className="mt-2 sm:mt-0">
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                Pendiente
-                              </span>
-                            </div>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <div className="text-sm">
-                              <p>1 persona</p>
-                              <p className="font-semibold mt-1">Total: 159 CHF</p>
-                            </div>
-                            <div>
-                              <Button variant="outline" size="sm" className="mr-2">Ver Detalles</Button>
-                              <Button variant="outline" size="sm" className="border-red-200 text-red-600 hover:bg-red-50">Cancelar</Button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                      <ReservationsList 
+                        reservations={reservations.filter(res => res.status !== "completada")}
+                        loading={loadingReservations}
+                        onCancelReservation={cancelReservation}
+                      />
                     </CardContent>
                   </Card>
                 </TabsContent>
@@ -224,43 +212,10 @@ const Dashboard = () => {
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="border rounded-lg overflow-hidden bg-white">
-                          <div className="h-32 bg-gray-200 relative">
-                            <img 
-                              src="https://images.unsplash.com/photo-1531973576160-7125cd663d86" 
-                              alt="Lucerna" 
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          <div className="p-4">
-                            <h3 className="font-semibold">Visita a Lucerna</h3>
-                            <p className="text-sm text-gray-500 mb-3">Duración: 1 día</p>
-                            <div className="flex justify-between items-center">
-                              <span className="font-semibold">149 CHF</span>
-                              <Button size="sm">Ver Tour</Button>
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <div className="border rounded-lg overflow-hidden bg-white">
-                          <div className="h-32 bg-gray-200 relative">
-                            <img 
-                              src="https://images.unsplash.com/photo-1593337201428-8c17dc1b109e" 
-                              alt="Montreux" 
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          <div className="p-4">
-                            <h3 className="font-semibold">Castillo de Chillon</h3>
-                            <p className="text-sm text-gray-500 mb-3">Duración: Medio día</p>
-                            <div className="flex justify-between items-center">
-                              <span className="font-semibold">89 CHF</span>
-                              <Button size="sm">Ver Tour</Button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                      <FavoritesList 
+                        favorites={favoriteTours} 
+                        loading={loadingFavorites} 
+                      />
                     </CardContent>
                   </Card>
                 </TabsContent>
@@ -274,30 +229,10 @@ const Dashboard = () => {
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <div className="space-y-4">
-                        <div className="p-4 border rounded-lg bg-white">
-                          <div className="flex flex-col sm:flex-row justify-between mb-4">
-                            <div>
-                              <h3 className="font-semibold text-lg">Tour por Ginebra</h3>
-                              <p className="text-sm text-gray-500">3 de Enero, 2023</p>
-                            </div>
-                            <div className="mt-2 sm:mt-0">
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-                                Completado
-                              </span>
-                            </div>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <div className="text-sm">
-                              <p>2 personas</p>
-                              <p className="font-semibold mt-1">Total: 249 CHF</p>
-                            </div>
-                            <div>
-                              <Button variant="outline" size="sm">Dejar Reseña</Button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                      <HistoryList 
+                        completedReservations={completedReservations}
+                        loading={loadingReservations}
+                      />
                     </CardContent>
                   </Card>
                 </TabsContent>
