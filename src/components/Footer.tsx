@@ -47,28 +47,26 @@ const Footer = () => {
           </div>
           
           <div>
-            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Destinos</h4>
+            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Tours Populares</h4>
             <ul className="space-y-2">
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Alpes Suizos</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Región de Jungfrau</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Lago de Ginebra</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Cantón del Tesino</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Engadina</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Región de Zermatt</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Ciudades principales</Link></li>
+              <li><Link to="/tours/zurich" className="text-sm text-gray-600 hover:text-red-600">Tour por Zúrich</Link></li>
+              <li><Link to="/tours/alpes" className="text-sm text-gray-600 hover:text-red-600">Alpes Suizos</Link></li>
+              <li><Link to="/tours/appenzell" className="text-sm text-gray-600 hover:text-red-600">Appenzell</Link></li>
+              <li><Link to="/tours/pack" className="text-sm text-gray-600 hover:text-red-600">Pack Suizo</Link></li>
+              <li><Link to="/tours/personalizado" className="text-sm text-gray-600 hover:text-red-600">Tour Personalizado</Link></li>
+              <li><Link to="/flota" className="text-sm text-gray-600 hover:text-red-600">Nuestra Flota</Link></li>
             </ul>
           </div>
           
           <div>
-            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Tours & Experiencias</h4>
+            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Servicios</h4>
             <ul className="space-y-2">
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Suiza Esencial</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Suiza Panorámica</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Gran Tour Suizo</Link></li>
-              <li><Link to="/tours" className="text-sm text-gray-600 hover:text-red-600">Trenes panorámicos</Link></li>
-              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Experiencias en Suiza</Link></li>
-              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Cultura y Tradiciones</Link></li>
-              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Tours personalizados</Link></li>
+              <li><Link to="/servicios/traslados" className="text-sm text-gray-600 hover:text-red-600">Traslados</Link></li>
+              <li><Link to="/servicios/fotografias" className="text-sm text-gray-600 hover:text-red-600">Fotografías</Link></li>
+              <li><Link to="/servicios/consultoria" className="text-sm text-gray-600 hover:text-red-600">Consultoría</Link></li>
+              <li><Link to="/servicios/guias" className="text-sm text-gray-600 hover:text-red-600">Guías</Link></li>
+              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Experiencias</Link></li>
+              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Contacto</Link></li>
             </ul>
           </div>
           
@@ -76,9 +74,9 @@ const Footer = () => {
             <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Enlaces rápidos</h4>
             <ul className="space-y-2">
               <li><Link to="/sobre-nosotros" className="text-sm text-gray-600 hover:text-red-600">Sobre nosotros</Link></li>
-              <li><Link to="/faq" className="text-sm text-gray-600 hover:text-red-600">FAQ</Link></li>
-              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Experiencias en Suiza</Link></li>
-              <li><Link to="/#testimonios" className="text-sm text-gray-600 hover:text-red-600">Testimonios</Link></li>
+              <li><Link to="/nuestro-equipo" className="text-sm text-gray-600 hover:text-red-600">Nuestro equipo</Link></li>
+              <li><Link to="/faq" className="text-sm text-gray-600 hover:text-red-600">Preguntas frecuentes</Link></li>
+              <li><Link to="/testimonios" className="text-sm text-gray-600 hover:text-red-600">Testimonios</Link></li>
               <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Contacto</Link></li>
               <li><Link to="/terminos-condiciones" className="text-sm text-gray-600 hover:text-red-600">Términos y condiciones</Link></li>
               <li><Link to="/politica-privacidad" className="text-sm text-gray-600 hover:text-red-600">Política de privacidad</Link></li>
