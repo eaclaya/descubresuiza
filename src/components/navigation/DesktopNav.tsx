@@ -1,188 +1,119 @@
 
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { ChevronDown, Flame, HelpCircle, MessageSquareQuote, Users, Car, Info, Camera, Wand2 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { Flame } from "lucide-react";
+import { useLanguage } from "@/contexts/LangContext";
 
-type SubmenuItem = {
-  path: string;
-  text: string;
-  icon?: React.ComponentType<{ className?: string }>;
-};
-
-type NavItem = {
-  path: string;
-  text: string;
-  highlight?: boolean;
-  submenu?: SubmenuItem[];
-  icon?: React.ComponentType<{ className?: string }>;
-  special?: boolean;
-};
-
-const navItems: NavItem[] = [
-  { path: "/", text: "Inicio" },
-  { 
-    path: "/tours", 
-    text: "Tours",
-    highlight: true,
-    submenu: [
-      { path: "/tours/zurich", text: "Zúrich" },
-      { path: "/tours/alpes", text: "Alpes Suizos" },
-      { path: "/tours/appenzell", text: "Appenzell" },
-      { path: "/tours/pack", text: "Pack Promocional" }
-    ]
-  },
-  { 
-    path: "/tours/personalizado", 
-    text: "Tour Personalizado", 
-    icon: Wand2,
-    special: true 
-  },
-  { 
-    path: "/servicios", 
-    text: "Servicios",
-    submenu: [
-      { path: "/servicios/traslados", text: "Traslados" },
-      { path: "/servicios/guias", text: "Guías Turísticos" },
-      { path: "/servicios/fotografias", text: "Sesiones Fotográficas", icon: Camera },
-      { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
-    ] 
-  },
-  { 
-    path: "/sobre-nosotros", 
-    text: "Sobre Nosotros",
-    icon: Info,
-    submenu: [
-      { path: "/nuestro-equipo", text: "Conoce a nuestro equipo", icon: Users },
-      { path: "/testimonios", text: "Testimonios", icon: MessageSquareQuote },
-      { path: "/faq", text: "FAQ", icon: HelpCircle },
-      { path: "/flota", text: "Nuestra Flota", icon: Car }
-    ]
-  },
-  { path: "/experiencias", text: "Experiencias en Suiza" },
-  { path: "/contacto", text: "Contacto" }
-];
+interface DesktopNavProps {
+  isScrolled: boolean;
+  isHomePage: boolean;
+  navTextColor: string;
+}
 
 export function DesktopNav({
-  className,
   isScrolled,
   isHomePage,
-  navTextColor = "text-black",
-  ...props
-}: React.HTMLAttributes<HTMLElement> & {
-  isScrolled?: boolean;
-  isHomePage?: boolean;
-  navTextColor?: string;
-}) {
-  const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
-
-  const handleMouseEnter = (path: string) => {
-    setActiveSubmenu(path);
-  };
-
-  const handleMouseLeave = () => {
-    setActiveSubmenu(null);
-  };
-
-  const textColorClass = isHomePage && !isScrolled ? "text-black" : navTextColor;
+  navTextColor
+}: DesktopNavProps) {
+  const { t } = useLanguage();
+  
+  const linkClass = (isHomePage && !isScrolled) 
+    ? `${navTextColor} hover:text-red-600` 
+    : `${navTextColor} hover:text-red-600`;
 
   return (
-    <nav
-      className={cn("flex items-center space-x-2 xl:space-x-4 2xl:space-x-8 flex-wrap justify-center", className)}
-      {...props}
-    >
-      {navItems.map((item) => (
-        <div 
-          key={item.path}
-          className="relative py-1"
-          onMouseEnter={() => handleMouseEnter(item.path)}
-          onMouseLeave={handleMouseLeave}
-        >
-          {item.special ? (
-            <Link
-              to={item.path}
-              className={cn(
-                "flex items-center text-sm font-medium transition-colors whitespace-nowrap px-3 py-1.5 rounded-full",
-                "bg-gradient-to-r from-swiss-red-400 to-swiss-red-600 text-white hover:from-swiss-red-500 hover:to-swiss-red-700 shadow-md hover:shadow-lg transform hover:scale-105 transition-all"
-              )}
-              aria-expanded={activeSubmenu === item.path}
-              aria-haspopup={item.submenu ? "true" : "false"}
-            >
-              {item.icon && <item.icon className="mr-1 h-4 w-4" aria-hidden="true" />}
-              <span className="font-bold">{item.text}</span>
+    <nav className="flex items-center space-x-1 lg:space-x-2">
+      <Link to="/" className={cn("px-2.5 py-1.5 text-sm font-medium transition-colors rounded-md", linkClass)}>
+        {t("home")}
+      </Link>
+      
+      <div className="relative group">
+        <Link to="/tours" className={cn("px-2.5 py-1.5 text-sm font-medium transition-colors rounded-md flex items-center", linkClass)}>
+          {t("tours")}
+          <svg className="w-4 h-4 ml-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+          </svg>
+        </Link>
+        <div className="absolute left-0 mt-1 w-48 bg-white shadow-lg rounded-md overflow-hidden z-20 invisible group-hover:visible transform opacity-0 group-hover:opacity-100 transition-all duration-300">
+          <div className="p-1 bg-gradient-to-r from-red-50 to-white">
+            <Link to="/tours/zurich" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md">
+              {t("zurich_tour")}
             </Link>
-          ) : (
-            <Link
-              to={item.path}
-              className={cn(
-                "flex items-center text-sm font-medium transition-colors hover:text-red-600 whitespace-nowrap",
-                textColorClass
-              )}
-              aria-expanded={activeSubmenu === item.path}
-              aria-haspopup={item.submenu ? "true" : "false"}
-            >
-              {item.icon && <item.icon className="mr-1 h-4 w-4" aria-hidden="true" />}
-              {item.text}
-              {item.highlight && (
-                <span className="ml-1 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
-                  <Flame className="h-3 w-3 mr-0.5" aria-hidden="true" />
-                  <span>Popular</span>
-                </span>
-              )}
-              {item.submenu && (
-                <ChevronDown 
-                  className={cn(
-                    "ml-1 h-4 w-4 transition-transform duration-200",
-                    activeSubmenu === item.path && "rotate-180",
-                    textColorClass
-                  )} 
-                  aria-hidden="true"
-                />
-              )}
+            <Link to="/tours/alpes" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md">
+              {t("swiss_alps_tour")}
+              <Flame className="w-3 h-3 ml-2 text-red-600" />
             </Link>
-          )}
-          
-          {item.submenu && (
-            <AnimatePresence>
-              {activeSubmenu === item.path && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute left-0 mt-2 w-64 bg-white rounded-md shadow-lg z-50 py-1"
-                  role="menu"
-                  aria-orientation="vertical"
-                  aria-labelledby={`${item.text}-menu-button`}
-                >
-                  <div className="absolute top-0 left-4 transform -translate-y-2 rotate-45 bg-white w-3 h-3 z-0"></div>
-                  
-                  <div className="relative z-10 rounded-md overflow-hidden">
-                    <div className="bg-gradient-to-r from-red-500 to-red-600 py-2 px-4">
-                      <h3 className="text-white text-sm font-medium">{item.text}</h3>
-                    </div>
-                    <div className="bg-white py-1 max-h-[70vh] overflow-y-auto">
-                      {item.submenu.map((subItem) => (
-                        <Link
-                          key={subItem.path}
-                          to={subItem.path}
-                          className="flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 transition-colors"
-                          role="menuitem"
-                        >
-                          {subItem.icon && <subItem.icon className="mr-2 h-4 w-4 text-gray-500" aria-hidden="true" />}
-                          {subItem.text}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          )}
+            <Link to="/tours/appenzell" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md">
+              {t("appenzell_tour")}
+            </Link>
+            <Link to="/tours/pack" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md">
+              {t("promo_pack")}
+            </Link>
+            <div className="border-t border-gray-100 my-1"></div>
+            <Link to="/tours/personalizado" className="flex items-center px-4 py-2 text-sm text-red-600 font-medium hover:bg-red-50 rounded-md">
+              {t("custom_tour")}
+            </Link>
+          </div>
         </div>
-      ))}
+      </div>
+      
+      <div className="relative group">
+        <Link to="/servicios" className={cn("px-2.5 py-1.5 text-sm font-medium transition-colors rounded-md flex items-center", linkClass)}>
+          {t("services")}
+          <svg className="w-4 h-4 ml-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+          </svg>
+        </Link>
+        <div className="absolute left-0 mt-1 w-48 bg-white shadow-lg rounded-md overflow-hidden z-20 invisible group-hover:visible transform opacity-0 group-hover:opacity-100 transition-all duration-300">
+          <div className="p-1">
+            <Link to="/servicios/traslados" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md">
+              {t("transfers")}
+            </Link>
+            <Link to="/servicios/guias" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md">
+              {t("tourist_guides")}
+            </Link>
+            <Link to="/servicios/fotografias" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md">
+              {t("photo_sessions")}
+            </Link>
+            <Link to="/servicios/consultoria" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md">
+              {t("travel_consulting")}
+            </Link>
+          </div>
+        </div>
+      </div>
+      
+      <Link to="/experiencias" className={cn("px-2.5 py-1.5 text-sm font-medium transition-colors rounded-md", linkClass)}>
+        {t("experiences")}
+      </Link>
+      
+      <div className="relative group">
+        <Link to="/sobre-nosotros" className={cn("px-2.5 py-1.5 text-sm font-medium transition-colors rounded-md flex items-center", linkClass)}>
+          {t("about")}
+          <svg className="w-4 h-4 ml-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+          </svg>
+        </Link>
+        <div className="absolute left-0 mt-1 w-48 bg-white shadow-lg rounded-md overflow-hidden z-20 invisible group-hover:visible transform opacity-0 group-hover:opacity-100 transition-all duration-300">
+          <div className="p-1">
+            <Link to="/nuestro-equipo" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md">
+              {t("our_team")}
+            </Link>
+            <Link to="/testimonios" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md">
+              {t("testimonials")}
+            </Link>
+            <Link to="/faq" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md">
+              {t("faq")}
+            </Link>
+            <Link to="/flota" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md">
+              {t("our_fleet")}
+            </Link>
+          </div>
+        </div>
+      </div>
+      
+      <Link to="/contacto" className={cn("px-2.5 py-1.5 text-sm font-medium transition-colors rounded-md", linkClass)}>
+        {t("contact")}
+      </Link>
     </nav>
   );
 }

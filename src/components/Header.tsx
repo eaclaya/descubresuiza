@@ -13,24 +13,11 @@ import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
 import { useIsMobile } from "@/hooks/use-mobile";
-
-const languages = [
-  { code: 'es', name: 'Español' }, 
-  { code: 'en', name: 'English' }, 
-  { code: 'de', name: 'Deutsch' }, 
-  { code: 'fr', name: 'Français' }, 
-  { code: 'it', name: 'Italiano' }
-];
-
-type Language = {
-  code: string;
-  name: string;
-};
+import { useLanguage } from "@/contexts/LangContext";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [currentLanguage, setCurrentLanguage] = useState<Language>(languages[0]);
   const [scrolled, setScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -40,6 +27,7 @@ const Header = () => {
   const [cartItemCount, setCartItemCount] = useState(0);
   const isMobile = useIsMobile();
   const isHomePage = location.pathname === "/";
+  const { t } = useLanguage();
 
   // Evitar scroll cuando el menú está abierto y aplicar a body
   useEffect(() => {
@@ -114,14 +102,6 @@ const Header = () => {
     setSearchOpen(false);
   }, [location.pathname]);
 
-  const changeLanguage = (lang: Language) => {
-    setCurrentLanguage(lang);
-    console.log(`Idioma cambiado a: ${lang.name}`);
-    if (isMenuOpen) {
-      setIsMenuOpen(false);
-    }
-  };
-
   const handleSignOut = async () => {
     try {
       await signOut();
@@ -182,16 +162,13 @@ const Header = () => {
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
-                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
+                aria-label={searchOpen ? t("search") : t("search")} 
                 aria-expanded={searchOpen}
               >
                 <Search className={cn("h-5 w-5", iconColorClass)} />
               </button>
 
               <LanguageSelector 
-                currentLanguage={currentLanguage} 
-                languages={languages} 
-                onLanguageChange={changeLanguage} 
                 isScrolled={scrolled} 
                 isHomePage={isHomePage} 
               />
@@ -210,7 +187,7 @@ const Header = () => {
                 onClick={() => navigate('/tours')} 
                 size="sm"
               >
-                Reservar
+                {t("book_now")}
               </Button>
             </div>
             
@@ -218,7 +195,7 @@ const Header = () => {
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
-                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
+                aria-label={searchOpen ? t("search") : t("search")} 
                 aria-expanded={searchOpen}
               >
                 <Search className={cn("h-5 w-5", iconColorClass)} />
@@ -231,7 +208,7 @@ const Header = () => {
                 aria-expanded={isMenuOpen} 
                 aria-label="Menú principal"
               >
-                <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
+                <span className="sr-only">{isMenuOpen ? t("close_menu") : t("open_menu")}</span>
                 {isMenuOpen ? (
                   <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -262,9 +239,6 @@ const Header = () => {
             onDashboardClick={handleDashboardClick} 
             onSignOutClick={handleSignOut} 
             user={user} 
-            currentLanguage={currentLanguage} 
-            languages={languages} 
-            onLanguageChange={changeLanguage} 
             cartItemCount={cartItemCount} 
           />
         )}

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { User, ShoppingCart, ChevronDown, Globe, Flame, HelpCircle, MessageSquareQuote, Info, Users, Car, Camera, Wand2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/contexts/LangContext';
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -13,9 +14,6 @@ interface MobileNavProps {
   onDashboardClick: () => void;
   onSignOutClick: () => void;
   user: any | null;
-  currentLanguage: { code: string; name: string };
-  languages: { code: string; name: string }[];
-  onLanguageChange: (lang: { code: string; name: string }) => void;
   cartItemCount?: number;
 }
 
@@ -35,59 +33,57 @@ const MobileNav = ({
   onDashboardClick,
   onSignOutClick,
   user,
-  currentLanguage,
-  languages,
-  onLanguageChange,
   cartItemCount = 0
 }: MobileNavProps) => {
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
+  const { language, languages, setLanguage, t } = useLanguage();
   
   const toggleSubmenu = (path: string) => {
     setOpenSubmenu(openSubmenu === path ? null : path);
   };
 
   const navLinks: NavLinkItem[] = [
-    { path: "/", text: "Inicio" },
+    { path: "/", text: "home" },
     { 
       path: "/tours", 
-      text: "Tours",
+      text: "tours",
       highlight: true,
       submenu: [
-        { path: "/tours/zurich", text: "Zurich" },
-        { path: "/tours/alpes", text: "Alpes Suizos" },
-        { path: "/tours/appenzell", text: "Appenzell" },
-        { path: "/tours/pack", text: "Pack Promocional" }
+        { path: "/tours/zurich", text: "zurich_tour" },
+        { path: "/tours/alpes", text: "swiss_alps_tour" },
+        { path: "/tours/appenzell", text: "appenzell_tour" },
+        { path: "/tours/pack", text: "promo_pack" }
       ]
     },
     { 
       path: "/tours/personalizado", 
-      text: "Tour Personalizado", 
+      text: "custom_tour", 
       icon: Wand2,
       special: true 
     },
     { 
       path: "/servicios", 
-      text: "Servicios",
+      text: "services",
       submenu: [
-        { path: "/servicios/traslados", text: "Traslados" },
-        { path: "/servicios/guias", text: "Guías Turísticos" },
-        { path: "/servicios/fotografias", text: "Sesiones Fotográficas", icon: Camera },
-        { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
+        { path: "/servicios/traslados", text: "transfers" },
+        { path: "/servicios/guias", text: "tourist_guides" },
+        { path: "/servicios/fotografias", text: "photo_sessions", icon: Camera },
+        { path: "/servicios/consultoria", text: "travel_consulting" }
       ] 
     },
     { 
       path: "/sobre-nosotros", 
-      text: "Sobre Nosotros",
+      text: "about",
       icon: Info,
       submenu: [
-        { path: "/nuestro-equipo", text: "Conoce a nuestro equipo", icon: Users },
-        { path: "/testimonios", text: "Testimonios", icon: MessageSquareQuote },
-        { path: "/faq", text: "FAQ", icon: HelpCircle },
-        { path: "/flota", text: "Nuestra Flota", icon: Car }
+        { path: "/nuestro-equipo", text: "our_team", icon: Users },
+        { path: "/testimonios", text: "testimonials", icon: MessageSquareQuote },
+        { path: "/faq", text: "faq", icon: HelpCircle },
+        { path: "/flota", text: "our_fleet", icon: Car }
       ]
     },
-    { path: "/experiencias", text: "Experiencias en Suiza" },
-    { path: "/contacto", text: "Contacto" }
+    { path: "/experiencias", text: "experiences" },
+    { path: "/contacto", text: "contact" }
   ];
 
   return (
@@ -109,13 +105,13 @@ const MobileNav = ({
       >
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between p-4 border-b border-gray-100">
-            <h5 className="text-xl font-semibold text-black">Menú</h5>
+            <h5 className="text-xl font-semibold text-black">{t("menu")}</h5>
             <button 
               onClick={onClose} 
               className="p-2 rounded-full hover:bg-gray-100 text-gray-700" 
-              aria-label="Cerrar menú"
+              aria-label={t("close_menu")}
             >
-              <span className="sr-only">Cerrar menú</span>
+              <span className="sr-only">{t("close_menu")}</span>
               <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -136,11 +132,11 @@ const MobileNav = ({
                         >
                           <div className="flex items-center">
                             {link.icon && <link.icon className="mr-3 h-5 w-5 text-gray-600" />}
-                            <span className="text-base font-medium text-black">{link.text}</span>
+                            <span className="text-base font-medium text-black">{t(link.text)}</span>
                             {link.highlight && (
                               <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
                                 <Flame className="h-3 w-3 mr-0.5" />
-                                Lo más deseado
+                                {t("most_wanted")}
                               </span>
                             )}
                           </div>
@@ -149,7 +145,7 @@ const MobileNav = ({
                           className="p-2 mr-2 rounded-full hover:bg-gray-100 transition-colors duration-150"
                           onClick={() => toggleSubmenu(link.path)}
                           aria-expanded={openSubmenu === link.path}
-                          aria-label={openSubmenu === link.path ? `Cerrar submenú de ${link.text}` : `Abrir submenú de ${link.text}`}
+                          aria-label={openSubmenu === link.path ? `${t("close_submenu")} ${t(link.text)}` : `${t("open_submenu")} ${t(link.text)}`}
                         >
                           <ChevronDown 
                             className={cn(
@@ -177,7 +173,7 @@ const MobileNav = ({
                                 onClick={onClose}
                               >
                                 {subItem.icon && <subItem.icon className="mr-2 h-4 w-4 text-gray-500" />}
-                                {subItem.text}
+                                {t(subItem.text)}
                               </Link>
                             ))}
                           </motion.div>
@@ -191,7 +187,7 @@ const MobileNav = ({
                       onClick={onClose}
                     >
                       {link.icon && <link.icon className="mr-3 h-5 w-5 text-white" />}
-                      {link.text}
+                      {t(link.text)}
                     </Link>
                   ) : (
                     <Link 
@@ -200,7 +196,7 @@ const MobileNav = ({
                       onClick={onClose}
                     >
                       {link.icon && <link.icon className="mr-3 h-5 w-5 text-gray-600" />}
-                      {link.text}
+                      {t(link.text)}
                     </Link>
                   )}
                 </div>
@@ -212,7 +208,7 @@ const MobileNav = ({
             <div className="mb-4">
               <div className="flex items-center mb-2">
                 <Globe className="h-5 w-5 text-gray-600 mr-3" />
-                <span className="text-base font-medium text-black">Idioma</span>
+                <span className="text-base font-medium text-black">{t("language")}</span>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {languages.map((lang) => (
@@ -220,11 +216,11 @@ const MobileNav = ({
                     key={lang.code}
                     className={cn(
                       "py-2 px-3 text-sm rounded-md transition-colors",
-                      currentLanguage.code === lang.code 
+                      language.code === lang.code 
                         ? "bg-red-600 text-white" 
                         : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                     )}
-                    onClick={() => onLanguageChange(lang)}
+                    onClick={() => setLanguage(lang)}
                   >
                     {lang.name}
                   </button>
@@ -240,7 +236,7 @@ const MobileNav = ({
               >
                 <div className="flex items-center">
                   <ShoppingCart className="h-5 w-5 text-gray-600 mr-3" />
-                  <span className="text-base font-medium text-black">Mi Carrito</span>
+                  <span className="text-base font-medium text-black">{t("cart")}</span>
                 </div>
                 {cartItemCount > 0 && (
                   <span className="bg-red-600 text-white rounded-full text-xs w-6 h-6 flex items-center justify-center font-medium">
@@ -261,7 +257,7 @@ const MobileNav = ({
                     }}
                   >
                     <User className="h-5 w-5 mr-3 text-gray-600" />
-                    <span className="text-base font-medium text-black">Mi Cuenta</span>
+                    <span className="text-base font-medium text-black">{t("account")}</span>
                   </a>
                   <button 
                     className="w-full flex items-center justify-center p-3 bg-red-50 rounded-lg hover:bg-red-100 transition-colors text-red-600 text-base font-medium"
@@ -270,7 +266,7 @@ const MobileNav = ({
                       onClose();
                     }}
                   >
-                    Cerrar Sesión
+                    {t("logout")}
                   </button>
                 </>
               ) : (
@@ -282,7 +278,7 @@ const MobileNav = ({
                   className="w-full bg-red-600 hover:bg-red-700 text-white p-3 h-auto text-base font-medium rounded-lg flex items-center justify-center"
                 >
                   <User className="h-5 w-5 mr-2" />
-                  Iniciar Sesión
+                  {t("login")}
                 </Button>
               )}
             </div>
