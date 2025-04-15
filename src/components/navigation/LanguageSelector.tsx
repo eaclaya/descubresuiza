@@ -1,5 +1,5 @@
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { Globe, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage, Language } from "@/context/LanguageContext";
@@ -49,7 +49,7 @@ const LanguageSelector = ({ isScrolled, isHomePage }: LanguageSelectorProps) => 
         )} />
       </button>
       
-      {isDropdownOpen && languages && (
+      {isDropdownOpen && (
         <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg py-1 z-50">
           {languages.map(lang => (
             <button 

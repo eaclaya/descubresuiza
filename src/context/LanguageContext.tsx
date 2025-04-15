@@ -62,7 +62,11 @@ export const getPathWithoutLanguage = (path: string): string => {
   return '/' + cleanPath;
 };
 
-export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+interface LanguageProviderProps {
+  children: ReactNode;
+}
+
+export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
   
@@ -122,7 +126,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
       : pathWithoutLang;
     
     // Navigate to new localized path
-    navigate(newPath + location.search + location.hash);
+    navigate(newPath);
     
     // Dispatch event for components that need to know about language changes
     window.dispatchEvent(new CustomEvent('languageChanged', { detail: newLanguage }));
