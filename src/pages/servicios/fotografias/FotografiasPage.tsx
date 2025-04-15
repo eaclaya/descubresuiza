@@ -220,7 +220,7 @@ const FotografiasPage: React.FC = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <div className="overflow-hidden rounded-xl shadow-md">
-                <img src="https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jungfrau, Alpes suizos" className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" />
+                <img alt="Jungfrau, Alpes suizos" className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" src="/lovable-uploads/2eb2692f-ad71-4f0f-99a0-01bc746517c8.jpg" />
                 <div className="p-4 bg-white">
                   <div className="flex items-center gap-2 mb-2">
                     <MapPin className="h-4 w-4 text-red-600" />
