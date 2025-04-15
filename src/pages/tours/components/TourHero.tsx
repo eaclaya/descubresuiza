@@ -1,58 +1,108 @@
 
+import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface TourHeroProps {
   title: string;
-  subtitle: string;
+  subtitle?: string;
   bgImageUrl: string;
 }
 
-export const TourHero = ({ title, subtitle, bgImageUrl }: TourHeroProps) => {
-  return (
-    <div className="relative bg-gradient-to-r from-red-800 to-red-600 overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        <img 
-          src={bgImageUrl} 
-          alt="Tours en Suiza"
-          className="w-full h-full object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/30"></div>
+export const TourHero = ({
+  title,
+  subtitle,
+  bgImageUrl
+}: TourHeroProps) => {
+  const scrollToTours = () => {
+    const toursSection = document.getElementById('tours-section');
+    if (toursSection) {
+      toursSection.scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  return <section className="relative h-[60vh] bg-gradient-to-r from-red-600 to-red-700 text-white overflow-hidden">
+      <div className="absolute inset-0 opacity-30">
+        <img src={bgImageUrl} alt={title} className="w-full h-full object-cover" />
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+      <div className="container mx-auto px-4 h-full flex items-center relative z-10">
+        <motion.div className="max-w-3xl" initial={{
+        opacity: 0,
+        y: 20
+      }} animate={{
+        opacity: 1,
+        y: 0
+      }} transition={{
+        duration: 0.5
+      }}>
+          <motion.h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6" initial={{
+          opacity: 0,
+          y: 20
+        }} animate={{
+          opacity: 1,
+          y: 0
+        }} transition={{
+          duration: 0.5,
+          delay: 0.1
+        }}>
+            {title}
+          </motion.h1>
+          {subtitle && <motion.p className="text-xl md:text-2xl opacity-90 mb-8" initial={{
+          opacity: 0,
+          y: 20
+        }} animate={{
+          opacity: 1,
+          y: 0
+        }} transition={{
+          duration: 0.5,
+          delay: 0.2
+        }}>
+              {subtitle}
+            </motion.p>}
+          <motion.div className="flex flex-wrap gap-4" initial={{
+          opacity: 0,
+          y: 20
+        }} animate={{
+          opacity: 1,
+          y: 0
+        }} transition={{
+          duration: 0.5,
+          delay: 0.3
+        }}>
+            <Button size="lg" className="bg-white text-black border-white mr-4 hover:bg-red-50">
+              Ver todos los tours
+            </Button>
+            <Button 
+              size="lg" 
+              variant="swissOutline" 
+              className="border-white bg-white text-black hover:bg-red-500 hover:text-white active:bg-red-500 active:text-white"
+              asChild
+            >
+              <Link to="/tours/personalizado">Solicitar tour personalizado</Link>
+            </Button>
+          </motion.div>
+        </motion.div>
       </div>
       
-      <div className="container mx-auto px-4 py-20 md:py-28 relative z-10">
-        <div className="max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="inline-block px-3 py-1 bg-white/20 text-white text-sm font-medium rounded-full mb-4">
-              EXPERIENCIAS EXCLUSIVAS
-            </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{title}</h1>
-            <p className="text-xl text-white/90 max-w-2xl">{subtitle}</p>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-8 flex flex-wrap gap-4"
-          >
-            <div className="flex items-center bg-white/20 backdrop-blur-sm px-4 py-2 rounded-lg">
-              <span className="text-white font-medium">8+ Tours</span>
-            </div>
-            <div className="flex items-center bg-white/20 backdrop-blur-sm px-4 py-2 rounded-lg">
-              <span className="text-white font-medium">Guías locales expertos</span>
-            </div>
-            <div className="flex items-center bg-white/20 backdrop-blur-sm px-4 py-2 rounded-lg">
-              <span className="text-white font-medium">4.8/5 Calificación</span>
-            </div>
-          </motion.div>
-        </div>
+      <div className="absolute bottom-8 left-0 right-0 flex justify-center">
+        <motion.div initial={{
+        opacity: 0,
+        y: -10
+      }} animate={{
+        opacity: 1,
+        y: 0
+      }} transition={{
+        duration: 0.5,
+        delay: 0.6
+      }}>
+          <Button onClick={scrollToTours} variant="ghost" size="lg" className="rounded-full bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm p-2">
+            <ChevronDown className="h-8 w-8" />
+          </Button>
+        </motion.div>
       </div>
-      
-      <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-gray-50 to-transparent"></div>
-    </div>
-  );
+    </section>;
 };

@@ -17,7 +17,7 @@ interface ToursListProps {
 }
 
 // Lista de tours a mostrar (por ID)
-const ALLOWED_TOURS = ["zurich", "alpes", "appenzell", "pack", "personalizado", "interlaken", "lucerna", "berna"];
+const ALLOWED_TOURS = ["zurich", "alpes", "appenzell", "pack", "personalizado"];
 
 export const ToursList = ({
   loading,
@@ -60,16 +60,15 @@ export const ToursList = ({
     );
   }
   
-  // Reorganizamos la estructura para mostrar los tours en un diseño más atractivo
   return (
     <>
       <motion.div 
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         variants={container}
         initial="hidden"
         animate="show"
       >
-        {filteredTours.slice(0, 3).map((tour) => (
+        {filteredTours.map((tour) => (
           <TourCard 
             key={tour.id} 
             tour={tour} 
@@ -78,41 +77,11 @@ export const ToursList = ({
           />
         ))}
       </motion.div>
-
-      {filteredTours.length > 3 && (
-        <div className="relative mb-16">
-          <div className="absolute left-0 right-0 top-1/2 transform -translate-y-1/2 border-t border-gray-200 z-0"></div>
-          <div className="relative z-10 flex justify-center">
-            <div className="bg-gray-50 px-6 py-2 text-lg font-semibold text-red-600">
-              Tours Destacados
-            </div>
-          </div>
-        </div>
-      )}
-
-      {filteredTours.length > 3 && (
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-          variants={container}
-          initial="hidden"
-          animate="show"
-        >
-          {filteredTours.slice(3).map((tour) => (
-            <TourCard 
-              key={tour.id} 
-              tour={tour} 
-              pricing={tourPrices[tour.id]}
-              variants={item}
-              compact={true}
-            />
-          ))}
-        </motion.div>
-      )}
       
       {showTotal && filteredTours.length > 0 && (
         <div className="flex justify-center mt-10">
           <p className="text-gray-600">
-            Mostrando {filteredTours.length} de {totalTours} tours disponibles
+            Mostrando {filteredTours.length} de {filteredTours.length} tours disponibles
           </p>
         </div>
       )}
