@@ -101,12 +101,20 @@ const it = {
     tours: "Tour",
     blog: "Blog",
     admin: "Amministrazione",
-    customTour: "Tour personalizzato"
+    customTour: "Tour personalizzato",
+    about: "Chi siamo",
+    experiences: "Esperienze",
+    services: "Servizi",
+    contact: "Contatto"
   },
   misc: {
     language: "Lingua",
     notifications: "Notifiche",
-    viewAll: "Vedi tutto"
+    viewAll: "Vedi tutto",
+    scrollDown: "Scorri in basso",
+    cart: "Carrello",
+    search: "Cerca", 
+    book: "Prenota"
   },
   buttons: {
     goBack: "Torna indietro",
@@ -115,6 +123,14 @@ const it = {
   errors: {
     error: "Errore",
     pageNotFound: "Pagina non trovata"
+  },
+  user: {
+    myAccount: "Il mio account",
+    myProfile: "Il mio profilo",
+    myReservations: "Le mie prenotazioni", 
+    dashboard: "Dashboard",
+    signOut: "Esci",
+    signIn: "Accedi"
   },
   seo: {
     home: {

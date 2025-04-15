@@ -121,6 +121,8 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
 
   // Translation function
   const t = (key: string): string => {
+    if (!key) return '';
+    
     const keys = key.split('.');
     
     // Get translations for current language or default to Spanish
@@ -164,7 +166,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
       ? `/${newLanguage.urlPrefix}${pathWithoutLang}` 
       : pathWithoutLang;
     
-    // MODIFICATION: Force a page reload to ensure all translations are applied
+    // Force a page reload to ensure all translations are applied
     window.location.href = window.location.origin + newPath;
     
     // Still dispatch the event for components that might be listening

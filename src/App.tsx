@@ -15,7 +15,6 @@ import TourZurichDetail from "./pages/tours/zurich/ZurichTourPage";
 import TourAlpesDetail from "./pages/tours/alpes";
 import TourAppenzellDetail from "./pages/tours/appenzell";
 import TourPackDetail from "./pages/tours/pack";
-import TourPersonalizado from "./pages/tours/personalizado";
 import PersonalizadoPage from "./pages/tours/personalizado";
 import Testimonios from "./pages/Testimonios";
 import Contacto from "./pages/contacto";
@@ -162,7 +161,7 @@ const AppRoutes = () => {
       </Routes>
     </>
   );
-}
+};
 
 const App = () => (
   <HelmetProvider>

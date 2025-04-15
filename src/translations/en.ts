@@ -101,13 +101,20 @@ const en = {
     tours: "Tours",
     blog: "Blog",
     admin: "Admin",
-    customTour: "Custom tour"
+    customTour: "Custom tour",
+    about: "About us",
+    experiences: "Experiences",
+    services: "Services",
+    contact: "Contact"
   },
   misc: {
     language: "Language",
     notifications: "Notifications",
     viewAll: "View all",
-    scrollDown: "Scroll down"
+    scrollDown: "Scroll down",
+    cart: "Cart",
+    search: "Search",
+    book: "Book"
   },
   buttons: {
     goBack: "Go back",
@@ -116,6 +123,14 @@ const en = {
   errors: {
     error: "Error",
     pageNotFound: "Page not found"
+  },
+  user: {
+    myAccount: "My Account",
+    myProfile: "My Profile",
+    myReservations: "My Reservations",
+    dashboard: "Dashboard",
+    signOut: "Sign Out",
+    signIn: "Sign In"
   },
   seo: {
     home: {

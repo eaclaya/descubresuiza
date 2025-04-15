@@ -61,7 +61,7 @@ const HeroSection = () => {
           transition={{ delay: 1, duration: 0.5 }}
           onClick={scrollToFeatures}
           className="bg-white/10 hover:bg-white/20 p-3 rounded-full backdrop-blur-sm text-white transition-colors"
-          aria-label={t('misc.scrollDown') || "Bajar"}
+          aria-label={t('misc.scrollDown')}
         >
           <ChevronDown />
         </motion.button>
