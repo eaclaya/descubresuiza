@@ -23,7 +23,7 @@ const destinations = [
   {
     id: 3,
     name: "Interlaken",
-    image: "https://images.unsplash.com/photo-1520681279154-51b3fb4ea0f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image: "/lovable-uploads/221b27b7-d736-4f11-9425-109fce9391ff.png",
     description: "Ciudad turística ubicada entre los lagos Thun y Brienz, puerta de entrada a las montañas.",
     link: "/experiencias/lagos"
   },
