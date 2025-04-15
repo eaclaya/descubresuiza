@@ -54,11 +54,11 @@ module.exports = {
         },
         // Colores de Suiza
         'swiss-red': {
-          DEFAULT: "hsl(var(--swiss-red))",
-          400: "hsl(var(--swiss-red-400))",
-          500: "hsl(var(--swiss-red-500))",
-          600: "hsl(var(--swiss-red-600))",
-          700: "hsl(var(--swiss-red-700))",
+          DEFAULT: "#e53e3e",
+          400: "#f56565",
+          500: "#e53e3e",
+          600: "#c53030",
+          700: "#9b2c2c",
         },
       },
       borderRadius: {

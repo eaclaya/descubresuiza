@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { ChevronDown, Flame, HelpCircle, MessageSquareQuote, Users, Car, Info, Camera, Wand2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
 
 type SubmenuItem = {
   path: string;
@@ -137,7 +136,6 @@ export function DesktopNav({
                   className={cn(
                     "ml-1 h-4 w-4 transition-transform duration-200",
                     activeSubmenu === item.path && "rotate-180",
-                    textColorClass
                   )} 
                   aria-hidden="true"
                 />

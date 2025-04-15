@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -96,16 +95,24 @@
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
     height: 100%;
-    padding-top: 0; /* Removido el padding-top por defecto */
+    margin: 0;
+    padding: 0;
+  }
+
+  #root {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
   }
   
   main {
-    padding-top: var(--header-height);
+    padding-top: 0;
+    flex: 1;
   }
   
   @media (max-width: 767px) {
     main {
-      padding-top: var(--header-height-mobile);
+      padding-top: 0;
     }
   }
   
