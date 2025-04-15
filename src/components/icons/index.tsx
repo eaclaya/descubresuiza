@@ -5,7 +5,7 @@ import {
   Train, 
   Mountain, 
   Coffee, 
-  Cheese, 
+  Pizza, 
   Watch, 
   Flag, 
   Landmark
@@ -34,9 +34,9 @@ export const SwissChocolate: React.FC<IconProps> = (props) => {
   return <Coffee {...props} />;
 };
 
-// Swiss Cheese Icon
+// Swiss Cheese Icon (using Pizza icon instead as Cheese is not available)
 export const SwissCheese: React.FC<IconProps> = (props) => {
-  return <Cheese {...props} />;
+  return <Pizza {...props} />;
 };
 
 // Swiss Watch Icon
@@ -55,7 +55,7 @@ export {
   Train, 
   Mountain, 
   Coffee, 
-  Cheese, 
+  Pizza, 
   Watch, 
   Flag,
   Landmark
