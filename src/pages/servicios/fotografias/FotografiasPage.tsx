@@ -242,7 +242,7 @@ const FotografiasPage: React.FC = () => {
               </div>
               
               <div className="overflow-hidden rounded-xl shadow-md">
-                <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Casco antiguo de Zürich" className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" />
+                <img alt="Casco antiguo de Zürich" className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" src="/lovable-uploads/6e0cb794-00bb-4c82-8cc0-ee88bcd62849.jpg" />
                 <div className="p-4 bg-white">
                   <div className="flex items-center gap-2 mb-2">
                     <MapPin className="h-4 w-4 text-red-600" />
