@@ -55,7 +55,7 @@ const UserMenu = ({
         aria-haspopup="true"
       >
         <User className="h-4 w-4 mr-1" />
-        <span className="hidden sm:inline font-medium">{user.name ? user.name : t('my_account')}</span>
+        <span className="hidden sm:inline font-medium">{user.name ? user.name : t('account')}</span>
         <ChevronDown className="h-4 w-4 ml-0.5" />
       </button>
       <div className="absolute right-0 mt-1 w-48 bg-white rounded-md shadow-lg py-1 z-50 transform opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-150 origin-top-right">

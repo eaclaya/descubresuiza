@@ -27,7 +27,7 @@ const MobileNav = ({
   user,
   cartItemCount,
 }: MobileNavProps) => {
-  const { t, currentLanguage } = useLanguage();
+  const { t } = useLanguage();
 
   const navItems = [
     { href: "/", label: t('home'), icon: <Home className="h-5 w-5" /> },
@@ -83,6 +83,17 @@ const MobileNav = ({
 
           <div className="mb-6">
             <h3 className="text-sm font-medium text-gray-500 mb-2">
+              {t('language')}
+            </h3>
+            <div className="px-3">
+              <LanguageSelector isScrolled={true} isHomePage={false} />
+            </div>
+          </div>
+
+          <Separator className="my-4" />
+
+          <div className="mb-6">
+            <h3 className="text-sm font-medium text-gray-500 mb-2">
               {t('home')}
             </h3>
             <nav className="space-y-1">
@@ -102,20 +113,9 @@ const MobileNav = ({
 
           <Separator className="my-4" />
 
-          <div className="mb-6">
-            <h3 className="text-sm font-medium text-gray-500 mb-3">
-              {t('language') || "Idioma"}
-            </h3>
-            <div className="px-3">
-              <LanguageSelector isScrolled={true} isHomePage={false} />
-            </div>
-          </div>
-
-          <Separator className="my-4" />
-
           <div>
             <h3 className="text-sm font-medium text-gray-500 mb-3">
-              {t('account') || "Cuenta"}
+              {t('account')}
             </h3>
             <div className="space-y-1">
               {user ? (
@@ -150,7 +150,7 @@ const MobileNav = ({
                     onClick={onClose}
                   >
                     <ShoppingCart className="h-5 w-5" />
-                    <span className="ml-3">{t('cart') || "Carrito"}</span>
+                    <span className="ml-3">{t('cart')}</span>
                     {cartItemCount > 0 && (
                       <Badge className="ml-auto bg-red-600">
                         {cartItemCount}
