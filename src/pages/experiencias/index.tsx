@@ -197,7 +197,7 @@ const ExperienciasEnSuiza = () => {
             delay: 0.3
           }} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
               <div className="relative h-60 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Museo suizo" className="w-full h-full object-cover transition-transform hover:scale-105 duration-700" />
+                <img alt="Museo suizo" className="w-full h-full object-cover transition-transform hover:scale-105 duration-700" src="/lovable-uploads/30fe4fe5-3b6c-45ba-a6ae-132d4d5ff06e.jpg" />
               </div>
               <div className="p-6">
                 <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mb-4">
