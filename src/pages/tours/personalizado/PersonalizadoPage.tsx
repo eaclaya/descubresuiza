@@ -787,7 +787,7 @@ const PersonalizadoPage = () => {
                         Solicitar propuesta
                       </Link>
                     </Button>
-                    <Button size="lg" variant="outline" className="w-full sm:w-auto border-white text-white hover:bg-blue-800/50 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-800">
+                    <Button size="lg" variant="outline" className="w-full sm:w-auto border-white focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-800 bg-slate-50 text-gray-700">
                       <Link to="/contacto" className="flex items-center">
                         <Clock8 className="mr-2 h-5 w-5" aria-hidden="true" />
                         Programar llamada
