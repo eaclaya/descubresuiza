@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { ChevronDown, Flame, HelpCircle, MessageSquareQuote, Users, Car, Info, Camera, Wand2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/context/LanguageContext";
 
 type SubmenuItem = {
   path: string;
@@ -77,6 +78,7 @@ export function DesktopNav({
   navTextColor?: string;
 }) {
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
+  const { getLocalizedPath } = useLanguage();
 
   const handleMouseEnter = (path: string) => {
     setActiveSubmenu(path);
@@ -102,7 +104,7 @@ export function DesktopNav({
         >
           {item.special ? (
             <Link
-              to={item.path}
+              to={getLocalizedPath(item.path)}
               className={cn(
                 "flex items-center text-sm font-medium transition-colors whitespace-nowrap px-3 py-1.5 rounded-full",
                 "bg-gradient-to-r from-swiss-red-400 to-swiss-red-600 text-white hover:from-swiss-red-500 hover:to-swiss-red-700 shadow-md hover:shadow-lg transform hover:scale-105 transition-all"
@@ -115,7 +117,7 @@ export function DesktopNav({
             </Link>
           ) : (
             <Link
-              to={item.path}
+              to={getLocalizedPath(item.path)}
               className={cn(
                 "flex items-center text-sm font-medium transition-colors hover:text-red-600 whitespace-nowrap",
                 textColorClass
@@ -167,7 +169,7 @@ export function DesktopNav({
                       {item.submenu.map((subItem) => (
                         <Link
                           key={subItem.path}
-                          to={subItem.path}
+                          to={getLocalizedPath(subItem.path)}
                           className="flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 transition-colors"
                           role="menuitem"
                         >

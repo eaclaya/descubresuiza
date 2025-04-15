@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { User, ShoppingCart, ChevronDown, Globe, Flame, HelpCircle, MessageSquareQuote, Info, Users, Car, Camera, Wand2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useLanguage, Language } from "@/context/LanguageContext";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -13,9 +14,6 @@ interface MobileNavProps {
   onDashboardClick: () => void;
   onSignOutClick: () => void;
   user: any | null;
-  currentLanguage: { code: string; name: string };
-  languages: { code: string; name: string }[];
-  onLanguageChange: (lang: { code: string; name: string }) => void;
   cartItemCount?: number;
 }
 
@@ -35,15 +33,17 @@ const MobileNav = ({
   onDashboardClick,
   onSignOutClick,
   user,
-  currentLanguage,
-  languages,
-  onLanguageChange,
   cartItemCount = 0
 }: MobileNavProps) => {
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
+  const { currentLanguage, changeLanguage, languages, getLocalizedPath } = useLanguage();
   
   const toggleSubmenu = (path: string) => {
     setOpenSubmenu(openSubmenu === path ? null : path);
+  };
+
+  const handleLanguageChange = (lang: Language) => {
+    changeLanguage(lang);
   };
 
   const navLinks: NavLinkItem[] = [
@@ -130,7 +130,7 @@ const MobileNav = ({
                     <>
                       <div className="flex items-center">
                         <Link 
-                          to={link.path} 
+                          to={getLocalizedPath(link.path)} 
                           className="flex-grow py-3 px-4 text-left text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150"
                           onClick={onClose}
                         >
@@ -172,7 +172,7 @@ const MobileNav = ({
                             {link.submenu.map(subItem => (
                               <Link 
                                 key={subItem.path}
-                                to={subItem.path} 
+                                to={getLocalizedPath(subItem.path)} 
                                 className="flex items-center py-2 px-4 text-sm text-gray-600 hover:bg-gray-50 hover:text-red-600 rounded-md"
                                 onClick={onClose}
                               >
@@ -186,7 +186,7 @@ const MobileNav = ({
                     </>
                   ) : link.special ? (
                     <Link 
-                      to={link.path} 
+                      to={getLocalizedPath(link.path)} 
                       className="flex items-center py-3 px-4 my-2 text-base font-bold text-white bg-gradient-to-r from-swiss-red-400 to-swiss-red-600 hover:from-swiss-red-500 hover:to-swiss-red-700 shadow-md rounded-lg transition-all duration-150"
                       onClick={onClose}
                     >
@@ -195,7 +195,7 @@ const MobileNav = ({
                     </Link>
                   ) : (
                     <Link 
-                      to={link.path} 
+                      to={getLocalizedPath(link.path)} 
                       className="flex items-center py-3 px-4 text-base font-medium text-black hover:bg-gray-50 hover:text-red-600 rounded-lg transition-colors duration-150"
                       onClick={onClose}
                     >
@@ -224,7 +224,7 @@ const MobileNav = ({
                         ? "bg-red-600 text-white" 
                         : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                     )}
-                    onClick={() => onLanguageChange(lang)}
+                    onClick={() => handleLanguageChange(lang)}
                   >
                     {lang.name}
                   </button>
@@ -234,7 +234,7 @@ const MobileNav = ({
             
             <div className="space-y-3">
               <Link 
-                to="/carrito" 
+                to={getLocalizedPath("/carrito")}
                 className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
                 onClick={onClose}
               >

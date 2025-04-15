@@ -3,8 +3,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/components/AuthContext";
+import { LanguageProvider, getLanguageFromPath, getPathWithoutLanguage } from "@/context/LanguageContext";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import Index_Updated from "./pages/Index_Updated";
 import NotFound from "./pages/NotFound";
@@ -44,6 +45,7 @@ import ConsultoriaPage from "./pages/servicios/consultoria/ConsultoriaPage";
 import GuiasPage from "./pages/servicios/guias/GuiasPage";
 import Header from "./components/Header";
 import SwissProgressBar from "./components/SwissProgressBar";
+import { useLocation } from "react-router-dom";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -72,7 +74,15 @@ const queryClient = new QueryClient({
   },
 });
 
-const AppRoutes = () => {
+// Componente para manejar rutas con prefijo de idioma
+const LocalizedRoutes = () => {
+  const location = useLocation();
+  
+  // Obtener el idioma de la ruta actual
+  const langFromPath = getLanguageFromPath(location.pathname);
+  // Obtener la ruta sin el prefijo de idioma
+  const pathWithoutLang = getPathWithoutLanguage(location.pathname);
+  
   return (
     <>
       <SwissProgressBar />
@@ -156,6 +166,12 @@ const AppRoutes = () => {
         <Route path="/servicios/consultoria" element={<ConsultoriaPage />} />
         <Route path="/servicios/guias" element={<GuiasPage />} />
         
+        {/* Rutas para idiomas específicos */}
+        <Route path="/en/*" element={<LocalizedRoutes />} />
+        <Route path="/it/*" element={<LocalizedRoutes />} />
+        <Route path="/fr/*" element={<LocalizedRoutes />} />
+        <Route path="/ch/*" element={<LocalizedRoutes />} />
+        
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
@@ -166,17 +182,17 @@ const AppRoutes = () => {
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <AuthProvider>
+      <AuthProvider>
+        <LanguageProvider>
           <TooltipProvider>
             <ScrollToTop />
             <Toaster />
             <Sonner />
-            <AppRoutes />
+            <LocalizedRoutes />
             <CookieConsent />
           </TooltipProvider>
-        </AuthProvider>
-      </BrowserRouter>
+        </LanguageProvider>
+      </AuthProvider>
     </QueryClientProvider>
   </HelmetProvider>
 );

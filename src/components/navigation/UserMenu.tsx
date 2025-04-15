@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useState, useRef, useEffect } from "react";
 import { useToast } from "@/components/ui/use-toast";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface UserMenuProps {
   user: any | null;
@@ -27,6 +28,7 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
   const { toast } = useToast();
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { getLocalizedPath } = useLanguage();
   
   // Limpiar timeout al desmontar el componente
   useEffect(() => {
@@ -59,16 +61,16 @@ const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartI
   };
 
   const handleCartClick = () => {
-    navigate('/carrito');
+    navigate(getLocalizedPath('/carrito'));
   };
 
   const handleDashboardClick = () => {
-    navigate('/dashboard');
+    navigate(getLocalizedPath('/dashboard'));
     setDropdownOpen(false);
   };
 
   const handleReservationsClick = () => {
-    navigate('/mis-reservas');
+    navigate(getLocalizedPath('/mis-reservas'));
     setDropdownOpen(false);
   };
 
