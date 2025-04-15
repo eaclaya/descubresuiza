@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -13,24 +12,11 @@ import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
 import { useIsMobile } from "@/hooks/use-mobile";
-
-const languages = [
-  { code: 'es', name: 'Español' }, 
-  { code: 'en', name: 'English' }, 
-  { code: 'de', name: 'Deutsch' }, 
-  { code: 'fr', name: 'Français' }, 
-  { code: 'it', name: 'Italiano' }
-];
-
-type Language = {
-  code: string;
-  name: string;
-};
+import { useLanguage } from "@/i18n/LangContext";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [currentLanguage, setCurrentLanguage] = useState<Language>(languages[0]);
   const [scrolled, setScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -40,8 +26,8 @@ const Header = () => {
   const [cartItemCount, setCartItemCount] = useState(0);
   const isMobile = useIsMobile();
   const isHomePage = location.pathname === "/";
+  const { t } = useLanguage();
 
-  // Evitar scroll cuando el menú está abierto y aplicar a body
   useEffect(() => {
     if (isMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -189,9 +175,6 @@ const Header = () => {
               </button>
 
               <LanguageSelector 
-                currentLanguage={currentLanguage} 
-                languages={languages} 
-                onLanguageChange={changeLanguage} 
                 isScrolled={scrolled} 
                 isHomePage={isHomePage} 
               />
@@ -210,7 +193,7 @@ const Header = () => {
                 onClick={() => navigate('/tours')} 
                 size="sm"
               >
-                Reservar
+                {t('book_now')}
               </Button>
             </div>
             
@@ -261,10 +244,7 @@ const Header = () => {
             onLoginClick={handleLoginClick} 
             onDashboardClick={handleDashboardClick} 
             onSignOutClick={handleSignOut} 
-            user={user} 
-            currentLanguage={currentLanguage} 
-            languages={languages} 
-            onLanguageChange={changeLanguage} 
+            user={user}
             cartItemCount={cartItemCount} 
           />
         )}

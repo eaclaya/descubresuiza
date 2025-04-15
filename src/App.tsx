@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/components/AuthContext";
 import { Helmet, HelmetProvider } from "react-helmet-async";
+import { LangProvider } from "@/i18n/LangContext";
 import Index_Updated from "./pages/Index_Updated";
 import NotFound from "./pages/NotFound";
 import Tours from "./pages/tours";
@@ -167,15 +168,17 @@ const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <AuthProvider>
-          <TooltipProvider>
-            <ScrollToTop />
-            <Toaster />
-            <Sonner />
-            <AppRoutes />
-            <CookieConsent />
-          </TooltipProvider>
-        </AuthProvider>
+        <LangProvider>
+          <AuthProvider>
+            <TooltipProvider>
+              <ScrollToTop />
+              <Toaster />
+              <Sonner />
+              <AppRoutes />
+              <CookieConsent />
+            </TooltipProvider>
+          </AuthProvider>
+        </LangProvider>
       </BrowserRouter>
     </QueryClientProvider>
   </HelmetProvider>
