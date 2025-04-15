@@ -2,7 +2,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Trophy, Calendar, MapPin, Users } from "lucide-react";
 import { motion } from "framer-motion";
-import { useLanguage } from "@/i18n/LangContext";
 
 interface Stat {
   label: string;
@@ -24,29 +23,27 @@ export function UserStatistics({
   totalPeople = 0, 
   upcomingTrips = 0
 }: UserStatisticsProps) {
-  const { t } = useLanguage();
-  
   const stats: Stat[] = [
     {
-      label: t('completed_tours'),
+      label: "Tours completados",
       value: totalTrips,
       icon: <Trophy className="h-5 w-5" />,
       color: "bg-amber-100 text-amber-700"
     },
     {
-      label: t('visited_destinations'),
+      label: "Destinos visitados",
       value: totalDestinations,
       icon: <MapPin className="h-5 w-5" />,
       color: "bg-emerald-100 text-emerald-700"
     },
     {
-      label: t('people_in_tours'),
+      label: "Personas en tus tours",
       value: totalPeople,
       icon: <Users className="h-5 w-5" />,
       color: "bg-blue-100 text-blue-700"
     },
     {
-      label: t('upcoming_tours'),
+      label: "Próximos tours",
       value: upcomingTrips,
       icon: <Calendar className="h-5 w-5" />,
       color: "bg-purple-100 text-purple-700"
@@ -56,7 +53,7 @@ export function UserStatistics({
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-lg">{t('my_statistics')}</CardTitle>
+        <CardTitle className="text-lg">Mis Estadísticas</CardTitle>
       </CardHeader>
       <CardContent className="pt-2">
         <div className="grid grid-cols-2 gap-3">

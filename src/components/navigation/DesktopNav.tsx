@@ -1,104 +1,185 @@
 
-import { cn } from "@/lib/utils";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { useLanguage } from "@/i18n/LangContext";
+import { cn } from "@/lib/utils";
+import { ChevronDown, Flame, HelpCircle, MessageSquareQuote, Users, Car, Info, Camera, Wand2 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
 
-interface DesktopNavProps {
-  isScrolled: boolean;
-  isHomePage: boolean;
-  navTextColor: string;
-}
+type SubmenuItem = {
+  path: string;
+  text: string;
+  icon?: React.ComponentType<{ className?: string }>;
+};
+
+type NavItem = {
+  path: string;
+  text: string;
+  highlight?: boolean;
+  submenu?: SubmenuItem[];
+  icon?: React.ComponentType<{ className?: string }>;
+  special?: boolean;
+};
+
+const navItems: NavItem[] = [
+  { path: "/", text: "Inicio" },
+  { 
+    path: "/tours", 
+    text: "Tours",
+    highlight: true,
+    submenu: [
+      { path: "/tours/zurich", text: "Zúrich" },
+      { path: "/tours/alpes", text: "Alpes Suizos" },
+      { path: "/tours/appenzell", text: "Appenzell" },
+      { path: "/tours/pack", text: "Pack Promocional" }
+    ]
+  },
+  { 
+    path: "/tours/personalizado", 
+    text: "Tour Personalizado", 
+    icon: Wand2,
+    special: true 
+  },
+  { 
+    path: "/servicios", 
+    text: "Servicios",
+    submenu: [
+      { path: "/servicios/traslados", text: "Traslados" },
+      { path: "/servicios/guias", text: "Guías Turísticos" },
+      { path: "/servicios/fotografias", text: "Sesiones Fotográficas", icon: Camera },
+      { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
+    ] 
+  },
+  { 
+    path: "/sobre-nosotros", 
+    text: "Sobre Nosotros",
+    icon: Info,
+    submenu: [
+      { path: "/nuestro-equipo", text: "Conoce a nuestro equipo", icon: Users },
+      { path: "/testimonios", text: "Testimonios", icon: MessageSquareQuote },
+      { path: "/faq", text: "FAQ", icon: HelpCircle },
+      { path: "/flota", text: "Nuestra Flota", icon: Car }
+    ]
+  },
+  { path: "/experiencias", text: "Experiencias en Suiza" },
+  { path: "/contacto", text: "Contacto" }
+];
 
 export function DesktopNav({
+  className,
   isScrolled,
   isHomePage,
-  navTextColor,
-}: DesktopNavProps) {
-  const { t } = useLanguage();
+  navTextColor = "text-black",
+  ...props
+}: React.HTMLAttributes<HTMLElement> & {
+  isScrolled?: boolean;
+  isHomePage?: boolean;
+  navTextColor?: string;
+}) {
+  const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
 
-  const navItems = [
-    { href: "/", label: t('home') },
-    { href: "/tours", label: t('tours') },
-    { href: "/experiencias", label: t('experiences') },
-    {
-      href: "/sobre-nosotros",
-      label: t('about_us'),
-      submenu: [
-        { href: "/nuestro-equipo", label: t('team') },
-        { href: "/testimonios", label: t('testimonials') },
-        { href: "/faq", label: t('faq') },
-      ],
-    },
-    {
-      href: "/servicios",
-      label: t('services'),
-      submenu: [
-        { href: "/flota", label: t('fleet') },
-        { href: "/servicios/traslados", label: "Traslados" },
-        { href: "/servicios/fotografias", label: "Fotografías" },
-        { href: "/servicios/consultoria", label: "Consultoría" },
-        { href: "/servicios/guias", label: "Guías" },
-      ],
-    },
-    { href: "/contacto", label: t('contact') },
-  ];
+  const handleMouseEnter = (path: string) => {
+    setActiveSubmenu(path);
+  };
+
+  const handleMouseLeave = () => {
+    setActiveSubmenu(null);
+  };
+
+  const textColorClass = isHomePage && !isScrolled ? "text-black" : navTextColor;
 
   return (
-    <nav className="flex items-center space-x-0.5 md:space-x-2">
-      {navItems.map((item, index) => (
-        <div key={item.href} className="relative group">
-          <Link to={item.href}>
-            <motion.div
-              initial={{ opacity: 0, y: -5 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.05 }}
+    <nav
+      className={cn("flex items-center space-x-2 xl:space-x-4 2xl:space-x-8 flex-wrap justify-center", className)}
+      {...props}
+    >
+      {navItems.map((item) => (
+        <div 
+          key={item.path}
+          className="relative py-1"
+          onMouseEnter={() => handleMouseEnter(item.path)}
+          onMouseLeave={handleMouseLeave}
+        >
+          {item.special ? (
+            <Link
+              to={item.path}
+              className={cn(
+                "flex items-center text-sm font-medium transition-colors whitespace-nowrap px-3 py-1.5 rounded-full",
+                "bg-gradient-to-r from-swiss-red-400 to-swiss-red-600 text-white hover:from-swiss-red-500 hover:to-swiss-red-700 shadow-md hover:shadow-lg transform hover:scale-105 transition-all"
+              )}
+              aria-expanded={activeSubmenu === item.path}
+              aria-haspopup={item.submenu ? "true" : "false"}
             >
-              <div
-                className={cn(
-                  "px-2 py-2 text-sm font-medium transition-colors rounded-md",
-                  navTextColor,
-                  "hover:text-red-600",
-                  isScrolled ? "hover:bg-gray-100/80" : "hover:bg-gray-100/30"
-                )}
-                aria-expanded={item.submenu ? "false" : undefined}
-                aria-haspopup={item.submenu ? "true" : undefined}
-              >
-                {item.label}
-                {item.submenu && (
-                  <span className="ml-1">
-                    <svg
-                      className="inline-block w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </span>
-                )}
-              </div>
-            </motion.div>
-          </Link>
-          {/* Submenu */}
+              {item.icon && <item.icon className="mr-1 h-4 w-4" aria-hidden="true" />}
+              <span className="font-bold">{item.text}</span>
+            </Link>
+          ) : (
+            <Link
+              to={item.path}
+              className={cn(
+                "flex items-center text-sm font-medium transition-colors hover:text-red-600 whitespace-nowrap",
+                textColorClass
+              )}
+              aria-expanded={activeSubmenu === item.path}
+              aria-haspopup={item.submenu ? "true" : "false"}
+            >
+              {item.icon && <item.icon className="mr-1 h-4 w-4" aria-hidden="true" />}
+              {item.text}
+              {item.highlight && (
+                <span className="ml-1 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
+                  <Flame className="h-3 w-3 mr-0.5" aria-hidden="true" />
+                  <span>Popular</span>
+                </span>
+              )}
+              {item.submenu && (
+                <ChevronDown 
+                  className={cn(
+                    "ml-1 h-4 w-4 transition-transform duration-200",
+                    activeSubmenu === item.path && "rotate-180",
+                    textColorClass
+                  )} 
+                  aria-hidden="true"
+                />
+              )}
+            </Link>
+          )}
+          
           {item.submenu && (
-            <div className="absolute left-0 mt-1 w-48 bg-white rounded-md shadow-lg py-1 z-50 transform opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-150 origin-top-left">
-              {item.submenu.map((subItem) => (
-                <Link
-                  key={subItem.href}
-                  to={subItem.href}
-                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+            <AnimatePresence>
+              {activeSubmenu === item.path && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute left-0 mt-2 w-64 bg-white rounded-md shadow-lg z-50 py-1"
+                  role="menu"
+                  aria-orientation="vertical"
+                  aria-labelledby={`${item.text}-menu-button`}
                 >
-                  {subItem.label}
-                </Link>
-              ))}
-            </div>
+                  <div className="absolute top-0 left-4 transform -translate-y-2 rotate-45 bg-white w-3 h-3 z-0"></div>
+                  
+                  <div className="relative z-10 rounded-md overflow-hidden">
+                    <div className="bg-gradient-to-r from-red-500 to-red-600 py-2 px-4">
+                      <h3 className="text-white text-sm font-medium">{item.text}</h3>
+                    </div>
+                    <div className="bg-white py-1 max-h-[70vh] overflow-y-auto">
+                      {item.submenu.map((subItem) => (
+                        <Link
+                          key={subItem.path}
+                          to={subItem.path}
+                          className="flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 hover:text-red-600 transition-colors"
+                          role="menuitem"
+                        >
+                          {subItem.icon && <subItem.icon className="mr-2 h-4 w-4 text-gray-500" aria-hidden="true" />}
+                          {subItem.text}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           )}
         </div>
       ))}
