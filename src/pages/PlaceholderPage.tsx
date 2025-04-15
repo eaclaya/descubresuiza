@@ -1,132 +1,84 @@
 
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
-import { AlertCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useNavigate, useLocation } from "react-router-dom";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { 
+  Shield, Bell, User, Award, 
+  FileCog, Mail, MessageSquare, 
+  Clock, Briefcase, Building, Map
+} from "lucide-react";
 
-export default function PlaceholderPage() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const segments = location.pathname.split('/').filter(segment => segment);
-  
-  // Obtener el título de la página basado en la URL
-  const getPageTitle = () => {
-    if (segments.length < 2) return "Página en desarrollo";
-    
-    // Capitalizamos el segmento para usarlo como título
-    const lastSegment = segments[segments.length - 1];
-    return lastSegment.charAt(0).toUpperCase() + lastSegment.slice(1);
-  };
+// Definimos el tipo de icono que aceptaremos
+type IconType = 
+  | "shield" 
+  | "bell" 
+  | "user" 
+  | "award" 
+  | "file" 
+  | "mail" 
+  | "message" 
+  | "clock" 
+  | "briefcase" 
+  | "building" 
+  | "map";
 
-  // Determinar a dónde redirigir basado en la estructura de la URL
-  const getRedirectPath = () => {
-    if (segments.length < 1) return "/";
-    return `/${segments[0]}`;
-  };
+// Definimos las props del componente
+interface PlaceholderPageProps {
+  title: string;
+  description: string;
+  icon: IconType;
+}
 
-  const getRedirectText = () => {
-    if (segments.length < 1) return "Inicio";
-    
-    const section = segments[0];
-    switch (section) {
-      case "experiencias":
-        return "Todas las experiencias";
-      case "tours":
-        return "Todos los tours";
-      case "servicios":
-        return "Todos los servicios";
-      default:
-        return section.charAt(0).toUpperCase() + section.slice(1);
-    }
-  };
-
-  // Obtener imagen de fondo según la categoría
-  const getBackgroundImage = () => {
-    if (segments.length < 1) return "/lovable-uploads/b78ed0b9-6570-4415-bd64-8395c90333b9.png";
-    
-    const section = segments[0];
-    switch (section) {
-      case "experiencias":
-        return "/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png";
-      case "tours":
-        return "/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png"; // Imagen panorámica de Zurich
-      case "servicios":
-        return "/lovable-uploads/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png";
-      case "zurich": // Para la página específica del Tour de Zurich
-        return "/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png"; // Imagen panorámica de Zurich
-      default:
-        return "/lovable-uploads/b78ed0b9-6570-4415-bd64-8395c90333b9.png";
+const PlaceholderPage = ({ title, description, icon }: PlaceholderPageProps) => {
+  // Función para obtener el componente de icono correcto
+  const getIcon = () => {
+    switch (icon) {
+      case "shield": return <Shield className="h-12 w-12 text-red-600" />;
+      case "bell": return <Bell className="h-12 w-12 text-red-600" />;
+      case "user": return <User className="h-12 w-12 text-red-600" />;
+      case "award": return <Award className="h-12 w-12 text-red-600" />;
+      case "file": return <FileCog className="h-12 w-12 text-red-600" />;
+      case "mail": return <Mail className="h-12 w-12 text-red-600" />;
+      case "message": return <MessageSquare className="h-12 w-12 text-red-600" />;
+      case "clock": return <Clock className="h-12 w-12 text-red-600" />;
+      case "briefcase": return <Briefcase className="h-12 w-12 text-red-600" />;
+      case "building": return <Building className="h-12 w-12 text-red-600" />;
+      case "map": return <Map className="h-12 w-12 text-red-600" />;
+      default: return <FileCog className="h-12 w-12 text-red-600" />;
     }
   };
 
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>{getPageTitle()} | Descubre Suiza</title>
-        <meta 
-          name="description" 
-          content="Próximamente disponible: nueva experiencia en Descubre Suiza." 
-        />
+        <title>{title} | Descubre Suiza</title>
+        <meta name="description" content={description} />
       </Helmet>
-      
-      <div 
-        className="h-screen flex items-center justify-center bg-cover bg-center"
-        style={{ backgroundImage: `url(${getBackgroundImage()})` }}
-      >
-        <div className="absolute inset-0 bg-black/50"></div>
-        
-        <motion.div 
-          className="container mx-auto px-4 relative z-10 text-center text-white"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="bg-black/30 backdrop-blur-sm p-8 rounded-lg max-w-3xl mx-auto">
-            <div className="flex justify-center mb-6">
-              <div className="p-4 rounded-full bg-white/10">
-                <AlertCircle className="h-12 w-12 text-yellow-300" />
-              </div>
+
+      <Header />
+
+      <main className="flex-grow pt-24 pb-16 flex items-center justify-center">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto">
+            <div className="mb-6 flex justify-center">
+              {getIcon()}
             </div>
-            
-            <h1 className="text-3xl md:text-5xl font-bold mb-4">
-              ¡Próximamente!
-            </h1>
-            
-            <p className="text-xl md:text-2xl mb-4">
-              <span className="font-bold">{getPageTitle()}</span>
+            <h1 className="text-3xl font-bold mb-4 text-gray-800">{title}</h1>
+            <p className="text-gray-600 mb-8">
+              {description}
             </p>
-            
-            <p className="text-lg text-white mb-8 max-w-2xl mx-auto">
-              Estamos trabajando arduamente para crear esta nueva experiencia inolvidable en Suiza.
-              ¡Vuelve pronto para descubrir todo lo que tenemos preparado para ti!
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="bg-red-600 hover:bg-red-700 text-white"
-                onClick={() => navigate(getRedirectPath())}
-              >
-                Ver {getRedirectText()}
-              </Button>
-              
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-white text-white hover:bg-white/20"
-                onClick={() => navigate("/")}
-              >
-                Volver al inicio
-              </Button>
+            <div className="p-8 bg-gray-50 rounded-lg">
+              <p className="text-gray-500 italic">
+                Esta página está en construcción. Muy pronto tendrás acceso a esta funcionalidad.
+              </p>
             </div>
-            
-            <p className="mt-8 text-sm text-white/60">
-              ¿Tienes alguna pregunta sobre esta experiencia? <a href="/contacto" className="underline hover:text-white">Contáctanos</a>
-            </p>
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </main>
+
+      <Footer />
     </div>
   );
-}
+};
+
+export default PlaceholderPage;
