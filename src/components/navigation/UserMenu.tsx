@@ -1,17 +1,18 @@
 
 import { Link } from "react-router-dom";
-import { User, ShoppingCart } from "lucide-react";
+import { User, ShoppingCart, ChevronDown, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { useLanguage } from "@/contexts/LangContext";
+import { useLanguage } from "@/i18n/LangContext";
 
 interface UserMenuProps {
-  user: any | null;
+  user: any;
   onSignOut: () => void;
   onLoginClick: () => void;
   isScrolled: boolean;
   isHomePage: boolean;
-  cartItemCount?: number;
+  cartItemCount: number;
 }
 
 const UserMenu = ({
@@ -20,67 +21,74 @@ const UserMenu = ({
   onLoginClick,
   isScrolled,
   isHomePage,
-  cartItemCount = 0
+  cartItemCount
 }: UserMenuProps) => {
   const { t } = useLanguage();
   
-  const buttonColor = isScrolled || !isHomePage ? "text-gray-700 hover:text-red-600" : "text-black hover:text-red-600";
+  const textColorClass = isHomePage && !isScrolled ? "text-black" : "text-black";
+
+  if (!user) {
+    return (
+      <Button 
+        variant="outline" 
+        size="sm" 
+        onClick={onLoginClick}
+        className={`${textColorClass} border-gray-300 hover:border-red-600 hover:text-red-600`}
+      >
+        <User className="h-4 w-4 mr-2" />
+        {t('login')}
+      </Button>
+    );
+  }
 
   return (
-    <div className="flex items-center space-x-4">
-      <Link to="/carrito" className="relative">
-        <Button
-          variant="ghost"
-          size="icon"
-          className={cn(buttonColor)}
-          aria-label={t("cart")}
+    <div className="relative group">
+      <button 
+        type="button" 
+        className={cn(
+          "flex items-center gap-1 rounded-md px-2 py-1 text-sm transition-colors",
+          isScrolled || !isHomePage
+            ? "text-black hover:text-red-600 hover:bg-gray-100/80" 
+            : "text-black hover:text-red-600 hover:bg-gray-100/30"
+        )} 
+        aria-expanded="false" 
+        aria-haspopup="true"
+      >
+        <User className="h-4 w-4 mr-1" />
+        <span className="hidden sm:inline font-medium">{user.name ? user.name : t('my_account')}</span>
+        <ChevronDown className="h-4 w-4 ml-0.5" />
+      </button>
+      <div className="absolute right-0 mt-1 w-48 bg-white rounded-md shadow-lg py-1 z-50 transform opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-150 origin-top-right">
+        <Link 
+          to="/dashboard" 
+          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
         >
-          <ShoppingCart className="h-5 w-5" />
+          {t('my_dashboard')}
+        </Link>
+        <Link 
+          to="/mis-reservas" 
+          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+        >
+          {t('my_reservations')}
+        </Link>
+        <Link 
+          to="/carrito" 
+          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 relative"
+        >
+          {t('cart')}
           {cartItemCount > 0 && (
-            <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">
-              {cartItemCount > 9 ? '9+' : cartItemCount}
-            </span>
+            <Badge className="absolute right-4 top-1/2 -translate-y-1/2 bg-red-600">
+              {cartItemCount}
+            </Badge>
           )}
-        </Button>
-      </Link>
-      
-      {user ? (
-        <div className="relative group">
-          <Button
-            variant="ghost"
-            className={cn("flex items-center gap-2", buttonColor)}
-            aria-label={t("account")}
-          >
-            <User className="h-5 w-5" />
-            <span className="hidden md:inline">{t("my_profile")}</span>
-          </Button>
-          <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
-            <Link to="/perfil" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-              {t("my_profile")}
-            </Link>
-            <Link to="/mis-reservas" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-              {t("my_reservations")}
-            </Link>
-            {user.user_metadata?.isAdmin && (
-              <Link to="/dashboard" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                {t("dashboard")}
-              </Link>
-            )}
-            <button onClick={onSignOut} className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-              {t("logout")}
-            </button>
-          </div>
-        </div>
-      ) : (
-        <Button 
-          variant="outline"
-          size="sm" 
-          onClick={onLoginClick}
-          className="border-gray-300"
+        </Link>
+        <button 
+          onClick={onSignOut} 
+          className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
         >
-          {t("login")}
-        </Button>
-      )}
+          {t('logout')}
+        </button>
+      </div>
     </div>
   );
 };

@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -13,7 +12,7 @@ import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useLanguage } from "@/contexts/LangContext";
+import { useLanguage } from "@/i18n/LangContext";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -27,9 +26,8 @@ const Header = () => {
   const [cartItemCount, setCartItemCount] = useState(0);
   const isMobile = useIsMobile();
   const isHomePage = location.pathname === "/";
-  const { t } = useLanguage();
+  const { t, changeLanguage } = useLanguage();
 
-  // Evitar scroll cuando el menú está abierto y aplicar a body
   useEffect(() => {
     if (isMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -162,7 +160,7 @@ const Header = () => {
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
-                aria-label={searchOpen ? t("search") : t("search")} 
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
                 <Search className={cn("h-5 w-5", iconColorClass)} />
@@ -187,7 +185,7 @@ const Header = () => {
                 onClick={() => navigate('/tours')} 
                 size="sm"
               >
-                {t("book_now")}
+                {t('book_now')}
               </Button>
             </div>
             
@@ -195,7 +193,7 @@ const Header = () => {
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
-                aria-label={searchOpen ? t("search") : t("search")} 
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
                 <Search className={cn("h-5 w-5", iconColorClass)} />
@@ -208,7 +206,7 @@ const Header = () => {
                 aria-expanded={isMenuOpen} 
                 aria-label="Menú principal"
               >
-                <span className="sr-only">{isMenuOpen ? t("close_menu") : t("open_menu")}</span>
+                <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
                 {isMenuOpen ? (
                   <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -238,7 +236,7 @@ const Header = () => {
             onLoginClick={handleLoginClick} 
             onDashboardClick={handleDashboardClick} 
             onSignOutClick={handleSignOut} 
-            user={user} 
+            user={user}
             cartItemCount={cartItemCount} 
           />
         )}

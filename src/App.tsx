@@ -1,10 +1,12 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/components/AuthContext";
 import { Helmet, HelmetProvider } from "react-helmet-async";
+import { LangProvider } from "@/i18n/LangContext";
 import Index_Updated from "./pages/Index_Updated";
 import NotFound from "./pages/NotFound";
 import Tours from "./pages/tours";
@@ -81,6 +83,7 @@ const AppRoutes = () => {
         <Route path="/tours" element={<Tours />} />
         <Route path="/tour/:tourId" element={<TourDetail />} />
         
+        {/* Nueva sección Experiencias en Suiza en lugar de Blog */}
         <Route path="/experiencias" element={<ExperienciasEnSuiza />} />
         <Route path="/testimonios" element={<Testimonios />} />
         
@@ -92,15 +95,18 @@ const AppRoutes = () => {
         <Route path="/carrito" element={<Carrito />} />
         <Route path="/flota" element={<Flota />} />
         
+        {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
         <Route path="/faq" element={<FAQ />} />
         <Route path="/testimonios" element={<Testimonios />} />
         
+        {/* Rutas específicas de tours */}
         <Route path="/tours/zurich" element={<TourZurichDetail />} /> 
         <Route path="/tours/alpes" element={<TourAlpesDetail />} />
         <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
         <Route path="/tours/pack" element={<TourPackDetail />} />
         <Route path="/tours/personalizado" element={<PersonalizadoPage />} />
         
+        {/* Redireccionamiento de la ruta antigua a la nueva */}
         <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
         <Route path="/tour/zurich" element={<Navigate to="/tours/zurich" replace />} />
         <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
@@ -108,9 +114,11 @@ const AppRoutes = () => {
         <Route path="/tour/pack" element={<Navigate to="/tours/pack" replace />} />
         <Route path="/tour/personalizado" element={<Navigate to="/tours/personalizado" replace />} />
         
+        {/* Redireccionamiento de la ruta de blog a experiencias */}
         <Route path="/blog" element={<Navigate to="/experiencias" replace />} />
         <Route path="/blog/*" element={<Navigate to="/experiencias" replace />} />
         
+        {/* Rutas protegidas */}
         <Route path="/dashboard" element={
           <ProtectedRoute>
             <Dashboard />
@@ -137,16 +145,19 @@ const AppRoutes = () => {
           </ProtectedRoute>
         } />
         
+        {/* Páginas de políticas y legales */}
         <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
         <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
         <Route path="/politica-cookies" element={<PoliticaCookies />} />
         <Route path="/faq" element={<FAQ />} />
 
+        {/* Rutas de submenu para servicios con páginas específicas */}
         <Route path="/servicios/traslados" element={<TransladosPage />} />
         <Route path="/servicios/fotografias" element={<FotografiasPage />} />
         <Route path="/servicios/consultoria" element={<ConsultoriaPage />} />
         <Route path="/servicios/guias" element={<GuiasPage />} />
         
+        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
@@ -154,17 +165,23 @@ const AppRoutes = () => {
 };
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <AuthProvider>
-      <TooltipProvider>
-        <ScrollToTop />
-        <Toaster />
-        <Sonner />
-        <AppRoutes />
-        <CookieConsent />
-      </TooltipProvider>
-    </AuthProvider>
-  </QueryClientProvider>
+  <HelmetProvider>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <LangProvider>
+          <AuthProvider>
+            <TooltipProvider>
+              <ScrollToTop />
+              <Toaster />
+              <Sonner />
+              <AppRoutes />
+              <CookieConsent />
+            </TooltipProvider>
+          </AuthProvider>
+        </LangProvider>
+      </BrowserRouter>
+    </QueryClientProvider>
+  </HelmetProvider>
 );
 
 export default App;

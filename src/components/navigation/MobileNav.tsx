@@ -1,11 +1,12 @@
 
-import { Fragment, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { User, ShoppingCart, ChevronDown, Globe, Flame, HelpCircle, MessageSquareQuote, Info, Users, Car, Camera, Wand2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { useLanguage } from '@/contexts/LangContext';
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { User, ShoppingCart, LogOut, Home, Map, Camera, Users, MessageSquare, HelpCircle, Phone, Settings, Calendar } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import LanguageSelector from "./LanguageSelector";
+import { useLanguage } from "@/i18n/LangContext";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -13,17 +14,8 @@ interface MobileNavProps {
   onLoginClick: () => void;
   onDashboardClick: () => void;
   onSignOutClick: () => void;
-  user: any | null;
-  cartItemCount?: number;
-}
-
-interface NavLinkItem {
-  path: string;
-  text: string;
-  highlight?: boolean;
-  submenu?: NavLinkItem[];
-  icon?: React.ComponentType<{ className?: string }>;
-  special?: boolean;
+  user: any;
+  cartItemCount: number;
 }
 
 const MobileNav = ({
@@ -33,252 +25,158 @@ const MobileNav = ({
   onDashboardClick,
   onSignOutClick,
   user,
-  cartItemCount = 0
+  cartItemCount,
 }: MobileNavProps) => {
-  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
-  const { language, languages, setLanguage, t } = useLanguage();
-  
-  const toggleSubmenu = (path: string) => {
-    setOpenSubmenu(openSubmenu === path ? null : path);
-  };
+  const { t, currentLanguage } = useLanguage();
 
-  const navLinks: NavLinkItem[] = [
-    { path: "/", text: "home" },
-    { 
-      path: "/tours", 
-      text: "tours",
-      highlight: true,
-      submenu: [
-        { path: "/tours/zurich", text: "zurich_tour" },
-        { path: "/tours/alpes", text: "swiss_alps_tour" },
-        { path: "/tours/appenzell", text: "appenzell_tour" },
-        { path: "/tours/pack", text: "promo_pack" }
-      ]
-    },
-    { 
-      path: "/tours/personalizado", 
-      text: "custom_tour", 
-      icon: Wand2,
-      special: true 
-    },
-    { 
-      path: "/servicios", 
-      text: "services",
-      submenu: [
-        { path: "/servicios/traslados", text: "transfers" },
-        { path: "/servicios/guias", text: "tourist_guides" },
-        { path: "/servicios/fotografias", text: "photo_sessions", icon: Camera },
-        { path: "/servicios/consultoria", text: "travel_consulting" }
-      ] 
-    },
-    { 
-      path: "/sobre-nosotros", 
-      text: "about",
-      icon: Info,
-      submenu: [
-        { path: "/nuestro-equipo", text: "our_team", icon: Users },
-        { path: "/testimonios", text: "testimonials", icon: MessageSquareQuote },
-        { path: "/faq", text: "faq", icon: HelpCircle },
-        { path: "/flota", text: "our_fleet", icon: Car }
-      ]
-    },
-    { path: "/experiencias", text: "experiences" },
-    { path: "/contacto", text: "contact" }
+  const navItems = [
+    { href: "/", label: t('home'), icon: <Home className="h-5 w-5" /> },
+    { href: "/tours", label: t('tours'), icon: <Map className="h-5 w-5" /> },
+    { href: "/experiencias", label: t('experiences'), icon: <Camera className="h-5 w-5" /> },
+    { href: "/servicios", label: t('services'), icon: <Settings className="h-5 w-5" /> },
+    { href: "/sobre-nosotros", label: t('about_us'), icon: <Users className="h-5 w-5" /> },
+    { href: "/testimonios", label: t('testimonials'), icon: <MessageSquare className="h-5 w-5" /> },
+    { href: "/faq", label: t('faq'), icon: <HelpCircle className="h-5 w-5" /> },
+    { href: "/contacto", label: t('contact'), icon: <Phone className="h-5 w-5" /> },
   ];
 
   return (
-    <motion.div 
-      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex"
+    <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      style={{ height: '100%', position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
+      className="fixed inset-0 z-50 bg-black/70"
+      onClick={onClose}
     >
-      <motion.div 
-        className="fixed inset-y-0 right-0 max-w-full w-[85%] sm:w-[400px] bg-white shadow-xl overflow-y-auto flex-1"
+      <motion.div
         initial={{ x: "100%" }}
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
-        transition={{ type: "tween", duration: 0.3 }}
-        style={{ height: '100%', maxHeight: '100vh' }}
+        transition={{ type: "spring", damping: 20 }}
+        className="absolute top-0 right-0 bottom-0 w-72 bg-white shadow-xl overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex flex-col h-full">
-          <div className="flex items-center justify-between p-4 border-b border-gray-100">
-            <h5 className="text-xl font-semibold text-black">{t("menu")}</h5>
-            <button 
-              onClick={onClose} 
-              className="p-2 rounded-full hover:bg-gray-100 text-gray-700" 
-              aria-label={t("close_menu")}
+        <div className="p-4">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-lg font-semibold">Menu</h2>
+            <button
+              onClick={onClose}
+              className="p-1 rounded-full hover:bg-gray-100"
             >
-              <span className="sr-only">{t("close_menu")}</span>
-              <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <svg
+                className="h-6 w-6"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             </button>
           </div>
-          
-          <div className="flex-1 overflow-y-auto p-4">
+
+          <div className="mb-6">
+            <h3 className="text-sm font-medium text-gray-500 mb-2">
+              {t('home')}
+            </h3>
             <nav className="space-y-1">
-              {navLinks.map((link) => (
-                <div key={link.path} className="border-b border-gray-100">
-                  {link.submenu ? (
-                    <>
-                      <div className="flex items-center">
-                        <Link 
-                          to={link.path} 
-                          className="flex-grow py-3 px-4 text-left text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150"
-                          onClick={onClose}
-                        >
-                          <div className="flex items-center">
-                            {link.icon && <link.icon className="mr-3 h-5 w-5 text-gray-600" />}
-                            <span className="text-base font-medium text-black">{t(link.text)}</span>
-                            {link.highlight && (
-                              <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
-                                <Flame className="h-3 w-3 mr-0.5" />
-                                {t("most_wanted")}
-                              </span>
-                            )}
-                          </div>
-                        </Link>
-                        <button 
-                          className="p-2 mr-2 rounded-full hover:bg-gray-100 transition-colors duration-150"
-                          onClick={() => toggleSubmenu(link.path)}
-                          aria-expanded={openSubmenu === link.path}
-                          aria-label={openSubmenu === link.path ? `${t("close_submenu")} ${t(link.text)}` : `${t("open_submenu")} ${t(link.text)}`}
-                        >
-                          <ChevronDown 
-                            className={cn(
-                              "h-5 w-5 transition-transform duration-200 text-gray-500",
-                              openSubmenu === link.path ? "rotate-180" : ""
-                            )}
-                          />
-                        </button>
-                      </div>
-                      
-                      <AnimatePresence>
-                        {openSubmenu === link.path && link.submenu && (
-                          <motion.div 
-                            className="ml-4 space-y-1 mt-1 mb-2"
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.2 }}
-                          >
-                            {link.submenu.map(subItem => (
-                              <Link 
-                                key={subItem.path}
-                                to={subItem.path} 
-                                className="flex items-center py-2 px-4 text-sm text-gray-600 hover:bg-gray-50 hover:text-red-600 rounded-md"
-                                onClick={onClose}
-                              >
-                                {subItem.icon && <subItem.icon className="mr-2 h-4 w-4 text-gray-500" />}
-                                {t(subItem.text)}
-                              </Link>
-                            ))}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </>
-                  ) : link.special ? (
-                    <Link 
-                      to={link.path} 
-                      className="flex items-center py-3 px-4 my-2 text-base font-bold text-white bg-gradient-to-r from-swiss-red-400 to-swiss-red-600 hover:from-swiss-red-500 hover:to-swiss-red-700 shadow-md rounded-lg transition-all duration-150"
-                      onClick={onClose}
-                    >
-                      {link.icon && <link.icon className="mr-3 h-5 w-5 text-white" />}
-                      {t(link.text)}
-                    </Link>
-                  ) : (
-                    <Link 
-                      to={link.path} 
-                      className="flex items-center py-3 px-4 text-base font-medium text-black hover:bg-gray-50 hover:text-red-600 rounded-lg transition-colors duration-150"
-                      onClick={onClose}
-                    >
-                      {link.icon && <link.icon className="mr-3 h-5 w-5 text-gray-600" />}
-                      {t(link.text)}
-                    </Link>
-                  )}
-                </div>
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  className="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100 hover:text-red-600"
+                  onClick={onClose}
+                >
+                  {item.icon}
+                  <span className="ml-3">{item.label}</span>
+                </Link>
               ))}
             </nav>
           </div>
-          
-          <div className="p-4 border-t border-gray-200">
-            <div className="mb-4">
-              <div className="flex items-center mb-2">
-                <Globe className="h-5 w-5 text-gray-600 mr-3" />
-                <span className="text-base font-medium text-black">{t("language")}</span>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {languages.map((lang) => (
-                  <button
-                    key={lang.code}
-                    className={cn(
-                      "py-2 px-3 text-sm rounded-md transition-colors",
-                      language.code === lang.code 
-                        ? "bg-red-600 text-white" 
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                    )}
-                    onClick={() => setLanguage(lang)}
-                  >
-                    {lang.name}
-                  </button>
-                ))}
-              </div>
+
+          <Separator className="my-4" />
+
+          <div className="mb-6">
+            <h3 className="text-sm font-medium text-gray-500 mb-3">
+              {t('language') || "Idioma"}
+            </h3>
+            <div className="px-3">
+              <LanguageSelector isScrolled={true} isHomePage={false} />
             </div>
-            
-            <div className="space-y-3">
-              <Link 
-                to="/carrito" 
-                className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
-                onClick={onClose}
-              >
-                <div className="flex items-center">
-                  <ShoppingCart className="h-5 w-5 text-gray-600 mr-3" />
-                  <span className="text-base font-medium text-black">{t("cart")}</span>
-                </div>
-                {cartItemCount > 0 && (
-                  <span className="bg-red-600 text-white rounded-full text-xs w-6 h-6 flex items-center justify-center font-medium">
-                    {cartItemCount}
-                  </span>
-                )}
-              </Link>
-              
+          </div>
+
+          <Separator className="my-4" />
+
+          <div>
+            <h3 className="text-sm font-medium text-gray-500 mb-3">
+              {t('account') || "Cuenta"}
+            </h3>
+            <div className="space-y-1">
               {user ? (
                 <>
-                  <a 
-                    href="#"
-                    className="flex items-center justify-start p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
-                    onClick={(e) => {
-                      e.preventDefault();
+                  <div className="px-3 py-2">
+                    <p className="font-medium text-sm">
+                      {user.email || user.displayName}
+                    </p>
+                  </div>
+                  <Link
+                    to="/dashboard"
+                    className="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100 hover:text-red-600"
+                    onClick={() => {
                       onDashboardClick();
                       onClose();
                     }}
                   >
-                    <User className="h-5 w-5 mr-3 text-gray-600" />
-                    <span className="text-base font-medium text-black">{t("account")}</span>
-                  </a>
-                  <button 
-                    className="w-full flex items-center justify-center p-3 bg-red-50 rounded-lg hover:bg-red-100 transition-colors text-red-600 text-base font-medium"
+                    <User className="h-5 w-5" />
+                    <span className="ml-3">{t('my_dashboard')}</span>
+                  </Link>
+                  <Link
+                    to="/mis-reservas"
+                    className="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100 hover:text-red-600"
+                    onClick={onClose}
+                  >
+                    <Calendar className="h-5 w-5" />
+                    <span className="ml-3">{t('my_reservations')}</span>
+                  </Link>
+                  <Link
+                    to="/carrito"
+                    className="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100 hover:text-red-600"
+                    onClick={onClose}
+                  >
+                    <ShoppingCart className="h-5 w-5" />
+                    <span className="ml-3">{t('cart') || "Carrito"}</span>
+                    {cartItemCount > 0 && (
+                      <Badge className="ml-auto bg-red-600">
+                        {cartItemCount}
+                      </Badge>
+                    )}
+                  </Link>
+                  <button
                     onClick={() => {
                       onSignOutClick();
                       onClose();
                     }}
+                    className="flex w-full items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100 hover:text-red-600"
                   >
-                    {t("logout")}
+                    <LogOut className="h-5 w-5" />
+                    <span className="ml-3">{t('logout')}</span>
                   </button>
                 </>
               ) : (
-                <Button 
+                <Button
                   onClick={() => {
                     onLoginClick();
                     onClose();
                   }}
-                  className="w-full bg-red-600 hover:bg-red-700 text-white p-3 h-auto text-base font-medium rounded-lg flex items-center justify-center"
+                  className="w-full bg-red-600 hover:bg-red-700"
                 >
-                  <User className="h-5 w-5 mr-2" />
-                  {t("login")}
+                  {t('login')}
                 </Button>
               )}
             </div>
