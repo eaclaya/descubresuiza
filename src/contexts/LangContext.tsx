@@ -70,8 +70,12 @@ export const LangProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     // Guardar el idioma seleccionado en localStorage
     localStorage.setItem('language', JSON.stringify(language));
+    
     // Establecer el atributo lang en el HTML para accesibilidad
     document.documentElement.lang = language.code;
+    
+    // Disparar un evento personalizado que podemos escuchar en otros componentes
+    window.dispatchEvent(new CustomEvent('languageChange', { detail: language }));
   }, [language]);
 
   const t = (key: string): string => {
