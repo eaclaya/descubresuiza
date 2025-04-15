@@ -41,5 +41,9 @@
   "rate_experience": "Valorar experiencia",
   "no_reservations": "No tienes reservas",
   "explore_tours": "Explora nuestros tours y experiencias para tu próxima aventura en Suiza.",
-  "view_available_tours": "Ver Tours Disponibles"
+  "view_available_tours": "Ver Tours Disponibles",
+  
+  "language": "Idioma",
+  "account": "Cuenta",
+  "cart": "Carrito"
 }

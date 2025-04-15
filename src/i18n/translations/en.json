@@ -41,5 +41,9 @@
   "rate_experience": "Rate experience",
   "no_reservations": "You don't have any reservations",
   "explore_tours": "Explore our tours and experiences for your next adventure in Switzerland.",
-  "view_available_tours": "View Available Tours"
+  "view_available_tours": "View Available Tours",
+  
+  "language": "Language",
+  "account": "Account",
+  "cart": "Cart"
 }

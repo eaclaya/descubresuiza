@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { User, ShoppingCart, LogOut, Home, Map, Camera, Users, MessageSquare, HelpCircle, Phone, Settings, Calendar } from "lucide-react";
@@ -103,7 +104,7 @@ const MobileNav = ({
 
           <div className="mb-6">
             <h3 className="text-sm font-medium text-gray-500 mb-3">
-              {t('language')}
+              {t('language') || "Idioma"}
             </h3>
             <div className="px-3">
               <LanguageSelector isScrolled={true} isHomePage={false} />
@@ -114,7 +115,7 @@ const MobileNav = ({
 
           <div>
             <h3 className="text-sm font-medium text-gray-500 mb-3">
-              {t('account')}
+              {t('account') || "Cuenta"}
             </h3>
             <div className="space-y-1">
               {user ? (
@@ -149,7 +150,7 @@ const MobileNav = ({
                     onClick={onClose}
                   >
                     <ShoppingCart className="h-5 w-5" />
-                    <span className="ml-3">{t('cart')}</span>
+                    <span className="ml-3">{t('cart') || "Carrito"}</span>
                     {cartItemCount > 0 && (
                       <Badge className="ml-auto bg-red-600">
                         {cartItemCount}

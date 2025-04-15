@@ -41,5 +41,9 @@
   "rate_experience": "Erlebnis bewerten",
   "no_reservations": "Du hast keine Reservierungen",
   "explore_tours": "Entdecke unsere Touren und Erlebnisse für dein nächstes Abenteuer in der Schweiz.",
-  "view_available_tours": "Verfügbare Touren anzeigen"
+  "view_available_tours": "Verfügbare Touren anzeigen",
+  
+  "language": "Sprache",
+  "account": "Konto",
+  "cart": "Warenkorb" 
 }

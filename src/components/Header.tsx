@@ -26,7 +26,7 @@ const Header = () => {
   const [cartItemCount, setCartItemCount] = useState(0);
   const isMobile = useIsMobile();
   const isHomePage = location.pathname === "/";
-  const { t } = useLanguage();
+  const { t, changeLanguage } = useLanguage();
 
   useEffect(() => {
     if (isMenuOpen) {
@@ -99,14 +99,6 @@ const Header = () => {
     setIsMenuOpen(false);
     setSearchOpen(false);
   }, [location.pathname]);
-
-  const changeLanguage = (lang: Language) => {
-    setCurrentLanguage(lang);
-    console.log(`Idioma cambiado a: ${lang.name}`);
-    if (isMenuOpen) {
-      setIsMenuOpen(false);
-    }
-  };
 
   const handleSignOut = async () => {
     try {

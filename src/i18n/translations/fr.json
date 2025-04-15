@@ -41,5 +41,9 @@
   "rate_experience": "Évaluer l'expérience",
   "no_reservations": "Vous n'avez pas de réservations",
   "explore_tours": "Explorez nos tours et expériences pour votre prochaine aventure en Suisse.",
-  "view_available_tours": "Voir les tours disponibles"
+  "view_available_tours": "Voir les tours disponibles",
+  
+  "language": "Langue",
+  "account": "Compte",
+  "cart": "Panier"
 }

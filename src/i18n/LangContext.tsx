@@ -19,12 +19,14 @@ type LangContextType = {
   currentLanguage: Language;
   changeLanguage: (lang: Language) => void;
   t: (key: string) => string;
+  languages: Language[]; // Add languages to the context type
 };
 
 const defaultContext: LangContextType = {
   currentLanguage: languages[0],
   changeLanguage: () => {},
   t: (key: string) => key,
+  languages: languages, // Add to default context
 };
 
 const LangContext = createContext<LangContextType>(defaultContext);
@@ -90,7 +92,12 @@ export const LangProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <LangContext.Provider value={{ currentLanguage, changeLanguage, t }}>
+    <LangContext.Provider value={{ 
+      currentLanguage, 
+      changeLanguage, 
+      t,
+      languages // Provide the languages array to the context
+    }}>
       {children}
     </LangContext.Provider>
   );
