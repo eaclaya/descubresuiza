@@ -51,7 +51,7 @@ const destinations = [
   {
     id: 7,
     name: "Lausana",
-    image: "https://images.unsplash.com/photo-1582005450386-52b25f82d9bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image: "/lovable-uploads/de7ad7f8-0ca6-457f-b085-ff3ac124b117.png",
     description: "Ciudad olímpica a orillas del Lago Lemán, sede del Comité Olímpico Internacional.",
     link: "/experiencias"
   },
