@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,15 +7,16 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 const Testimonios = () => {
   const [activeTab, setActiveTab] = useState("todos");
   
-  // Reviews con datos y fotos del equipo real (algunos testimonios son reales, otros ejemplos)
+  // Reviews con datos y avatares textuales en lugar de fotos reales
   const reviews = [
     {
       name: "Carlos Rodríguez",
-      avatar: "/lovable-uploads/0f347d2c-3948-4c40-9748-45af38e83013.png",
+      avatar: "CR",
       country: "España",
       tour: "Tour de Zúrich",
       date: "Marzo 2023",
@@ -26,7 +26,7 @@ const Testimonios = () => {
     },
     {
       name: "Laura Martínez",
-      avatar: "/lovable-uploads/12ab6c26-b4f6-418f-999c-8180d249ebea.png",
+      avatar: "LM",
       country: "México",
       tour: "Tour por los Alpes",
       date: "Enero 2023",
@@ -36,7 +36,7 @@ const Testimonios = () => {
     },
     {
       name: "Javier García",
-      avatar: "/lovable-uploads/8d56aa2f-d69f-4d8b-98d6-dabc5a1b38da.png",
+      avatar: "JG",
       country: "Argentina",
       tour: "Tour de Appenzell",
       date: "Mayo 2023",
@@ -46,7 +46,7 @@ const Testimonios = () => {
     },
     {
       name: "Ana Fernández",
-      avatar: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+      avatar: "AF",
       country: "Colombia",
       tour: "Pack 3 Tours",
       date: "Febrero 2023",
@@ -56,7 +56,7 @@ const Testimonios = () => {
     },
     {
       name: "Miguel Ángel Herrera",
-      avatar: "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg",
+      avatar: "MH",
       country: "España",
       tour: "Tour Personalizado",
       date: "Abril 2023",
@@ -66,7 +66,7 @@ const Testimonios = () => {
     },
     {
       name: "Patricia Gómez",
-      avatar: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
+      avatar: "PG",
       country: "Chile",
       tour: "Tour de Zúrich",
       date: "Junio 2023",
@@ -76,7 +76,7 @@ const Testimonios = () => {
     },
     {
       name: "Roberto Sánchez",
-      avatar: "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
+      avatar: "RS",
       country: "Colombia",
       tour: "Tour de los Alpes",
       date: "Julio 2023",
@@ -86,7 +86,7 @@ const Testimonios = () => {
     },
     {
       name: "Elena Ramírez",
-      avatar: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
+      avatar: "ER",
       country: "España",
       tour: "Tour de Appenzell",
       date: "Agosto 2023",
@@ -96,7 +96,7 @@ const Testimonios = () => {
     },
     {
       name: "Fernando López",
-      avatar: "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg",
+      avatar: "FL",
       country: "México",
       tour: "Pack 3 Tours",
       date: "Septiembre 2023",
@@ -106,7 +106,7 @@ const Testimonios = () => {
     },
     {
       name: "Carolina Mendoza",
-      avatar: "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg",
+      avatar: "CM",
       country: "Perú",
       tour: "Tour Personalizado",
       date: "Diciembre 2023",
@@ -116,7 +116,7 @@ const Testimonios = () => {
     },
     {
       name: "Alberto Gutiérrez",
-      avatar: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+      avatar: "AG",
       country: "Argentina",
       tour: "Tour de Zúrich",
       date: "Octubre 2023",
@@ -126,7 +126,7 @@ const Testimonios = () => {
     },
     {
       name: "Sofía Vega",
-      avatar: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
+      avatar: "SV",
       country: "Chile",
       tour: "Tour de los Alpes",
       date: "Noviembre 2023",
@@ -137,7 +137,7 @@ const Testimonios = () => {
     // Nuevos testimonios
     {
       name: "Marcela Jiménez",
-      avatar: "/lovable-uploads/0f347d2c-3948-4c40-9748-45af38e83013.png",
+      avatar: "MJ",
       country: "Colombia",
       tour: "Tour de Berna",
       date: "Febrero 2024",
@@ -147,7 +147,7 @@ const Testimonios = () => {
     },
     {
       name: "Guillermo Pérez",
-      avatar: "/lovable-uploads/8d56aa2f-d69f-4d8b-98d6-dabc5a1b38da.png",
+      avatar: "GP",
       country: "España",
       tour: "Tour de Lucerna",
       date: "Marzo 2024",
@@ -157,7 +157,7 @@ const Testimonios = () => {
     },
     {
       name: "Verónica Torres",
-      avatar: "/lovable-uploads/12ab6c26-b4f6-418f-999c-8180d249ebea.png",
+      avatar: "VT",
       country: "México",
       tour: "Tour de Interlaken",
       date: "Enero 2024",
@@ -167,7 +167,7 @@ const Testimonios = () => {
     },
     {
       name: "Adrián Sánchez",
-      avatar: "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
+      avatar: "AS",
       country: "Argentina",
       tour: "Tour de Appenzell",
       date: "Abril 2024",
@@ -177,7 +177,7 @@ const Testimonios = () => {
     },
     {
       name: "Lucía Restrepo",
-      avatar: "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg",
+      avatar: "LR",
       country: "Colombia",
       tour: "Tour de Zúrich",
       date: "Mayo 2024",
@@ -187,7 +187,7 @@ const Testimonios = () => {
     },
     {
       name: "Martín Guzmán",
-      avatar: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
+      avatar: "MG",
       country: "Chile",
       tour: "Pack 3 Tours",
       date: "Febrero 2024",
@@ -197,7 +197,7 @@ const Testimonios = () => {
     },
     {
       name: "Isabel Mendoza",
-      avatar: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+      avatar: "IM",
       country: "España",
       tour: "Tour Personalizado",
       date: "Marzo 2024",
@@ -207,7 +207,7 @@ const Testimonios = () => {
     },
     {
       name: "Rafael Ochoa",
-      avatar: "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg",
+      avatar: "RO",
       country: "México",
       tour: "Tour de los Alpes",
       date: "Abril 2024",
@@ -325,14 +325,11 @@ const Testimonios = () => {
                 >
                   <Quote className="absolute top-4 right-4 w-8 h-8 text-red-100" />
                   <div className="flex items-center mb-4">
-                    <div className="w-12 h-12 rounded-full overflow-hidden mr-3">
-                      <img 
-                        src={review.avatar} 
-                        alt={`Foto de perfil de ${review.name}`} 
-                        title={`${review.name} - Cliente de Descubre Suiza`}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
+                    <Avatar className="w-12 h-12 rounded-full mr-3 bg-red-100">
+                      <AvatarFallback className="bg-red-100 text-red-600 font-medium">
+                        {review.avatar}
+                      </AvatarFallback>
+                    </Avatar>
                     <div>
                       <div className="font-semibold">{review.name}</div>
                       <div className="text-sm text-gray-500">{review.country}</div>

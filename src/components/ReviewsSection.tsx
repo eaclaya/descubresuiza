@@ -1,9 +1,9 @@
-
 import { Star, MessageSquare, Quote, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 const ReviewsSection = () => {
   const [activeTestimonialPage, setActiveTestimonialPage] = useState(0);
@@ -16,8 +16,7 @@ const ReviewsSection = () => {
       tour: "Tour de Zúrich",
       date: "Marzo 2023",
       rating: 5,
-      text: "Nuestro tour por Zúrich superó todas las expectativas. El guía conoce perfectamente la ciudad y nos mostró rincones que jamás habríamos descubierto por nuestra cuenta. Las Cascadas del Rin son espectaculares y la visita a la Fábrica de Chocolate Lindt fue una delicia para todos los sentidos.",
-      image: "/lovable-uploads/0f347d2c-3948-4c40-9748-45af38e83013.png"
+      text: "Nuestro tour por Zúrich superó todas las expectativas. El guía conoce perfectamente la ciudad y nos mostró rincones que jamás habríamos descubierto por nuestra cuenta. Las Cascadas del Rin son espectaculares y la visita a la Fábrica de Chocolate Lindt fue una delicia para todos los sentidos."
     },
     {
       name: "Laura Martínez",
@@ -26,8 +25,7 @@ const ReviewsSection = () => {
       tour: "Tour de los Alpes",
       date: "Enero 2023",
       rating: 5,
-      text: "Los Alpes Suizos son simplemente maravillosos. El lago Lungern con sus aguas turquesas, las impresionantes Cataratas de Giessbach, el pintoresco pueblo de Grindelwald y el Valle de Lauterbrunnen con sus 72 cascadas... cada lugar más impresionante que el anterior. Una experiencia inolvidable.",
-      image: "/lovable-uploads/12ab6c26-b4f6-418f-999c-8180d249ebea.png"
+      text: "Los Alpes Suizos son simplemente maravillosos. El lago Lungern con sus aguas turquesas, las impresionantes Cataratas de Giessbach, el pintoresco pueblo de Grindelwald y el Valle de Lauterbrunnen con sus 72 cascadas... cada lugar más impresionante que el anterior. Una experiencia inolvidable."
     },
     {
       name: "Javier García",
@@ -36,8 +34,7 @@ const ReviewsSection = () => {
       tour: "Tour de Appenzell",
       date: "Mayo 2023",
       rating: 5,
-      text: "Appenzell es la Suiza auténtica y tradicional. Sus casas coloridas con fachadas pintadas a mano, el famoso queso local, la cervecería tradicional y el divertido tobogán alpino con vistas panorámicas... todo fue perfecto. Una región que no suele estar en los itinerarios turísticos convencionales pero que merece la pena visitar.",
-      image: "/lovable-uploads/8d56aa2f-d69f-4d8b-98d6-dabc5a1b38da.png"
+      text: "Appenzell es la Suiza auténtica y tradicional. Sus casas coloridas con fachadas pintadas a mano, el famoso queso local, la cervecería tradicional y el divertido tobogán alpino con vistas panorámicas... todo fue perfecto. Una región que no suele estar en los itinerarios turísticos convencionales pero que merece la pena visitar."
     },
     {
       name: "Ana Fernández",
@@ -46,8 +43,7 @@ const ReviewsSection = () => {
       tour: "Pack 3 Tours",
       date: "Febrero 2023",
       rating: 5,
-      text: "El pack de 3 tours nos permitió conocer tres facetas muy diferentes de Suiza: la moderna y cosmopolita Zúrich, los impresionantes paisajes naturales de los Alpes y la tradicional y pintoresca Appenzell. Tres experiencias completamente diferentes pero igual de memorables. Roger fue un excelente guía durante los tres días.",
-      image: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg"
+      text: "El pack de 3 tours nos permitió conocer tres facetas muy diferentes de Suiza: la moderna y cosmopolita Zúrich, los impresionantes paisajes naturales de los Alpes y la tradicional y pintoresca Appenzell. Tres experiencias completamente diferentes pero igual de memorables. Roger fue un excelente guía durante los tres días."
     },
     {
       name: "Miguel Ángel Herrera",
@@ -56,8 +52,7 @@ const ReviewsSection = () => {
       tour: "Tour Personalizado",
       date: "Abril 2023",
       rating: 5,
-      text: "Nuestro tour personalizado incluyó una experiencia de fondue en los Alpes, una visita a un productor de queso Gruyère y una degustación de chocolates artesanales. Roger entendió perfectamente lo que queríamos y diseñó un itinerario gastronómico que superó nuestras expectativas. Sin duda, la mejor manera de conocer la cultura suiza es a través de su gastronomía.",
-      image: "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg"
+      text: "Nuestro tour personalizado incluyó una experiencia de fondue en los Alpes, una visita a un productor de queso Gruyère y una degustación de chocolates artesanales. Roger entendió perfectamente lo que queríamos y diseñó un itinerario gastronómico que superó nuestras expectativas. Sin duda, la mejor manera de conocer la cultura suiza es a través de su gastronomía."
     },
     {
       name: "Patricia Gómez",
@@ -66,8 +61,7 @@ const ReviewsSection = () => {
       tour: "Tour de Zúrich",
       date: "Junio 2023",
       rating: 5,
-      text: "Como fotógrafa aficionada, quería capturar los mejores rincones de Zúrich. Roger no solo me mostró los lugares más fotogénicos, sino que me dio consejos sobre los mejores ángulos y momentos del día. Las fotos quedaron espectaculares y la experiencia fue muy enriquecedora.",
-      image: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg"
+      text: "Como fotógrafa aficionada, quería capturar los mejores rincones de Zúrich. Roger no solo me mostró los lugares más fotogénicos, sino que me dio consejos sobre los mejores ángulos y momentos del día. Las fotos quedaron espectaculares y la experiencia fue muy enriquecedora."
     },
     {
       name: "Roberto Sánchez",
@@ -76,8 +70,7 @@ const ReviewsSection = () => {
       tour: "Tour de los Alpes",
       date: "Julio 2023",
       rating: 5,
-      text: "El paseo por el Valle de Lauterbrunnen fue espectacular, con sus impresionantes cascadas, prados alpinos y montañas nevadas. El vehículo Mercedes-Benz era muy cómodo para recorrer las sinuosas carreteras de montaña y el conductor muy profesional. Roger conoce cada rincón y nos contó historias fascinantes sobre la vida en los Alpes.",
-      image: "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg"
+      text: "El paseo por el Valle de Lauterbrunnen fue espectacular, con sus impresionantes cascadas, prados alpinos y montañas nevadas. El vehículo Mercedes-Benz era muy cómodo para recorrer las sinuosas carreteras de montaña y el conductor muy profesional. Roger conoce cada rincón y nos contó historias fascinantes sobre la vida en los Alpes."
     },
     {
       name: "Elena Ramírez",
@@ -86,8 +79,7 @@ const ReviewsSection = () => {
       tour: "Tour de Appenzell",
       date: "Agosto 2023",
       rating: 5,
-      text: "El Museo del Chocolate Chocolarium fue una experiencia deliciosa para toda la familia. Los niños disfrutaron especialmente del taller donde pudimos hacer nuestros propios chocolates. El tobogán alpino Kronberg fue otra de las atracciones que más gustaron a los pequeños. Un tour perfecto para familias con niños.",
-      image: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg"
+      text: "El Museo del Chocolate Chocolarium fue una experiencia deliciosa para toda la familia. Los niños disfrutaron especialmente del taller donde pudimos hacer nuestros propios chocolates. El tobogán alpino Kronberg fue otra de las atracciones que más gustaron a los pequeños. Un tour perfecto para familias con niños."
     },
     {
       name: "Fernando López",
@@ -96,8 +88,7 @@ const ReviewsSection = () => {
       tour: "Tour de Interlaken",
       date: "Septiembre 2023",
       rating: 5,
-      text: "Interlaken y la región de Jungfrau son simplemente espectaculares. El mirador de Harder Kulm ofrece las mejores vistas de los lagos y montañas. El paseo en barco por el lago Brienz con sus aguas turquesas fue mágico. Roger, nuestro guía, supo adaptarse perfectamente a nuestro ritmo y preferencias.",
-      image: "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg"
+      text: "Interlaken y la región de Jungfrau son simplemente espectaculares. El mirador de Harder Kulm ofrece las mejores vistas de los lagos y montañas. El paseo en barco por el lago Brienz con sus aguas turquesas fue mágico. Roger, nuestro guía, supo adaptarse perfectamente a nuestro ritmo y preferencias."
     },
     {
       name: "Carolina Mendoza",
@@ -106,8 +97,7 @@ const ReviewsSection = () => {
       tour: "Tour de Lucerna",
       date: "Diciembre 2023",
       rating: 5,
-      text: "Lucerna es una ciudad encantadora con su famoso Puente de la Capilla y el impresionante León Moribundo. La subida al Monte Pilatus en el teleférico más empinado del mundo fue toda una aventura y las vistas desde arriba son simplemente increíbles. Un día perfecto que combinó cultura, historia y naturaleza.",
-      image: "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg"
+      text: "Lucerna es una ciudad encantadora con su famoso Puente de la Capilla y el impresionante León Moribundo. La subida al Monte Pilatus en el teleférico más empinado del mundo fue toda una aventura y las vistas desde arriba son simplemente increíbles. Un día perfecto que combinó cultura, historia y naturaleza."
     },
     {
       name: "Alberto Gutiérrez",
@@ -116,8 +106,7 @@ const ReviewsSection = () => {
       tour: "Tour de Berna",
       date: "Octubre 2023",
       rating: 5,
-      text: "Berna, la capital de Suiza, es una joya arquitectónica con su casco histórico medieval declarado Patrimonio de la Humanidad por la UNESCO. La Torre del Reloj (Zytglogge) con su espectáculo mecánico cada hora es fascinante. El Foso de los Osos (Bärengraben) y el Palacio Federal completan una visita muy interesante.",
-      image: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg"
+      text: "Berna, la capital de Suiza, es una joya arquitectónica con su casco histórico medieval declarado Patrimonio de la Humanidad por la UNESCO. La Torre del Reloj (Zytglogge) con su espectáculo mecánico cada hora es fascinante. El Foso de los Osos (Bärengraben) y el Palacio Federal completan una visita muy interesante."
     },
     {
       name: "Sofía Vega",
@@ -126,10 +115,8 @@ const ReviewsSection = () => {
       tour: "Tour Personalizado",
       date: "Noviembre 2023",
       rating: 5,
-      text: "Nuestro tour personalizado incluyó actividades de aventura como parapente sobre el lago de Lucerna, rafting en el río Lütschine y un recorrido en mountain bike por senderos alpinos. Roger organizó todo perfectamente y nos acompañó en cada actividad asegurándose de que todo saliera bien. Una experiencia adrenalínica en un entorno natural incomparable.",
-      image: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg"
+      text: "Nuestro tour personalizado incluyó actividades de aventura como parapente sobre el lago de Lucerna, rafting en el río Lütschine y un recorrido en mountain bike por senderos alpinos. Roger organizó todo perfectamente y nos acompañó en cada actividad asegurándose de que todo saliera bien. Una experiencia adrenalínica en un entorno natural incomparable."
     },
-    // Nuevas reseñas
     {
       name: "Marcela Jiménez",
       avatar: "MJ",
@@ -137,8 +124,7 @@ const ReviewsSection = () => {
       tour: "Tour de Zúrich",
       date: "Febrero 2024",
       rating: 5,
-      text: "El recorrido por el centro histórico de Zúrich fue fascinante, con sus callejuelas medievales y edificios históricos. La Iglesia Grossmünster y sus torres gemelas ofrecen unas vistas panorámicas espectaculares de la ciudad. Las Cascadas del Rin son mucho más impresionantes en persona que en fotografías.",
-      image: "/lovable-uploads/0f347d2c-3948-4c40-9748-45af38e83013.png"
+      text: "El recorrido por el centro histórico de Zúrich fue fascinante, con sus callejuelas medievales y edificios históricos. La Iglesia Grossmünster y sus torres gemelas ofrecen unas vistas panorámicas espectaculares de la ciudad. Las Cascadas del Rin son mucho más impresionantes en persona que en fotografías."
     },
     {
       name: "Guillermo Pérez",
@@ -147,8 +133,7 @@ const ReviewsSection = () => {
       tour: "Tour de los Alpes",
       date: "Marzo 2024",
       rating: 5,
-      text: "El pueblo de Grindelwald parece sacado de un cuento, rodeado de impresionantes montañas nevadas. Las Cataratas de Giessbach cayendo directamente sobre el lago Brienz crean un escenario mágico. Roger conoce perfectamente la zona y sabe los mejores puntos y momentos para evitar aglomeraciones.",
-      image: "/lovable-uploads/8d56aa2f-d69f-4d8b-98d6-dabc5a1b38da.png"
+      text: "El pueblo de Grindelwald parece sacado de un cuento, rodeado de impresionantes montañas nevadas. Las Cataratas de Giessbach cayendo directamente sobre el lago Brienz crean un escenario mágico. Roger conoce perfectamente la zona y sabe los mejores puntos y momentos para evitar aglomeraciones."
     },
     {
       name: "Verónica Torres",
@@ -157,8 +142,7 @@ const ReviewsSection = () => {
       tour: "Tour de Appenzell",
       date: "Enero 2024",
       rating: 5,
-      text: "La degustación en la Cervecería Brauerei Locher fue una experiencia auténtica para conocer la tradición cervecera suiza. Las casas con fachadas pintadas a mano son una verdadera obra de arte. El paisaje rural de Appenzell con sus vacas pastando en prados verdes es la imagen perfecta de la Suiza tradicional.",
-      image: "/lovable-uploads/12ab6c26-b4f6-418f-999c-8180d249ebea.png"
+      text: "La degustación en la Cervecería Brauerei Locher fue una experiencia auténtica para conocer la tradición cervecera suiza. Las casas con fachadas pintadas a mano son una verdadera obra de arte. El paisaje rural de Appenzell con sus vacas pastando en prados verdes es la imagen perfecta de la Suiza tradicional."
     },
     {
       name: "Adrián Sánchez",
@@ -167,8 +151,7 @@ const ReviewsSection = () => {
       tour: "Pack 3 Tours",
       date: "Abril 2024",
       rating: 5,
-      text: "La combinación de los tres tours nos permitió experimentar la diversidad de Suiza: desde la cosmopolita Zúrich hasta los impresionantes Alpes y la tradicional Appenzell. Tener el mismo guía durante los tres días permitió una experiencia coherente y personalizada. El transporte privado en Mercedes fue muy cómodo.",
-      image: "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg"
+      text: "La combinación de los tres tours nos permitió experimentar la diversidad de Suiza: desde la cosmopolita Zúrich hasta los impresionantes Alpes y la tradicional Appenzell. Tener el mismo guía durante los tres días permitió una experiencia coherente y personalizada. El transporte privado en Mercedes fue muy cómodo."
     },
     {
       name: "Lucía Restrepo",
@@ -177,8 +160,7 @@ const ReviewsSection = () => {
       tour: "Tour Personalizado",
       date: "Mayo 2024",
       rating: 5,
-      text: "Roger diseñó un tour gastronómico por Suiza que incluyó la visita a una quesería tradicional en los Alpes, una cata de vinos en la región de Lavaux y una experiencia de chocolate bean-to-bar en Zúrich. Cada experiencia fue auténtica y nos permitió conocer la rica tradición culinaria suiza.",
-      image: "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg"
+      text: "Roger diseñó un tour gastronómico por Suiza que incluyó la visita a una quesería tradicional en los Alpes, una cata de vinos en la región de Lavaux y una experiencia de chocolate bean-to-bar en Zúrich. Cada experiencia fue auténtica y nos permitió conocer la rica tradición culinaria suiza."
     },
     {
       name: "Martín Guzmán",
@@ -187,8 +169,7 @@ const ReviewsSection = () => {
       tour: "Tour de Interlaken",
       date: "Febrero 2024",
       rating: 5,
-      text: "Interlaken es el punto ideal para explorar la región de Jungfrau. El paseo en barco por el cristalino Lago Brienz fue muy relajante, y la subida al mirador de Harder Kulm nos regaló unas vistas incomparables de los lagos y montañas. Un día completo de experiencias increíbles en un entorno natural privilegiado.",
-      image: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg"
+      text: "Interlaken es el punto ideal para explorar la región de Jungfrau. El paseo en barco por el cristalino Lago Brienz fue muy relajante, y la subida al mirador de Harder Kulm nos regaló unas vistas incomparables de los lagos y montañas. Un día completo de experiencias increíbles en un entorno natural privilegiado."
     },
     {
       name: "Isabel Mendoza",
@@ -197,8 +178,7 @@ const ReviewsSection = () => {
       tour: "Tour de Lucerna",
       date: "Marzo 2024",
       rating: 5,
-      text: "El casco antiguo de Lucerna es encantador, con sus plazas medievales, el famoso Puente de la Capilla y las murallas históricas. La subida al Monte Pilatus en el teleférico más empinado del mundo y las vistas panorámicas de los Alpes desde la cima fueron el punto culminante de nuestro viaje a Suiza.",
-      image: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg"
+      text: "El casco antiguo de Lucerna es encantador, con sus plazas medievales, el famoso Puente de la Capilla y las murallas históricas. La subida al Monte Pilatus en el teleférico más empinado del mundo y las vistas panorámicas de los Alpes desde la cima fueron el punto culminante de nuestro viaje a Suiza."
     },
     {
       name: "Rafael Ochoa",
@@ -207,8 +187,7 @@ const ReviewsSection = () => {
       tour: "Tour de Berna",
       date: "Abril 2024",
       rating: 5,
-      text: "Berna nos cautivó con su arquitectura medieval perfectamente conservada, sus pintorescas arcadas y sus encantadoras fuentes históricas. La Torre del Reloj con su espectáculo mecánico cada hora es fascinante. El Palacio Federal y la vista del río Aare rodeando la ciudad completan un panorama único.",
-      image: "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg"
+      text: "Berna nos cautivó con su arquitectura medieval perfectamente conservada, sus pintorescas arcadas y sus encantadoras fuentes históricas. La Torre del Reloj con su espectáculo mecánico cada hora es fascinante. El Palacio Federal y la vista del río Aare rodeando la ciudad completan un panorama único."
     }
   ];
 
@@ -300,13 +279,11 @@ const ReviewsSection = () => {
               >
                 <Quote className="absolute top-4 right-4 w-8 h-8 text-red-100" />
                 <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 rounded-full overflow-hidden mr-3">
-                    <img 
-                      src={review.image} 
-                      alt={review.name} 
-                      className="w-full h-full object-cover" 
-                    />
-                  </div>
+                  <Avatar className="w-12 h-12 rounded-full mr-3 bg-red-100">
+                    <AvatarFallback className="bg-red-100 text-red-600 font-medium">
+                      {review.avatar}
+                    </AvatarFallback>
+                  </Avatar>
                   <div>
                     <div className="font-semibold">{review.name}</div>
                     <div className="text-sm text-gray-500">{review.country}</div>
@@ -419,13 +396,11 @@ const ReviewsSection = () => {
                     </div>
                     <p className="text-sm text-gray-600 italic mb-3">"{review.text.substring(0, 80)}..."</p>
                     <div className="flex items-center">
-                      <div className="w-8 h-8 rounded-full overflow-hidden mr-2">
-                        <img 
-                          src={review.image} 
-                          alt={review.name} 
-                          className="w-full h-full object-cover" 
-                        />
-                      </div>
+                      <Avatar className="w-8 h-8 rounded-full mr-2 bg-red-100">
+                        <AvatarFallback className="bg-red-100 text-red-600 text-xs font-medium">
+                          {review.avatar}
+                        </AvatarFallback>
+                      </Avatar>
                       <div>
                         <div className="text-xs font-medium">{review.name}</div>
                         <div className="text-xs text-gray-500">{review.tour}</div>
@@ -454,13 +429,11 @@ const ReviewsSection = () => {
                     </div>
                     <p className="text-sm text-gray-600 italic mb-3">"{review.text.substring(0, 80)}..."</p>
                     <div className="flex items-center">
-                      <div className="w-8 h-8 rounded-full overflow-hidden mr-2">
-                        <img 
-                          src={review.image} 
-                          alt={review.name} 
-                          className="w-full h-full object-cover" 
-                        />
-                      </div>
+                      <Avatar className="w-8 h-8 rounded-full mr-2 bg-red-100">
+                        <AvatarFallback className="bg-red-100 text-red-600 text-xs font-medium">
+                          {review.avatar}
+                        </AvatarFallback>
+                      </Avatar>
                       <div>
                         <div className="text-xs font-medium">{review.name}</div>
                         <div className="text-xs text-gray-500">{review.tour}</div>
