@@ -12,6 +12,7 @@ import { Clock, Users, Settings, Star, Check, MapPin, CalendarClock, Compass, He
 import { Card, CardContent } from "@/components/ui/card";
 import { ToursCTA } from "../components/ToursCTA";
 import { useToast } from "@/components/ui/use-toast";
+
 const PersonalizadoPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -386,152 +387,152 @@ const PersonalizadoPage = () => {
               <TabsContent value="destinos" className="focus:outline-none">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {[{
-                  title: "Ciudades históricas",
-                  description: "Zürich, Berna, Lucerna, Ginebra y más, con visitas guiadas a medida.",
-                  image: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png"
-                }, {
-                  title: "Alpes suizos",
-                  description: "Jungfraujoch, Zermatt, Interlaken y otros destinos alpinos impresionantes.",
-                  image: "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
-                }, {
-                  title: "Lagos suizos",
-                  description: "Paseos en barco, actividades acuáticas y visitas a pueblos lacustres.",
-                  image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png"
-                }, {
-                  title: "Pueblos pintorescos",
-                  description: "Descubre encantadores pueblos alpinos con arquitectura tradicional suiza.",
-                  image: "/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png"
-                }, {
-                  title: "Regiones vinícolas",
-                  description: "Visita viñedos en terrazas y disfruta de catas de vinos locales.",
-                  image: "/lovable-uploads/c8e93392-4386-4e3b-90dd-5f921e699d0d.png"
-                }, {
-                  title: "Fronteras con países vecinos",
-                  description: "Combina tu viaje a Suiza con breves visitas a Italia, Francia o Alemania.",
-                  image: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png"
-                }].map((item, index) => <motion.div key={index} whileHover={{
-                  y: -8
-                }} className="relative rounded-xl overflow-hidden shadow-md group h-64">
-                      <img src={item.image} alt={item.title} title={`Tour personalizado: ${item.title}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
-                        <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                        <p className="text-gray-600">{item.description}</p>
-                      </div>
-                    </motion.div>)}
+                    title: "Ciudades históricas",
+                    description: "Zürich, Berna, Lucerna, Ginebra y más, con visitas guiadas a medida.",
+                    image: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png"
+                  }, {
+                    title: "Alpes suizos",
+                    description: "Jungfraujoch, Zermatt, Interlaken y otros destinos alpinos impresionantes.",
+                    image: "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
+                  }, {
+                    title: "Lagos suizos",
+                    description: "Paseos en barco, actividades acuáticas y visitas a pueblos lacustres.",
+                    image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png"
+                  }, {
+                    title: "Pueblos pintorescos",
+                    description: "Descubre encantadores pueblos alpinos con arquitectura tradicional suiza.",
+                    image: "/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png"
+                  }, {
+                    title: "Regiones vinícolas",
+                    description: "Visita viñedos en terrazas y disfruta de catas de vinos locales.",
+                    image: "/lovable-uploads/50dbe9cf-9c01-4513-ac17-45ca69863ee5.png"
+                  }, {
+                    title: "Fronteras con países vecinos",
+                    description: "Combina tu viaje a Suiza con breves visitas a Italia, Francia o Alemania.",
+                    image: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png"
+                  }].map((item, index) => <motion.div key={index} whileHover={{
+                    y: -8
+                  }} className="relative rounded-xl overflow-hidden shadow-md group h-64">
+                        <img src={item.image} alt={item.title} title={`Tour personalizado: ${item.title}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
+                          <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
+                          <p className="text-gray-600">{item.description}</p>
+                        </div>
+                      </motion.div>)}
                 </div>
               </TabsContent>
               
               <TabsContent value="experiencias" className="focus:outline-none">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {[{
-                  title: "Experiencias gastronómicas",
-                  description: "Degustaciones de chocolates, quesos, vinos y platos tradicionales suizos.",
-                  image: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png"
-                }, {
-                  title: "Relojería tradicional",
-                  description: "Visitas a talleres de relojería y demostraciones privadas de maestros relojeros.",
-                  image: "/lovable-uploads/c8e93392-4386-4e3b-90dd-5f921e699d0d.png"
-                }, {
-                  title: "Chocolate artesanal",
-                  description: "Talleres de chocolate donde puedes crear tus propias delicias suizas.",
-                  image: "/lovable-uploads/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png"
-                }, {
-                  title: "Paseos en helicóptero",
-                  description: "Sobrevuela los Alpes y disfruta de vistas panorámicas inigualables.",
-                  image: "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
-                }, {
-                  title: "Experiencias alpinas",
-                  description: "Noche en refugios de montaña con fondues tradicionales bajo las estrellas.",
-                  image: "/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png"
-                }, {
-                  title: "Wellness alpino",
-                  description: "Relájate en spas de montaña con aguas termales naturales y vistas impresionantes.",
-                  image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png"
-                }].map((item, index) => <motion.div key={index} whileHover={{
-                  y: -8
-                }} className="relative rounded-xl overflow-hidden shadow-md group h-64">
-                      <img src={item.image} alt={item.title} title={`Experiencia: ${item.title}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
-                        <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                        <p className="text-gray-600">{item.description}</p>
-                      </div>
-                    </motion.div>)}
+                    title: "Experiencias gastronómicas",
+                    description: "Degustaciones de chocolates, quesos, vinos y platos tradicionales suizos.",
+                    image: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png"
+                  }, {
+                    title: "Relojería tradicional",
+                    description: "Visitas a talleres de relojería y demostraciones privadas de maestros relojeros.",
+                    image: "/lovable-uploads/c8e93392-4386-4e3b-90dd-5f921e699d0d.png"
+                  }, {
+                    title: "Chocolate artesanal",
+                    description: "Talleres de chocolate donde puedes crear tus propias delicias suizas.",
+                    image: "/lovable-uploads/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png"
+                  }, {
+                    title: "Paseos en helicóptero",
+                    description: "Sobrevuela los Alpes y disfruta de vistas panorámicas inigualables.",
+                    image: "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
+                  }, {
+                    title: "Experiencias alpinas",
+                    description: "Noche en refugios de montaña con fondues tradicionales bajo las estrellas.",
+                    image: "/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png"
+                  }, {
+                    title: "Wellness alpino",
+                    description: "Relájate en spas de montaña con aguas termales naturales y vistas impresionantes.",
+                    image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png"
+                  }].map((item, index) => <motion.div key={index} whileHover={{
+                    y: -8
+                  }} className="relative rounded-xl overflow-hidden shadow-md group h-64">
+                        <img src={item.image} alt={item.title} title={`Experiencia: ${item.title}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
+                          <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
+                          <p className="text-gray-600">{item.description}</p>
+                        </div>
+                      </motion.div>)}
                 </div>
               </TabsContent>
               
               <TabsContent value="actividades" className="focus:outline-none">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {[{
-                  title: "Senderismo guiado",
-                  description: "Rutas adaptadas a tu nivel con guías expertos y vistas inolvidables.",
-                  image: "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png"
-                }, {
-                  title: "Fotografía especializada",
-                  description: "Tours diseñados para capturar las mejores imágenes con consejos profesionales.",
-                  image: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png"
-                }, {
-                  title: "Deportes de nieve",
-                  description: "Esquí, snowboard o raquetas de nieve en las mejores estaciones alpinas.",
-                  image: "/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png"
-                }, {
-                  title: "Aventuras acuáticas",
-                  description: "Rafting, paddle surf o paseos en barco por los cristalinos lagos suizos.",
-                  image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png"
-                }, {
-                  title: "Actividades en familia",
-                  description: "Experiencias divertidas y educativas para todas las edades.",
-                  image: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png"
-                }, {
-                  title: "Aventuras de adrenalina",
-                  description: "Parapente, puenting o tirolinas entre montañas para los más atrevidos.",
-                  image: "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
-                }].map((item, index) => <motion.div key={index} whileHover={{
-                  y: -8
-                }} className="relative rounded-xl overflow-hidden shadow-md group h-64">
-                      <img src={item.image} alt={item.title} title={`Actividad: ${item.title}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
-                        <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                        <p className="text-gray-600">{item.description}</p>
-                      </div>
-                    </motion.div>)}
+                    title: "Senderismo guiado",
+                    description: "Rutas adaptadas a tu nivel con guías expertos y vistas inolvidables.",
+                    image: "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png"
+                  }, {
+                    title: "Fotografía especializada",
+                    description: "Tours diseñados para capturar las mejores imágenes con consejos profesionales.",
+                    image: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png"
+                  }, {
+                    title: "Deportes de nieve",
+                    description: "Esquí, snowboard o raquetas de nieve en las mejores estaciones alpinas.",
+                    image: "/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png"
+                  }, {
+                    title: "Aventuras acuáticas",
+                    description: "Rafting, paddle surf o paseos en barco por los cristalinos lagos suizos.",
+                    image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png"
+                  }, {
+                    title: "Actividades en familia",
+                    description: "Experiencias divertidas y educativas para todas las edades.",
+                    image: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png"
+                  }, {
+                    title: "Aventuras de adrenalina",
+                    description: "Parapente, puenting o tirolinas entre montañas para los más atrevidos.",
+                    image: "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
+                  }].map((item, index) => <motion.div key={index} whileHover={{
+                    y: -8
+                  }} className="relative rounded-xl overflow-hidden shadow-md group h-64">
+                        <img src={item.image} alt={item.title} title={`Actividad: ${item.title}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
+                          <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
+                          <p className="text-gray-600">{item.description}</p>
+                        </div>
+                      </motion.div>)}
                 </div>
               </TabsContent>
               
               <TabsContent value="cultura" className="focus:outline-none">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {[{
-                  title: "Festivales locales",
-                  description: "Participa en celebraciones tradicionales suizas según la temporada de tu viaje.",
-                  image: "/lovable-uploads/c8e93392-4386-4e3b-90dd-5f921e699d0d.png"
-                }, {
-                  title: "Museos y galerías",
-                  description: "Visitas privadas a los mejores museos y exposiciones de arte contemporáneo.",
-                  image: "/lovable-uploads/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png"
-                }, {
-                  title: "Artesanía tradicional",
-                  description: "Talleres con artesanos locales para aprender técnicas ancestrales.",
-                  image: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png"
-                }, {
-                  title: "Historia y arquitectura",
-                  description: "Recorridos por edificios históricos con explicaciones detalladas de expertos.",
-                  image: "/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png"
-                }, {
-                  title: "Música y danzas tradicionales",
-                  description: "Espectáculos privados de música alpina y danzas folclóricas suizas.",
-                  image: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png"
-                }, {
-                  title: "Castillos medievales",
-                  description: "Visitas exclusivas a castillos con acceso a áreas normalmente cerradas al público.",
-                  image: "/lovable-uploads/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png"
-                }].map((item, index) => <motion.div key={index} whileHover={{
-                  y: -8
-                }} className="relative rounded-xl overflow-hidden shadow-md group h-64">
-                      <img src={item.image} alt={item.title} title={`Cultura: ${item.title}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
-                        <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                        <p className="text-gray-600">{item.description}</p>
-                      </div>
-                    </motion.div>)}
+                    title: "Festivales locales",
+                    description: "Participa en celebraciones tradicionales suizas según la temporada de tu viaje.",
+                    image: "/lovable-uploads/c8e93392-4386-4e3b-90dd-5f921e699d0d.png"
+                  }, {
+                    title: "Museos y galerías",
+                    description: "Visitas privadas a los mejores museos y exposiciones de arte contemporáneo.",
+                    image: "/lovable-uploads/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png"
+                  }, {
+                    title: "Artesanía tradicional",
+                    description: "Talleres con artesanos locales para aprender técnicas ancestrales.",
+                    image: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png"
+                  }, {
+                    title: "Historia y arquitectura",
+                    description: "Recorridos por edificios históricos con explicaciones detalladas de expertos.",
+                    image: "/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png"
+                  }, {
+                    title: "Música y danzas tradicionales",
+                    description: "Espectáculos privados de música alpina y danzas folclóricas suizas.",
+                    image: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png"
+                  }, {
+                    title: "Castillos medievales",
+                    description: "Visitas exclusivas a castillos con acceso a áreas normalmente cerradas al público.",
+                    image: "/lovable-uploads/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png"
+                  }].map((item, index) => <motion.div key={index} whileHover={{
+                    y: -8
+                  }} className="relative rounded-xl overflow-hidden shadow-md group h-64">
+                        <img src={item.image} alt={item.title} title={`Cultura: ${item.title}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
+                          <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
+                          <p className="text-gray-600">{item.description}</p>
+                        </div>
+                      </motion.div>)}
                 </div>
               </TabsContent>
             </Tabs>
@@ -568,46 +569,46 @@ const PersonalizadoPage = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[{
-              name: "María y Pedro",
-              image: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
-              tour: "Tour romántico por Suiza",
-              quote: "Nuestro guía diseñó el viaje perfecto para celebrar nuestro aniversario. Cada detalle fue mágico, desde el picnic privado con vistas al Matterhorn hasta la cena romántica en un castillo. ¡Una experiencia inolvidable!",
-              rating: 5
-            }, {
-              name: "Familia González",
-              image: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png",
-              tour: "Aventura familiar en los Alpes",
-              quote: "Viajar con tres niños pequeños parecía complicado, pero los guías se adaptaron perfectamente a nuestro ritmo y necesidades. Los niños disfrutaron tanto como nosotros con actividades pensadas para todas las edades.",
-              rating: 5
-            }, {
-              name: "Grupo de amigos",
-              image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
-              tour: "Aventuras en Suiza",
-              quote: "Queríamos combinar adrenalina con cultura y gastronomía, y lograron crear un itinerario perfecto. El parapente sobre los lagos, seguido de cata de chocolates fue espectacular. ¡Repetiremos seguro!",
-              rating: 5
-            }].map((testimonial, index) => <motion.div key={index} initial={{
-              opacity: 0,
-              y: 20
-            }} whileInView={{
-              opacity: 1,
-              y: 0
-            }} viewport={{
-              once: true
-            }} transition={{
-              delay: index * 0.2
-            }} className="bg-gradient-to-br from-white to-gray-50 rounded-xl shadow-lg p-6 h-full">
-                  <div className="flex items-center mb-4">
-                    
-                    <div>
-                      <h3 className="font-semibold text-gray-900">{testimonial.name}</h3>
-                      <p className="text-sm text-gray-600">{testimonial.tour}</p>
+                name: "María y Pedro",
+                image: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
+                tour: "Tour romántico por Suiza",
+                quote: "Nuestro guía diseñó el viaje perfecto para celebrar nuestro aniversario. Cada detalle fue mágico, desde el picnic privado con vistas al Matterhorn hasta la cena romántica en un castillo. ¡Una experiencia inolvidable!",
+                rating: 5
+              }, {
+                name: "Familia González",
+                image: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png",
+                tour: "Aventura familiar en los Alpes",
+                quote: "Viajar con tres niños pequeños parecía complicado, pero los guías se adaptaron perfectamente a nuestro ritmo y necesidades. Los niños disfrutaron tanto como nosotros con actividades pensadas para todas las edades.",
+                rating: 5
+              }, {
+                name: "Grupo de amigos",
+                image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
+                tour: "Aventuras en Suiza",
+                quote: "Queríamos combinar adrenalina con cultura y gastronomía, y lograron crear un itinerario perfecto. El parapente sobre los lagos, seguido de cata de chocolates fue espectacular. ¡Repetiremos seguro!",
+                rating: 5
+              }].map((testimonial, index) => <motion.div key={index} initial={{
+                  opacity: 0,
+                  y: 20
+                }} whileInView={{
+                  opacity: 1,
+                  y: 0
+                }} viewport={{
+                  once: true
+                }} transition={{
+                  delay: index * 0.2
+                }} className="bg-gradient-to-br from-white to-gray-50 rounded-xl shadow-lg p-6 h-full">
+                    <div className="flex items-center mb-4">
+                      
+                      <div>
+                        <h3 className="font-semibold text-gray-900">{testimonial.name}</h3>
+                        <p className="text-sm text-gray-600">{testimonial.tour}</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="mb-4 flex">
-                    {Array(testimonial.rating).fill(null).map((_, i) => <Star key={i} className="h-5 w-5 text-yellow-500 fill-current" />)}
-                  </div>
-                  <p className="text-gray-700 italic">"{testimonial.quote}"</p>
-                </motion.div>)}
+                    <div className="mb-4 flex">
+                      {Array(testimonial.rating).fill(null).map((_, i) => <Star key={i} className="h-5 w-5 text-yellow-500 fill-current" />)}
+                    </div>
+                    <p className="text-gray-700 italic">"{testimonial.quote}"</p>
+                  </motion.div>)}
             </div>
             
             <motion.div initial="hidden" whileInView="visible" viewport={{
@@ -641,31 +642,31 @@ const PersonalizadoPage = () => {
           }} variants={fadeInUp}>
               <Accordion type="single" collapsible className="w-full">
                 {[{
-                question: "¿Cuánto cuesta un tour personalizado?",
-                answer: "El costo varía según factores como duración, número de participantes, tipo de experiencias incluidas y temporada. Cada tour es único y diseñado específicamente para ti, por lo que te proporcionaremos un presupuesto detallado basado en tus preferencias y necesidades sin ningún compromiso."
-              }, {
-                question: "¿Con cuánta anticipación debo reservar?",
-                answer: "Recomendamos reservar con al menos 4-6 semanas de anticipación para asegurar disponibilidad, especialmente en temporada alta. Sin embargo, también podemos organizar tours con menor antelación cuando sea posible. ¡Contacta con nosotros y haremos todo lo posible por adaptarnos!"
-              }, {
-                question: "¿Los tours incluyen transporte y alojamiento?",
-                answer: "Sí, podemos incluir todo el transporte dentro de Suiza y gestionar reservas de alojamiento según tus preferencias. También ofrecemos la opción de organizar solo el guía y las actividades si ya tienes transporte y alojamiento."
-              }, {
-                question: "¿Tenéis guías que hablen español?",
-                answer: "¡Por supuesto! Contamos con guías locales que hablan español con fluidez, así como inglés, francés, alemán, italiano y otros idiomas. Siempre asignamos guías que hablen tu idioma preferido."
-              }, {
-                question: "¿Es posible modificar el itinerario durante el tour?",
-                answer: "Sí, mantenemos cierta flexibilidad durante los tours. Si surge algo inesperado o quieres dedicar más tiempo a un lugar en particular, haremos los ajustes posibles para adaptarnos a tus deseos, siempre teniendo en cuenta las reservas previas y disponibilidad."
-              }, {
-                question: "¿Puedo combinar varios países en un mismo tour personalizado?",
-                answer: "Absolutamente. Podemos diseñar itinerarios que incluyan países vecinos como Francia, Italia, Alemania o Austria. Nuestra especialidad es Suiza, pero también tenemos amplio conocimiento y contactos en los países limítrofes."
-              }].map((item, index) => <AccordionItem key={index} value={`item-${index}`}>
-                    <AccordionTrigger className="text-left font-semibold">
-                      {item.question}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-700">
-                      {item.answer}
-                    </AccordionContent>
-                  </AccordionItem>)}
+                  question: "¿Cuánto cuesta un tour personalizado?",
+                  answer: "El costo varía según factores como duración, número de participantes, tipo de experiencias incluidas y temporada. Cada tour es único y diseñado específicamente para ti, por lo que te proporcionaremos un presupuesto detallado basado en tus preferencias y necesidades sin ningún compromiso."
+                }, {
+                  question: "¿Con cuánta anticipación debo reservar?",
+                  answer: "Recomendamos reservar con al menos 4-6 semanas de anticipación para asegurar disponibilidad, especialmente en temporada alta. Sin embargo, también podemos organizar tours con menor antelación cuando sea posible. ¡Contacta con nosotros y haremos todo lo posible por adaptarnos!"
+                }, {
+                  question: "¿Los tours incluyen transporte y alojamiento?",
+                  answer: "Sí, podemos incluir todo el transporte dentro de Suiza y gestionar reservas de alojamiento según tus preferencias. También ofrecemos la opción de organizar solo el guía y las actividades si ya tienes transporte y alojamiento."
+                }, {
+                  question: "¿Tenéis guías que hablen español?",
+                  answer: "¡Por supuesto! Contamos con guías locales que hablan español con fluidez, así como inglés, francés, alemán, italiano y otros idiomas. Siempre asignamos guías que hablen tu idioma preferido."
+                }, {
+                  question: "¿Es posible modificar el itinerario durante el tour?",
+                  answer: "Sí, mantenemos cierta flexibilidad durante los tours. Si surge algo inesperado o quieres dedicar más tiempo a un lugar en particular, haremos los ajustes posibles para adaptarnos a tus deseos, siempre teniendo en cuenta las reservas previas y disponibilidad."
+                }, {
+                  question: "¿Puedo combinar varios países en un mismo tour personalizado?",
+                  answer: "Absolutamente. Podemos diseñar itinerarios que incluyan países vecinos como Francia, Italia, Alemania o Austria. Nuestra especialidad es Suiza, pero también tenemos amplio conocimiento y contactos en los países limítrofes."
+                }].map((item, index) => <AccordionItem key={index} value={`item-${index}`}>
+                      <AccordionTrigger className="text-left font-semibold">
+                        {item.question}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-700">
+                        {item.answer}
+                      </AccordionContent>
+                    </AccordionItem>)}
               </Accordion>
             </motion.div>
             
@@ -700,38 +701,38 @@ const PersonalizadoPage = () => {
             once: true
           }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[{
-              icon: <Users className="h-10 w-10" />,
-              title: "Familias",
-              description: "Actividades adaptadas para todas las edades y ritmo adecuado para viajar con niños."
-            }, {
-              icon: <Heart className="h-10 w-10" />,
-              title: "Parejas",
-              description: "Momentos románticos y experiencias íntimas en los lugares más espectaculares."
-            }, {
-              icon: <Coffee className="h-10 w-10" />,
-              title: "Grupos de amigos",
-              description: "Experiencias compartidas diseñadas según los intereses comunes del grupo."
-            }, {
-              icon: <Camera className="h-10 w-10" />,
-              title: "Aficionados a la fotografía",
-              description: "Rutas diseñadas para capturar los paisajes más impresionantes en los mejores momentos."
-            }, {
-              icon: <Award className="h-10 w-10" />,
-              title: "Eventos especiales",
-              description: "Celebraciones de aniversarios, pedidas de mano y otras ocasiones importantes."
-            }, {
-              icon: <Ticket className="h-10 w-10" />,
-              title: "Viajeros de negocios",
-              description: "Extensiones de viajes corporativos para aprovechar al máximo su estancia en Suiza."
-            }].map((item, index) => <motion.div key={index} variants={fadeInUp} className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-colors">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="bg-white rounded-full p-4 text-red-600 mb-4">
-                      {item.icon}
+                icon: <Users className="h-10 w-10" />,
+                title: "Familias",
+                description: "Actividades adaptadas para todas las edades y ritmo adecuado para viajar con niños."
+              }, {
+                icon: <Heart className="h-10 w-10" />,
+                title: "Parejas",
+                description: "Momentos románticos y experiencias íntimas en los lugares más espectaculares."
+              }, {
+                icon: <Coffee className="h-10 w-10" />,
+                title: "Grupos de amigos",
+                description: "Experiencias compartidas diseñadas según los intereses comunes del grupo."
+              }, {
+                icon: <Camera className="h-10 w-10" />,
+                title: "Aficionados a la fotografía",
+                description: "Rutas diseñadas para capturar los paisajes más impresionantes en los mejores momentos."
+              }, {
+                icon: <Award className="h-10 w-10" />,
+                title: "Eventos especiales",
+                description: "Celebraciones de aniversarios, pedidas de mano y otras ocasiones importantes."
+              }, {
+                icon: <Ticket className="h-10 w-10" />,
+                title: "Viajeros de negocios",
+                description: "Extensiones de viajes corporativos para aprovechar al máximo su estancia en Suiza."
+              }].map((item, index) => <motion.div key={index} variants={fadeInUp} className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-colors">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="bg-white rounded-full p-4 text-red-600 mb-4">
+                        {item.icon}
+                      </div>
+                      <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
+                      <p className="text-white/80">{item.description}</p>
                     </div>
-                    <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                    <p className="text-white/80">{item.description}</p>
-                  </div>
-                </motion.div>)}
+                  </motion.div>)}
             </motion.div>
           </div>
         </section>
@@ -825,4 +826,5 @@ const PersonalizadoPage = () => {
       <Footer />
     </div>;
 };
+
 export default PersonalizadoPage;
