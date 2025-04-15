@@ -293,60 +293,7 @@ const TransladosPage = () => {
         </section>
         
         {/* Popular Routes Section */}
-        <section className="py-16 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <motion.div initial={{
-            opacity: 0,
-            y: 20
-          }} whileInView={{
-            opacity: 1,
-            y: 0
-          }} transition={{
-            duration: 0.6
-          }} className="text-center mb-12">
-              <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
-                Rutas Populares
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                Destinos Frecuentes
-              </h2>
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Precios de referencia para los traslados más solicitados. 
-                Para otras rutas, por favor solicita una cotización personalizada.
-              </p>
-            </motion.div>
-            
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse bg-white rounded-lg overflow-hidden shadow-md">
-                <thead className="bg-red-600 text-white">
-                  <tr>
-                    <th className="px-6 py-3 text-left">Origen</th>
-                    <th className="px-6 py-3 text-left">Destino</th>
-                    <th className="px-6 py-3 text-left">Precio desde</th>
-                    <th className="px-6 py-3 text-left"></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {destinations.map((destination, index) => <tr key={index} className="border-b border-gray-200 hover:bg-gray-50">
-                      <td className="px-6 py-4">{destination.from}</td>
-                      <td className="px-6 py-4">{destination.to}</td>
-                      <td className="px-6 py-4 font-semibold">CHF {destination.price}</td>
-                      <td className="px-6 py-4 text-right">
-                        <Button asChild size="sm" className="bg-red-600 hover:bg-red-700">
-                          <Link to="#reservar">Reservar</Link>
-                        </Button>
-                      </td>
-                    </tr>)}
-                </tbody>
-              </table>
-            </div>
-            
-            <div className="text-center mt-8 text-gray-600">
-              <p className="text-sm">* Los precios son por vehículo (no por persona) e incluyen todos los impuestos y tasas.</p>
-              <p className="text-sm mt-1">* Para grupos grandes o necesidades especiales, contáctanos para una cotización a medida.</p>
-            </div>
-          </div>
-        </section>
+        
         
         {/* FAQ Section */}
         <section className="py-16 bg-white">
