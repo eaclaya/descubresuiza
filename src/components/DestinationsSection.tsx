@@ -16,8 +16,8 @@ const destinations = [
   {
     id: 2,
     name: "Los Alpes Suizos",
-    image: "/lovable-uploads/73c8f24c-34ae-47d2-9895-f09396c4dcb9.png", // Updated image with new Swiss landscape
-    description: "Majestuosas montañas con picos nevados, lagos cristalinos y pintorescos pueblos alpinos.",
+    image: "/lovable-uploads/49602c0e-ff64-4619-972a-b95864e1ae19.png", // Updated image
+    description: "Majestuosas montañas con picos nevados, glaciares y vistas panorámicas impresionantes.",
     link: "/tours/alpes"
   },
   {
