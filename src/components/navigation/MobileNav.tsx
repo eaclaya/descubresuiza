@@ -125,30 +125,37 @@ const MobileNav = ({
               <div key={link.path} className="border-b border-gray-100">
                 {link.submenu ? (
                   <>
-                    <button 
-                      className="flex items-center justify-between w-full py-3 px-4 text-left text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150"
-                      onClick={() => toggleSubmenu(link.path)}
-                      aria-expanded={openSubmenu === link.path}
-                    >
-                      <div className="flex items-center">
-                        {link.icon && <link.icon className="mr-3 h-5 w-5 text-gray-600" />}
-                        <span className="text-base font-medium text-black">{link.text}</span>
-                        {link.highlight && (
-                          <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
-                            <Flame className="h-3 w-3 mr-0.5" />
-                            Lo más deseado
-                          </span>
-                        )}
-                      </div>
-                      {link.submenu && (
+                    <div className="flex items-center">
+                      <Link 
+                        to={link.path} 
+                        className="flex-grow py-3 px-4 text-left text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150"
+                        onClick={onClose}
+                      >
+                        <div className="flex items-center">
+                          {link.icon && <link.icon className="mr-3 h-5 w-5 text-gray-600" />}
+                          <span className="text-base font-medium text-black">{link.text}</span>
+                          {link.highlight && (
+                            <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
+                              <Flame className="h-3 w-3 mr-0.5" />
+                              Lo más deseado
+                            </span>
+                          )}
+                        </div>
+                      </Link>
+                      <button 
+                        className="p-2 mr-2 rounded-full hover:bg-gray-100 transition-colors duration-150"
+                        onClick={() => toggleSubmenu(link.path)}
+                        aria-expanded={openSubmenu === link.path}
+                        aria-label={openSubmenu === link.path ? `Cerrar submenú de ${link.text}` : `Abrir submenú de ${link.text}`}
+                      >
                         <ChevronDown 
                           className={cn(
                             "h-5 w-5 transition-transform duration-200 text-gray-500",
                             openSubmenu === link.path ? "rotate-180" : ""
                           )}
                         />
-                      )}
-                    </button>
+                      </button>
+                    </div>
                     
                     <AnimatePresence>
                       {openSubmenu === link.path && link.submenu && (
