@@ -3,71 +3,56 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { 
-  Clock, 
-  Coffee, 
-  Building, 
-  CreditCard, 
-  Utensils, 
-  Candy, 
-  Mountain, 
-  Droplets, 
-  Trees, 
-  Watch, 
-  Car, 
-  Rocket, 
-  ChevronRight, 
-  Mail
-} from "lucide-react";
-
+import { Clock, Coffee, Building, CreditCard, Utensils, Candy, Mountain, Droplets, Trees, Watch, Car, Rocket, ChevronRight, Mail } from "lucide-react";
 const ExperienciasEnSuiza = () => {
-  return (
-    <div className="min-h-screen flex flex-col">
+  return <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Experiencias en Suiza | Descubre Suiza</title>
-        <meta 
-          name="description" 
-          content="Descubre experiencias inolvidables en Suiza: tradiciones centenarias, gastronomía exquisita, paisajes impresionantes e innovación de clase mundial. Viaja con guías especializados." 
-        />
-        <meta 
-          name="keywords" 
-          content="experiencias suiza, cultura suiza, gastronomía suiza, paisajes suizos, innovación suiza, relojes suizos, chocolate suizo" 
-        />
+        <meta name="description" content="Descubre experiencias inolvidables en Suiza: tradiciones centenarias, gastronomía exquisita, paisajes impresionantes e innovación de clase mundial. Viaja con guías especializados." />
+        <meta name="keywords" content="experiencias suiza, cultura suiza, gastronomía suiza, paisajes suizos, innovación suiza, relojes suizos, chocolate suizo" />
       </Helmet>
       
       {/* Hero Section */}
       <section className="relative h-[70vh] min-h-[500px] overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10"></div>
-        <img 
-          src="/lovable-uploads/79a4a6ce-4011-4cdc-9b80-8463ae92b068.png" 
-          alt="Paisaje alpino de Suiza" 
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+        <img src="/lovable-uploads/79a4a6ce-4011-4cdc-9b80-8463ae92b068.png" alt="Paisaje alpino de Suiza" className="absolute inset-0 w-full h-full object-cover" />
         <div className="container mx-auto px-4 h-full flex items-center relative z-20">
           <div className="max-w-3xl">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6"
-            >
+            <motion.h1 initial={{
+            opacity: 0,
+            y: 20
+          }} animate={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            duration: 0.8
+          }} className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
               Experiencias en Suiza
             </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-xl text-white/90 mb-8 leading-relaxed"
-            >
+            <motion.p initial={{
+            opacity: 0,
+            y: 20
+          }} animate={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            duration: 0.8,
+            delay: 0.2
+          }} className="text-xl text-white/90 mb-8 leading-relaxed">
               Descubre un país donde la belleza natural se fusiona con la precisión y el refinamiento. 
               De los Alpes majestuosos a la exquisita gastronomía, Suiza te espera con experiencias 
               que transformarán tu manera de viajar.
             </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} animate={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            duration: 0.8,
+            delay: 0.4
+          }}>
               <Link to="/contacto">
                 <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg">
                   Diseña tu experiencia
@@ -114,13 +99,17 @@ const ExperienciasEnSuiza = () => {
       {/* Cultura y Tradiciones */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="mb-12 text-center"
-          >
+          <motion.div initial={{
+          opacity: 0,
+          y: 20
+        }} whileInView={{
+          opacity: 1,
+          y: 0
+        }} viewport={{
+          once: true
+        }} transition={{
+          duration: 0.8
+        }} className="mb-12 text-center">
             <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
               Herencia Histórica
             </span>
@@ -133,19 +122,20 @@ const ExperienciasEnSuiza = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Relojes Suizos */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.5,
+            delay: 0.1
+          }} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
               <div className="relative h-60 overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Relojería suiza tradicional" 
-                  className="w-full h-full object-cover transition-transform hover:scale-105 duration-700" 
-                />
+                <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Relojería suiza tradicional" className="w-full h-full object-cover transition-transform hover:scale-105 duration-700" />
               </div>
               <div className="p-6">
                 <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mb-4">
@@ -163,19 +153,20 @@ const ExperienciasEnSuiza = () => {
             </motion.div>
             
             {/* Cafés Históricos */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.5,
+            delay: 0.2
+          }} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
               <div className="relative h-60 overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Café histórico suizo" 
-                  className="w-full h-full object-cover transition-transform hover:scale-105 duration-700" 
-                />
+                <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Café histórico suizo" className="w-full h-full object-cover transition-transform hover:scale-105 duration-700" />
               </div>
               <div className="p-6">
                 <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mb-4">
@@ -193,19 +184,20 @@ const ExperienciasEnSuiza = () => {
             </motion.div>
             
             {/* Museos y Patrimonio */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.5,
+            delay: 0.3
+          }} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
               <div className="relative h-60 overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Museo suizo" 
-                  className="w-full h-full object-cover transition-transform hover:scale-105 duration-700" 
-                />
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Museo suizo" className="w-full h-full object-cover transition-transform hover:scale-105 duration-700" />
               </div>
               <div className="p-6">
                 <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mb-4">
@@ -229,12 +221,17 @@ const ExperienciasEnSuiza = () => {
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
+            <motion.div initial={{
+            opacity: 0,
+            x: -20
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.8
+          }}>
               <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
                 Sabores Alpinos
               </span>
@@ -293,18 +290,18 @@ const ExperienciasEnSuiza = () => {
               </Link>
             </motion.div>
             
-            <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative h-[500px] rounded-xl overflow-hidden"
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                alt="Gastronomía suiza" 
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+            <motion.div initial={{
+            opacity: 0,
+            x: 20
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.8
+          }} className="relative h-[500px] rounded-xl overflow-hidden">
+              <img alt="Gastronomía suiza" className="absolute inset-0 w-full h-full object-cover" src="/lovable-uploads/620e1156-c14c-40ee-801c-8d2553019021.png" />
             </motion.div>
           </div>
         </div>
@@ -313,13 +310,17 @@ const ExperienciasEnSuiza = () => {
       {/* Naturaleza y Paisajes */}
       <section className="py-20 bg-gray-50 overflow-hidden">
         <div className="container mx-auto px-4">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="mb-12 text-center"
-          >
+          <motion.div initial={{
+          opacity: 0,
+          y: 20
+        }} whileInView={{
+          opacity: 1,
+          y: 0
+        }} viewport={{
+          once: true
+        }} transition={{
+          duration: 0.8
+        }} className="mb-12 text-center">
             <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
               Maravillas Naturales
             </span>
@@ -331,18 +332,18 @@ const ExperienciasEnSuiza = () => {
           </motion.div>
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
-            <motion.div 
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-2 relative h-96 overflow-hidden rounded-xl"
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
-                alt="Alpes suizos" 
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+            <motion.div initial={{
+            opacity: 0,
+            y: 40
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.5
+          }} className="lg:col-span-2 relative h-96 overflow-hidden rounded-xl">
+              <img src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Alpes suizos" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
                 <div>
                   <div className="flex items-center mb-2">
@@ -357,18 +358,19 @@ const ExperienciasEnSuiza = () => {
               </div>
             </motion.div>
             
-            <motion.div 
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="relative h-96 overflow-hidden rounded-xl"
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1482192505345-5655af888cc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                alt="Lagos suizos" 
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+            <motion.div initial={{
+            opacity: 0,
+            y: 40
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.5,
+            delay: 0.2
+          }} className="relative h-96 overflow-hidden rounded-xl">
+              <img src="https://images.unsplash.com/photo-1482192505345-5655af888cc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lagos suizos" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
                 <div>
                   <div className="flex items-center mb-2">
@@ -385,18 +387,18 @@ const ExperienciasEnSuiza = () => {
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <motion.div 
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="relative h-96 overflow-hidden rounded-xl"
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1472396961693-142e6e269027?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                alt="Bosques suizos" 
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+            <motion.div initial={{
+            opacity: 0,
+            y: 40
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.5
+          }} className="relative h-96 overflow-hidden rounded-xl">
+              <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bosques suizos" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
                 <div>
                   <div className="flex items-center mb-2">
@@ -411,18 +413,19 @@ const ExperienciasEnSuiza = () => {
               </div>
             </motion.div>
             
-            <motion.div 
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="lg:col-span-2 relative h-96 overflow-hidden rounded-xl"
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
-                alt="Cascadas suizas" 
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+            <motion.div initial={{
+            opacity: 0,
+            y: 40
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.5,
+            delay: 0.2
+          }} className="lg:col-span-2 relative h-96 overflow-hidden rounded-xl">
+              <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Cascadas suizas" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
                 <div>
                   <div className="flex items-center mb-2">
@@ -452,27 +455,31 @@ const ExperienciasEnSuiza = () => {
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="order-2 lg:order-1 relative h-[500px] rounded-xl overflow-hidden"
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1611821639292-921362c3b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                alt="Innovación suiza" 
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+            <motion.div initial={{
+            opacity: 0,
+            x: -20
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.8
+          }} className="order-2 lg:order-1 relative h-[500px] rounded-xl overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1611821639292-921362c3b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Innovación suiza" className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
             
-            <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="order-1 lg:order-2"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            x: 20
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.8
+          }} className="order-1 lg:order-2">
               <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
                 Ingenio Suizo
               </span>
@@ -537,33 +544,47 @@ const ExperienciasEnSuiza = () => {
       <section className="py-20 bg-gradient-to-r from-red-600 to-red-700 text-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-3xl md:text-4xl font-bold mb-6"
-            >
+            <motion.h2 initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.6
+          }} className="text-3xl md:text-4xl font-bold mb-6">
               Crea tu experiencia suiza a medida
             </motion.h2>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-lg mb-8"
-            >
+            <motion.p initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.6,
+            delay: 0.1
+          }} className="text-lg mb-8">
               Nuestro equipo de expertos locales puede diseñar una experiencia personalizada 
               basada en tus intereses, tiempo y presupuesto. Déjanos crear un itinerario que 
               destaque lo mejor que Suiza tiene para ofrecer.
             </motion.p>
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex flex-col sm:flex-row justify-center gap-4"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.6,
+            delay: 0.2
+          }} className="flex flex-col sm:flex-row justify-center gap-4">
               <Link to="/contacto">
                 <Button size="lg" className="bg-white text-red-600 hover:bg-gray-100">
                   Contáctanos
@@ -584,13 +605,17 @@ const ExperienciasEnSuiza = () => {
       {/* Testimonios Section */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="mb-12 text-center"
-          >
+          <motion.div initial={{
+          opacity: 0,
+          y: 20
+        }} whileInView={{
+          opacity: 1,
+          y: 0
+        }} viewport={{
+          once: true
+        }} transition={{
+          duration: 0.8
+        }} className="mb-12 text-center">
             <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
               Lo que dicen nuestros viajeros
             </span>
@@ -602,19 +627,21 @@ const ExperienciasEnSuiza = () => {
           </motion.div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="bg-gray-50 p-6 rounded-xl"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.5
+          }} className="bg-gray-50 p-6 rounded-xl">
               <div className="flex items-center mb-4">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <svg key={star} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                {[1, 2, 3, 4, 5].map(star => <svg key={star} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118l-2.8-2.034c-.783-.57-.38-1.81.588-1.81h3.462a1 1 0 00.95-.69l1.07-3.292z" />
-                  </svg>
-                ))}
+                  </svg>)}
               </div>
               <p className="text-gray-700 mb-4">
                 "Una experiencia extraordinaria. Nuestro guía nos mostró lugares que jamás habríamos 
@@ -634,19 +661,22 @@ const ExperienciasEnSuiza = () => {
               </div>
             </motion.div>
             
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="bg-gray-50 p-6 rounded-xl"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.5,
+            delay: 0.1
+          }} className="bg-gray-50 p-6 rounded-xl">
               <div className="flex items-center mb-4">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <svg key={star} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                {[1, 2, 3, 4, 5].map(star => <svg key={star} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118l-2.8-2.034c-.783-.57-.38-1.81.588-1.81h3.462a1 1 0 00.95-.69l1.07-3.292z" />
-                  </svg>
-                ))}
+                  </svg>)}
               </div>
               <p className="text-gray-700 mb-4">
                 "La atención al detalle fue impresionante. Desde hoteles boutique con encanto hasta 
@@ -666,19 +696,22 @@ const ExperienciasEnSuiza = () => {
               </div>
             </motion.div>
             
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="bg-gray-50 p-6 rounded-xl"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            duration: 0.5,
+            delay: 0.2
+          }} className="bg-gray-50 p-6 rounded-xl">
               <div className="flex items-center mb-4">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <svg key={star} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                {[1, 2, 3, 4, 5].map(star => <svg key={star} xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118l-2.8-2.034c-.783-.57-.38-1.81.588-1.81h3.462a1 1 0 00.95-.69l1.07-3.292z" />
-                  </svg>
-                ))}
+                  </svg>)}
               </div>
               <p className="text-gray-700 mb-4">
                 "Viajamos con nuestra familia y Descubre Suiza creó un itinerario perfecto para todas las edades. 
@@ -702,8 +735,6 @@ const ExperienciasEnSuiza = () => {
       </section>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default ExperienciasEnSuiza;
