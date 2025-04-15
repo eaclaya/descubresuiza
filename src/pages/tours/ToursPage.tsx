@@ -11,6 +11,7 @@ import { ToursCTA } from "./components/ToursCTA";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useTourData } from "./hooks/useToursData";
 import { useTourFilters } from "./hooks/useTourFilters";
+import { motion } from "framer-motion";
 
 // Tipos
 export interface Tour {
@@ -68,14 +69,14 @@ const Tours = () => {
     show: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
+        staggerChildren: 0.15
       }
     }
   };
   
   const item = {
     hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 }
+    show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
   };
 
   return (
@@ -95,14 +96,14 @@ const Tours = () => {
       <Header />
       
       <main className="flex-grow">
-        {/* Hero section */}
+        {/* Hero section con una imagen más impactante y diseño mejorado */}
         <TourHero 
-          title="Tours en Suiza" 
-          subtitle="Descubre la belleza de Suiza con nuestros tours guiados por expertos locales"
-          bgImageUrl="/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png"
+          title="Descubre Suiza con Nuestros Tours Exclusivos" 
+          subtitle="Experiencias auténticas guiadas por expertos locales"
+          bgImageUrl="/lovable-uploads/0144ba8f-beb1-41a5-b5aa-1467c44360b0.png"
         />
         
-        {/* Search and filters section */}
+        {/* Search and filters section con diseño mejorado */}
         <section className="bg-white py-4 sticky top-[64px] z-30 border-b shadow-sm">
           <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row gap-4">
@@ -147,16 +148,21 @@ const Tours = () => {
           </div>
         </section>
         
-        {/* Tours list section */}
+        {/* Tours list section con un diseño visual más atractivo */}
         <section id="tours-section" className="py-12 bg-gray-50">
           <div className="container mx-auto px-4">
-            <div className="mb-8">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="mb-8"
+            >
               <Tabs defaultValue="all" value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <div className="flex justify-center mb-8">
-                  <TabsList className="bg-white shadow-sm">
-                    <TabsTrigger value="all" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">Todos los Tours</TabsTrigger>
-                    <TabsTrigger value="grupal" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">Tours Grupales</TabsTrigger>
-                    <TabsTrigger value="privado" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">Tours Privados</TabsTrigger>
+                  <TabsList className="bg-white shadow-md rounded-full overflow-hidden p-1">
+                    <TabsTrigger value="all" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white px-6">Todos los Tours</TabsTrigger>
+                    <TabsTrigger value="grupal" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white px-6">Tours Grupales</TabsTrigger>
+                    <TabsTrigger value="privado" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white px-6">Tours Privados</TabsTrigger>
                   </TabsList>
                 </div>
                 
@@ -201,11 +207,11 @@ const Tours = () => {
                   />
                 </TabsContent>
               </Tabs>
-            </div>
+            </motion.div>
           </div>
         </section>
         
-        {/* CTA section */}
+        {/* CTA section con diseño mejorado */}
         <ToursCTA />
       </main>
       
