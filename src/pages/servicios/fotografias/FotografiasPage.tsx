@@ -347,7 +347,7 @@ const FotografiasPage: React.FC = () => {
               <Button className="bg-white text-red-600 hover:bg-gray-100 text-lg py-6">
                 <Link to="/contacto" className="w-full">Reservar sesión ahora</Link>
               </Button>
-              <Button variant="outline" className="border-white text-white hover:bg-red-700 text-lg py-6">
+              <Button variant="outline" className="border-white text-lg py-6 bg-slate-50 text-zinc-950">
                 <Link to="/servicios" className="w-full">Ver todos los servicios</Link>
               </Button>
             </div>
