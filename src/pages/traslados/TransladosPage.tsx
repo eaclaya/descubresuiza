@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { MapPin, Car, Calendar, CheckCircle, LucideIcon, Clock, Users, Building, CreditCard, Shield } from "lucide-react";
@@ -11,7 +10,6 @@ import { Label } from "@/components/ui/label";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
-
 type VehicleType = {
   id: string;
   name: string;
@@ -19,72 +17,74 @@ type VehicleType = {
   image: string;
   price: number;
   features: string[];
-}
-
+};
 const TransladosPage = () => {
   const [fromLocation, setFromLocation] = useState("");
   const [toLocation, setToLocation] = useState("");
   const [date, setDate] = useState("");
   const [passengers, setPassengers] = useState("1");
-
-  const vehicleTypes: VehicleType[] = [
-    {
-      id: "sedan",
-      name: "Mercedes-Benz Clase E",
-      passengers: 3,
-      image: "/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png",
-      price: 120,
-      features: ["WiFi gratuito", "Agua embotellada", "Maletero espacioso", "Conductor profesional"]
-    },
-    {
-      id: "van",
-      name: "Mercedes-Benz Vito",
-      passengers: 7,
-      image: "/lovable-uploads/47f89595-5460-482c-9ec1-41536299928b.png",
-      price: 220,
-      features: ["WiFi gratuito", "Agua embotellada", "Espacio para equipaje", "Asientos reclinables", "Conductor profesional"]
-    }
-  ];
-
-  const features = [
-    {
-      icon: Clock,
-      title: "Puntualidad Garantizada",
-      description: "Nuestros conductores son rigurosamente puntuales. En caso de retraso de vuelo, monitoreamos su llegada y ajustamos el horario sin costo adicional."
-    },
-    {
-      icon: Users,
-      title: "Conductores Profesionales",
-      description: "Todos nuestros conductores son bilingües (español/inglés), profesionales y conocen perfectamente las rutas y sitios de interés en Suiza."
-    },
-    {
-      icon: Building,
-      title: "Servicio Puerta a Puerta",
-      description: "Te recogemos donde lo necesites y te llevamos exactamente a tu destino, sin paradas intermedias ni esperas."
-    },
-    {
-      icon: CreditCard,
-      title: "Precio Transparente",
-      description: "Nuestras tarifas son todo incluido, sin sorpresas ni costos ocultos. El precio que ves es el precio final."
-    },
-    {
-      icon: Shield,
-      title: "Seguridad Garantizada",
-      description: "Vehículos de alta gama con los más altos estándares de seguridad y mantenimiento regular."
-    }
-  ];
-
-  const destinations = [
-    { from: "Aeropuerto de Zúrich", to: "Centro de Zúrich", price: 120 },
-    { from: "Aeropuerto de Zúrich", to: "Lucerna", price: 290 },
-    { from: "Aeropuerto de Zúrich", to: "Interlaken", price: 480 },
-    { from: "Zúrich", to: "Lucerna", price: 280 },
-    { from: "Zúrich", to: "Berna", price: 390 },
-    { from: "Zúrich", to: "Interlaken", price: 450 }
-  ];
-
-  return (
-    <div className="flex flex-col min-h-screen">
+  const vehicleTypes: VehicleType[] = [{
+    id: "sedan",
+    name: "Mercedes-Benz Clase E",
+    passengers: 3,
+    image: "/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png",
+    price: 120,
+    features: ["WiFi gratuito", "Agua embotellada", "Maletero espacioso", "Conductor profesional"]
+  }, {
+    id: "van",
+    name: "Mercedes-Benz Vito",
+    passengers: 7,
+    image: "/lovable-uploads/47f89595-5460-482c-9ec1-41536299928b.png",
+    price: 220,
+    features: ["WiFi gratuito", "Agua embotellada", "Espacio para equipaje", "Asientos reclinables", "Conductor profesional"]
+  }];
+  const features = [{
+    icon: Clock,
+    title: "Puntualidad Garantizada",
+    description: "Nuestros conductores son rigurosamente puntuales. En caso de retraso de vuelo, monitoreamos su llegada y ajustamos el horario sin costo adicional."
+  }, {
+    icon: Users,
+    title: "Conductores Profesionales",
+    description: "Todos nuestros conductores son bilingües (español/inglés), profesionales y conocen perfectamente las rutas y sitios de interés en Suiza."
+  }, {
+    icon: Building,
+    title: "Servicio Puerta a Puerta",
+    description: "Te recogemos donde lo necesites y te llevamos exactamente a tu destino, sin paradas intermedias ni esperas."
+  }, {
+    icon: CreditCard,
+    title: "Precio Transparente",
+    description: "Nuestras tarifas son todo incluido, sin sorpresas ni costos ocultos. El precio que ves es el precio final."
+  }, {
+    icon: Shield,
+    title: "Seguridad Garantizada",
+    description: "Vehículos de alta gama con los más altos estándares de seguridad y mantenimiento regular."
+  }];
+  const destinations = [{
+    from: "Aeropuerto de Zúrich",
+    to: "Centro de Zúrich",
+    price: 120
+  }, {
+    from: "Aeropuerto de Zúrich",
+    to: "Lucerna",
+    price: 290
+  }, {
+    from: "Aeropuerto de Zúrich",
+    to: "Interlaken",
+    price: 480
+  }, {
+    from: "Zúrich",
+    to: "Lucerna",
+    price: 280
+  }, {
+    from: "Zúrich",
+    to: "Berna",
+    price: 390
+  }, {
+    from: "Zúrich",
+    to: "Interlaken",
+    price: 450
+  }];
+  return <div className="flex flex-col min-h-screen">
       <Helmet>
         <title>Servicio de Traslados en Suiza | Transporte Privado | Descubre Suiza</title>
         <meta name="description" content="Servicios exclusivos de traslados en Suiza ✓ Aeropuerto-hotel ✓ Entre ciudades ✓ Conductores profesionales bilingües ✓ Vehículos de lujo Mercedes-Benz ✓ Precio fijo sin sorpresas" />
@@ -99,7 +99,7 @@ const TransladosPage = () => {
         <SwissProgressBar />
       </div>
       
-      <main className="flex-grow pt-24 md:pt-32">
+      <main className="flex-grow pt-24 md:pt-32 py-[80px]">
         {/* Hero Section */}
         <section className="bg-gradient-to-b from-red-700 to-red-900 py-16 md:py-24 text-white">
           <div className="container mx-auto px-4">
@@ -126,12 +126,15 @@ const TransladosPage = () => {
         {/* Booking Section */}
         <section id="reservar" className="py-16 bg-white">
           <div className="container mx-auto px-4">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            duration: 0.6
+          }} className="text-center mb-12">
               <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
                 Reserva en Minutos
               </span>
@@ -150,13 +153,7 @@ const TransladosPage = () => {
                   <Label htmlFor="fromLocation">Origen</Label>
                   <div className="relative mt-1">
                     <MapPin className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                    <Input 
-                      id="fromLocation"
-                      className="pl-10" 
-                      placeholder="Aeropuerto de Zúrich, hotel, etc." 
-                      value={fromLocation}
-                      onChange={(e) => setFromLocation(e.target.value)}
-                    />
+                    <Input id="fromLocation" className="pl-10" placeholder="Aeropuerto de Zúrich, hotel, etc." value={fromLocation} onChange={e => setFromLocation(e.target.value)} />
                   </div>
                 </div>
                 
@@ -164,13 +161,7 @@ const TransladosPage = () => {
                   <Label htmlFor="toLocation">Destino</Label>
                   <div className="relative mt-1">
                     <MapPin className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                    <Input 
-                      id="toLocation"
-                      className="pl-10" 
-                      placeholder="Nombre del hotel, dirección, etc." 
-                      value={toLocation}
-                      onChange={(e) => setToLocation(e.target.value)}
-                    />
+                    <Input id="toLocation" className="pl-10" placeholder="Nombre del hotel, dirección, etc." value={toLocation} onChange={e => setToLocation(e.target.value)} />
                   </div>
                 </div>
                 
@@ -178,13 +169,7 @@ const TransladosPage = () => {
                   <Label htmlFor="date">Fecha y Hora</Label>
                   <div className="relative mt-1">
                     <Calendar className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                    <Input 
-                      id="date"
-                      className="pl-10" 
-                      type="datetime-local" 
-                      value={date}
-                      onChange={(e) => setDate(e.target.value)}
-                    />
+                    <Input id="date" className="pl-10" type="datetime-local" value={date} onChange={e => setDate(e.target.value)} />
                   </div>
                 </div>
                 
@@ -192,15 +177,7 @@ const TransladosPage = () => {
                   <Label htmlFor="passengers">Pasajeros</Label>
                   <div className="relative mt-1">
                     <Users className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                    <Input 
-                      id="passengers"
-                      className="pl-10" 
-                      type="number" 
-                      min="1" 
-                      max="7" 
-                      value={passengers}
-                      onChange={(e) => setPassengers(e.target.value)}
-                    />
+                    <Input id="passengers" className="pl-10" type="number" min="1" max="7" value={passengers} onChange={e => setPassengers(e.target.value)} />
                   </div>
                 </div>
               </div>
@@ -221,12 +198,15 @@ const TransladosPage = () => {
         {/* Vehicles Section */}
         <section id="vehiculos" className="py-16 bg-gray-50">
           <div className="container mx-auto px-4">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            duration: 0.6
+          }} className="text-center mb-12">
               <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
                 Flota Premium
               </span>
@@ -240,20 +220,17 @@ const TransladosPage = () => {
             </motion.div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {vehicleTypes.map((vehicle) => (
-                <motion.div
-                  key={vehicle.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6 }}
-                  className="bg-white rounded-xl overflow-hidden shadow-md"
-                >
+              {vehicleTypes.map(vehicle => <motion.div key={vehicle.id} initial={{
+              opacity: 0,
+              y: 20
+            }} whileInView={{
+              opacity: 1,
+              y: 0
+            }} transition={{
+              duration: 0.6
+            }} className="bg-white rounded-xl overflow-hidden shadow-md">
                   <div className="aspect-video w-full overflow-hidden">
-                    <img 
-                      src={vehicle.image} 
-                      alt={vehicle.name} 
-                      className="w-full h-full object-cover"
-                    />
+                    <img src={vehicle.image} alt={vehicle.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="p-6">
                     <div className="flex flex-wrap items-center justify-between mb-4">
@@ -267,12 +244,10 @@ const TransladosPage = () => {
                     <div className="mb-4">
                       <p className="text-sm text-gray-500 mb-2">Características del vehículo:</p>
                       <ul className="space-y-2">
-                        {vehicle.features.map((feature, index) => (
-                          <li key={index} className="flex items-center text-sm">
+                        {vehicle.features.map((feature, index) => <li key={index} className="flex items-center text-sm">
                             <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
                             {feature}
-                          </li>
-                        ))}
+                          </li>)}
                       </ul>
                     </div>
                     
@@ -286,8 +261,7 @@ const TransladosPage = () => {
                       </Button>
                     </div>
                   </div>
-                </motion.div>
-              ))}
+                </motion.div>)}
             </div>
             
             <div className="text-center mt-10">
@@ -301,12 +275,15 @@ const TransladosPage = () => {
         {/* Features Section */}
         <section id="info" className="py-16 bg-white">
           <div className="container mx-auto px-4">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            duration: 0.6
+          }} className="text-center mb-12">
               <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
                 Por Qué Elegirnos
               </span>
@@ -321,23 +298,24 @@ const TransladosPage = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {features.map((feature, index) => {
-                const Icon = feature.icon;
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow"
-                  >
+              const Icon = feature.icon;
+              return <motion.div key={index} initial={{
+                opacity: 0,
+                y: 20
+              }} whileInView={{
+                opacity: 1,
+                y: 0
+              }} transition={{
+                duration: 0.6,
+                delay: index * 0.1
+              }} className="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
                     <div className="bg-red-100 rounded-full w-12 h-12 flex items-center justify-center mb-4">
                       <Icon className="h-6 w-6 text-red-600" />
                     </div>
                     <h3 className="text-xl font-semibold mb-3 text-gray-800">{feature.title}</h3>
                     <p className="text-gray-600">{feature.description}</p>
-                  </motion.div>
-                );
-              })}
+                  </motion.div>;
+            })}
             </div>
           </div>
         </section>
@@ -345,12 +323,15 @@ const TransladosPage = () => {
         {/* Popular Routes Section */}
         <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            duration: 0.6
+          }} className="text-center mb-12">
               <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
                 Rutas Populares
               </span>
@@ -374,8 +355,7 @@ const TransladosPage = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {destinations.map((destination, index) => (
-                    <tr key={index} className="border-b border-gray-200 hover:bg-gray-50">
+                  {destinations.map((destination, index) => <tr key={index} className="border-b border-gray-200 hover:bg-gray-50">
                       <td className="px-6 py-4">{destination.from}</td>
                       <td className="px-6 py-4">{destination.to}</td>
                       <td className="px-6 py-4 font-semibold">CHF {destination.price}</td>
@@ -384,8 +364,7 @@ const TransladosPage = () => {
                           <Link to="#reservar">Reservar</Link>
                         </Button>
                       </td>
-                    </tr>
-                  ))}
+                    </tr>)}
                 </tbody>
               </table>
             </div>
@@ -400,12 +379,15 @@ const TransladosPage = () => {
         {/* FAQ Section */}
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            duration: 0.6
+          }} className="text-center mb-12">
               <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
                 Preguntas Frecuentes
               </span>
@@ -503,8 +485,6 @@ const TransladosPage = () => {
       </main>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default TransladosPage;
