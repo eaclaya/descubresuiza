@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -8,10 +7,8 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { Calendar, Camera, Check, CreditCard, Clock, MapPin } from "lucide-react";
 import SwissProgressBar from "@/components/SwissProgressBar";
-
 const FotografiasPage: React.FC = () => {
-  return (
-    <>
+  return <>
       <Helmet>
         <title>Servicios Fotográficos | Descubre Suiza</title>
         <meta name="description" content="Captura los momentos más especiales de tu viaje a Suiza con nuestras sesiones fotográficas profesionales." />
@@ -39,11 +36,7 @@ const FotografiasPage: React.FC = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
               <div className="rounded-2xl overflow-hidden shadow-lg">
-                <img 
-                  src="https://images.unsplash.com/photo-1548410828-94fa06ede73d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
-                  alt="Sesión fotográfica en los Alpes Suizos" 
-                  className="w-full h-[400px] object-cover"
-                />
+                <img alt="Sesión fotográfica en los Alpes Suizos" className="w-full h-[400px] object-cover" src="/lovable-uploads/f4bdb2a3-3109-430d-bb06-da8c2b1bf2c5.jpg" />
               </div>
               <div className="space-y-6">
                 <div>
@@ -227,11 +220,7 @@ const FotografiasPage: React.FC = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <div className="overflow-hidden rounded-xl shadow-md">
-                <img 
-                  src="https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Jungfrau, Alpes suizos" 
-                  className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105"
-                />
+                <img src="https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jungfrau, Alpes suizos" className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" />
                 <div className="p-4 bg-white">
                   <div className="flex items-center gap-2 mb-2">
                     <MapPin className="h-4 w-4 text-red-600" />
@@ -242,11 +231,7 @@ const FotografiasPage: React.FC = () => {
               </div>
               
               <div className="overflow-hidden rounded-xl shadow-md">
-                <img 
-                  src="https://images.unsplash.com/photo-1515488764276-beab7607c1e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Lago de Lucerna" 
-                  className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105"
-                />
+                <img src="https://images.unsplash.com/photo-1515488764276-beab7607c1e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lago de Lucerna" className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" />
                 <div className="p-4 bg-white">
                   <div className="flex items-center gap-2 mb-2">
                     <MapPin className="h-4 w-4 text-red-600" />
@@ -257,11 +242,7 @@ const FotografiasPage: React.FC = () => {
               </div>
               
               <div className="overflow-hidden rounded-xl shadow-md">
-                <img 
-                  src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Casco antiguo de Zürich" 
-                  className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105"
-                />
+                <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Casco antiguo de Zürich" className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" />
                 <div className="p-4 bg-white">
                   <div className="flex items-center gap-2 mb-2">
                     <MapPin className="h-4 w-4 text-red-600" />
@@ -272,11 +253,7 @@ const FotografiasPage: React.FC = () => {
               </div>
               
               <div className="overflow-hidden rounded-xl shadow-md">
-                <img 
-                  src="https://images.unsplash.com/photo-1585009467802-3c0371cbf0c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Glaciar Aletsch" 
-                  className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105"
-                />
+                <img src="https://images.unsplash.com/photo-1585009467802-3c0371cbf0c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Glaciar Aletsch" className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" />
                 <div className="p-4 bg-white">
                   <div className="flex items-center gap-2 mb-2">
                     <MapPin className="h-4 w-4 text-red-600" />
@@ -287,11 +264,7 @@ const FotografiasPage: React.FC = () => {
               </div>
               
               <div className="overflow-hidden rounded-xl shadow-md">
-                <img 
-                  src="https://images.unsplash.com/photo-1583729897447-bedca9453e1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Viñedos de Lavaux" 
-                  className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105"
-                />
+                <img src="https://images.unsplash.com/photo-1583729897447-bedca9453e1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Viñedos de Lavaux" className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" />
                 <div className="p-4 bg-white">
                   <div className="flex items-center gap-2 mb-2">
                     <MapPin className="h-4 w-4 text-red-600" />
@@ -302,11 +275,7 @@ const FotografiasPage: React.FC = () => {
               </div>
               
               <div className="overflow-hidden rounded-xl shadow-md">
-                <img 
-                  src="https://images.unsplash.com/photo-1535231540604-72e8fbaf8cdb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                  alt="Castillo de Chillon" 
-                  className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105"
-                />
+                <img src="https://images.unsplash.com/photo-1535231540604-72e8fbaf8cdb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Castillo de Chillon" className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" />
                 <div className="p-4 bg-white">
                   <div className="flex items-center gap-2 mb-2">
                     <MapPin className="h-4 w-4 text-red-600" />
@@ -445,8 +414,6 @@ const FotografiasPage: React.FC = () => {
       </section>
       
       <Footer />
-    </>
-  );
+    </>;
 };
-
 export default FotografiasPage;
