@@ -1,247 +1,76 @@
-import { useState, useEffect, useRef } from "react";
-import { ChevronRight, ChevronDown, ChevronLeft } from "lucide-react";
+
+import React from "react";
 import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
+import { ChevronDown, Calendar, Route } from "lucide-react";
+import { motion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 
 const HeroSection = () => {
-  const [backgroundIndex, setBackgroundIndex] = useState(0);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-  const autoplayTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const { t, getLocalizedPath } = useLanguage();
   
-  const backgrounds = [
-    {
-      image: "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png",
-      title: "Mirador en los Alpes Suizos",
-      subtitle: "Experiencias únicas sobre las nubes"
-    },
-    {
-      image: "/lovable-uploads/11a2ebc2-32d4-45bc-9095-018f9bd7ec0a.png",
-      title: "Descubre Zúrich",
-      subtitle: "Historia, cultura y belleza junto al río Limmat"
-    },
-    {
-      image: "/lovable-uploads/2eca5d62-53c7-47ea-a14a-04cca3059383.png",
-      title: "Valles alpinos y cascadas",
-      subtitle: "Naturaleza en su máximo esplendor"
-    }
-  ];
-
-  const startAutoplay = () => {
-    if (autoplayTimerRef.current) {
-      clearInterval(autoplayTimerRef.current);
-    }
-    
-    autoplayTimerRef.current = setInterval(() => {
-      if (!isVideoPlaying) {
-        setBackgroundIndex((prevIndex) => (prevIndex + 1) % backgrounds.length);
-      }
-    }, 6000);
-  };
-
-  useEffect(() => {
-    startAutoplay();
-    
-    return () => {
-      if (autoplayTimerRef.current) {
-        clearInterval(autoplayTimerRef.current);
-      }
-    };
-  }, [isVideoPlaying]);
-
-  const handleLearnMore = () => {
-    const featuresSection = document.getElementById("features");
+  const scrollToFeatures = () => {
+    const featuresSection = document.getElementById('features');
     if (featuresSection) {
-      featuresSection.scrollIntoView({ behavior: "smooth" });
+      featuresSection.scrollIntoView({
+        behavior: 'smooth'
+      });
     }
-  };
-
-  const handlePrevSlide = () => {
-    setBackgroundIndex((prevIndex) => 
-      prevIndex === 0 ? backgrounds.length - 1 : prevIndex - 1
-    );
-    startAutoplay();
-  };
-
-  const handleNextSlide = () => {
-    setBackgroundIndex((prevIndex) => 
-      (prevIndex + 1) % backgrounds.length
-    );
-    startAutoplay();
-  };
-
-  const handlePlayVideo = () => {
-    setIsVideoPlaying(true);
-  };
-
-  const handleCloseVideo = () => {
-    setIsVideoPlaying(false);
   };
 
   return (
-    <section className="relative h-screen w-full overflow-hidden">
-      {backgrounds.map((bg, index) => (
-        <div
-          key={index}
-          className={`absolute inset-0 transition-opacity duration-2000 ${
-            backgroundIndex === index ? "opacity-100" : "opacity-0"
-          }`}
+    <section className="relative h-screen bg-cover bg-center" style={{ 
+      backgroundImage: `url('/lovable-uploads/0f4dceda-9983-4ae8-9c5e-a1aafa7ede1e.jpg')` 
+    }}>
+      <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30" />
+      
+      <div className="container mx-auto px-4 relative z-10 h-full flex flex-col justify-center">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="max-w-3xl"
         >
-          <div className="absolute inset-0 bg-black/30 z-10"></div>
-          <img
-            src={bg.image}
-            alt={bg.title}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-        </div>
-      ))}
-
-      <div className="relative z-20 h-full flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 text-white">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={backgroundIndex}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.7 }}
-            className="max-w-4xl mx-auto"
-          >
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="bg-red-600 text-white px-4 py-1 rounded-full text-sm font-semibold inline-block mb-4"
-            >
-              Más de 15 años de experiencia
-            </motion.span>
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg"
-            >
-              {backgrounds[backgroundIndex].title}
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto drop-shadow-md"
-            >
-              {backgrounds[backgroundIndex].subtitle}
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            >
-              <Button
-                asChild
-                className="bg-red-600 hover:bg-red-700 text-white rounded-full px-8 py-6 text-lg font-semibold"
-              >
-                <Link to="/tours">
-                  Reserva tu Tour <ChevronRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-              <Button
-                variant="outline"
-                onClick={handleLearnMore}
-                className="bg-transparent hover:bg-white/10 text-white border-white rounded-full px-8 py-6 text-lg font-semibold"
-              >
-                Descubre más <ChevronDown className="ml-2 h-5 w-5" />
-              </Button>
-            </motion.div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      <div className="absolute z-20 bottom-24 left-0 right-0 flex justify-center items-center gap-4">
-        <button 
-          onClick={handlePrevSlide}
-          className="p-2 rounded-full bg-white/20 hover:bg-white/40 text-white transition-colors"
-          aria-label="Imagen anterior"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        
-        <div className="flex gap-2">
-          {backgrounds.map((_, index) => (
-            <button 
-              key={index}
-              onClick={() => {
-                setBackgroundIndex(index);
-                startAutoplay();
-              }}
-              className={`w-3 h-3 rounded-full transition-colors ${
-                backgroundIndex === index ? "bg-white" : "bg-white/40 hover:bg-white/60"
-              }`}
-              aria-label={`Ir a la diapositiva ${index + 1}`}
-            />
-          ))}
-        </div>
-        
-        <button 
-          onClick={handleNextSlide}
-          className="p-2 rounded-full bg-white/20 hover:bg-white/40 text-white transition-colors"
-          aria-label="Imagen siguiente"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
-      </div>
-
-      <AnimatePresence>
-        {isVideoPlaying && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
-          >
-            <motion.div
-              initial={{ scale: 0.9 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.9 }}
-              className="relative w-full max-w-5xl aspect-video bg-black"
-            >
-              <button
-                onClick={handleCloseVideo}
-                className="absolute -top-12 right-0 text-white hover:text-red-500"
-              >
-                Cerrar video
-              </button>
-              <iframe
-                width="100%"
-                height="100%"
-                src="https://www.youtube.com/embed/linYDTyIPnI?autoplay=1"
-                title="Suiza Video"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20">
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="flex flex-col items-center"
-        >
-          <a 
-            href="#features"
-            onClick={(e) => {
-              e.preventDefault();
-              handleLearnMore();
-            }}
-            className="flex flex-col items-center text-white hover:text-white/80 transition-colors"
-          >
-            <span className="text-sm mb-2 font-medium">Descubre más</span>
-            <ChevronDown className="h-6 w-6" />
-          </a>
+          <div className="inline-block bg-red-600 text-white px-3 py-1 text-sm font-medium rounded-full mb-4">
+            {t('hero.experience')}
+          </div>
+          
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+            {t('hero.title') || "Descubre Suiza con guías locales expertos"}
+          </h1>
+          
+          <p className="text-xl text-white/90 mb-8 max-w-2xl">
+            {t('hero.subtitle') || "Tours privados personalizados para descubrir la auténtica Suiza. Traslados, guías en español y experiencias exclusivas."}
+          </p>
+          
+          <div className="flex flex-wrap gap-4">
+            <Button size="lg" className="bg-red-600 hover:bg-red-700" asChild>
+              <Link to={getLocalizedPath("/tours")}>{t('hero.bookTour')}</Link>
+            </Button>
+            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black" onClick={scrollToFeatures}>
+              {t('hero.discoverMore')}
+            </Button>
+          </div>
         </motion.div>
+      </div>
+      
+      <div className="absolute bottom-10 left-0 right-0 flex justify-center">
+        <motion.button
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1, duration: 0.5 }}
+          onClick={scrollToFeatures}
+          className="bg-white/10 hover:bg-white/20 p-3 rounded-full backdrop-blur-sm text-white transition-colors"
+          aria-label={t('misc.scrollDown') || "Bajar"}
+        >
+          <ChevronDown />
+        </motion.button>
+      </div>
+      
+      <div className="absolute bottom-0 left-0 w-full">
+        <svg className="w-full text-white" viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path fill="currentColor" d="M0,96L80,80C160,64,320,32,480,32C640,32,800,64,960,69.3C1120,75,1280,53,1360,42.7L1440,32L1440,100L1360,100C1280,100,1120,100,960,100C800,100,640,100,480,100C320,100,160,100,80,100L0,100Z"></path>
+        </svg>
       </div>
     </section>
   );

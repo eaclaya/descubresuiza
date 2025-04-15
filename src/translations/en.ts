@@ -1,3 +1,4 @@
+
 const en = {
   // Main Navigation
   nav: {
@@ -8,7 +9,8 @@ const en = {
     about: "About Us",
     contact: "Contact",
     customTour: "Custom Tour",
-    book: "Book Now"
+    book: "Book Now",
+    admin: "Administration"
   },
   // Tours
   tours: {
@@ -19,14 +21,55 @@ const en = {
     custom: "Custom Tour",
     popular: "Most Popular",
     details: "View details",
-    book: "Book tour"
+    book: "Book tour",
+    viewAll: "View all tours",
+    customTour: "Customized tour",
+    title: "Our tours",
+    since: "Since"
   },
   // Services
   services: {
     transfers: "Transfers",
     guides: "Tour Guides",
     photography: "Photo Sessions",
-    consulting: "Travel Consulting"
+    consulting: "Travel Consulting",
+    title: "Our Services",
+    intro: "Discover all our options for exploring Switzerland",
+    since: "Since",
+    description: {
+      part1: "At Discover Switzerland, we specialize in creating memorable experiences for travelers who want to discover the best of Switzerland with expert local guides.",
+      part2: "We offer private tours, exclusive transfers, and photography services to make your trip perfect from start to finish."
+    },
+    whyChooseUs: "Why Choose Us?",
+    whyChooseUsDesc: "With over 15 years of experience in Swiss tourism, we know exactly how to make your visit unforgettable.",
+    features: {
+      experience: "Proven Experience",
+      experienceDesc: "Over 15 years organizing tours in Switzerland",
+      localKnowledge: "Local Knowledge",
+      localKnowledgeDesc: "Native guides who know every corner",
+      personalService: "Personalized Service",
+      personalServiceDesc: "We adapt each tour to your needs",
+      securePayment: "Secure Payment",
+      securePaymentDesc: "Multiple secure payment options",
+      imageAlt: "Tour guide in the Swiss Alps"
+    },
+    cta: {
+      title: "Ready to discover Switzerland?",
+      description: "Book now and get ready to experience unique moments with our team of local experts.",
+      contactNow: "Contact now",
+      viewTours: "View all tours",
+      taxIncluded: "All prices include applicable taxes and fees",
+      features: {
+        availability: "Year-round availability",
+        availabilityDesc: "Tours running 365 days",
+        smallGroups: "Small groups",
+        smallGroupsDesc: "Maximum 7 people per group",
+        duration: "Flexible duration",
+        durationDesc: "From 4 hours to several days",
+        payment: "Secure payment",
+        paymentDesc: "Multiple methods accepted"
+      }
+    }
   },
   // About Us
   about: {
@@ -48,7 +91,9 @@ const en = {
   hero: {
     experience: "Over 15 years of experience",
     bookTour: "Book Your Tour",
-    discoverMore: "Discover More"
+    discoverMore: "Discover More",
+    title: "Discover Switzerland with expert local guides",
+    subtitle: "Customized private tours to discover authentic Switzerland. Transfers, English-speaking guides, and exclusive experiences."
   },
   // Footer
   footer: {
@@ -79,7 +124,9 @@ const en = {
     closeMenu: "Close menu",
     openSubmenu: "Open submenu",
     closeSubmenu: "Close submenu",
-    menu: "Menu"
+    menu: "Menu",
+    notifications: "Notifications",
+    scrollDown: "Scroll down"
   },
   // SEO
   seo: {
@@ -97,15 +144,18 @@ const en = {
     },
     alps: {
       title: "Swiss Alps Tour | Grindelwald, Lauterbrunnen | Discover Switzerland",
-      description: "Private tour through the Swiss Alps. Visit Grindelwald and Lauterbrunnen. Expert local guides. Lake Lungern and Giessbach Falls."
+      description: "Private tour through the Swiss Alps. Visit Grindelwald and Lauterbrunnen. Expert local guides. Lake Lungern and Giessbach Falls.",
+      imageAlt: "Panoramic views of the Swiss Alps with snow-capped mountains"
     },
     appenzell: {
       title: "Appenzell Tour | Traditional Switzerland | Discover Switzerland",
-      description: "Private tour of Appenzell. Visit Kronberg Schlitteln, Brauerei Locher, and Chocolarium. Local guide. Authentic cuisine."
+      description: "Private tour of Appenzell. Visit Kronberg Schlitteln, Brauerei Locher, and Chocolarium. Local guide. Authentic cuisine.",
+      imageAlt: "Traditional villages and landscapes of Appenzell"
     },
     pack: {
       title: "Promotional 3-Tour Pack | Zurich, Alps, and Appenzell | Discover Switzerland",
-      description: "Exclusive pack of 3 private tours in Switzerland. Visit Zurich, the Swiss Alps, and Appenzell. Expert guides. Save up to 20%."
+      description: "Exclusive pack of 3 private tours in Switzerland. Visit Zurich, the Swiss Alps, and Appenzell. Expert guides. Save up to 20%.",
+      imageAlt: "Collage of Swiss destinations included in the promotional pack"
     },
     custom: {
       title: "Custom Tailored Tour | Discover Switzerland",
@@ -162,6 +212,7 @@ const en = {
     included: "Included",
     notIncluded: "Not Included",
     itinerary: "Itinerary",
+    itineraryDesc: "Below is the detailed itinerary of the tour with all stops and activities.",
     meetingPoint: "Meeting Point",
     price: "Price",
     from: "From",
@@ -171,7 +222,8 @@ const en = {
     selectPeople: "Number of people",
     bookingButton: "Book Now",
     hours: "hours",
-    days: "days"
+    days: "days",
+    entryIncluded: "Entry included"
   },
   // Error messages
   errors: {
@@ -200,7 +252,14 @@ const en = {
     bookATour: "Book a Tour",
     loyalty: "Loyalty Program",
     points: "points",
-    statistics: "My Statistics"
+    statistics: "My Statistics",
+    stats: {
+      title: "My statistics",
+      completedTours: "Completed tours",
+      visitedDestinations: "Visited destinations",
+      peopleInTours: "People in your tours",
+      upcomingTours: "Upcoming tours"
+    }
   }
 };
 

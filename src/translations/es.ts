@@ -1,3 +1,4 @@
+
 const es = {
   // Navegación principal
   nav: {
@@ -8,7 +9,8 @@ const es = {
     about: "Sobre Nosotros",
     contact: "Contacto",
     customTour: "Tour Personalizado",
-    book: "Reservar"
+    book: "Reservar",
+    admin: "Administración"
   },
   // Tours
   tours: {
@@ -19,14 +21,55 @@ const es = {
     custom: "Tour Personalizado",
     popular: "Lo más deseado",
     details: "Ver detalles",
-    book: "Reservar tour"
+    book: "Reservar tour",
+    viewAll: "Ver todos los tours",
+    customTour: "Tour personalizado",
+    title: "Nuestros tours",
+    since: "Desde"
   },
   // Servicios
   services: {
     transfers: "Traslados",
     guides: "Guías Turísticos",
     photography: "Sesiones Fotográficas",
-    consulting: "Consultoría de Viaje"
+    consulting: "Consultoría de Viaje",
+    title: "Nuestros Servicios",
+    intro: "Descubre todas nuestras opciones para explorar Suiza",
+    since: "Desde",
+    description: {
+      part1: "En Descubre Suiza, nos especializamos en crear experiencias memorables para viajeros que desean conocer lo mejor de Suiza con guías locales expertos.",
+      part2: "Ofrecemos tours privados, traslados exclusivos y servicios fotográficos para que tu viaje sea perfecto de principio a fin."
+    },
+    whyChooseUs: "¿Por qué elegirnos?",
+    whyChooseUsDesc: "Con más de 15 años de experiencia en turismo suizo, sabemos exactamente cómo hacer que tu visita sea inolvidable.",
+    features: {
+      experience: "Experiencia probada",
+      experienceDesc: "Más de 15 años organizando tours en Suiza",
+      localKnowledge: "Conocimiento local",
+      localKnowledgeDesc: "Guías nativos que conocen cada rincón",
+      personalService: "Servicio personalizado",
+      personalServiceDesc: "Adaptamos cada tour a tus necesidades",
+      securePayment: "Pago seguro",
+      securePaymentDesc: "Múltiples opciones de pago seguras",
+      imageAlt: "Guía turístico en los Alpes Suizos"
+    },
+    cta: {
+      title: "¿Listo para descubrir Suiza?",
+      description: "Reserva ahora y prepárate para vivir una experiencia única con nuestro equipo de expertos locales.",
+      contactNow: "Contactar ahora",
+      viewTours: "Ver todos los tours",
+      taxIncluded: "Todos los precios incluyen impuestos y tasas aplicables",
+      features: {
+        availability: "Disponibilidad todo el año",
+        availabilityDesc: "Tours operativos 365 días",
+        smallGroups: "Grupos pequeños",
+        smallGroupsDesc: "Máximo 7 personas por grupo",
+        duration: "Duración flexible",
+        durationDesc: "De 4 horas a varios días",
+        payment: "Pago seguro",
+        paymentDesc: "Múltiples métodos aceptados"
+      }
+    }
   },
   // Sobre Nosotros
   about: {
@@ -48,7 +91,9 @@ const es = {
   hero: {
     experience: "Más de 15 años de experiencia",
     bookTour: "Reserva tu Tour",
-    discoverMore: "Descubre más"
+    discoverMore: "Descubre más",
+    title: "Descubre Suiza con guías locales expertos",
+    subtitle: "Tours privados personalizados para descubrir la auténtica Suiza. Traslados, guías en español y experiencias exclusivas."
   },
   // Footer
   footer: {
@@ -79,7 +124,9 @@ const es = {
     closeMenu: "Cerrar menú",
     openSubmenu: "Abrir submenú",
     closeSubmenu: "Cerrar submenú",
-    menu: "Menú"
+    menu: "Menú",
+    notifications: "Notificaciones",
+    scrollDown: "Bajar"
   },
   // SEO
   seo: {
@@ -97,15 +144,18 @@ const es = {
     },
     alps: {
       title: "Tour de los Alpes Suizos | Grindelwald, Lauterbrunnen | Descubre Suiza",
-      description: "Tour privado por los Alpes Suizos. Visita Grindelwald y Lauterbrunnen. Guías locales expertos. Lago Lungern y Cataratas Giessbach."
+      description: "Tour privado por los Alpes Suizos. Visita Grindelwald y Lauterbrunnen. Guías locales expertos. Lago Lungern y Cataratas Giessbach.",
+      imageAlt: "Vistas panorámicas de los Alpes Suizos con montañas nevadas"
     },
     appenzell: {
       title: "Tour de Appenzell | Suiza Tradicional | Descubre Suiza",
-      description: "Tour privado por Appenzell. Visita Kronberg Schlitteln, Brauerei Locher y Chocolarium. Guía local. Gastronomía auténtica."
+      description: "Tour privado por Appenzell. Visita Kronberg Schlitteln, Brauerei Locher y Chocolarium. Guía local. Gastronomía auténtica.",
+      imageAlt: "Pueblos tradicionales y paisajes de Appenzell"
     },
     pack: {
       title: "Pack Promocional 3 Tours | Zúrich, Alpes y Appenzell | Descubre Suiza",
-      description: "Pack exclusivo de 3 tours privados en Suiza. Visita Zúrich, los Alpes Suizos y Appenzell. Guías expertos. Ahorra hasta un 20%."
+      description: "Pack exclusivo de 3 tours privados en Suiza. Visita Zúrich, los Alpes Suizos y Appenzell. Guías expertos. Ahorra hasta un 20%.",
+      imageAlt: "Collage de destinos suizos incluidos en el pack promocional"
     },
     custom: {
       title: "Tour Personalizado a Medida | Descubre Suiza",
@@ -121,57 +171,59 @@ const es = {
     },
     about: {
       title: "Sobre Nosotros | Descubre Suiza | Guías Locales Expertos",
-      description: "Conoce al equipo de Descubre Suiza. Más de 15 años de experiencia organizando tours privados por Suiza con guías locales expertos."
+      description: "Conoce al equipo de Descubre Suiza. Más de 15 años de experiencia organizando tours privados en Suiza con guías locales expertos."
     },
     notFound: {
-      title: "Página no encontrada | Error 404 | Descubre Suiza",
+      title: "Página No Encontrada | Error 404 | Descubre Suiza",
       description: "Lo sentimos, la página que buscas no existe o ha sido movida. Explora nuestros tours privados en Suiza con guías locales expertos."
     }
   },
-  // Botones
+  // Buttons
   buttons: {
-    bookNow: "Reservar ahora",
-    readMore: "Leer más",
-    viewDetails: "Ver detalles",
-    addToCart: "Añadir al carrito",
+    bookNow: "Reservar Ahora",
+    readMore: "Leer Más",
+    viewDetails: "Ver Detalles",
+    addToCart: "Añadir al Carrito",
     contactUs: "Contáctanos",
-    learnMore: "Saber más",
-    seeAll: "Ver todos",
-    viewTours: "Ver tours",
-    goBack: "Volver atrás",
-    goHome: "Ir a inicio"
+    learnMore: "Conoce Más",
+    seeAll: "Ver Todo",
+    viewTours: "Ver Tours",
+    goBack: "Volver Atrás",
+    goHome: "Ir a Inicio"
   },
   // Cart
   cart: {
-    title: "Tu carrito",
+    title: "Tu Carrito",
     empty: "Tu carrito está vacío",
     addItems: "Añade tours a tu carrito para continuar",
     total: "Total",
-    checkout: "Finalizar compra",
-    continueShopping: "Continuar comprando",
+    checkout: "Finalizar Compra",
+    continueShopping: "Seguir Comprando",
     remove: "Eliminar",
-    summary: "Resumen de la compra",
-    addedToCart: "¡Agregado al carrito!",
-    hasBeenAddedToCart: "ha sido agregado a tu carrito",
-    errorAddingToCart: "No se pudo agregar al carrito. Intenta nuevamente.",
-    adding: "Agregando..."
+    summary: "Resumen del Pedido",
+    addedToCart: "¡Añadido al carrito!",
+    hasBeenAddedToCart: "ha sido añadido a tu carrito",
+    errorAddingToCart: "No se pudo añadir al carrito. Inténtalo de nuevo.",
+    adding: "Añadiendo..."
   },
   // Tour details
   tourDetails: {
     duration: "Duración",
     included: "Incluido",
-    notIncluded: "No incluido",
+    notIncluded: "No Incluido",
     itinerary: "Itinerario",
-    meetingPoint: "Punto de encuentro",
+    itineraryDesc: "A continuación se muestra el itinerario detallado del tour con todas las paradas y actividades.",
+    meetingPoint: "Punto de Encuentro",
     price: "Precio",
     from: "Desde",
     perPerson: "por persona",
-    bookingForm: "Formulario de reserva",
-    selectDate: "Seleccionar fecha",
+    bookingForm: "Formulario de Reserva",
+    selectDate: "Selecciona Fecha",
     selectPeople: "Número de personas",
-    bookingButton: "Reservar ahora",
+    bookingButton: "Reservar Ahora",
     hours: "horas",
-    days: "días"
+    days: "días",
+    entryIncluded: "Entrada incluida"
   },
   // Error messages
   errors: {
@@ -179,28 +231,35 @@ const es = {
     somethingWrong: "Algo salió mal",
     tryAgain: "Inténtalo de nuevo",
     required: "Este campo es obligatorio",
-    invalidEmail: "Correo electrónico no válido",
-    invalidPhone: "Número de teléfono no válido",
+    invalidEmail: "Dirección de correo inválida",
+    invalidPhone: "Número de teléfono inválido",
     error: "Error"
   },
   // Reviews
   reviews: {
-    title: "Opiniones de nuestros clientes",
+    title: "Opiniones de Clientes",
     rating: "Valoración",
-    writeReview: "Escribir una opinión",
-    readMore: "Leer más opiniones"
+    writeReview: "Escribe una Opinión",
+    readMore: "Leer Más Opiniones"
   },
   // Dashboard
   dashboard: {
     welcome: "Bienvenido/a",
-    upcomingTours: "Próximos tours",
-    pastTours: "Tours realizados",
-    noUpcomingTours: "No tienes próximos tours",
-    noPastTours: "No has realizado tours aún",
-    bookATour: "Reservar un tour",
-    loyalty: "Programa de fidelidad",
+    upcomingTours: "Próximos Tours",
+    pastTours: "Tours Pasados",
+    noUpcomingTours: "No tienes tours próximos",
+    noPastTours: "No has realizado ningún tour aún",
+    bookATour: "Reservar un Tour",
+    loyalty: "Programa de Fidelidad",
     points: "puntos",
-    statistics: "Mis estadísticas"
+    statistics: "Mis Estadísticas",
+    stats: {
+      title: "Mis estadísticas",
+      completedTours: "Tours completados",
+      visitedDestinations: "Destinos visitados",
+      peopleInTours: "Acompañantes",
+      upcomingTours: "Tours próximos"
+    }
   }
 };
 

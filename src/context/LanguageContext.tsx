@@ -140,6 +140,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
           if (fallback && typeof fallback === 'object' && fbKey in fallback) {
             fallback = fallback[fbKey];
           } else {
+            console.warn(`Translation key not found: ${key}`);
             return key; // Return key if not found in fallback
           }
         }
@@ -163,10 +164,11 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
       ? `/${newLanguage.urlPrefix}${pathWithoutLang}` 
       : pathWithoutLang;
     
-    // Navigate to new localized path
-    navigate(newPath);
+    // Navigate to new localized path with a page reload to ensure all translations are applied
+    // This is a more reliable method for ensuring all components re-render with new translations
+    window.location.href = window.location.origin + newPath;
     
-    // Dispatch event for components that need to know about language changes
+    // Still dispatch the event for components that might be listening
     window.dispatchEvent(new CustomEvent('languageChanged', { detail: newLanguage }));
   };
 

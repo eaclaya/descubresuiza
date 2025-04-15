@@ -9,7 +9,8 @@ const it = {
     about: "Chi Siamo",
     contact: "Contatti",
     customTour: "Tour Personalizzato",
-    book: "Prenota"
+    book: "Prenota",
+    admin: "Amministrazione"
   },
   // Tours
   tours: {
@@ -20,14 +21,55 @@ const it = {
     custom: "Tour Personalizzato",
     popular: "Più Popolare",
     details: "Vedi dettagli",
-    book: "Prenota tour"
+    book: "Prenota tour",
+    viewAll: "Vedi tutti i tour",
+    customTour: "Tour personalizzato",
+    title: "I nostri tour",
+    since: "Dal"
   },
   // Servizi
   services: {
     transfers: "Trasferimenti",
     guides: "Guide Turistiche",
     photography: "Sessioni Fotografiche",
-    consulting: "Consulenza di Viaggio"
+    consulting: "Consulenza di Viaggio",
+    title: "I Nostri Servizi",
+    intro: "Scopri tutte le nostre opzioni per esplorare la Svizzera",
+    since: "Dal",
+    description: {
+      part1: "In Scopri la Svizzera, ci specializziamo nella creazione di esperienze memorabili per i viaggiatori che desiderano scoprire il meglio della Svizzera con guide locali esperte.",
+      part2: "Offriamo tour privati, trasferimenti esclusivi e servizi fotografici per rendere il tuo viaggio perfetto dall'inizio alla fine."
+    },
+    whyChooseUs: "Perché sceglierci?",
+    whyChooseUsDesc: "Con oltre 15 anni di esperienza nel turismo svizzero, sappiamo esattamente come rendere la tua visita indimenticabile.",
+    features: {
+      experience: "Esperienza comprovata",
+      experienceDesc: "Oltre 15 anni di organizzazione di tour in Svizzera",
+      localKnowledge: "Conoscenza locale",
+      localKnowledgeDesc: "Guide native che conoscono ogni angolo",
+      personalService: "Servizio personalizzato",
+      personalServiceDesc: "Adattiamo ogni tour alle tue esigenze",
+      securePayment: "Pagamento sicuro",
+      securePaymentDesc: "Molteplici opzioni di pagamento sicure",
+      imageAlt: "Guida turistica nelle Alpi Svizzere"
+    },
+    cta: {
+      title: "Pronto a scoprire la Svizzera?",
+      description: "Prenota ora e preparati a vivere un'esperienza unica con il nostro team di esperti locali.",
+      contactNow: "Contattaci ora",
+      viewTours: "Vedi tutti i tour",
+      taxIncluded: "Tutti i prezzi includono tasse e imposte applicabili",
+      features: {
+        availability: "Disponibilità tutto l'anno",
+        availabilityDesc: "Tour operativi 365 giorni",
+        smallGroups: "Piccoli gruppi",
+        smallGroupsDesc: "Massimo 7 persone per gruppo",
+        duration: "Durata flessibile",
+        durationDesc: "Da 4 ore a più giorni",
+        payment: "Pagamento sicuro",
+        paymentDesc: "Molteplici metodi accettati"
+      }
+    }
   },
   // Chi Siamo
   about: {
@@ -49,7 +91,9 @@ const it = {
   hero: {
     experience: "Più di 15 anni di esperienza",
     bookTour: "Prenota il Tuo Tour",
-    discoverMore: "Scopri di Più"
+    discoverMore: "Scopri di Più",
+    title: "Scopri la Svizzera con guide locali esperte",
+    subtitle: "Tour privati personalizzati per scoprire l'autentica Svizzera. Trasferimenti, guide in italiano ed esperienze esclusive."
   },
   // Footer
   footer: {
@@ -80,7 +124,9 @@ const it = {
     closeMenu: "Chiudi menu",
     openSubmenu: "Apri sottomenu",
     closeSubmenu: "Chiudi sottomenu",
-    menu: "Menu"
+    menu: "Menu",
+    notifications: "Notifiche",
+    scrollDown: "Scorri verso il basso"
   },
   // SEO
   seo: {
@@ -98,15 +144,18 @@ const it = {
     },
     alps: {
       title: "Tour delle Alpi Svizzere | Grindelwald, Lauterbrunnen | Scopri la Svizzera",
-      description: "Tour privato attraverso le Alpi Svizzere. Visita Grindelwald e Lauterbrunnen. Guide locali esperte. Lago Lungern e Cascate di Giessbach."
+      description: "Tour privato attraverso le Alpi Svizzere. Visita Grindelwald e Lauterbrunnen. Guide locali esperte. Lago Lungern e Cascate di Giessbach.",
+      imageAlt: "Viste panoramiche delle Alpi Svizzere con montagne innevate"
     },
     appenzell: {
       title: "Tour di Appenzell | Svizzera Tradizionale | Scopri la Svizzera",
-      description: "Tour privato di Appenzell. Visita Kronberg Schlitteln, Brauerei Locher e Chocolarium. Guida locale. Cucina autentica."
+      description: "Tour privato di Appenzell. Visita Kronberg Schlitteln, Brauerei Locher e Chocolarium. Guida locale. Cucina autentica.",
+      imageAlt: "Villaggi tradizionali e paesaggi di Appenzell"
     },
     pack: {
       title: "Pacchetto Promozionale 3 Tour | Zurigo, Alpi e Appenzell | Scopri la Svizzera",
-      description: "Pacchetto esclusivo di 3 tour privati in Svizzera. Visita Zurigo, le Alpi Svizzere e Appenzell. Guide esperte. Risparmia fino al 20%."
+      description: "Pacchetto esclusivo di 3 tour privati in Svizzera. Visita Zurigo, le Alpi Svizzere e Appenzell. Guide esperte. Risparmia fino al 20%.",
+      imageAlt: "Collage di destinazioni svizzere incluse nel pacchetto promozionale"
     },
     custom: {
       title: "Tour Personalizzato su Misura | Scopri la Svizzera",
@@ -151,7 +200,11 @@ const it = {
     checkout: "Completa l'Acquisto",
     continueShopping: "Continua lo Shopping",
     remove: "Rimuovi",
-    summary: "Riepilogo dell'Ordine"
+    summary: "Riepilogo dell'Ordine",
+    addedToCart: "Aggiunto al carrello!",
+    hasBeenAddedToCart: "è stato aggiunto al tuo carrello",
+    errorAddingToCart: "Impossibile aggiungere al carrello. Riprova.",
+    adding: "Aggiungendo..."
   },
   // Dettagli tour
   tourDetails: {
@@ -159,6 +212,7 @@ const it = {
     included: "Incluso",
     notIncluded: "Non Incluso",
     itinerary: "Itinerario",
+    itineraryDesc: "Di seguito è riportato l'itinerario dettagliato del tour con tutte le fermate e le attività.",
     meetingPoint: "Punto d'Incontro",
     price: "Prezzo",
     from: "Da",
@@ -168,7 +222,8 @@ const it = {
     selectPeople: "Numero di persone",
     bookingButton: "Prenota Ora",
     hours: "ore",
-    days: "giorni"
+    days: "giorni",
+    entryIncluded: "Ingresso incluso"
   },
   // Messaggi di errore
   errors: {
@@ -177,7 +232,8 @@ const it = {
     tryAgain: "Riprova",
     required: "Questo campo è obbligatorio",
     invalidEmail: "Indirizzo email non valido",
-    invalidPhone: "Numero di telefono non valido"
+    invalidPhone: "Numero di telefono non valido",
+    error: "Errore"
   },
   // Recensioni
   reviews: {
@@ -196,7 +252,14 @@ const it = {
     bookATour: "Prenota un Tour",
     loyalty: "Programma Fedeltà",
     points: "punti",
-    statistics: "Le Mie Statistiche"
+    statistics: "Le Mie Statistiche",
+    stats: {
+      title: "Le mie statistiche",
+      completedTours: "Tour completati",
+      visitedDestinations: "Destinazioni visitate",
+      peopleInTours: "Persone nei tuoi tour",
+      upcomingTours: "Tour imminenti"
+    }
   }
 };
 
