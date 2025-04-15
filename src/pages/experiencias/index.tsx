@@ -466,7 +466,7 @@ const ExperienciasEnSuiza = () => {
           }} transition={{
             duration: 0.8
           }} className="order-2 lg:order-1 relative h-[500px] rounded-xl overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1611821639292-921362c3b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Innovación suiza" className="absolute inset-0 w-full h-full object-cover" />
+              <img alt="Innovación suiza" className="absolute inset-0 w-full h-full object-cover" src="/lovable-uploads/785b037e-217d-45d4-8466-ca2abc689215.jpg" />
             </motion.div>
             
             <motion.div initial={{
