@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -69,8 +68,11 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
     setIsFavorite(!isFavorite);
   };
 
-  // Verificamos si es el tour personalizado para darle un tratamiento especial
+  // Verificamos si es el tour personalizado o el pack
   const isCustomTour = tour.id === "personalizado";
+  const isPackTour = tour.id === "pack";
+  const shouldHideDuration = isCustomTour || isPackTour;
+  const shouldHidePeople = isCustomTour || isPackTour;
 
   return (
     <motion.div
@@ -87,12 +89,6 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
             className={`w-full h-full object-cover transition-all duration-700 rounded-t-md ${isHovered ? 'scale-110' : 'scale-100'}`}
             style={{ aspectRatio: '16/9' }}
           />
-          {/* Eliminar la capa gris que molesta */}
-          
-          {/* Featured badge */}
-          {tour.type === "featured" && (
-            <Badge className="absolute top-2 right-2 bg-amber-500 text-white">Destacado</Badge>
-          )}
           
           {/* Tour type badges */}
           {tour.type === "grupal" && (
@@ -124,7 +120,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
           </button>
           
           {/* Rating badge */}
-          {!blogStyle && isTour(tour) && tour.rating && !isCustomTour && (
+          {!blogStyle && isTour(tour) && tour.rating && (
             <div className="absolute bottom-2 right-2">
               <Badge className="bg-amber-500/90 text-white flex items-center gap-1 shadow-sm">
                 <Star className="h-3 w-3 fill-white" />
@@ -142,10 +138,8 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
           
           {!blogStyle && isTour(tour) && (
             <>
-              <p className="text-gray-600 mb-3 text-sm line-clamp-2">
-                {isCustomTour ? 
-                  "Diseñamos experiencias únicas adaptadas a tus preferencias, tiempo y presupuesto. Nuestros guías especializados te llevarán a explorar Suiza según tus intereses, creando un itinerario exclusivo para ti." : 
-                  tour.description}
+              <p className="text-gray-600 mb-3 text-sm line-clamp-3">
+                {tour.description}
               </p>
               
               <div className="mt-auto space-y-3">
@@ -156,17 +150,34 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
                   </div>
                 )}
                 
-                {tour.duration && (
+                {tour.duration && !shouldHideDuration && (
                   <div className="flex items-center text-sm text-gray-700">
                     <Clock className="h-4 w-4 mr-2 text-red-500" />
                     <span>{tour.duration}</span>
                   </div>
                 )}
                 
-                {tour.max_people && (
+                {tour.max_people && !shouldHidePeople && (
                   <div className="flex items-center text-sm text-gray-700">
                     <Users className="h-4 w-4 mr-2 text-red-500" />
                     <span>Hasta {tour.max_people} personas</span>
+                  </div>
+                )}
+
+                {/* Mostrar características para tours personalizados y packs */}
+                {(isCustomTour || isPackTour) && tour.features && tour.features.length > 0 && (
+                  <div className="mt-2">
+                    <h4 className="text-sm font-semibold text-gray-800 mb-1">Incluye:</h4>
+                    <ul className="text-xs text-gray-600 space-y-1 pl-1">
+                      {tour.features.slice(0, 3).map((feature, idx) => (
+                        <li key={idx} className="flex items-start">
+                          <span className="text-green-500 mr-1">✓</span> {feature}
+                        </li>
+                      ))}
+                      {tour.features.length > 3 && (
+                        <li className="text-red-600 italic">...y más</li>
+                      )}
+                    </ul>
                   </div>
                 )}
                 
