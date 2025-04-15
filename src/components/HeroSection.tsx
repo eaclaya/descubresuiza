@@ -36,11 +36,11 @@ const HeroSection = () => {
           </div>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-            {t('hero.title') || "Descubre Suiza con guías locales expertos"}
+            {t('hero.title')}
           </h1>
           
           <p className="text-xl text-white/90 mb-8 max-w-2xl">
-            {t('hero.subtitle') || "Tours privados personalizados para descubrir la auténtica Suiza. Traslados, guías en español y experiencias exclusivas."}
+            {t('hero.subtitle')}
           </p>
           
           <div className="flex flex-wrap gap-4">

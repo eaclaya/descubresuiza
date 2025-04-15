@@ -69,7 +69,7 @@ const ReviewsSection = () => {
             {t('reviews.title')}
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            {t('reviews.discover') || "Descubre lo que nuestros clientes opinan sobre su experiencia con nosotros"}
+            {t('reviews.discover')}
           </p>
         </div>
         

@@ -164,8 +164,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
       ? `/${newLanguage.urlPrefix}${pathWithoutLang}` 
       : pathWithoutLang;
     
-    // Navigate to new localized path with a page reload to ensure all translations are applied
-    // This is a more reliable method for ensuring all components re-render with new translations
+    // MODIFICATION: Force a page reload to ensure all translations are applied
     window.location.href = window.location.origin + newPath;
     
     // Still dispatch the event for components that might be listening
