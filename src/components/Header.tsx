@@ -41,15 +41,24 @@ const Header = () => {
   const isMobile = useIsMobile();
   const isHomePage = location.pathname === "/";
 
-  // Evitar scroll cuando el menú está abierto
+  // Evitar scroll cuando el menú está abierto y aplicar a body
   useEffect(() => {
     if (isMenuOpen) {
       document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.width = '100%';
+      document.body.style.height = '100%';
     } else {
       document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+      document.body.style.height = '';
     }
     return () => {
       document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+      document.body.style.height = '';
     };
   }, [isMenuOpen]);
 
@@ -149,7 +158,7 @@ const Header = () => {
 
   return (
     <>
-      <header className={cn("fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full py-2", headerBgClass)} style={{height: "80px"}}>
+      <header className={cn("fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full py-2", headerBgClass)} style={{height: "80px"}}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full">
           <div className="flex justify-between items-center h-full">
             <div className="flex-shrink-0">
@@ -242,24 +251,24 @@ const Header = () => {
             {searchOpen && <SearchBar isOpen={searchOpen} />}
           </AnimatePresence>
         </div>
-        
-        <AnimatePresence>
-          {isMenuOpen && (
-            <MobileNav 
-              isOpen={isMenuOpen} 
-              onClose={() => setIsMenuOpen(false)} 
-              onLoginClick={handleLoginClick} 
-              onDashboardClick={handleDashboardClick} 
-              onSignOutClick={handleSignOut} 
-              user={user} 
-              currentLanguage={currentLanguage} 
-              languages={languages} 
-              onLanguageChange={changeLanguage} 
-              cartItemCount={cartItemCount} 
-            />
-          )}
-        </AnimatePresence>
       </header>
+      
+      <AnimatePresence>
+        {isMenuOpen && (
+          <MobileNav 
+            isOpen={isMenuOpen} 
+            onClose={() => setIsMenuOpen(false)} 
+            onLoginClick={handleLoginClick} 
+            onDashboardClick={handleDashboardClick} 
+            onSignOutClick={handleSignOut} 
+            user={user} 
+            currentLanguage={currentLanguage} 
+            languages={languages} 
+            onLanguageChange={changeLanguage} 
+            cartItemCount={cartItemCount} 
+          />
+        )}
+      </AnimatePresence>
       
       <AnimatePresence>
         {showScrollTop && (
@@ -268,7 +277,7 @@ const Header = () => {
             animate={{ opacity: 1, y: 0 }} 
             exit={{ opacity: 0, y: 20 }} 
             transition={{ duration: 0.3 }} 
-            className="fixed bottom-6 right-6 z-40 flex flex-col items-center"
+            className="fixed bottom-6 right-6 z-30 flex flex-col items-center"
           >
             <div className="relative w-12 h-12">
               <svg 

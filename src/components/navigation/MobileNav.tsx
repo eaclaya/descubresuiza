@@ -92,21 +92,23 @@ const MobileNav = ({
 
   return (
     <motion.div 
-      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 overflow-hidden"
+      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
+      style={{ height: '100%', position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
     >
       <motion.div 
-        className="fixed inset-y-0 right-0 max-w-full w-[85%] sm:w-[400px] bg-white shadow-xl overflow-y-auto h-full"
+        className="fixed inset-y-0 right-0 max-w-full w-[85%] sm:w-[400px] bg-white shadow-xl overflow-y-auto flex-1"
         initial={{ x: "100%" }}
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
         transition={{ type: "tween", duration: 0.3 }}
+        style={{ height: '100%', maxHeight: '100vh' }}
       >
-        <div className="p-4 h-full flex flex-col">
-          <div className="flex items-center justify-between mb-6 pt-2">
+        <div className="flex flex-col h-full">
+          <div className="flex items-center justify-between p-4 border-b border-gray-100">
             <h5 className="text-xl font-semibold text-black">Menú</h5>
             <button 
               onClick={onClose} 
@@ -120,93 +122,95 @@ const MobileNav = ({
             </button>
           </div>
           
-          <nav className="space-y-1 flex-grow overflow-auto pb-4">
-            {navLinks.map((link) => (
-              <div key={link.path} className="border-b border-gray-100">
-                {link.submenu ? (
-                  <>
-                    <div className="flex items-center">
-                      <Link 
-                        to={link.path} 
-                        className="flex-grow py-3 px-4 text-left text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150"
-                        onClick={onClose}
-                      >
-                        <div className="flex items-center">
-                          {link.icon && <link.icon className="mr-3 h-5 w-5 text-gray-600" />}
-                          <span className="text-base font-medium text-black">{link.text}</span>
-                          {link.highlight && (
-                            <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
-                              <Flame className="h-3 w-3 mr-0.5" />
-                              Lo más deseado
-                            </span>
-                          )}
-                        </div>
-                      </Link>
-                      <button 
-                        className="p-2 mr-2 rounded-full hover:bg-gray-100 transition-colors duration-150"
-                        onClick={() => toggleSubmenu(link.path)}
-                        aria-expanded={openSubmenu === link.path}
-                        aria-label={openSubmenu === link.path ? `Cerrar submenú de ${link.text}` : `Abrir submenú de ${link.text}`}
-                      >
-                        <ChevronDown 
-                          className={cn(
-                            "h-5 w-5 transition-transform duration-200 text-gray-500",
-                            openSubmenu === link.path ? "rotate-180" : ""
-                          )}
-                        />
-                      </button>
-                    </div>
-                    
-                    <AnimatePresence>
-                      {openSubmenu === link.path && link.submenu && (
-                        <motion.div 
-                          className="ml-4 space-y-1 mt-1 mb-2"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2 }}
+          <div className="flex-1 overflow-y-auto p-4">
+            <nav className="space-y-1">
+              {navLinks.map((link) => (
+                <div key={link.path} className="border-b border-gray-100">
+                  {link.submenu ? (
+                    <>
+                      <div className="flex items-center">
+                        <Link 
+                          to={link.path} 
+                          className="flex-grow py-3 px-4 text-left text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150"
+                          onClick={onClose}
                         >
-                          {link.submenu.map(subItem => (
-                            <Link 
-                              key={subItem.path}
-                              to={subItem.path} 
-                              className="flex items-center py-2 px-4 text-sm text-gray-600 hover:bg-gray-50 hover:text-red-600 rounded-md"
-                              onClick={onClose}
-                            >
-                              {subItem.icon && <subItem.icon className="mr-2 h-4 w-4 text-gray-500" />}
-                              {subItem.text}
-                            </Link>
-                          ))}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </>
-                ) : link.special ? (
-                  <Link 
-                    to={link.path} 
-                    className="flex items-center py-3 px-4 my-2 text-base font-bold text-white bg-gradient-to-r from-swiss-red-400 to-swiss-red-600 hover:from-swiss-red-500 hover:to-swiss-red-700 shadow-md rounded-lg transition-all duration-150"
-                    onClick={onClose}
-                  >
-                    {link.icon && <link.icon className="mr-3 h-5 w-5 text-white" />}
-                    {link.text}
-                  </Link>
-                ) : (
-                  <Link 
-                    to={link.path} 
-                    className="flex items-center py-3 px-4 text-base font-medium text-black hover:bg-gray-50 hover:text-red-600 rounded-lg transition-colors duration-150"
-                    onClick={onClose}
-                  >
-                    {link.icon && <link.icon className="mr-3 h-5 w-5 text-gray-600" />}
-                    {link.text}
-                  </Link>
-                )}
-              </div>
-            ))}
-          </nav>
+                          <div className="flex items-center">
+                            {link.icon && <link.icon className="mr-3 h-5 w-5 text-gray-600" />}
+                            <span className="text-base font-medium text-black">{link.text}</span>
+                            {link.highlight && (
+                              <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
+                                <Flame className="h-3 w-3 mr-0.5" />
+                                Lo más deseado
+                              </span>
+                            )}
+                          </div>
+                        </Link>
+                        <button 
+                          className="p-2 mr-2 rounded-full hover:bg-gray-100 transition-colors duration-150"
+                          onClick={() => toggleSubmenu(link.path)}
+                          aria-expanded={openSubmenu === link.path}
+                          aria-label={openSubmenu === link.path ? `Cerrar submenú de ${link.text}` : `Abrir submenú de ${link.text}`}
+                        >
+                          <ChevronDown 
+                            className={cn(
+                              "h-5 w-5 transition-transform duration-200 text-gray-500",
+                              openSubmenu === link.path ? "rotate-180" : ""
+                            )}
+                          />
+                        </button>
+                      </div>
+                      
+                      <AnimatePresence>
+                        {openSubmenu === link.path && link.submenu && (
+                          <motion.div 
+                            className="ml-4 space-y-1 mt-1 mb-2"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            {link.submenu.map(subItem => (
+                              <Link 
+                                key={subItem.path}
+                                to={subItem.path} 
+                                className="flex items-center py-2 px-4 text-sm text-gray-600 hover:bg-gray-50 hover:text-red-600 rounded-md"
+                                onClick={onClose}
+                              >
+                                {subItem.icon && <subItem.icon className="mr-2 h-4 w-4 text-gray-500" />}
+                                {subItem.text}
+                              </Link>
+                            ))}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </>
+                  ) : link.special ? (
+                    <Link 
+                      to={link.path} 
+                      className="flex items-center py-3 px-4 my-2 text-base font-bold text-white bg-gradient-to-r from-swiss-red-400 to-swiss-red-600 hover:from-swiss-red-500 hover:to-swiss-red-700 shadow-md rounded-lg transition-all duration-150"
+                      onClick={onClose}
+                    >
+                      {link.icon && <link.icon className="mr-3 h-5 w-5 text-white" />}
+                      {link.text}
+                    </Link>
+                  ) : (
+                    <Link 
+                      to={link.path} 
+                      className="flex items-center py-3 px-4 text-base font-medium text-black hover:bg-gray-50 hover:text-red-600 rounded-lg transition-colors duration-150"
+                      onClick={onClose}
+                    >
+                      {link.icon && <link.icon className="mr-3 h-5 w-5 text-gray-600" />}
+                      {link.text}
+                    </Link>
+                  )}
+                </div>
+              ))}
+            </nav>
+          </div>
           
-          <div className="mt-4 pt-4 border-t border-gray-200">
-            <div className="mb-6">
-              <div className="flex items-center mb-4">
+          <div className="p-4 border-t border-gray-200">
+            <div className="mb-4">
+              <div className="flex items-center mb-2">
                 <Globe className="h-5 w-5 text-gray-600 mr-3" />
                 <span className="text-base font-medium text-black">Idioma</span>
               </div>
@@ -228,7 +232,7 @@ const MobileNav = ({
               </div>
             </div>
             
-            <div className="space-y-4 mb-6">
+            <div className="space-y-3">
               <Link 
                 to="/carrito" 
                 className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"

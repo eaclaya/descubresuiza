@@ -5,20 +5,21 @@ import * as React from "react"
 const MOBILE_BREAKPOINT = 1024 // Mantiene el breakpoint en 1024 (lg en Tailwind)
 
 export function useIsMobile() {
-  const [isMobile, setIsMobile] = React.useState<boolean>(window.innerWidth < MOBILE_BREAKPOINT)
+  const [isMobile, setIsMobile] = React.useState<boolean>(false)
 
   React.useEffect(() => {
+    // Función para comprobar si estamos en un dispositivo móvil
     const checkMobile = () => {
       setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
     }
     
-    // Verificar en el montaje
+    // Verificar inmediatamente en el montaje
     checkMobile()
     
-    // Agregar listener para cambios de tamaño
+    // Agregar listener para cambios de tamaño de ventana
     window.addEventListener('resize', checkMobile)
     
-    // Limpiar listener
+    // Limpiar listener al desmontar
     return () => window.removeEventListener('resize', checkMobile)
   }, [])
 
