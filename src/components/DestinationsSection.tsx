@@ -44,7 +44,7 @@ const destinations = [
   {
     id: 6,
     name: "Berna",
-    image: "https://images.unsplash.com/photo-1576878176876-517cdb8006ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image: "/lovable-uploads/b973532c-c1ca-4f8b-930c-0ccda7c26c59.png",
     description: "La capital de Suiza con su hermoso casco antiguo, declarado Patrimonio de la Humanidad.",
     link: "/experiencias"
   },
