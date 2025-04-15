@@ -177,9 +177,9 @@ const getDefaultTours = (): Tour[] => {
         "Recorrido por el pueblo de Grindelwald",
         "Valle de Lauterbrunnen y sus 72 cascadas"
       ],
-      image_url: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+      image_url: "/lovable-uploads/0144ba8f-beb1-41a5-b5aa-1467c44360b0.png",
       images: [
-        "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+        "/lovable-uploads/0144ba8f-beb1-41a5-b5aa-1467c44360b0.png",
         "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",
         "/lovable-uploads/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png"
       ],
