@@ -430,7 +430,7 @@ const ConsultoriaPage: React.FC = () => {
               <Button className="bg-white text-red-600 hover:bg-gray-100 text-lg py-6">
                 <Link to="/contacto" className="w-full">Solicitar consultoría</Link>
               </Button>
-              <Button variant="outline" className="border-white text-white hover:bg-red-700 text-lg py-6">
+              <Button variant="outline" className="border-white text-red-600 hover:bg-white/10 text-lg py-6">
                 <Link to="/servicios" className="w-full">Ver todos los servicios</Link>
               </Button>
             </div>
