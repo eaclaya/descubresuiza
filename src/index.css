@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -36,6 +37,13 @@
     
     --header-height: 80px;
     --header-height-mobile: 70px;
+    
+    /* Color suizo */
+    --swiss-red: 0 100% 40%;
+    --swiss-red-400: 0 91% 60%;
+    --swiss-red-500: 0 91% 50%;
+    --swiss-red-600: 0 91% 43%;
+    --swiss-red-700: 0 91% 38%;
   }
 
   .dark {
@@ -88,10 +96,17 @@
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
     height: 100%;
+    padding-top: 0; /* Removido el padding-top por defecto */
   }
   
   main {
     padding-top: var(--header-height);
+  }
+  
+  @media (max-width: 767px) {
+    main {
+      padding-top: var(--header-height-mobile);
+    }
   }
   
   h1, h2, h3, h4, h5, h6 {

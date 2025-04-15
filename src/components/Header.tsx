@@ -104,6 +104,8 @@ const Header = () => {
     };
     
     window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Llamar al inicio para establecer el estado inicial
+    
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
@@ -152,13 +154,21 @@ const Header = () => {
     });
   };
 
-  const textColorClass = isHomePage && !scrolled ? "text-black" : "text-black";
-  const iconColorClass = isHomePage && !scrolled ? "text-black" : "text-black";
-  const headerBgClass = scrolled ? "bg-white shadow-md" : isHomePage ? "bg-transparent" : "bg-white bg-opacity-95 backdrop-blur-sm";
+  // Estas clases determinan cómo se ve el header y sus elementos según la página y el scroll
+  const textColorClass = isHomePage && !scrolled ? "text-white" : "text-black";
+  const iconColorClass = isHomePage && !scrolled ? "text-white" : "text-black";
+  const headerBgClass = scrolled 
+    ? "bg-white shadow-md" 
+    : isHomePage 
+      ? "bg-transparent" 
+      : "bg-white bg-opacity-95 backdrop-blur-sm";
 
   return (
     <>
-      <header className={cn("fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full py-2", headerBgClass)} style={{height: "80px"}}>
+      <header 
+        className={cn("fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full", headerBgClass)} 
+        style={{height: "80px"}}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full">
           <div className="flex justify-between items-center h-full">
             <div className="flex-shrink-0">

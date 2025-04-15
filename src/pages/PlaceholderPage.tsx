@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 
 // Definimos el tipo de icono que aceptaremos
-type IconType = 
+export type IconType = 
   | "shield" 
   | "bell" 
   | "user" 
@@ -23,7 +23,7 @@ type IconType =
   | "map";
 
 // Definimos las props del componente
-interface PlaceholderPageProps {
+export interface PlaceholderPageProps {
   title: string;
   description: string;
   icon: IconType;

@@ -86,7 +86,8 @@ export function DesktopNav({
     setActiveSubmenu(null);
   };
 
-  const textColorClass = isHomePage && !isScrolled ? "text-black" : navTextColor;
+  // Si estamos en la página de inicio y no hemos hecho scroll, usar texto blanco
+  const textColorClass = isHomePage && !isScrolled ? "text-white" : navTextColor;
 
   return (
     <nav
