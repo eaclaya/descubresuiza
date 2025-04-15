@@ -99,14 +99,14 @@ const MobileNav = ({
       transition={{ duration: 0.2 }}
     >
       <motion.div 
-        className="fixed inset-y-0 right-0 max-w-full w-[85%] sm:w-[400px] bg-white shadow-xl overflow-y-auto"
+        className="fixed inset-y-0 right-0 max-w-full w-[85%] sm:w-[400px] bg-white shadow-xl overflow-y-auto h-full"
         initial={{ x: "100%" }}
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
         transition={{ type: "tween", duration: 0.3 }}
       >
-        <div className="p-4">
-          <div className="flex items-center justify-between mb-6">
+        <div className="p-4 h-full flex flex-col">
+          <div className="flex items-center justify-between mb-6 pt-2">
             <h5 className="text-xl font-semibold text-black">Menú</h5>
             <button 
               onClick={onClose} 
@@ -120,7 +120,7 @@ const MobileNav = ({
             </button>
           </div>
           
-          <nav className="space-y-1">
+          <nav className="space-y-1 flex-grow overflow-auto pb-4">
             {navLinks.map((link) => (
               <div key={link.path} className="border-b border-gray-100">
                 {link.submenu ? (
@@ -204,7 +204,7 @@ const MobileNav = ({
             ))}
           </nav>
           
-          <div className="mt-6 pt-6 border-t border-gray-200">
+          <div className="mt-4 pt-4 border-t border-gray-200">
             <div className="mb-6">
               <div className="flex items-center mb-4">
                 <Globe className="h-5 w-5 text-gray-600 mr-3" />
@@ -228,7 +228,7 @@ const MobileNav = ({
               </div>
             </div>
             
-            <div className="space-y-4">
+            <div className="space-y-4 mb-6">
               <Link 
                 to="/carrito" 
                 className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
