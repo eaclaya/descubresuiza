@@ -197,7 +197,6 @@ const PersonalizadoPage = () => {
           </div>
         </section>
         
-        {/* Sección de Beneficios - Mejorada con iconos más grandes y efectos */}
         <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{
@@ -254,7 +253,6 @@ const PersonalizadoPage = () => {
           </div>
         </section>
         
-        {/* ¿Cómo funciona? - Proceso mejorado con Timeline */}
         <section id="como-funciona" className="py-16 bg-white scroll-mt-20">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -360,7 +358,6 @@ const PersonalizadoPage = () => {
           </div>
         </section>
         
-        {/* Explorando Posibilidades - Tabs Interactivas */}
         <section className="py-16 bg-gradient-to-b from-blue-50 to-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{
@@ -410,15 +407,20 @@ const PersonalizadoPage = () => {
                     title: "Fronteras con países vecinos",
                     description: "Combina tu viaje a Suiza con breves visitas a Italia, Francia o Alemania.",
                     image: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png"
-                  }].map((item, index) => <motion.div key={index} whileHover={{
-                    y: -8
-                  }} className="relative rounded-xl overflow-hidden shadow-md group h-64">
-                        <img src={item.image} alt={item.title} title={`Tour personalizado: ${item.title}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
-                          <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                          <p className="text-gray-600">{item.description}</p>
-                        </div>
-                      </motion.div>)}
+                  }].map((item, index) => (
+                    <motion.div key={index} whileHover={{ y: -8 }} className="relative rounded-xl overflow-hidden shadow-md h-64">
+                      <img 
+                        src={item.image} 
+                        alt={item.title} 
+                        title={`Tour personalizado: ${item.title}`} 
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
+                        <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
+                        <p className="text-white/90 text-sm">{item.description}</p>
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
               </TabsContent>
               
@@ -448,15 +450,20 @@ const PersonalizadoPage = () => {
                     title: "Wellness alpino",
                     description: "Relájate en spas de montaña con aguas termales naturales y vistas impresionantes.",
                     image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png"
-                  }].map((item, index) => <motion.div key={index} whileHover={{
-                    y: -8
-                  }} className="relative rounded-xl overflow-hidden shadow-md group h-64">
-                        <img src={item.image} alt={item.title} title={`Experiencia: ${item.title}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
-                          <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                          <p className="text-gray-600">{item.description}</p>
-                        </div>
-                      </motion.div>)}
+                  }].map((item, index) => (
+                    <motion.div key={index} whileHover={{ y: -8 }} className="relative rounded-xl overflow-hidden shadow-md h-64">
+                      <img 
+                        src={item.image} 
+                        alt={item.title} 
+                        title={`Experiencia: ${item.title}`} 
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
+                        <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
+                        <p className="text-white/90 text-sm">{item.description}</p>
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
               </TabsContent>
               
@@ -486,15 +493,20 @@ const PersonalizadoPage = () => {
                     title: "Aventuras de adrenalina",
                     description: "Parapente, puenting o tirolinas entre montañas para los más atrevidos.",
                     image: "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
-                  }].map((item, index) => <motion.div key={index} whileHover={{
-                    y: -8
-                  }} className="relative rounded-xl overflow-hidden shadow-md group h-64">
-                        <img src={item.image} alt={item.title} title={`Actividad: ${item.title}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
-                          <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                          <p className="text-gray-600">{item.description}</p>
-                        </div>
-                      </motion.div>)}
+                  }].map((item, index) => (
+                    <motion.div key={index} whileHover={{ y: -8 }} className="relative rounded-xl overflow-hidden shadow-md h-64">
+                      <img 
+                        src={item.image} 
+                        alt={item.title} 
+                        title={`Actividad: ${item.title}`} 
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
+                        <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
+                        <p className="text-white/90 text-sm">{item.description}</p>
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
               </TabsContent>
               
@@ -524,15 +536,20 @@ const PersonalizadoPage = () => {
                     title: "Castillos medievales",
                     description: "Visitas exclusivas a castillos con acceso a áreas normalmente cerradas al público.",
                     image: "/lovable-uploads/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png"
-                  }].map((item, index) => <motion.div key={index} whileHover={{
-                    y: -8
-                  }} className="relative rounded-xl overflow-hidden shadow-md group h-64">
-                        <img src={item.image} alt={item.title} title={`Cultura: ${item.title}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
-                          <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                          <p className="text-gray-600">{item.description}</p>
-                        </div>
-                      </motion.div>)}
+                  }].map((item, index) => (
+                    <motion.div key={index} whileHover={{ y: -8 }} className="relative rounded-xl overflow-hidden shadow-md h-64">
+                      <img 
+                        src={item.image} 
+                        alt={item.title} 
+                        title={`Cultura: ${item.title}`} 
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex flex-col justify-end p-6">
+                        <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
+                        <p className="text-white/90 text-sm">{item.description}</p>
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
               </TabsContent>
             </Tabs>
@@ -552,7 +569,6 @@ const PersonalizadoPage = () => {
           </div>
         </section>
         
-        {/* Testimonios de Clientes Reales */}
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{
@@ -622,7 +638,6 @@ const PersonalizadoPage = () => {
           </div>
         </section>
         
-        {/* Preguntas Frecuentes */}
         <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{
@@ -683,7 +698,6 @@ const PersonalizadoPage = () => {
           </div>
         </section>
         
-        {/* Sección "Perfecto para" - Nuevo */}
         <section className="py-16 bg-gradient-to-br from-swiss-red-600 via-swiss-red-500 to-swiss-red-700 text-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{
@@ -737,7 +751,6 @@ const PersonalizadoPage = () => {
           </div>
         </section>
         
-        {/* Sección de Newsletter - Nueva */}
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{
@@ -767,7 +780,6 @@ const PersonalizadoPage = () => {
           </div>
         </section>
         
-        {/* CTA Final */}
         <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{
