@@ -17,6 +17,11 @@ export const languages: Language[] = [
   { code: 'ch', name: 'Deutsch', urlPrefix: 'ch' }
 ];
 
+// Define a common type for all translation objects
+export type TranslationType = {
+  [key: string]: TranslationType | string;
+}
+
 type LanguageContextType = {
   currentLanguage: Language;
   changeLanguage: (lang: Language) => void;
@@ -119,20 +124,21 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
     const keys = key.split('.');
     
     // Get translations for current language or default to Spanish
-    const translationsObj = translations[currentLanguage.code as keyof typeof translations] || translations.es;
+    const currentLangCode = currentLanguage.code as keyof typeof translations;
+    const translationsObj = translations[currentLangCode] || translations.es;
     
     // Navigate through nested keys
     let result: any = translationsObj;
     
     for (const k of keys) {
       if (result && typeof result === 'object' && k in result) {
-        result = result[k as keyof typeof result];
+        result = result[k];
       } else {
         // Key not found, fallback to Spanish
-        let fallback = translations.es;
+        let fallback: any = translations.es;
         for (const fbKey of keys) {
           if (fallback && typeof fallback === 'object' && fbKey in fallback) {
-            fallback = fallback[fbKey as keyof typeof fallback];
+            fallback = fallback[fbKey];
           } else {
             return key; // Return key if not found in fallback
           }

@@ -5,7 +5,11 @@ import fr from './fr';
 import it from './it';
 import ch from './ch'; // Alemán (Suiza)
 
-const translations = {
+// Import the type definition from LanguageContext
+import { TranslationType } from '@/context/LanguageContext';
+
+// Define the type for our translations object
+const translations: Record<string, TranslationType> = {
   es,
   en,
   fr,
