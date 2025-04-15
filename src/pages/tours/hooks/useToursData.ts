@@ -202,9 +202,9 @@ const getDefaultTours = (): Tour[] => {
         "Degustación en la Cervecería Brauerei Locher",
         "Experiencia en el Museo del Chocolate Chocolarium"
       ],
-      image_url: "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg",
+      image_url: "/lovable-uploads/d911273c-2cb1-4b58-a331-361d08e7f02e.png",
       images: [
-        "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg",
+        "/lovable-uploads/d911273c-2cb1-4b58-a331-361d08e7f02e.png",
         "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
         "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg"
       ],
