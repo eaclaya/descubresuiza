@@ -264,7 +264,7 @@ const FotografiasPage: React.FC = () => {
               </div>
               
               <div className="overflow-hidden rounded-xl shadow-md">
-                <img src="https://images.unsplash.com/photo-1583729897447-bedca9453e1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Viñedos de Lavaux" className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" />
+                <img alt="Viñedos de Lavaux" className="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" src="/lovable-uploads/309bc56d-467a-493e-9f5b-1d25752b0b8f.jpg" />
                 <div className="p-4 bg-white">
                   <div className="flex items-center gap-2 mb-2">
                     <MapPin className="h-4 w-4 text-red-600" />
