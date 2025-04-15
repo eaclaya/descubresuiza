@@ -1,4 +1,3 @@
-
 const en = {
   // Main Navigation
   nav: {
@@ -76,7 +75,132 @@ const en = {
     cart: "My Cart",
     language: "Language",
     viewAll: "View All",
-    backToTop: "Back to Top"
+    backToTop: "Back to Top",
+    closeMenu: "Close menu",
+    openSubmenu: "Open submenu",
+    closeSubmenu: "Close submenu",
+    menu: "Menu"
+  },
+  // SEO
+  seo: {
+    home: {
+      title: "Private Tours in Switzerland | Discover Switzerland | English-speaking Guides",
+      description: "Discover Switzerland with private tours, expert local guides in English. Swiss Alps, Zurich, Interlaken, Grindelwald. Customized tours and unique experiences."
+    },
+    tours: {
+      title: "Exclusive Tours in Switzerland | Discover Switzerland",
+      description: "Private tours in Switzerland with expert guides. Visit Zurich, the Swiss Alps, Appenzell, and more. High-quality personalized experiences."
+    },
+    zurich: {
+      title: "Zurich Tour | Guided Visit in English | Discover Switzerland",
+      description: "Private Zurich tour with local guide. Visit the Rhine Falls and the Lindt chocolate factory. Personalized tours."
+    },
+    alps: {
+      title: "Swiss Alps Tour | Grindelwald, Lauterbrunnen | Discover Switzerland",
+      description: "Private tour through the Swiss Alps. Visit Grindelwald and Lauterbrunnen. Expert local guides. Lake Lungern and Giessbach Falls."
+    },
+    appenzell: {
+      title: "Appenzell Tour | Traditional Switzerland | Discover Switzerland",
+      description: "Private tour of Appenzell. Visit Kronberg Schlitteln, Brauerei Locher, and Chocolarium. Local guide. Authentic cuisine."
+    },
+    pack: {
+      title: "Promotional 3-Tour Pack | Zurich, Alps, and Appenzell | Discover Switzerland",
+      description: "Exclusive pack of 3 private tours in Switzerland. Visit Zurich, the Swiss Alps, and Appenzell. Expert guides. Save up to 20%."
+    },
+    custom: {
+      title: "Custom Tailored Tour | Discover Switzerland",
+      description: "Design your ideal tour in Switzerland. Choose destinations, duration, and activities. Fully customized tour with private guide."
+    },
+    services: {
+      title: "Services and Tours in Switzerland | Guides and Premium Experiences | Discover Switzerland",
+      description: "Private tours and premium services in Switzerland. Zurich, Alps, Appenzell. Photo sessions. Transfers. Personalized experiences."
+    },
+    contact: {
+      title: "Contact | Discover Switzerland | Private Tours",
+      description: "Contact Discover Switzerland to book your private tour or request information. Expert local guides and personalized service."
+    },
+    about: {
+      title: "About Us | Discover Switzerland | Expert Local Guides",
+      description: "Meet the Discover Switzerland team. Over 15 years of experience organizing private tours in Switzerland with expert local guides."
+    },
+    notFound: {
+      title: "Page Not Found | 404 Error | Discover Switzerland",
+      description: "We're sorry, the page you're looking for doesn't exist or has been moved. Explore our private tours in Switzerland with expert local guides."
+    }
+  },
+  // Buttons
+  buttons: {
+    bookNow: "Book Now",
+    readMore: "Read More",
+    viewDetails: "View Details",
+    addToCart: "Add to Cart",
+    contactUs: "Contact Us",
+    learnMore: "Learn More",
+    seeAll: "See All",
+    viewTours: "View Tours",
+    goBack: "Go Back",
+    goHome: "Go Home"
+  },
+  // Cart
+  cart: {
+    title: "Your Cart",
+    empty: "Your cart is empty",
+    addItems: "Add tours to your cart to continue",
+    total: "Total",
+    checkout: "Checkout",
+    continueShopping: "Continue Shopping",
+    remove: "Remove",
+    summary: "Order Summary",
+    addedToCart: "Added to cart!",
+    hasBeenAddedToCart: "has been added to your cart",
+    errorAddingToCart: "Could not add to cart. Please try again.",
+    adding: "Adding..."
+  },
+  // Tour details
+  tourDetails: {
+    duration: "Duration",
+    included: "Included",
+    notIncluded: "Not Included",
+    itinerary: "Itinerary",
+    meetingPoint: "Meeting Point",
+    price: "Price",
+    from: "From",
+    perPerson: "per person",
+    bookingForm: "Booking Form",
+    selectDate: "Select Date",
+    selectPeople: "Number of people",
+    bookingButton: "Book Now",
+    hours: "hours",
+    days: "days"
+  },
+  // Error messages
+  errors: {
+    pageNotFound: "Page Not Found",
+    somethingWrong: "Something went wrong",
+    tryAgain: "Try again",
+    required: "This field is required",
+    invalidEmail: "Invalid email address",
+    invalidPhone: "Invalid phone number",
+    error: "Error"
+  },
+  // Reviews
+  reviews: {
+    title: "Customer Reviews",
+    rating: "Rating",
+    writeReview: "Write a Review",
+    readMore: "Read More Reviews"
+  },
+  // Dashboard
+  dashboard: {
+    welcome: "Welcome",
+    upcomingTours: "Upcoming Tours",
+    pastTours: "Past Tours",
+    noUpcomingTours: "You have no upcoming tours",
+    noPastTours: "You haven't taken any tours yet",
+    bookATour: "Book a Tour",
+    loyalty: "Loyalty Program",
+    points: "points",
+    statistics: "My Statistics"
   }
 };
 
