@@ -218,18 +218,15 @@ const getDefaultTours = (): Tour[] => {
     {
       id: "pack",
       title: "Pack Promocional 3 Tours Privados",
-      description: "La experiencia definitiva de Suiza combinando nuestros tres mejores tours: Zúrich, Alpes Suizos y Appenzell. Disfruta de atención personalizada, flexibilidad en el itinerario y la comodidad de un guía privado dedicado exclusivamente a tu grupo. Explora los lugares más emblemáticos con total libertad para detenerte donde quieras y el tiempo que necesites. Una experiencia premium para descubrir lo mejor de Suiza sin preocupaciones.",
+      description: "La experiencia definitiva de Suiza en tres días inolvidables. Este pack exclusivo combina nuestros tres mejores tours: Zúrich, Alpes Suizos y Appenzell. Disfruta de atención personalizada, flexibilidad en el itinerario y la comodidad de un guía privado dedicado exclusivamente a tu grupo.",
       price: 1850,
       regularPrice: 2550,
+      duration: "3 días (24 horas totales)",
       features: [
         "Tour privado por Zúrich con todas las atracciones principales", 
-        "Exploración completa de las maravillas de los Alpes Suizos", 
+        "Día completo explorando las maravillas de los Alpes Suizos", 
         "Experiencia auténtica en la tradicional región de Appenzell",
-        "Guía exclusivo multilingüe para todo el recorrido",
-        "Transporte premium y cómodo entre destinos",
-        "Flexibilidad para modificar el itinerario según tus preferencias",
-        "Recogida y regreso a tu alojamiento incluidos",
-        "Recomendaciones personalizadas de restaurantes y actividades"
+        "Guía exclusivo multilingüe los 3 días"
       ],
       image_url: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
       images: [
@@ -238,6 +235,7 @@ const getDefaultTours = (): Tour[] => {
         "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg"
       ],
       type: "privado",
+      max_people: 6,
       rating: 5.0,
       reviewsCount: 118,
       location: "Zúrich, Alpes y Appenzell"
@@ -245,18 +243,15 @@ const getDefaultTours = (): Tour[] => {
     {
       id: "personalizado",
       title: "Tour Personalizado en Suiza",
-      description: "Tu visión, nuestro conocimiento local. Crea un tour completamente a medida según tus intereses, tiempo disponible y preferencias. Tanto si buscas aventura, gastronomía, historia o fotografía, diseñaremos juntos la experiencia perfecta adaptada exclusivamente a ti. Nuestros expertos locales te ayudarán a crear un itinerario que combine los lugares más emblemáticos con joyas ocultas que solo los lugareños conocen, ofreciéndote una perspectiva única de Suiza.",
+      description: "Tu visión, nuestro conocimiento local. Crea un tour completamente a medida según tus intereses, tiempo disponible y preferencias. Tanto si buscas aventura, gastronomía, historia o fotografía, diseñaremos juntos la experiencia perfecta adaptada exclusivamente a ti.",
       price: 300,
       regularPrice: 300,
+      duration: "Personalizable (4-12 horas)",
       features: [
         "Itinerario totalmente a medida", 
         "Guía privado multilingüe dedicado a tu grupo", 
         "Transporte exclusivo y confortable",
-        "Experiencias únicas según tus intereses específicos",
-        "Recomendaciones de restaurantes locales auténticos",
-        "Actividades personalizadas: senderismo, degustaciones, compras, etc.",
-        "Acceso a lugares menos conocidos fuera de las rutas turísticas",
-        "Asistencia en la planificación antes y durante tu estancia"
+        "Experiencias únicas según tus intereses específicos"
       ],
       image_url: "/lovable-uploads/50316183-8164-48da-ab9c-d5533c4e0eac.png",
       images: [
@@ -265,6 +260,7 @@ const getDefaultTours = (): Tour[] => {
         "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg"
       ],
       type: "privado",
+      max_people: 8,
       rating: 5.0,
       reviewsCount: 156,
       location: "Toda Suiza"
