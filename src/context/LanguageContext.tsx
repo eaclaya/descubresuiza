@@ -1,6 +1,7 @@
 
 import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import translations from '@/translations';
 
 export type Language = {
   code: string;
@@ -21,6 +22,7 @@ type LanguageContextType = {
   changeLanguage: (lang: Language) => void;
   getLocalizedPath: (path: string) => string;
   languages: Language[];
+  t: (key: string) => string;
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -112,6 +114,31 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
     return pathWithoutLang;
   };
 
+  // Translation function
+  const t = (key: string): string => {
+    const keys = key.split('.');
+    let result = translations[currentLanguage.code as keyof typeof translations];
+    
+    for (const k of keys) {
+      if (result && typeof result === 'object' && k in result) {
+        result = result[k as keyof typeof result];
+      } else {
+        // Fallback to Spanish if key not found in current language
+        let fallback = translations.es;
+        for (const fbKey of keys) {
+          if (fallback && typeof fallback === 'object' && fbKey in fallback) {
+            fallback = fallback[fbKey as keyof typeof fallback];
+          } else {
+            return key; // Return key if not found in fallback
+          }
+        }
+        return fallback as string || key;
+      }
+    }
+    
+    return result as string || key;
+  };
+
   const changeLanguage = (newLanguage: Language) => {
     if (newLanguage.code === currentLanguage.code) return;
 
@@ -137,7 +164,8 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
       currentLanguage, 
       changeLanguage,
       getLocalizedPath,
-      languages
+      languages,
+      t
     }}>
       {children}
     </LanguageContext.Provider>

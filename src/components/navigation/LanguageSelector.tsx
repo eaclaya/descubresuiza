@@ -11,7 +11,7 @@ interface LanguageSelectorProps {
 }
 
 const LanguageSelector = ({ isScrolled, isHomePage }: LanguageSelectorProps) => {
-  const { currentLanguage, changeLanguage, languages } = useLanguage();
+  const { currentLanguage, changeLanguage, languages, t } = useLanguage();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -40,6 +40,7 @@ const LanguageSelector = ({ isScrolled, isHomePage }: LanguageSelectorProps) => 
         onClick={toggleDropdown}
         aria-expanded={isDropdownOpen} 
         aria-haspopup="true"
+        aria-label={t('misc.language')}
       >
         <Globe className="h-5 w-5" />
         <span className="text-sm font-medium">{currentLanguage.code.toUpperCase()}</span>
