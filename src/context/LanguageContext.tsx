@@ -117,13 +117,18 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
   // Translation function
   const t = (key: string): string => {
     const keys = key.split('.');
-    let result = translations[currentLanguage.code as keyof typeof translations];
+    
+    // Get translations for current language or default to Spanish
+    const translationsObj = translations[currentLanguage.code as keyof typeof translations] || translations.es;
+    
+    // Navigate through nested keys
+    let result: any = translationsObj;
     
     for (const k of keys) {
       if (result && typeof result === 'object' && k in result) {
         result = result[k as keyof typeof result];
       } else {
-        // Fallback to Spanish if key not found in current language
+        // Key not found, fallback to Spanish
         let fallback = translations.es;
         for (const fbKey of keys) {
           if (fallback && typeof fallback === 'object' && fbKey in fallback) {
@@ -132,11 +137,11 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
             return key; // Return key if not found in fallback
           }
         }
-        return fallback as string || key;
+        return typeof fallback === 'string' ? fallback : key;
       }
     }
     
-    return result as string || key;
+    return typeof result === 'string' ? result : key;
   };
 
   const changeLanguage = (newLanguage: Language) => {
