@@ -116,7 +116,7 @@ const TransladosPage = () => {
                   <Link to="#reservar">Reservar Ahora</Link>
                 </Button>
                 <Button asChild variant="outline" className="border-white text-white hover:bg-white/10">
-                  <Link to="#info">Más Información</Link>
+                  
                 </Button>
               </div>
             </div>
