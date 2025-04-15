@@ -1,12 +1,9 @@
-
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Calendar, CreditCard, Users, Clock } from "lucide-react";
-
 const ServicesCTA: React.FC = () => {
-  return (
-    <div className="text-center max-w-4xl mx-auto">
+  return <div className="text-center max-w-4xl mx-auto">
       <h2 className="text-3xl font-bold mb-6">¿Listo para vivir Suiza de una manera única?</h2>
       <p className="mb-6 text-lg">
         Contacta con nosotros y empieza a planificar tu experiencia personalizada en Suiza. Nuestro equipo de expertos locales estará encantado de ayudarte a crear recuerdos inolvidables.
@@ -47,7 +44,7 @@ const ServicesCTA: React.FC = () => {
         <Button className="bg-white text-red-600 hover:bg-gray-100 text-lg py-6">
           <Link to="/contacto" className="w-full">Contactar ahora</Link>
         </Button>
-        <Button variant="outline" className="border-white text-white hover:bg-red-700 text-lg py-6">
+        <Button variant="outline" className="border-white text-lg py-6 bg-slate-50 text-zinc-950">
           <Link to="/tours" className="w-full">Ver todos los tours</Link>
         </Button>
       </div>
@@ -55,8 +52,6 @@ const ServicesCTA: React.FC = () => {
       <p className="mt-4 text-sm opacity-80">
         Todos nuestros tours incluyen impuestos y pueden personalizarse según tus preferencias
       </p>
-    </div>
-  );
+    </div>;
 };
-
 export default ServicesCTA;
