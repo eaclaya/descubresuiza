@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { motion } from "framer-motion";
 import { Award, Gift, Star } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface LoyaltyCardProps {
   level: string;
@@ -13,6 +14,8 @@ interface LoyaltyCardProps {
 }
 
 export function LoyaltyCard({ level, points, progress, nextLevel, pointsToNextLevel }: LoyaltyCardProps) {
+  const { t } = useLanguage();
+  
   // Map level to an appropriate color scheme and icon
   const getLevelDetails = (level: string) => {
     switch (level.toLowerCase()) {
@@ -74,8 +77,8 @@ export function LoyaltyCard({ level, points, progress, nextLevel, pointsToNextLe
         
         <div className="flex justify-between items-center mb-2 relative z-10">
           <div>
-            <h3 className={`font-bold text-lg ${textColor}`}>Programa de Lealtad</h3>
-            <p className={`${textColor} opacity-80 text-sm`}>Descubre Suiza Experience</p>
+            <h3 className={`font-bold text-lg ${textColor}`}>{t('dashboard.loyalty.title')}</h3>
+            <p className={`${textColor} opacity-80 text-sm`}>{t('dashboard.loyalty.subtitle')}</p>
           </div>
           <div className="p-2 bg-white/20 rounded-full">
             {icon}
@@ -87,19 +90,19 @@ export function LoyaltyCard({ level, points, progress, nextLevel, pointsToNextLe
             <Badge className="bg-white/90 text-gray-800">
               {level}
             </Badge>
-            <span className={`${textColor} font-bold`}>{points} puntos</span>
+            <span className={`${textColor} font-bold`}>{points} {t('dashboard.loyalty.points')}</span>
           </div>
           <Progress value={progress} className="h-2 bg-white/30" indicatorClassName="bg-white" />
           
           {nextLevel && pointsToNextLevel && (
             <p className={`${textColor} text-xs mt-1 opacity-90`}>
-              {pointsToNextLevel} puntos más para {nextLevel}
+              {pointsToNextLevel} {t('dashboard.loyalty.pointsToNextLevel')} {nextLevel}
             </p>
           )}
         </div>
         
         <div className={`text-xs ${textColor} opacity-90 relative z-10`}>
-          Gana 100 puntos por cada tour completado
+          {t('dashboard.loyalty.earnPoints')}
         </div>
       </motion.div>
     </div>
