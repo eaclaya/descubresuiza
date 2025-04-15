@@ -164,7 +164,7 @@ const Flota = () => {
                 </blockquote>
                 
                 <div className="flex items-center">
-                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="María López" className="w-10 h-10 rounded-full object-cover mr-3" />
+                  
                   <div>
                     <p className="font-medium text-gray-800">María López</p>
                     <p className="text-sm text-gray-500">Tour de los Alpes Suizos</p>
