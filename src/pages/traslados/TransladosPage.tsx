@@ -232,35 +232,7 @@ const TransladosPage = () => {
                   <div className="aspect-video w-full overflow-hidden">
                     <img src={vehicle.image} alt={vehicle.name} className="w-full h-full object-cover" />
                   </div>
-                  <div className="p-6">
-                    <div className="flex flex-wrap items-center justify-between mb-4">
-                      <h3 className="text-xl font-bold text-gray-800">{vehicle.name}</h3>
-                      <div className="flex items-center text-gray-600">
-                        <Users className="mr-1 h-4 w-4" />
-                        <span>Hasta {vehicle.passengers} pasajeros</span>
-                      </div>
-                    </div>
-                    
-                    <div className="mb-4">
-                      <p className="text-sm text-gray-500 mb-2">Características del vehículo:</p>
-                      <ul className="space-y-2">
-                        {vehicle.features.map((feature, index) => <li key={index} className="flex items-center text-sm">
-                            <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                            {feature}
-                          </li>)}
-                      </ul>
-                    </div>
-                    
-                    <div className="flex items-center justify-between mt-4">
-                      <div className="text-red-600 font-bold">
-                        Desde CHF {vehicle.price}
-                        <span className="text-sm text-gray-500 font-normal"> / trayecto</span>
-                      </div>
-                      <Button asChild className="bg-red-600 hover:bg-red-700">
-                        <Link to="#reservar">Reservar</Link>
-                      </Button>
-                    </div>
-                  </div>
+                  
                 </motion.div>)}
             </div>
             
