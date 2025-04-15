@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { ChevronRight, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,7 @@ const destinations = [
   {
     id: 2,
     name: "Los Alpes Suizos",
-    image: "https://images.unsplash.com/photo-1531210483974-4f8c1f33fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image: "/lovable-uploads/49602c0e-ff64-4619-972a-b95864e1ae19.png", // Updated image
     description: "Majestuosas montañas con picos nevados, glaciares y vistas panorámicas impresionantes.",
     link: "/tours/alpes"
   },
