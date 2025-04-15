@@ -133,6 +133,87 @@ const Testimonios = () => {
       rating: 5,
       text: "El enfoque personalizado de este tour por los Alpes hizo toda la diferencia. Pudimos detenernos donde queríamos, tomar fotos sin prisas y disfrutar de cada momento. Roger conoce lugares secretos con vistas impresionantes que no aparecen en las guías turísticas. Una experiencia única.",
       category: "alpes"
+    },
+    // Nuevos testimonios
+    {
+      name: "Marcela Jiménez",
+      avatar: "/lovable-uploads/0f347d2c-3948-4c40-9748-45af38e83013.png",
+      country: "Colombia",
+      tour: "Tour de Berna",
+      date: "Febrero 2024",
+      rating: 5,
+      text: "Berna es una ciudad encantadora que te transporta a otra época. Disfrutamos recorriendo sus arcadas medievales y las increíbles fuentes históricas. El guía nos explicó todas las leyendas asociadas a los monumentos y nos sentimos completamente inmersos en la cultura suiza. Sin duda, una visita obligada.",
+      category: "berna"
+    },
+    {
+      name: "Guillermo Pérez",
+      avatar: "/lovable-uploads/8d56aa2f-d69f-4d8b-98d6-dabc5a1b38da.png",
+      country: "España",
+      tour: "Tour de Lucerna",
+      date: "Marzo 2024",
+      rating: 5,
+      text: "El Puente de la Capilla y el León Moribundo de Lucerna fueron impresionantes, pero lo que realmente nos dejó sin palabras fue la subida al Monte Pilatus y las vistas del lago de los Cuatro Cantones. Nuestro guía sabía perfectamente los mejores puntos y horarios para evitar aglomeraciones. Excelente experiencia.",
+      category: "lucerna"
+    },
+    {
+      name: "Verónica Torres",
+      avatar: "/lovable-uploads/12ab6c26-b4f6-418f-999c-8180d249ebea.png",
+      country: "México",
+      tour: "Tour de Interlaken",
+      date: "Enero 2024",
+      rating: 5,
+      text: "Interlaken y sus alrededores son un paraíso natural. El mirador de Harder Kulm ofrece las mejores vistas de los lagos y montañas. El paseo en barco por el lago Brienz con sus aguas turquesas fue mágico. Roger, nuestro guía, supo adaptarse perfectamente a nuestro ritmo y preferencias.",
+      category: "interlaken"
+    },
+    {
+      name: "Adrián Sánchez",
+      avatar: "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
+      country: "Argentina",
+      tour: "Tour de Appenzell",
+      date: "Abril 2024",
+      rating: 5,
+      text: "El tobogán alpino de Kronberg fue lo más divertido de nuestro viaje a Suiza. La región de Appenzell conserva la esencia tradicional suiza con sus casas coloridas y sus famosos quesos. La degustación en la cervecería local completó una experiencia auténtica que no olvidaremos.",
+      category: "appenzell"
+    },
+    {
+      name: "Lucía Restrepo",
+      avatar: "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg",
+      country: "Colombia",
+      tour: "Tour de Zúrich",
+      date: "Mayo 2024",
+      rating: 5,
+      text: "Las Cascadas del Rin son majestuosas, mucho más impresionantes en persona que en fotografías. El recorrido por el casco antiguo de Zúrich nos permitió entender la historia de esta fascinante ciudad. La experiencia en la fábrica de chocolate Lindt fue el broche de oro para un día perfecto.",
+      category: "zurich"
+    },
+    {
+      name: "Martín Guzmán",
+      avatar: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
+      country: "Chile",
+      tour: "Pack 3 Tours",
+      date: "Febrero 2024",
+      rating: 5,
+      text: "Aprovechar el pack de 3 tours nos permitió conocer tres caras muy diferentes de Suiza: la urbe cosmopolita de Zúrich, la naturaleza impresionante de los Alpes y la Suiza más tradicional de Appenzell. Cada día fue una sorpresa y los tres igualmente memorables. Un servicio excepcional de principio a fin.",
+      category: "pack"
+    },
+    {
+      name: "Isabel Mendoza",
+      avatar: "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+      country: "España",
+      tour: "Tour Personalizado",
+      date: "Marzo 2024",
+      rating: 5,
+      text: "Viajamos con mis padres mayores y necesitábamos un ritmo adaptado a ellos. Roger diseñó un itinerario perfecto con la cantidad justa de caminatas y descansos. Conocimos lugares increíbles a los que no hubiésemos podido acceder por nuestra cuenta. La atención personalizada marcó toda la diferencia.",
+      category: "personalizado"
+    },
+    {
+      name: "Rafael Ochoa",
+      avatar: "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg",
+      country: "México",
+      tour: "Tour de los Alpes",
+      date: "Abril 2024",
+      rating: 5,
+      text: "Las aguas turquesas del Lago Lungern contrastando con las montañas nevadas es una postal que quedará grabada en nuestra memoria para siempre. Las cascadas de Giessbach y el Valle de Lauterbrunnen son lugares de ensueño. Roger conoce rincones secretos que te permiten disfrutar lejos de las multitudes.",
+      category: "alpes"
     }
   ];
   
@@ -212,7 +293,7 @@ const Testimonios = () => {
                           <Star key={i} className="w-3 h-3 text-yellow-400 fill-yellow-400" />
                         ))}
                       </div>
-                      <span className="text-xs ml-1 text-gray-600">5.0 (124 reseñas)</span>
+                      <span className="text-xs ml-1 text-gray-600">5.0 (432 reseñas)</span>
                     </div>
                   </div>
                 </a>

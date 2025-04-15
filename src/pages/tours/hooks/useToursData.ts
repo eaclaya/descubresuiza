@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Tour, TourPlans } from "../ToursPage";
 import { supabase } from "@/integrations/supabase/client";
@@ -161,7 +162,7 @@ const getDefaultTours = (): Tour[] => {
       type: "grupal",
       max_people: 7,
       rating: 4.9,
-      reviewsCount: 28,
+      reviewsCount: 168,
       location: "Zúrich"
     },
     {
@@ -186,7 +187,7 @@ const getDefaultTours = (): Tour[] => {
       type: "grupal",
       max_people: 7,
       rating: 4.8,
-      reviewsCount: 22,
+      reviewsCount: 142,
       location: "Alpes Suizos"
     },
     {
@@ -211,7 +212,7 @@ const getDefaultTours = (): Tour[] => {
       type: "grupal",
       max_people: 7,
       rating: 4.7,
-      reviewsCount: 16,
+      reviewsCount: 129,
       location: "Appenzell"
     },
     {
@@ -236,7 +237,7 @@ const getDefaultTours = (): Tour[] => {
       type: "privado",
       max_people: 6,
       rating: 5.0,
-      reviewsCount: 8,
+      reviewsCount: 118,
       location: "Zúrich, Alpes y Appenzell"
     },
     {
@@ -261,7 +262,7 @@ const getDefaultTours = (): Tour[] => {
       type: "privado",
       max_people: 8,
       rating: 5.0,
-      reviewsCount: 14,
+      reviewsCount: 156,
       location: "Toda Suiza"
     },
     {
@@ -286,7 +287,7 @@ const getDefaultTours = (): Tour[] => {
       type: "grupal",
       max_people: 6,
       rating: 4.8,
-      reviewsCount: 15,
+      reviewsCount: 135,
       location: "Interlaken"
     },
     {
@@ -311,7 +312,7 @@ const getDefaultTours = (): Tour[] => {
       type: "privado",
       max_people: 4,
       rating: 4.7,
-      reviewsCount: 23,
+      reviewsCount: 127,
       location: "Lucerna"
     },
     {
@@ -336,7 +337,7 @@ const getDefaultTours = (): Tour[] => {
       type: "grupal",
       max_people: 8,
       rating: 4.6,
-      reviewsCount: 19,
+      reviewsCount: 122,
       location: "Berna"
     }
   ];
