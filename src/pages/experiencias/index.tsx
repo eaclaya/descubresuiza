@@ -451,7 +451,7 @@ const ExperienciasEnSuiza = () => {
                 </Button>
               </Link>
               <Link to="/tours">
-                <Button size="lg" variant="outline" className="text-white border-white hover:bg-red-700">
+                <Button size="lg" variant="outline" className="border-white text-slate-800 bg-slate-50">
                   Explorar tours disponibles
                   <ChevronRight className="ml-2 h-5 w-5" />
                 </Button>
