@@ -87,7 +87,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
             className={`w-full h-full object-cover transition-all duration-700 rounded-t-md ${isHovered ? 'scale-110' : 'scale-100'}`}
             style={{ aspectRatio: '16/9' }}
           />
-          <div className={`absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}></div>
+          {/* Eliminar la capa gris que molesta */}
           
           {/* Featured badge */}
           {tour.type === "featured" && (
@@ -140,9 +140,13 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
             <h3 className="text-xl font-bold mb-2 text-gray-900 line-clamp-2 hover:text-red-600 transition-colors">{tour.title}</h3>
           </Link>
           
-          {!blogStyle && isTour(tour) && !isCustomTour && (
+          {!blogStyle && isTour(tour) && (
             <>
-              <p className="text-gray-600 mb-3 text-sm line-clamp-2">{tour.description}</p>
+              <p className="text-gray-600 mb-3 text-sm line-clamp-2">
+                {isCustomTour ? 
+                  "Diseñamos experiencias únicas adaptadas a tus preferencias, tiempo y presupuesto. Nuestros guías especializados te llevarán a explorar Suiza según tus intereses, creando un itinerario exclusivo para ti." : 
+                  tour.description}
+              </p>
               
               <div className="mt-auto space-y-3">
                 {tour.location && (
@@ -167,22 +171,28 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
                 )}
                 
                 <div className="pt-4 border-t border-gray-100">
-                  <div className="flex items-baseline justify-between mb-3">
-                    <div>
-                      <div className="font-bold text-xl text-red-600">
-                        Desde {tour.price} CHF
+                  {!isCustomTour ? (
+                    <div className="flex items-baseline justify-between mb-3">
+                      <div>
+                        <div className="font-bold text-xl text-red-600">
+                          Desde {tour.price} CHF
+                        </div>
+                        {tour.regularPrice && tour.regularPrice > tour.price && (
+                          <span className="text-gray-500 text-sm line-through">{tour.regularPrice} CHF</span>
+                        )}
                       </div>
+                      
                       {tour.regularPrice && tour.regularPrice > tour.price && (
-                        <span className="text-gray-500 text-sm line-through">{tour.regularPrice} CHF</span>
+                        <Badge className="bg-green-500 text-white">
+                          -{Math.round(((tour.regularPrice - tour.price) / tour.regularPrice) * 100)}%
+                        </Badge>
                       )}
                     </div>
-                    
-                    {tour.regularPrice && tour.regularPrice > tour.price && (
-                      <Badge className="bg-green-500 text-white">
-                        -{Math.round(((tour.regularPrice - tour.price) / tour.regularPrice) * 100)}%
-                      </Badge>
-                    )}
-                  </div>
+                  ) : (
+                    <div className="mb-3">
+                      <span className="text-green-600 font-medium">Presupuesto personalizado</span>
+                    </div>
+                  )}
                 </div>
               </div>
             </>
@@ -197,10 +207,10 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
           <div className="mt-4">
             <Link to={blogStyle ? `/blog/${tour.id}` : `/tours/${tour.id}`} className="w-full block">
               <Button 
-                className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 flex items-center justify-center group"
+                className={`w-full ${isCustomTour ? 'bg-gradient-to-r from-orange-500 to-orange-600' : 'bg-gradient-to-r from-red-600 to-red-700'} hover:from-red-700 hover:to-red-800 flex items-center justify-center group shadow-md`}
                 size="lg"
               >
-                {blogStyle ? "Leer artículo" : "Ver detalles"}
+                {blogStyle ? "Leer artículo" : isCustomTour ? "Solicitar presupuesto" : "Ver detalles"}
                 <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </Link>

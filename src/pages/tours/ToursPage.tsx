@@ -148,15 +148,15 @@ const Tours = () => {
         </section>
         
         {/* Tours list section */}
-        <section id="tours-section" className="py-12 bg-gray-50">
+        <section id="tours-section" className="py-12 bg-gradient-to-b from-white to-gray-50">
           <div className="container mx-auto px-4">
             <div className="mb-8">
               <Tabs defaultValue="all" value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <div className="flex justify-center mb-8">
-                  <TabsList className="bg-white shadow-sm">
-                    <TabsTrigger value="all" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">Todos los Tours</TabsTrigger>
-                    <TabsTrigger value="grupal" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">Tours Grupales</TabsTrigger>
-                    <TabsTrigger value="privado" className="data-[state=active]:bg-red-600 data-[state=active]:text-white">Tours Privados</TabsTrigger>
+                  <TabsList className="bg-white shadow-md rounded-full p-1">
+                    <TabsTrigger value="all" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white">Todos los Tours</TabsTrigger>
+                    <TabsTrigger value="grupal" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white">Tours Grupales</TabsTrigger>
+                    <TabsTrigger value="privado" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white">Tours Privados</TabsTrigger>
                   </TabsList>
                 </div>
                 

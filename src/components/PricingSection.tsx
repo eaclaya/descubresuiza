@@ -120,10 +120,13 @@ const PricingSection = () => {
                     </div>
                   ) : (
                     <div>
-                      <div className="flex items-center gap-2 mt-4 mb-6">
+                      <div className="flex items-center gap-2 mt-4 mb-3">
                         <Wand className="h-5 w-5 text-red-600" />
                         <span className="text-lg font-medium text-gray-900">Personaliza tu experiencia</span>
                       </div>
+                      <p className="text-gray-600 text-sm mb-6">
+                        Diseñamos experiencias únicas adaptadas a tus preferencias, tiempo disponible e intereses específicos. Nuestros expertos locales crearán un itinerario exclusivo para ti.
+                      </p>
                       <Button 
                         className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold shadow-md py-6 text-base"
                         asChild
