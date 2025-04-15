@@ -395,7 +395,7 @@ const TransladosPage = () => {
                   <Link to="#reservar">Reservar Traslado</Link>
                 </Button>
                 <Button asChild variant="outline" className="border-white text-white hover:bg-white/10">
-                  <Link to="/contacto">Contactar con Nosotros</Link>
+                  
                 </Button>
               </div>
             </div>
