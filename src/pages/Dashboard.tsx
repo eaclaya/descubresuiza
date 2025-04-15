@@ -19,6 +19,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
+import { LoyaltyCard } from "@/components/dashboard/LoyaltyCard";
+import { UserStatistics } from "@/components/dashboard/UserStatistics";
+import { UpcomingTour } from "@/components/dashboard/UpcomingTour";
+import { motion } from "framer-motion";
 
 const Dashboard = () => {
   const { user, isAdmin, signOut, loading } = useAuth();
@@ -30,7 +34,9 @@ const Dashboard = () => {
   const [userStats, setUserStats] = useState({
     totalTrips: 0,
     loyaltyPoints: 0,
-    level: "Explorador"
+    level: "Explorador",
+    nextLevel: "Aventurero",
+    pointsToNextLevel: 500
   });
   const [notifications, setNotifications] = useState(3);
   
@@ -40,6 +46,7 @@ const Dashboard = () => {
 
   // Filtrar reservas completadas para el historial
   const completedReservations = reservations.filter(res => res.status === "completada");
+  const pendingReservations = reservations.filter(res => res.status !== "completada" && res.status !== "cancelada");
 
   // Calcular próximo viaje
   const upcomingReservation = reservations
@@ -69,17 +76,38 @@ const Dashboard = () => {
       // Calculamos estadísticas del usuario
       const totalTrips = completedReservations.length;
       const loyaltyPoints = totalTrips * 100;
-      let level = "Explorador";
       
-      if (loyaltyPoints >= 500) level = "Aventurero";
-      if (loyaltyPoints >= 1000) level = "Viajero Experto";
-      if (loyaltyPoints >= 2000) level = "Alpinista";
-      if (loyaltyPoints >= 5000) level = "Embajador Suizo";
+      let level = "Explorador";
+      let nextLevel = "Aventurero";
+      let pointsToNextLevel = 500;
+      
+      if (loyaltyPoints >= 500) {
+        level = "Aventurero";
+        nextLevel = "Viajero Experto";
+        pointsToNextLevel = 1000 - loyaltyPoints;
+      }
+      if (loyaltyPoints >= 1000) {
+        level = "Viajero Experto";
+        nextLevel = "Alpinista";
+        pointsToNextLevel = 2000 - loyaltyPoints;
+      }
+      if (loyaltyPoints >= 2000) {
+        level = "Alpinista";
+        nextLevel = "Embajador Suizo";
+        pointsToNextLevel = 5000 - loyaltyPoints;
+      }
+      if (loyaltyPoints >= 5000) {
+        level = "Embajador Suizo";
+        nextLevel = "";
+        pointsToNextLevel = 0;
+      }
       
       setUserStats({
         totalTrips,
         loyaltyPoints,
-        level
+        level,
+        nextLevel,
+        pointsToNextLevel
       });
     }
   }, [user, completedReservations.length]);
@@ -116,8 +144,52 @@ const Dashboard = () => {
     navigate(path);
   };
 
+  // Calcular porcentaje para el nivel de lealtad
+  const calculateLoyaltyProgress = () => {
+    if (userStats.level === "Embajador Suizo") return 100;
+    
+    const levelThresholds = {
+      "Explorador": { min: 0, max: 500 },
+      "Aventurero": { min: 500, max: 1000 },
+      "Viajero Experto": { min: 1000, max: 2000 },
+      "Alpinista": { min: 2000, max: 5000 }
+    };
+    
+    const currentLevelInfo = levelThresholds[userStats.level as keyof typeof levelThresholds];
+    if (!currentLevelInfo) return 0;
+    
+    const { min, max } = currentLevelInfo;
+    const range = max - min;
+    const pointsInLevel = userStats.loyaltyPoints - min;
+    
+    return Math.round((pointsInLevel / range) * 100);
+  };
+  
+  // Calcular cuántas personas ha llevado en total a los tours
+  const calculateTotalPeople = () => {
+    return completedReservations.reduce((total, reservation) => total + reservation.people, 0);
+  };
+
+  // Contenedor de animación para elementos
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 }
+    }
+  };
+  
+  const item = {
+    hidden: { opacity: 0, y: 10 },
+    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } }
+  };
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="min-h-screen flex flex-col"
+    >
       <Helmet>
         <title>Mi Cuenta | Descubre Suiza</title>
         <meta 
@@ -132,248 +204,197 @@ const Dashboard = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:gap-6">
             {/* Perfil del usuario */}
-            <div className="lg:w-1/4 mb-6 lg:mb-0 space-y-6">
+            <motion.div 
+              variants={container}
+              initial="hidden"
+              animate="show"
+              className="lg:w-1/4 mb-6 lg:mb-0 space-y-6"
+            >
               {/* Tarjeta de perfil */}
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-xl flex justify-between items-center">
-                    Mi Perfil
-                    <Badge 
-                      variant="outline" 
-                      className="ml-2 bg-gradient-to-r from-red-500 to-red-700 text-white border-0"
-                    >
-                      {userStats.level}
-                    </Badge>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-col items-center">
-                    <Avatar className="h-24 w-24 mb-4 border-2 border-red-100">
-                      <AvatarImage src={avatarUrl} alt={userName} />
-                      <AvatarFallback className="text-lg bg-red-100 text-red-600">
-                        {userName.charAt(0).toUpperCase()}
-                      </AvatarFallback>
-                    </Avatar>
+              <motion.div variants={item}>
+                <Card className="overflow-hidden">
+                  <div className="h-24 bg-gradient-to-r from-red-600 to-red-800 relative">
+                    <div className="absolute -bottom-12 left-1/2 transform -translate-x-1/2">
+                      <Avatar className="h-24 w-24 border-4 border-white">
+                        <AvatarImage src={avatarUrl} alt={userName} />
+                        <AvatarFallback className="text-lg bg-red-100 text-red-600">
+                          {userName.charAt(0).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                    </div>
+                  </div>
+                  
+                  <CardContent className="pt-16 pb-4 text-center">
                     <h3 className="text-lg font-semibold mb-1">{userName}</h3>
                     <p className="text-sm text-gray-500 mb-1">{user.email}</p>
                     <p className="text-xs text-gray-400 mb-4">Miembro desde {memberSince}</p>
                     
-                    <div className="w-full mb-4">
-                      <div className="flex justify-between text-xs mb-1">
-                        <span>Puntos de lealtad</span>
-                        <span className="font-semibold">{userStats.loyaltyPoints}</span>
-                      </div>
-                      <Progress value={Math.min((userStats.loyaltyPoints / 1000) * 100, 100)} className="h-2" />
+                    <div className="flex justify-center space-x-3 mt-4">
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={handleEditProfile}
+                        className="flex-1"
+                      >
+                        <Settings className="mr-1 h-4 w-4" />
+                        Perfil
+                      </Button>
+                      
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={handleSignOut}
+                        className="flex-1 text-red-600 hover:text-red-700 hover:bg-red-50"
+                      >
+                        <LogOut className="mr-1 h-4 w-4" />
+                        Salir
+                      </Button>
                     </div>
-                    
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="w-full mb-2"
-                      onClick={handleEditProfile}
-                    >
-                      <Settings className="mr-2 h-4 w-4" />
-                      Editar Perfil
-                    </Button>
-                    
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="w-full text-red-600 hover:text-red-700 hover:bg-red-50"
-                      onClick={handleSignOut}
-                    >
-                      <LogOut className="mr-2 h-4 w-4" />
-                      Cerrar Sesión
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </motion.div>
               
-              {/* Tarjeta de Estadísticas */}
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg">Mis Estadísticas</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <Table>
-                    <TableBody>
-                      <TableRow>
-                        <TableCell className="py-2 pl-0">Total de viajes</TableCell>
-                        <TableCell className="py-2 text-right font-semibold">{userStats.totalTrips}</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell className="py-2 pl-0">Puntos acumulados</TableCell>
-                        <TableCell className="py-2 text-right font-semibold">{userStats.loyaltyPoints}</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell className="py-2 pl-0">Nivel</TableCell>
-                        <TableCell className="py-2 text-right font-semibold text-red-600">{userStats.level}</TableCell>
-                      </TableRow>
-                    </TableBody>
-                  </Table>
-                  
-                  <Button 
-                    variant="link" 
-                    className="w-full mt-2 text-sm" 
-                    onClick={() => navigate("/lealtad")}
-                  >
-                    Ver programa de lealtad
-                  </Button>
-                </CardContent>
-              </Card>
+              {/* Tarjeta de lealtad */}
+              <motion.div variants={item}>
+                <LoyaltyCard 
+                  level={userStats.level}
+                  points={userStats.loyaltyPoints}
+                  progress={calculateLoyaltyProgress()}
+                  nextLevel={userStats.nextLevel || undefined}
+                  pointsToNextLevel={userStats.pointsToNextLevel || undefined}
+                />
+              </motion.div>
+              
+              {/* Estadísticas de usuario */}
+              <motion.div variants={item}>
+                <UserStatistics 
+                  totalTrips={userStats.totalTrips}
+                  totalDestinations={1}
+                  totalPeople={calculateTotalPeople()}
+                  upcomingTrips={pendingReservations.length}
+                />
+              </motion.div>
               
               {/* Menú del panel */}
-              <Card>
-                <CardContent className="p-0">
-                  <nav className="space-y-1">
-                    <Button 
-                      variant="ghost" 
-                      className="w-full justify-start rounded-none text-gray-700"
-                      onClick={() => setActiveTab('reservas')}
-                    >
-                      <Calendar className="mr-2 h-4 w-4" />
-                      Mis Reservas
-                    </Button>
-                    <Button 
-                      variant="ghost" 
-                      className="w-full justify-start rounded-none text-gray-700"
-                      onClick={() => setActiveTab('favoritos')}
-                    >
-                      <Heart className="mr-2 h-4 w-4" />
-                      Favoritos
-                    </Button>
-                    <Button 
-                      variant="ghost" 
-                      className="w-full justify-start rounded-none text-gray-700"
-                      onClick={() => setActiveTab('historial')}
-                    >
-                      <BookOpen className="mr-2 h-4 w-4" />
-                      Historial
-                    </Button>
-                    <Button 
-                      variant="ghost" 
-                      className="w-full justify-start rounded-none text-gray-700"
-                      onClick={() => navigate('/notificaciones')}
-                    >
-                      <div className="flex justify-between items-center w-full">
-                        <div className="flex items-center">
-                          <Bell className="mr-2 h-4 w-4" />
-                          Notificaciones
-                        </div>
-                        {notifications > 0 && (
-                          <Badge className="bg-red-600">{notifications}</Badge>
-                        )}
-                      </div>
-                    </Button>
-                    <Button 
-                      variant="ghost" 
-                      className="w-full justify-start rounded-none text-gray-700"
-                      onClick={() => navigate('/seguridad')}
-                    >
-                      <ShieldCheck className="mr-2 h-4 w-4" />
-                      Seguridad
-                    </Button>
-                  </nav>
-                </CardContent>
-              </Card>
-              
-              {/* Panel de Admin (si es admin) */}
-              {isAdmin && (
+              <motion.div variants={item}>
                 <Card>
-                  <CardHeader className="py-3 px-4">
-                    <CardTitle className="text-sm text-red-600">Administración</CardTitle>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-base">Navegación</CardTitle>
                   </CardHeader>
                   <CardContent className="p-0">
                     <nav className="space-y-1">
                       <Button 
                         variant="ghost" 
-                        className="w-full justify-start rounded-none text-gray-700 text-sm"
-                        onClick={() => handleAdminNavigation("/admin/blog")}
+                        className="w-full justify-start rounded-none text-gray-700 hover:bg-red-50 hover:text-red-700"
+                        onClick={() => setActiveTab('reservas')}
                       >
-                        Gestionar Blog
+                        <Calendar className="mr-2 h-4 w-4" />
+                        Mis Reservas
                       </Button>
                       <Button 
                         variant="ghost" 
-                        className="w-full justify-start rounded-none text-gray-700 text-sm"
-                        onClick={() => handleAdminNavigation("/admin/galeria")}
+                        className="w-full justify-start rounded-none text-gray-700 hover:bg-red-50 hover:text-red-700"
+                        onClick={() => setActiveTab('favoritos')}
                       >
-                        Gestionar Galería
+                        <Heart className="mr-2 h-4 w-4" />
+                        Favoritos
                       </Button>
                       <Button 
                         variant="ghost" 
-                        className="w-full justify-start rounded-none text-gray-700 text-sm"
-                        onClick={() => handleAdminNavigation("/admin/configuracion")}
+                        className="w-full justify-start rounded-none text-gray-700 hover:bg-red-50 hover:text-red-700"
+                        onClick={() => setActiveTab('historial')}
                       >
-                        Configuración
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Historial
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        className="w-full justify-start rounded-none text-gray-700 hover:bg-red-50 hover:text-red-700"
+                        onClick={() => navigate('/notificaciones')}
+                      >
+                        <div className="flex justify-between items-center w-full">
+                          <div className="flex items-center">
+                            <Bell className="mr-2 h-4 w-4" />
+                            Notificaciones
+                          </div>
+                          {notifications > 0 && (
+                            <Badge className="bg-red-600">{notifications}</Badge>
+                          )}
+                        </div>
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        className="w-full justify-start rounded-none text-gray-700 hover:bg-red-50 hover:text-red-700"
+                        onClick={() => navigate('/seguridad')}
+                      >
+                        <ShieldCheck className="mr-2 h-4 w-4" />
+                        Seguridad
                       </Button>
                     </nav>
                   </CardContent>
                 </Card>
+              </motion.div>
+              
+              {/* Panel de Admin (si es admin) */}
+              {isAdmin && (
+                <motion.div variants={item}>
+                  <Card>
+                    <CardHeader className="py-3 px-4">
+                      <CardTitle className="text-sm text-red-600">Administración</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                      <nav className="space-y-1">
+                        <Button 
+                          variant="ghost" 
+                          className="w-full justify-start rounded-none text-gray-700 text-sm"
+                          onClick={() => handleAdminNavigation("/admin/blog")}
+                        >
+                          Gestionar Blog
+                        </Button>
+                        <Button 
+                          variant="ghost" 
+                          className="w-full justify-start rounded-none text-gray-700 text-sm"
+                          onClick={() => handleAdminNavigation("/admin/galeria")}
+                        >
+                          Gestionar Galería
+                        </Button>
+                        <Button 
+                          variant="ghost" 
+                          className="w-full justify-start rounded-none text-gray-700 text-sm"
+                          onClick={() => handleAdminNavigation("/admin/configuracion")}
+                        >
+                          Configuración
+                        </Button>
+                      </nav>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               )}
-            </div>
+            </motion.div>
             
             {/* Contenido principal */}
             <div className="lg:w-3/4 space-y-6">
               {/* Próximo viaje (si existe) */}
               {upcomingReservation && (
-                <Card className="bg-gradient-to-r from-red-50 to-white border-red-100">
-                  <CardHeader>
-                    <CardTitle className="text-lg flex items-center text-red-800">
-                      <Calendar className="mr-2 h-5 w-5" />
-                      Tu próximo viaje
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
-                      <img 
-                        src={upcomingReservation.image} 
-                        alt={upcomingReservation.title}
-                        className="h-24 w-32 object-cover rounded"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = "/placeholder.svg";
-                        }}
-                      />
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-lg mb-1">{upcomingReservation.title}</h3>
-                        <p className="text-sm text-gray-600 mb-2">
-                          {new Date(upcomingReservation.date).toLocaleDateString('es-ES', { 
-                            weekday: 'long',
-                            day: 'numeric', 
-                            month: 'long', 
-                            year: 'numeric' 
-                          })}
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          <Badge variant="outline" className="bg-white">
-                            {upcomingReservation.people} {upcomingReservation.people === 1 ? 'persona' : 'personas'}
-                          </Badge>
-                          <Badge variant="outline" className="bg-white">
-                            {upcomingReservation.time}
-                          </Badge>
-                        </div>
-                      </div>
-                      <Button 
-                        variant="default" 
-                        className="shrink-0"
-                        onClick={() => navigate(`/tours/${upcomingReservation.tour_id}`)}
-                      >
-                        Ver detalles
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <UpcomingTour tour={upcomingReservation} />
+                </motion.div>
               )}
 
               {/* Tabs para diferentes secciones */}
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <TabsList className="w-full mb-6 grid grid-cols-3">
-                  <TabsTrigger value="reservas">
+                  <TabsTrigger value="reservas" className="data-[state=active]:bg-red-500 data-[state=active]:text-white">
                     Mis Reservas
                   </TabsTrigger>
-                  <TabsTrigger value="favoritos">
+                  <TabsTrigger value="favoritos" className="data-[state=active]:bg-red-500 data-[state=active]:text-white">
                     Favoritos
                   </TabsTrigger>
-                  <TabsTrigger value="historial">
+                  <TabsTrigger value="historial" className="data-[state=active]:bg-red-500 data-[state=active]:text-white">
                     Historial
                   </TabsTrigger>
                 </TabsList>
@@ -437,7 +458,7 @@ const Dashboard = () => {
       </main>
       
       <Footer />
-    </div>
+    </motion.div>
   );
 };
 
