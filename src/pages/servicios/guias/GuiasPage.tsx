@@ -169,9 +169,7 @@ const GuiasPage = () => {
                 Guías Profesionales
               </div>
               <h1 className="text-4xl font-bold text-red-600 mb-4">Descubre Suiza con Guías Expertos Locales</h1>
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Nuestro equipo de guías profesionales bilingües te acompañará en cada paso del camino, compartiendo conocimientos privilegiados sobre la cultura, historia y secretos de cada rincón que visites.
-              </p>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">Nuestro equipo de guías profesionales te acompañará en cada paso del camino, compartiendo conocimientos privilegiados sobre la cultura, historia y secretos de cada rincón que visites.</p>
             </div>
             
             {/* Features Grid */}
