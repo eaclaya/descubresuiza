@@ -190,7 +190,7 @@ const getTourData = (tourId: string): TourData => {
       description: "Descubre los majestuosos Alpes suizos con un recorrido por paisajes impresionantes y los rincones más emblemáticos de la región. Visitaremos el cristalino Lago Lungern, las espectaculares Cataratas de Giessbach, el encantador pueblo alpino de Grindelwald y el impresionante Valle de Lauterbrunnen con sus 72 cascadas.",
       duration: "10 horas",
       location: "Región de los Alpes, Suiza",
-      maxPeople: 7,
+      maxPeople: 8,
       rating: 4.8,
       reviewsCount: 22,
       languages: ["Español", "Inglés", "Francés", "Alemán"],
@@ -213,7 +213,7 @@ const getTourData = (tourId: string): TourData => {
       tourPlans: {
         group: {
           regular: 250,
-          discount: 220
+          discount: 200
         },
         private: {
           regular: 1100,
