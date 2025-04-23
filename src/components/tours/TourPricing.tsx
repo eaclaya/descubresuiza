@@ -123,7 +123,7 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle,
                           <ul className="space-y-1">
                             <li className="flex items-center">
                               <Check className="w-4 h-4 text-green-500 mr-2" />
-                              Grupo pequeño (máx. 7 personas)
+                              Grupo pequeño {tourId === "alpes" ? "(máx. 8 personas)" : "(máx. 7 personas)"}
                             </li>
                             <li className="flex items-center">
                               <Check className="w-4 h-4 text-green-500 mr-2" />
