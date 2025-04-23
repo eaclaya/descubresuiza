@@ -32,7 +32,7 @@ const SpecsSection = () => {
             </div>
             <h3 className="text-xl font-semibold mb-2">Fechas disponibles</h3>
             <p className="opacity-90">
-              Tours disponibles todos los días del año. Cancelación hasta 24 horas antes.
+              Tours disponibles todos los días del año. Reserva con hasta 48h de anticipación.
             </p>
           </div>
           
@@ -47,14 +47,14 @@ const SpecsSection = () => {
             </p>
           </div>
           
-          {/* Idiomas disponibles */}
+          {/* Pago flexible */}
           <div className="flex flex-col items-center text-center">
             <div className="bg-white/20 rounded-full p-4 mb-4">
-              <Languages className="h-8 w-8" />
+              <CreditCard className="h-8 w-8" />
             </div>
-            <h3 className="text-xl font-semibold mb-2">Guías multilingües</h3>
+            <h3 className="text-xl font-semibold mb-2">Pago flexible</h3>
             <p className="opacity-90">
-              Servicios disponibles en español, inglés, francés y árabe.
+              20% de reserva anticipada y el resto el día de la actividad. Múltiples métodos de pago aceptados.
             </p>
           </div>
           
@@ -78,7 +78,7 @@ const SpecsSection = () => {
               </div>
               <div>
                 <h4 className="font-medium text-lg">Guías expertos multilingües</h4>
-                <p className="opacity-90 text-sm">Guías locales con amplio conocimiento en español, inglés, francés y árabe.</p>
+                <p className="opacity-90 text-sm">Guías locales con amplio conocimiento en español, inglés, y otros idiomas bajo petición.</p>
               </div>
             </div>
             
@@ -98,7 +98,7 @@ const SpecsSection = () => {
               </div>
               <div>
                 <h4 className="font-medium text-lg">Transporte premium</h4>
-                <p className="opacity-90 text-sm">Vehículos Mercedes-Benz cómodos y espaciosos con WiFi incluido.</p>
+                <p className="opacity-90 text-sm">Vehículos Mercedes-Benz cómodos y espaciosos con WiFi y bebidas incluidas.</p>
               </div>
             </div>
             
