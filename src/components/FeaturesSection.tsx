@@ -150,8 +150,8 @@ const FeaturesSection = () => {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="font-medium">Guías locales hispanohablantes</h4>
-                    <p className="text-sm text-gray-500">Expertos que conocen cada rincón y hablan perfectamente español.</p>
+                    <h4 className="font-medium">Guías locales </h4>
+                    <p className="text-sm text-gray-500">Expertos que conocen cada rincón.</p>
                   </div>
                 </div>
                 
@@ -187,7 +187,7 @@ const FeaturesSection = () => {
                   </div>
                   <div>
                     <h4 className="font-medium">Asistencia 24/7</h4>
-                    <p className="text-sm text-gray-500">Soporte en español durante todo tu viaje para cualquier necesidad.</p>
+                    <p className="text-sm text-gray-500">Soporte durante todo tu viaje para cualquier necesidad.</p>
                   </div>
                 </div>
               </div>
