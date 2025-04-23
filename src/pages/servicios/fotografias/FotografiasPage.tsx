@@ -297,7 +297,7 @@ const FotografiasPage: React.FC = () => {
               
               <div className="bg-white p-6 rounded-xl shadow-sm">
                 <h3 className="font-bold text-lg mb-3">¿En qué idiomas ofrecen el servicio?</h3>
-                <p className="text-gray-600">Nuestros fotógrafos hablan español, inglés, francés, arabe e italiano, por lo que la comunicación no será un problema durante tu sesión.</p>
+                <p className="text-gray-600">Nuestros fotógrafos hablan español, inglés, francés, árabe e italiano, por lo que la comunicación no será un problema durante tu sesión.</p>
               </div>
               
               <div className="bg-white p-6 rounded-xl shadow-sm">
