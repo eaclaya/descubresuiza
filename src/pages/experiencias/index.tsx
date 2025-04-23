@@ -153,35 +153,7 @@ const ExperienciasEnSuiza = () => {
             </motion.div>
             
             {/* Cafés Históricos */}
-            <motion.div initial={{
-            opacity: 0,
-            y: 20
-          }} whileInView={{
-            opacity: 1,
-            y: 0
-          }} viewport={{
-            once: true
-          }} transition={{
-            duration: 0.5,
-            delay: 0.2
-          }} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-              <div className="relative h-60 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Café histórico suizo" className="w-full h-full object-cover transition-transform hover:scale-105 duration-700" />
-              </div>
-              <div className="p-6">
-                <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mb-4">
-                  <Coffee className="h-5 w-5 text-red-600" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">Cafés con historia</h3>
-                <p className="text-gray-700 mb-4">
-                  Sumérgete en el ambiente de los cafés históricos donde intelectuales, 
-                  artistas y revolucionarios modelaron el futuro. Espacios que conservan el encanto de otra época.
-                </p>
-                <Link to="/contacto" className="text-red-600 font-medium flex items-center hover:text-red-700">
-                  Descubre la ruta del café <ChevronRight className="ml-1 h-4 w-4" />
-                </Link>
-              </div>
-            </motion.div>
+            
             
             {/* Museos y Patrimonio */}
             <motion.div initial={{
