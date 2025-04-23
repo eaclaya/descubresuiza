@@ -222,7 +222,7 @@ const ReviewsSection = () => {
   };
 
   return (
-    <section id="reviews" className="bg-gradient-to-b from-white to-blue-50 py-[70px]">
+    <section className="bg-gradient-to-b from-white to-blue-50 py-[70px]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -238,7 +238,7 @@ const ReviewsSection = () => {
             Lo que dicen nuestros viajeros
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Miles de personas ya han descubierto Suiza con nosotros. Estas son algunas de sus experiencias y opiniones sobre nuestros servicios.
+            Estas son algunas de las reseñas verificadas de TripAdvisor sobre nuestros servicios.
           </p>
           
           <div className="flex justify-center items-center mt-6">
@@ -249,7 +249,7 @@ const ReviewsSection = () => {
               className="flex items-center bg-white rounded-lg shadow-md px-4 py-2 hover:shadow-lg transition-shadow"
             >
               <svg viewBox="0 0 24 24" className="w-6 h-6 text-green-600 mr-2" fill="currentColor">
-                <path d="M12.006 14.793c-1.472 0-2.668-1.195-2.668-2.668s1.196-2.668 2.668-2.668c1.473 0 2.669 1.195 2.669 2.668s-1.196 2.668-2.669 2.668zm0-7.735c-2.788 0-5.067 2.279-5.067 5.067s2.279 5.066 5.067 5.066c2.789 0 5.067-2.277 5.067-5.066s-2.278-5.067-5.067-5.067zm8.87 6.917c-1.703-1.703-1.703-4.454 0-6.156-1.704 1.703-4.454 1.703-6.157 0 1.703 1.703 1.703 4.454 0 6.156 1.703-1.703 4.454-1.703 6.157 0zm-17.74 0c1.703-1.703 4.453-1.703 6.156 0-1.703-1.703-1.703-4.454 0-6.156-1.703 1.703-4.453 1.703-6.156 0 1.703 1.703 1.703 4.454 0 6.156zm13.598-10.39C14.592 1.343 12.35 0 9.996 0c2.355 1.343 3.698 3.584 3.698 6.196-1.343-2.354-3.584-3.698-6.196-3.698 2.355 1.343 3.698 3.584 3.698 6.196 0 3.371-2.236 6.174-5.396 6.957 1.322.74 2.852 1.169 4.475 1.169 5.13 0 9.292-4.162 9.292-9.292 0-2.12-.761-4.039-1.935-5.552zM12 21.953c-5.527 0-10.02-4.493-10.02-10.02 0-2.25.756-4.32 2.019-5.992-2.945 1.747-4.94 4.876-5.008 8.478C-1.09 20.635 4.506 24.09 10.724 24c3.932-.058 7.298-2.908 8.855-6.952-1.908 3.017-5.263 4.905-8.969 4.905z" />
+                <path d="M12.006 14.793c-1.472 0-2.668-1.195-2.668-2.668s1.196-2.668 2.668-2.668c1.473 0 2.669 1.195 2.669 2.668s-1.196 2.668-2.669 2.668zm0-7.735c-2.788 0-5.067 2.279-5.067 5.067s2.279 5.066 5.067 5.066c2.789 0 5.067-2.277 5.067-5.066s-2.278-5.067-5.067-5.067zm8.87 6.917c-1.703-1.703-1.703-4.454 0-6.156-1.704 1.703-4.454 1.703-6.157 0 1.703 1.703 1.703 4.454 0 6.156 1.703-1.703 4.454-1.703 6.157 0zm-17.74 0c1.703-1.703 4.453-1.703 6.156 0-1.703-1.703-1.703-4.454 0-6.156-1.703 1.703-4.453 1.703-6.156 0 1.703 1.703 1.703 4.454 0 6.156zm13.598-10.39C14.592 1.343 12.35 0 9.996 0c2.355 1.343 3.698 3.584 3.698 6.196-1.343-2.354-3.584-3.698-6.196-3.698 2.355 1.343 3.698 3.584 3.698 6.196 0 3.371-2.236 6.174-5.396 6.957 1.322.74 2.852 1.169 4.475 1.169 5.13 0 9.292-4.162 9.292-9.292 0-2.12-.761-4.039-1.935-5.552zM12 21.953c-5.527 0-10.02-4.493-10.02-10.02 0-2.25.756-4.32 2.019-5.992-2.945 1.747-4.94 4.876-5.008 8.478C-1.09 20.635 4.506 24.09 10.724 24c3.932-.058 7.298-2.908 8.855-6.952-1.908 3.017-5.263 4.905-8.969 4.905z"/>
               </svg>
               <div className="text-left">
                 <div className="text-sm font-semibold">Ver todas las reseñas en TripAdvisor</div>
@@ -265,83 +265,7 @@ const ReviewsSection = () => {
             </a>
           </div>
         </motion.div>
-        
-        <div className="relative">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {reviews.slice(activeTestimonialPage * itemsPerPage, activeTestimonialPage * itemsPerPage + itemsPerPage).map((review, index) => (
-              <motion.div
-                key={`${review.name}-${activeTestimonialPage}-${index}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-all relative"
-              >
-                <Quote className="absolute top-4 right-4 w-8 h-8 text-red-100" />
-                <div className="flex items-center mb-4">
-                  <Avatar className="w-12 h-12 rounded-full mr-3 bg-red-100">
-                    <AvatarFallback className="bg-red-100 text-red-600 font-medium">
-                      {review.avatar}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <div className="font-semibold">{review.name}</div>
-                    <div className="text-sm text-gray-500">{review.country}</div>
-                  </div>
-                </div>
-                <div className="flex mb-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star 
-                      key={i} 
-                      className={`w-4 h-4 ${i < review.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`}
-                    />
-                  ))}
-                </div>
-                <div className="flex justify-between text-xs text-gray-500 mb-4">
-                  <span>{review.tour}</span>
-                  <span>{review.date}</span>
-                </div>
-                <p className="text-gray-600 italic mb-2">"{review.text}"</p>
-              </motion.div>
-            ))}
-          </div>
-          
-          {totalPages > 1 && (
-            <div className="flex justify-center mt-8 space-x-2">
-              <Button 
-                variant="outline" 
-                size="icon" 
-                className="rounded-full h-10 w-10" 
-                onClick={handlePrevPage}
-                aria-label="Testimonios anteriores"
-              >
-                <ArrowRight className="h-4 w-4 transform rotate-180" />
-              </Button>
-              
-              <div className="flex space-x-1">
-                {[...Array(totalPages)].map((_, i) => (
-                  <button
-                    key={i}
-                    className={`w-2.5 h-2.5 rounded-full transition-all ${activeTestimonialPage === i ? "bg-red-600 w-8" : "bg-gray-300 hover:bg-gray-400"}`}
-                    onClick={() => setActiveTestimonialPage(i)}
-                    aria-label={`Página de testimonios ${i + 1}`}
-                  ></button>
-                ))}
-              </div>
-              
-              <Button 
-                variant="outline" 
-                size="icon" 
-                className="rounded-full h-10 w-10" 
-                onClick={handleNextPage}
-                aria-label="Testimonios siguientes"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </div>
-          )}
-        </div>
-        
+
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -352,9 +276,9 @@ const ReviewsSection = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
-                La Experiencia Suiza
+                Nuestra Experiencia
               </span>
-              <h3 className="text-2xl md:text-3xl font-bold mb-6 text-gray-800">Cifras que hablan por sí solas</h3>
+              <h3 className="text-2xl md:text-3xl font-bold mb-6 text-gray-800">5 años y 2.550 tours</h3>
               <p className="text-gray-600 mb-8">
                 A lo largo de los años, nos hemos consolidado como especialistas en viajes a Suiza, ofreciendo experiencias de calidad y generando momentos inolvidables para nuestros clientes.
               </p>
@@ -366,12 +290,6 @@ const ReviewsSection = () => {
                     <div className="text-sm text-gray-600">{stat.label}</div>
                   </div>
                 ))}
-              </div>
-              
-              <div className="mt-8">
-                <Button className="bg-red-600 hover:bg-red-700 text-white">
-                  <Link to="/tours">Reserva tu experiencia</Link>
-                </Button>
               </div>
             </div>
             
