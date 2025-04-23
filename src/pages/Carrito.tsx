@@ -1,27 +1,11 @@
-
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Trash2, ShoppingBag, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Input } from "@/components/ui/input";
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 
@@ -39,14 +23,15 @@ interface CartItem {
   date?: string;
   people?: number;
 }
-
 export default function Carrito() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [couponCode, setCouponCode] = useState("");
   const [couponApplied, setCouponApplied] = useState(false);
   const [discountAmount, setDiscountAmount] = useState(0);
   const navigate = useNavigate();
-  const { toast } = useToast();
+  const {
+    toast
+  } = useToast();
 
   // Cargar items del carrito desde localStorage al montar el componente
   useEffect(() => {
@@ -62,16 +47,14 @@ export default function Carrito() {
         toast({
           title: "Error",
           description: "No se pudieron cargar los productos del carrito",
-          variant: "destructive",
+          variant: "destructive"
         });
       }
     };
-
     loadCartItems();
-    
+
     // Escuchar cambios en el carrito (si se actualiza en otra pestaña)
     window.addEventListener('storage', loadCartItems);
-    
     return () => {
       window.removeEventListener('storage', loadCartItems);
     };
@@ -79,22 +62,20 @@ export default function Carrito() {
 
   // Calcular subtotal
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  
+
   // Impuestos (8% IVA en Suiza)
   const taxRate = 0.08;
   const taxAmount = subtotal * taxRate;
-  
+
   // Total con descuento si aplica
   const total = subtotal + taxAmount - discountAmount;
-
   const updateQuantity = (id: string, newQuantity: number) => {
     if (newQuantity < 1) return;
-    
     try {
-      const updatedItems = cartItems.map(item =>
-        item.id === id ? { ...item, quantity: newQuantity } : item
-      );
-      
+      const updatedItems = cartItems.map(item => item.id === id ? {
+        ...item,
+        quantity: newQuantity
+      } : item);
       setCartItems(updatedItems);
       localStorage.setItem('cart', JSON.stringify(updatedItems));
     } catch (error) {
@@ -102,62 +83,56 @@ export default function Carrito() {
       toast({
         title: "Error",
         description: "No se pudo actualizar la cantidad",
-        variant: "destructive",
+        variant: "destructive"
       });
     }
   };
-
   const removeItem = (id: string) => {
     try {
       const updatedItems = cartItems.filter(item => item.id !== id);
       setCartItems(updatedItems);
       localStorage.setItem('cart', JSON.stringify(updatedItems));
-      
       toast({
         title: "Producto eliminado",
         description: "El tour ha sido eliminado del carrito",
-        duration: 3000,
+        duration: 3000
       });
     } catch (error) {
       console.error("Error al eliminar item:", error);
       toast({
         title: "Error",
         description: "No se pudo eliminar el producto",
-        variant: "destructive",
+        variant: "destructive"
       });
     }
   };
-
   const applyCoupon = () => {
     // En una aplicación real, verificaríamos el código con una API
     if (couponCode.toLowerCase() === "swiss10") {
       const discount = subtotal * 0.1; // 10% de descuento
       setDiscountAmount(discount);
       setCouponApplied(true);
-      
       toast({
         title: "Cupón aplicado",
         description: "Se ha aplicado un 10% de descuento",
-        duration: 3000,
+        duration: 3000
       });
     } else {
       setDiscountAmount(0);
       setCouponApplied(false);
-      
       toast({
         title: "Código inválido",
         description: "El código de cupón introducido no es válido",
-        variant: "destructive",
+        variant: "destructive"
       });
     }
   };
-
   const handleCheckout = () => {
     // En una aplicación real, aquí redireccionaríamos al proceso de pago
     toast({
       title: "Procesando pago",
       description: "Redirigiendo al procesador de pago...",
-      duration: 3000,
+      duration: 3000
     });
     // navigate("/checkout");
   };
@@ -167,39 +142,39 @@ export default function Carrito() {
     if (!dateString) return "";
     try {
       const date = new Date(dateString);
-      return date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+      return date.toLocaleDateString('es-ES', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
     } catch (error) {
       return "";
     }
   };
-
-  return (
-    <div className="container mx-auto px-4 py-8 mt-8">
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }} 
-        animate={{ opacity: 1, y: 0 }} 
-        transition={{ duration: 0.5 }}
-      >
+  return <div className="container mx-auto px-4 py-8 mt-8">
+      <motion.div initial={{
+      opacity: 0,
+      y: 20
+    }} animate={{
+      opacity: 1,
+      y: 0
+    }} transition={{
+      duration: 0.5
+    }} className="py-[30px]">
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 border-l-4 border-red-600 pl-4 mb-8">
           Mi Carrito de Compras
         </h1>
         
-        {cartItems.length === 0 ? (
-          <Card className="text-center py-12">
+        {cartItems.length === 0 ? <Card className="text-center py-12">
             <CardContent className="flex flex-col items-center">
               <ShoppingBag className="h-16 w-16 text-gray-400 mb-4" />
               <h2 className="text-2xl font-semibold mb-2">Tu carrito está vacío</h2>
               <p className="text-gray-500 mb-6">¿No sabes por dónde empezar? Explora nuestros tours destacados.</p>
-              <Button 
-                className="bg-red-600 hover:bg-red-700 text-white"
-                onClick={() => navigate("/tours")}
-              >
+              <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={() => navigate("/tours")}>
                 Ver Tours Disponibles
               </Button>
             </CardContent>
-          </Card>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          </Card> : <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
               <Card>
                 <CardHeader>
@@ -218,51 +193,30 @@ export default function Carrito() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {cartItems.map((item) => (
-                        <TableRow key={item.id}>
+                      {cartItems.map(item => <TableRow key={item.id}>
                           <TableCell className="font-medium">
                             <div className="flex items-center space-x-3">
-                              <img 
-                                src={item.tourImage} 
-                                alt={item.tourTitle} 
-                                className="w-16 h-16 object-cover rounded"
-                                onError={(e) => {
-                                  (e.target as HTMLImageElement).src = "/placeholder.svg";
-                                }} 
-                              />
+                              <img src={item.tourImage} alt={item.tourTitle} className="w-16 h-16 object-cover rounded" onError={e => {
+                          (e.target as HTMLImageElement).src = "/placeholder.svg";
+                        }} />
                               <div>
                                 <p className="font-medium">{item.tourTitle}</p>
                                 <p className="text-sm text-gray-500">{item.planName}</p>
-                                {item.date && (
-                                  <p className="text-xs text-gray-400 mt-1">
+                                {item.date && <p className="text-xs text-gray-400 mt-1">
                                     Fecha: {formatDate(item.date)}
                                     {item.people && ` | ${item.people} ${item.people > 1 ? 'personas' : 'persona'}`}
-                                  </p>
-                                )}
+                                  </p>}
                               </div>
                             </div>
                           </TableCell>
                           <TableCell>CHF {item.price.toFixed(2)}</TableCell>
                           <TableCell>
                             <div className="flex items-center space-x-2">
-                              <Button 
-                                variant="outline" 
-                                size="icon" 
-                                className="h-8 w-8"
-                                onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                disabled={item.quantity <= 1}
-                                aria-label="Disminuir cantidad"
-                              >
+                              <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => updateQuantity(item.id, item.quantity - 1)} disabled={item.quantity <= 1} aria-label="Disminuir cantidad">
                                 -
                               </Button>
                               <span className="w-8 text-center">{item.quantity}</span>
-                              <Button 
-                                variant="outline" 
-                                size="icon" 
-                                className="h-8 w-8"
-                                onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                aria-label="Aumentar cantidad"
-                              >
+                              <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => updateQuantity(item.id, item.quantity + 1)} aria-label="Aumentar cantidad">
                                 +
                               </Button>
                             </div>
@@ -271,25 +225,16 @@ export default function Carrito() {
                             CHF {(item.price * item.quantity).toFixed(2)}
                           </TableCell>
                           <TableCell>
-                            <Button 
-                              variant="ghost" 
-                              size="icon" 
-                              onClick={() => removeItem(item.id)}
-                              aria-label="Eliminar producto"
-                            >
+                            <Button variant="ghost" size="icon" onClick={() => removeItem(item.id)} aria-label="Eliminar producto">
                               <Trash2 className="h-4 w-4 text-gray-500" />
                             </Button>
                           </TableCell>
-                        </TableRow>
-                      ))}
+                        </TableRow>)}
                     </TableBody>
                   </Table>
                 </CardContent>
                 <CardFooter className="flex justify-between">
-                  <Button
-                    variant="outline"
-                    onClick={() => navigate("/tours")}
-                  >
+                  <Button variant="outline" onClick={() => navigate("/tours")}>
                     Seguir Comprando
                   </Button>
                 </CardFooter>
@@ -313,12 +258,10 @@ export default function Carrito() {
                       <span>CHF {taxAmount.toFixed(2)}</span>
                     </div>
                     
-                    {discountAmount > 0 && (
-                      <div className="flex justify-between text-green-600">
+                    {discountAmount > 0 && <div className="flex justify-between text-green-600">
                         <span>Descuento</span>
                         <span>-CHF {discountAmount.toFixed(2)}</span>
-                      </div>
-                    )}
+                      </div>}
                     
                     <Separator />
                     
@@ -328,35 +271,20 @@ export default function Carrito() {
                     </div>
                     
                     <div className="flex space-x-2">
-                      <Input
-                        placeholder="Código promocional"
-                        value={couponCode}
-                        onChange={(e) => setCouponCode(e.target.value)}
-                        aria-label="Código promocional"
-                      />
-                      <Button 
-                        variant="outline" 
-                        onClick={applyCoupon}
-                        disabled={!couponCode}
-                      >
+                      <Input placeholder="Código promocional" value={couponCode} onChange={e => setCouponCode(e.target.value)} aria-label="Código promocional" />
+                      <Button variant="outline" onClick={applyCoupon} disabled={!couponCode}>
                         Aplicar
                       </Button>
                     </div>
                     
-                    {couponApplied && (
-                      <div className="text-green-600 text-sm flex items-center">
+                    {couponApplied && <div className="text-green-600 text-sm flex items-center">
                         <AlertCircle className="h-4 w-4 mr-1" />
                         Cupón aplicado correctamente: 10% descuento
-                      </div>
-                    )}
+                      </div>}
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button 
-                    className="w-full bg-red-600 hover:bg-red-700 text-white"
-                    onClick={handleCheckout}
-                    disabled={cartItems.length === 0}
-                  >
+                  <Button className="w-full bg-red-600 hover:bg-red-700 text-white" onClick={handleCheckout} disabled={cartItems.length === 0}>
                     Completar Compra
                   </Button>
                 </CardFooter>
@@ -371,10 +299,7 @@ export default function Carrito() {
                 </p>
               </div>
             </div>
-          </div>
-        )}
+          </div>}
       </motion.div>
-    </div>
-  );
+    </div>;
 }
-
