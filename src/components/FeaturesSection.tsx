@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import useEmblaCarousel from "embla-carousel-react";
-
 const FeaturesSection = () => {
   const features = [{
     icon: <MountainSnow className="w-10 h-10" />,
@@ -45,7 +44,6 @@ const FeaturesSection = () => {
     details: "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos.",
     link: "/experiencias/ciudades"
   }];
-
   const swissImages = [{
     url: "/lovable-uploads/9b192601-d91c-4cb0-a223-1049e991dd50.png",
     alt: "Matterhorn reflejado en un lago alpino de Suiza"
@@ -65,13 +63,10 @@ const FeaturesSection = () => {
     url: "/lovable-uploads/22d7f98f-6688-411b-b7ff-542ed253550d.png",
     alt: "Pueblo suizo cubierto de nieve en invierno"
   }];
-
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true
   });
-
   const autoplayIntervalRef = useRef(null);
-
   useEffect(() => {
     if (emblaApi) {
       const autoplay = () => {
@@ -105,7 +100,6 @@ const FeaturesSection = () => {
       };
     }
   }, [emblaApi]);
-
   return <section id="features" className="bg-gray-50 py-[70px]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
@@ -121,16 +115,14 @@ const FeaturesSection = () => {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.slice(0, 4).map((feature, index) => (
-            <div key={index} className="feature-card bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all">
+          {features.slice(0, 4).map((feature, index) => <div key={index} className="feature-card bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all">
               <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6 mx-auto text-red-600">
                 {feature.icon}
               </div>
               <h3 className="text-xl font-semibold mb-3 text-center">{feature.title}</h3>
               <p className="text-gray-600 text-center mb-4">{feature.description}</p>
               <p className="text-sm text-gray-500 text-center border-t border-gray-100 pt-4">{feature.details}</p>
-            </div>
-          ))}
+            </div>)}
         </div>
         
         <div className="mt-16 text-center">
@@ -148,9 +140,7 @@ const FeaturesSection = () => {
                 Nuestro Compromiso
               </span>
               <h3 className="text-2xl md:text-3xl font-bold mb-6">Por qué elegirnos para tu aventura suiza</h3>
-              <p className="text-gray-600 mb-8">
-                Con más de 15 años de experiencia organizando viajes a Suiza, nuestro equipo de expertos locales te garantiza una experiencia auténtica, personalizada y sin preocupaciones.
-              </p>
+              <p className="text-gray-600 mb-8">Con más de 5 años de experiencia organizando viajes a Suiza, nuestro equipo de expertos locales te garantiza una experiencia auténtica, personalizada y sin preocupaciones.</p>
               
               <div className="space-y-4">
                 <div className="flex items-start">
@@ -220,5 +210,4 @@ const FeaturesSection = () => {
       </div>
     </section>;
 };
-
 export default FeaturesSection;
