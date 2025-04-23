@@ -7,9 +7,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-gray-200">
           <div className="lg:col-span-2">
             <h3 className="text-xl font-bold mb-4 text-red-600">Descubre Suiza</h3>
-            <p className="text-sm text-gray-600 mb-6">
-              Tours personalizados para descubrir la belleza y cultura de Suiza con guías expertos en español. Desde 2008 creando experiencias únicas en el corazón de Europa.
-            </p>
+            <p className="text-sm text-gray-600 mb-6">Tours personalizados para descubrir la belleza y cultura de Suiza con guías expertos en español. Desde 2019 creando experiencias únicas en el corazón de Europa.</p>
             <div className="space-y-3">
               <div className="flex items-center text-sm text-gray-600">
                 <Phone className="w-4 h-4 text-red-600 mr-3" />
