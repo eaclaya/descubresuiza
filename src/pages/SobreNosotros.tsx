@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
-
 const SobreNosotros = () => {
   return <div className="min-h-screen bg-gray-50 px-0 py-[80px]">
       <Helmet>
@@ -75,7 +74,7 @@ const SobreNosotros = () => {
             <div className="relative">
               <img alt="Paisaje de montañas en Suiza" className="rounded-lg shadow-lg" src="/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg" />
               <div className="absolute -bottom-10 -right-10 bg-red-600 text-white p-8 rounded-lg shadow-xl hidden md:block">
-                <div className="text-4xl font-bold">2008</div>
+                <div className="text-4xl font-bold">2019</div>
                 <div className="text-lg">Año de fundación</div>
               </div>
             </div>
