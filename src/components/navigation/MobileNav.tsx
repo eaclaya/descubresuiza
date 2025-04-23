@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { User, ShoppingCart, ChevronDown, Globe, Flame, HelpCircle, MessageSquareQuote, Info, Users, Car, Camera, Wand2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useLanguage, Language } from "@/context/LanguageContext";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -14,12 +13,15 @@ interface MobileNavProps {
   onDashboardClick: () => void;
   onSignOutClick: () => void;
   user: any | null;
+  currentLanguage: { code: string; name: string };
+  languages: { code: string; name: string }[];
+  onLanguageChange: (lang: { code: string; name: string }) => void;
   cartItemCount?: number;
 }
 
 interface NavLinkItem {
   path: string;
-  textKey: string;
+  text: string;
   highlight?: boolean;
   submenu?: NavLinkItem[];
   icon?: React.ComponentType<{ className?: string }>;
@@ -33,61 +35,59 @@ const MobileNav = ({
   onDashboardClick,
   onSignOutClick,
   user,
+  currentLanguage,
+  languages,
+  onLanguageChange,
   cartItemCount = 0
 }: MobileNavProps) => {
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
-  const { currentLanguage, changeLanguage, languages, getLocalizedPath, t } = useLanguage();
   
   const toggleSubmenu = (path: string) => {
     setOpenSubmenu(openSubmenu === path ? null : path);
   };
 
-  const handleLanguageChange = (lang: Language) => {
-    changeLanguage(lang);
-  };
-
   const navLinks: NavLinkItem[] = [
-    { path: "/", textKey: "nav.home" },
+    { path: "/", text: "Inicio" },
     { 
       path: "/tours", 
-      textKey: "nav.tours",
+      text: "Tours",
       highlight: true,
       submenu: [
-        { path: "/tours/zurich", textKey: "tours.zurich" },
-        { path: "/tours/alpes", textKey: "tours.alps" },
-        { path: "/tours/appenzell", textKey: "tours.appenzell" },
-        { path: "/tours/pack", textKey: "tours.pack" }
+        { path: "/tours/zurich", text: "Zurich" },
+        { path: "/tours/alpes", text: "Alpes Suizos" },
+        { path: "/tours/appenzell", text: "Appenzell" },
+        { path: "/tours/pack", text: "Pack Promocional" }
       ]
     },
     { 
       path: "/tours/personalizado", 
-      textKey: "nav.customTour", 
+      text: "Tour Personalizado", 
       icon: Wand2,
       special: true 
     },
     { 
       path: "/servicios", 
-      textKey: "nav.services",
+      text: "Servicios",
       submenu: [
-        { path: "/servicios/traslados", textKey: "services.transfers" },
-        { path: "/servicios/guias", textKey: "services.guides" },
-        { path: "/servicios/fotografias", textKey: "services.photography", icon: Camera },
-        { path: "/servicios/consultoria", textKey: "services.consulting" }
+        { path: "/servicios/traslados", text: "Traslados" },
+        { path: "/servicios/guias", text: "Guías Turísticos" },
+        { path: "/servicios/fotografias", text: "Sesiones Fotográficas", icon: Camera },
+        { path: "/servicios/consultoria", text: "Consultoría de Viaje" }
       ] 
     },
     { 
       path: "/sobre-nosotros", 
-      textKey: "nav.about",
+      text: "Sobre Nosotros",
       icon: Info,
       submenu: [
-        { path: "/nuestro-equipo", textKey: "about.team", icon: Users },
-        { path: "/testimonios", textKey: "about.testimonials", icon: MessageSquareQuote },
-        { path: "/faq", textKey: "about.faq", icon: HelpCircle },
-        { path: "/flota", textKey: "about.fleet", icon: Car }
+        { path: "/nuestro-equipo", text: "Conoce a nuestro equipo", icon: Users },
+        { path: "/testimonios", text: "Testimonios", icon: MessageSquareQuote },
+        { path: "/faq", text: "FAQ", icon: HelpCircle },
+        { path: "/flota", text: "Nuestra Flota", icon: Car }
       ]
     },
-    { path: "/experiencias", textKey: "nav.experiences" },
-    { path: "/contacto", textKey: "nav.contact" }
+    { path: "/experiencias", text: "Experiencias en Suiza" },
+    { path: "/contacto", text: "Contacto" }
   ];
 
   return (
@@ -109,13 +109,13 @@ const MobileNav = ({
       >
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between p-4 border-b border-gray-100">
-            <h5 className="text-xl font-semibold text-black">{t('misc.menu') || 'Menú'}</h5>
+            <h5 className="text-xl font-semibold text-black">Menú</h5>
             <button 
               onClick={onClose} 
               className="p-2 rounded-full hover:bg-gray-100 text-gray-700" 
-              aria-label={t('misc.closeMenu') || 'Cerrar menú'}
+              aria-label="Cerrar menú"
             >
-              <span className="sr-only">{t('misc.closeMenu') || 'Cerrar menú'}</span>
+              <span className="sr-only">Cerrar menú</span>
               <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -130,17 +130,17 @@ const MobileNav = ({
                     <>
                       <div className="flex items-center">
                         <Link 
-                          to={getLocalizedPath(link.path)} 
+                          to={link.path} 
                           className="flex-grow py-3 px-4 text-left text-gray-800 hover:bg-gray-50 rounded-lg transition-colors duration-150"
                           onClick={onClose}
                         >
                           <div className="flex items-center">
                             {link.icon && <link.icon className="mr-3 h-5 w-5 text-gray-600" />}
-                            <span className="text-base font-medium text-black">{t(link.textKey)}</span>
+                            <span className="text-base font-medium text-black">{link.text}</span>
                             {link.highlight && (
                               <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
                                 <Flame className="h-3 w-3 mr-0.5" />
-                                {t('tours.popular')}
+                                Lo más deseado
                               </span>
                             )}
                           </div>
@@ -149,7 +149,7 @@ const MobileNav = ({
                           className="p-2 mr-2 rounded-full hover:bg-gray-100 transition-colors duration-150"
                           onClick={() => toggleSubmenu(link.path)}
                           aria-expanded={openSubmenu === link.path}
-                          aria-label={openSubmenu === link.path ? `${t('misc.closeSubmenu')} ${t(link.textKey)}` : `${t('misc.openSubmenu')} ${t(link.textKey)}`}
+                          aria-label={openSubmenu === link.path ? `Cerrar submenú de ${link.text}` : `Abrir submenú de ${link.text}`}
                         >
                           <ChevronDown 
                             className={cn(
@@ -172,12 +172,12 @@ const MobileNav = ({
                             {link.submenu.map(subItem => (
                               <Link 
                                 key={subItem.path}
-                                to={getLocalizedPath(subItem.path)} 
+                                to={subItem.path} 
                                 className="flex items-center py-2 px-4 text-sm text-gray-600 hover:bg-gray-50 hover:text-red-600 rounded-md"
                                 onClick={onClose}
                               >
                                 {subItem.icon && <subItem.icon className="mr-2 h-4 w-4 text-gray-500" />}
-                                {t(subItem.textKey)}
+                                {subItem.text}
                               </Link>
                             ))}
                           </motion.div>
@@ -186,21 +186,21 @@ const MobileNav = ({
                     </>
                   ) : link.special ? (
                     <Link 
-                      to={getLocalizedPath(link.path)} 
+                      to={link.path} 
                       className="flex items-center py-3 px-4 my-2 text-base font-bold text-white bg-gradient-to-r from-swiss-red-400 to-swiss-red-600 hover:from-swiss-red-500 hover:to-swiss-red-700 shadow-md rounded-lg transition-all duration-150"
                       onClick={onClose}
                     >
                       {link.icon && <link.icon className="mr-3 h-5 w-5 text-white" />}
-                      {t(link.textKey)}
+                      {link.text}
                     </Link>
                   ) : (
                     <Link 
-                      to={getLocalizedPath(link.path)} 
+                      to={link.path} 
                       className="flex items-center py-3 px-4 text-base font-medium text-black hover:bg-gray-50 hover:text-red-600 rounded-lg transition-colors duration-150"
                       onClick={onClose}
                     >
                       {link.icon && <link.icon className="mr-3 h-5 w-5 text-gray-600" />}
-                      {t(link.textKey)}
+                      {link.text}
                     </Link>
                   )}
                 </div>
@@ -212,37 +212,35 @@ const MobileNav = ({
             <div className="mb-4">
               <div className="flex items-center mb-2">
                 <Globe className="h-5 w-5 text-gray-600 mr-3" />
-                <span className="text-base font-medium text-black">{t('misc.language')}</span>
+                <span className="text-base font-medium text-black">Idioma</span>
               </div>
-              {languages && (
-                <div className="grid grid-cols-3 gap-2">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang.code}
-                      className={cn(
-                        "py-2 px-3 text-sm rounded-md transition-colors",
-                        currentLanguage.code === lang.code 
-                          ? "bg-red-600 text-white" 
-                          : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                      )}
-                      onClick={() => handleLanguageChange(lang)}
-                    >
-                      {lang.name}
-                    </button>
-                  ))}
-                </div>
-              )}
+              <div className="grid grid-cols-3 gap-2">
+                {languages.map((lang) => (
+                  <button
+                    key={lang.code}
+                    className={cn(
+                      "py-2 px-3 text-sm rounded-md transition-colors",
+                      currentLanguage.code === lang.code 
+                        ? "bg-red-600 text-white" 
+                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    )}
+                    onClick={() => onLanguageChange(lang)}
+                  >
+                    {lang.name}
+                  </button>
+                ))}
+              </div>
             </div>
             
             <div className="space-y-3">
               <Link 
-                to={getLocalizedPath("/carrito")}
+                to="/carrito" 
                 className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
                 onClick={onClose}
               >
                 <div className="flex items-center">
                   <ShoppingCart className="h-5 w-5 text-gray-600 mr-3" />
-                  <span className="text-base font-medium text-black">{t('misc.cart')}</span>
+                  <span className="text-base font-medium text-black">Mi Carrito</span>
                 </div>
                 {cartItemCount > 0 && (
                   <span className="bg-red-600 text-white rounded-full text-xs w-6 h-6 flex items-center justify-center font-medium">
@@ -263,7 +261,7 @@ const MobileNav = ({
                     }}
                   >
                     <User className="h-5 w-5 mr-3 text-gray-600" />
-                    <span className="text-base font-medium text-black">{t('user.myAccount')}</span>
+                    <span className="text-base font-medium text-black">Mi Cuenta</span>
                   </a>
                   <button 
                     className="w-full flex items-center justify-center p-3 bg-red-50 rounded-lg hover:bg-red-100 transition-colors text-red-600 text-base font-medium"
@@ -272,7 +270,7 @@ const MobileNav = ({
                       onClose();
                     }}
                   >
-                    {t('user.logout')}
+                    Cerrar Sesión
                   </button>
                 </>
               ) : (
@@ -284,7 +282,7 @@ const MobileNav = ({
                   className="w-full bg-red-600 hover:bg-red-700 text-white p-3 h-auto text-base font-medium rounded-lg flex items-center justify-center"
                 >
                   <User className="h-5 w-5 mr-2" />
-                  {t('user.login')}
+                  Iniciar Sesión
                 </Button>
               )}
             </div>

@@ -2,57 +2,54 @@
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Flame } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
 
 export function MainNav({
   className,
   ...props
 }: React.HTMLAttributes<HTMLElement>) {
-  const { t, getLocalizedPath } = useLanguage();
-  
   return (
     <nav
       className={cn("flex items-center space-x-4 lg:space-x-6", className)}
       {...props}
     >
       <Link
-        to={getLocalizedPath("/tours/zurich")}
+        to="/tours/zurich"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title={t('tours.zurich')}
+        title="Tour de Zúrich"
       >
-        {t('tours.zurich')}
+        Zúrich
       </Link>
       <Link
-        to={getLocalizedPath("/tours/alpes")}
+        to="/tours/alpes"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title={t('tours.alps')}
+        title="Tour de los Alpes Suizos"
       >
-        {t('tours.alps')}
+        Alpes Suizos
       </Link>
       <Link
-        to={getLocalizedPath("/tours/appenzell")}
+        to="/tours/appenzell"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title={t('tours.appenzell')}
+        title="Tour de Appenzell"
       >
-        {t('tours.appenzell')}
+        Appenzell
       </Link>
       <Link
-        to={getLocalizedPath("/tours/pack")}
+        to="/tours/pack"
         className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
-        title={t('tours.pack')}
+        title="Pack Promocional de Tours"
       >
-        {t('tours.pack')}
+        Pack Promocional
         <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
           <Flame className="h-3 w-3 mr-0.5" />
-          {t('tours.popular')}
+          Lo más deseado
         </span>
       </Link>
       <Link
-        to={getLocalizedPath("/tours/personalizado")}
+        to="/tours/personalizado"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title={t('nav.customTour')}
+        title="Crea tu tour a medida"
       >
-        {t('nav.customTour')}
+        Tour Personalizado
       </Link>
     </nav>
   );

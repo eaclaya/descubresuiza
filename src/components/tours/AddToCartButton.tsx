@@ -5,7 +5,6 @@ import { ShoppingCart } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from 'react-router-dom';
-import { useLanguage } from "@/context/LanguageContext";
 
 // Define TourPlan type locally since it's not exported from TourPricing
 interface TourPlan {
@@ -26,7 +25,6 @@ const AddToCartButton = ({ tourId, tourTitle, plan, tourImage, tourImages }: Add
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
-  const { t, getLocalizedPath } = useLanguage();
   
   const handleAddToCart = () => {
     setLoading(true);
@@ -71,8 +69,8 @@ const AddToCartButton = ({ tourId, tourTitle, plan, tourImage, tourImages }: Add
       
       // Mostrar notificación de éxito
       toast({
-        title: t('cart.addedToCart') || "¡Agregado al carrito!",
-        description: `${plan.name} ${t('cart.hasBeenAddedToCart') || "ha sido agregado a tu carrito"}`,
+        title: "¡Agregado al carrito!",
+        description: `${plan.name} ha sido agregado a tu carrito`,
         duration: 3000,
       });
       
@@ -80,13 +78,13 @@ const AddToCartButton = ({ tourId, tourTitle, plan, tourImage, tourImages }: Add
       setTimeout(() => {
         // Asegurar que la página se desplaza al inicio al navegar
         window.scrollTo(0, 0); 
-        navigate(getLocalizedPath('/carrito'));
+        navigate('/carrito');
       }, 800);
     } catch (error) {
       console.error("Error al agregar al carrito:", error);
       toast({
-        title: t('errors.error') || "Error",
-        description: t('cart.errorAddingToCart') || "No se pudo agregar al carrito. Intenta nuevamente.",
+        title: "Error",
+        description: "No se pudo agregar al carrito. Intenta nuevamente.",
         variant: "destructive",
       });
     } finally {
@@ -103,11 +101,11 @@ const AddToCartButton = ({ tourId, tourTitle, plan, tourImage, tourImages }: Add
       >
         {loading ? (
           <>
-            <span className="animate-spin mr-2">●</span> {t('cart.adding') || "Agregando..."}
+            <span className="animate-spin mr-2">●</span> Agregando...
           </>
         ) : (
           <>
-            <ShoppingCart className="mr-2 h-4 w-4" /> {t('tours.book')}
+            <ShoppingCart className="mr-2 h-4 w-4" /> Reservar
           </>
         )}
       </Button>
@@ -117,7 +115,7 @@ const AddToCartButton = ({ tourId, tourTitle, plan, tourImage, tourImages }: Add
         asChild
         className="border-red-600 text-red-600 hover:bg-red-50"
       >
-        <Link to="#itinerario">{t('tourDetails.itinerary')}</Link>
+        <Link to="#itinerario">Ver itinerario</Link>
       </Button>
     </div>
   );

@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/accordion";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Clock, Star, MapPin, CheckCircle2 } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
 
 interface TourStop {
   id: string;
@@ -26,12 +25,10 @@ interface TourItineraryProps {
 }
 
 const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
-  const { t } = useLanguage();
-  
   return (
     <div className="space-y-2">
       <p className="text-gray-600 mb-4">
-        {t('tourDetails.itineraryDesc')}
+        Descubre todos los lugares que visitarás en este emocionante tour:
       </p>
       
       <Accordion type="single" collapsible className="w-full">
@@ -84,7 +81,7 @@ const TourItinerary: React.FC<TourItineraryProps> = ({ stops }) => {
                   {stop.includesEntry && (
                     <div className="flex items-center mt-3 text-green-600">
                       <CheckCircle2 className="w-5 h-5 mr-2" />
-                      <span className="text-sm">{t('tourDetails.entryIncluded')}</span>
+                      <span className="text-sm">Entrada incluida</span>
                     </div>
                   )}
                 </div>

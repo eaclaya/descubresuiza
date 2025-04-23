@@ -7,11 +7,9 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Home } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import { useLanguage } from "@/context/LanguageContext";
 
 const NotFound = () => {
   const location = useLocation();
-  const { t, getLocalizedPath } = useLanguage();
 
   useEffect(() => {
     console.error(
@@ -23,8 +21,8 @@ const NotFound = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>{t('seo.notFound.title')}</title>
-        <meta name="description" content={t('seo.notFound.description')} />
+        <title>Página no encontrada | Error 404 | Descubre Suiza</title>
+        <meta name="description" content="Lo sentimos, la página que buscas no existe o ha sido movida. Explora nuestros tours privados en Suiza con guías locales expertos." />
         <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href="https://descubresuiza.com" />
         
@@ -46,11 +44,13 @@ const NotFound = () => {
             
             <h1 className="text-4xl md:text-5xl font-bold text-red-600 mb-4">404</h1>
             <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-6">
-              {t('errors.pageNotFound')}
+              Página no encontrada
             </h2>
             
             <p className="text-lg text-gray-600 mb-8">
-              {t('seo.notFound.description')}
+              Lo sentimos, la página que estás buscando no existe o ha sido movida.
+              <br />
+              Por favor, utiliza uno de los enlaces a continuación para continuar navegando.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -58,34 +58,34 @@ const NotFound = () => {
                 onClick={() => window.history.back()} 
                 variant="outline" 
                 className="flex items-center gap-2"
-                title={t('buttons.goBack')}
+                title="Volver a la página anterior"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                {t('buttons.goBack')}
+                Volver atrás
               </Button>
               
-              <Link to={getLocalizedPath("/")} title={t('buttons.goHome')}>
+              <Link to="/" title="Ir a la página de inicio">
                 <Button className="bg-red-600 hover:bg-red-700 flex items-center gap-2">
                   <Home className="h-4 w-4" aria-hidden="true" />
-                  {t('buttons.goHome')}
+                  Ir a inicio
                 </Button>
               </Link>
             </div>
             
             <div className="mt-12">
-              <h3 className="text-xl font-medium text-gray-700 mb-4">{t('tours.title') || '¿Buscabas alguno de nuestros tours?'}</h3>
+              <h3 className="text-xl font-medium text-gray-700 mb-4">¿Buscabas alguno de nuestros tours?</h3>
               <div className="flex flex-wrap gap-3 justify-center">
-                <Link to={getLocalizedPath("/tours/zurich")} title={t('tours.zurich')}>
-                  <Button variant="outline" size="sm">{t('tours.zurich')}</Button>
+                <Link to="/tours/zurich" title="Tour de Zúrich">
+                  <Button variant="outline" size="sm">Tour de Zúrich</Button>
                 </Link>
-                <Link to={getLocalizedPath("/tours/alpes")} title={t('tours.alps')}>
-                  <Button variant="outline" size="sm">{t('tours.alps')}</Button>
+                <Link to="/tours/alpes" title="Tour de los Alpes Suizos">
+                  <Button variant="outline" size="sm">Tour Alpes Suizos</Button>
                 </Link>
-                <Link to={getLocalizedPath("/tours/appenzell")} title={t('tours.appenzell')}>
-                  <Button variant="outline" size="sm">{t('tours.appenzell')}</Button>
+                <Link to="/tours/appenzell" title="Tour de Appenzell">
+                  <Button variant="outline" size="sm">Tour de Appenzell</Button>
                 </Link>
-                <Link to={getLocalizedPath("/tours")} title={t('misc.viewAll')}>
-                  <Button variant="outline" size="sm">{t('misc.viewAll')}</Button>
+                <Link to="/tours" title="Ver todos los tours">
+                  <Button variant="outline" size="sm">Ver todos los tours</Button>
                 </Link>
               </div>
             </div>

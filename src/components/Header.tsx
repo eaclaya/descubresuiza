@@ -13,11 +13,24 @@ import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useLanguage } from "@/context/LanguageContext";
+
+const languages = [
+  { code: 'es', name: 'Español' }, 
+  { code: 'en', name: 'English' }, 
+  { code: 'de', name: 'Deutsch' }, 
+  { code: 'fr', name: 'Français' }, 
+  { code: 'it', name: 'Italiano' }
+];
+
+type Language = {
+  code: string;
+  name: string;
+};
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [currentLanguage, setCurrentLanguage] = useState<Language>(languages[0]);
   const [scrolled, setScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -26,8 +39,7 @@ const Header = () => {
   const { user, signOut } = useAuth();
   const [cartItemCount, setCartItemCount] = useState(0);
   const isMobile = useIsMobile();
-  const isHomePage = location.pathname === "/" || location.pathname === "/en" || location.pathname === "/it" || location.pathname === "/fr" || location.pathname === "/ch";
-  const { getLocalizedPath } = useLanguage();
+  const isHomePage = location.pathname === "/";
 
   // Evitar scroll cuando el menú está abierto y aplicar a body
   useEffect(() => {
@@ -102,24 +114,32 @@ const Header = () => {
     setSearchOpen(false);
   }, [location.pathname]);
 
+  const changeLanguage = (lang: Language) => {
+    setCurrentLanguage(lang);
+    console.log(`Idioma cambiado a: ${lang.name}`);
+    if (isMenuOpen) {
+      setIsMenuOpen(false);
+    }
+  };
+
   const handleSignOut = async () => {
     try {
       await signOut();
-      navigate(getLocalizedPath('/'));
+      navigate('/');
     } catch (error) {
       console.error("Error al cerrar sesión:", error);
     }
   };
 
   const handleLoginClick = () => {
-    navigate(getLocalizedPath('/login'));
+    navigate('/login');
     if (isMenuOpen) {
       setIsMenuOpen(false);
     }
   };
 
   const handleDashboardClick = () => {
-    navigate(getLocalizedPath('/dashboard'));
+    navigate('/dashboard');
     if (isMenuOpen) {
       setIsMenuOpen(false);
     }
@@ -142,7 +162,7 @@ const Header = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full">
           <div className="flex justify-between items-center h-full">
             <div className="flex-shrink-0">
-              <Link to={getLocalizedPath('/')} className="flex items-center" aria-label="Descubre Suiza - Página principal">
+              <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
                 <motion.div whileHover={{ scale: 1.05 }} transition={{ type: 'spring', stiffness: 400, damping: 10 }}>
                   <ImageWithFallback 
                     src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
@@ -168,7 +188,13 @@ const Header = () => {
                 <Search className={cn("h-5 w-5", iconColorClass)} />
               </button>
 
-              <LanguageSelector isScrolled={scrolled} isHomePage={isHomePage} />
+              <LanguageSelector 
+                currentLanguage={currentLanguage} 
+                languages={languages} 
+                onLanguageChange={changeLanguage} 
+                isScrolled={scrolled} 
+                isHomePage={isHomePage} 
+              />
 
               <UserMenu 
                 user={user} 
@@ -181,7 +207,7 @@ const Header = () => {
               
               <Button 
                 className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
-                onClick={() => navigate(getLocalizedPath('/tours'))} 
+                onClick={() => navigate('/tours')} 
                 size="sm"
               >
                 Reservar
@@ -236,6 +262,9 @@ const Header = () => {
             onDashboardClick={handleDashboardClick} 
             onSignOutClick={handleSignOut} 
             user={user} 
+            currentLanguage={currentLanguage} 
+            languages={languages} 
+            onLanguageChange={changeLanguage} 
             cartItemCount={cartItemCount} 
           />
         )}

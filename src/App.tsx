@@ -3,9 +3,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/components/AuthContext";
-import { LanguageProvider, getLanguageFromPath, getPathWithoutLanguage } from "@/context/LanguageContext";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import Index_Updated from "./pages/Index_Updated";
 import NotFound from "./pages/NotFound";
@@ -15,6 +14,7 @@ import TourZurichDetail from "./pages/tours/zurich/ZurichTourPage";
 import TourAlpesDetail from "./pages/tours/alpes";
 import TourAppenzellDetail from "./pages/tours/appenzell";
 import TourPackDetail from "./pages/tours/pack";
+import TourPersonalizado from "./pages/tours/personalizado";
 import PersonalizadoPage from "./pages/tours/personalizado";
 import Testimonios from "./pages/Testimonios";
 import Contacto from "./pages/contacto";
@@ -72,7 +72,6 @@ const queryClient = new QueryClient({
   },
 });
 
-// Componente para las rutas base
 const AppRoutes = () => {
   return (
     <>
@@ -149,7 +148,8 @@ const AppRoutes = () => {
         <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
         <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
         <Route path="/politica-cookies" element={<PoliticaCookies />} />
-        
+        <Route path="/faq" element={<FAQ />} />
+
         {/* Rutas de submenu para servicios con páginas específicas */}
         <Route path="/servicios/traslados" element={<TransladosPage />} />
         <Route path="/servicios/fotografias" element={<FotografiasPage />} />
@@ -166,26 +166,17 @@ const AppRoutes = () => {
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <LanguageProvider>
+      <BrowserRouter>
+        <AuthProvider>
           <TooltipProvider>
             <ScrollToTop />
             <Toaster />
             <Sonner />
-            <Routes>
-              {/* Rutas con prefijo de idioma */}
-              <Route path="/en/*" element={<AppRoutes />} />
-              <Route path="/it/*" element={<AppRoutes />} />
-              <Route path="/fr/*" element={<AppRoutes />} />
-              <Route path="/ch/*" element={<AppRoutes />} />
-              
-              {/* Rutas sin prefijo de idioma (español por defecto) */}
-              <Route path="/*" element={<AppRoutes />} />
-            </Routes>
+            <AppRoutes />
             <CookieConsent />
           </TooltipProvider>
-        </LanguageProvider>
-      </AuthProvider>
+        </AuthProvider>
+      </BrowserRouter>
     </QueryClientProvider>
   </HelmetProvider>
 );
