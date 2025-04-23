@@ -170,8 +170,8 @@ const Contacto = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold text-lg">Oficina central</h3>
-                        <p className="text-gray-600">Bahnhofstrasse 25</p>
-                        <p className="text-gray-600">8001 Zürich, Suiza</p>
+                        <p className="text-gray-600">Wilenstrasse 36</p>
+                        <p className="text-gray-600">9532 Rickenbach (Thurgau), Suiza</p>
                       </div>
                     </div>
                     
