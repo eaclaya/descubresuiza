@@ -22,7 +22,7 @@ const ServicesCTA: React.FC = () => {
             <Users className="h-6 w-6" />
           </div>
           <h3 className="font-medium">Grupos reducidos</h3>
-          <p className="text-sm opacity-90">Máximo 7 personas</p>
+          <p className="text-sm opacity-90">Máximo 8 personas</p>
         </div>
         <div className="flex flex-col items-center">
           <div className="bg-white/20 rounded-full p-3 mb-3">
