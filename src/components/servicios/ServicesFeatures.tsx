@@ -14,7 +14,7 @@ const ServicesFeatures: React.FC = () => {
               <Clock className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-semibold mb-1">15+ años de experiencia</h3>
+              <h3 className="font-semibold mb-1">5+ años de experiencia</h3>
               <p className="text-sm text-gray-600">
                 Más de una década creando experiencias inolvidables.
               </p>
