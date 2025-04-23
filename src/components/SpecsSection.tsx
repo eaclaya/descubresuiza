@@ -1,19 +1,7 @@
-
 import React from "react";
-import { 
-  Calendar, 
-  ShieldCheck, 
-  CreditCard, 
-  Clock, 
-  Languages, 
-  Smile, 
-  CheckCircle, 
-  Car 
-} from "lucide-react";
-
+import { Calendar, ShieldCheck, CreditCard, Clock, Languages, Smile, CheckCircle, Car } from "lucide-react";
 const SpecsSection = () => {
-  return (
-    <section className="py-20 bg-red-600 text-white">
+  return <section className="py-20 bg-red-600 text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -48,15 +36,7 @@ const SpecsSection = () => {
           </div>
           
           {/* Pago flexible */}
-          <div className="flex flex-col items-center text-center">
-            <div className="bg-white/20 rounded-full p-4 mb-4">
-              <CreditCard className="h-8 w-8" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Pago flexible</h3>
-            <p className="opacity-90">
-              20% de reserva anticipada y el resto el día de la actividad. Múltiples métodos de pago aceptados.
-            </p>
-          </div>
+          
           
           {/* Duración adaptada */}
           <div className="flex flex-col items-center text-center">
@@ -114,8 +94,6 @@ const SpecsSection = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default SpecsSection;
