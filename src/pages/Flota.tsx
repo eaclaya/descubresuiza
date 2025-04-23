@@ -113,13 +113,7 @@ const Flota = () => {
                     </div>
                   </div>
                   
-                  <div className="flex items-start space-x-3">
-                    <CheckCircle2 className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-semibold text-gray-800">Tecnología de Vanguardia</h4>
-                      <p className="text-sm text-gray-600">Conectividad WiFi, sistema de navegación GPS y entretenimiento a bordo para que no te falte nada.</p>
-                    </div>
-                  </div>
+                  
                   
                   <div className="flex items-start space-x-3">
                     <CheckCircle2 className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
