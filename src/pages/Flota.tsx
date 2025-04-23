@@ -170,38 +170,7 @@ const Flota = () => {
         </section>
         
         {/* Sección de información adicional */}
-        <section className="py-16 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl font-bold text-center mb-12">Preguntas frecuentes sobre nuestra flota</h2>
-              
-              <div className="space-y-6">
-                <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-semibold mb-2">¿Los vehículos incluyen WiFi?</h3>
-                  <p className="text-gray-600">Sí, todos nuestros vehículos están equipados con WiFi gratuito para que puedas mantenerte conectado durante todo el recorrido.</p>
-                </div>
-                
-                <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-semibold mb-2">¿Puedo solicitar un vehículo específico?</h3>
-                  <p className="text-gray-600">Por supuesto. Al momento de hacer tu reserva puedes indicar tus preferencias y haremos todo lo posible por asignarte el vehículo que prefieras según disponibilidad.</p>
-                </div>
-                
-                <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-semibold mb-2">¿Los conductores hablan varios idiomas?</h3>
-                  <p className="text-gray-600">Todos nuestros conductores hablan español e inglés. También contamos con conductores que dominan italiano, francés y alemán.</p>
-                </div>
-              </div>
-              
-              <div className="text-center mt-12">
-                <Link to="/contacto">
-                  <Button className="bg-red-600 hover:bg-red-700 text-white">
-                    Consultar disponibilidad
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        
       </main>
       
       <Footer />
