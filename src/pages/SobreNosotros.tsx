@@ -46,11 +46,7 @@ const SobreNosotros = () => {
             <div>
               <h2 className="text-3xl font-bold mb-6">Nuestra Historia</h2>
               <p className="text-gray-600 mb-4">Nacimos en 2019 con la pasión de mostrar la belleza de Suiza a viajeros de habla hispana. Desde entonces, hemos guiado a miles de personas a través de los paisajes más impresionantes de los Alpes Suizos.</p>
-              <p className="text-gray-600 mb-4">
-                Lo que comenzó como un pequeño equipo de guías locales apasionados por su país, ha crecido 
-                hasta convertirse en la empresa de referencia para viajeros de España y Latinoamérica que 
-                buscan descubrir la magia de Suiza.
-              </p>
+              <p className="text-gray-600 mb-4">Lo que comenzó como un pequeño equipo de guías locales apasionados por su país, ha crecido hasta convertirse en la empresa de referencia para viajeros de todo el mundo que buscan descubrir la magia de Suiza.</p>
               <p className="text-gray-600 mb-4">
                 Nuestra sede está en Zürich, pero operamos en toda Suiza, ofreciendo tours y experiencias 
                 que combinan los destinos más emblemáticos con esos rincones secretos que solo los locales conocen.
