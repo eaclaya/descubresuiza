@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -25,8 +24,8 @@ import NuestroEquipo from "./pages/NuestroEquipo";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import AdminBlog from "./pages/admin/AdminBlog";
-import AdminGaleria from "./pages/admin/AdminGaleria";
-import AdminConfiguracion from "./pages/admin/AdminConfiguracion";
+import AdminGaleria from "./pages/admin/AdminConfiguracion";
+import AdminConfiguracion from "./pages/admin/AdminGaleria";
 import ScrollToTop from "@/components/ScrollToTop";
 import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
 import TerminosCondiciones from "./pages/TerminosCondiciones";
@@ -40,7 +39,6 @@ import PlaceholderPage from "./pages/PlaceholderPage";
 import Flota from "./pages/flota";
 import TransladosPage from "./pages/traslados/TransladosPage";
 import FotografiasPage from "./pages/servicios/fotografias/FotografiasPage";
-import ConsultoriaPage from "./pages/servicios/consultoria/ConsultoriaPage";
 import GuiasPage from "./pages/servicios/guias/GuiasPage";
 import Header from "./components/Header";
 import SwissProgressBar from "./components/SwissProgressBar";
@@ -153,7 +151,6 @@ const AppRoutes = () => {
         {/* Rutas de submenu para servicios con páginas específicas */}
         <Route path="/servicios/traslados" element={<TransladosPage />} />
         <Route path="/servicios/fotografias" element={<FotografiasPage />} />
-        <Route path="/servicios/consultoria" element={<ConsultoriaPage />} />
         <Route path="/servicios/guias" element={<GuiasPage />} />
         
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
