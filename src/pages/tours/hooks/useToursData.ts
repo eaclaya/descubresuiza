@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Tour, TourPlans } from "../ToursPage";
 import { supabase } from "@/integrations/supabase/client";
@@ -169,8 +168,8 @@ const getDefaultTours = (): Tour[] => {
       id: "alpes",
       title: "Tour de los Alpes Suizos",
       description: "Una experiencia inolvidable en el corazón de los Alpes suizos. Admira paisajes que quitan el aliento, lagos cristalinos, cascadas espectaculares y pintorescos pueblos de montaña. Disfruta del aire puro y la majestuosidad de la naturaleza suiza.",
-      price: 220,
-      regularPrice: 250,
+      price: 180,
+      regularPrice: 200,
       duration: "1 día (10 horas)",
       features: [
         "Visita al Lago Lungern de aguas turquesas", 
@@ -185,7 +184,7 @@ const getDefaultTours = (): Tour[] => {
         "/lovable-uploads/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png"
       ],
       type: "grupal",
-      max_people: 7,
+      max_people: 8,
       rating: 4.8,
       reviewsCount: 142,
       location: "Alpes Suizos"
