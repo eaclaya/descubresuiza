@@ -34,9 +34,7 @@ const SobreNosotros = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6 drop-shadow-lg">Sobre Nosotros</h1>
-            <p className="text-lg md:text-xl mb-8 drop-shadow-lg">
-              Más de 15 años creando experiencias únicas e inolvidables en los Alpes Suizos
-            </p>
+            <p className="text-lg md:text-xl mb-8 drop-shadow-lg">Más de 5 años creando experiencias únicas e inolvidables en los Alpes Suizos</p>
           </div>
         </div>
       </section>
