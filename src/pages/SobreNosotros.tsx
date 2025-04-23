@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
+
 const SobreNosotros = () => {
   return <div className="min-h-screen bg-gray-50 px-0 py-[80px]">
       <Helmet>
@@ -61,15 +62,11 @@ const SobreNosotros = () => {
               </p>
               <div className="flex items-center mt-8 space-x-4">
                 <div className="bg-red-100 rounded-lg px-4 py-3 text-center">
-                  <div className="text-3xl font-bold text-red-600">15+</div>
+                  <div className="text-3xl font-bold text-red-600">5</div>
                   <div className="text-sm text-gray-600">Años de experiencia</div>
                 </div>
                 <div className="bg-red-100 rounded-lg px-4 py-3 text-center">
-                  <div className="text-3xl font-bold text-red-600">10k+</div>
-                  <div className="text-sm text-gray-600">Clientes satisfechos</div>
-                </div>
-                <div className="bg-red-100 rounded-lg px-4 py-3 text-center">
-                  <div className="text-3xl font-bold text-red-600">500+</div>
+                  <div className="text-3xl font-bold text-red-600">2,550+</div>
                   <div className="text-sm text-gray-600">Tours realizados</div>
                 </div>
               </div>
