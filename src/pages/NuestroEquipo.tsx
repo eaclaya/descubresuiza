@@ -152,9 +152,7 @@ const NuestroEquipo = () => {
                 <p className="text-white/90 text-center md:text-lg">
                   Además, nuestros fotógrafos profesionales están a tu disposición para capturar cada momento especial de tu viaje, asegurando que te lleves recuerdos tangibles de tus aventuras.
                 </p>
-                <p className="text-white/90 text-center md:text-lg">
-                  Con más de 15 años creando experiencias únicas y un 95% de satisfacción de nuestros clientes, en Descubre Suiza unimos pasión, profesionalidad y atención personalizada para que descubras la magia de este país de la forma más auténtica. ¡Estamos listos para acompañarte en tu próxima aventura!
-                </p>
+                <p className="text-white/90 text-center md:text-lg">Con más de 5 años creando experiencias únicas y un 95% de satisfacción de nuestros clientes, en Descubre Suiza unimos pasión, profesionalidad y atención personalizada para que descubras la magia de este país de la forma más auténtica. ¡Estamos listos para acompañarte en tu próxima aventura!</p>
               </div>
             </div>
           </div>
