@@ -10,7 +10,6 @@ import { Label } from "@/components/ui/label";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
-
 type VehicleType = {
   id: string;
   name: string;
@@ -19,13 +18,11 @@ type VehicleType = {
   price: number;
   features: string[];
 };
-
 const TransladosPage = () => {
   const [fromLocation, setFromLocation] = useState("");
   const [toLocation, setToLocation] = useState("");
   const [date, setDate] = useState("");
   const [passengers, setPassengers] = useState("1");
-
   const vehicleTypes: VehicleType[] = [{
     id: "sedan",
     name: "Mercedes-Benz Clase E",
@@ -41,7 +38,6 @@ const TransladosPage = () => {
     price: 220,
     features: ["WiFi gratuito", "Agua embotellada", "Espacio para equipaje", "Asientos reclinables", "Conductor profesional"]
   }];
-
   const features = [{
     icon: Clock,
     title: "Puntualidad Garantizada",
@@ -63,7 +59,6 @@ const TransladosPage = () => {
     title: "Seguridad Garantizada",
     description: "Vehículos de alta gama con los más altos estándares de seguridad y mantenimiento regular."
   }];
-
   const destinations = [{
     from: "Aeropuerto de Zúrich",
     to: "Centro de Zúrich",
@@ -89,7 +84,6 @@ const TransladosPage = () => {
     to: "Interlaken",
     price: 450
   }];
-
   return <div className="flex flex-col min-h-screen">
       <Helmet>
         <title>Servicio de Traslados en Suiza | Transporte Privado | Descubre Suiza</title>
@@ -351,19 +345,7 @@ const TransladosPage = () => {
                 </CardContent>
               </Card>
               
-              <Card>
-                <CardHeader>
-                  <CardTitle>¿Cuánto equipaje puedo llevar?</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600">
-                    El espacio para equipaje depende del vehículo seleccionado. Como referencia, 
-                    nuestro sedán Mercedes-Benz Clase E puede acomodar hasta 3 maletas grandes y 
-                    equipaje de mano. La Mercedes-Benz Vito puede llevar hasta 7 maletas grandes.
-                    Para necesidades especiales (equipos deportivos, etc.), por favor indícalo al reservar.
-                  </p>
-                </CardContent>
-              </Card>
+              
               
               <Card>
                 <CardHeader>
@@ -410,5 +392,4 @@ const TransladosPage = () => {
       <Footer />
     </div>;
 };
-
 export default TransladosPage;
