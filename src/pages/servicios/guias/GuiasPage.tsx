@@ -188,9 +188,7 @@ const GuiasPage = () => {
                   <Languages className="h-8 w-8" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Multilingües</h3>
-                <p className="text-gray-600">
-                  Nuestros guías hablan español, inglés, alemán, francés e italiano para garantizar una comunicación fluida.
-                </p>
+                <p className="text-gray-600">Nuestros guías hablan español, inglés, árabe , francés e italiano para garantizar una comunicación fluida.</p>
               </motion.div>
               
               <motion.div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center" initial={{
