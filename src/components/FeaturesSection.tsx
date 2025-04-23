@@ -163,7 +163,7 @@ const FeaturesSection = () => {
                   </div>
                   <div>
                     <h4 className="font-medium">Grupos reducidos</h4>
-                    <p className="text-sm text-gray-500">Máximo 7 personas más el conductor para una experiencia personalizada y cómoda.</p>
+                    <p className="text-sm text-gray-500">Máximo 8 personas más el conductor para una experiencia personalizada y cómoda.</p>
                   </div>
                 </div>
                 
