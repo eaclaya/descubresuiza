@@ -1,24 +1,8 @@
-
-import { 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Clock, 
-  Facebook, 
-  Twitter, 
-  Instagram, 
-  Youtube, 
-  CreditCard, 
-  Shield, 
-  Award
-} from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Facebook, Twitter, Instagram, Youtube, CreditCard, Shield, Award } from "lucide-react";
 import { Link } from "react-router-dom";
-
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  
-  return (
-    <footer className="bg-gray-100 pt-16 pb-8">
+  return <footer className="bg-gray-100 pt-16 pb-8">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-gray-200">
           <div className="lg:col-span-2">
@@ -37,7 +21,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center text-sm text-gray-600">
                 <MapPin className="w-4 h-4 text-red-600 mr-3" />
-                <span>Bahnhofstrasse 25, 8001 Zürich, Suiza</span>
+                <span>Wilenstrasse 36, 9532 Rickenbach (Thurgau), Suiza</span>
               </div>
               <div className="flex items-center text-sm text-gray-600">
                 <Clock className="w-4 h-4 text-red-600 mr-3" />
@@ -137,8 +121,6 @@ const Footer = () => {
           </p>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 };
-
 export default Footer;
