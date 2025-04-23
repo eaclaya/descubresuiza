@@ -36,7 +36,15 @@ const SpecsSection = () => {
           </div>
           
           {/* Pago flexible */}
-          
+          <div className="flex flex-col items-center text-center">
+            <div className="bg-white/20 rounded-full p-4 mb-4">
+              <CreditCard className="h-8 w-8" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Pago flexible</h3>
+            <p className="opacity-90">
+              Paga en línea con tarjeta de crédito o PayPal. También aceptamos transferencias bancarias.
+            </p>
+          </div>
           
           {/* Duración adaptada */}
           <div className="flex flex-col items-center text-center">
@@ -58,7 +66,7 @@ const SpecsSection = () => {
               </div>
               <div>
                 <h4 className="font-medium text-lg">Guías expertos multilingües</h4>
-                <p className="opacity-90 text-sm">Guías locales con amplio conocimiento en español, inglés, y otros idiomas bajo petición.</p>
+                <p className="opacity-90 text-sm">Contamos con guías turísticos multilingües que hablan español, inglés, francés, italiano y árabe. Indica tu preferencia de idioma al reservar.</p>
               </div>
             </div>
             
