@@ -1,14 +1,10 @@
-
 import { Button } from "@/components/ui/button";
 import { Calendar, Shield, CreditCard, CheckCircle, Wand } from "lucide-react";
 import { Link } from "react-router-dom";
-
 const CTASection = () => {
   const currentYear = new Date().getFullYear();
   const nextYear = currentYear + 1;
-  
-  return (
-    <section className="relative overflow-hidden bg-gradient-to-r from-red-700 to-red-900 py-24" id="custom-tour">
+  return <section className="relative overflow-hidden bg-gradient-to-r from-red-700 to-red-900 py-24" id="custom-tour">
       <div className="absolute inset-0 bg-[url('/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg')] bg-cover bg-center opacity-20"></div>
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-2xl mx-auto text-center mb-12">
@@ -35,16 +31,10 @@ const CTASection = () => {
                 <Shield className="mr-4 text-red-300 mt-1 flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold text-lg mb-2">Garantía de Seguridad</h3>
-                  <p className="text-gray-100">Cancelación gratuita hasta 14 días antes y asistencia 24/7.</p>
+                  <p className="text-gray-100">Cancelación hasta 24 horas antes.</p>
                 </div>
               </div>
-              <div className="flex items-start">
-                <CreditCard className="mr-4 text-red-300 mt-1 flex-shrink-0" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Pago Flexible</h3>
-                  <p className="text-gray-100">Reserva con solo el 20% y paga el resto 30 días antes del viaje.</p>
-                </div>
-              </div>
+              
               <div className="flex items-start">
                 <CheckCircle className="mr-4 text-red-300 mt-1 flex-shrink-0" />
                 <div>
@@ -92,10 +82,7 @@ const CTASection = () => {
               </div>
             </div>
             
-            <Button 
-              asChild
-              className="w-full bg-red-600 hover:bg-red-700 text-lg py-6"
-            >
+            <Button asChild className="w-full bg-red-600 hover:bg-red-700 text-lg py-6">
               <Link to="/contacto">Solicitar propuesta sin compromiso</Link>
             </Button>
             
@@ -105,8 +92,6 @@ const CTASection = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default CTASection;
