@@ -193,20 +193,12 @@ const ReviewsSection = () => {
 
   const stats = [
     {
-      label: "Clientes satisfechos",
-      value: "6,500+"
+      label: "Años de experiencia",
+      value: "5"
     },
     {
       label: "Tours realizados",
-      value: "2,850+"
-    },
-    {
-      label: "Años de experiencia",
-      value: "15+"
-    },
-    {
-      label: "Destinos en Suiza",
-      value: "35+"
+      value: "2,550+"
     }
   ];
 
