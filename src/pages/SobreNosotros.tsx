@@ -201,7 +201,7 @@ const SobreNosotros = () => {
                 </div>
                 <div className="flex items-center text-gray-600">
                   <Calendar className="h-5 w-5 mr-2 text-red-600" />
-                  <span>15+ años de experiencia combinada</span>
+                  <span>5+ años de experiencia combinada</span>
                 </div>
               </div>
               <Link to="/nuestro-equipo">
