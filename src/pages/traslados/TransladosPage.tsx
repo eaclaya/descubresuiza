@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
+
 type VehicleType = {
   id: string;
   name: string;
@@ -18,11 +19,13 @@ type VehicleType = {
   price: number;
   features: string[];
 };
+
 const TransladosPage = () => {
   const [fromLocation, setFromLocation] = useState("");
   const [toLocation, setToLocation] = useState("");
   const [date, setDate] = useState("");
   const [passengers, setPassengers] = useState("1");
+
   const vehicleTypes: VehicleType[] = [{
     id: "sedan",
     name: "Mercedes-Benz Clase E",
@@ -38,6 +41,7 @@ const TransladosPage = () => {
     price: 220,
     features: ["WiFi gratuito", "Agua embotellada", "Espacio para equipaje", "Asientos reclinables", "Conductor profesional"]
   }];
+
   const features = [{
     icon: Clock,
     title: "Puntualidad Garantizada",
@@ -45,7 +49,7 @@ const TransladosPage = () => {
   }, {
     icon: Users,
     title: "Conductores Profesionales",
-    description: "Todos nuestros conductores son bilingües (español/inglés), profesionales y conocen perfectamente las rutas y sitios de interés en Suiza."
+    description: "Contamos con guías turísticos multilingües que hablan español, inglés, francés, italiano y árabe."
   }, {
     icon: Building,
     title: "Servicio Puerta a Puerta",
@@ -59,6 +63,7 @@ const TransladosPage = () => {
     title: "Seguridad Garantizada",
     description: "Vehículos de alta gama con los más altos estándares de seguridad y mantenimiento regular."
   }];
+
   const destinations = [{
     from: "Aeropuerto de Zúrich",
     to: "Centro de Zúrich",
@@ -84,6 +89,7 @@ const TransladosPage = () => {
     to: "Interlaken",
     price: 450
   }];
+
   return <div className="flex flex-col min-h-screen">
       <Helmet>
         <title>Servicio de Traslados en Suiza | Transporte Privado | Descubre Suiza</title>
@@ -365,9 +371,7 @@ const TransladosPage = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-gray-600">
-                    Sí, todos nuestros conductores hablan español e inglés. También contamos con
-                    conductores que dominan otros idiomas como francés, italiano o alemán.
-                    Si necesitas un idioma específico, indícalo al realizar tu reserva.
+                    Contamos con guías turísticos multilingües que hablan español, inglés, francés, italiano y árabe.
                   </p>
                 </CardContent>
               </Card>
@@ -406,4 +410,5 @@ const TransladosPage = () => {
       <Footer />
     </div>;
 };
+
 export default TransladosPage;
