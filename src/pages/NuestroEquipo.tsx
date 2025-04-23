@@ -140,7 +140,7 @@ const NuestroEquipo = () => {
             <div className="p-8 md:p-12 text-white">
               <div className="flex justify-center mb-8">
                 <div className="w-20 h-20 rounded-full bg-white/10 flex items-center justify-center">
-                  <span className="text-3xl font-bold">15+</span>
+                  <span className="text-3xl font-bold">5+</span>
                 </div>
               </div>
               
