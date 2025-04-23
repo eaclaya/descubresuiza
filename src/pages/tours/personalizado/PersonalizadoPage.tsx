@@ -12,6 +12,7 @@ import { Clock, Users, Settings, Star, Check, MapPin, CalendarClock, Compass, He
 import { Card, CardContent } from "@/components/ui/card";
 import { ToursCTA } from "../components/ToursCTA";
 import { useToast } from "@/components/ui/use-toast";
+
 const PersonalizadoPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -429,7 +430,7 @@ const PersonalizadoPage = () => {
         </section>
         
         <section className="py-16 bg-gray-50">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{
             once: true
           }} variants={fadeInUp} className="text-center mb-12">
@@ -457,7 +458,7 @@ const PersonalizadoPage = () => {
                 answer: "Sí, podemos incluir todo el transporte dentro de Suiza y gestionar reservas de alojamiento según tus preferencias. También ofrecemos la opción de organizar solo el guía y las actividades si ya tienes transporte y alojamiento."
               }, {
                 question: "¿Tenéis guías que hablen español?",
-                answer: "¡Por supuesto! Contamos con guías locales que hablan español con fluidez, así como inglés, francés, alemán, italiano y otros idiomas. Siempre asignamos guías que hablen tu idioma preferido."
+                answer: "Contamos con guías turísticos multilingües que hablan español, inglés, francés, italiano y árabe."
               }, {
                 question: "¿Es posible modificar el itinerario durante el tour?",
                 answer: "Sí, mantenemos cierta flexibilidad durante los tours. Si surge algo inesperado o quieres dedicar más tiempo a un lugar en particular, haremos los ajustes posibles para adaptarnos a tus deseos, siempre teniendo en cuenta las reservas previas y disponibilidad."
