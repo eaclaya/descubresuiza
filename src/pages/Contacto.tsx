@@ -6,14 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Mail, Phone, MapPin, Clock, Send, User, Calendar } from "lucide-react";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { useToast } from "@/components/ui/use-toast";
+
 const Contacto = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const {
     toast
   } = useToast();
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, you would send the form data to a server
     setFormSubmitted(true);
     toast({
       title: "Mensaje enviado",
@@ -21,13 +22,14 @@ const Contacto = () => {
       variant: "default"
     });
 
-    // Reset form after 3 seconds
     setTimeout(() => {
       setFormSubmitted(false);
       (e.target as HTMLFormElement).reset();
     }, 3000);
   };
-  return <div className="min-h-screen flex flex-col">
+
+  return (
+    <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Contacto | Descubre Suiza</title>
         <meta name="description" content="Contáctanos para planificar tu viaje a Suiza o resolver cualquier duda sobre nuestros tours y servicios. Estamos aquí para ayudarte." />
@@ -35,7 +37,6 @@ const Contacto = () => {
       
       <Header />
       
-      {/* Swiss Progress Bar below header */}
       <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
         <SwissProgressBar />
       </div>
@@ -54,10 +55,12 @@ const Contacto = () => {
               <div>
                 <div className="bg-white rounded-xl shadow-sm p-8 mb-8">
                   <h2 className="text-2xl font-bold mb-6">Envíanos un mensaje</h2>
-                  {formSubmitted ? <div className="bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg mb-4">
+                  {formSubmitted ? (
+                    <div className="bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg mb-4">
                       <p className="font-medium">¡Mensaje enviado con éxito!</p>
                       <p className="text-sm">Nos pondremos en contacto contigo lo antes posible.</p>
-                    </div> : null}
+                    </div>
+                  ) : null}
                   <form onSubmit={handleSubmit}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                       <div>
@@ -105,12 +108,11 @@ const Contacto = () => {
                       <label htmlFor="tour" className="block text-sm font-medium text-gray-700 mb-1">Tour de interés</label>
                       <select id="tour" className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500">
                         <option value="">Selecciona un tour</option>
-                        <option value="suiza-esencial">Suiza Esencial</option>
-                        <option value="suiza-panoramica">Suiza Panorámica</option>
-                        <option value="gran-tour-suizo">Gran Tour Suizo</option>
-                        <option value="aventura-alpina">Aventura Alpina</option>
-                        <option value="invierno-magico">Invierno Mágico</option>
-                        <option value="tour-personalizado">Tour Personalizado</option>
+                        <option value="zurich">Tour por Zúrich</option>
+                        <option value="alpes">Tour por los Alpes Suizos</option>
+                        <option value="appenzell">Tour por Appenzell</option>
+                        <option value="pack">Pack de Tours</option>
+                        <option value="personalizado">Tour Personalizado</option>
                       </select>
                     </div>
                     
@@ -172,6 +174,14 @@ const Contacto = () => {
                         <h3 className="font-semibold text-lg">Oficina central</h3>
                         <p className="text-gray-600">Wilenstrasse 36</p>
                         <p className="text-gray-600">9532 Rickenbach (Thurgau), Suiza</p>
+                        <a 
+                          href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="text-red-600 hover:underline mt-2 inline-block"
+                        >
+                          Ver reseñas en TripAdvisor
+                        </a>
                       </div>
                     </div>
                     
@@ -200,6 +210,8 @@ const Contacto = () => {
       </main>
       
       <Footer />
-    </div>;
+    </div>
+  );
 };
+
 export default Contacto;
