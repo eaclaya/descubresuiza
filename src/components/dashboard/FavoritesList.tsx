@@ -81,6 +81,7 @@ export function FavoritesList({ favorites, loading, compact = false, onRemoveFav
                 <Clock className="mr-1 h-4 w-4" />
                 <span>{tour.duration}</span>
               </div>
+              {/* Only display location if available */}
               {tour.location && (
                 <div className="flex items-center">
                   <MapPin className="mr-1 h-4 w-4" />

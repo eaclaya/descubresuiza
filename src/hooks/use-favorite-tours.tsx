@@ -10,6 +10,7 @@ export interface FavoriteTour {
   duration: string;
   price: number;
   image: string;
+  location?: string; // Add optional location property
 }
 
 export function useFavoriteTours() {
@@ -28,31 +29,36 @@ export function useFavoriteTours() {
       try {
         setLoading(true);
         
+        // Get user favorite tour IDs first
         const { data: favorites, error: favoritesError } = await supabase
           .from("user_favorites")
-          .select(`
-            tour_id,
-            tours:tour_id (
-              id,
-              title,
-              duration,
-              price,
-              image_url
-            )
-          `)
+          .select("tour_id")
           .eq('user_id', user.id);
 
         if (favoritesError) throw favoritesError;
 
-        const formattedTours: FavoriteTour[] = favorites
-          .filter(fav => fav.tours) // Filter out any null tours
-          .map(fav => ({
-            id: fav.tours.id,
-            title: fav.tours.title,
-            duration: fav.tours.duration || "1 día",
-            price: fav.tours.price,
-            image: fav.tours.image_url || "/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png"
-          }));
+        if (!favorites || favorites.length === 0) {
+          setFavoriteTours([]);
+          setLoading(false);
+          return;
+        }
+
+        // Get tour details for each favorite
+        const tourIds = favorites.map(fav => fav.tour_id);
+        const { data: tours, error: toursError } = await supabase
+          .from("tours")
+          .select("id, title, duration, price, image_url")
+          .in('id', tourIds);
+
+        if (toursError) throw toursError;
+
+        const formattedTours: FavoriteTour[] = tours.map(tour => ({
+          id: tour.id,
+          title: tour.title,
+          duration: tour.duration || "1 día",
+          price: tour.price,
+          image: tour.image_url || "/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png"
+        }));
 
         setFavoriteTours(formattedTours);
       } catch (err) {
