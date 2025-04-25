@@ -10,7 +10,6 @@ export interface FavoriteTour {
   duration: string;
   price: number;
   image: string;
-  location?: string;
 }
 
 export function useFavoriteTours() {
@@ -29,23 +28,31 @@ export function useFavoriteTours() {
       try {
         setLoading(true);
         
-        // En una implementación real, buscaríamos en una tabla de favoritos del usuario
-        // Por ahora, obtenemos tours reales desde la base de datos
-        const { data: tours, error } = await supabase
-          .from("tours")
-          .select("id, title, duration, price, image_url")
-          .limit(4);
+        const { data: favorites, error: favoritesError } = await supabase
+          .from("user_favorites")
+          .select(`
+            tour_id,
+            tours:tour_id (
+              id,
+              title,
+              duration,
+              price,
+              image_url
+            )
+          `)
+          .eq('user_id', user.id);
 
-        if (error) throw error;
+        if (favoritesError) throw favoritesError;
 
-        const formattedTours: FavoriteTour[] = tours.map(tour => ({
-          id: tour.id,
-          title: tour.title,
-          duration: tour.duration || "1 día",
-          price: tour.price,
-          image: tour.image_url || "/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png",
-          location: undefined // Setting it explicitly as undefined since the column doesn't exist
-        }));
+        const formattedTours: FavoriteTour[] = favorites
+          .filter(fav => fav.tours) // Filter out any null tours
+          .map(fav => ({
+            id: fav.tours.id,
+            title: fav.tours.title,
+            duration: fav.tours.duration || "1 día",
+            price: fav.tours.price,
+            image: fav.tours.image_url || "/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png"
+          }));
 
         setFavoriteTours(formattedTours);
       } catch (err) {
@@ -64,20 +71,16 @@ export function useFavoriteTours() {
     try {
       if (!user) return;
 
-      // En una implementación real, eliminaríamos el favorito de la base de datos
-      // Por ahora, solo actualizamos el estado local
+      const { error } = await supabase
+        .from('user_favorites')
+        .delete()
+        .eq('user_id', user.id)
+        .eq('tour_id', tourId);
+      
+      if (error) throw error;
+      
       setFavoriteTours(prev => prev.filter(tour => tour.id !== tourId));
-      
       toast.success("Tour eliminado de favoritos");
-      
-      // Aquí iría la llamada a Supabase para eliminar el favorito
-      // const { error } = await supabase
-      //   .from('user_favorites')
-      //   .delete()
-      //   .eq('user_id', user.id)
-      //   .eq('tour_id', tourId);
-      
-      // if (error) throw error;
       
     } catch (err) {
       console.error("Error al eliminar favorito:", err);
