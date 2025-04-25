@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -28,17 +27,14 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   
-  // Datos para el panel de control
   const { reservations, loading: loadingReservations, cancelReservation } = useReservations();
   const { favoriteTours, loading: loadingFavorites, removeFavorite } = useFavoriteTours();
   const [notifications, setNotifications] = useState<any[]>([]);
   const [loadingNotifications, setLoadingNotifications] = useState(true);
 
-  // Filtrar reservas completadas para el historial
   const completedReservations = reservations.filter(res => res.status === "completada");
   const upcomingReservations = reservations.filter(res => res.status !== "completada");
   
-  // Estadísticas del usuario
   const favoriteDestinations = [
     { name: "Zúrich", count: 3 },
     { name: "Alpes Suizos", count: 2 },
@@ -46,7 +42,6 @@ const Dashboard = () => {
     { name: "Appenzell", count: 1 }
   ];
   
-  // Datos para las notificaciones de ejemplo
   useEffect(() => {
     const loadNotifications = async () => {
       setLoadingNotifications(true);
@@ -164,22 +159,23 @@ const Dashboard = () => {
     });
   };
 
-  // Adaptamos las reservaciones al formato esperado por ReservationsList
   const adaptedReservations = reservations.map(res => ({
     id: res.id,
     tourId: res.tourId,
     tourName: res.tourName,
+    title: res.title,
     date: res.date,
     time: res.time,
     people: res.people,
     status: res.status,
     price: res.price,
-    imageUrl: res.image, // Mapeamos image a imageUrl
+    imageUrl: res.image,
+    image: res.image,
     location: res.location,
-    meetingPoint: ""
+    meetingPoint: "",
+    tour_id: res.tour_id
   }));
   
-  // Filtramos las reservaciones adaptadas
   const adaptedCompletedReservations = adaptedReservations.filter(res => res.status === "completada");
   const adaptedUpcomingReservations = adaptedReservations.filter(res => res.status !== "completada");
 
