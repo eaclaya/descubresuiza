@@ -3,14 +3,16 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FavoriteTour } from "@/hooks/use-favorite-tours";
-import { Clock } from "lucide-react";
+import { Clock, Heart, Trash2 } from "lucide-react";
 
 interface FavoritesListProps {
   favorites: FavoriteTour[];
   loading: boolean;
+  compact?: boolean;
+  onRemoveFavorite?: (id: string) => void;
 }
 
-export function FavoritesList({ favorites, loading }: FavoritesListProps) {
+export function FavoritesList({ favorites, loading, compact = false, onRemoveFavorite }: FavoritesListProps) {
   const navigate = useNavigate();
 
   if (loading) {
@@ -60,6 +62,16 @@ export function FavoritesList({ favorites, loading }: FavoritesListProps) {
                 (e.target as HTMLImageElement).src = "/placeholder.svg";
               }}
             />
+            {onRemoveFavorite && (
+              <Button 
+                variant="destructive" 
+                size="icon" 
+                className="absolute top-2 right-2 w-8 h-8 bg-white/80 hover:bg-red-100 text-red-600"
+                onClick={() => onRemoveFavorite(tour.id)}
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            )}
           </div>
           <div className="p-4">
             <h3 className="font-semibold line-clamp-1">{tour.title}</h3>

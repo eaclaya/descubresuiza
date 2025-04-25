@@ -106,10 +106,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         checkAdminStatus(data.user);
       }
       
-      return data.user;
+      // No return value needed as Promise<void> is expected
     } catch (error) {
       console.error('Error refreshing user:', error);
-      return null;
     }
   };
 

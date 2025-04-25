@@ -57,5 +57,31 @@ export function useFavoriteTours() {
     fetchFavoriteTours();
   }, [user]);
 
-  return { favoriteTours, loading };
+  // Función para eliminar un favorito
+  const removeFavorite = async (tourId: string) => {
+    try {
+      if (!user) return;
+
+      // En una implementación real, eliminaríamos el favorito de la base de datos
+      // Por ahora, solo actualizamos el estado local
+      setFavoriteTours(prev => prev.filter(tour => tour.id !== tourId));
+      
+      toast.success("Tour eliminado de favoritos");
+      
+      // Aquí iría la llamada a Supabase para eliminar el favorito
+      // const { error } = await supabase
+      //   .from('user_favorites')
+      //   .delete()
+      //   .eq('user_id', user.id)
+      //   .eq('tour_id', tourId);
+      
+      // if (error) throw error;
+      
+    } catch (err) {
+      console.error("Error al eliminar favorito:", err);
+      toast.error("No pudimos eliminar el tour de favoritos");
+    }
+  };
+
+  return { favoriteTours, loading, removeFavorite };
 }

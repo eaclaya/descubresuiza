@@ -42,32 +42,9 @@ const Login = () => {
         throw new Error("Por favor, ingresa tu correo electrónico y contraseña.");
       }
       
-      const { error: signInError } = await signIn(email, password);
+      await signIn(email, password);
+      // No es necesario manejar el error aquí, ya que signIn ya lo maneja internamente
       
-      if (signInError) {
-        console.error("Error al iniciar sesión:", signInError);
-        
-        // Mensajes de error personalizados
-        if (signInError.message.includes("Invalid login credentials")) {
-          setError("Credenciales inválidas. Por favor, verifica tu correo y contraseña.");
-        } else if (signInError.message.includes("Email not confirmed")) {
-          setError("Correo electrónico no confirmado. Por favor, verifica tu bandeja de entrada.");
-        } else {
-          setError(signInError.message);
-        }
-        
-        toast({
-          title: "Error al iniciar sesión",
-          description: "Credenciales inválidas o cuenta inexistente",
-          variant: "destructive"
-        });
-      } else {
-        toast({
-          title: "¡Bienvenido de nuevo!",
-          description: "Has iniciado sesión correctamente."
-        });
-        navigate("/dashboard");
-      }
     } catch (err: any) {
       console.error("Error inesperado:", err);
       setError(err.message || "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.");
@@ -93,33 +70,10 @@ const Login = () => {
         return;
       }
       
-      const { error: signUpError } = await signUp(email, password, { 
-        first_name: firstName, 
-        last_name: lastName 
-      });
+      // El tercer parámetro es un nombre (string) - usando firstName como nombre
+      await signUp(email, password, `${firstName} ${lastName}`);
+      // No es necesario manejar el error aquí, ya que signUp ya lo maneja internamente
       
-      if (signUpError) {
-        console.error("Error al registrarse:", signUpError);
-        
-        // Mensajes de error personalizados
-        if (signUpError.message.includes("User already registered")) {
-          setError("Este correo electrónico ya está registrado. Intenta iniciar sesión.");
-        } else {
-          setError(signUpError.message);
-        }
-        
-        toast({
-          title: "Error al registrarse",
-          description: signUpError.message,
-          variant: "destructive"
-        });
-      } else {
-        toast({
-          title: "¡Registro exitoso!",
-          description: "Por favor, verifica tu correo electrónico para confirmar tu cuenta."
-        });
-        // No redirigimos para permitir verificar el correo
-      }
     } catch (err: any) {
       console.error("Error inesperado:", err);
       setError(err.message || "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.");

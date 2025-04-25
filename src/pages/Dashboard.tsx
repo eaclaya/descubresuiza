@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -18,7 +17,6 @@ import { useFavoriteTours } from "@/hooks/use-favorite-tours";
 import DashboardStats from "@/components/dashboard/DashboardStats";
 import NotificationsCenter from "@/components/dashboard/NotificationsCenter";
 import { SITE_DOMAIN } from "@/utils/constants";
-import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/components/ui/use-toast";
 
 const Dashboard = () => {
@@ -53,8 +51,6 @@ const Dashboard = () => {
       setLoadingNotifications(true);
       
       try {
-        // Aquí normalmente cargarías notificaciones reales de la base de datos
-        // Por ahora usamos datos de ejemplo
         const mockNotifications = [
           {
             id: "1",
@@ -102,23 +98,18 @@ const Dashboard = () => {
   }, []);
   
   useEffect(() => {
-    // Obtener metadatos del usuario del objeto user
     if (user) {
-      // Extraer metadatos del usuario
       const metadata = user.user_metadata || {};
       const firstName = metadata.first_name || "";
       const lastName = metadata.last_name || "";
       const fullName = firstName && lastName ? `${firstName} ${lastName}` : "";
       
-      // Establecer nombre de usuario (usar email como respaldo)
       setUserName(fullName || metadata.name || user.email || "Usuario");
       
-      // Establecer URL de avatar si está disponible en los metadatos
       setAvatarUrl(metadata.avatar_url || "");
     }
   }, [user]);
   
-  // Mostrar mensaje de carga mientras se verifica la autenticación
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -130,28 +121,22 @@ const Dashboard = () => {
     );
   }
   
-  // Si el usuario no está autenticado, redirigir al login
   if (!user) {
     return <Navigate to="/login" replace />;
   }
 
-  // Función para manejar el cierre de sesión
   const handleSignOut = async () => {
     await signOut();
-    // La redirección se maneja automáticamente por el AuthContext
   };
 
-  // Función para editar perfil
   const handleEditProfile = () => {
     navigate("/profile/edit");
   };
 
-  // Función para navegar a la página de administración
   const handleAdminNavigation = (path: string) => {
     navigate(path);
   };
   
-  // Funciones para gestionar notificaciones
   const handleMarkAsRead = (id: string) => {
     setNotifications(notifications.map(notification => 
       notification.id === id ? { ...notification, read: true } : notification
@@ -194,7 +179,6 @@ const Dashboard = () => {
       <main className="flex-grow pt-24 pb-16 bg-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row gap-6">
-            {/* Perfil del usuario - Sidebar */}
             <aside className="md:w-1/4 lg:w-1/5">
               <div className="space-y-6 sticky top-24">
                 <Card>
@@ -234,7 +218,6 @@ const Dashboard = () => {
                   </CardContent>
                 </Card>
                 
-                {/* Admin links */}
                 {isAdmin && (
                   <Card>
                     <CardHeader className="pb-3">
@@ -271,7 +254,6 @@ const Dashboard = () => {
               </div>
             </aside>
             
-            {/* Contenido principal */}
             <div className="md:w-3/4 lg:w-4/5">
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <TabsList className="w-full mb-6 grid grid-cols-4">
@@ -293,7 +275,6 @@ const Dashboard = () => {
                   </TabsTrigger>
                 </TabsList>
                 
-                {/* Tab de Resumen */}
                 <TabsContent value="overview" className="mt-0 space-y-6">
                   <div className="grid gap-6">
                     <DashboardStats
@@ -304,7 +285,6 @@ const Dashboard = () => {
                       averageRating={4.8}
                     />
                     
-                    {/* Próximas Reservas (Vista breve) */}
                     <Card>
                       <CardHeader className="flex flex-row items-center justify-between">
                         <div>
@@ -335,7 +315,6 @@ const Dashboard = () => {
                       </CardContent>
                     </Card>
                     
-                    {/* Favoritos (Vista breve) */}
                     <Card>
                       <CardHeader className="flex flex-row items-center justify-between">
                         <div>
@@ -368,7 +347,6 @@ const Dashboard = () => {
                   </div>
                 </TabsContent>
                 
-                {/* Tab de Reservas */}
                 <TabsContent value="reservas">
                   <Card>
                     <CardHeader>
@@ -412,7 +390,6 @@ const Dashboard = () => {
                   </Card>
                 </TabsContent>
                 
-                {/* Tab de Favoritos */}
                 <TabsContent value="favoritos">
                   <Card>
                     <CardHeader>
@@ -446,7 +423,6 @@ const Dashboard = () => {
                   </Card>
                 </TabsContent>
                 
-                {/* Tab de Notificaciones */}
                 <TabsContent value="notificaciones">
                   <NotificationsCenter
                     notifications={notifications}
