@@ -18,9 +18,9 @@ export const BookingForm: React.FC<BookingFormProps> = ({ tourId, price }) => {
 
   // Initial plans
   const defaultPlans = [
-    { id: 'basic', name: 'Plan Básico', price: price || 249 },
-    { id: 'premium', name: 'Plan Premium', price: (price || 249) + 100 },
-    { id: 'vip', name: 'Plan VIP', price: (price || 249) + 200 },
+    { planId: 'basic', planName: 'Plan Básico', price: price || 249 },
+    { planId: 'premium', planName: 'Plan Premium', price: (price || 249) + 100 },
+    { planId: 'vip', planName: 'Plan VIP', price: (price || 249) + 200 },
   ];
 
   const handleSelectPlan = (plan: typeof selectedPlan) => {
@@ -31,8 +31,8 @@ export const BookingForm: React.FC<BookingFormProps> = ({ tourId, price }) => {
     if (plan) {
       const event = new CustomEvent("plan-selected", {
         detail: {
-          planId: plan.id,
-          planName: plan.name,
+          planId: plan.planId,
+          planName: plan.planName,
           price: plan.price,
           tourImage: undefined
         }
@@ -51,9 +51,9 @@ export const BookingForm: React.FC<BookingFormProps> = ({ tourId, price }) => {
           <div className="grid gap-4">
             {defaultPlans.map((plan) => (
               <div
-                key={plan.id}
+                key={plan.planId}
                 className={`border rounded-lg p-4 cursor-pointer transition-colors ${
-                  selectedPlan?.id === plan.id
+                  selectedPlan?.planId === plan.planId
                     ? "border-red-600 bg-red-50"
                     : "border-gray-200 hover:border-red-400"
                 }`}
@@ -61,10 +61,10 @@ export const BookingForm: React.FC<BookingFormProps> = ({ tourId, price }) => {
               >
                 <div className="flex justify-between items-center">
                   <div>
-                    <h4 className="font-medium">{plan.name}</h4>
+                    <h4 className="font-medium">{plan.planName}</h4>
                     <p className="text-sm text-gray-600">
-                      {plan.id === 'basic' ? 'Tour privado básico' : 
-                       plan.id === 'premium' ? 'Tour privado con extras' : 
+                      {plan.planId === 'basic' ? 'Tour privado básico' : 
+                       plan.planId === 'premium' ? 'Tour privado con extras' : 
                        'Experiencia VIP completa'}
                     </p>
                   </div>
