@@ -93,14 +93,12 @@ const AppRoutes = () => {
         <Route path="/flota" element={<Flota />} />
         <Route path="/faq" element={<FAQ />} />
         
-        {/* Tours específicos */}
         <Route path="/tours/zurich" element={<TourZurichDetail />} />
         <Route path="/tours/alpes" element={<TourAlpesDetail />} />
         <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
         <Route path="/tours/pack" element={<TourPackDetail />} />
         <Route path="/tours/personalizado" element={<PersonalizadoPage />} />
         
-        {/* Redirecciones de rutas antiguas */}
         <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
         <Route path="/tour/zurich" element={<Navigate to="/tours/zurich" replace />} />
         <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
@@ -110,7 +108,6 @@ const AppRoutes = () => {
         <Route path="/blog" element={<Navigate to="/experiencias" replace />} />
         <Route path="/blog/*" element={<Navigate to="/experiencias" replace />} />
         
-        {/* Rutas protegidas */}
         <Route path="/dashboard" element={
           <ProtectedRoute>
             <Dashboard />
@@ -142,21 +139,17 @@ const AppRoutes = () => {
           </ProtectedRoute>
         } />
         
-        {/* Páginas legales */}
         <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
         <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
         <Route path="/politica-cookies" element={<PoliticaCookies />} />
         
-        {/* Servicios específicos */}
         <Route path="/servicios/traslados" element={<TransladosPage />} />
         <Route path="/servicios/fotografias" element={<FotografiasPage />} />
         <Route path="/servicios/guias" element={<GuiasPage />} />
         
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <div className="fixed bottom-24 right-6 z-50">
-        <ChatBot />
-      </div>
+      <ChatBot />
       <ScrollToTop />
       <Footer />
     </>
