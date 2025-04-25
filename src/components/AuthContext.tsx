@@ -2,221 +2,226 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Session, User } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from "@/components/ui/use-toast";
+import { useNavigate } from 'react-router-dom';
+import { useToast } from '@/components/ui/use-toast';
 
 type AuthContextType = {
-  session: Session | null;
   user: User | null;
+  session: Session | null;
   loading: boolean;
-  isAdmin: boolean;
-  signIn: (email: string, password: string) => Promise<{ error: any }>;
-  signUp: (email: string, password: string, metadata?: any) => Promise<{ error: any }>;
+  signIn: (email: string, password: string) => Promise<void>;
+  signUp: (email: string, password: string, name?: string) => Promise<void>;
   signOut: () => Promise<void>;
-  resetPassword: (email: string) => Promise<{ error: any }>;
+  isAdmin: boolean;
+  refreshUser: () => Promise<void>;
 };
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+const AuthContext = createContext<AuthContextType>({
+  user: null,
+  session: null,
+  loading: true,
+  signIn: async () => {},
+  signUp: async () => {},
+  signOut: async () => {},
+  isAdmin: false,
+  refreshUser: async () => {},
+});
 
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null);
+export const useAuth = () => useContext(AuthContext);
+
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
+  const navigate = useNavigate();
+  const { toast } = useToast();
 
-  // Esta función configura el listener de eventos de autenticación y obtiene la sesión actual
   useEffect(() => {
-    // Obtener la sesión actual al cargar la página
-    const getInitialSession = async () => {
-      try {
-        setLoading(true);
-        const { data: { session: currentSession } } = await supabase.auth.getSession();
-        console.log("Sesión inicial:", currentSession);
-        
-        if (currentSession) {
-          setSession(currentSession);
-          setUser(currentSession.user);
-          
-          // Verificar si el usuario es administrador
-          if (currentSession.user) {
-            const userEmail = currentSession.user.email;
-            const adminStatus = userEmail === 'admin@descubresuiza.com' || 
-              (userEmail?.endsWith('@admin.descubresuiza.com') ?? false);
-            setIsAdmin(adminStatus);
-          }
-        }
-      } catch (error) {
-        console.error("Error al obtener la sesión inicial:", error);
-      } finally {
-        setLoading(false);
+    const fetchSession = async () => {
+      const { data, error } = await supabase.auth.getSession();
+      
+      if (error) {
+        console.error('Error fetching session:', error);
       }
+      
+      setSession(data.session);
+      setUser(data.session?.user || null);
+      
+      // Check if user is an admin
+      if (data.session?.user) {
+        checkAdminStatus(data.session.user);
+      }
+      
+      setLoading(false);
     };
 
-    getInitialSession();
+    fetchSession();
 
-    // Configurar el listener de cambios en el estado de autenticación
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, newSession) => {
-        console.log("Evento de autenticación:", event);
+      async (event, session) => {
+        console.log('Auth event:', event);
+        setSession(session);
+        setUser(session?.user || null);
         
-        // Estado síncrono - Actualizar estado de sesión
-        setSession(newSession);
-        setUser(newSession?.user ?? null);
-        
-        // Verificar si el usuario es administrador
-        if (newSession?.user) {
-          const userEmail = newSession.user.email;
-          const adminStatus = userEmail === 'admin@descubresuiza.com' || 
-            (userEmail?.endsWith('@admin.descubresuiza.com') ?? false);
-          setIsAdmin(adminStatus);
+        if (session?.user) {
+          checkAdminStatus(session.user);
         } else {
           setIsAdmin(false);
         }
         
         setLoading(false);
-
-        // Notificar al usuario sobre eventos importantes
+        
+        // Handle auth events
         if (event === 'SIGNED_IN') {
           toast({
-            title: "Sesión iniciada",
-            description: "Has iniciado sesión correctamente"
+            title: "¡Bienvenido!",
+            description: "Has iniciado sesión correctamente",
+            duration: 3000,
           });
         } else if (event === 'SIGNED_OUT') {
           toast({
             title: "Sesión cerrada",
-            description: "Has cerrado sesión correctamente"
+            description: "Has cerrado sesión correctamente",
+            duration: 3000,
           });
-        } else if (event === 'PASSWORD_RECOVERY') {
-          toast({
-            title: "Recuperación de contraseña",
-            description: "Se ha enviado un enlace para restablecer tu contraseña"
-          });
+          navigate('/');
         }
       }
     );
 
-    // Limpiar la suscripción al desmontar el componente
     return () => {
-      subscription.unsubscribe();
+      subscription?.unsubscribe();
     };
-  }, []);
+  }, [navigate, toast]);
 
-  // Función para iniciar sesión
+  const refreshUser = async () => {
+    try {
+      const { data, error } = await supabase.auth.getUser();
+      if (error) throw error;
+      
+      setUser(data.user);
+      
+      if (data.user) {
+        checkAdminStatus(data.user);
+      }
+      
+      return data.user;
+    } catch (error) {
+      console.error('Error refreshing user:', error);
+      return null;
+    }
+  };
+
+  const checkAdminStatus = (user: User) => {
+    // Check if user has admin role - this is simplified for demo
+    // In a real app, you'd check a specific claim, role or fetch from a roles table
+    const isAdminUser = user?.email?.endsWith('@admin.descubresuiza.com') || 
+                        user?.email === 'admin@descubresuiza.com' ||
+                        user?.email === 'info@descubresuiza.com';
+    setIsAdmin(isAdminUser);
+  };
+
   const signIn = async (email: string, password: string) => {
     try {
-      console.log("Intentando iniciar sesión con:", email);
-      const { error, data } = await supabase.auth.signInWithPassword({ email, password });
-      
-      if (error) {
-        console.error("Error al iniciar sesión:", error);
-        return { error };
-      }
-      
-      console.log("Inicio de sesión exitoso:", data);
-      return { error: null };
-    } catch (error) {
-      console.error("Excepción durante el inicio de sesión:", error);
-      return { error };
-    }
-  };
-
-  // Función para registrarse
-  const signUp = async (email: string, password: string, metadata?: any) => {
-    try {
-      console.log("Intentando registrar usuario:", email);
-      const { error, data } = await supabase.auth.signUp({ 
-        email, 
-        password, 
-        options: { 
-          data: metadata,
-          emailRedirectTo: `${window.location.origin}/login`
-        } 
+      setLoading(true);
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
       });
+
+      if (error) throw error;
+
+      setUser(data.user);
+      setSession(data.session);
       
-      if (error) {
-        console.error("Error al registrarse:", error);
-        return { error };
+      if (data.user) {
+        checkAdminStatus(data.user);
       }
       
-      console.log("Registro exitoso:", data);
-      return { error: null };
-    } catch (error) {
-      console.error("Excepción durante el registro:", error);
-      return { error };
+      navigate('/dashboard');
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Error al iniciar sesión",
+        description: error.message,
+        duration: 5000,
+      });
+      console.error('Error signing in:', error);
+    } finally {
+      setLoading(false);
     }
   };
 
-  // Función para cerrar sesión
+  const signUp = async (email: string, password: string, name?: string) => {
+    try {
+      setLoading(true);
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            name: name || '',
+          },
+        },
+      });
+
+      if (error) throw error;
+
+      if (data.user) {
+        toast({
+          title: "Registro exitoso",
+          description: "Tu cuenta ha sido creada correctamente. Verifica tu correo electrónico para confirmarla.",
+          duration: 5000,
+        });
+      }
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Error al registrarse",
+        description: error.message,
+        duration: 5000,
+      });
+      console.error('Error signing up:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const signOut = async () => {
     try {
-      console.log("Cerrando sesión...");
-      const { error } = await supabase.auth.signOut();
-      if (error) {
-        console.error("Error al cerrar sesión:", error);
-        toast({
-          title: "Error",
-          description: "No se pudo cerrar sesión correctamente",
-          variant: "destructive"
-        });
-      } else {
-        console.log("Sesión cerrada exitosamente");
-      }
-    } catch (error) {
-      console.error("Excepción al cerrar sesión:", error);
+      setLoading(true);
+      await supabase.auth.signOut();
+      setUser(null);
+      setSession(null);
+      setIsAdmin(false);
+    } catch (error: any) {
       toast({
-        title: "Error",
-        description: "Ocurrió un error al intentar cerrar sesión",
-        variant: "destructive"
+        variant: "destructive",
+        title: "Error al cerrar sesión",
+        description: error.message,
+        duration: 5000,
       });
+      console.error('Error signing out:', error);
+    } finally {
+      setLoading(false);
     }
-  };
-
-  // Función para restablecer la contraseña
-  const resetPassword = async (email: string) => {
-    try {
-      console.log("Solicitando restablecimiento de contraseña para:", email);
-      const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/reset-password`,
-      });
-      
-      if (error) {
-        console.error("Error al solicitar restablecimiento de contraseña:", error);
-      } else {
-        toast({
-          title: "Correo enviado",
-          description: "Se ha enviado un enlace de recuperación a tu correo electrónico"
-        });
-      }
-      
-      return { error };
-    } catch (error) {
-      console.error("Excepción durante el restablecimiento de contraseña:", error);
-      return { error };
-    }
-  };
-
-  // Valor del contexto que se proporcionará a los componentes hijos
-  const value = {
-    session,
-    user,
-    loading,
-    isAdmin,
-    signIn,
-    signUp,
-    signOut,
-    resetPassword,
   };
 
   return (
-    <AuthContext.Provider value={value}>
+    <AuthContext.Provider value={{ 
+      user, 
+      session, 
+      loading, 
+      signIn, 
+      signUp, 
+      signOut, 
+      isAdmin,
+      refreshUser 
+    }}>
       {children}
     </AuthContext.Provider>
   );
-}
-
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth debe ser usado dentro de un AuthProvider');
-  }
-  return context;
 };
+
+export default AuthContext;

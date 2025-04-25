@@ -96,6 +96,18 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tours/pack" />
   </url>
   
+  <!-- Tour Personalizado -->
+  <url>
+    <loc>https://descubresuiza.com/tours/personalizado</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/tours/personalizado" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/tours/personalizado" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/tours/personalizado" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/tours/personalizado" />
+  </url>
+  
   <!-- Experiencias -->
   <url>
     <loc>https://descubresuiza.com/experiencias</loc>
@@ -118,18 +130,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/servicios" />
     <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/servicios" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/servicios" />
-  </url>
-  
-  <!-- Blog -->
-  <url>
-    <loc>https://descubresuiza.com/blog</loc>
-    <lastmod>2023-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://descubresuiza.com/es/blog" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/blog" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/blog" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/blog" />
   </url>
   
   <!-- Sobre nosotros -->
@@ -166,6 +166,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://descubresuiza.com/en/contact" />
     <xhtml:link rel="alternate" hreflang="de" href="https://descubresuiza.com/de/kontakt" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://descubresuiza.com/fr/contact" />
+  </url>
+  
+  <!-- Dashboard -->
+  <url>
+    <loc>https://descubresuiza.com/dashboard</loc>
+    <lastmod>2023-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   
   <!-- Flota -->

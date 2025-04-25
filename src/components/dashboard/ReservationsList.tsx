@@ -1,205 +1,247 @@
 
-import { useState } from "react";
-import { Calendar, MapPin, Clock, User, AlertCircle } from "lucide-react";
+import React from 'react';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Badge } from "@/components/ui/badge";
+import { Calendar, Clock, MapPin, Users, AlertTriangle } from "lucide-react";
+import { useToast } from "@/components/ui/use-toast";
 import { useNavigate } from "react-router-dom";
-import { Reservation } from "@/hooks/use-reservations";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { SITE_DOMAIN } from "@/utils/constants";
+
+interface Reservation {
+  id: string;
+  tourId: string;
+  tourName: string;
+  date: string;
+  time: string;
+  people: number;
+  status: "pendiente" | "confirmada" | "completada" | "cancelada";
+  price: number;
+  imageUrl?: string;
+  location: string;
+  meetingPoint?: string;
+}
 
 interface ReservationsListProps {
   reservations: Reservation[];
   loading: boolean;
-  onCancelReservation: (id: string) => Promise<boolean>;
+  onCancelReservation: (id: string) => void;
+  compact?: boolean;
 }
 
-export function ReservationsList({ reservations, loading, onCancelReservation }: ReservationsListProps) {
+export const ReservationsList: React.FC<ReservationsListProps> = ({ 
+  reservations, 
+  loading, 
+  onCancelReservation,
+  compact = false
+}) => {
+  const { toast } = useToast();
   const navigate = useNavigate();
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [selectedReservationId, setSelectedReservationId] = useState<string | null>(null);
-  const [cancelling, setCancelling] = useState(false);
-
-  const handleCancelClick = (id: string) => {
-    setSelectedReservationId(id);
-    setIsDialogOpen(true);
-  };
-
-  const confirmCancel = async () => {
-    if (!selectedReservationId) return;
-    
-    setCancelling(true);
-    const success = await onCancelReservation(selectedReservationId);
-    setCancelling(false);
-    
-    if (success) {
-      setIsDialogOpen(false);
+  
+  const handleCancelReservation = (id: string) => {
+    if (window.confirm("¿Estás seguro de que deseas cancelar esta reserva?")) {
+      onCancelReservation(id);
+      toast({
+        title: "Reserva cancelada",
+        description: "Tu reserva ha sido cancelada exitosamente.",
+        duration: 5000,
+      });
     }
   };
-
-  const getStatusColor = (status: string) => {
-    switch(status) {
-      case "confirmada": return "bg-green-100 text-green-800";
-      case "pendiente": return "bg-yellow-100 text-yellow-800";
-      case "cancelada": return "bg-red-100 text-red-800";
-      case "completada": return "bg-blue-100 text-blue-800";
-      default: return "bg-gray-100 text-gray-800";
+  
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case "pendiente":
+        return <Badge variant="outline" className="bg-amber-50 text-amber-600 border-amber-200">Pendiente</Badge>;
+      case "confirmada":
+        return <Badge variant="outline" className="bg-green-50 text-green-600 border-green-200">Confirmada</Badge>;
+      case "completada":
+        return <Badge variant="outline" className="bg-blue-50 text-blue-600 border-blue-200">Completada</Badge>;
+      case "cancelada":
+        return <Badge variant="outline" className="bg-gray-50 text-gray-600 border-gray-200">Cancelada</Badge>;
+      default:
+        return <Badge variant="outline">Desconocido</Badge>;
     }
   };
-
+  
+  const viewTour = (tourId: string) => {
+    navigate(`/tours/${tourId}`);
+  };
+  
   if (loading) {
     return (
-      <div className="space-y-4">
-        {[1, 2].map(i => (
-          <Card key={i}>
-            <CardHeader>
-              <Skeleton className="h-8 w-3/4 mb-2" />
-              <Skeleton className="h-4 w-1/2" />
-            </CardHeader>
-            <CardContent>
-              <div className="flex space-x-4">
-                <Skeleton className="h-24 w-24 rounded" />
-                <div className="space-y-2 flex-1">
-                  <Skeleton className="h-4 w-full" />
-                  <Skeleton className="h-4 w-3/4" />
-                  <Skeleton className="h-4 w-1/2" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+      <div className="flex justify-center py-8">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
       </div>
     );
   }
-
+  
   if (reservations.length === 0) {
     return (
-      <Card className="text-center py-12">
-        <CardContent className="flex flex-col items-center">
-          <AlertCircle className="h-16 w-16 text-gray-400 mb-4" />
-          <h2 className="text-2xl font-semibold mb-2">No tienes reservas</h2>
-          <p className="text-gray-500 mb-6">Explora nuestros tours y experiencias para tu próxima aventura en Suiza.</p>
-          <Button 
-            className="bg-red-600 hover:bg-red-700 text-white"
-            onClick={() => navigate("/tours")}
-          >
-            Ver Tours Disponibles
-          </Button>
-        </CardContent>
-      </Card>
+      <div className={`text-center ${compact ? "py-4" : "py-10"}`}>
+        <p className="text-gray-500">No tienes reservas activas.</p>
+      </div>
     );
   }
+  
+  const renderReservationCard = (reservation: Reservation) => {
+    const isPending = reservation.status === "pendiente";
+    const isConfirmed = reservation.status === "confirmada";
+    const isUpcoming = isPending || isConfirmed;
+    
+    const dateObj = new Date(reservation.date);
+    const formattedDate = new Intl.DateTimeFormat('es-ES', { 
+      day: 'numeric', 
+      month: 'long', 
+      year: 'numeric' 
+    }).format(dateObj);
+    
+    // Si es compacto, mostrar versión simplificada
+    if (compact) {
+      return (
+        <div key={reservation.id} className="flex items-center gap-4">
+          <div className={`h-14 w-2 rounded-full ${
+            isPending ? 'bg-amber-400' : isConfirmed ? 'bg-green-500' : 'bg-blue-500'
+          }`} />
+          <div className="min-w-0 flex-1">
+            <p className="font-medium truncate">{reservation.tourName}</p>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Calendar className="h-3 w-3" />
+              <span>{formattedDate}</span>
+              <span>•</span>
+              <Clock className="h-3 w-3" /> 
+              <span>{reservation.time}</span>
+            </div>
+          </div>
+          <div className="flex shrink-0">
+            {getStatusBadge(reservation.status)}
+          </div>
+        </div>
+      );
+    }
+    
+    // Versión completa de la tarjeta de reserva
+    return (
+      <Card key={reservation.id} className="mb-4 overflow-hidden">
+        <div className="flex flex-col sm:flex-row">
+          {/* Imagen del tour (si existe) */}
+          {reservation.imageUrl && (
+            <div className="sm:w-1/4 h-48 sm:h-auto">
+              <img 
+                src={`${SITE_DOMAIN}${reservation.imageUrl}`}
+                alt={reservation.tourName}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          )}
+          
+          {/* Contenido principal */}
+          <CardContent className={`flex-1 p-6 ${!reservation.imageUrl ? 'w-full' : ''}`}>
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xl font-semibold">{reservation.tourName}</h3>
+                    {getStatusBadge(reservation.status)}
+                  </div>
+                  <div className="flex items-center text-muted-foreground">
+                    <MapPin className="h-4 w-4 mr-1" />
+                    <span>{reservation.location}</span>
+                  </div>
+                </div>
 
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="flex items-center">
+                    <Calendar className="h-4 w-4 mr-2 text-gray-500" />
+                    <div className="text-sm">
+                      <p className="text-muted-foreground">Fecha</p>
+                      <p className="font-medium">{formattedDate}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center">
+                    <Clock className="h-4 w-4 mr-2 text-gray-500" />
+                    <div className="text-sm">
+                      <p className="text-muted-foreground">Hora</p>
+                      <p className="font-medium">{reservation.time}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center">
+                    <Users className="h-4 w-4 mr-2 text-gray-500" />
+                    <div className="text-sm">
+                      <p className="text-muted-foreground">Personas</p>
+                      <p className="font-medium">{reservation.people}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-4 w-4 mr-2 text-gray-500"
+                    >
+                      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                    <div className="text-sm">
+                      <p className="text-muted-foreground">Precio</p>
+                      <p className="font-medium">{reservation.price.toLocaleString('es-ES', { style: 'currency', currency: 'CHF' })}</p>
+                    </div>
+                  </div>
+                </div>
+                
+                {reservation.meetingPoint && (
+                  <div className="mt-2 pt-2 border-t border-gray-100">
+                    <p className="text-sm text-muted-foreground">Punto de encuentro:</p>
+                    <p className="text-sm">{reservation.meetingPoint}</p>
+                  </div>
+                )}
+              </div>
+              
+              <div className="shrink-0 flex flex-col gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => viewTour(reservation.tourId)}
+                >
+                  Ver Tour
+                </Button>
+                
+                {isUpcoming && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                    onClick={() => handleCancelReservation(reservation.id)}
+                  >
+                    Cancelar
+                  </Button>
+                )}
+              </div>
+            </div>
+            
+            {isPending && (
+              <div className="mt-4 flex items-center p-3 bg-amber-50 rounded-md border border-amber-100">
+                <AlertTriangle className="h-5 w-5 text-amber-500 mr-3 flex-shrink-0" />
+                <p className="text-sm text-amber-800">
+                  Esta reserva está pendiente de confirmación. Recibirás un correo cuando sea confirmada.
+                </p>
+              </div>
+            )}
+          </CardContent>
+        </div>
+      </Card>
+    );
+  };
+  
   return (
     <div className="space-y-4">
-      {reservations.map((reservation) => (
-        <Card key={reservation.id}>
-          <CardHeader>
-            <div className="flex justify-between items-center">
-              <div>
-                <CardTitle>{reservation.title}</CardTitle>
-                <CardDescription>Reserva #{reservation.id.substring(0, 8)}</CardDescription>
-              </div>
-              <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(reservation.status)}`}>
-                {reservation.status.charAt(0).toUpperCase() + reservation.status.slice(1)}
-              </span>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="flex space-x-4">
-              <img 
-                src={reservation.image} 
-                alt={reservation.title}
-                className="h-24 w-24 object-cover rounded"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = "/placeholder.svg";
-                }}
-              />
-              <div className="space-y-2">
-                <div className="flex items-center text-sm text-gray-500">
-                  <Calendar className="mr-2 h-4 w-4" />
-                  <span>{new Date(reservation.date).toLocaleDateString('es-ES', { 
-                    day: 'numeric', 
-                    month: 'long', 
-                    year: 'numeric' 
-                  })}</span>
-                </div>
-                
-                <div className="flex items-center text-sm text-gray-500">
-                  <MapPin className="mr-2 h-4 w-4" />
-                  <span>{reservation.location}</span>
-                </div>
-                
-                <div className="flex items-center text-sm text-gray-500">
-                  <Clock className="mr-2 h-4 w-4" />
-                  <span>{reservation.time}</span>
-                </div>
-                
-                <div className="flex items-center text-sm text-gray-500">
-                  <User className="mr-2 h-4 w-4" />
-                  <span>{reservation.people} {reservation.people === 1 ? 'persona' : 'personas'}</span>
-                </div>
-              </div>
-            </div>
-            
-            <Separator className="my-4" />
-            
-            <div className="flex justify-between items-center">
-              <span className="font-medium">Total pagado:</span>
-              <span className="text-lg font-bold">CHF {reservation.price.toFixed(2)}</span>
-            </div>
-          </CardContent>
-          <CardFooter className="flex justify-between">
-            <Button 
-              variant="outline" 
-              size="sm" 
-              onClick={() => navigate(`/tours/${reservation.tour_id}`)}
-            >
-              Ver detalles
-            </Button>
-            
-            {(reservation.status === "confirmada" || reservation.status === "pendiente") && (
-              <Button 
-                variant="destructive" 
-                size="sm" 
-                onClick={() => handleCancelClick(reservation.id)}
-              >
-                Cancelar reserva
-              </Button>
-            )}
-            
-            {reservation.status === "completada" && (
-              <Button variant="outline" size="sm" onClick={() => navigate(`/review/${reservation.tour_id}`)}>
-                Valorar experiencia
-              </Button>
-            )}
-          </CardFooter>
-        </Card>
-      ))}
-
-      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>¿Estás seguro de cancelar esta reserva?</DialogTitle>
-            <DialogDescription>
-              Esta acción no se puede deshacer. La reserva se marcará como cancelada.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setIsDialogOpen(false)} disabled={cancelling}>
-              Volver
-            </Button>
-            <Button 
-              variant="destructive" 
-              onClick={confirmCancel}
-              disabled={cancelling}
-            >
-              {cancelling ? "Cancelando..." : "Confirmar cancelación"}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {reservations.map(renderReservationCard)}
     </div>
   );
-}
+};
+
+export default ReservationsList;

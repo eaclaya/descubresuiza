@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -23,6 +24,7 @@ import SobreNosotros from "./pages/sobre-nosotros";
 import NuestroEquipo from "./pages/NuestroEquipo";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+import ProfileEditPage from "./pages/profile/edit";
 import AdminBlog from "./pages/admin/AdminBlog";
 import AdminGaleria from "./pages/admin/AdminConfiguracion";
 import AdminConfiguracion from "./pages/admin/AdminGaleria";
@@ -115,10 +117,15 @@ const AppRoutes = () => {
         <Route path="/blog" element={<Navigate to="/experiencias" replace />} />
         <Route path="/blog/*" element={<Navigate to="/experiencias" replace />} />
         
-        {/* Rutas protegidas */}
+        {/* Rutas de perfil y dashboard */}
         <Route path="/dashboard" element={
           <ProtectedRoute>
             <Dashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/profile/edit" element={
+          <ProtectedRoute>
+            <ProfileEditPage />
           </ProtectedRoute>
         } />
         <Route path="/mis-reservas" element={
