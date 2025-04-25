@@ -15,6 +15,9 @@ export interface Reservation {
   price: number;
   image: string;
   tour_id: string;
+  // Añadimos las propiedades que faltan para compatibility con ReservationsList
+  tourId: string;
+  tourName: string;
 }
 
 export function useReservations() {
@@ -59,6 +62,7 @@ export function useReservations() {
         const formattedReservations: Reservation[] = bookings.map(booking => ({
           id: booking.id,
           title: booking.tours?.title || "Tour sin nombre",
+          tourName: booking.tours?.title || "Tour sin nombre", // Añadido para compatibilidad
           date: booking.booking_date,
           status: (booking.status as "confirmada" | "pendiente" | "cancelada" | "completada") || "pendiente",
           location: "Suiza",
@@ -66,7 +70,8 @@ export function useReservations() {
           people: booking.number_of_people,
           price: booking.total_price,
           image: booking.tours?.image_url || "/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png",
-          tour_id: booking.tours?.id || ""
+          tour_id: booking.tours?.id || "",
+          tourId: booking.tours?.id || "" // Añadido para compatibilidad
         }));
 
         setReservations(formattedReservations);

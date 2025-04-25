@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -163,6 +164,25 @@ const Dashboard = () => {
     });
   };
 
+  // Adaptamos las reservaciones al formato esperado por ReservationsList
+  const adaptedReservations = reservations.map(res => ({
+    id: res.id,
+    tourId: res.tourId,
+    tourName: res.tourName,
+    date: res.date,
+    time: res.time,
+    people: res.people,
+    status: res.status,
+    price: res.price,
+    imageUrl: res.image, // Mapeamos image a imageUrl
+    location: res.location,
+    meetingPoint: ""
+  }));
+  
+  // Filtramos las reservaciones adaptadas
+  const adaptedCompletedReservations = adaptedReservations.filter(res => res.status === "completada");
+  const adaptedUpcomingReservations = adaptedReservations.filter(res => res.status !== "completada");
+
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
@@ -302,7 +322,7 @@ const Dashboard = () => {
                       </CardHeader>
                       <CardContent>
                         <ReservationsList 
-                          reservations={upcomingReservations.slice(0, 2)}
+                          reservations={adaptedUpcomingReservations.slice(0, 2)}
                           loading={loadingReservations}
                           onCancelReservation={cancelReservation}
                           compact={true}
@@ -357,7 +377,7 @@ const Dashboard = () => {
                     </CardHeader>
                     <CardContent>
                       <ReservationsList 
-                        reservations={upcomingReservations}
+                        reservations={adaptedUpcomingReservations}
                         loading={loadingReservations}
                         onCancelReservation={cancelReservation}
                       />
@@ -381,7 +401,7 @@ const Dashboard = () => {
                         <div className="mt-8 pt-6 border-t">
                           <h3 className="text-lg font-medium mb-4">Historial de Tours</h3>
                           <HistoryList 
-                            completedReservations={completedReservations}
+                            completedReservations={adaptedCompletedReservations}
                             loading={loadingReservations}
                           />
                         </div>
