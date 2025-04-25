@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
@@ -9,9 +10,7 @@ import { useToast } from "@/components/ui/use-toast";
 
 const Contacto = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const {
-    toast
-  } = useToast();
+  const { toast } = useToast();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -208,8 +207,6 @@ const Contacto = () => {
           </div>
         </section>
       </main>
-      
-      <Footer />
     </div>
   );
 };

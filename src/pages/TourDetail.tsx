@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -6,7 +7,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Calendar, Clock, Users, Star, Globe } from "lucide-react";
 import { BookingForm } from "@/components/BookingForm";
-import { TourMap } from "@/components/tours/TourMap";
+import TourMap from "@/components/tours/TourMap";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { organizationSchema, breadcrumbTourSchema } from "@/utils/schemaData";
 import ImageGallery from "@/components/ImageGallery";
@@ -78,7 +79,6 @@ const TourDetail = ({ tourId, makeStickyBookingForm = false, tourImage }: TourDe
       
       <Header />
       
-      {/* Swiss Progress Bar below header */}
       <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
         <SwissProgressBar />
       </div>
