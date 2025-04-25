@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -44,6 +43,8 @@ import FotografiasPage from "./pages/servicios/fotografias/FotografiasPage";
 import GuiasPage from "./pages/servicios/guias/GuiasPage";
 import Header from "./components/Header";
 import SwissProgressBar from "./components/SwissProgressBar";
+import { ChatBot } from "./components/chat/ChatBot";
+import Footer from "./components/Footer";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -81,11 +82,8 @@ const AppRoutes = () => {
         <Route path="/" element={<Index_Updated />} />
         <Route path="/tours" element={<Tours />} />
         <Route path="/tour/:tourId" element={<TourDetail />} />
-        
-        {/* Nueva sección Experiencias en Suiza en lugar de Blog */}
         <Route path="/experiencias" element={<ExperienciasEnSuiza />} />
         <Route path="/testimonios" element={<Testimonios />} />
-        
         <Route path="/servicios" element={<Servicios />} />
         <Route path="/sobre-nosotros" element={<SobreNosotros />} />
         <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
@@ -93,31 +91,26 @@ const AppRoutes = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/carrito" element={<Carrito />} />
         <Route path="/flota" element={<Flota />} />
-        
-        {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
         <Route path="/faq" element={<FAQ />} />
-        <Route path="/testimonios" element={<Testimonios />} />
         
-        {/* Rutas específicas de tours */}
-        <Route path="/tours/zurich" element={<TourZurichDetail />} /> 
+        {/* Tours específicos */}
+        <Route path="/tours/zurich" element={<TourZurichDetail />} />
         <Route path="/tours/alpes" element={<TourAlpesDetail />} />
         <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
         <Route path="/tours/pack" element={<TourPackDetail />} />
         <Route path="/tours/personalizado" element={<PersonalizadoPage />} />
         
-        {/* Redireccionamiento de la ruta antigua a la nueva */}
+        {/* Redirecciones de rutas antiguas */}
         <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
         <Route path="/tour/zurich" element={<Navigate to="/tours/zurich" replace />} />
         <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
         <Route path="/tour/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
         <Route path="/tour/pack" element={<Navigate to="/tours/pack" replace />} />
         <Route path="/tour/personalizado" element={<Navigate to="/tours/personalizado" replace />} />
-        
-        {/* Redireccionamiento de la ruta de blog a experiencias */}
         <Route path="/blog" element={<Navigate to="/experiencias" replace />} />
         <Route path="/blog/*" element={<Navigate to="/experiencias" replace />} />
         
-        {/* Rutas de perfil y dashboard */}
+        {/* Rutas protegidas */}
         <Route path="/dashboard" element={
           <ProtectedRoute>
             <Dashboard />
@@ -149,20 +142,23 @@ const AppRoutes = () => {
           </ProtectedRoute>
         } />
         
-        {/* Páginas de políticas y legales */}
+        {/* Páginas legales */}
         <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
         <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
         <Route path="/politica-cookies" element={<PoliticaCookies />} />
-        <Route path="/faq" element={<FAQ />} />
-
-        {/* Rutas de submenu para servicios con páginas específicas */}
+        
+        {/* Servicios específicos */}
         <Route path="/servicios/traslados" element={<TransladosPage />} />
         <Route path="/servicios/fotografias" element={<FotografiasPage />} />
         <Route path="/servicios/guias" element={<GuiasPage />} />
         
-        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <div className="fixed bottom-24 right-6 z-50">
+        <ChatBot />
+      </div>
+      <ScrollToTop />
+      <Footer />
     </>
   );
 };
