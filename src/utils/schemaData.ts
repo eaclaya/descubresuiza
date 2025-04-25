@@ -1,3 +1,4 @@
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -117,4 +118,86 @@ export const appenzellTourSchema = {
   },
   "telephone": "+41783091813",
   "priceRange": "CHF 299"
+};
+
+// Adding missing schemas
+export const tourSchema = {
+  "@context": "https://schema.org",
+  "@type": "TourOperator",
+  "name": "Descubre Suiza",
+  "description": "Tours privados por Suiza con guías expertos. Visita Zúrich, los Alpes Suizos y Appenzell con experiencias personalizadas de calidad.",
+  "url": "https://descubresuiza.com/tours",
+  "logo": "https://descubresuiza.com/logo.png",
+  "telephone": "+41783091813",
+  "email": "info@descubresuiza.com",
+  "areaServed": {
+    "@type": "Country",
+    "name": "Switzerland"
+  },
+  "availableLanguage": ["Spanish", "English", "French", "Italian", "Arabic"]
+};
+
+export const packTourSchema = {
+  "@context": "https://schema.org",
+  "@type": "TouristAttraction",
+  "name": "Pack de 3 Tours con Descubre Suiza",
+  "description": "Pack exclusivo que incluye tres tours: Zúrich, Alpes Suizos y Appenzell. Ahorra hasta un 20% con este paquete especial.",
+  "url": "https://descubresuiza.com/tours/pack",
+  "image": "https://descubresuiza.com/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "Zúrich",
+    "addressCountry": "CH"
+  },
+  "telephone": "+41783091813",
+  "priceRange": "CHF 799"
+};
+
+export const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuáles son los idiomas disponibles para los tours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nuestros guías ofrecen tours en Español, Inglés, Francés, Italiano y Árabe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué incluye el precio del tour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El precio incluye transporte privado, guía experto, recogida y regreso a su alojamiento, y todas las entradas mencionadas en la descripción del tour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuál es la política de cancelación?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cancelación gratuita hasta 48 horas antes del inicio del tour. Después de ese tiempo, se aplicará un cargo del 50% del precio total."
+      }
+    }
+  ]
+};
+
+export const homePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Tours Privados en Suiza | Descubre Suiza | Guías en Español",
+  "description": "Descubre Suiza con tours privados, guías locales expertos en español. Alpes Suizos, Zúrich, Interlaken, Grindelwald. Tours personalizados y experiencias únicas.",
+  "url": "https://descubresuiza.com",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Descubre Suiza",
+    "url": "https://descubresuiza.com"
+  },
+  "about": {
+    "@type": "TourOperator",
+    "name": "Descubre Suiza",
+    "description": "Tours privados por Suiza con guías locales expertos."
+  }
 };
