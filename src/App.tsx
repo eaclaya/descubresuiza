@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -82,7 +81,7 @@ const AppRoutes = () => {
       <Routes>
         <Route path="/" element={<Index_Updated />} />
         <Route path="/tours" element={<Tours />} />
-        <Route path="/tour/:tourId" element={<TourDetail tourId="" />} />
+        <Route path="/tour/:tourId" element={<TourDetail />} />
         <Route path="/experiencias" element={<ExperienciasEnSuiza />} />
         <Route path="/testimonios" element={<Testimonios />} />
         <Route path="/servicios" element={<Servicios />} />
