@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FavoriteTour } from "@/hooks/use-favorite-tours";
-import { Clock, Heart, Trash2 } from "lucide-react";
+import { Clock, Heart, Trash2, MapPin } from "lucide-react";
+import { SITE_DOMAIN } from "@/utils/constants";
 
 interface FavoritesListProps {
   favorites: FavoriteTour[];
@@ -55,7 +56,7 @@ export function FavoritesList({ favorites, loading, compact = false, onRemoveFav
         <div key={tour.id} className="border rounded-lg overflow-hidden bg-white">
           <div className="h-32 bg-gray-200 relative">
             <img 
-              src={tour.image} 
+              src={tour.image.startsWith('http') ? tour.image : `${SITE_DOMAIN}${tour.image}`}
               alt={tour.title} 
               className="w-full h-full object-cover"
               onError={(e) => {
@@ -75,9 +76,17 @@ export function FavoritesList({ favorites, loading, compact = false, onRemoveFav
           </div>
           <div className="p-4">
             <h3 className="font-semibold line-clamp-1">{tour.title}</h3>
-            <div className="flex items-center text-sm text-gray-500 mt-1">
-              <Clock className="mr-1 h-4 w-4" />
-              <span>Duración: {tour.duration}</span>
+            <div className="flex flex-wrap gap-2 mt-1 text-sm text-gray-500">
+              <div className="flex items-center">
+                <Clock className="mr-1 h-4 w-4" />
+                <span>{tour.duration}</span>
+              </div>
+              {tour.location && (
+                <div className="flex items-center">
+                  <MapPin className="mr-1 h-4 w-4" />
+                  <span>{tour.location}</span>
+                </div>
+              )}
             </div>
             <div className="flex justify-between items-center mt-3">
               <span className="font-semibold">CHF {tour.price.toFixed(2)}</span>
@@ -94,3 +103,5 @@ export function FavoritesList({ favorites, loading, compact = false, onRemoveFav
     </div>
   );
 }
+
+export default FavoritesList;

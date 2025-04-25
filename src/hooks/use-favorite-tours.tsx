@@ -10,6 +10,7 @@ export interface FavoriteTour {
   duration: string;
   price: number;
   image: string;
+  location?: string;
 }
 
 export function useFavoriteTours() {
@@ -28,11 +29,11 @@ export function useFavoriteTours() {
       try {
         setLoading(true);
         
-        // En una implementación real, obtendríamos los favoritos del usuario
-        // Por ahora, utilizaremos una consulta a la tabla de tours para mostrar algunos ejemplos
+        // En una implementación real, buscaríamos en una tabla de favoritos del usuario
+        // Por ahora, obtenemos tours reales desde la base de datos
         const { data: tours, error } = await supabase
           .from("tours")
-          .select("id, title, duration, price, image_url")
+          .select("id, title, duration, price, image_url, location")
           .limit(4);
 
         if (error) throw error;
@@ -42,7 +43,8 @@ export function useFavoriteTours() {
           title: tour.title,
           duration: tour.duration || "1 día",
           price: tour.price,
-          image: tour.image_url || "/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png"
+          image: tour.image_url || "/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png",
+          location: tour.location
         }));
 
         setFavoriteTours(formattedTours);
