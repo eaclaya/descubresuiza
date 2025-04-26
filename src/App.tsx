@@ -267,9 +267,7 @@ const AppRoutes = () => {
         } />
         
         <Route path="*" element={
-          <MainLayout>
-            <NotFound />
-          </MainLayout>
+          <NotFound />
         } />
       </Routes>
       <CookieConsent />
