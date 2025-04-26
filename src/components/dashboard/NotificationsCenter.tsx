@@ -25,12 +25,15 @@ interface NotificationsCenterProps {
   onMarkAsRead?: (id: string) => void;
   onMarkAllAsRead?: () => void;
   onDeleteNotification?: (id: string) => void;
+  // Esta prop es opcional para mantener compatibilidad con ambos modos de uso
+  notifications?: Notification[];
 }
 
 const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
   onMarkAsRead: externalMarkAsRead,
   onMarkAllAsRead: externalMarkAllAsRead,
-  onDeleteNotification: externalDeleteNotification
+  onDeleteNotification: externalDeleteNotification,
+  notifications: externalNotifications
 }) => {
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [smsNotifications, setSmsNotifications] = useState(false);
@@ -41,6 +44,14 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
   const { toast } = useToast();
   
   useEffect(() => {
+    // Si se proporcionan notificaciones externas, úsalas
+    if (externalNotifications) {
+      setNotifications(externalNotifications);
+      setLoading(false);
+      return;
+    }
+    
+    // De lo contrario, carga notificaciones de Supabase
     const fetchNotifications = async () => {
       if (!user) return;
       
@@ -74,28 +85,30 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
     
     fetchNotifications();
     
-    // Configurar suscripción a cambios en tiempo real
-    const channel = supabase
-      .channel('notifications-changes')
-      .on('postgres_changes', { 
-        event: 'INSERT',
-        schema: 'public',
-        table: 'notifications',
-        filter: `user_id=eq.${user?.id}`
-      }, (payload) => {
-        setNotifications(prev => [payload.new as Notification, ...prev]);
+    // Configurar suscripción a cambios en tiempo real solo si no hay notificaciones externas
+    if (!externalNotifications && user) {
+      const channel = supabase
+        .channel('notifications-changes')
+        .on('postgres_changes', { 
+          event: 'INSERT',
+          schema: 'public',
+          table: 'notifications',
+          filter: `user_id=eq.${user?.id}`
+        }, (payload) => {
+          setNotifications(prev => [payload.new as Notification, ...prev]);
+          
+          toast({
+            title: "Nueva notificación",
+            description: (payload.new as Notification).title,
+          });
+        })
+        .subscribe();
         
-        toast({
-          title: "Nueva notificación",
-          description: (payload.new as Notification).title,
-        });
-      })
-      .subscribe();
-      
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [user, toast]);
+      return () => {
+        supabase.removeChannel(channel);
+      };
+    }
+  }, [user, toast, externalNotifications]);
   
   const unreadCount = notifications.filter(n => !n.read).length;
   
