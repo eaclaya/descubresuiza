@@ -1,16 +1,14 @@
+
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Mail, Phone, MapPin, Clock, Send, User, Calendar } from "lucide-react";
-import SwissProgressBar from "@/components/SwissProgressBar";
 import { useToast } from "@/components/ui/use-toast";
+
 const Contacto = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const {
-    toast
-  } = useToast();
+  const { toast } = useToast();
+  
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // In a real app, you would send the form data to a server
@@ -27,18 +25,13 @@ const Contacto = () => {
       (e.target as HTMLFormElement).reset();
     }, 3000);
   };
-  return <div className="min-h-screen flex flex-col">
+  
+  return (
+    <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Contacto | Descubre Suiza</title>
         <meta name="description" content="Contáctanos para planificar tu viaje a Suiza o resolver cualquier duda sobre nuestros tours y servicios. Estamos aquí para ayudarte." />
       </Helmet>
-      
-      <Header />
-      
-      {/* Swiss Progress Bar below header */}
-      <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
-        <SwissProgressBar />
-      </div>
       
       <main className="flex-grow">
         <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white py-[80px]">
@@ -198,8 +191,8 @@ const Contacto = () => {
           </div>
         </section>
       </main>
-      
-      <Footer />
-    </div>;
+    </div>
+  );
 };
+
 export default Contacto;

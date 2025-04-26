@@ -4,8 +4,6 @@ import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import ProfileEditor from "@/components/dashboard/ProfileEditor";
 
 const ProfileEditPage = () => {
@@ -22,8 +20,6 @@ const ProfileEditPage = () => {
         <link rel="canonical" href="https://descubresuiza.com/profile/edit" />
       </Helmet>
       
-      <Header />
-      
       <main className="flex-grow pt-24 pb-16 bg-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <Button 
@@ -39,8 +35,6 @@ const ProfileEditPage = () => {
           <ProfileEditor />
         </div>
       </main>
-      
-      <Footer />
     </div>
   );
 };
