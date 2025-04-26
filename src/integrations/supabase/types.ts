@@ -56,6 +56,59 @@ export type Database = {
           },
         ]
       }
+      orders: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string | null
+          id: string
+          people: number
+          status: string | null
+          stripe_session_id: string | null
+          tour_date: string | null
+          tour_id: string | null
+          tour_name: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string | null
+          id?: string
+          people?: number
+          status?: string | null
+          stripe_session_id?: string | null
+          tour_date?: string | null
+          tour_id?: string | null
+          tour_name: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string | null
+          id?: string
+          people?: number
+          status?: string | null
+          stripe_session_id?: string | null
+          tour_date?: string | null
+          tour_id?: string | null
+          tour_name?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_tour_id_fkey"
+            columns: ["tour_id"]
+            isOneToOne: false
+            referencedRelation: "tours"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null

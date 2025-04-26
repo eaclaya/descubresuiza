@@ -8,8 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
-// Definición del tipo CartItem para representar los elementos del carrito
 interface CartItem {
   id: string;
   tourId: string;
@@ -23,6 +23,7 @@ interface CartItem {
   date?: string;
   people?: number;
 }
+
 export default function Carrito() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [couponCode, setCouponCode] = useState("");
@@ -33,7 +34,6 @@ export default function Carrito() {
     toast
   } = useToast();
 
-  // Cargar items del carrito desde localStorage al montar el componente
   useEffect(() => {
     const loadCartItems = () => {
       try {
@@ -53,22 +53,19 @@ export default function Carrito() {
     };
     loadCartItems();
 
-    // Escuchar cambios en el carrito (si se actualiza en otra pestaña)
     window.addEventListener('storage', loadCartItems);
     return () => {
       window.removeEventListener('storage', loadCartItems);
     };
   }, [toast]);
 
-  // Calcular subtotal
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-  // Impuestos (8% IVA en Suiza)
   const taxRate = 0.08;
   const taxAmount = subtotal * taxRate;
 
-  // Total con descuento si aplica
   const total = subtotal + taxAmount - discountAmount;
+
   const updateQuantity = (id: string, newQuantity: number) => {
     if (newQuantity < 1) return;
     try {
@@ -87,6 +84,7 @@ export default function Carrito() {
       });
     }
   };
+
   const removeItem = (id: string) => {
     try {
       const updatedItems = cartItems.filter(item => item.id !== id);
@@ -106,10 +104,10 @@ export default function Carrito() {
       });
     }
   };
+
   const applyCoupon = () => {
-    // En una aplicación real, verificaríamos el código con una API
     if (couponCode.toLowerCase() === "swiss10") {
-      const discount = subtotal * 0.1; // 10% de descuento
+      const discount = subtotal * 0.1;
       setDiscountAmount(discount);
       setCouponApplied(true);
       toast({
@@ -127,17 +125,40 @@ export default function Carrito() {
       });
     }
   };
-  const handleCheckout = () => {
-    // En una aplicación real, aquí redireccionaríamos al proceso de pago
-    toast({
-      title: "Procesando pago",
-      description: "Redirigiendo al procesador de pago...",
-      duration: 3000
-    });
-    // navigate("/checkout");
+
+  const handleCheckout = async () => {
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      const email = user?.email || '';
+
+      const cartData = cartItems.map(item => ({
+        ...item,
+        price: item.price
+      }));
+
+      const { data, error } = await supabase.functions.invoke('create-payment', {
+        body: {
+          cart: cartData,
+          email,
+          returnUrl: window.location.origin
+        }
+      });
+
+      if (error) throw error;
+
+      if (data?.url) {
+        window.location.href = data.url;
+      }
+    } catch (error) {
+      console.error('Error al procesar el pago:', error);
+      toast({
+        title: "Error",
+        description: "No se pudo procesar el pago. Por favor, inténtalo de nuevo.",
+        variant: "destructive"
+      });
+    }
   };
 
-  // Formatear fecha si existe
   const formatDate = (dateString?: string) => {
     if (!dateString) return "";
     try {
@@ -151,6 +172,7 @@ export default function Carrito() {
       return "";
     }
   };
+
   return <div className="container mx-auto px-4 py-8 mt-8">
       <motion.div initial={{
       opacity: 0,
@@ -284,7 +306,11 @@ export default function Carrito() {
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button className="w-full bg-red-600 hover:bg-red-700 text-white" onClick={handleCheckout} disabled={cartItems.length === 0}>
+                  <Button 
+                    className="w-full bg-red-600 hover:bg-red-700 text-white" 
+                    onClick={handleCheckout} 
+                    disabled={cartItems.length === 0}
+                  >
                     Completar Compra
                   </Button>
                 </CardFooter>
