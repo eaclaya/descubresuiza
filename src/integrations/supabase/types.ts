@@ -9,6 +9,42 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      additional_products: {
+        Row: {
+          active: boolean | null
+          category: string | null
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          name: string
+          price: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          name: string
+          price: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          name?: string
+          price?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       bookings: {
         Row: {
           booking_date: string
@@ -56,13 +92,58 @@ export type Database = {
           },
         ]
       }
+      order_additional_products: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string | null
+          product_id: string | null
+          quantity: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          product_id?: string | null
+          quantity?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          product_id?: string | null
+          quantity?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_additional_products_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_additional_products_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "additional_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
           amount: number
+          confirmation_email_sent: boolean | null
           created_at: string
           currency: string | null
+          customer_name: string | null
+          feedback_email_sent: boolean | null
           id: string
+          meeting_point: string | null
           people: number
+          preparation_email_sent: boolean | null
+          reminder_email_sent: boolean | null
           status: string | null
           stripe_session_id: string | null
           tour_date: string | null
@@ -73,10 +154,16 @@ export type Database = {
         }
         Insert: {
           amount: number
+          confirmation_email_sent?: boolean | null
           created_at?: string
           currency?: string | null
+          customer_name?: string | null
+          feedback_email_sent?: boolean | null
           id?: string
+          meeting_point?: string | null
           people?: number
+          preparation_email_sent?: boolean | null
+          reminder_email_sent?: boolean | null
           status?: string | null
           stripe_session_id?: string | null
           tour_date?: string | null
@@ -87,10 +174,16 @@ export type Database = {
         }
         Update: {
           amount?: number
+          confirmation_email_sent?: boolean | null
           created_at?: string
           currency?: string | null
+          customer_name?: string | null
+          feedback_email_sent?: boolean | null
           id?: string
+          meeting_point?: string | null
           people?: number
+          preparation_email_sent?: boolean | null
+          reminder_email_sent?: boolean | null
           status?: string | null
           stripe_session_id?: string | null
           tour_date?: string | null
