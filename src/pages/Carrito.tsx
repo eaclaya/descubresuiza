@@ -61,10 +61,7 @@ export default function Carrito() {
 
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-  const taxRate = 0.08;
-  const taxAmount = subtotal * taxRate;
-
-  const total = subtotal + taxAmount - discountAmount;
+  const total = subtotal - discountAmount;
 
   const updateQuantity = (id: string, newQuantity: number) => {
     if (newQuantity < 1) return;
@@ -273,11 +270,6 @@ export default function Carrito() {
                     <div className="flex justify-between">
                       <span className="text-gray-600">Subtotal</span>
                       <span>CHF {subtotal.toFixed(2)}</span>
-                    </div>
-                    
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Impuestos (8%)</span>
-                      <span>CHF {taxAmount.toFixed(2)}</span>
                     </div>
                     
                     {discountAmount > 0 && <div className="flex justify-between text-green-600">
