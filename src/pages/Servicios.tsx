@@ -1,5 +1,7 @@
 
 import { Helmet } from "react-helmet-async";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import ServicesHeader from "@/components/servicios/ServicesHeader";
 import ServicesCardGrid from "@/components/servicios/ServicesCardGrid";
 import ServicesFeatures from "@/components/servicios/ServicesFeatures";
@@ -59,6 +61,8 @@ const Servicios = () => {
           </div>
         </section>
       </main>
+      
+      <Footer />
     </div>
   );
 };

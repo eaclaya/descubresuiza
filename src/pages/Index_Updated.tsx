@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import HeroSection from "@/components/HeroSection";
@@ -6,6 +5,7 @@ import FeaturesSection from "@/components/FeaturesSection";
 import SpecsSection from "@/components/SpecsSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import CTASection from "@/components/CTASection";
+import Footer from "@/components/Footer";
 import FleetSection from "@/components/FleetSection";
 import DestinationsSection from "@/components/DestinationsSection";
 import { organizationSchema, tourSchema } from "@/utils/schemaData";
@@ -53,6 +53,7 @@ const Index_Updated = () => {
           <SpecsSection />
           <ReviewsSection />
         </main>
+        <Footer />
       </div>
     </>
   );

@@ -1,3 +1,4 @@
+
 // Schema.org data for SEO structured data
 
 export const organizationSchema = {
@@ -258,31 +259,4 @@ export const packTourSchema = {
     "name": "Descubre Suiza",
     "url": "https://descubresuiza.com"
   }
-};
-
-// Breadcrumb schema for tour pages
-export const breadcrumbTourSchema = (tourName: string) => {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Inicio",
-        "item": "https://descubresuiza.com"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Tours",
-        "item": "https://descubresuiza.com/tours"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": tourName
-      }
-    ]
-  };
 };

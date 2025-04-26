@@ -1,8 +1,8 @@
-
 import React from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
-
 const FAQ = () => {
   const faqs = [{
     question: "¿Cuál es la política de cancelación?",
@@ -35,13 +35,13 @@ const FAQ = () => {
     question: "¿Cómo puedo contactarlos si tengo alguna pregunta?",
     answer: "Puedes contactarnos a través de nuestro formulario de contacto en el sitio web, por correo electrónico a info@descubresuiza.com, o por teléfono al +41 123 456 789. ¡Estamos aquí para ayudarte!"
   }];
-  
-  return (
-    <div className="min-h-screen flex flex-col">
+  return <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Preguntas Frecuentes | Descubre Suiza</title>
         <meta name="description" content="Encuentra respuestas a las preguntas más frecuentes sobre nuestros tours y servicios en Suiza. Información sobre reservas, cancelaciones, idiomas y más." />
       </Helmet>
+      
+      <Header />
       
       <main className="flex-grow bg-white py-16">
         <div className="container mx-auto px-4 py-[20px]">
@@ -51,22 +51,20 @@ const FAQ = () => {
             </h1>
             
             <Accordion type="single" collapsible className="w-full">
-              {faqs.map((faq, index) => (
-                <AccordionItem key={index} value={`item-${index}`}>
+              {faqs.map((faq, index) => <AccordionItem key={index} value={`item-${index}`}>
                   <AccordionTrigger className="text-left">
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-600 whitespace-pre-wrap">
                     {faq.answer}
                   </AccordionContent>
-                </AccordionItem>
-              ))}
+                </AccordionItem>)}
             </Accordion>
           </div>
         </div>
       </main>
-    </div>
-  );
+      
+      <Footer />
+    </div>;
 };
-
 export default FAQ;

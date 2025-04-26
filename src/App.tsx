@@ -42,7 +42,8 @@ import Flota from "./pages/flota";
 import TransladosPage from "./pages/traslados/TransladosPage";
 import FotografiasPage from "./pages/servicios/fotografias/FotografiasPage";
 import GuiasPage from "./pages/servicios/guias/GuiasPage";
-import MainLayout from "./components/MainLayout";
+import Header from "./components/Header";
+import SwissProgressBar from "./components/SwissProgressBar";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -74,189 +75,94 @@ const queryClient = new QueryClient({
 const AppRoutes = () => {
   return (
     <>
-      <ScrollToTop />
+      <SwissProgressBar />
+      <Header />
       <Routes>
-        <Route path="/" element={
-          <MainLayout>
-            <Index_Updated />
-          </MainLayout>
-        } />
-        <Route path="/tours" element={
-          <MainLayout>
-            <Tours />
-          </MainLayout>
-        } />
-        <Route path="/tour/:tourId" element={
-          <MainLayout>
-            <TourDetail />
-          </MainLayout>
-        } />
-        <Route path="/experiencias" element={
-          <MainLayout>
-            <ExperienciasEnSuiza />
-          </MainLayout>
-        } />
-        <Route path="/testimonios" element={
-          <MainLayout>
-            <Testimonios />
-          </MainLayout>
-        } />
-        <Route path="/servicios" element={
-          <MainLayout>
-            <Servicios />
-          </MainLayout>
-        } />
-        <Route path="/sobre-nosotros" element={
-          <MainLayout>
-            <SobreNosotros />
-          </MainLayout>
-        } />
-        <Route path="/nuestro-equipo" element={
-          <MainLayout>
-            <NuestroEquipo />
-          </MainLayout>
-        } />
-        <Route path="/contacto" element={
-          <MainLayout>
-            <Contacto />
-          </MainLayout>
-        } />
-        <Route path="/login" element={
-          <MainLayout>
-            <Login />
-          </MainLayout>
-        } />
-        <Route path="/carrito" element={
-          <MainLayout>
-            <Carrito />
-          </MainLayout>
-        } />
-        <Route path="/flota" element={
-          <MainLayout>
-            <Flota />
-          </MainLayout>
-        } />
-        <Route path="/faq" element={
-          <MainLayout>
-            <FAQ />
-          </MainLayout>
-        } />
+        <Route path="/" element={<Index_Updated />} />
+        <Route path="/tours" element={<Tours />} />
+        <Route path="/tour/:tourId" element={<TourDetail />} />
         
-        <Route path="/tours/zurich" element={
-          <MainLayout>
-            <TourZurichDetail />
-          </MainLayout>
-        } />
-        <Route path="/tours/alpes" element={
-          <MainLayout>
-            <TourAlpesDetail />
-          </MainLayout>
-        } />
-        <Route path="/tours/appenzell" element={
-          <MainLayout>
-            <TourAppenzellDetail />
-          </MainLayout>
-        } />
-        <Route path="/tours/pack" element={
-          <MainLayout>
-            <TourPackDetail />
-          </MainLayout>
-        } />
-        <Route path="/tours/personalizado" element={
-          <MainLayout>
-            <PersonalizadoPage />
-          </MainLayout>
-        } />
+        {/* Nueva sección Experiencias en Suiza en lugar de Blog */}
+        <Route path="/experiencias" element={<ExperienciasEnSuiza />} />
+        <Route path="/testimonios" element={<Testimonios />} />
         
+        <Route path="/servicios" element={<Servicios />} />
+        <Route path="/sobre-nosotros" element={<SobreNosotros />} />
+        <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
+        <Route path="/contacto" element={<Contacto />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/carrito" element={<Carrito />} />
+        <Route path="/flota" element={<Flota />} />
+        
+        {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/testimonios" element={<Testimonios />} />
+        
+        {/* Rutas específicas de tours */}
+        <Route path="/tours/zurich" element={<TourZurichDetail />} /> 
+        <Route path="/tours/alpes" element={<TourAlpesDetail />} />
+        <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
+        <Route path="/tours/pack" element={<TourPackDetail />} />
+        <Route path="/tours/personalizado" element={<PersonalizadoPage />} />
+        
+        {/* Redireccionamiento de la ruta antigua a la nueva */}
         <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
         <Route path="/tour/zurich" element={<Navigate to="/tours/zurich" replace />} />
         <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
         <Route path="/tour/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
         <Route path="/tour/pack" element={<Navigate to="/tours/pack" replace />} />
         <Route path="/tour/personalizado" element={<Navigate to="/tours/personalizado" replace />} />
+        
+        {/* Redireccionamiento de la ruta de blog a experiencias */}
         <Route path="/blog" element={<Navigate to="/experiencias" replace />} />
         <Route path="/blog/*" element={<Navigate to="/experiencias" replace />} />
         
+        {/* Rutas de perfil y dashboard */}
         <Route path="/dashboard" element={
           <ProtectedRoute>
-            <MainLayout>
-              <Dashboard />
-            </MainLayout>
+            <Dashboard />
           </ProtectedRoute>
         } />
         <Route path="/profile/edit" element={
           <ProtectedRoute>
-            <MainLayout>
-              <ProfileEditPage />
-            </MainLayout>
+            <ProfileEditPage />
           </ProtectedRoute>
         } />
         <Route path="/mis-reservas" element={
           <ProtectedRoute>
-            <MainLayout>
-              <MisReservas />
-            </MainLayout>
+            <MisReservas />
           </ProtectedRoute>
         } />
         <Route path="/admin/blog" element={
           <ProtectedRoute>
-            <MainLayout>
-              <AdminBlog />
-            </MainLayout>
+            <AdminBlog />
           </ProtectedRoute>
         } />
         <Route path="/admin/galeria" element={
           <ProtectedRoute>
-            <MainLayout>
-              <AdminGaleria />
-            </MainLayout>
+            <AdminGaleria />
           </ProtectedRoute>
         } />
         <Route path="/admin/configuracion" element={
           <ProtectedRoute>
-            <MainLayout>
-              <AdminConfiguracion />
-            </MainLayout>
+            <AdminConfiguracion />
           </ProtectedRoute>
         } />
         
-        <Route path="/politica-privacidad" element={
-          <MainLayout>
-            <PoliticaPrivacidad />
-          </MainLayout>
-        } />
-        <Route path="/terminos-condiciones" element={
-          <MainLayout>
-            <TerminosCondiciones />
-          </MainLayout>
-        } />
-        <Route path="/politica-cookies" element={
-          <MainLayout>
-            <PoliticaCookies />
-          </MainLayout>
-        } />
+        {/* Páginas de políticas y legales */}
+        <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
+        <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
+        <Route path="/politica-cookies" element={<PoliticaCookies />} />
+        <Route path="/faq" element={<FAQ />} />
+
+        {/* Rutas de submenu para servicios con páginas específicas */}
+        <Route path="/servicios/traslados" element={<TransladosPage />} />
+        <Route path="/servicios/fotografias" element={<FotografiasPage />} />
+        <Route path="/servicios/guias" element={<GuiasPage />} />
         
-        <Route path="/servicios/traslados" element={
-          <MainLayout>
-            <TransladosPage />
-          </MainLayout>
-        } />
-        <Route path="/servicios/fotografias" element={
-          <MainLayout>
-            <FotografiasPage />
-          </MainLayout>
-        } />
-        <Route path="/servicios/guias" element={
-          <MainLayout>
-            <GuiasPage />
-          </MainLayout>
-        } />
-        
-        <Route path="*" element={
-          <NotFound />
-        } />
+        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
-      <CookieConsent />
     </>
   );
 };
@@ -267,9 +173,11 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <TooltipProvider>
+            <ScrollToTop />
             <Toaster />
             <Sonner />
             <AppRoutes />
+            <CookieConsent />
           </TooltipProvider>
         </AuthProvider>
       </BrowserRouter>
