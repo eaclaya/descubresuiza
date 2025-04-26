@@ -27,12 +27,24 @@ serve(async (req) => {
     // Get order details
     const { data: order } = await supabaseAdmin
       .from('orders')
-      .select('*, tours(*)')
+      .select('*, tours(*), user_id')
       .eq('id', orderId)
       .single();
 
     if (!order) {
       throw new Error('Order not found');
+    }
+
+    // Get user details if available
+    let userDetails = null;
+    if (order.user_id) {
+      const { data: user } = await supabaseAdmin
+        .from('profiles')
+        .select('first_name, last_name, email')
+        .eq('id', order.user_id)
+        .single();
+      
+      userDetails = user;
     }
 
     // Format date
@@ -45,34 +57,82 @@ serve(async (req) => {
       minute: '2-digit'
     });
 
+    // Format name for greeting
+    const userName = userDetails?.first_name || order.customer_name.split('@')[0] || 'cliente';
+
+    // Create Google Calendar link
+    const googleCalendarUrl = createGoogleCalendarUrl(
+      order.tour_name,
+      new Date(order.tour_date),
+      order.meeting_point,
+      `Tour con Descubre Suiza: ${order.tour_name}`
+    );
+
     // Send confirmation email
     const { data, error } = await resend.emails.send({
       from: 'Descubre Suiza <onboarding@resend.dev>',
       to: [order.customer_name],
       subject: `✅ Tu reserva para ${order.tour_name} está confirmada`,
       html: `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-          <h1>¡Gracias por tu reserva!</h1>
+        <div style="font-family: 'Helvetica', sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
+          <header style="background-color: #dc2626; padding: 20px; text-align: center;">
+            <img src="https://descubresuiza.com/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" alt="Descubre Suiza Logo" style="width: 180px;">
+          </header>
           
-          <div style="background: #f8f8f8; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <h2>Detalles de tu reserva:</h2>
-            <p><strong>Tour:</strong> ${order.tour_name}</p>
-            <p><strong>Fecha:</strong> ${tourDate}</p>
-            <p><strong>Personas:</strong> ${order.people}</p>
-            <p><strong>Punto de encuentro:</strong> ${order.meeting_point}</p>
-            <p><strong>Total pagado:</strong> CHF ${(order.amount / 100).toFixed(2)}</p>
-          </div>
+          <div style="padding: 30px; background-color: #ffffff;">
+            <h1 style="color: #333; margin-bottom: 30px;">¡Gracias por tu reserva, ${userName}!</h1>
+            
+            <div style="background: #f8f8f8; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #dc2626;">
+              <h2 style="color: #dc2626; margin-top: 0;">Detalles de tu reserva:</h2>
+              <p><strong>Tour:</strong> ${order.tour_name}</p>
+              <p><strong>Fecha:</strong> ${tourDate}</p>
+              <p><strong>Personas:</strong> ${order.people}</p>
+              <p><strong>Punto de encuentro:</strong> ${order.meeting_point}</p>
+              <p><strong>Total pagado:</strong> CHF ${(order.amount / 100).toFixed(2)}</p>
+            </div>
 
-          <div style="margin: 30px 0;">
-            <a href="${req.headers.get('origin')}/dashboard" 
-               style="background: #dc2626; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
-              Ver mi reserva
-            </a>
-          </div>
+            <div style="margin: 30px 0; text-align: center;">
+              <a href="${req.headers.get('origin')}/dashboard" 
+                 style="background: #dc2626; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: bold;">
+                Ver mi reserva
+              </a>
+              
+              <a href="${googleCalendarUrl}" 
+                 style="background: #4285F4; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block; margin-left: 10px; font-weight: bold;">
+                Añadir al calendario
+              </a>
+            </div>
 
-          <p style="color: #666; font-size: 14px;">
-            Si tienes alguna pregunta, no dudes en contactarnos.
-          </p>
+            <div style="background: #f0f9ff; border-radius: 8px; padding: 15px; margin-top: 20px; border-left: 4px solid #0369a1;">
+              <h3 style="color: #0369a1; margin-top: 0;">Información importante:</h3>
+              <ul style="padding-left: 20px; line-height: 1.5;">
+                <li>Presentarse en el punto de encuentro 10 minutos antes de la hora programada.</li>
+                <li>Llevar ropa y calzado cómodo adecuado para las condiciones meteorológicas.</li>
+                <li>No olvides tu cámara para capturar los momentos especiales.</li>
+                <li>Tu guía te estará esperando con un cartel de "Descubre Suiza".</li>
+              </ul>
+            </div>
+            
+            <p style="color: #666; margin-top: 30px;">
+              Si tienes alguna pregunta sobre tu reserva, no dudes en contactarnos:
+            </p>
+            <p style="color: #666;">
+              📱 WhatsApp: +41 XX XXX XX XX<br>
+              ✉️ Email: info@descubresuiza.com
+            </p>
+          </div>
+          
+          <footer style="background-color: #f3f4f6; padding: 20px; text-align: center; color: #6b7280; font-size: 14px;">
+            <p>© ${new Date().getFullYear()} Descubre Suiza. Todos los derechos reservados.</p>
+            <div style="margin: 10px 0;">
+              <a href="${req.headers.get('origin')}/politica-privacidad" style="color: #6b7280; margin: 0 10px;">Política de Privacidad</a>
+              <a href="${req.headers.get('origin')}/terminos-condiciones" style="color: #6b7280; margin: 0 10px;">Términos y Condiciones</a>
+            </div>
+            <div style="margin-top: 10px;">
+              <a href="https://facebook.com/descubresuiza" style="color: #6b7280; margin: 0 10px;">Facebook</a>
+              <a href="https://instagram.com/descubresuiza" style="color: #6b7280; margin: 0 10px;">Instagram</a>
+            </div>
+          </footer>
         </div>
       `
     });
@@ -86,6 +146,19 @@ serve(async (req) => {
       .from('orders')
       .update({ confirmation_email_sent: true })
       .eq('id', orderId);
+      
+    // Create notification for the user if logged in
+    if (order.user_id) {
+      await supabaseAdmin
+        .from('notifications')
+        .insert({
+          user_id: order.user_id,
+          title: 'Reserva confirmada',
+          message: `Tu reserva para ${order.tour_name} ha sido confirmada`,
+          type: 'success',
+          link: '/dashboard',
+        });
+    }
 
     return new Response(JSON.stringify({ success: true }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -98,3 +171,21 @@ serve(async (req) => {
     });
   }
 });
+
+// Función auxiliar para crear un enlace para Google Calendar
+function createGoogleCalendarUrl(
+  title: string,
+  startTime: Date,
+  location: string,
+  description: string
+): string {
+  // Añadir 4 horas por defecto para la duración del tour
+  const endTime = new Date(startTime.getTime() + 4 * 60 * 60 * 1000);
+  
+  // Formatear fechas para Google Calendar (formato YYYYMMDDTHHMMSSZ)
+  const formatDate = (date: Date): string => {
+    return date.toISOString().replace(/-|:|\.\d+/g, '');
+  };
+  
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${formatDate(startTime)}/${formatDate(endTime)}&details=${encodeURIComponent(description)}&location=${encodeURIComponent(location)}&sf=true&output=xml`;
+}

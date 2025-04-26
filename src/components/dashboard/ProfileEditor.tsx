@@ -10,7 +10,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { Camera, Loader2 } from "lucide-react";
+import { Camera, Loader2, MapPin, Globe, Phone } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const ProfileEditor = () => {
   const { user, refreshUser } = useAuth();
@@ -22,16 +23,60 @@ const ProfileEditor = () => {
   const [phone, setPhone] = useState("");
   const [bio, setBio] = useState("");
   const [avatarUrl, setAvatarUrl] = useState<string>("");
+  const [address, setAddress] = useState("");
+  const [city, setCity] = useState("");
+  const [country, setCountry] = useState("Suiza");
+  const [preferredLanguage, setPreferredLanguage] = useState("es");
+
+  const countries = ["Suiza", "España", "Argentina", "México", "Colombia", "Chile", "Perú", "Otros"];
+  const languages = [
+    { code: "es", name: "Español" },
+    { code: "en", name: "Inglés" },
+    { code: "de", name: "Alemán" },
+    { code: "fr", name: "Francés" },
+    { code: "it", name: "Italiano" }
+  ];
 
   useEffect(() => {
-    if (user) {
+    const loadUserProfile = async () => {
+      if (!user) return;
+
+      // Obtener metadatos del usuario desde auth
       const metadata = user.user_metadata || {};
       setFirstName(metadata.first_name || "");
       setLastName(metadata.last_name || "");
       setPhone(metadata.phone || "");
       setBio(metadata.bio || "");
       setAvatarUrl(metadata.avatar_url || "");
-    }
+      
+      try {
+        // Obtener datos adicionales del perfil desde profiles
+        const { data: profileData, error } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', user.id)
+          .single();
+          
+        if (error) {
+          console.error("Error al cargar perfil:", error);
+          return;
+        }
+        
+        if (profileData) {
+          // Si hay datos en el perfil, usarlos para llenar el formulario
+          setFirstName(profileData.first_name || metadata.first_name || "");
+          setLastName(profileData.last_name || metadata.last_name || "");
+          setAddress(profileData.address || "");
+          setCity(profileData.city || "");
+          setCountry(profileData.country || "Suiza");
+          setPreferredLanguage(profileData.preferred_language || "es");
+        }
+      } catch (error) {
+        console.error("Error al cargar datos del perfil:", error);
+      }
+    };
+
+    loadUserProfile();
   }, [user]);
 
   const handleUpdateProfile = async (e: React.FormEvent) => {
@@ -41,6 +86,7 @@ const ProfileEditor = () => {
     try {
       setLoading(true);
       
+      // Actualizar metadatos del usuario en auth
       const { data, error } = await supabase.auth.updateUser({
         data: {
           first_name: firstName,
@@ -52,6 +98,21 @@ const ProfileEditor = () => {
       });
 
       if (error) throw error;
+      
+      // Actualizar datos adicionales en la tabla profiles
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .update({
+          first_name: firstName,
+          last_name: lastName,
+          address: address,
+          city: city,
+          country: country,
+          preferred_language: preferredLanguage
+        })
+        .eq('id', user.id);
+        
+      if (profileError) throw profileError;
 
       await refreshUser();
       
@@ -212,13 +273,68 @@ const ProfileEditor = () => {
             </div>
             <div className="space-y-2">
               <Label htmlFor="phone">Teléfono</Label>
+              <div className="relative">
+                <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                <Input
+                  id="phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+41 76 123 4567"
+                  className="pl-10"
+                />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="preferred-language">Idioma preferido</Label>
+              <Select value={preferredLanguage} onValueChange={setPreferredLanguage}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Selecciona un idioma" />
+                </SelectTrigger>
+                <SelectContent>
+                  {languages.map((lang) => (
+                    <SelectItem key={lang.code} value={lang.code}>{lang.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="address">Dirección</Label>
+              <div className="relative">
+                <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                <Input
+                  id="address"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="Calle, número, etc."
+                  className="pl-10"
+                />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="city">Ciudad</Label>
               <Input
-                id="phone"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+41 76 123 4567"
+                id="city"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                placeholder="Tu ciudad"
               />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="country">País</Label>
+              <div className="relative">
+                <Globe className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                <Select value={country} onValueChange={setCountry}>
+                  <SelectTrigger className="pl-10">
+                    <SelectValue placeholder="Selecciona un país" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {countries.map((c) => (
+                      <SelectItem key={c} value={c}>{c}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="bio">Sobre ti</Label>

@@ -1,68 +1,243 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Bell, CheckCircle, Clock, X } from "lucide-react";
+import { Bell, X, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
+import { useToast } from "@/components/ui/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/components/AuthContext";
+import { NotificationCard } from "./NotificationCard";
 
 interface Notification {
   id: string;
   title: string;
   message: string;
-  type: 'info' | 'warning' | 'success' | 'upcoming';
-  date: string;
+  type: string;
   read: boolean;
+  created_at: string;
+  link?: string;
 }
 
 interface NotificationsCenterProps {
-  notifications: Notification[];
-  onMarkAsRead: (id: string) => void;
-  onMarkAllAsRead: () => void;
-  onDeleteNotification: (id: string) => void;
+  onMarkAsRead?: (id: string) => void;
+  onMarkAllAsRead?: () => void;
+  onDeleteNotification?: (id: string) => void;
 }
 
 const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
-  notifications,
-  onMarkAsRead,
-  onMarkAllAsRead,
-  onDeleteNotification
+  onMarkAsRead: externalMarkAsRead,
+  onMarkAllAsRead: externalMarkAllAsRead,
+  onDeleteNotification: externalDeleteNotification
 }) => {
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [smsNotifications, setSmsNotifications] = useState(false);
   const [browserNotifications, setBrowserNotifications] = useState(true);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [loading, setLoading] = useState(true);
+  const { user } = useAuth();
+  const { toast } = useToast();
+  
+  useEffect(() => {
+    const fetchNotifications = async () => {
+      if (!user) return;
+      
+      setLoading(true);
+      try {
+        const { data, error } = await supabase
+          .from('notifications')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(100);
+          
+        if (error) {
+          throw error;
+        }
+        
+        if (data) {
+          setNotifications(data as Notification[]);
+        }
+      } catch (error) {
+        console.error('Error al cargar notificaciones:', error);
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: "No se pudieron cargar las notificaciones.",
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchNotifications();
+    
+    // Configurar suscripción a cambios en tiempo real
+    const channel = supabase
+      .channel('notifications-changes')
+      .on('postgres_changes', { 
+        event: 'INSERT',
+        schema: 'public',
+        table: 'notifications',
+        filter: `user_id=eq.${user?.id}`
+      }, (payload) => {
+        setNotifications(prev => [payload.new as Notification, ...prev]);
+        
+        toast({
+          title: "Nueva notificación",
+          description: (payload.new as Notification).title,
+        });
+      })
+      .subscribe();
+      
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user, toast]);
   
   const unreadCount = notifications.filter(n => !n.read).length;
   
-  const getNotificationIcon = (type: string) => {
-    switch (type) {
-      case 'info':
-        return <Bell className="h-5 w-5 text-blue-500" />;
-      case 'warning':
-        return <Bell className="h-5 w-5 text-amber-500" />;
-      case 'success':
-        return <CheckCircle className="h-5 w-5 text-green-500" />;
-      case 'upcoming':
-        return <Clock className="h-5 w-5 text-red-500" />;
-      default:
-        return <Bell className="h-5 w-5" />;
+  const handleMarkAsRead = async (id: string) => {
+    if (externalMarkAsRead) {
+      externalMarkAsRead(id);
+      return;
+    }
+    
+    try {
+      // Optimistic UI update
+      setNotifications(notifications.map(notification => 
+        notification.id === id ? { ...notification, read: true } : notification
+      ));
+      
+      // Update in database
+      const { error } = await supabase
+        .from('notifications')
+        .update({ read: true })
+        .eq('id', id);
+        
+      if (error) throw error;
+      
+      toast({
+        title: "Notificación marcada como leída",
+        duration: 2000
+      });
+    } catch (error) {
+      console.error('Error al marcar notificación como leída:', error);
+      
+      // Revert optimistic update on error
+      setNotifications(prev => [...prev]);
+      
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "No se pudo actualizar la notificación.",
+      });
     }
   };
   
-  const getNotificationClasses = (type: string) => {
-    switch (type) {
-      case 'info':
-        return "border-l-blue-500";
-      case 'warning':
-        return "border-l-amber-500";
-      case 'success':
-        return "border-l-green-500";
-      case 'upcoming':
-        return "border-l-red-500";
-      default:
-        return "border-l-gray-300";
+  const handleMarkAllAsRead = async () => {
+    if (externalMarkAllAsRead) {
+      externalMarkAllAsRead();
+      return;
+    }
+    
+    try {
+      // Optimistic UI update
+      setNotifications(notifications.map(notification => ({
+        ...notification,
+        read: true
+      })));
+      
+      // Update in database
+      const unreadIds = notifications.filter(n => !n.read).map(n => n.id);
+      if (unreadIds.length === 0) return;
+      
+      const { error } = await supabase
+        .from('notifications')
+        .update({ read: true })
+        .in('id', unreadIds);
+        
+      if (error) throw error;
+      
+      toast({
+        title: "Todas las notificaciones marcadas como leídas",
+        duration: 2000
+      });
+    } catch (error) {
+      console.error('Error al marcar todas las notificaciones como leídas:', error);
+      
+      // Revert optimistic update on error
+      setNotifications(prev => [...prev]);
+      
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "No se pudieron actualizar las notificaciones.",
+      });
+    }
+  };
+  
+  const handleDeleteNotification = async (id: string) => {
+    if (externalDeleteNotification) {
+      externalDeleteNotification(id);
+      return;
+    }
+    
+    try {
+      // Optimistic UI update
+      setNotifications(notifications.filter(notification => notification.id !== id));
+      
+      // Delete from database
+      const { error } = await supabase
+        .from('notifications')
+        .delete()
+        .eq('id', id);
+        
+      if (error) throw error;
+      
+      toast({
+        title: "Notificación eliminada",
+        duration: 2000
+      });
+    } catch (error) {
+      console.error('Error al eliminar notificación:', error);
+      
+      // Revert optimistic update on error
+      setNotifications(prev => [...prev]);
+      
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "No se pudo eliminar la notificación.",
+      });
+    }
+  };
+  
+  const saveNotificationPreferences = async () => {
+    try {
+      if (!user) return;
+      
+      await supabase.auth.updateUser({
+        data: {
+          email_notifications: emailNotifications,
+          sms_notifications: smsNotifications,
+          browser_notifications: browserNotifications,
+        }
+      });
+      
+      toast({
+        title: "Preferencias guardadas",
+        description: "Tus preferencias de notificación han sido actualizadas.",
+      });
+    } catch (error) {
+      console.error('Error al guardar preferencias:', error);
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "No se pudieron guardar las preferencias de notificación.",
+      });
     }
   };
 
@@ -125,6 +300,15 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
                 onCheckedChange={setBrowserNotifications}
               />
             </div>
+            
+            <Button 
+              variant="outline" 
+              size="sm"
+              onClick={saveNotificationPreferences}
+              className="mt-2"
+            >
+              Guardar preferencias
+            </Button>
           </div>
         </div>
         
@@ -136,7 +320,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
               <Button 
                 variant="outline" 
                 size="sm" 
-                onClick={onMarkAllAsRead}
+                onClick={handleMarkAllAsRead}
                 disabled={unreadCount === 0}
               >
                 Marcar todo como leído
@@ -145,55 +329,31 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
           </div>
           
           {/* Notifications list */}
-          <div className="space-y-3 max-h-[400px] overflow-y-auto pr-1">
-            {notifications.length === 0 ? (
-              <p className="text-center text-sm text-muted-foreground py-8">
-                No tienes notificaciones
-              </p>
-            ) : (
-              notifications.map((notification) => (
-                <div
-                  key={notification.id}
-                  className={cn(
-                    "relative border-l-4 p-4 rounded-md bg-card shadow-sm transition-all",
-                    getNotificationClasses(notification.type),
-                    notification.read ? "opacity-60" : "opacity-100"
-                  )}
-                >
-                  <div className="flex">
-                    <div className="mr-4 mt-0.5">
-                      {getNotificationIcon(notification.type)}
-                    </div>
-                    <div className="flex-1 pr-8">
-                      <div className="space-y-1">
-                        <h4 className="text-sm font-medium">{notification.title}</h4>
-                        <p className="text-xs">{notification.message}</p>
-                      </div>
-                      <div className="mt-2 flex items-center justify-between">
-                        <span className="text-xs text-muted-foreground">{notification.date}</span>
-                        {!notification.read && (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="h-7 px-2 text-xs"
-                            onClick={() => onMarkAsRead(notification.id)}
-                          >
-                            Marcar como leído
-                          </Button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                  <button
-                    className="absolute right-2 top-2 rounded-full p-1 text-muted-foreground hover:bg-muted"
-                    onClick={() => onDeleteNotification(notification.id)}
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
+          {loading ? (
+            <div className="flex justify-center items-center py-12">
+              <Loader2 className="h-8 w-8 animate-spin text-red-600" />
+            </div>
+          ) : (
+            <div className="space-y-3 max-h-[400px] overflow-y-auto pr-1">
+              {notifications.length === 0 ? (
+                <div className="text-center py-12 border rounded-md bg-gray-50">
+                  <Bell className="h-10 w-10 text-gray-300 mx-auto mb-3" />
+                  <p className="text-sm text-muted-foreground">
+                    No tienes notificaciones
+                  </p>
                 </div>
-              ))
-            )}
-          </div>
+              ) : (
+                notifications.map((notification) => (
+                  <NotificationCard
+                    key={notification.id}
+                    notification={notification}
+                    onMarkAsRead={handleMarkAsRead}
+                    onDelete={handleDeleteNotification}
+                  />
+                ))
+              )}
+            </div>
+          )}
         </div>
       </CardContent>
     </Card>

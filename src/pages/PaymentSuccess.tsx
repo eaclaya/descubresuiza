@@ -2,11 +2,13 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckCircle, Calendar, FileDown, Settings, ShoppingBag } from 'lucide-react';
+import { CheckCircle, Calendar, FileDown, Settings, ShoppingBag, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { useToast } from '@/components/ui/use-toast';
+import { useAuth } from '@/components/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 
 interface Order {
@@ -29,21 +31,38 @@ interface AdditionalProduct {
 export default function PaymentSuccess() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { toast } = useToast();
+  const { user } = useAuth();
   const sessionId = searchParams.get('session_id');
   const [order, setOrder] = useState<Order | null>(null);
   const [additionalProducts, setAdditionalProducts] = useState<AdditionalProduct[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchOrderDetails = async () => {
-      if (!sessionId) return;
+      if (!sessionId) {
+        setIsLoading(false);
+        return;
+      }
 
-      const { data: orderData } = await supabase
-        .from('orders')
-        .select('*')
-        .eq('stripe_session_id', sessionId)
-        .single();
+      try {
+        setIsLoading(true);
+        const { data: orderData, error } = await supabase
+          .from('orders')
+          .select('*')
+          .eq('stripe_session_id', sessionId)
+          .single();
 
-      if (orderData) {
+        if (error || !orderData) {
+          toast({
+            variant: "destructive",
+            title: "Error",
+            description: "No pudimos encontrar tu reserva. Por favor, contacta con soporte.",
+          });
+          setIsLoading(false);
+          return;
+        }
+
         setOrder(orderData);
         
         // Enviar correo de confirmación
@@ -61,11 +80,36 @@ export default function PaymentSuccess() {
         if (products) {
           setAdditionalProducts(products);
         }
+
+        // Si hay un usuario logueado, mostrar un mensaje de bienvenida personalizado
+        if (user) {
+          const { data: profile } = await supabase
+            .from('profiles')
+            .select('first_name')
+            .eq('id', user.id)
+            .single();
+            
+          if (profile?.first_name) {
+            toast({
+              title: `¡Gracias por tu reserva, ${profile.first_name}!`,
+              description: "Tu reserva ha sido confirmada correctamente",
+            });
+          }
+        }
+      } catch (err) {
+        console.error("Error al cargar los detalles de la reserva:", err);
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: "Hubo un problema al procesar tu reserva. Por favor, contacta con soporte.",
+        });
+      } finally {
+        setIsLoading(false);
       }
     };
 
     fetchOrderDetails();
-  }, [sessionId]);
+  }, [sessionId, toast, user]);
 
   const addToCalendar = () => {
     if (!order) return;
@@ -90,6 +134,29 @@ export default function PaymentSuccess() {
     });
   };
 
+  const shareReservation = async () => {
+    if (!order) return;
+    
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: `Mi reserva con Descubre Suiza: ${order.tour_name}`,
+          text: `¡He reservado un tour con Descubre Suiza! Fecha: ${formatDate(order.tour_date)}`,
+          url: window.location.href,
+        });
+      } else {
+        // Fallback para navegadores que no soportan Web Share API
+        navigator.clipboard.writeText(window.location.href);
+        toast({
+          title: "Enlace copiado",
+          description: "El enlace de tu reserva ha sido copiado al portapapeles",
+        });
+      }
+    } catch (error) {
+      console.error("Error compartiendo la reserva:", error);
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -102,7 +169,12 @@ export default function PaymentSuccess() {
         >
           <Card className="max-w-4xl mx-auto p-8">
             <CardContent className="space-y-6">
-              {order ? (
+              {isLoading ? (
+                <div className="text-center py-8">
+                  <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600 mx-auto"></div>
+                  <p className="mt-4 text-gray-600">Cargando detalles de la reserva...</p>
+                </div>
+              ) : order ? (
                 <>
                   <div className="text-center mb-8">
                     <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
@@ -130,7 +202,11 @@ export default function PaymentSuccess() {
                       <Calendar className="w-4 h-4 mr-2" />
                       Añadir al calendario
                     </Button>
-                    <Button onClick={() => navigate('/dashboard')} variant="default">
+                    <Button onClick={shareReservation} variant="outline">
+                      <Share2 className="w-4 h-4 mr-2" />
+                      Compartir reserva
+                    </Button>
+                    <Button onClick={() => navigate('/dashboard')} variant="default" className="bg-red-600 hover:bg-red-700">
                       <Settings className="w-4 h-4 mr-2" />
                       Gestionar reserva
                     </Button>
@@ -146,6 +222,9 @@ export default function PaymentSuccess() {
                               src={product.image_url} 
                               alt={product.name}
                               className="w-full h-48 object-cover"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = "/placeholder.svg";
+                              }}
                             />
                             <CardContent className="p-4">
                               <h4 className="font-semibold mb-2">{product.name}</h4>
@@ -176,9 +255,24 @@ export default function PaymentSuccess() {
                   </div>
                 </>
               ) : (
-                <div className="text-center py-8">
-                  <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600 mx-auto"></div>
-                  <p className="mt-4 text-gray-600">Cargando detalles de la reserva...</p>
+                <div className="text-center py-10">
+                  <AlertCircle className="h-16 w-16 text-amber-500 mx-auto mb-4" />
+                  <h3 className="text-2xl font-semibold mb-2">No se encontró la reserva</h3>
+                  <p className="text-gray-500 max-w-md mx-auto mb-6">
+                    No pudimos encontrar los detalles de tu reserva. Por favor, contacta con nuestro equipo de soporte.
+                  </p>
+                  <Button 
+                    onClick={() => navigate('/contacto')} 
+                    className="bg-red-600 hover:bg-red-700 text-white mr-2"
+                  >
+                    Contactar Soporte
+                  </Button>
+                  <Button 
+                    onClick={() => navigate('/')} 
+                    variant="outline"
+                  >
+                    Volver al inicio
+                  </Button>
                 </div>
               )}
             </CardContent>
@@ -190,3 +284,23 @@ export default function PaymentSuccess() {
     </div>
   );
 }
+
+// Componente para mostrar mensajes de alerta
+const AlertCircle = ({ className = "" }: { className?: string }) => (
+  <svg 
+    xmlns="http://www.w3.org/2000/svg" 
+    width="24" 
+    height="24" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="currentColor" 
+    strokeWidth="2" 
+    strokeLinecap="round" 
+    strokeLinejoin="round" 
+    className={className}
+  >
+    <circle cx="12" cy="12" r="10" />
+    <line x1="12" y1="8" x2="12" y2="12" />
+    <line x1="12" y1="16" x2="12.01" y2="16" />
+  </svg>
+);

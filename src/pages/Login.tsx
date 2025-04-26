@@ -1,19 +1,21 @@
 
 import { useState, useEffect } from "react";
-import { useNavigate, Link, Navigate } from "react-router-dom";
+import { useNavigate, Link, Navigate, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/components/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { TabsContent, Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Eye, EyeOff, Lock, Mail, UserPlus, AlertCircle } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail, UserPlus, User, AlertCircle } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import ImageWithFallback from "@/components/ImageWithFallback";
+import { supabase } from "@/integrations/supabase/client";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -23,19 +25,36 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [activeTab, setActiveTab] = useState("login");
   const { user, signIn, signUp } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const { toast } = useToast();
+
+  // Verificar si hay un parámetro de redirección en la URL
+  const from = location.state?.from?.pathname || "/dashboard";
+
+  // Al cargar la página, comprobar si hay un mensaje de registro exitoso
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const registered = params.get("registered");
+    if (registered === "true") {
+      setSuccess("Cuenta creada con éxito. Por favor, inicia sesión con tus credenciales.");
+      setActiveTab("login");
+    }
+  }, [location]);
 
   // Redirigir si ya está autenticado
   if (user) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={from} replace />;
   }
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError("");
+    setSuccess("");
     
     try {
       if (!email || !password) {
@@ -45,14 +64,25 @@ const Login = () => {
       await signIn(email, password);
       // No es necesario manejar el error aquí, ya que signIn ya lo maneja internamente
       
+      // Crear notificación de bienvenida
+      const { data: userData } = await supabase.auth.getUser();
+      if (userData?.user) {
+        await supabase.from('notifications').insert([
+          {
+            user_id: userData.user.id,
+            title: "¡Bienvenido de nuevo!",
+            message: "Nos alegra verte de nuevo en Descubre Suiza.",
+            type: "success",
+          }
+        ]);
+      }
+      
+      // Redireccionar al dashboard o a la página de donde vino
+      navigate(from, { replace: true });
+      
     } catch (err: any) {
       console.error("Error inesperado:", err);
       setError(err.message || "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.");
-      toast({
-        title: "Error",
-        description: "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.",
-        variant: "destructive"
-      });
     } finally {
       setIsLoading(false);
     }
@@ -62,26 +92,37 @@ const Login = () => {
     e.preventDefault();
     setIsLoading(true);
     setError("");
+    setSuccess("");
     
     try {
-      if (!email || !password || !firstName || !lastName) {
-        setError("Por favor, completa todos los campos.");
+      if (!email || !password) {
+        setError("Por favor, ingresa tu correo electrónico y contraseña.");
         setIsLoading(false);
         return;
       }
       
-      // El tercer parámetro es un nombre (string) - usando firstName como nombre
+      if (!firstName || !lastName) {
+        setError("Por favor, ingresa tu nombre y apellido.");
+        setIsLoading(false);
+        return;
+      }
+      
       await signUp(email, password, `${firstName} ${lastName}`);
-      // No es necesario manejar el error aquí, ya que signUp ya lo maneja internamente
+      
+      // Mostrar mensaje de éxito y redireccionar a la página de inicio de sesión
+      setSuccess("Cuenta creada con éxito. Por favor verifica tu email y luego inicia sesión.");
+      setActiveTab("login");
+      
+      // Limpiar el formulario de registro
+      setFirstName("");
+      setLastName("");
+      
+      // Redireccionar con parámetro de registro exitoso
+      navigate("/login?registered=true");
       
     } catch (err: any) {
       console.error("Error inesperado:", err);
       setError(err.message || "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.");
-      toast({
-        title: "Error",
-        description: "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.",
-        variant: "destructive"
-      });
     } finally {
       setIsLoading(false);
     }
@@ -124,7 +165,26 @@ const Login = () => {
                 <p className="text-gray-600 mt-1">Accede a tu cuenta o crea una nueva</p>
               </div>
               
-              <Tabs defaultValue="login" className="w-full">
+              <AnimatePresence mode="wait">
+                {success && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="mb-6"
+                  >
+                    <Alert variant="default" className="bg-green-50 border-green-200">
+                      <CheckCircleIcon className="h-4 w-4 text-green-600" />
+                      <AlertTitle className="text-green-800">¡Registro exitoso!</AlertTitle>
+                      <AlertDescription className="text-green-700">
+                        {success}
+                      </AlertDescription>
+                    </Alert>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              
+              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <TabsList className="grid w-full grid-cols-2 mb-6">
                   <TabsTrigger value="login">Iniciar Sesión</TabsTrigger>
                   <TabsTrigger value="register">Registrarse</TabsTrigger>
@@ -198,13 +258,17 @@ const Login = () => {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="first-name">Nombre</Label>
-                        <Input
-                          id="first-name"
-                          placeholder="Juan"
-                          value={firstName}
-                          onChange={(e) => setFirstName(e.target.value)}
-                          required
-                        />
+                        <div className="relative">
+                          <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
+                          <Input
+                            id="first-name"
+                            placeholder="Juan"
+                            value={firstName}
+                            onChange={(e) => setFirstName(e.target.value)}
+                            className="pl-10"
+                            required
+                          />
+                        </div>
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="last-name">Apellido</Label>
@@ -302,5 +366,24 @@ const Login = () => {
     </>
   );
 };
+
+// Componente de icono para mensajes de éxito
+const CheckCircleIcon = ({ className = "" }: { className?: string }) => (
+  <svg 
+    xmlns="http://www.w3.org/2000/svg" 
+    width="24" 
+    height="24" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="currentColor" 
+    strokeWidth="2" 
+    strokeLinecap="round" 
+    strokeLinejoin="round" 
+    className={className}
+  >
+    <circle cx="12" cy="12" r="10" />
+    <path d="m9 12 2 2 4-4" />
+  </svg>
+);
 
 export default Login;
