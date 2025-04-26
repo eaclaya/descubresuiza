@@ -1,7 +1,7 @@
 
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import TourDetail from "../../TourDetail";
+import TourDetail from "@/pages/TourDetail";
 import { zurichTourSchema } from "@/utils/schemaData";
 
 // Esta página es un wrapper que redirige al componente TourDetail con el ID específico

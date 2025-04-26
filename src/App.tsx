@@ -42,10 +42,7 @@ import Flota from "./pages/flota";
 import TransladosPage from "./pages/traslados/TransladosPage";
 import FotografiasPage from "./pages/servicios/fotografias/FotografiasPage";
 import GuiasPage from "./pages/servicios/guias/GuiasPage";
-import Header from "./components/Header";
-import SwissProgressBar from "./components/SwissProgressBar";
-import { ChatBot } from "./components/chat/ChatBot";
-import Footer from "./components/Footer";
+import MainLayout from "./components/MainLayout";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -73,17 +70,6 @@ const queryClient = new QueryClient({
     },
   },
 });
-
-// Componente layout que incluye Header y Footer comunes
-const MainLayout = ({ children }: { children: React.ReactNode }) => (
-  <>
-    <Header />
-    <SwissProgressBar />
-    {children}
-    <ChatBot />
-    <Footer />
-  </>
-);
 
 const AppRoutes = () => {
   return (
