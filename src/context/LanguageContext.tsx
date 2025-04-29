@@ -30,6 +30,8 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   // Get translations based on current language
   const getTranslations = (): TranslationsType => {
     return {
+      // For languages that are not fully translated (de and fr),
+      // fallback to English or Spanish translations
       common: common[currentLanguage] || common.es,
       home: home[currentLanguage] || home.es,
       tours: tours[currentLanguage] || tours.es,

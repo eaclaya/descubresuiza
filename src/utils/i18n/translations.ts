@@ -1,4 +1,3 @@
-
 // English and Spanish translations for the website
 
 export type SupportedLanguages = 'es' | 'en' | 'de' | 'fr';
@@ -156,11 +155,143 @@ export const common = {
   },
   de: {
     languageName: 'Deutsch',
-    // Placeholder for German translation
+    siteTitle: 'Entdecken Sie die Schweiz',
+    siteDescription: 'Private Touren und einzigartige Erlebnisse in der Schweiz mit erfahrenen lokalen Reiseführern',
+    navigation: {
+      home: 'Startseite',
+      tours: 'Touren',
+      services: 'Dienstleistungen',
+      experiences: 'Erlebnisse',
+      about: 'Über uns',
+      team: 'Unser Team',
+      fleet: 'Flotte',
+      contact: 'Kontakt',
+      faq: 'FAQ',
+      login: 'Anmelden',
+      dashboard: 'Mein Konto',
+      bookings: 'Meine Buchungen',
+    },
+    buttons: {
+      readMore: 'Weiterlesen',
+      bookNow: 'Jetzt buchen',
+      contactUs: 'Kontaktieren Sie uns',
+      seeAll: 'Alle anzeigen',
+      learnMore: 'Mehr erfahren',
+      viewDetails: 'Details anzeigen',
+      backToHome: 'Zurück zur Startseite',
+      goBack: 'Zurück',
+    },
+    footer: {
+      quickLinks: 'Schnelllinks',
+      legalInformation: 'Rechtliche Informationen',
+      privacyPolicy: 'Datenschutzerklärung',
+      termsAndConditions: 'Allgemeine Geschäftsbedingungen',
+      cookiesPolicy: 'Cookie-Richtlinie',
+      followUs: 'Folgen Sie uns',
+      contact: 'Kontakt',
+      allRightsReserved: 'Alle Rechte vorbehalten',
+    },
+    forms: {
+      name: 'Name',
+      email: 'E-Mail',
+      phone: 'Telefon',
+      message: 'Nachricht',
+      subject: 'Betreff',
+      submit: 'Senden',
+      required: 'Pflichtfeld',
+      invalidEmail: 'Ungültige E-Mail-Adresse',
+      sending: 'Senden...',
+      messageSent: 'Nachricht erfolgreich gesendet',
+      errorSending: 'Fehler beim Senden der Nachricht',
+      firstName: 'Vorname',
+      lastName: 'Nachname',
+      password: 'Passwort',
+      confirmPassword: 'Passwort bestätigen',
+    },
+    notFound: {
+      title: 'Seite nicht gefunden',
+      message: 'Entschuldigung, die gesuchte Seite existiert nicht oder wurde verschoben.',
+      lookingFor: 'Haben Sie nach einer unserer Touren gesucht?',
+    },
+    auth: {
+      login: 'Anmelden',
+      register: 'Registrieren',
+      forgotPassword: 'Passwort vergessen?',
+      alreadyHaveAccount: 'Haben Sie bereits ein Konto?',
+      dontHaveAccount: 'Haben Sie kein Konto?',
+      createAccount: 'Konto erstellen',
+    },
+    search: 'Suchen',
   },
   fr: {
     languageName: 'Français',
-    // Placeholder for French translation
+    siteTitle: 'Découvrez la Suisse',
+    siteDescription: 'Visites privées et expériences uniques en Suisse avec des guides locaux experts',
+    navigation: {
+      home: 'Accueil',
+      tours: 'Visites',
+      services: 'Services',
+      experiences: 'Expériences',
+      about: 'À propos',
+      team: 'Notre Équipe',
+      fleet: 'Flotte',
+      contact: 'Contact',
+      faq: 'FAQ',
+      login: 'Connexion',
+      dashboard: 'Mon Compte',
+      bookings: 'Mes Réservations',
+    },
+    buttons: {
+      readMore: 'Lire plus',
+      bookNow: 'Réserver maintenant',
+      contactUs: 'Contactez-nous',
+      seeAll: 'Voir tout',
+      learnMore: 'En savoir plus',
+      viewDetails: 'Voir les détails',
+      backToHome: 'Retour à l\'accueil',
+      goBack: 'Retour',
+    },
+    footer: {
+      quickLinks: 'Liens rapides',
+      legalInformation: 'Informations légales',
+      privacyPolicy: 'Politique de confidentialité',
+      termsAndConditions: 'Termes et conditions',
+      cookiesPolicy: 'Politique de cookies',
+      followUs: 'Suivez-nous',
+      contact: 'Contact',
+      allRightsReserved: 'Tous droits réservés',
+    },
+    forms: {
+      name: 'Nom',
+      email: 'Email',
+      phone: 'Téléphone',
+      message: 'Message',
+      subject: 'Sujet',
+      submit: 'Envoyer',
+      required: 'Champ requis',
+      invalidEmail: 'Email invalide',
+      sending: 'Envoi en cours...',
+      messageSent: 'Message envoyé avec succès',
+      errorSending: 'Erreur lors de l\'envoi du message',
+      firstName: 'Prénom',
+      lastName: 'Nom',
+      password: 'Mot de passe',
+      confirmPassword: 'Confirmer le mot de passe',
+    },
+    notFound: {
+      title: 'Page non trouvée',
+      message: 'Désolé, la page que vous recherchez n\'existe pas ou a été déplacée.',
+      lookingFor: 'Cherchiez-vous l\'une de nos visites?',
+    },
+    auth: {
+      login: 'Connexion',
+      register: 'S\'inscrire',
+      forgotPassword: 'Mot de passe oublié?',
+      alreadyHaveAccount: 'Vous avez déjà un compte?',
+      dontHaveAccount: 'Vous n\'avez pas de compte?',
+      createAccount: 'Créer un compte',
+    },
+    search: 'Rechercher',
   }
 };
 
@@ -217,10 +348,54 @@ export const home = {
     },
   },
   de: {
-    // Placeholder for German translations
+    hero: {
+      title: 'Private Touren in der Schweiz',
+      subtitle: 'Einzigartige Erlebnisse mit erfahrenen lokalen Reiseführern',
+      cta: 'Entdecken Sie unsere Touren',
+    },
+    features: {
+      title: 'Warum uns wählen',
+      subtitle: 'Seit 2008 unvergessliche Erlebnisse schaffen',
+    },
+    testimonials: {
+      title: 'Was unsere Kunden sagen',
+      subtitle: 'Erfahrungen von Reisenden wie Ihnen',
+    },
+    destinations: {
+      title: 'Beliebte Reiseziele',
+      subtitle: 'Entdecken Sie die bekanntesten Orte der Schweiz',
+      seeAll: 'Alle Reiseziele anzeigen',
+    },
+    cta: {
+      title: 'Planen Sie Ihre Reise in die Schweiz',
+      subtitle: 'Lassen Sie uns Ihnen helfen, das perfekte Erlebnis zu gestalten',
+      button: 'Kontaktieren Sie uns',
+    },
   },
   fr: {
-    // Placeholder for French translations
+    hero: {
+      title: 'Visites privées en Suisse',
+      subtitle: 'Expériences uniques avec des guides locaux experts',
+      cta: 'Découvrez nos visites',
+    },
+    features: {
+      title: 'Pourquoi nous choisir',
+      subtitle: 'Création d\'expériences inoubliables depuis 2008',
+    },
+    testimonials: {
+      title: 'Ce que disent nos clients',
+      subtitle: 'Expériences de voyageurs comme vous',
+    },
+    destinations: {
+      title: 'Destinations populaires',
+      subtitle: 'Découvrez les lieux les plus emblématiques de Suisse',
+      seeAll: 'Voir toutes les destinations',
+    },
+    cta: {
+      title: 'Planifiez votre voyage en Suisse',
+      subtitle: 'Laissez-nous vous aider à créer l\'expérience parfaite',
+      button: 'Contactez-nous',
+    },
   }
 };
 
@@ -297,10 +472,74 @@ export const tours = {
     people: 'people',
   },
   de: {
-    // Placeholder for German translations
+    title: 'Unsere Touren',
+    subtitle: 'Einzigartige Erlebnisse in der Schweiz',
+    search: 'Touren suchen...',
+    filters: {
+      all: 'Alle',
+      duration: 'Dauer',
+      price: 'Preis',
+      location: 'Ort',
+    },
+    tourTypes: {
+      zurich: 'Zürich Tour',
+      alpes: 'Schweizer Alpen Tour',
+      appenzell: 'Appenzell Tour',
+      pack: 'Angebotspacket',
+      personalizado: 'Maßgeschneiderte Tour',
+    },
+    tourInfo: {
+      duration: 'Dauer',
+      groupSize: 'Gruppengröße',
+      includes: 'Enthält',
+      notIncludes: 'Enthält nicht',
+      price: 'Preis',
+      from: 'Ab',
+      perPerson: 'pro Person',
+      bookNow: 'Jetzt buchen',
+      itinerary: 'Reiseplan',
+      highlights: 'Höhepunkte',
+      location: 'Ort',
+      tourIncludes: 'Die Tour beinhaltet',
+    },
+    hours: 'Stunden',
+    days: 'Tage',
+    people: 'Personen',
   },
   fr: {
-    // Placeholder for French translations
+    title: 'Nos visites',
+    subtitle: 'Expériences uniques en Suisse',
+    search: 'Rechercher des visites...',
+    filters: {
+      all: 'Tout',
+      duration: 'Durée',
+      price: 'Prix',
+      location: 'Lieu',
+    },
+    tourTypes: {
+      zurich: 'Visite de Zurich',
+      alpes: 'Visite des Alpes Suisses',
+      appenzell: 'Visite d\'Appenzell',
+      pack: 'Pack promotionnel',
+      personalizado: 'Visite personnalisée',
+    },
+    tourInfo: {
+      duration: 'Durée',
+      groupSize: 'Taille du groupe',
+      includes: 'Inclus',
+      notIncludes: 'Non inclus',
+      price: 'Prix',
+      from: 'À partir de',
+      perPerson: 'par personne',
+      bookNow: 'Réserver maintenant',
+      itinerary: 'Itinéraire',
+      highlights: 'Points forts',
+      location: 'Lieu',
+      tourIncludes: 'La visite inclut',
+    },
+    hours: 'heures',
+    days: 'jours',
+    people: 'personnes',
   }
 };
 
@@ -363,10 +602,60 @@ export const contact = {
     },
   },
   de: {
-    // Placeholder for German translations
+    title: 'Kontaktieren Sie uns',
+    subtitle: 'Wir sind hier, um alle Ihre Fragen zu unseren Schweizer Touren zu beantworten.',
+    form: {
+      title: 'Senden Sie uns eine Nachricht',
+      name: 'Vollständiger Name',
+      email: 'E-Mail',
+      phone: 'Telefon (optional)',
+      travelDate: 'Ungefährer Reisetermin',
+      tourInterest: 'Tour von Interesse',
+      message: 'Nachricht',
+      privacyPolicy: 'Ich akzeptiere die Datenschutzrichtlinie und die Verarbeitung meiner Daten',
+      send: 'Nachricht senden',
+      messageSent: 'Nachricht erfolgreich gesendet!',
+      messageConfirmation: 'Wir werden uns so schnell wie möglich mit Ihnen in Verbindung setzen.',
+    },
+    contactInfo: {
+      title: 'Kontaktinformationen',
+      phone: 'Telefon',
+      phoneHours: 'Montag bis Freitag: 9:00 - 18:00 Uhr',
+      email: 'E-Mail',
+      emailResponse: 'Wir antworten innerhalb von 24-48 Stunden',
+      office: 'Hauptbüro',
+      officeHours: 'Öffnungszeiten',
+      weekdays: 'Montag bis Freitag: 9:00 - 18:00 Uhr',
+      weekends: 'Samstag: 10:00 - 14:00 Uhr (MEZ)',
+    },
   },
   fr: {
-    // Placeholder for French translations
+    title: 'Contactez-nous',
+    subtitle: 'Nous sommes là pour répondre à toutes vos questions sur nos visites en Suisse.',
+    form: {
+      title: 'Envoyez-nous un message',
+      name: 'Nom complet',
+      email: 'Email',
+      phone: 'Téléphone (facultatif)',
+      travelDate: 'Date approximative de voyage',
+      tourInterest: 'Visite d\'intérêt',
+      message: 'Message',
+      privacyPolicy: 'J\'accepte la politique de confidentialité et le traitement de mes données',
+      send: 'Envoyer le message',
+      messageSent: 'Message envoyé avec succès!',
+      messageConfirmation: 'Nous vous contacterons dès que possible.',
+    },
+    contactInfo: {
+      title: 'Informations de contact',
+      phone: 'Téléphone',
+      phoneHours: 'Lundi au vendredi: 9h00 - 18h00',
+      email: 'Email',
+      emailResponse: 'Nous répondons sous 24-48h',
+      office: 'Bureau principal',
+      officeHours: 'Heures d\'ouverture',
+      weekdays: 'Lundi au vendredi: 9h00 - 18h00',
+      weekends: 'Samedi: 10h00 - 14h00 (CET)',
+    },
   }
 };
 
@@ -423,10 +712,54 @@ export const faq = {
     ]
   },
   de: {
-    // Placeholder for German translations
+    title: 'Häufig gestellte Fragen',
+    questions: [
+      {
+        question: "Wie ist die Stornierungspolitik?",
+        answer: "Wir bieten eine flexible Stornierungspolitik:\n\n- Stornierung bis 24 Stunden vor Beginn: vollständige Rückerstattung\n- Weniger als 24 Stunden: keine Rückerstattung\n\nFür besondere Fälle (Krankheit usw.) kontaktieren Sie uns bitte, und wir werden Ihre Situation bewerten."
+      },
+      {
+        question: "In welchen Sprachen werden die Touren angeboten?",
+        answer: "Wir haben mehrsprachige Reiseleiter, die Deutsch, Englisch, Französisch, Italienisch und Arabisch sprechen. Bitte geben Sie bei der Buchung Ihre Sprachpräferenz an."
+      },
+      {
+        question: "Was ist im Tourpreis enthalten?",
+        answer: "Im Preis sind in der Regel Transport, Unterkunft (bei mehrtägigen Touren), Eintrittsgelder für Attraktionen und Reiseleitung enthalten. Spezifische Details finden Sie in der Beschreibung jeder Tour."
+      },
+      {
+        question: "Wie kann ich eine Tour buchen?",
+        answer: "Sie können direkt über unsere Website buchen. Wählen Sie die gewünschte Tour aus, wählen Sie Datum und Teilnehmerzahl und folgen Sie den Schritten zum Abschluss der Buchung."
+      },
+      {
+        question: "Ist es sicher, in der Schweiz zu reisen?",
+        answer: "Die Schweiz gehört zu den sichersten Ländern der Welt. Dennoch empfehlen wir, grundlegende Vorsichtsmaßnahmen zu treffen, wie z.B. auf Ihre Wertsachen zu achten und die Sicherheitshinweise zu befolgen."
+      }
+    ]
   },
   fr: {
-    // Placeholder for French translations
+    title: 'Questions fréquemment posées',
+    questions: [
+      {
+        question: "Quelle est la politique d'annulation?",
+        answer: "Nous proposons une politique d'annulation flexible:\n\n- Annulation jusqu'à 24 heures avant: remboursement complet\n- Moins de 24 heures: pas de remboursement\n\nPour les cas spéciaux (maladie, etc.), contactez-nous et nous évaluerons votre situation."
+      },
+      {
+        question: "Dans quelles langues proposez-vous des visites?",
+        answer: "Nous avons des guides touristiques multilingues qui parlent français, anglais, allemand, italien et arabe. Veuillez indiquer votre préférence linguistique lors de la réservation."
+      },
+      {
+        question: "Qu'est-ce qui est inclus dans le prix de la visite?",
+        answer: "Le prix comprend généralement le transport, l'hébergement (pour les visites de plusieurs jours), les frais d'entrée aux attractions et le guide touristique. Les détails spécifiques se trouvent dans la description de chaque visite."
+      },
+      {
+        question: "Comment puis-je réserver une visite?",
+        answer: "Vous pouvez réserver directement via notre site web. Sélectionnez la visite souhaitée, choisissez la date et le nombre de participants, et suivez les étapes pour compléter la réservation."
+      },
+      {
+        question: "Est-il sûr de voyager en Suisse?",
+        answer: "La Suisse est l'un des pays les plus sûrs au monde. Cependant, nous recommandons de prendre des précautions de base, comme surveiller vos effets personnels et suivre les consignes de sécurité."
+      }
+    ]
   }
 };
 
@@ -485,10 +818,56 @@ export const team = {
     }
   },
   de: {
-    // Placeholder for German translations
+    title: 'Unser Team',
+    subtitle: 'Bei Entdecken Sie die Schweiz glauben wir, dass der Schlüssel zu einem unvergesslichen Erlebnis im Talent und Engagement unseres Teams liegt.',
+    description: 'Unser Team besteht aus lokalen Führern und Fachleuten, die sich für die Schweiz, ihre Kultur, Landschaften und Geschichte begeistern. Jeder bringt sein Wissen und seine Persönlichkeit ein, um einzigartige Erlebnisse zu schaffen, die auf jeden Reisenden zugeschnitten sind.',
+    specialties: 'Spezialgebiete',
+    values: {
+      title: 'Werte, die uns definieren',
+      passion: {
+        title: 'Passion',
+        description: 'Wir lieben, was wir tun, und vermitteln das in jedem Erlebnis.'
+      },
+      excellence: {
+        title: 'Exzellenz',
+        description: 'Wir streben nach Perfektion in jedem Detail unserer Touren.'
+      },
+      authenticity: {
+        title: 'Authentizität',
+        description: 'Wir schaffen authentische Erlebnisse abseits des Massentourismus.'
+      }
+    },
+    joinUs: {
+      title: 'Sind Sie begeistert von der Schweiz und dem Tourismus?',
+      description: 'Wenn Sie Erfahrung im Tourismussektor haben, die Schweiz kennen und Teil eines dynamischen und passionierten Teams sein möchten, würden wir Sie gerne kennenlernen.',
+      button: 'Kontaktieren Sie uns'
+    }
   },
   fr: {
-    // Placeholder for French translations
+    title: 'Notre équipe',
+    subtitle: 'Chez Découvrez la Suisse, nous croyons que la clé d\'une expérience inoubliable réside dans le talent et le dévouement de notre équipe.',
+    description: 'Notre équipe est composée de guides locaux et de professionnels passionnés par la Suisse, sa culture, ses paysages et son histoire. Chacun apporte ses connaissances et sa personnalité pour créer des expériences uniques adaptées à chaque voyageur.',
+    specialties: 'Spécialités',
+    values: {
+      title: 'Valeurs qui nous définissent',
+      passion: {
+        title: 'Passion',
+        description: 'Nous aimons ce que nous faisons et le transmettons dans chaque expérience.'
+      },
+      excellence: {
+        title: 'Excellence',
+        description: 'Nous recherchons la perfection dans chaque détail de nos visites.'
+      },
+      authenticity: {
+        title: 'Authenticité',
+        description: 'Nous créons des expériences authentiques loin du tourisme de masse.'
+      }
+    },
+    joinUs: {
+      title: 'Êtes-vous passionné par la Suisse et le tourisme?',
+      description: 'Si vous avez de l\'expérience dans le secteur du tourisme, connaissez la Suisse et souhaitez faire partie d\'une équipe dynamique et passionnée, nous serions ravis de vous rencontrer.',
+      button: 'Contactez-nous'
+    }
   }
 };
 
@@ -505,7 +884,7 @@ export const fleet = {
       },
       safety: {
         title: 'Seguridad Garantizada',
-        description: 'Vehículos equipados con los más avanzados sistemas de seguridad y conductores profesionales.'
+        description: 'Vehículos equipados con los más avanzados sistemas de seguridad y profesionales conductores.'
       },
       capacity: {
         title: 'Capacidad Adaptable',
@@ -533,10 +912,42 @@ export const fleet = {
     }
   },
   de: {
-    // Placeholder for German translations
+    title: 'Unsere Fahrzeugflotte',
+    subtitle: 'Reisen Sie mit Stil und Komfort in den besten Fahrzeugen durch die gesamte Schweiz',
+    description: 'Genießen Sie das beste Reiseerlebnis in unserer modernen Flotte von Mercedes-Benz-Fahrzeugen, die mit allem Komfort für Ihre Reise durch die Schweiz ausgestattet sind.',
+    features: {
+      comfort: {
+        title: 'Maximaler Komfort',
+        description: 'Ergonomische Sitze, fortschrittliche Klimaanlage und großzügiger Innenraum, damit Sie jeden Kilometer genießen können.'
+      },
+      safety: {
+        title: 'Garantierte Sicherheit',
+        description: 'Fahrzeuge, die mit den modernsten Sicherheitssystemen und professionellen Fahrern ausgestattet sind.'
+      },
+      capacity: {
+        title: 'Anpassbare Kapazität',
+        description: 'Verschiedene Modelle und Konfigurationen für Gruppen aller Größen, von Paaren bis hin zu Gruppen von bis zu 8 Personen.'
+      }
+    }
   },
   fr: {
-    // Placeholder for French translations
+    title: 'Notre flotte de véhicules',
+    subtitle: 'Voyagez avec style et confort dans les meilleurs véhicules à travers la Suisse',
+    description: 'Profitez de la meilleure expérience de voyage dans notre flotte moderne de véhicules Mercedes-Benz, équipés de tout le confort pour votre voyage à travers la Suisse.',
+    features: {
+      comfort: {
+        title: 'Confort maximal',
+        description: 'Sièges ergonomiques, climatisation avancée et espace intérieur généreux pour que vous puissiez profiter de chaque kilomètre.'
+      },
+      safety: {
+        title: 'Sécurité garantie',
+        description: 'Véhicules équipés des systèmes de sécurité les plus avancés et conducteurs professionnels.'
+      },
+      capacity: {
+        title: 'Capacité adaptable',
+        description: 'Différents modèles et configurations pour des groupes de toutes tailles, des couples aux groupes jusqu\'à 8 personnes.'
+      }
+    }
   }
 };
 
@@ -597,10 +1008,58 @@ export const myBookings = {
     },
   },
   de: {
-    // Placeholder for German translations
+    title: 'Meine Buchungen',
+    tabs: {
+      all: 'Alle',
+      confirmed: 'Bestätigt',
+      pending: 'Ausstehend',
+      completed: 'Abgeschlossen',
+      cancelled: 'Storniert',
+    },
+    noBookings: {
+      title: 'Sie haben keine Buchungen',
+      description: 'Entdecken Sie unsere Touren und Erlebnisse für Ihr nächstes Abenteuer in der Schweiz.',
+      button: 'Verfügbare Touren anzeigen',
+    },
+    details: {
+      totalPaid: 'Gesamtzahlung:',
+      viewDetails: 'Details anzeigen',
+      cancelBooking: 'Buchung stornieren',
+      rateExperience: 'Erlebnis bewerten',
+    },
+    status: {
+      confirmed: 'Bestätigt',
+      pending: 'Ausstehend',
+      cancelled: 'Storniert',
+      completed: 'Abgeschlossen',
+    },
   },
   fr: {
-    // Placeholder for French translations
+    title: 'Mes réservations',
+    tabs: {
+      all: 'Toutes',
+      confirmed: 'Confirmées',
+      pending: 'En attente',
+      completed: 'Terminées',
+      cancelled: 'Annulées',
+    },
+    noBookings: {
+      title: 'Vous n\'avez pas de réservations',
+      description: 'Explorez nos visites et expériences pour votre prochaine aventure en Suisse.',
+      button: 'Voir les visites disponibles',
+    },
+    details: {
+      totalPaid: 'Total payé:',
+      viewDetails: 'Voir les détails',
+      cancelBooking: 'Annuler la réservation',
+      rateExperience: 'Évaluer l\'expérience',
+    },
+    status: {
+      confirmed: 'Confirmée',
+      pending: 'En attente',
+      cancelled: 'Annulée',
+      completed: 'Terminée',
+    },
   }
 };
 
@@ -639,10 +1098,36 @@ export const notFound = {
     },
   },
   de: {
-    // Placeholder for German translations
+    title: 'Seite nicht gefunden',
+    subtitle: 'Fehler 404',
+    message: 'Entschuldigung, die gesuchte Seite existiert nicht oder wurde verschoben.',
+    actions: {
+      backButton: 'Zurück',
+      homeButton: 'Zur Startseite',
+    },
+    lookingFor: 'Haben Sie nach einer unserer Touren gesucht?',
+    tours: {
+      zurich: 'Zürich Tour',
+      alpes: 'Schweizer Alpen Tour',
+      appenzell: 'Appenzell Tour',
+      all: 'Alle Touren anzeigen',
+    },
   },
   fr: {
-    // Placeholder for French translations
+    title: 'Page non trouvée',
+    subtitle: 'Erreur 404',
+    message: 'Désolé, la page que vous recherchez n\'existe pas ou a été déplacée.',
+    actions: {
+      backButton: 'Retour',
+      homeButton: 'Aller à l\'accueil',
+    },
+    lookingFor: 'Cherchiez-vous l\'une de nos visites?',
+    tours: {
+      zurich: 'Visite de Zurich',
+      alpes: 'Visite des Alpes Suisses',
+      appenzell: 'Visite d\'Appenzell',
+      all: 'Voir toutes les visites',
+    },
   }
 };
 
@@ -693,9 +1178,47 @@ export const pathTranslations = {
     '/404': '/en/404',
   },
   de: {
-    // Placeholder for German URL translations
+    '/': '/de',
+    '/tours': '/de/touren',
+    '/tours/zurich': '/de/touren/zurich',
+    '/tours/alpes': '/de/touren/schweizer-alpen',
+    '/tours/appenzell': '/de/touren/appenzell',
+    '/tours/pack': '/de/touren/paket',
+    '/tours/personalizado': '/de/touren/individuell',
+    '/sobre-nosotros': '/de/uber-uns',
+    '/nuestro-equipo': '/de/unser-team',
+    '/flota': '/de/flotte',
+    '/contacto': '/de/kontakt',
+    '/faq': '/de/faq',
+    '/login': '/de/anmelden',
+    '/registro': '/de/registrieren',
+    '/dashboard': '/de/dashboard',
+    '/mis-reservas': '/de/meine-buchungen',
+    '/politica-privacidad': '/de/datenschutzrichtlinie',
+    '/terminos-condiciones': '/de/allgemeine-geschaftsbedingungen',
+    '/politica-cookies': '/de/cookie-richtlinie',
+    '/404': '/de/404',
   },
   fr: {
-    // Placeholder for French URL translations
+    '/': '/fr',
+    '/tours': '/fr/visites',
+    '/tours/zurich': '/fr/visites/zurich',
+    '/tours/alpes': '/fr/visites/alpes-suisses',
+    '/tours/appenzell': '/fr/visites/appenzell',
+    '/tours/pack': '/fr/visites/pack',
+    '/tours/personalizado': '/fr/visites/personnalise',
+    '/sobre-nosotros': '/fr/a-propos',
+    '/nuestro-equipo': '/fr/notre-equipe',
+    '/flota': '/fr/flotte',
+    '/contacto': '/fr/contact',
+    '/faq': '/fr/faq',
+    '/login': '/fr/connexion',
+    '/registro': '/fr/inscription',
+    '/dashboard': '/fr/tableau-de-bord',
+    '/mis-reservas': '/fr/mes-reservations',
+    '/politica-privacidad': '/fr/politique-de-confidentialite',
+    '/terminos-condiciones': '/fr/conditions-generales',
+    '/politica-cookies': '/fr/politique-de-cookies',
+    '/404': '/fr/404',
   }
 };
