@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -13,6 +12,7 @@ import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { TopNav } from "./navigation/TopNav";
 
 const languages = [
   { code: 'es', name: 'Español' }, 
@@ -40,6 +40,7 @@ const Header = () => {
   const [cartItemCount, setCartItemCount] = useState(0);
   const isMobile = useIsMobile();
   const isHomePage = location.pathname === "/";
+  const isMediumScreen = !isMobile && window.innerWidth < 1280; // Determinar pantalla mediana
 
   // Evitar scroll cuando el menú está abierto y aplicar a body
   useEffect(() => {
@@ -174,8 +175,14 @@ const Header = () => {
               </Link>
             </div>
             
+            {/* Nav para pantalla grande (xl) */}
             <div className={cn("hidden xl:flex-grow xl:flex xl:justify-center", isMobile ? "hidden" : "xl:mx-4")}>
               <DesktopNav isScrolled={scrolled} isHomePage={isHomePage} navTextColor={textColorClass} />
+            </div>
+            
+            {/* Nav para pantalla mediana (md a lg) - Elementos principales */}
+            <div className={cn("hidden md:flex lg:flex xl:hidden flex-grow justify-center")}>
+              <TopNav />
             </div>
             
             <div className={cn("hidden xl:flex items-center space-x-2 lg:space-x-4")}>
@@ -214,7 +221,47 @@ const Header = () => {
               </Button>
             </div>
             
-            <div className={cn("flex items-center space-x-3 xl:hidden")}>
+            {/* Botones para pantallas medianas */}
+            <div className={cn("hidden md:flex lg:flex xl:hidden items-center space-x-2")}>
+              <button 
+                onClick={() => setSearchOpen(!searchOpen)} 
+                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
+                aria-expanded={searchOpen}
+              >
+                <Search className={cn("h-5 w-5", iconColorClass)} />
+              </button>
+              
+              <Button 
+                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
+                onClick={() => navigate('/tours')} 
+                size="sm"
+              >
+                Reservar
+              </Button>
+              
+              <button 
+                type="button" 
+                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
+                onClick={() => setIsMenuOpen(!isMenuOpen)} 
+                aria-expanded={isMenuOpen} 
+                aria-label="Menú principal"
+              >
+                <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
+                {isMenuOpen ? (
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                ) : (
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                )}
+              </button>
+            </div>
+            
+            {/* Botones para móvil */}
+            <div className={cn("flex items-center space-x-3 md:hidden")}>
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
