@@ -12,7 +12,7 @@ interface LanguageSelectorProps {
   currentLanguage: { code: string; name: string };
   languages: { code: string; name: string }[];
   onLanguageChange: (lang: { code: string; name: string }) => void;
-  className?: string; // Added className prop
+  className?: string;
 }
 
 const LanguageSelector = ({
@@ -21,7 +21,7 @@ const LanguageSelector = ({
   currentLanguage,
   languages,
   onLanguageChange,
-  className // Added className to component props
+  className
 }: LanguageSelectorProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);

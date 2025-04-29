@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -10,6 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/components/AuthContext";
 import LanguageSelector from "./navigation/LanguageSelector";
 import { useTranslation } from "@/contexts/TranslationContext";
+import { useLanguageStore } from "@/services/languageService";
 
 const TopNav = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -17,6 +17,7 @@ const TopNav = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const { user, signOut } = useAuth();
   const { t } = useTranslation();
+  const { languages, currentLanguage, setLanguage } = useLanguageStore();
   
   useEffect(() => {
     const handleScroll = () => {
@@ -41,6 +42,10 @@ const TopNav = () => {
     } catch (error) {
       console.error("Error al cerrar sesión:", error);
     }
+  };
+
+  const handleLanguageChange = (lang: { code: string; name: string }) => {
+    setLanguage(lang);
   };
 
   return (
@@ -73,7 +78,13 @@ const TopNav = () => {
               <Search className="h-5 w-5" />
             </Button>
             
-            <LanguageSelector isScrolled={scrolled} isHomePage={window.location.pathname === '/'} />
+            <LanguageSelector 
+              isScrolled={scrolled} 
+              isHomePage={window.location.pathname === '/'} 
+              currentLanguage={currentLanguage}
+              languages={languages}
+              onLanguageChange={handleLanguageChange}
+            />
             
             <Button
               variant="ghost"
