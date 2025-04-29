@@ -1,202 +1,119 @@
 
-import { useNavigate } from "react-router-dom";
-import { User, ShoppingCart } from "lucide-react";
+import { Link } from "react-router-dom";
+import { User, ChevronDown, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import {
-  TooltipProvider,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { useState, useRef, useEffect } from "react";
-import { useToast } from "@/components/ui/use-toast";
 
-interface UserMenuProps {
+type UserMenuProps = {
   user: any | null;
   onSignOut: () => void;
   onLoginClick: () => void;
-  isScrolled: boolean;
-  isHomePage: boolean;
-  cartItemCount?: number;
-}
+  isScrolled?: boolean;
+  isHomePage?: boolean;
+  cartItemCount: number;
+  minimal?: boolean;
+};
 
-const UserMenu = ({ user, onSignOut, onLoginClick, isScrolled, isHomePage, cartItemCount = 0 }: UserMenuProps) => {
-  const navigate = useNavigate();
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const { toast } = useToast();
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
+export default function UserMenu({
+  user,
+  onSignOut,
+  onLoginClick,
+  isScrolled = false,
+  isHomePage = false,
+  cartItemCount = 0,
+  minimal = false
+}: UserMenuProps) {
+  const textColorClass = isHomePage && !isScrolled ? "text-black" : "text-black";
   
-  // Limpiar timeout al desmontar el componente
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-    };
-  }, []);
-  
-  const handleOpenMenu = () => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setDropdownOpen(true);
-  };
+  if (minimal) {
+    return (
+      <div className="flex items-center space-x-2">
+        {cartItemCount > 0 && (
+          <Link 
+            to="/carrito" 
+            className="relative p-0.5 rounded-full transition-colors hover:bg-gray-100"
+            aria-label="Carrito de compras"
+          >
+            <ShoppingCart className={cn("h-5 w-5", textColorClass)} />
+            <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
+              {cartItemCount}
+            </span>
+          </Link>
+        )}
+        
+        {user ? (
+          <Button 
+            variant="ghost" 
+            size="icon"
+            className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", textColorClass)} 
+            onClick={onSignOut}
+            aria-label="Usuario"
+          >
+            <User className="h-5 w-5" />
+          </Button>
+        ) : null}
+      </div>
+    );
+  }
 
-  const handleCloseMenu = () => {
-    timeoutRef.current = setTimeout(() => {
-      setDropdownOpen(false);
-    }, 350); // Aumentado a 350ms para dar más tiempo
-  };
-
-  const handleMenuMouseEnter = () => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-  };
-
-  const handleCartClick = () => {
-    navigate('/carrito');
-  };
-
-  const handleDashboardClick = () => {
-    navigate('/dashboard');
-    setDropdownOpen(false);
-  };
-
-  const handleReservationsClick = () => {
-    navigate('/mis-reservas');
-    setDropdownOpen(false);
-  };
-
-  const handleSignOut = () => {
-    onSignOut();
-    setDropdownOpen(false);
-    // Removido el toast aquí para evitar mensajes duplicados
-  };
-  
-  // Determinar el color correcto para los iconos
-  const iconColors = isHomePage && !isScrolled 
-    ? "text-black" // En la página de inicio sin scroll
-    : "text-gray-700"; // En otras páginas o con scroll
-  
   return (
-    <div className="flex items-center space-x-2">
-      {/* Carrito de compras */}
-      <TooltipProvider>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button 
-              variant="ghost"
-              size="icon" 
-              className={cn(
-                "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors relative p-2",
-                iconColors,
-                "hover:text-red-600"
-              )}
-              onClick={handleCartClick}
-              aria-label="Carrito de compras"
-            >
-              <ShoppingCart className="h-5 w-5" />
-              {cartItemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-600 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">
-                  {cartItemCount}
-                </span>
-              )}
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>
-            <p>Carrito</p>
-          </TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
-
-      {/* Menú de usuario */}
-      {user ? (
-        <div 
-          ref={menuRef}
-          className="relative" 
-          onMouseEnter={handleOpenMenu}
-          onMouseLeave={handleCloseMenu}
+    <>
+      {cartItemCount > 0 && (
+        <Link 
+          to="/carrito" 
+          className="relative p-0.5 rounded-full transition-colors hover:bg-gray-100"
+          aria-label="Carrito de compras"
         >
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button 
-                  variant="ghost"
-                  size="icon" 
-                  className={cn(
-                    "flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors p-2",
-                    iconColors,
-                    "hover:text-red-600"
-                  )}
-                  aria-label="Mi cuenta"
-                  aria-expanded={dropdownOpen}
-                  aria-haspopup="menu"
-                >
-                  <User className="h-5 w-5" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Mi cuenta</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
+          <ShoppingCart className={cn("h-5 w-5", textColorClass)} />
+          <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
+            {cartItemCount}
+          </span>
+        </Link>
+      )}
+      
+      {user ? (
+        <div className="relative group">
+          <button 
+            className={cn(
+              "flex items-center gap-1 rounded-md px-2 py-1.5 transition-colors",
+              "hover:bg-gray-100"
+            )}
+            aria-expanded="false" 
+            aria-haspopup="menu"
+          >
+            <User className={cn("h-5 w-5", textColorClass)} />
+            <span className={cn("hidden 2xl:inline text-sm font-medium", textColorClass)}>Mi Cuenta</span>
+            <ChevronDown className={cn("h-4 w-4", textColorClass)} />
+          </button>
           
-          {/* Menú desplegable */}
-          {dropdownOpen && (
-            <div 
-              className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-[100]"
-              role="menu"
-              aria-orientation="vertical"
-              aria-labelledby="user-menu-button"
-              onMouseEnter={handleMenuMouseEnter}
-              onMouseLeave={handleCloseMenu}
-            >
-              <div 
-                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-red-600 cursor-pointer"
-                onClick={handleDashboardClick}
-                role="menuitem"
-              >
+          <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
+            <Link to="/perfil" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+              Mi Perfil
+            </Link>
+            <Link to="/mis-reservas" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+              Mis Reservas
+            </Link>
+            {user.user_metadata?.isAdmin && (
+              <Link to="/dashboard" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                 Dashboard
-              </div>
-              <div
-                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-red-600 cursor-pointer"
-                onClick={handleReservationsClick}
-                role="menuitem"
-              >
-                Mis Reservas
-              </div>
-              <div 
-                className="block w-full text-left px-5 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-red-600 cursor-pointer"
-                onClick={handleSignOut}
-                role="menuitem"
-              >
-                Cerrar Sesión
-              </div>
-            </div>
-          )}
+              </Link>
+            )}
+            <button onClick={onSignOut} className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+              Cerrar Sesión
+            </button>
+          </div>
         </div>
       ) : (
         <Button 
           variant="ghost" 
-          size="icon"
-          className={cn(
-            "rounded-full p-2",
-            iconColors,
-            "hover:bg-gray-100 hover:text-red-600"
-          )}
+          size="sm"
+          className={cn("flex items-center gap-1 rounded-md px-2 py-1.5 transition-colors", textColorClass)} 
           onClick={onLoginClick}
-          aria-label="Iniciar sesión"
         >
           <User className="h-5 w-5" />
+          <span className="hidden 2xl:inline">Iniciar Sesión</span>
         </Button>
       )}
-    </div>
+    </>
   );
-};
-
-export default UserMenu;
+}

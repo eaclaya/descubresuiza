@@ -40,7 +40,8 @@ const Header = () => {
   const [cartItemCount, setCartItemCount] = useState(0);
   const isMobile = useIsMobile();
   const isHomePage = location.pathname === "/";
-  const isMediumScreen = !isMobile && window.innerWidth < 1280; // Determinar pantalla mediana
+  const isSmallScreen = window.innerWidth < 768; // Para determinar pantallas pequeñas
+  const isMediumScreen = !isMobile && window.innerWidth < 1280; // Para determinar pantallas medianas
 
   // Evitar scroll cuando el menú está abierto y aplicar a body
   useEffect(() => {
@@ -221,8 +222,16 @@ const Header = () => {
               </Button>
             </div>
             
-            {/* Botones para pantallas medianas */}
+            {/* Botones para pantallas medianas - Mostrar de manera más completa */}
             <div className={cn("hidden md:flex lg:flex xl:hidden items-center space-x-2")}>
+              <LanguageSelector 
+                currentLanguage={currentLanguage} 
+                languages={languages} 
+                onLanguageChange={changeLanguage} 
+                isScrolled={scrolled} 
+                isHomePage={isHomePage} 
+              />
+              
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
@@ -231,6 +240,16 @@ const Header = () => {
               >
                 <Search className={cn("h-5 w-5", iconColorClass)} />
               </button>
+              
+              <UserMenu 
+                user={user} 
+                onSignOut={handleSignOut} 
+                onLoginClick={handleLoginClick} 
+                isScrolled={scrolled} 
+                isHomePage={isHomePage} 
+                cartItemCount={cartItemCount} 
+                minimal={true}
+              />
               
               <Button 
                 className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
@@ -242,7 +261,7 @@ const Header = () => {
               
               <button 
                 type="button" 
-                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
+                className={cn("md:hidden lg:flex p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
                 aria-label="Menú principal"

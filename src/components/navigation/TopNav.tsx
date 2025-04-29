@@ -38,6 +38,20 @@ export function TopNav({ className }: { className?: string }) {
       >
         Experiencias
       </Link>
+      <Link
+        to="/sobre-nosotros"
+        className="hidden sm:block text-sm font-medium transition-colors hover:text-red-600"
+        title="Sobre Nosotros"
+      >
+        Sobre Nosotros
+      </Link>
+      <Link
+        to="/contacto"
+        className="hidden sm:block text-sm font-medium transition-colors hover:text-red-600"
+        title="Contacto"
+      >
+        Contacto
+      </Link>
     </nav>
   );
 }
