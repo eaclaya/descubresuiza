@@ -1,124 +1,168 @@
-import { Phone, Mail, MapPin, Clock, Facebook, Twitter, Instagram, Youtube, CreditCard, Shield, Award } from "lucide-react";
+
 import { Link } from "react-router-dom";
+import { Facebook, Instagram, Twitter, Youtube, Mail, PhoneCall } from "lucide-react";
+import { useTranslation } from "@/context/LanguageContext";
+import { CONTACT_EMAIL, PHONE_NUMBER } from "@/utils/constants";
+
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
-  return <footer className="bg-gray-100 pt-16 pb-8">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-gray-200">
-          <div className="lg:col-span-2">
-            <h3 className="text-xl font-bold mb-4 text-red-600">Descubre Suiza</h3>
-            <p className="text-sm text-gray-600 mb-6">Tours personalizados para descubrir la belleza y cultura de Suiza con guías expertos en español. Desde 2019 creando experiencias únicas en el corazón de Europa.</p>
-            <div className="space-y-3">
-              <div className="flex items-center text-sm text-gray-600">
-                <Phone className="w-4 h-4 text-red-600 mr-3" />
-                <span>+41 783091813</span>
-              </div>
-              <div className="flex items-center text-sm text-gray-600">
-                <Mail className="w-4 h-4 text-red-600 mr-3" />
-                <a href="mailto:info@descubresuiza.com" className="hover:text-red-600">info@descubresuiza.com</a>
-              </div>
-              <div className="flex items-center text-sm text-gray-600">
-                <MapPin className="w-4 h-4 text-red-600 mr-3" />
-                <span>Wilenstrasse 36, 9532 Rickenbach (Thurgau), Suiza</span>
-              </div>
-              <div className="flex items-center text-sm text-gray-600">
-                <Clock className="w-4 h-4 text-red-600 mr-3" />
-                <span>Lun-Vie: 9:00-18:00 | Sáb: 10:00-14:00</span>
-              </div>
+  const { t, currentLanguage } = useTranslation();
+  
+  // Generate paths based on current language
+  const getPath = (esPath: string, enPath: string) => {
+    return currentLanguage === 'es' ? esPath : enPath;
+  };
+
+  return (
+    <footer className="bg-gray-900 text-gray-300">
+      <div className="container mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <Link to={currentLanguage === 'es' ? "/" : "/en"}>
+              <img 
+                src="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png"
+                alt={currentLanguage === 'es' ? "Descubre Suiza" : "Discover Switzerland"}
+                className="h-12 mb-4"
+              />
+            </Link>
+            <p className="text-sm mb-4">
+              {currentLanguage === 'es' 
+                ? "Tours privados y experiencias únicas en Suiza con guías locales expertos desde 2019." 
+                : "Private tours and unique experiences in Switzerland with expert local guides since 2019."}
+            </p>
+            <div className="flex space-x-4">
+              <a 
+                href="https://facebook.com/descubresuiza" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="hover:text-red-500 transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="h-5 w-5" />
+              </a>
+              <a 
+                href="https://instagram.com/descubresuiza" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="hover:text-red-500 transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram className="h-5 w-5" />
+              </a>
+              <a 
+                href="https://twitter.com/descubresuiza" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="hover:text-red-500 transition-colors"
+                aria-label="Twitter"
+              >
+                <Twitter className="h-5 w-5" />
+              </a>
+              <a 
+                href="https://youtube.com/c/descubresuiza" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="hover:text-red-500 transition-colors"
+                aria-label="YouTube"
+              >
+                <Youtube className="h-5 w-5" />
+              </a>
             </div>
           </div>
           
           <div>
-            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Tours Populares</h4>
+            <h3 className="text-white text-lg font-semibold mb-4">{t.common.footer.quickLinks}</h3>
             <ul className="space-y-2">
-              <li><Link to="/tours/zurich" className="text-sm text-gray-600 hover:text-red-600">Tour por Zúrich</Link></li>
-              <li><Link to="/tours/alpes" className="text-sm text-gray-600 hover:text-red-600">Alpes Suizos</Link></li>
-              <li><Link to="/tours/appenzell" className="text-sm text-gray-600 hover:text-red-600">Appenzell</Link></li>
-              <li><Link to="/tours/pack" className="text-sm text-gray-600 hover:text-red-600">Pack Suizo</Link></li>
-              <li><Link to="/tours/personalizado" className="text-sm text-gray-600 hover:text-red-600">Tour Personalizado</Link></li>
-              <li><Link to="/flota" className="text-sm text-gray-600 hover:text-red-600">Nuestra Flota</Link></li>
+              <li>
+                <Link to={getPath("/tours/zurich", "/en/tours/zurich")} className="hover:text-red-500 transition-colors">
+                  {currentLanguage === 'es' ? 'Tour de Zúrich' : 'Zurich Tour'}
+                </Link>
+              </li>
+              <li>
+                <Link to={getPath("/tours/alpes", "/en/tours/swiss-alps")} className="hover:text-red-500 transition-colors">
+                  {currentLanguage === 'es' ? 'Tour Alpes Suizos' : 'Swiss Alps Tour'}
+                </Link>
+              </li>
+              <li>
+                <Link to={getPath("/tours/appenzell", "/en/tours/appenzell")} className="hover:text-red-500 transition-colors">
+                  {currentLanguage === 'es' ? 'Tour de Appenzell' : 'Appenzell Tour'}
+                </Link>
+              </li>
+              <li>
+                <Link to={getPath("/tours/personalizado", "/en/tours/custom")} className="hover:text-red-500 transition-colors">
+                  {currentLanguage === 'es' ? 'Tour Personalizado' : 'Custom Tour'}
+                </Link>
+              </li>
             </ul>
           </div>
           
           <div>
-            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Servicios</h4>
+            <h3 className="text-white text-lg font-semibold mb-4">{t.common.footer.legalInformation}</h3>
             <ul className="space-y-2">
-              <li><Link to="/servicios/traslados" className="text-sm text-gray-600 hover:text-red-600">Traslados</Link></li>
-              <li><Link to="/servicios/fotografias" className="text-sm text-gray-600 hover:text-red-600">Fotografías</Link></li>
-              <li><Link to="/servicios/consultoria" className="text-sm text-gray-600 hover:text-red-600">Consultoría</Link></li>
-              <li><Link to="/servicios/guias" className="text-sm text-gray-600 hover:text-red-600">Guías</Link></li>
-              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Experiencias</Link></li>
-              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Contacto</Link></li>
+              <li>
+                <Link to={getPath("/politica-privacidad", "/en/privacy-policy")} className="hover:text-red-500 transition-colors">
+                  {t.common.footer.privacyPolicy}
+                </Link>
+              </li>
+              <li>
+                <Link to={getPath("/terminos-condiciones", "/en/terms-conditions")} className="hover:text-red-500 transition-colors">
+                  {t.common.footer.termsAndConditions}
+                </Link>
+              </li>
+              <li>
+                <Link to={getPath("/politica-cookies", "/en/cookies-policy")} className="hover:text-red-500 transition-colors">
+                  {t.common.footer.cookiesPolicy}
+                </Link>
+              </li>
+              <li>
+                <Link to={getPath("/faq", "/en/faq")} className="hover:text-red-500 transition-colors">
+                  {currentLanguage === 'es' ? 'Preguntas Frecuentes' : 'FAQ'}
+                </Link>
+              </li>
             </ul>
           </div>
           
           <div>
-            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Enlaces rápidos</h4>
-            <ul className="space-y-2">
-              <li><Link to="/sobre-nosotros" className="text-sm text-gray-600 hover:text-red-600">Sobre nosotros</Link></li>
-              <li><Link to="/nuestro-equipo" className="text-sm text-gray-600 hover:text-red-600">Nuestro equipo</Link></li>
-              <li><Link to="/faq" className="text-sm text-gray-600 hover:text-red-600">Preguntas frecuentes</Link></li>
-              <li><Link to="/testimonios" className="text-sm text-gray-600 hover:text-red-600">Testimonios</Link></li>
-              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Contacto</Link></li>
-              <li><Link to="/terminos-condiciones" className="text-sm text-gray-600 hover:text-red-600">Términos y condiciones</Link></li>
-              <li><Link to="/politica-privacidad" className="text-sm text-gray-600 hover:text-red-600">Política de privacidad</Link></li>
-              <li><Link to="/politica-cookies" className="text-sm text-gray-600 hover:text-red-600">Política de cookies</Link></li>
+            <h3 className="text-white text-lg font-semibold mb-4">{t.common.footer.contact}</h3>
+            <ul className="space-y-3">
+              <li className="flex items-start">
+                <Mail className="h-5 w-5 mr-2 text-red-500 flex-shrink-0 mt-0.5" />
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-red-500 transition-colors">
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
+              <li className="flex items-start">
+                <PhoneCall className="h-5 w-5 mr-2 text-red-500 flex-shrink-0 mt-0.5" />
+                <a href={`tel:${PHONE_NUMBER}`} className="hover:text-red-500 transition-colors">
+                  {PHONE_NUMBER}
+                </a>
+              </li>
+              <li className="pt-2">
+                <Link 
+                  to={getPath("/contacto", "/en/contact")} 
+                  className="inline-block px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md transition-colors"
+                >
+                  {t.common.buttons.contactUs}
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
         
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-gray-200">
-          <div className="flex items-center justify-center md:justify-start">
-            <CreditCard className="w-8 h-8 text-gray-400 mr-4" />
-            <div>
-              <h5 className="font-medium text-gray-700">Pago seguro</h5>
-              <p className="text-xs text-gray-500">Visa, Mastercard, PayPal</p>
-            </div>
-          </div>
-          
-          <div className="flex items-center justify-center">
-            <Shield className="w-8 h-8 text-gray-400 mr-4" />
-            <div>
-              <h5 className="font-medium text-gray-700">Viaje protegido</h5>
-              <p className="text-xs text-gray-500">Seguro incluido en todos los tours</p>
-            </div>
-          </div>
-          
-          <div className="flex items-center justify-center md:justify-end">
-            <Award className="w-8 h-8 text-gray-400 mr-4" />
-            <div>
-              <h5 className="font-medium text-gray-700">Reconocimientos</h5>
-              <p className="text-xs text-gray-500">Swiss Tourism Gold Partner</p>
-            </div>
-          </div>
-        </div>
-        
-        <div className="mt-10 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm text-gray-500 mb-4 md:mb-0">
-            &copy; {currentYear} Descubre Suiza. Todos los derechos reservados. IATA: 12345678
+        <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p className="text-sm">
+            &copy; {new Date().getFullYear()} {currentLanguage === 'es' ? 'Descubre Suiza' : 'Discover Switzerland'}. {t.common.footer.allRightsReserved}.
           </p>
-          <div className="flex space-x-6">
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Facebook">
-              <Facebook className="w-5 h-5" />
-            </a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Twitter">
-              <Twitter className="w-5 h-5" />
-            </a>
-            <a href="https://www.instagram.com/descubre_suiza/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Instagram">
-              <Instagram className="w-5 h-5" />
-            </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="YouTube">
-              <Youtube className="w-5 h-5" />
-            </a>
+          <div className="mt-4 md:mt-0">
+            <img 
+              src="/lovable-uploads/c295bfe1-ccc7-45a1-bc52-2125ebc80a28.png" 
+              alt="Switzerland Tourism Partner" 
+              className="h-12"
+            />
           </div>
-        </div>
-        
-        <div className="mt-8 text-center">
-          <p className="text-xs text-gray-400">
-            Las imágenes utilizadas son propiedad de Suiza Turismo y socios oficiales. Precios sujetos a disponibilidad.
-          </p>
         </div>
       </div>
-    </footer>;
+    </footer>
+  );
 };
+
 export default Footer;
