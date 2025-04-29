@@ -1,0 +1,121 @@
+
+{
+  "navigation": {
+    "home": "Inicio",
+    "tours": "Tours",
+    "services": "Servicios",
+    "experiences": "Experiencias en Suiza",
+    "about": "Sobre Nosotros",
+    "contact": "Contacto",
+    "book_now": "Reservar ahora",
+    "my_profile": "Mi Perfil",
+    "my_bookings": "Mis Reservas",
+    "dashboard": "Dashboard",
+    "sign_out": "Cerrar Sesión",
+    "sign_in": "Iniciar Sesión",
+    "search": "Buscar"
+  },
+  "home": {
+    "hero": {
+      "title": "Descubre la magia de Suiza",
+      "subtitle": "Tours privados con guías locales expertos",
+      "cta": "Reservar tour"
+    },
+    "features": {
+      "title": "¿Por qué elegirnos?",
+      "subtitle": "15+ años organizando tours exclusivos en Suiza"
+    },
+    "cta": {
+      "title": "Explora lo Mejor de Suiza",
+      "subtitle": "¿Buscas una experiencia única en Suiza?",
+      "description": "Diseñamos tours a medida que se adaptan perfectamente a tus intereses, tiempo y presupuesto. Nuestros guías locales te llevarán a descubrir la verdadera esencia de Suiza."
+    }
+  },
+  "tours": {
+    "search": "Buscar tours...",
+    "filters": "Filtros",
+    "location": "Ubicación",
+    "duration": "Duración",
+    "price_range": "Rango de precio",
+    "apply_filters": "Aplicar filtros",
+    "clear_filters": "Limpiar filtros",
+    "showing": "Mostrando",
+    "of": "de",
+    "available_tours": "tours disponibles",
+    "book_now": "Reservar ahora",
+    "from": "Desde",
+    "per_person": "por persona"
+  },
+  "contact": {
+    "title": "Contacto",
+    "subtitle": "Estamos aquí para ayudarte",
+    "form": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "message": "Mensaje",
+      "submit": "Enviar mensaje",
+      "success": "¡Mensaje enviado con éxito! Te responderemos a la brevedad.",
+      "error": "Ha ocurrido un error al enviar el mensaje. Por favor, inténtalo nuevamente."
+    }
+  },
+  "footer": {
+    "about": "Tours personalizados para descubrir la belleza y cultura de Suiza con guías expertos en español. Desde 2019 creando experiencias únicas en el corazón de Europa.",
+    "popular_tours": "Tours Populares",
+    "services": "Servicios",
+    "quick_links": "Enlaces rápidos",
+    "payment_secure": "Pago seguro",
+    "payment_methods": "Visa, Mastercard, PayPal",
+    "protected_travel": "Viaje protegido",
+    "insurance": "Seguro incluido en todos los tours",
+    "awards": "Reconocimientos",
+    "partner": "Swiss Tourism Gold Partner",
+    "rights_reserved": "Todos los derechos reservados"
+  },
+  "auth": {
+    "login": "Iniciar Sesión",
+    "register": "Registrarse",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "forgot_password": "¿Olvidaste tu contraseña?",
+    "no_account": "¿No tienes una cuenta?",
+    "have_account": "¿Ya tienes una cuenta?",
+    "sign_in": "Iniciar Sesión",
+    "sign_up": "Registrarse",
+    "reset_password": "Restablecer contraseña"
+  },
+  "notifications": {
+    "title": "Centro de Notificaciones",
+    "description": "Gestiona tus alertas y notificaciones",
+    "preferences": "Preferencias de notificación",
+    "email_notifications": "Notificaciones por email",
+    "email_description": "Recibe alertas sobre reservas y promociones por email",
+    "sms_notifications": "Notificaciones SMS",
+    "sms_description": "Recibe alertas urgentes por SMS",
+    "browser_notifications": "Notificaciones del navegador",
+    "browser_description": "Recibe notificaciones mientras navegas en el sitio web",
+    "save_preferences": "Guardar preferencias",
+    "recent": "Notificaciones recientes",
+    "mark_all_read": "Marcar todo como leído",
+    "no_notifications": "No tienes notificaciones",
+    "loading": "Cargando notificaciones..."
+  },
+  "user": {
+    "profile": "Perfil",
+    "account": "Mi Cuenta",
+    "bookings": "Mis Reservas",
+    "settings": "Configuración",
+    "logout": "Cerrar Sesión"
+  },
+  "booking": {
+    "success": "¡Tu reserva está confirmada!",
+    "details": "Detalles de la reserva",
+    "confirmation_sent": "Hemos enviado un correo electrónico de confirmación",
+    "thank_you": "Gracias por tu reserva"
+  },
+  "error": {
+    "general": "Ha ocurrido un error. Por favor, inténtalo nuevamente.",
+    "not_found": "Página no encontrada",
+    "payment_failed": "El pago ha fallado. Por favor, inténtalo nuevamente."
+  }
+}
