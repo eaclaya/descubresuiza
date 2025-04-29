@@ -2,67 +2,54 @@
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Flame } from "lucide-react";
-import { useTranslation } from "@/context/LanguageContext";
 
 export function MainNav({
   className,
   ...props
 }: React.HTMLAttributes<HTMLElement>) {
-  const { currentLanguage, t } = useTranslation();
-
-  // Generate paths based on current language
-  const zurichPath = currentLanguage === 'es' ? '/tours/zurich' : '/en/tours/zurich';
-  const alpesPath = currentLanguage === 'es' ? '/tours/alpes' : '/en/tours/swiss-alps';
-  const appenzellPath = currentLanguage === 'es' ? '/tours/appenzell' : '/en/tours/appenzell';
-  const packPath = currentLanguage === 'es' ? '/tours/pack' : '/en/tours/pack';
-  const customTourPath = currentLanguage === 'es' ? '/tours/personalizado' : '/en/tours/custom';
-
-  // Translations for tour titles
-  const mostDesired = currentLanguage === 'es' ? 'Lo más deseado' : 'Most popular';
-
   return (
     <nav
       className={cn("flex items-center space-x-4 lg:space-x-6", className)}
       {...props}
     >
       <Link
-        to={zurichPath}
+        to="/tours/zurich"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title={t.tours.tourTypes.zurich}
+        title="Tour de Zúrich"
       >
-        {t.tours.tourTypes.zurich === 'Zurich Tour' ? 'Zurich' : 'Zúrich'}
+        Zúrich
       </Link>
       <Link
-        to={alpesPath}
+        to="/tours/alpes"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title={t.tours.tourTypes.alpes}
+        title="Tour de los Alpes Suizos"
       >
-        {t.tours.tourTypes.alpes === 'Swiss Alps Tour' ? 'Swiss Alps' : 'Alpes Suizos'}
+        Alpes Suizos
       </Link>
       <Link
-        to={appenzellPath}
+        to="/tours/appenzell"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title={t.tours.tourTypes.appenzell}
+        title="Tour de Appenzell"
       >
         Appenzell
       </Link>
       <Link
-        to={packPath}
+        to="/tours/pack"
         className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
-        title={t.tours.tourTypes.pack}
+        title="Pack Promocional de Tours"
       >
-        {t.tours.tourTypes.pack === 'Promotional Pack' ? 'Promo Pack' : 'Pack Promocional'}
+        Pack Promocional
         <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
           <Flame className="h-3 w-3 mr-0.5" />
-          {mostDesired}
+          Lo más deseado
         </span>
       </Link>
       <Link
-        to={customTourPath}
+        to="/tours/personalizado"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title={t.tours.tourTypes.personalizado}
+        title="Crea tu tour a medida"
       >
-        {t.tours.tourTypes.personalizado === 'Custom Tour' ? 'Custom Tour' : 'Tour Personalizado'}
+        Tour Personalizado
       </Link>
     </nav>
   );

@@ -12,9 +12,7 @@ Disallow: /login/reset-password
 Disallow: /checkout/
 Disallow: /dashboard
 Disallow: /mis-reservas
-Disallow: /en/my-bookings
 Disallow: /carrito
-Disallow: /en/cart
 
 # Allow search engines to access resources
 Allow: /*.js
@@ -33,11 +31,6 @@ Allow: /servicios/
 Allow: /blog/
 Allow: /sobre-nosotros/
 Allow: /experiencias/
-Allow: /en/tours/
-Allow: /en/services/
-Allow: /en/blog/
-Allow: /en/about-us/
-Allow: /en/experiences/
 
 # Sitemap location
 Sitemap: https://descubresuiza.com/sitemap.xml
