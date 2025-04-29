@@ -2,63 +2,54 @@
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Flame } from "lucide-react";
-import { useTranslation } from "@/contexts/TranslationContext";
-
-export interface MainNavProps {
-  className?: string;
-}
 
 export function MainNav({
   className,
   ...props
-}: MainNavProps) {
-  const { t, currentLanguage } = useTranslation();
-  
-  const prefix = currentLanguage === 'es' ? '' : `/${currentLanguage}`;
-  
+}: React.HTMLAttributes<HTMLElement>) {
   return (
     <nav
       className={cn("flex items-center space-x-4 lg:space-x-6", className)}
       {...props}
     >
       <Link
-        to={`${prefix}/tours/zurich`}
+        to="/tours/zurich"
         className="text-sm font-medium transition-colors hover:text-red-600"
         title="Tour de Zúrich"
       >
-        Zürich
+        Zúrich
       </Link>
       <Link
-        to={`${prefix}/tours/alpes`}
+        to="/tours/alpes"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title={currentLanguage === 'es' ? "Tour de los Alpes Suizos" : "Swiss Alps Tour"}
+        title="Tour de los Alpes Suizos"
       >
-        {currentLanguage === 'es' ? "Alpes Suizos" : "Swiss Alps"}
+        Alpes Suizos
       </Link>
       <Link
-        to={`${prefix}/tours/appenzell`}
+        to="/tours/appenzell"
         className="text-sm font-medium transition-colors hover:text-red-600"
         title="Tour de Appenzell"
       >
         Appenzell
       </Link>
       <Link
-        to={`${prefix}/tours/pack`}
+        to="/tours/pack"
         className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
-        title={currentLanguage === 'es' ? "Pack Promocional de Tours" : "Promotional Tour Package"}
+        title="Pack Promocional de Tours"
       >
-        {currentLanguage === 'es' ? "Pack Promocional" : "Promo Pack"}
+        Pack Promocional
         <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
           <Flame className="h-3 w-3 mr-0.5" />
-          {currentLanguage === 'es' ? "Lo más deseado" : "Most wanted"}
+          Lo más deseado
         </span>
       </Link>
       <Link
-        to={`${prefix}/tours/personalizado`}
+        to="/tours/personalizado"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title={currentLanguage === 'es' ? "Crea tu tour a medida" : "Create your custom tour"}
+        title="Crea tu tour a medida"
       >
-        {currentLanguage === 'es' ? "Tour Personalizado" : "Custom Tour"}
+        Tour Personalizado
       </Link>
     </nav>
   );

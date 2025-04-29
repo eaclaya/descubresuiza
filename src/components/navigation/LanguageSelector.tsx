@@ -1,87 +1,50 @@
 
-import { useState, useRef, useEffect } from 'react';
-import { ChevronDown } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { translatePath } from '@/services/languageService';
+import { cn } from "@/lib/utils";
+import { Globe, ChevronDown } from "lucide-react";
 
-export interface LanguageSelectorProps {
+interface LanguageSelectorProps {
+  currentLanguage: { code: string; name: string };
+  languages: Array<{ code: string; name: string }>;
+  onLanguageChange: (lang: { code: string; name: string }) => void;
   isScrolled: boolean;
   isHomePage: boolean;
-  currentLanguage: { code: string; name: string };
-  languages: { code: string; name: string }[];
-  onLanguageChange: (lang: { code: string; name: string }) => void;
-  className?: string;
 }
 
-const LanguageSelector = ({
-  isScrolled,
-  isHomePage,
-  currentLanguage,
-  languages,
+const LanguageSelector = ({ 
+  currentLanguage, 
+  languages, 
   onLanguageChange,
-  className
+  isScrolled,
+  isHomePage
 }: LanguageSelectorProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
-
-  const handleLanguageChange = (lang: { code: string; name: string }) => {
-    onLanguageChange(lang);
-    
-    const newPath = translatePath(location.pathname, lang.code);
-    navigate(newPath);
-    
-    setIsOpen(false);
-  };
-
   return (
-    <div className={cn("relative", className)} ref={dropdownRef}>
-      <Button
-        variant="ghost"
-        size="sm"
+    <div className="relative group">
+      <button 
+        type="button" 
         className={cn(
-          "flex items-center gap-1",
-          isScrolled || !isHomePage ? "text-gray-700 hover:text-red-600" : "text-gray-800 hover:text-gray-700"
-        )}
-        onClick={() => setIsOpen(!isOpen)}
+          "flex items-center gap-1 transition-colors",
+          isScrolled || !isHomePage
+            ? "text-black hover:text-red-600" 
+            : "text-black hover:text-red-600"
+        )} 
+        aria-expanded="false" 
+        aria-haspopup="true"
       >
-        <span>{currentLanguage.name}</span>
+        <Globe className="h-5 w-5" />
+        <span className="text-sm font-medium">{currentLanguage.code.toUpperCase()}</span>
         <ChevronDown className="h-4 w-4" />
-      </Button>
-      {isOpen && (
-        <div className="absolute right-0 mt-2 w-40 rounded-md bg-white shadow-lg py-1 z-50">
-          {languages.map((language) => (
-            <button
-              key={language.code}
-              className={cn(
-                "block w-full text-left px-4 py-2 text-sm hover:bg-gray-100",
-                currentLanguage.code === language.code
-                  ? "text-red-600 font-medium"
-                  : "text-gray-700"
-              )}
-              onClick={() => handleLanguageChange(language)}
-            >
-              {language.name}
-            </button>
-          ))}
-        </div>
-      )}
+      </button>
+      <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
+        {languages.map(lang => (
+          <button 
+            key={lang.code} 
+            onClick={() => onLanguageChange(lang)} 
+            className={`block w-full text-left px-4 py-2 text-sm ${currentLanguage.code === lang.code ? "bg-red-50 text-red-600" : "text-gray-700 hover:bg-gray-100"}`}
+          >
+            {lang.name}
+          </button>
+        ))}
+      </div>
     </div>
   );
 };

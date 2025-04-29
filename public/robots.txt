@@ -25,30 +25,12 @@ Allow: /*.gif
 Allow: /*.webp
 Allow: /lovable-uploads/
 
-# Explicitly allow important content directories in all languages
+# Explicitly allow important content directories
 Allow: /tours/
 Allow: /servicios/
 Allow: /blog/
 Allow: /sobre-nosotros/
 Allow: /experiencias/
-
-Allow: /en/tours/
-Allow: /en/services/
-Allow: /en/blog/
-Allow: /en/about-us/
-Allow: /en/experiences/
-
-Allow: /de/tours/
-Allow: /de/dienstleistungen/
-Allow: /de/blog/
-Allow: /de/uber-uns/
-Allow: /de/erlebnisse/
-
-Allow: /fr/tours/
-Allow: /fr/services/
-Allow: /fr/blog/
-Allow: /fr/a-propos/
-Allow: /fr/experiences/
 
 # Sitemap location
 Sitemap: https://descubresuiza.com/sitemap.xml

@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { TourCard } from "./TourCard";
 import { Tour, TourPlans } from "../ToursPage";
 import { FileSearch } from "lucide-react";
-import { useTranslation } from "@/contexts/TranslationContext";
 
 interface ToursListProps {
   loading: boolean;
@@ -30,8 +29,6 @@ export const ToursList = ({
   resetFilters,
   showTotal = true
 }: ToursListProps) => {
-  const { t } = useTranslation();
-  
   // Filtrar solo los tours permitidos
   const filteredTours = tours.filter(tour => ALLOWED_TOURS.includes(tour.id));
   
@@ -39,7 +36,7 @@ export const ToursList = ({
     return (
       <div className="flex flex-col items-center justify-center py-20">
         <div className="animate-spin rounded-full h-16 w-16 border-t-3 border-b-3 border-red-600"></div>
-        <p className="mt-4 text-gray-600">{t('tours.loading')}</p>
+        <p className="mt-4 text-gray-600">Cargando tours disponibles...</p>
       </div>
     );
   }
@@ -50,14 +47,14 @@ export const ToursList = ({
         <div className="flex justify-center mb-6">
           <FileSearch className="h-16 w-16 text-gray-400" />
         </div>
-        <h3 className="text-xl font-semibold text-gray-700 mb-2">{t('tours.no_results')}</h3>
-        <p className="text-gray-500 mb-6 max-w-md mx-auto">{t('tours.no_results_message')}</p>
+        <h3 className="text-xl font-semibold text-gray-700 mb-2">No se encontraron tours</h3>
+        <p className="text-gray-500 mb-6 max-w-md mx-auto">No se encontraron tours que coincidan con tu búsqueda. Intenta ajustar los filtros o buscar otra experiencia.</p>
         <Button 
           variant="outline" 
           onClick={resetFilters} 
           className="px-8 py-2 border-red-500 text-red-600 hover:bg-red-50"
         >
-          {t('tours.clear_filters')}
+          Limpiar filtros
         </Button>
       </div>
     );
@@ -84,7 +81,7 @@ export const ToursList = ({
       {showTotal && filteredTours.length > 0 && (
         <div className="flex justify-center mt-10">
           <p className="text-gray-600">
-            {t('tours.showing')} {filteredTours.length} {t('tours.of')} {filteredTours.length} {t('tours.available_tours')}
+            Mostrando {filteredTours.length} de {filteredTours.length} tours disponibles
           </p>
         </div>
       )}
