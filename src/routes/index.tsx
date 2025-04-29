@@ -1,4 +1,3 @@
-
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import Index from "@/pages/Index";
 import Index_Updated from "@/pages/Index_Updated";
@@ -26,7 +25,8 @@ import EnglishNotFound from "@/pages/en/NotFound";
 import EnglishFAQ from "@/pages/en/FAQ";
 import EnglishIndex from "@/pages/en/Index";
 
-export const router = createBrowserRouter([
+// This router definition is now used for reference only since we're using BrowserRouter directly in main.tsx
+export const routes = [
   // Spanish routes (default)
   {
     path: "/",
@@ -162,4 +162,4 @@ export const router = createBrowserRouter([
     path: "*",
     element: <NotFound />,
   }
-]);
+];

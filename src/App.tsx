@@ -1,9 +1,8 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/components/AuthContext";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import Index_Updated from "./pages/Index_Updated";
@@ -170,17 +169,15 @@ const AppRoutes = () => {
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <AuthProvider>
-          <TooltipProvider>
-            <ScrollToTop />
-            <Toaster />
-            <Sonner />
-            <AppRoutes />
-            <CookieConsent />
-          </TooltipProvider>
-        </AuthProvider>
-      </BrowserRouter>
+      <AuthProvider>
+        <TooltipProvider>
+          <ScrollToTop />
+          <Toaster />
+          <Sonner />
+          <AppRoutes />
+          <CookieConsent />
+        </TooltipProvider>
+      </AuthProvider>
     </QueryClientProvider>
   </HelmetProvider>
 );
