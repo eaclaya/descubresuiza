@@ -6,8 +6,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/components/AuthContext";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-
-// Spanish Pages
 import Index_Updated from "./pages/Index_Updated";
 import NotFound from "./pages/NotFound";
 import Tours from "./pages/tours";
@@ -47,9 +45,6 @@ import GuiasPage from "./pages/servicios/guias/GuiasPage";
 import Header from "./components/Header";
 import SwissProgressBar from "./components/SwissProgressBar";
 
-// English Pages
-import EnglishHome from "./pages/en/Index";
-
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
   
@@ -83,7 +78,6 @@ const AppRoutes = () => {
       <SwissProgressBar />
       <Header />
       <Routes>
-        {/* Spanish Routes */}
         <Route path="/" element={<Index_Updated />} />
         <Route path="/tours" element={<Tours />} />
         <Route path="/tour/:tourId" element={<TourDetail />} />
@@ -165,26 +159,6 @@ const AppRoutes = () => {
         <Route path="/servicios/traslados" element={<TransladosPage />} />
         <Route path="/servicios/fotografias" element={<FotografiasPage />} />
         <Route path="/servicios/guias" element={<GuiasPage />} />
-
-        {/* ENGLISH ROUTES */}
-        <Route path="/en" element={<EnglishHome />} />
-        <Route path="/en/tours" element={<EnglishHome />} />
-        <Route path="/en/tours/zurich/*" element={<EnglishHome />} />
-        <Route path="/en/tours/alpes/*" element={<EnglishHome />} />
-        <Route path="/en/tours/appenzell/*" element={<EnglishHome />} />
-        <Route path="/en/tours/pack/*" element={<EnglishHome />} />
-        <Route path="/en/tours/personalizado/*" element={<EnglishHome />} />
-        <Route path="/en/sobre-nosotros/*" element={<EnglishHome />} />
-        <Route path="/en/nuestro-equipo/*" element={<EnglishHome />} />
-        <Route path="/en/contacto/*" element={<EnglishHome />} />
-        <Route path="/en/experiencias/*" element={<EnglishHome />} />
-        <Route path="/en/testimonios/*" element={<EnglishHome />} />
-        <Route path="/en/faq/*" element={<EnglishHome />} />
-        <Route path="/en/flota/*" element={<EnglishHome />} />
-        <Route path="/en/servicios/*" element={<EnglishHome />} />
-        <Route path="/en/politica-privacidad/*" element={<EnglishHome />} />
-        <Route path="/en/terminos-condiciones/*" element={<EnglishHome />} />
-        <Route path="/en/politica-cookies/*" element={<EnglishHome />} />
         
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />

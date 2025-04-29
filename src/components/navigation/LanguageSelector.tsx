@@ -1,7 +1,6 @@
 
 import { cn } from "@/lib/utils";
 import { Globe, ChevronDown } from "lucide-react";
-import { useNavigate, useLocation } from "react-router-dom";
 
 interface LanguageSelectorProps {
   currentLanguage: { code: string; name: string };
@@ -18,29 +17,6 @@ const LanguageSelector = ({
   isScrolled,
   isHomePage
 }: LanguageSelectorProps) => {
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const handleLanguageChange = (lang: { code: string; name: string }) => {
-    // Primero notificamos al componente padre del cambio de idioma
-    onLanguageChange(lang);
-    
-    // Luego redirigimos a la URL correspondiente según el idioma seleccionado
-    const currentPath = location.pathname;
-    
-    if (lang.code === 'es') {
-      // Si el idioma seleccionado es español y estamos en una ruta en inglés, redirigir a la versión española
-      if (currentPath.startsWith('/en')) {
-        navigate(currentPath.replace(/^\/en/, ''));
-      }
-    } else if (lang.code === 'en') {
-      // Si el idioma seleccionado es inglés y NO estamos en una ruta en inglés, redirigir a la versión inglesa
-      if (!currentPath.startsWith('/en')) {
-        navigate(`/en${currentPath}`);
-      }
-    }
-  };
-
   return (
     <div className="relative group">
       <button 
@@ -62,7 +38,7 @@ const LanguageSelector = ({
         {languages.map(lang => (
           <button 
             key={lang.code} 
-            onClick={() => handleLanguageChange(lang)} 
+            onClick={() => onLanguageChange(lang)} 
             className={`block w-full text-left px-4 py-2 text-sm ${currentLanguage.code === lang.code ? "bg-red-50 text-red-600" : "text-gray-700 hover:bg-gray-100"}`}
           >
             {lang.name}
