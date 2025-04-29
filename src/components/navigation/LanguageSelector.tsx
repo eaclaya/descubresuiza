@@ -57,7 +57,7 @@ const LanguageSelector = ({
         size="sm"
         className={cn(
           "flex items-center gap-1",
-          isScrolled || !isHomePage ? "text-gray-700 hover:text-red-600" : "text-white hover:text-white/80"
+          isScrolled || !isHomePage ? "text-gray-700 hover:text-red-600" : "text-gray-800 hover:text-gray-700"
         )}
         onClick={() => setIsOpen(!isOpen)}
       >
