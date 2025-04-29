@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, ChevronDown } from "lucide-react";
@@ -78,7 +77,6 @@ export default function Header() {
               currentLanguage={currentLanguage}
               languages={languages}
               onLanguageChange={handleLanguageChange}
-              className="" // Now we can safely pass className
             />
 
             {/* Secondary Menu */}
