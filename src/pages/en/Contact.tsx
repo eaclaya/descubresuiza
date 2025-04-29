@@ -1,249 +1,204 @@
 
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useState } from "react";
 import { useToast } from "@/components/ui/use-toast";
-import { useTranslation } from "@/contexts/TranslationContext";
+import { MapPin, Phone, Mail } from "lucide-react"; // Added missing imports here
 
-const Contact = () => {
-  const { t } = useTranslation();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: ""
-  });
+const formSchema = z.object({
+  name: z.string().min(2, { message: "Name must be at least 2 characters" }),
+  email: z.string().email({ message: "Please enter a valid email address" }),
+  message: z.string().min(10, { message: "Message must be at least 10 characters" }),
+});
+
+type FormValues = z.infer<typeof formSchema>;
+
+const ContactEN = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  
   const { toast } = useToast();
   
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-  
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      message: "",
+    },
+  });
+
+  const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
     
-    // Simulate form submission
+    // Simulate API call
     setTimeout(() => {
-      toast({
-        title: t('contact.form.success'),
-        description: "",
-        duration: 5000,
-      });
-      
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        message: ""
-      });
-      
+      console.log("Form data:", data);
       setIsSubmitting(false);
-    }, 1500);
+      form.reset();
+      
+      toast({
+        title: "Message sent",
+        description: "We'll get back to you as soon as possible",
+      });
+    }, 1000);
   };
-  
+
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Contact Us | Discover Switzerland</title>
+        <title>Contact | Discover Switzerland | Book Tours & Experiences</title>
         <meta 
           name="description" 
-          content="Contact Discover Switzerland for personalized tours, experiences, and services. Our team of expert local guides is ready to help you plan your perfect Swiss adventure." 
+          content="Contact Discover Switzerland for private tours in Zürich, Swiss Alps, Appenzell and more. Custom tours available. Book your Swiss experience now."
         />
+        <meta property="og:title" content="Contact | Discover Switzerland | Book Tours & Experiences" />
+        <meta property="og:description" content="Contact Discover Switzerland for private tours in Zürich, Swiss Alps, Appenzell and more. Custom tours available. Book your Swiss experience now." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://descubresuiza.com/en/contact" />
+        <meta property="og:image" content="/lovable-uploads/6930c7d3-88a2-4e06-b8c8-5955ad800ec0.png" />
         <link rel="canonical" href="https://descubresuiza.com/en/contact" />
+        <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/contacto" />
+        <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/contact" />
       </Helmet>
-      
+
       <Header />
       
-      <main className="flex-grow pt-24">
-        <section className="container mx-auto px-4 py-12">
-          <div className="max-w-5xl mx-auto">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="text-center mb-16"
-            >
-              <h1 className="text-4xl font-bold mb-4 text-gray-900">Contact Us</h1>
-              <p className="text-xl text-gray-600">
-                We're here to help plan your perfect Swiss adventure
-              </p>
-            </motion.div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              <motion.div 
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                <h2 className="text-2xl font-bold mb-6 text-gray-900">Get in touch</h2>
-                <p className="text-gray-600 mb-8">
-                  Have questions about our tours or need a custom itinerary? Our team is ready to assist you with all your Swiss travel needs.
-                </p>
+      <main className="flex-grow pt-28 pb-20">
+        <div className="container mx-auto px-4">
+          <h1 className="text-3xl md:text-4xl font-bold text-center mb-2">Contact Us</h1>
+          <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+            Have questions about our tours? Want to book a custom experience? Contact us and we'll get back to you as soon as possible.
+          </p>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start max-w-6xl mx-auto">
+            {/* Contact Information */}
+            <div className="lg:col-span-1">
+              <div className="bg-white rounded-lg shadow-md p-6">
+                <h2 className="text-xl font-semibold mb-6">Contact Information</h2>
                 
                 <div className="space-y-6">
                   <div className="flex items-start">
-                    <div className="mt-1 bg-red-100 p-2 rounded-full text-red-600 mr-4">
-                      <MapPin className="h-5 w-5" />
-                    </div>
+                    <MapPin className="h-6 w-6 text-red-600 mr-3 mt-1" />
                     <div>
-                      <h3 className="font-semibold text-gray-900">Our Location</h3>
-                      <p className="text-gray-600">Wilenstrasse 36, 9532 Rickenbach (Thurgau), Switzerland</p>
+                      <p className="font-medium">Address</p>
+                      <address className="not-italic text-gray-600">
+                        Bahnhofstrasse 42<br />
+                        8001 Zürich<br />
+                        Switzerland
+                      </address>
                     </div>
                   </div>
                   
                   <div className="flex items-start">
-                    <div className="mt-1 bg-red-100 p-2 rounded-full text-red-600 mr-4">
-                      <Phone className="h-5 w-5" />
-                    </div>
+                    <Phone className="h-6 w-6 text-red-600 mr-3 mt-1" />
                     <div>
-                      <h3 className="font-semibold text-gray-900">Phone</h3>
-                      <p className="text-gray-600">+41 783091813</p>
-                      <p className="text-gray-500 text-sm">Mon-Fri: 9am - 6pm | Sat: 10am - 2pm (CET)</p>
+                      <p className="font-medium">Phone</p>
+                      <a href="tel:+41445550123" className="text-gray-600 hover:text-red-600 transition-colors">
+                        +41 44 555 01 23
+                      </a>
                     </div>
                   </div>
                   
                   <div className="flex items-start">
-                    <div className="mt-1 bg-red-100 p-2 rounded-full text-red-600 mr-4">
-                      <Mail className="h-5 w-5" />
-                    </div>
+                    <Mail className="h-6 w-6 text-red-600 mr-3 mt-1" />
                     <div>
-                      <h3 className="font-semibold text-gray-900">Email</h3>
-                      <a href="mailto:info@descubresuiza.com" className="text-blue-600 hover:text-blue-800">
+                      <p className="font-medium">Email</p>
+                      <a href="mailto:info@descubresuiza.com" className="text-gray-600 hover:text-red-600 transition-colors">
                         info@descubresuiza.com
                       </a>
-                      <p className="text-gray-500 text-sm">We respond within 24 hours</p>
                     </div>
                   </div>
                 </div>
-              </motion.div>
-              
-              <motion.div 
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                className="bg-white rounded-lg shadow-lg p-8"
-              >
-                <h2 className="text-2xl font-bold mb-6 text-gray-900">Send us a message</h2>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-                      Name
-                    </label>
-                    <Input 
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Your name"
-                      required
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                      Email
-                    </label>
-                    <Input 
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="your.email@example.com"
-                      required
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-                      Phone
-                    </label>
-                    <Input 
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="+41 XX XXX XX XX"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
-                      Message
-                    </label>
-                    <Textarea 
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="How can we help you?"
-                      className="min-h-[150px]"
-                      required
-                    />
-                  </div>
-                  
-                  <Button 
-                    type="submit" 
-                    className="w-full bg-red-600 hover:bg-red-700 text-white" 
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? "Sending..." : "Send Message"}
-                  </Button>
-                </form>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-        
-        <section className="py-12 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <div className="max-w-5xl mx-auto">
-              <h2 className="text-2xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="font-bold text-lg mb-2">How far in advance should I book a tour?</h3>
-                  <p className="text-gray-600">
-                    We recommend booking at least 2-3 weeks in advance for standard tours, and 1-2 months for custom or peak season tours to ensure availability.
-                  </p>
-                </div>
                 
-                <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="font-bold text-lg mb-2">What languages do your guides speak?</h3>
-                  <p className="text-gray-600">
-                    Our guides are fluent in Spanish, English, German, and French. Some guides also speak Italian or Portuguese.
-                  </p>
-                </div>
-                
-                <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="font-bold text-lg mb-2">Do you offer pickup from my hotel?</h3>
-                  <p className="text-gray-600">
-                    Yes, we offer pickup and drop-off service from hotels in Zurich, Lucerne, and other major Swiss cities for most of our tours.
-                  </p>
-                </div>
-                
-                <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="font-bold text-lg mb-2">What is your cancellation policy?</h3>
-                  <p className="text-gray-600">
-                    We offer a flexible cancellation policy with full refunds up to 24 hours before your tour starts. Please check specific tour terms for details.
-                  </p>
+                <div className="mt-8 pt-6 border-t border-gray-100">
+                  <h3 className="text-lg font-medium mb-3">Business Hours</h3>
+                  <ul className="space-y-2 text-gray-600">
+                    <li className="flex justify-between">
+                      <span>Monday - Friday:</span>
+                      <span>9:00 AM - 6:00 PM</span>
+                    </li>
+                    <li className="flex justify-between">
+                      <span>Saturday:</span>
+                      <span>10:00 AM - 4:00 PM</span>
+                    </li>
+                    <li className="flex justify-between">
+                      <span>Sunday:</span>
+                      <span>Closed</span>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
+            
+            {/* Contact Form */}
+            <div className="lg:col-span-2">
+              <div className="bg-white rounded-lg shadow-md p-6">
+                <h2 className="text-xl font-semibold mb-6">Send Us a Message</h2>
+                
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <FormField
+                      control={form.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Name</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Your name" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <FormField
+                      control={form.control}
+                      name="email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Email</FormLabel>
+                          <FormControl>
+                            <Input placeholder="your@email.com" {...field} type="email" />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <FormField
+                      control={form.control}
+                      name="message"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Message</FormLabel>
+                          <FormControl>
+                            <Textarea 
+                              placeholder="How can we help you? Let us know about your tour preferences, questions, or special requests."
+                              className="min-h-[150px]"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <Button type="submit" className="w-full" disabled={isSubmitting}>
+                      {isSubmitting ? "Sending..." : "Send Message"}
+                    </Button>
+                  </form>
+                </Form>
+              </div>
+            </div>
           </div>
-        </section>
+        </div>
       </main>
       
       <Footer />
@@ -251,4 +206,4 @@ const Contact = () => {
   );
 };
 
-export default Contact;
+export default ContactEN;
