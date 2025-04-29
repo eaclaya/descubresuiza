@@ -27,7 +27,19 @@ serve(async (req) => {
     // Get order details
     const { data: order } = await supabaseAdmin
       .from('orders')
-      .select('*, tours(*), user_id')
+      .select(`
+        id, 
+        booking_date, 
+        number_of_people, 
+        total_price, 
+        status, 
+        tours:tour_id (
+          id, 
+          title, 
+          description, 
+          image_url
+        )
+      `)
       .eq('id', orderId)
       .single();
 
@@ -68,6 +80,9 @@ serve(async (req) => {
       `Tour con Descubre Suiza: ${order.tour_name}`
     );
 
+    // Get the actual domain from the request URL
+    const domain = new URL(req.headers.get('origin') || 'https://descubresuiza.com').origin;
+
     // Send confirmation email
     const { data, error } = await resend.emails.send({
       from: 'Descubre Suiza <onboarding@resend.dev>',
@@ -92,7 +107,7 @@ serve(async (req) => {
             </div>
 
             <div style="margin: 30px 0; text-align: center;">
-              <a href="${req.headers.get('origin')}/dashboard" 
+              <a href="${domain}/dashboard" 
                  style="background: #dc2626; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: bold;">
                 Ver mi reserva
               </a>
@@ -125,8 +140,8 @@ serve(async (req) => {
           <footer style="background-color: #f3f4f6; padding: 20px; text-align: center; color: #6b7280; font-size: 14px;">
             <p>© ${new Date().getFullYear()} Descubre Suiza. Todos los derechos reservados.</p>
             <div style="margin: 10px 0;">
-              <a href="${req.headers.get('origin')}/politica-privacidad" style="color: #6b7280; margin: 0 10px;">Política de Privacidad</a>
-              <a href="${req.headers.get('origin')}/terminos-condiciones" style="color: #6b7280; margin: 0 10px;">Términos y Condiciones</a>
+              <a href="${domain}/politica-privacidad" style="color: #6b7280; margin: 0 10px;">Política de Privacidad</a>
+              <a href="${domain}/terminos-condiciones" style="color: #6b7280; margin: 0 10px;">Términos y Condiciones</a>
             </div>
             <div style="margin-top: 10px;">
               <a href="https://facebook.com/descubresuiza" style="color: #6b7280; margin: 0 10px;">Facebook</a>

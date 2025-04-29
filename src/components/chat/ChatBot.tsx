@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Loader2, Send } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { SITE_DOMAIN } from "@/utils/constants";
 
 interface Message {
   role: 'user' | 'assistant';
@@ -33,7 +34,7 @@ export function ChatBot() {
 
     try {
       const { data, error } = await supabase.functions.invoke('chat-bot', {
-        body: { message: userMessage }
+        body: { message: userMessage, domain: SITE_DOMAIN }
       });
 
       if (error) throw error;

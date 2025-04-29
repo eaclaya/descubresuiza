@@ -53,12 +53,15 @@ serve(async (req) => {
       quantity: item.quantity,
     }))
 
+    // Use the returnUrl provided by the client or fallback to a domain from the request
+    const domain = returnUrl || new URL(req.headers.get('origin') || 'https://descubresuiza.com').origin;
+
     // Create Stripe checkout session
     const session = await stripe.checkout.sessions.create({
       line_items: lineItems,
       mode: 'payment',
-      success_url: `${returnUrl}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${returnUrl}/payment-canceled`,
+      success_url: `${domain}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${domain}/payment-canceled`,
       customer_email: email,
       locale: 'es',
       allow_promotion_codes: true,
