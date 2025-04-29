@@ -4,10 +4,14 @@ import { cn } from "@/lib/utils";
 import { Flame } from "lucide-react";
 import { useTranslation } from "@/contexts/TranslationContext";
 
+export interface MainNavProps {
+  className?: string;
+}
+
 export function MainNav({
   className,
   ...props
-}: React.HTMLAttributes<HTMLElement>) {
+}: MainNavProps) {
   const { t, currentLanguage } = useTranslation();
   
   const prefix = currentLanguage === 'es' ? '' : `/${currentLanguage}`;

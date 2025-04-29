@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { MobileNav } from "@/components/navigation/MobileNav";
+import MobileNav from "@/components/navigation/MobileNav"; // Changed from named import to default import
 import { MainNav } from "@/components/MainNav";
 import { cn } from "@/lib/utils";
 import Logo from "@/components/Logo";
@@ -156,6 +156,13 @@ export default function Header() {
       <MobileNav
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
+        onLoginClick={() => {}}
+        onDashboardClick={() => {}}
+        onSignOutClick={() => {}}
+        user={null}
+        currentLanguage={currentLanguage}
+        languages={languages}
+        onLanguageChange={handleLanguageChange}
       />
     </header>
   );
