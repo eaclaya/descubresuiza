@@ -1,227 +1,13 @@
+
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
-import { Star, Quote, MessageCircle } from "lucide-react";
+import { Star, ExternalLink, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { useState } from "react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 const Testimonios = () => {
-  const [activeTab, setActiveTab] = useState("todos");
-  
-  // Reviews con datos y avatares textuales en lugar de fotos reales
-  const reviews = [
-    {
-      name: "Carlos Rodríguez",
-      avatar: "CR",
-      country: "España",
-      tour: "Tour de Zúrich",
-      date: "Marzo 2023",
-      rating: 5,
-      text: "Roger nos proporcionó un tour excelente de Zúrich. Conoce muy bien la ciudad y su historia, y nos llevó a lugares que normalmente no hubiéramos encontrado por nuestra cuenta. Muy recomendable para quien quiera conocer Zúrich más allá de lo turístico.",
-      category: "zurich"
-    },
-    {
-      name: "Laura Martínez",
-      avatar: "LM",
-      country: "México",
-      tour: "Tour por los Alpes",
-      date: "Enero 2023",
-      rating: 5,
-      text: "El tour por los Alpes Suizos fue una experiencia inolvidable. Nuestro guía fue muy atento y conocedor, ajustando el ritmo para que pudiéramos disfrutar de cada paisaje. Los lugares que visitamos eran impresionantes y tuvimos tiempo suficiente para tomar fotos y admirar la naturaleza.",
-      category: "alpes"
-    },
-    {
-      name: "Javier García",
-      avatar: "JG",
-      country: "Argentina",
-      tour: "Tour de Appenzell",
-      date: "Mayo 2023",
-      rating: 5,
-      text: "Appenzell es una joya escondida que no habríamos descubierto sin este tour. La experiencia fue auténtica y alejada del turismo masivo. Disfrutamos de la gastronomía local, las tradiciones y unos paisajes de ensueño. Roger es un guía excepcional que realmente ama su país.",
-      category: "appenzell"
-    },
-    {
-      name: "Ana Fernández",
-      avatar: "AF",
-      country: "Colombia",
-      tour: "Pack 3 Tours",
-      date: "Febrero 2023",
-      rating: 5,
-      text: "Contratar el pack de 3 tours fue la mejor decisión. Pudimos conocer diferentes facetas de Suiza con el mismo guía, lo que hizo la experiencia muy personal y coherente. Roger adaptó cada día a nuestros intereses y el transporte privado fue muy cómodo. ¡Volveremos con toda seguridad!",
-      category: "pack"
-    },
-    {
-      name: "Miguel Ángel Herrera",
-      avatar: "MH",
-      country: "España",
-      tour: "Tour Personalizado",
-      date: "Abril 2023",
-      rating: 5,
-      text: "Queríamos un tour adaptado a nuestras necesidades ya que viajamos con niños pequeños y mayores. Todo fue perfecto desde el primer contacto. Roger diseñó un itinerario equilibrado con actividades para todas las edades y momentos de descanso. Los niños todavía hablan de 'su amigo suizo'.",
-      category: "personalizado"
-    },
-    {
-      name: "Patricia Gómez",
-      avatar: "PG",
-      country: "Chile",
-      tour: "Tour de Zúrich",
-      date: "Junio 2023",
-      rating: 5,
-      text: "Como fotógrafa aficionada, quería capturar los mejores rincones de Zúrich. Roger no solo me mostró los lugares más fotogénicos, sino que me dio consejos sobre los mejores ángulos y momentos del día. Las fotos quedaron espectaculares y la experiencia fue muy enriquecedora.",
-      category: "zurich"
-    },
-    {
-      name: "Roberto Sánchez",
-      avatar: "RS",
-      country: "Colombia",
-      tour: "Tour de los Alpes",
-      date: "Julio 2023",
-      rating: 5,
-      text: "Los Alpes Suizos superaron todas nuestras expectativas gracias a este tour. El vehículo Mercedes-Benz era muy cómodo y el conductor muy profesional. Las vistas son espectaculares y las paradas para tomar fotos perfectamente elegidas. Roger conoce cada rincón y nos contó historias fascinantes.",
-      category: "alpes"
-    },
-    {
-      name: "Elena Ramírez",
-      avatar: "ER",
-      country: "España",
-      tour: "Tour de Appenzell",
-      date: "Agosto 2023",
-      rating: 5,
-      text: "Appenzell es simplemente mágico. El tour nos permitió conocer su cultura única, probar quesos deliciosos y disfrutar de paisajes de postal. Nuestro guía hablaba perfecto español y nos hizo sentir como si estuviéramos visitando a un amigo local. Sin duda, lo mejor de nuestro viaje a Suiza.",
-      category: "appenzell"
-    },
-    {
-      name: "Fernando López",
-      avatar: "FL",
-      country: "México",
-      tour: "Pack 3 Tours",
-      date: "Septiembre 2023",
-      rating: 5,
-      text: "Reservamos el pack de 3 tours y fue una experiencia excepcional. Cada día fue diferente y especial. Roger se adaptó perfectamente a nuestros intereses y ritmo. El transporte fue excelente y la organización impecable. Recomendaría este servicio a cualquier persona que quiera conocer Suiza en profundidad.",
-      category: "pack"
-    },
-    {
-      name: "Carolina Mendoza",
-      avatar: "CM",
-      country: "Perú",
-      tour: "Tour Personalizado",
-      date: "Diciembre 2023",
-      rating: 5,
-      text: "Nuestro tour personalizado de Navidad en Suiza fue mágico. Los pueblos decorados con luces, los mercadillos navideños, el chocolate caliente... ¡todo perfecto! La comodidad del vehículo Mercedes fue muy valorada, especialmente en las carreteras nevadas. Gracias por unos recuerdos inolvidables.",
-      category: "personalizado"
-    },
-    {
-      name: "Alberto Gutiérrez",
-      avatar: "AG",
-      country: "Argentina",
-      tour: "Tour de Zúrich",
-      date: "Octubre 2023",
-      rating: 5,
-      text: "Como historiador, aprecié enormemente el conocimiento profundo que Roger tiene sobre Zúrich. Visitamos lugares con siglos de historia y cada anécdota estaba llena de detalles interesantes. Un tour que va mucho más allá de lo superficial y te conecta realmente con la esencia de la ciudad.",
-      category: "zurich"
-    },
-    {
-      name: "Sofía Vega",
-      avatar: "SV",
-      country: "Chile",
-      tour: "Tour de los Alpes",
-      date: "Noviembre 2023",
-      rating: 5,
-      text: "El enfoque personalizado de este tour por los Alpes hizo toda la diferencia. Pudimos detenernos donde queríamos, tomar fotos sin prisas y disfrutar de cada momento. Roger conoce lugares secretos con vistas impresionantes que no aparecen en las guías turísticas. Una experiencia única.",
-      category: "alpes"
-    },
-    // Nuevos testimonios
-    {
-      name: "Marcela Jiménez",
-      avatar: "MJ",
-      country: "Colombia",
-      tour: "Tour de Berna",
-      date: "Febrero 2024",
-      rating: 5,
-      text: "Berna es una ciudad encantadora que te transporta a otra época. Disfrutamos recorriendo sus arcadas medievales y las increíbles fuentes históricas. El guía nos explicó todas las leyendas asociadas a los monumentos y nos sentimos completamente inmersos en la cultura suiza. Sin duda, una visita obligada.",
-      category: "berna"
-    },
-    {
-      name: "Guillermo Pérez",
-      avatar: "GP",
-      country: "España",
-      tour: "Tour de Lucerna",
-      date: "Marzo 2024",
-      rating: 5,
-      text: "El Puente de la Capilla y el León Moribundo de Lucerna fueron impresionantes, pero lo que realmente nos dejó sin palabras fue la subida al Monte Pilatus y las vistas del lago de los Cuatro Cantones. Nuestro guía sabía perfectamente los mejores puntos y horarios para evitar aglomeraciones. Excelente experiencia.",
-      category: "lucerna"
-    },
-    {
-      name: "Verónica Torres",
-      avatar: "VT",
-      country: "México",
-      tour: "Tour de Interlaken",
-      date: "Enero 2024",
-      rating: 5,
-      text: "Interlaken y sus alrededores son un paraíso natural. El mirador de Harder Kulm ofrece las mejores vistas de los lagos y montañas. El paseo en barco por el lago Brienz con sus aguas turquesas fue mágico. Roger, nuestro guía, supo adaptarse perfectamente a nuestro ritmo y preferencias.",
-      category: "interlaken"
-    },
-    {
-      name: "Adrián Sánchez",
-      avatar: "AS",
-      country: "Argentina",
-      tour: "Tour de Appenzell",
-      date: "Abril 2024",
-      rating: 5,
-      text: "El tobogán alpino de Kronberg fue lo más divertido de nuestro viaje a Suiza. La región de Appenzell conserva la esencia tradicional suiza con sus casas coloridas y sus famosos quesos. La degustación en la cervecería local completó una experiencia auténtica que no olvidaremos.",
-      category: "appenzell"
-    },
-    {
-      name: "Lucía Restrepo",
-      avatar: "LR",
-      country: "Colombia",
-      tour: "Tour de Zúrich",
-      date: "Mayo 2024",
-      rating: 5,
-      text: "Las Cascadas del Rin son majestuosas, mucho más impresionantes en persona que en fotografías. El recorrido por el casco antiguo de Zúrich nos permitió entender la historia de esta fascinante ciudad. La experiencia en la fábrica de chocolate Lindt fue el broche de oro para un día perfecto.",
-      category: "zurich"
-    },
-    {
-      name: "Martín Guzmán",
-      avatar: "MG",
-      country: "Chile",
-      tour: "Pack 3 Tours",
-      date: "Febrero 2024",
-      rating: 5,
-      text: "Aprovechar el pack de 3 tours nos permitió conocer tres caras muy diferentes de Suiza: la urbe cosmopolita de Zúrich, la naturaleza impresionante de los Alpes y la Suiza más tradicional de Appenzell. Cada día fue una sorpresa y los tres igualmente memorables. Un servicio excepcional de principio a fin.",
-      category: "pack"
-    },
-    {
-      name: "Isabel Mendoza",
-      avatar: "IM",
-      country: "España",
-      tour: "Tour Personalizado",
-      date: "Marzo 2024",
-      rating: 5,
-      text: "Viajamos con mis padres mayores y necesitábamos un ritmo adaptado a ellos. Roger diseñó un itinerario perfecto con la cantidad justa de caminatas y descansos. Conocimos lugares increíbles a los que no hubiésemos podido acceder por nuestra cuenta. La atención personalizada marcó toda la diferencia.",
-      category: "personalizado"
-    },
-    {
-      name: "Rafael Ochoa",
-      avatar: "RO",
-      country: "México",
-      tour: "Tour de los Alpes",
-      date: "Abril 2024",
-      rating: 5,
-      text: "Las aguas turquesas del Lago Lungern contrastando con las montañas nevadas es una postal que quedará grabada en nuestra memoria para siempre. Las cascadas de Giessbach y el Valle de Lauterbrunnen son lugares de ensueño. Roger conoce rincones secretos que te permiten disfrutar lejos de las multitudes.",
-      category: "alpes"
-    }
-  ];
-  
-  // Filtrar reseñas según la pestaña activa
-  const filteredReviews = activeTab === "todos" 
-    ? reviews 
-    : reviews.filter(review => review.category === activeTab);
-
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
@@ -267,14 +53,14 @@ const Testimonios = () => {
                 La voz de nuestros clientes
               </span>
               <h1 className="text-4xl font-bold text-gray-900 mb-4">
-                Testimonios de Quienes Han Vivido la Experiencia
+                Testimonios Verificados en TripAdvisor
               </h1>
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Descubre las experiencias reales de viajeros que han disfrutado de nuestros tours en Suiza. 
-                Sus historias y opiniones son nuestro mejor aval.
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-8">
+                En Descubre Suiza nos enorgullece la calidad de nuestro servicio. Todas nuestras reseñas están verificadas por TripAdvisor, 
+                garantizando opiniones auténticas de clientes reales que han experimentado nuestros tours.
               </p>
               
-              <div className="flex justify-center items-center mt-6">
+              <div className="flex justify-center items-center mt-6 mb-10">
                 <a 
                   href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" 
                   target="_blank" 
@@ -300,86 +86,83 @@ const Testimonios = () => {
               </div>
             </motion.div>
             
-            <div className="mb-8">
-              <Tabs defaultValue="todos" className="max-w-3xl mx-auto" onValueChange={setActiveTab}>
-                <TabsList className="grid grid-cols-3 sm:grid-cols-6 w-full bg-gray-100">
-                  <TabsTrigger value="todos">Todos</TabsTrigger>
-                  <TabsTrigger value="zurich">Zúrich</TabsTrigger>
-                  <TabsTrigger value="alpes">Alpes</TabsTrigger>
-                  <TabsTrigger value="appenzell">Appenzell</TabsTrigger>
-                  <TabsTrigger value="pack">Pack Tours</TabsTrigger>
-                  <TabsTrigger value="personalizado">Personalizado</TabsTrigger>
-                </TabsList>
-              </Tabs>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredReviews.map((review, index) => (
-                <motion.div
-                  key={`${review.name}-${index}`}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-all relative"
-                >
-                  <Quote className="absolute top-4 right-4 w-8 h-8 text-red-100" />
-                  <div className="flex items-center mb-4">
-                    <Avatar className="w-12 h-12 rounded-full mr-3 bg-red-100">
-                      <AvatarFallback className="bg-red-100 text-red-600 font-medium">
-                        {review.avatar}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <div className="font-semibold">{review.name}</div>
-                      <div className="text-sm text-gray-500">{review.country}</div>
-                    </div>
+            <div className="max-w-4xl mx-auto">
+              <div className="bg-white rounded-xl shadow-md p-8 mb-12">
+                <div className="flex items-center mb-6">
+                  <div className="bg-green-100 rounded-full p-3 mr-4">
+                    <svg viewBox="0 0 24 24" className="w-8 h-8 text-green-600" fill="currentColor">
+                      <path d="M12.006 14.793c-1.472 0-2.668-1.195-2.668-2.668s1.196-2.668 2.668-2.668c1.473 0 2.669 1.195 2.669 2.668s-1.196 2.668-2.669 2.668zm0-7.735c-2.788 0-5.067 2.279-5.067 5.067s2.279 5.066 5.067 5.066c2.789 0 5.067-2.277 5.067-5.066s-2.278-5.067-5.067-5.067zm8.87 6.917c-1.703-1.703-1.703-4.454 0-6.156-1.704 1.703-4.454 1.703-6.157 0 1.703 1.703 1.703 4.454 0 6.156 1.703-1.703 4.454-1.703 6.157 0zm-17.74 0c1.703-1.703 4.453-1.703 6.156 0-1.703-1.703-1.703-4.454 0-6.156-1.703 1.703-4.453 1.703-6.156 0 1.703 1.703 1.703 4.454 0 6.156zm13.598-10.39C14.592 1.343 12.35 0 9.996 0c2.355 1.343 3.698 3.584 3.698 6.196-1.343-2.354-3.584-3.698-6.196-3.698 2.355 1.343 3.698 3.584 3.698 6.196 0 3.371-2.236 6.174-5.396 6.957 1.322.74 2.852 1.169 4.475 1.169 5.13 0 9.292-4.162 9.292-9.292 0-2.12-.761-4.039-1.935-5.552zM12 21.953c-5.527 0-10.02-4.493-10.02-10.02 0-2.25.756-4.32 2.019-5.992-2.945 1.747-4.94 4.876-5.008 8.478C-1.09 20.635 4.506 24.09 10.724 24c3.932-.058 7.298-2.908 8.855-6.952-1.908 3.017-5.263 4.905-8.969 4.905z" />
+                    </svg>
                   </div>
-                  <div className="flex mb-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star 
-                        key={i} 
-                        className={`w-4 h-4 ${i < review.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`}
-                      />
-                    ))}
+                  <div>
+                    <h2 className="text-xl font-bold mb-1">TripAdvisor Travelers' Choice</h2>
+                    <p className="text-gray-600">
+                      Reconocido entre el 10% de las mejores atracciones a nivel mundial
+                    </p>
                   </div>
-                  <div className="flex justify-between text-xs text-gray-500 mb-4">
-                    <span>{review.tour}</span>
-                    <span>{review.date}</span>
-                  </div>
-                  <p className="text-gray-600 italic mb-2">"{review.text}"</p>
-                </motion.div>
-              ))}
-            </div>
-            
-            <div className="mt-16 max-w-3xl mx-auto bg-white shadow-md rounded-lg overflow-hidden">
-              <div className="p-6">
-                <div className="flex items-center mb-4">
-                  <MessageCircle className="w-6 h-6 text-red-600 mr-2" />
-                  <h2 className="text-xl font-bold">¿Has viajado con nosotros?</h2>
                 </div>
-                <p className="text-gray-600 mb-4">
-                  Nos encantaría conocer tu experiencia. Tu opinión nos ayuda a seguir mejorando y a que otros viajeros 
-                  puedan conocer de primera mano cómo es viajar con Descubre Suiza.
+                
+                <p className="text-gray-700 mb-6">
+                  Nos enorgullece ser reconocidos con el prestigioso galardón Travelers' Choice de TripAdvisor, 
+                  que nos sitúa entre el 10% de las mejores atracciones del mundo según las opiniones y valoraciones de viajeros de todo el mundo.
                 </p>
-                <div className="flex flex-wrap gap-4">
+                
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button className="bg-red-600 hover:bg-red-700 text-white">
-                    <Link to="/contacto" title="Enviar un testimonio sobre tu experiencia">
-                      Enviar tu testimonio
-                    </Link>
-                  </Button>
-                  <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50">
                     <a 
                       href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      title="Escribir una reseña en TripAdvisor"
+                      className="flex items-center"
                     >
-                      Escribir en TripAdvisor
+                      Leer nuestras reseñas
+                      <ExternalLink className="ml-2 h-4 w-4" />
                     </a>
+                  </Button>
+                  
+                  <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50">
+                    <Link to="/tours" className="flex items-center">
+                      Ver nuestros tours
+                    </Link>
                   </Button>
                 </div>
               </div>
+              
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="mt-16 max-w-3xl mx-auto bg-white shadow-md rounded-lg overflow-hidden"
+              >
+                <div className="p-6">
+                  <div className="flex items-center mb-4">
+                    <MessageCircle className="w-6 h-6 text-red-600 mr-2" />
+                    <h2 className="text-xl font-bold">¿Has viajado con nosotros?</h2>
+                  </div>
+                  <p className="text-gray-600 mb-4">
+                    Nos encantaría conocer tu experiencia. Tu opinión nos ayuda a seguir mejorando y a que otros viajeros 
+                    puedan conocer de primera mano cómo es viajar con Descubre Suiza.
+                  </p>
+                  <div className="flex flex-wrap gap-4">
+                    <Button className="bg-red-600 hover:bg-red-700 text-white">
+                      <Link to="/contacto" title="Enviar un testimonio sobre tu experiencia">
+                        Enviar tu testimonio
+                      </Link>
+                    </Button>
+                    <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50">
+                      <a 
+                        href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        title="Escribir una reseña en TripAdvisor"
+                      >
+                        Escribir en TripAdvisor
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </div>
         </section>

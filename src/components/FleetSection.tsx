@@ -4,38 +4,10 @@ import { ChevronLeft, ChevronRight, Star, CheckCircle2, Award } from "lucide-rea
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 const FleetSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
   const vehicleImages = ["/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png", "/lovable-uploads/47f89595-5460-482c-9ec1-41536299928b.png"];
-  const testimonials = [
-    {
-      text: "Los vehículos de Descubre Suiza son impecables, cómodos y modernos. Nuestro conductor fue muy profesional y los niños quedaron encantados con el WiFi y el espacio. Sin duda, la mejor forma de recorrer los Alpes.",
-      author: "María López",
-      avatar: "ML",
-      location: "Tour de los Alpes Suizos"
-    }, 
-    {
-      text: "Nuestro tour por Zúrich con Descubre Suiza fue una experiencia increíble. El vehículo era de lujo, con todos los detalles cuidados, y nuestro guía conocía hasta el último rincón de la ciudad. Volveremos seguro para el tour de los Alpes.",
-      author: "Carlos Rodríguez",
-      avatar: "CR",
-      location: "Tour de Zurich"
-    }, 
-    {
-      text: "Viajamos en familia y la experiencia fue inmejorable. El conductor nos recogió puntual en el hotel, el vehículo era espacioso y muy confortable, y pudimos visitar lugares que con un tour convencional hubiera sido imposible. Totalmente recomendable.",
-      author: "Ana García",
-      avatar: "AG",
-      location: "Tour Privado por Lucerna"
-    }, 
-    {
-      text: "Si buscas conocer Suiza a fondo y con la comodidad de un transporte de primera clase, Descubre Suiza es la mejor opción. Hicimos el tour fotográfico y las imágenes que conseguimos son espectaculares. El guía conocía los mejores puntos para tomar fotos.",
-      author: "Miguel Fernández",
-      avatar: "MF",
-      location: "Tour Fotográfico"
-    }
-  ];
   
   const nextSlide = () => {
     setCurrentSlide(prev => prev === vehicleImages.length - 1 ? 0 : prev + 1);
@@ -43,14 +15,6 @@ const FleetSection = () => {
   
   const prevSlide = () => {
     setCurrentSlide(prev => prev === 0 ? vehicleImages.length - 1 : prev - 1);
-  };
-  
-  const nextTestimonial = () => {
-    setActiveTestimonial(prev => prev === testimonials.length - 1 ? 0 : prev + 1);
-  };
-  
-  const prevTestimonial = () => {
-    setActiveTestimonial(prev => prev === 0 ? testimonials.length - 1 : prev - 1);
   };
   
   return (
@@ -182,7 +146,7 @@ const FleetSection = () => {
         
         <div className="bg-white rounded-xl shadow-md overflow-hidden relative">
           <div className="p-6 md:p-8">
-            <div className="flex items-center mb-4">
+            <div className="flex items-center mb-6">
               <div className="flex items-center mr-4">
                 <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
                 <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
@@ -193,65 +157,33 @@ const FleetSection = () => {
               <span className="text-gray-700 font-medium">5.0/5 en TripAdvisor</span>
             </div>
             
-            <div className="relative overflow-hidden min-h-[120px]">
-              {testimonials.map((testimonial, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{
-                    opacity: activeTestimonial === index ? 1 : 0,
-                    x: activeTestimonial === index ? 0 : 20
-                  }}
-                  transition={{ duration: 0.5 }}
-                  className="absolute inset-0"
-                  style={{ display: activeTestimonial === index ? 'block' : 'none' }}
-                >
-                  <blockquote className="italic text-gray-600 mb-4">
-                    "{testimonial.text}"
-                  </blockquote>
-                  
-                  <div className="flex items-center">
-                    <Avatar className="w-10 h-10 rounded-full overflow-hidden mr-3 bg-red-100">
-                      <AvatarFallback className="bg-red-100 text-red-600 font-medium">
-                        {testimonial.avatar}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <p className="font-medium text-gray-800">{testimonial.author}</p>
-                      <p className="text-sm text-gray-500">{testimonial.location}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-            
-            <div className="flex justify-between mt-6">
-              <button
-                onClick={prevTestimonial}
-                className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 transition-all"
-                aria-label="Testimonio anterior"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              
-              <div className="flex gap-1">
-                {testimonials.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setActiveTestimonial(index)}
-                    className={`w-2 h-2 rounded-full transition-all ${activeTestimonial === index ? "bg-red-600" : "bg-gray-300"}`}
-                    aria-label={`Ver testimonio ${index + 1}`}
-                  ></button>
-                ))}
+            <div className="flex flex-col md:flex-row items-center md:justify-between">
+              <div className="mb-6 md:mb-0 md:max-w-md">
+                <p className="italic text-gray-600 mb-4">
+                  "Descubre las experiencias auténticas de nuestros clientes en TripAdvisor. Más de 400 reseñas verificadas avalan la calidad de nuestro servicio y la excepcionalidad de nuestras experiencias en Suiza."
+                </p>
+                <Button asChild variant="outline" className="border-red-600 text-red-600 hover:bg-red-50">
+                  <a 
+                    href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center"
+                  >
+                    Ver todas las reseñas en TripAdvisor
+                    <ChevronRight className="ml-2 w-5 h-5" />
+                  </a>
+                </Button>
               </div>
               
-              <button
-                onClick={nextTestimonial}
-                className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 transition-all"
-                aria-label="Siguiente testimonio"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
+              <div className="bg-red-50 p-4 rounded-lg text-center md:text-left">
+                <div className="flex justify-center md:justify-start mb-3">
+                  <svg viewBox="0 0 24 24" className="w-12 h-12 text-green-600" fill="currentColor">
+                    <path d="M12.006 14.793c-1.472 0-2.668-1.195-2.668-2.668s1.196-2.668 2.668-2.668c1.473 0 2.669 1.195 2.669 2.668s-1.196 2.668-2.669 2.668zm0-7.735c-2.788 0-5.067 2.279-5.067 5.067s2.279 5.066 5.067 5.066c2.789 0 5.067-2.277 5.067-5.066s-2.278-5.067-5.067-5.067zm8.87 6.917c-1.703-1.703-1.703-4.454 0-6.156-1.704 1.703-4.454 1.703-6.157 0 1.703 1.703 1.703 4.454 0 6.156 1.703-1.703 4.454-1.703 6.157 0zm-17.74 0c1.703-1.703 4.453-1.703 6.156 0-1.703-1.703-1.703-4.454 0-6.156-1.703 1.703-4.453 1.703-6.156 0 1.703 1.703 1.703 4.454 0 6.156zm13.598-10.39C14.592 1.343 12.35 0 9.996 0c2.355 1.343 3.698 3.584 3.698 6.196-1.343-2.354-3.584-3.698-6.196-3.698 2.355 1.343 3.698 3.584 3.698 6.196 0 3.371-2.236 6.174-5.396 6.957 1.322.74 2.852 1.169 4.475 1.169 5.13 0 9.292-4.162 9.292-9.292 0-2.12-.761-4.039-1.935-5.552zM12 21.953c-5.527 0-10.02-4.493-10.02-10.02 0-2.25.756-4.32 2.019-5.992-2.945 1.747-4.94 4.876-5.008 8.478C-1.09 20.635 4.506 24.09 10.724 24c3.932-.058 7.298-2.908 8.855-6.952-1.908 3.017-5.263 4.905-8.969 4.905z" />
+                  </svg>
+                </div>
+                <h4 className="text-lg font-semibold text-gray-800 mb-1">Travelers' Choice 2024</h4>
+                <p className="text-sm text-gray-600">Entre el 10% de las mejores atracciones en todo el mundo</p>
+              </div>
             </div>
           </div>
         </div>
