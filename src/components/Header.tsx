@@ -1,8 +1,9 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import MobileNav from "@/components/navigation/MobileNav"; // Changed from named import to default import
+import MobileNav from "@/components/navigation/MobileNav"; 
 import { MainNav } from "@/components/MainNav";
 import { cn } from "@/lib/utils";
 import Logo from "@/components/Logo";
