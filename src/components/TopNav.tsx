@@ -1,19 +1,37 @@
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Search, ShoppingCart, User, Globe, Menu, X } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import { MainNav } from "./MainNav";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/components/AuthContext";
+import LanguageSelector from "./navigation/LanguageSelector";
 
-const TopNav = () => {
+interface TopNavProps {
+  currentLanguage: { code: string; name: string };
+  languages: Array<{ code: string; name: string }>;
+  onLanguageChange: (lang: { code: string; name: string }) => void;
+}
+
+const TopNav = ({ currentLanguage, languages, onLanguageChange }: TopNavProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const { user, signOut } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  
+  // Detectar si estamos en la página de inicio
+  const isHomePage = location.pathname === '/' || location.pathname === '/en';
+  
+  // Detectar si estamos en la versión en inglés
+  const isEnglish = location.pathname.startsWith('/en');
+  
+  // Prefijo para las rutas según el idioma
+  const prefix = isEnglish ? '/en' : '';
   
   useEffect(() => {
     const handleScroll = () => {
@@ -52,7 +70,11 @@ const TopNav = () => {
           <div className="flex items-center">
             <Logo />
             <div className="hidden lg:ml-10 lg:block">
-              <MainNav className={scrolled ? "text-gray-700" : "text-white"} />
+              <MainNav 
+                className={scrolled ? "text-gray-700" : "text-white"} 
+                isEnglish={isEnglish} 
+                prefix={prefix}
+              />
             </div>
           </div>
           
@@ -70,18 +92,13 @@ const TopNav = () => {
               <Search className="h-5 w-5" />
             </Button>
             
-            <Button
-              variant="ghost"
-              size="icon"
-              className={cn(
-                "hidden sm:flex",
-                scrolled ? "text-gray-700 hover:text-red-600" : "text-white hover:text-white/80"
-              )}
-              aria-label="Language"
-            >
-              <Globe className="h-5 w-5" />
-              <span className="ml-1">ES</span>
-            </Button>
+            <LanguageSelector 
+              currentLanguage={currentLanguage} 
+              languages={languages} 
+              onLanguageChange={onLanguageChange} 
+              isScrolled={scrolled}
+              isHomePage={isHomePage}
+            />
             
             <Button
               variant="ghost"
@@ -106,14 +123,14 @@ const TopNav = () => {
                   aria-label="User account"
                 >
                   <User className="h-5 w-5" />
-                  <span className="hidden md:inline">Mi Cuenta</span>
+                  <span className="hidden md:inline">{isEnglish ? "My Account" : "Mi Cuenta"}</span>
                 </Button>
                 <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
-                  <Link to="/perfil" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                    Mi Perfil
+                  <Link to={`${prefix}/perfil`} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                    {isEnglish ? "My Profile" : "Mi Perfil"}
                   </Link>
-                  <Link to="/mis-reservas" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                    Mis Reservas
+                  <Link to={`${prefix}/mis-reservas`} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                    {isEnglish ? "My Reservations" : "Mis Reservas"}
                   </Link>
                   {user.user_metadata?.isAdmin && (
                     <Link to="/dashboard" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
@@ -121,7 +138,7 @@ const TopNav = () => {
                     </Link>
                   )}
                   <button onClick={handleSignOut} className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                    Cerrar Sesión
+                    {isEnglish ? "Logout" : "Cerrar Sesión"}
                   </button>
                 </div>
               </div>
@@ -130,7 +147,7 @@ const TopNav = () => {
                 className="bg-red-600 hover:bg-red-700"
                 size="sm"
               >
-                <Link to="/login" className="text-white">Iniciar Sesión</Link>
+                <Link to="/login" className="text-white">{isEnglish ? "Login" : "Iniciar Sesión"}</Link>
               </Button>
             )}
             
@@ -138,7 +155,7 @@ const TopNav = () => {
               className="bg-red-600 hover:bg-red-700 hidden md:flex"
               size="sm"
             >
-              <Link to="/tours" className="text-white">Reservar</Link>
+              <Link to={`${prefix}/tours`} className="text-white">{isEnglish ? "Book Now" : "Reservar"}</Link>
             </Button>
             
             <Button
@@ -171,9 +188,9 @@ const TopNav = () => {
               <div className="relative">
                 <input 
                   type="text" 
-                  placeholder="Buscar destinos, tours, actividades..." 
+                  placeholder={isEnglish ? "Search destinations, tours, activities..." : "Buscar destinos, tours, actividades..."} 
                   className="w-full px-4 py-2 pr-10 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-transparent" 
-                  aria-label="Buscar en el sitio" 
+                  aria-label={isEnglish ? "Search the site" : "Buscar en el sitio"} 
                 />
                 <Search className="absolute right-3 top-2.5 h-5 w-5 text-gray-400" aria-hidden="true" />
               </div>
@@ -194,60 +211,60 @@ const TopNav = () => {
           >
             <div className="px-2 pt-2 pb-3 space-y-1">
               <Link 
-                to="/" 
+                to={`${prefix}/`} 
                 className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Inicio
+                {isEnglish ? "Home" : "Inicio"}
               </Link>
               <Link 
-                to="/tours" 
+                to={`${prefix}/tours`} 
                 className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Tours
               </Link>
               <Link 
-                to="/servicios" 
+                to={`${prefix}/servicios`} 
                 className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Servicios
+                {isEnglish ? "Services" : "Servicios"}
               </Link>
               <Link 
-                to="/experiencias" 
+                to={`${prefix}/experiencias`} 
                 className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Experiencias en Suiza
+                {isEnglish ? "Experiences in Switzerland" : "Experiencias en Suiza"}
               </Link>
               <Link 
-                to="/sobre-nosotros" 
+                to={`${prefix}/sobre-nosotros`} 
                 className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Sobre Nosotros
+                {isEnglish ? "About Us" : "Sobre Nosotros"}
               </Link>
               <Link 
-                to="/contacto" 
+                to={`${prefix}/contacto`} 
                 className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Contacto
+                {isEnglish ? "Contact" : "Contacto"}
               </Link>
               
               <div className="pt-4 border-t border-gray-200">
                 <Button className="w-full bg-red-600 hover:bg-red-700 mb-2">
-                  <Link to="/tours" className="text-white w-full" onClick={() => setIsMenuOpen(false)}>
-                    Reservar ahora
+                  <Link to={`${prefix}/tours`} className="text-white w-full" onClick={() => setIsMenuOpen(false)}>
+                    {isEnglish ? "Book Now" : "Reservar ahora"}
                   </Link>
                 </Button>
                 
                 {user ? (
                   <>
-                    <Link to="/perfil" className="w-full block" onClick={() => setIsMenuOpen(false)}>
+                    <Link to={`${prefix}/perfil`} className="w-full block" onClick={() => setIsMenuOpen(false)}>
                       <Button variant="outline" className="w-full mb-2">
-                        Mi Perfil
+                        {isEnglish ? "My Profile" : "Mi Perfil"}
                       </Button>
                     </Link>
                     <Button 
@@ -258,13 +275,13 @@ const TopNav = () => {
                         setIsMenuOpen(false);
                       }}
                     >
-                      Cerrar Sesión
+                      {isEnglish ? "Logout" : "Cerrar Sesión"}
                     </Button>
                   </>
                 ) : (
                   <Button variant="outline" className="w-full">
                     <Link to="/login" className="w-full" onClick={() => setIsMenuOpen(false)}>
-                      Iniciar Sesión
+                      {isEnglish ? "Login" : "Iniciar Sesión"}
                     </Link>
                   </Button>
                 )}
