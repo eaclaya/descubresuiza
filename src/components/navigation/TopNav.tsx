@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 export function TopNav({ className }: { className?: string }) {
   return (
-    <nav className={cn("flex items-center space-x-2 lg:space-x-6", className)}>
+    <nav className={cn("flex items-center space-x-3 lg:space-x-6", className)}>
       <Link
         to="/"
         className="text-sm font-medium transition-colors hover:text-red-600"
@@ -26,10 +26,31 @@ export function TopNav({ className }: { className?: string }) {
       </Link>
       <Link
         to="/servicios"
-        className="text-xs sm:text-sm font-medium transition-colors hover:text-red-600"
+        className="text-sm font-medium transition-colors hover:text-red-600"
         title="Servicios"
       >
         Servicios
+      </Link>
+      <Link
+        to="/experiencias"
+        className="text-sm font-medium transition-colors hover:text-red-600"
+        title="Experiencias"
+      >
+        Experiencias
+      </Link>
+      <Link
+        to="/sobre-nosotros"
+        className="hidden sm:block text-sm font-medium transition-colors hover:text-red-600"
+        title="Sobre Nosotros"
+      >
+        Sobre Nosotros
+      </Link>
+      <Link
+        to="/contacto"
+        className="hidden sm:block text-sm font-medium transition-colors hover:text-red-600"
+        title="Contacto"
+      >
+        Contacto
       </Link>
     </nav>
   );

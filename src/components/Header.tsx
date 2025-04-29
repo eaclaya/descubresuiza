@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -182,8 +181,8 @@ const Header = () => {
               <DesktopNav isScrolled={scrolled} isHomePage={isHomePage} navTextColor={textColorClass} />
             </div>
             
-            {/* Nav para pantalla mediana (sm a lg) - Elementos principales */}
-            <div className={cn("hidden sm:flex lg:flex xl:hidden flex-grow justify-center")}>
+            {/* Nav para pantalla mediana (md a lg) - Elementos principales */}
+            <div className={cn("hidden md:flex lg:flex xl:hidden flex-grow justify-center")}>
               <TopNav />
             </div>
             
@@ -223,15 +222,14 @@ const Header = () => {
               </Button>
             </div>
             
-            {/* Botones para pantallas medianas - Mostrar de manera más compacta */}
-            <div className={cn("hidden sm:flex lg:flex xl:hidden items-center space-x-1 sm:space-x-2")}>
+            {/* Botones para pantallas medianas - Mostrar de manera más completa */}
+            <div className={cn("hidden md:flex lg:flex xl:hidden items-center space-x-2")}>
               <LanguageSelector 
                 currentLanguage={currentLanguage} 
                 languages={languages} 
                 onLanguageChange={changeLanguage} 
                 isScrolled={scrolled} 
                 isHomePage={isHomePage} 
-                minimal={true}
               />
               
               <button 
@@ -254,7 +252,7 @@ const Header = () => {
               />
               
               <Button 
-                className="bg-red-600 hover:bg-red-700 text-white font-medium px-2 sm:px-3 py-1 text-xs sm:text-sm whitespace-nowrap" 
+                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
                 onClick={() => navigate('/tours')} 
                 size="sm"
               >
@@ -282,7 +280,7 @@ const Header = () => {
             </div>
             
             {/* Botones para móvil */}
-            <div className={cn("flex items-center space-x-3 sm:hidden")}>
+            <div className={cn("flex items-center space-x-3 md:hidden")}>
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 

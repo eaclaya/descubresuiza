@@ -27,15 +27,15 @@ export default function UserMenu({
   
   if (minimal) {
     return (
-      <div className="flex items-center space-x-1">
+      <div className="flex items-center space-x-2">
         {cartItemCount > 0 && (
           <Link 
             to="/carrito" 
             className="relative p-0.5 rounded-full transition-colors hover:bg-gray-100"
             aria-label="Carrito de compras"
           >
-            <ShoppingCart className={cn("h-4 w-4 sm:h-5 sm:w-5", textColorClass)} />
-            <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-3 w-3 sm:h-4 sm:w-4 flex items-center justify-center" style={{ fontSize: '0.65rem' }}>
+            <ShoppingCart className={cn("h-5 w-5", textColorClass)} />
+            <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
               {cartItemCount}
             </span>
           </Link>
@@ -49,19 +49,9 @@ export default function UserMenu({
             onClick={onSignOut}
             aria-label="Usuario"
           >
-            <User className="h-4 w-4 sm:h-5 sm:w-5" />
+            <User className="h-5 w-5" />
           </Button>
-        ) : (
-          <Button 
-            variant="ghost" 
-            size="icon"
-            className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", textColorClass)} 
-            onClick={onLoginClick}
-            aria-label="Iniciar sesión"
-          >
-            <User className="h-4 w-4 sm:h-5 sm:w-5" />
-          </Button>
-        )}
+        ) : null}
       </div>
     );
   }
