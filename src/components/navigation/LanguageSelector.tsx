@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { translatePath } from '@/services/languageService';
 
-interface LanguageSelectorProps {
+export interface LanguageSelectorProps {
   isScrolled: boolean;
   isHomePage: boolean;
   currentLanguage: { code: string; name: string };
