@@ -1,8 +1,8 @@
 
 import React from 'react';
-import { TourCard } from '@/pages/tours/components/TourCard';
 import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
+import { TourCard } from '@/pages/tours/components/TourCard';
 
 interface SearchResult {
   id: string;
@@ -40,11 +40,21 @@ const SearchResults: React.FC<SearchResultsProps> = ({ results, query, isLoading
           {results.map(result => (
             <TourCard
               key={result.id}
-              id={result.id}
-              title={result.title}
-              description={result.description}
-              imageUrl={result.image_url}
-              url={result.url}
+              tour={{
+                id: result.id,
+                title: result.title,
+                description: result.description,
+                image_url: result.image_url,
+                type: result.type,
+                url: result.url,
+                location: "",
+                duration: "",
+                features: [],
+                price: {
+                  regular: 0,
+                  discount: 0
+                }
+              }}
             />
           ))}
         </div>

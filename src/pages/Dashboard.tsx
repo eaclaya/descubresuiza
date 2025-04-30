@@ -8,26 +8,26 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ReservationsList } from "@/components/dashboard/ReservationsList";
 import { FavoritesList } from "@/components/dashboard/FavoritesList";
-import { ProfileEditor } from "@/components/dashboard/ProfileEditor";
-import { NotificationsCenter } from "@/components/dashboard/NotificationsCenter";
-import { DashboardStats } from "@/components/dashboard/DashboardStats";
+import ProfileEditor from "@/components/dashboard/ProfileEditor";
+import NotificationsCenter from "@/components/dashboard/NotificationsCenter";
+import DashboardStats from "@/components/dashboard/DashboardStats";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import SwissProgressBar from "@/components/SwissProgressBar";
-import { ArrowRight, CalendarClock, Clock, FileCheck, FileText, Mail, User } from "lucide-react";
+import { ArrowRight, CalendarClock, Clock, FileCheck, FileText, Mail } from "lucide-react";
 
 const Dashboard = () => {
-  const { user, isLoading } = useAuth();
+  const { user, loading } = useAuth();
   const navigate = useNavigate();
   
   useEffect(() => {
     // Si no está cargando y no hay usuario, redirigir a login
-    if (!isLoading && !user) {
+    if (!loading && !user) {
       navigate("/login", { replace: true });
     }
-  }, [user, isLoading, navigate]);
+  }, [user, loading, navigate]);
 
-  if (isLoading) {
+  if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
@@ -41,6 +41,57 @@ const Dashboard = () => {
   }
 
   const isAdmin = user.user_metadata?.isAdmin;
+  
+  // Mock data for the components
+  const mockReservations = [
+    {
+      id: "1",
+      tourName: "Tour Zúrich",
+      date: "2025-06-15",
+      status: "confirmed",
+      peopleCount: 2,
+      price: 0,
+      requestDate: "2024-04-01"
+    },
+    {
+      id: "2",
+      tourName: "Alpes Suizos",
+      date: "2025-07-20",
+      status: "pending",
+      peopleCount: 4,
+      price: 0,
+      requestDate: "2024-04-10"
+    }
+  ];
+  
+  const mockFavorites = [
+    {
+      id: "tour-1",
+      title: "Tour de Zúrich",
+      description: "Descubre la vibrante ciudad de Zúrich",
+      image_url: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
+      addedAt: "2024-04-01"
+    },
+    {
+      id: "tour-2",
+      title: "Alpes Suizos",
+      description: "Explora los majestuosos Alpes Suizos",
+      image_url: "/lovable-uploads/87538494-5446-4c38-bf20-f2f8c9ffd9c6.jpg",
+      addedAt: "2024-04-05"
+    }
+  ];
+  
+  const mockStats = {
+    completedTours: 3,
+    upcomingTours: 1,
+    favoriteDestinations: [
+      {name: "Zúrich", count: 2},
+      {name: "Alpes", count: 1},
+      {name: "Appenzell", count: 1}
+    ],
+    totalSpent: 0,
+    averageRating: 4.8
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -149,14 +200,21 @@ const Dashboard = () => {
             <TabsContent value="reservations" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h2 className="text-2xl font-bold mb-6">Mis solicitudes de presupuesto</h2>
-                <ReservationsList />
+                <ReservationsList 
+                  reservations={mockReservations}
+                  loading={false}
+                  onCancelReservation={() => {}}
+                />
               </div>
             </TabsContent>
             
             <TabsContent value="favorites" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h2 className="text-2xl font-bold mb-6">Mis Tours Favoritos</h2>
-                <FavoritesList />
+                <FavoritesList 
+                  favorites={mockFavorites}
+                  loading={false}
+                />
               </div>
             </TabsContent>
             
