@@ -68,7 +68,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
   return (
     <div id="booking-form" className="space-y-4">
       {!planId && !planName ? (
-        <Alert variant="warning" className="bg-amber-50 border border-amber-200">
+        <Alert variant="default" className="bg-amber-50 border border-amber-200">
           <AlertCircle className="h-4 w-4 text-amber-700" />
           <AlertDescription className="text-sm text-amber-700">
             Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto.

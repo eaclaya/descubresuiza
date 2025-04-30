@@ -7,33 +7,15 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Search, X } from "lucide-react";
-import SearchResults from "./components/SearchResults";
+import SearchResults, { Tour } from "./components/SearchResults";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { supabase } from "@/integrations/supabase/client";
-
-interface SearchResult {
-  id: string;
-  title: string;
-  description: string;
-  image_url: string;
-  type: string;
-  url?: string;
-  price: number;
-  duration?: string;
-  rating?: number;
-  reviewsCount?: number;
-  location?: string;
-  features?: string[];
-  regularPrice?: number;
-  max_people?: number;
-  images?: string[];
-}
 
 const SearchPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") || "";
   const [searchTerm, setSearchTerm] = useState(query);
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [results, setResults] = useState<Tour[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   // Búsqueda real usando Supabase
@@ -54,23 +36,22 @@ const SearchPage = () => {
             throw error;
           }
           
-          // Convertir los resultados al formato SearchResult
-          const searchResults = data?.map(tour => ({
+          // Convertir los resultados al formato Tour
+          const searchResults: Tour[] = data?.map(tour => ({
             id: tour.id,
             title: tour.title,
             description: tour.description || '',
             image_url: tour.image_url || '',
             type: tour.type || 'personalizado',
             price: tour.price || 0,
-            duration: tour.duration,
+            duration: tour.duration || '1 día',
             rating: tour.rating || 4.5,
             reviewsCount: tour.reviews_count || 0,
-            location: tour.location || '',
-            features: tour.features,
+            features: tour.features || [],
             max_people: tour.max_people
-          }));
+          })) || [];
           
-          setResults(searchResults || []);
+          setResults(searchResults);
         } catch (err) {
           console.error("Error en la búsqueda:", err);
           // Usar datos de fallback en caso de error
