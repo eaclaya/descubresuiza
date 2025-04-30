@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Award } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import ImageCarousel from "@/components/ImageCarousel";
 
 const FleetSection = () => {
   return (
@@ -23,12 +24,8 @@ const FleetSection = () => {
         </motion.div>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center mb-16">
-          <div className="relative overflow-hidden rounded-xl shadow-lg h-[400px]">
-            <img 
-              src="/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png" 
-              alt="Mercedes-Benz Vehículo" 
-              className="w-full h-full object-cover" 
-            />
+          <div className="relative overflow-hidden rounded-xl shadow-lg">
+            <ImageCarousel className="h-[400px]" />
           </div>
           
           <motion.div
@@ -67,10 +64,16 @@ const FleetSection = () => {
               </div>
             </div>
             
-            <div className="flex items-center">
+            <div className="flex items-center mb-6">
               <Award className="text-yellow-500 w-5 h-5 mr-2" />
               <span className="text-sm text-gray-700 font-medium">Servicio de Calidad Certificada</span>
             </div>
+            
+            <Link to="/flota">
+              <Button variant="outline" size="lg">
+                Ver Toda Nuestra Flota
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </div>
