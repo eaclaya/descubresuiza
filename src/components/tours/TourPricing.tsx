@@ -1,13 +1,11 @@
 
 import React, { useState } from "react";
-import { Check, X, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Check, X } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { Link } from "react-router-dom";
 
 interface TourPlanOption {
   regular: number;
@@ -58,20 +56,6 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle,
       description: `Has seleccionado: ${getPlanName(planType)}`,
       duration: 3000,
     });
-  };
-  
-  // Construir URL con parámetros para el formulario de contacto
-  const contactUrlWithParams = () => {
-    const params = new URLSearchParams();
-    params.append("tourId", tourId);
-    params.append("tourTitle", tourTitle);
-    
-    if (selectedPlan) {
-      params.append("planType", selectedPlan);
-      params.append("planName", getPlanName(selectedPlan));
-    }
-    
-    return `/contacto?${params.toString()}`;
   };
 
   return (
@@ -165,17 +149,8 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle,
       
       {selectedPlan && (
         <div className="mt-6">
-          <Button 
-            className="w-full bg-red-600 hover:bg-red-700 flex items-center justify-center gap-2"
-            asChild
-          >
-            <Link to={contactUrlWithParams()}>
-              <Mail className="h-4 w-4" />
-              Solicitar presupuesto personalizado
-            </Link>
-          </Button>
-          <p className="text-sm text-center mt-2 text-gray-500">
-            Te enviaremos un presupuesto detallado según tus preferencias y fechas.
+          <p className="text-sm text-center text-gray-600">
+            Selecciona una fecha y opciones adicionales a continuación para continuar con tu reserva.
           </p>
         </div>
       )}

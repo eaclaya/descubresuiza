@@ -61,11 +61,11 @@ const SearchPage = () => {
             description: tour.description || '',
             image_url: tour.image_url || '',
             type: tour.type || 'personalizado',
-            price: parseFloat(tour.price) || 0,
+            price: tour.price || 0,
             duration: tour.duration,
-            rating: parseFloat(tour.rating) || 4.5,
+            rating: tour.rating || 4.5,
             reviewsCount: tour.reviews_count || 0,
-            location: tour.location,
+            location: tour.location || '',
             features: tour.features,
             max_people: tour.max_people
           }));

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 
 // Definimos la interfaz Tour localmente para no depender de importaciones externas
-interface Tour {
+export interface Tour {
   id: string;
   title: string;
   description: string;
