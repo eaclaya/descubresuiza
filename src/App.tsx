@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -44,6 +43,7 @@ import FotografiasPage from "./pages/servicios/fotografias/FotografiasPage";
 import GuiasPage from "./pages/servicios/guias/GuiasPage";
 import Header from "./components/Header";
 import SwissProgressBar from "./components/SwissProgressBar";
+import SearchPage from "./pages/busqueda";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -81,6 +81,9 @@ const AppRoutes = () => {
         <Route path="/" element={<Index_Updated />} />
         <Route path="/tours" element={<Tours />} />
         <Route path="/tour/:tourId" element={<TourDetail />} />
+        
+        {/* Página de búsqueda */}
+        <Route path="/busqueda" element={<SearchPage />} />
         
         {/* Nueva sección Experiencias en Suiza en lugar de Blog */}
         <Route path="/experiencias" element={<ExperienciasEnSuiza />} />
