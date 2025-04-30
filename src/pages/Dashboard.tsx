@@ -6,8 +6,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/components/AuthContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ReservationsList } from "@/components/dashboard/ReservationsList";
-import { FavoritesList } from "@/components/dashboard/FavoritesList";
+import ReservationsList from "@/components/dashboard/ReservationsList";
+import FavoritesList from "@/components/dashboard/FavoritesList";
 import ProfileEditor from "@/components/dashboard/ProfileEditor";
 import NotificationsCenter from "@/components/dashboard/NotificationsCenter";
 import DashboardStats from "@/components/dashboard/DashboardStats";
@@ -42,24 +42,30 @@ const Dashboard = () => {
 
   const isAdmin = user.user_metadata?.isAdmin;
   
-  // Mock data for the components
+  // Mock data for the components - Updated to match expected types
   const mockReservations = [
     {
       id: "1",
       tourName: "Tour Zúrich",
+      tourId: "tour-1", // Added required property
       date: "2025-06-15",
-      status: "confirmed",
-      peopleCount: 2,
+      time: "10:00", // Added required property
+      status: "confirmada", // Changed to match expected values
+      people: 2, // Renamed from peopleCount
       price: 0,
+      location: "Zúrich", // Added required property
       requestDate: "2024-04-01"
     },
     {
       id: "2",
       tourName: "Alpes Suizos",
+      tourId: "tour-2", // Added required property
       date: "2025-07-20",
-      status: "pending",
-      peopleCount: 4,
+      time: "09:30", // Added required property
+      status: "pendiente", // Changed to match expected values
+      people: 4, // Renamed from peopleCount
       price: 0,
+      location: "Alpes", // Added required property
       requestDate: "2024-04-10"
     }
   ];
@@ -69,15 +75,21 @@ const Dashboard = () => {
       id: "tour-1",
       title: "Tour de Zúrich",
       description: "Descubre la vibrante ciudad de Zúrich",
-      image_url: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
-      addedAt: "2024-04-01"
+      image: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg", // Changed from image_url to image
+      duration: "1 día", // Added required property
+      price: 0, // Added required property
+      addedAt: "2024-04-01",
+      location: "Zúrich" // Optional, but added for completeness
     },
     {
       id: "tour-2",
       title: "Alpes Suizos",
       description: "Explora los majestuosos Alpes Suizos",
-      image_url: "/lovable-uploads/87538494-5446-4c38-bf20-f2f8c9ffd9c6.jpg",
-      addedAt: "2024-04-05"
+      image: "/lovable-uploads/87538494-5446-4c38-bf20-f2f8c9ffd9c6.jpg", // Changed from image_url to image
+      duration: "2 días", // Added required property
+      price: 0, // Added required property
+      addedAt: "2024-04-05",
+      location: "Alpes" // Optional, but added for completeness
     }
   ];
   

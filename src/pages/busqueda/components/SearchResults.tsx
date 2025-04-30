@@ -50,10 +50,8 @@ const SearchResults: React.FC<SearchResultsProps> = ({ results, query, isLoading
                 location: "",
                 duration: "",
                 features: [],
-                price: {
-                  regular: 0,
-                  discount: 0
-                }
+                price: 0, // Changed from object to number
+                max_people: 0
               }}
             />
           ))}
