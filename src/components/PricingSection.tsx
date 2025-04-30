@@ -6,7 +6,6 @@ import { Link } from "react-router-dom";
 const PricingSection = () => {
   const tours = [{
     name: "Suiza Esencial",
-    price: "1,299",
     duration: "7 días",
     destinations: ["Zúrich", "Lucerna", "Interlaken", "Berna"],
     startDates: ["15 Ene", "12 Feb", "10 Mar", "5 Abr", "20 May"],
@@ -16,18 +15,15 @@ const PricingSection = () => {
     image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   }, {
     name: "Suiza Panorámica",
-    price: "1,899",
     duration: "10 días",
     destinations: ["Zúrich", "Lucerna", "Interlaken", "Zermatt", "Montreux", "Ginebra"],
     startDates: ["5 Ene", "2 Feb", "1 Mar", "15 Abr", "10 May", "5 Jun"],
     features: ["Tren panorámico Glacier Express", "Visita a 6 ciudades principales", "Excursión al Matterhorn", "Guía en español", "Alojamiento 4 estrellas", "Desayunos y 3 cenas incluidos", "Transporte en tren y autobús privado", "Crucero por el Lago Lemán"],
     groupSize: "Max. 12 personas",
     isPopular: true,
-    discount: "15% descuento",
     image: "https://images.unsplash.com/photo-1637771241419-feaa0347d394?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   }, {
     name: "Gran Tour Suizo",
-    price: "2,499",
     duration: "14 días",
     destinations: ["Zúrich", "Basilea", "Berna", "Lucerna", "Interlaken", "Zermatt", "Lugano", "St. Moritz", "Davos", "Ginebra"],
     startDates: ["10 Ene", "7 Feb", "7 Mar", "4 Abr", "2 May", "6 Jun"],
@@ -67,11 +63,6 @@ const PricingSection = () => {
                   Más popular
                 </div>
               )}
-              {tour.discount && (
-                <div className="absolute top-0 left-0 bg-red-600 text-white py-1 px-4 rounded-br-lg font-medium z-10">
-                  {tour.discount}
-                </div>
-              )}
               <div className="aspect-[4/3] relative overflow-hidden">
                 <img
                   src={tour.image}
@@ -104,40 +95,22 @@ const PricingSection = () => {
                   ))}
                 </ul>
                 <div className="mt-auto">
-                  {!tour.customTour ? (
-                    <div>
-                      <p className="text-gray-500 text-sm mb-1">Desde</p>
-                      <div className="flex items-end gap-2 mb-6">
-                        <span className="text-3xl font-bold text-gray-900">€{tour.price}</span>
-                        <span className="text-gray-600 text-sm">por persona</span>
-                      </div>
-                      <Button 
-                        className="w-full bg-red-600 hover:bg-red-700"
-                        asChild
-                      >
-                        <Link to="/tours">Ver detalles</Link>
-                      </Button>
-                    </div>
-                  ) : (
-                    <div>
-                      <div className="flex items-center gap-2 mt-4 mb-3">
-                        <Wand className="h-5 w-5 text-red-600" />
-                        <span className="text-lg font-medium text-gray-900">Personaliza tu experiencia</span>
-                      </div>
-                      <p className="text-gray-600 text-sm mb-6">
-                        Diseñamos experiencias únicas adaptadas a tus preferencias, tiempo disponible e intereses específicos. Nuestros expertos locales crearán un itinerario exclusivo para ti.
-                      </p>
-                      <Button 
-                        className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold shadow-md py-6 text-base"
-                        asChild
-                      >
-                        <Link to="/contacto" className="flex items-center justify-center gap-2">
-                          <Mail className="h-5 w-5" />
-                          Solicitar tour personalizado
-                        </Link>
-                      </Button>
-                    </div>
-                  )}
+                  <div className="flex items-center gap-2 mt-4 mb-3">
+                    <Wand className="h-5 w-5 text-red-600" />
+                    <span className="text-lg font-medium text-gray-900">Presupuesto personalizado</span>
+                  </div>
+                  <p className="text-gray-600 text-sm mb-6">
+                    Diseñamos experiencias únicas adaptadas a tus preferencias, tiempo disponible e intereses específicos. Nuestros expertos locales crearán un itinerario exclusivo para ti.
+                  </p>
+                  <Button 
+                    className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold shadow-md py-6 text-base"
+                    asChild
+                  >
+                    <Link to="/contacto" className="flex items-center justify-center gap-2">
+                      <Mail className="h-5 w-5" />
+                      Solicitar presupuesto
+                    </Link>
+                  </Button>
                 </div>
               </div>
             </div>

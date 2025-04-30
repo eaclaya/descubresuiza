@@ -55,7 +55,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
     return !blogStyle && 'price' in item && 'duration' in item && 'features' in item;
   };
 
-  // Function to get the main image - aseguramos mostrar la primera imagen del array images
+  // Function to get the main image
   const getMainImage = () => {
     if (tour.images && tour.images.length > 0) {
       return tour.images[0]; // Siempre tomamos la primera imagen del array
@@ -87,7 +87,6 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
             className={`w-full h-full object-cover transition-all duration-700 rounded-t-md ${isHovered ? 'scale-110' : 'scale-100'}`}
             style={{ aspectRatio: '16/9' }}
           />
-          {/* Eliminar la capa gris que molesta */}
           
           {/* Featured badge */}
           {tour.type === "featured" && (
@@ -171,28 +170,9 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
                 )}
                 
                 <div className="pt-4 border-t border-gray-100">
-                  {!isCustomTour ? (
-                    <div className="flex items-baseline justify-between mb-3">
-                      <div>
-                        <div className="font-bold text-xl text-red-600">
-                          Desde {tour.price} CHF
-                        </div>
-                        {tour.regularPrice && tour.regularPrice > tour.price && (
-                          <span className="text-gray-500 text-sm line-through">{tour.regularPrice} CHF</span>
-                        )}
-                      </div>
-                      
-                      {tour.regularPrice && tour.regularPrice > tour.price && (
-                        <Badge className="bg-green-500 text-white">
-                          -{Math.round(((tour.regularPrice - tour.price) / tour.regularPrice) * 100)}%
-                        </Badge>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="mb-3">
-                      <span className="text-green-600 font-medium">Presupuesto personalizado</span>
-                    </div>
-                  )}
+                  <div className="mb-3">
+                    <span className="text-green-600 font-medium">Presupuesto personalizado</span>
+                  </div>
                 </div>
               </div>
             </>
@@ -210,7 +190,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
                 className={`w-full ${isCustomTour ? 'bg-gradient-to-r from-orange-500 to-orange-600' : 'bg-gradient-to-r from-red-600 to-red-700'} hover:from-red-700 hover:to-red-800 flex items-center justify-center group shadow-md`}
                 size="lg"
               >
-                {blogStyle ? "Leer artículo" : isCustomTour ? "Solicitar presupuesto" : "Ver detalles"}
+                {blogStyle ? "Leer artículo" : "Solicitar presupuesto"}
                 <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </Link>

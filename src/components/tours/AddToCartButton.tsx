@@ -1,16 +1,15 @@
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShoppingCart } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from 'react-router-dom';
 
-// Define TourPlan type locally since it's not exported from TourPricing
 interface TourPlan {
   id: string;
   name: string;
-  discountPrice: number;
+  discountPrice?: number;
 }
 
 interface AddToCartButtonProps {
@@ -21,93 +20,41 @@ interface AddToCartButtonProps {
   tourImages?: string[];
 }
 
-const AddToCartButton = ({ tourId, tourTitle, plan, tourImage, tourImages }: AddToCartButtonProps) => {
+const AddToCartButton = ({ tourId, tourTitle }: AddToCartButtonProps) => {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
   
-  const handleAddToCart = () => {
+  const handleRequestBudget = () => {
     setLoading(true);
     
-    try {
-      // Obtener el carrito actual o crear uno nuevo
-      const currentCart = JSON.parse(localStorage.getItem('cart') || '[]');
-      
-      // Determinar la imagen principal siguiendo la misma lógica que en TourCard
-      const getMainImage = () => {
-        if (tourImages && Array.isArray(tourImages) && tourImages.length >= 3) {
-          return tourImages[2]; // Preferentemente la tercera imagen
-        } else if (tourImages && Array.isArray(tourImages) && tourImages.length >= 2) {
-          return tourImages[1]; // O la segunda imagen si no hay tercera
-        } else if (tourImages && Array.isArray(tourImages) && tourImages.length > 0) {
-          return tourImages[0]; // O la primera imagen si no hay segunda
-        } else if (tourImage) {
-          return tourImage; // O la imagen individual si no hay array
-        }
-        return '/placeholder.svg'; // Imagen por defecto
-      };
-      
-      const mainImage = getMainImage();
-      
-      // Crear el item para el carrito
-      const cartItem = {
-        id: `${tourId}-${plan.id}-${Date.now()}`,
-        tourId,
-        tourTitle,
-        planId: plan.id,
-        planName: plan.name,
-        price: plan.discountPrice,
-        quantity: 1,
-        addedAt: new Date().toISOString(),
-        tourImage: mainImage,
-        tourImages: tourImages
-      };
-      
-      // Agregar al carrito
-      const newCart = [...currentCart, cartItem];
-      localStorage.setItem('cart', JSON.stringify(newCart));
-      
-      // Mostrar notificación de éxito
+    // Simular proceso
+    setTimeout(() => {
       toast({
-        title: "¡Agregado al carrito!",
-        description: `${plan.name} ha sido agregado a tu carrito`,
+        title: "Solicitud recibida",
+        description: "Te redirigiremos a nuestro formulario de contacto",
         duration: 3000,
       });
       
-      // Navegar al carrito con un pequeño retraso para que la notificación sea visible
+      // Navegar a contacto con un pequeño retraso para que la notificación sea visible
       setTimeout(() => {
-        // Asegurar que la página se desplaza al inicio al navegar
         window.scrollTo(0, 0); 
-        navigate('/carrito');
+        navigate('/contacto');
       }, 800);
-    } catch (error) {
-      console.error("Error al agregar al carrito:", error);
-      toast({
-        title: "Error",
-        description: "No se pudo agregar al carrito. Intenta nuevamente.",
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
-    }
+    }, 500);
   };
   
   return (
     <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2">
       <Button
-        onClick={handleAddToCart}
+        onClick={handleRequestBudget}
         disabled={loading}
         className="bg-red-600 hover:bg-red-700 text-white transition-colors duration-300"
+        asChild
       >
-        {loading ? (
-          <>
-            <span className="animate-spin mr-2">●</span> Agregando...
-          </>
-        ) : (
-          <>
-            <ShoppingCart className="mr-2 h-4 w-4" /> Reservar
-          </>
-        )}
+        <Link to="/contacto">
+          <Mail className="mr-2 h-4 w-4" /> Solicitar presupuesto
+        </Link>
       </Button>
       
       <Button 

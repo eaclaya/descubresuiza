@@ -36,12 +36,12 @@ export function MainNav({
       <Link
         to="/tours/pack"
         className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
-        title="Pack Promocional de Tours"
+        title="Pack Combinado de Tours"
       >
-        Pack Promocional
+        Pack Combinado
         <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
           <Flame className="h-3 w-3 mr-0.5" />
-          Lo más deseado
+          Recomendado
         </span>
       </Link>
       <Link

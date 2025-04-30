@@ -6,16 +6,16 @@ import { es } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, ShoppingCart } from "lucide-react";
+import { CalendarIcon, Mail, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { Link } from "react-router-dom";
 
 export interface TourBookingFormProps {
   tourId: string;
   tourTitle: string;
   planId?: string;
   planName?: string;
-  price?: number;
   tourImage?: string;
 }
 
@@ -23,19 +23,15 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
   const { toast } = useToast();
   const [date, setDate] = useState<Date>();
   const [numPeople, setNumPeople] = useState(1);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [planId, setPlanId] = useState<string>();
   const [planName, setPlanName] = useState<string>();
-  const [price, setPrice] = useState<number>();
-  const [tourImage, setTourImage] = useState<string>();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     const handlePlanSelected = (e: Event) => {
       const detail = (e as CustomEvent).detail;
       setPlanId(detail.planId);
       setPlanName(detail.planName);
-      setPrice(detail.price);
-      setTourImage(detail.tourImage);
     };
 
     document.addEventListener("plan-selected", handlePlanSelected);
@@ -45,7 +41,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
     };
   }, []);
 
-  const handleAddToCart = () => {
+  const handleRequestQuote = () => {
     if (!date) {
       toast({
         title: "Error",
@@ -55,7 +51,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
       return;
     }
 
-    if (!planId || !planName || !price) {
+    if (!planId || !planName) {
       toast({
         title: "Error",
         description: "Por favor selecciona un plan",
@@ -66,82 +62,44 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
     
     setIsSubmitting(true);
     
-    try {
-      // Obtener el carrito actual o crear uno nuevo
-      const currentCart = JSON.parse(localStorage.getItem('cart') || '[]');
-      
-      // Crear el item para el carrito
-      const cartItem = {
-        id: `${tourId}-${planId}-${Date.now()}`,
-        tourId,
-        tourTitle,
-        planId: planId,
-        planName: planName,
-        price: price,
-        date: date.toISOString(),
-        people: numPeople,
-        quantity: 1,
-        addedAt: new Date().toISOString(),
-        tourImage: tourImage
-      };
-      
-      // Agregar al carrito
-      const newCart = [...currentCart, cartItem];
-      localStorage.setItem('cart', JSON.stringify(newCart));
-      
-      // Mostrar notificación de éxito
+    // Simular envío
+    setTimeout(() => {
       toast({
-        title: "¡Agregado al carrito!",
-        description: `${planName} ha sido agregado a tu carrito`,
-        duration: 3000,
+        title: "Solicitud enviada",
+        description: "Hemos recibido tu solicitud. Te contactaremos pronto con un presupuesto personalizado.",
+        duration: 5000,
       });
-      
-      // Actualizar conteo del carrito
-      const event = new Event('cartUpdated');
-      window.dispatchEvent(event);
+      setIsSubmitting(false);
       
       // Limpiar formulario
       setDate(undefined);
       setNumPeople(1);
-      
-      setTimeout(() => {
-        setIsSubmitting(false);
-      }, 500);
-      
-    } catch (error) {
-      console.error("Error al agregar al carrito:", error);
-      toast({
-        title: "Error",
-        description: "No se pudo agregar al carrito. Intenta nuevamente.",
-        variant: "destructive",
-      });
-      setIsSubmitting(false);
-    }
+    }, 1500);
   };
 
   return (
     <div id="booking-form" className="space-y-4">
-      {planId && planName && price ? (
+      {planId && planName ? (
         <div className="p-3 bg-green-50 border border-green-200 rounded-md mb-4">
           <div className="flex items-start">
             <div className="mr-2 text-green-500 font-bold">✓</div>
             <div>
               <p className="font-medium">Plan seleccionado:</p>
-              <p className="text-sm">{planName} - CHF {price}</p>
+              <p className="text-sm">{planName} - Presupuesto personalizado</p>
             </div>
           </div>
         </div>
       ) : (
         <div className="p-3 bg-amber-50 border border-amber-200 rounded-md mb-4">
           <p className="text-sm text-amber-700">
-            Por favor, selecciona un plan arriba antes de continuar con tu reserva.
+            Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto.
           </p>
         </div>
       )}
 
       <div className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="date">Fecha del tour</Label>
+          <Label htmlFor="date">Fecha aproximada del tour</Label>
           <Popover>
             <PopoverTrigger asChild>
               <Button
@@ -166,10 +124,11 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
               />
             </PopoverContent>
           </Popover>
+          <p className="text-xs text-gray-500">Esta fecha es orientativa y podrá modificarse según disponibilidad</p>
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="numPeople">Número de personas</Label>
+          <Label htmlFor="numPeople">Número aproximado de personas</Label>
           <div className="flex">
             <Button
               type="button"
@@ -195,21 +154,29 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
           </div>
         </div>
 
-        <Button 
-          onClick={handleAddToCart}
-          className="w-full bg-red-600 hover:bg-red-700"
-          disabled={isSubmitting || !date || !planId}
-        >
-          {isSubmitting ? (
-            <>
-              <span className="animate-spin mr-2">●</span> Agregando...
-            </>
-          ) : (
-            <>
-              <ShoppingCart className="mr-2 h-4 w-4" /> Agregar al carrito
-            </>
-          )}
-        </Button>
+        <div className="pt-2">
+          <Button 
+            onClick={handleRequestQuote}
+            className="w-full bg-red-600 hover:bg-red-700"
+            disabled={isSubmitting || !date || !planId}
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Enviando...
+              </>
+            ) : (
+              <>
+                <Mail className="mr-2 h-4 w-4" /> Solicitar presupuesto
+              </>
+            )}
+          </Button>
+          <p className="text-center text-sm mt-2 text-gray-500">
+            También puedes contactarnos directamente a{" "}
+            <Link to="/contacto" className="text-red-600 hover:underline">
+              través de nuestro formulario
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );
