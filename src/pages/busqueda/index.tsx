@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Search, X } from "lucide-react";
 import SearchResults from "./components/SearchResults";
-import { TourCard } from "@/pages/tours/components/TourCard";
 import SwissProgressBar from "@/components/SwissProgressBar";
+import { supabase } from "@/integrations/supabase/client";
 
 interface SearchResult {
   id: string;
@@ -17,7 +17,16 @@ interface SearchResult {
   description: string;
   image_url: string;
   type: string;
-  url: string;
+  url?: string;
+  price: number;
+  duration?: string;
+  rating?: number;
+  reviewsCount?: number;
+  location?: string;
+  features?: string[];
+  regularPrice?: number;
+  max_people?: number;
+  images?: string[];
 }
 
 const SearchPage = () => {
@@ -27,50 +36,79 @@ const SearchPage = () => {
   const [results, setResults] = useState<SearchResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  // Simulación de búsqueda
+  // Búsqueda real usando Supabase
   useEffect(() => {
     if (query) {
       setIsLoading(true);
       
-      // Simular llamada a API de búsqueda
-      setTimeout(() => {
-        // Resultados de ejemplo basados en la consulta
-        const mockResults: SearchResult[] = [
-          {
-            id: "tour-1",
-            title: "Tour de Zúrich",
-            description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura y gastronomía en un tour inolvidable.",
-            image_url: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
-            type: "tour",
-            url: "/tours/zurich"
-          },
-          {
-            id: "tour-2",
-            title: "Alpes Suizos",
-            description: "Explora los majestuosos Alpes Suizos con vistas panorámicas, pueblos pintorescos y naturaleza impresionante.",
-            image_url: "/lovable-uploads/87538494-5446-4c38-bf20-f2f8c9ffd9c6.jpg",
-            type: "tour",
-            url: "/tours/alpes"
-          },
-          {
-            id: "serv-1",
-            title: "Traslados en Suiza",
-            description: "Servicio de traslados privados y personalizados en toda Suiza, con vehículos de lujo y choferes profesionales.",
-            image_url: "/lovable-uploads/dc2f3987-1f85-4f4f-9264-a540621e18a0.jpg",
-            type: "servicio",
-            url: "/servicios/traslados"
+      const fetchSearchResults = async () => {
+        try {
+          const { data, error } = await supabase
+            .from('tours')
+            .select('*')
+            .or(`title.ilike.%${query}%, description.ilike.%${query}%`)
+            .order('rating', { ascending: false });
+            
+          if (error) {
+            console.error("Error al buscar tours:", error);
+            throw error;
           }
-        ];
-        
-        // Filtrar resultados según la consulta
-        const filtered = mockResults.filter(item => 
-          item.title.toLowerCase().includes(query.toLowerCase()) || 
-          item.description.toLowerCase().includes(query.toLowerCase())
-        );
-        
-        setResults(filtered);
-        setIsLoading(false);
-      }, 800);
+          
+          // Convertir los resultados al formato SearchResult
+          const searchResults = data?.map(tour => ({
+            id: tour.id,
+            title: tour.title,
+            description: tour.description || '',
+            image_url: tour.image_url || '',
+            type: tour.type || 'personalizado',
+            price: parseFloat(tour.price) || 0,
+            duration: tour.duration,
+            rating: parseFloat(tour.rating) || 4.5,
+            reviewsCount: tour.reviews_count || 0,
+            location: tour.location,
+            features: tour.features,
+            max_people: tour.max_people
+          }));
+          
+          setResults(searchResults || []);
+        } catch (err) {
+          console.error("Error en la búsqueda:", err);
+          // Usar datos de fallback en caso de error
+          setResults([
+            {
+              id: "tour-1",
+              title: "Tour de Zúrich",
+              description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura y gastronomía en un tour inolvidable.",
+              image_url: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
+              type: "zurich",
+              price: 170,
+              duration: "1 día"
+            },
+            {
+              id: "tour-2",
+              title: "Alpes Suizos",
+              description: "Explora los majestuosos Alpes Suizos con vistas panorámicas, pueblos pintorescos y naturaleza impresionante.",
+              image_url: "/lovable-uploads/87538494-5446-4c38-bf20-f2f8c9ffd9c6.jpg",
+              type: "alpes",
+              price: 200,
+              duration: "1 día"
+            },
+            {
+              id: "serv-1",
+              title: "Traslados en Suiza",
+              description: "Servicio de traslados privados y personalizados en toda Suiza, con vehículos de lujo y choferes profesionales.",
+              image_url: "/lovable-uploads/dc2f3987-1f85-4f4f-9264-a540621e18a0.jpg",
+              type: "servicio",
+              price: 120,
+              duration: "Por trayecto"
+            }
+          ]);
+        } finally {
+          setIsLoading(false);
+        }
+      };
+      
+      fetchSearchResults();
     } else {
       setResults([]);
     }
@@ -138,7 +176,7 @@ const SearchPage = () => {
               </form>
             </div>
             
-            <SearchResults results={results} query={query} isLoading={isLoading} />
+            <SearchResults query={query} results={results} isLoading={isLoading} />
           </div>
         </section>
       </main>

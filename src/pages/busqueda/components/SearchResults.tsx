@@ -1,19 +1,45 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Tour } from "@/pages/tours/hooks/useToursData";
 import { supabase } from "@/integrations/supabase/client";
 
+// Definimos la interfaz Tour localmente para no depender de importaciones externas
+interface Tour {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  regularPrice?: number;
+  duration: string;
+  features?: string[];
+  image_url: string;
+  images?: string[];
+  type?: string;
+  max_people?: number;
+  rating?: number;
+  reviewsCount?: number;
+  location?: string;
+}
+
+// Actualizamos las props para incluir results, query e isLoading
 type SearchResultsProps = {
   query: string;
+  results?: Tour[];
+  isLoading?: boolean;
 };
 
-const SearchResults = ({ query }: SearchResultsProps) => {
-  const [results, setResults] = useState<Tour[]>([]);
-  const [loading, setLoading] = useState(true);
+const SearchResults = ({ query, results: initialResults, isLoading: externalLoading }: SearchResultsProps) => {
+  const [results, setResults] = useState<Tour[]>(initialResults || []);
+  const [loading, setLoading] = useState(externalLoading !== undefined ? externalLoading : true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    // Si se proporcionaron resultados externamente, los usamos
+    if (initialResults) {
+      setResults(initialResults);
+      return;
+    }
+
     const searchTours = async () => {
       setLoading(true);
       setError(null);
@@ -44,7 +70,13 @@ const SearchResults = ({ query }: SearchResultsProps) => {
     };
     
     searchTours();
-  }, [query]);
+  }, [query, initialResults]);
+
+  useEffect(() => {
+    if (externalLoading !== undefined) {
+      setLoading(externalLoading);
+    }
+  }, [externalLoading]);
 
   const getTourUrl = (tour: Tour) => {
     if (tour.type === 'zurich') return '/tours/zurich';
