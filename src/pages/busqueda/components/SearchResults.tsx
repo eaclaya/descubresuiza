@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
@@ -9,7 +10,6 @@ interface SearchResult {
   description: string;
   image_url: string;
   type: string;
-  url: string;
 }
 
 interface SearchResultsProps {

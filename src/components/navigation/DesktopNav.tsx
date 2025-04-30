@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -59,7 +60,7 @@ const navItems: NavItem[] = [
       { path: "/flota", text: "Nuestra Flota", icon: Car }
     ]
   },
-  { path: "/experiencias", text: "Experiencias en Suiza" },
+  { path: "/experiencias", text: "Experiencias" },
   { path: "/contacto", text: "Contacto" }
 ];
 
@@ -88,7 +89,7 @@ export function DesktopNav({
 
   return (
     <nav
-      className={cn("flex items-center space-x-2 xl:space-x-4 2xl:space-x-8 flex-wrap justify-center", className)}
+      className={cn("flex items-center gap-x-1 xl:gap-x-2 2xl:gap-x-4 flex-nowrap justify-center", className)}
       {...props}
     >
       {navItems.map((item) => (
@@ -102,7 +103,7 @@ export function DesktopNav({
             <Link
               to={item.path}
               className={cn(
-                "flex items-center text-sm font-medium transition-colors whitespace-nowrap px-3 py-1.5 rounded-full",
+                "flex items-center text-sm font-medium transition-colors whitespace-nowrap px-2 py-1.5 rounded-full",
                 "bg-gradient-to-r from-swiss-red-400 to-swiss-red-600 text-white hover:from-swiss-red-500 hover:to-swiss-red-700 shadow-md hover:shadow-lg transform hover:scale-105 transition-all"
               )}
               aria-expanded={activeSubmenu === item.path}
@@ -115,14 +116,14 @@ export function DesktopNav({
             <Link
               to={item.path}
               className={cn(
-                "flex items-center text-sm font-medium transition-colors hover:text-red-600 whitespace-nowrap",
+                "flex items-center text-sm font-medium transition-colors hover:text-red-600 whitespace-nowrap px-1",
                 textColorClass
               )}
               aria-expanded={activeSubmenu === item.path}
               aria-haspopup={item.submenu ? "true" : "false"}
             >
               {item.icon && <item.icon className="mr-1 h-4 w-4" aria-hidden="true" />}
-              {item.text}
+              <span className="truncate">{item.text}</span>
               {item.highlight && (
                 <span className="ml-1 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
                   <Flame className="h-3 w-3 mr-0.5" aria-hidden="true" />
