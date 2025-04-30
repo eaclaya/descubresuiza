@@ -6,10 +6,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, X } from "lucide-react";
+import { Search, X, AlertCircle } from "lucide-react";
 import SearchResults, { Tour } from "./components/SearchResults";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { supabase } from "@/integrations/supabase/client";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 const SearchPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -17,27 +18,33 @@ const SearchPage = () => {
   const [searchTerm, setSearchTerm] = useState(query);
   const [results, setResults] = useState<Tour[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [suggestions, setSuggestions] = useState<string[]>([]);
 
-  // Búsqueda real usando Supabase
+  // Búsqueda mejorada usando la función SQL search_tours
   useEffect(() => {
-    if (query) {
+    if (!query) {
+      setResults([]);
+      return;
+    }
+
+    const fetchSearchResults = async () => {
       setIsLoading(true);
+      setError(null);
       
-      const fetchSearchResults = async () => {
-        try {
-          const { data, error } = await supabase
-            .from('tours')
-            .select('*')
-            .or(`title.ilike.%${query}%, description.ilike.%${query}%`)
-            .order('rating', { ascending: false });
-            
-          if (error) {
-            console.error("Error al buscar tours:", error);
-            throw error;
-          }
+      try {
+        // Usar la función search_tours creada en la base de datos
+        const { data, error } = await supabase
+          .rpc('search_tours', { search_term: query })
+          .order('relevance', { ascending: false });
           
+        if (error) {
+          throw error;
+        }
+        
+        if (data && data.length > 0) {
           // Convertir los resultados al formato Tour
-          const searchResults: Tour[] = data?.map(tour => ({
+          const searchResults: Tour[] = data.map(tour => ({
             id: tour.id,
             title: tour.title,
             description: tour.description || '',
@@ -49,50 +56,49 @@ const SearchPage = () => {
             reviewsCount: tour.reviews_count || 0,
             features: tour.features || [],
             max_people: tour.max_people
-          })) || [];
+          }));
           
           setResults(searchResults);
-        } catch (err) {
-          console.error("Error en la búsqueda:", err);
-          // Usar datos de fallback en caso de error
-          setResults([
-            {
-              id: "tour-1",
-              title: "Tour de Zúrich",
-              description: "Descubre la vibrante ciudad de Zúrich, combinando historia, cultura y gastronomía en un tour inolvidable.",
-              image_url: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
-              type: "zurich",
-              price: 170,
-              duration: "1 día"
-            },
-            {
-              id: "tour-2",
-              title: "Alpes Suizos",
-              description: "Explora los majestuosos Alpes Suizos con vistas panorámicas, pueblos pintorescos y naturaleza impresionante.",
-              image_url: "/lovable-uploads/87538494-5446-4c38-bf20-f2f8c9ffd9c6.jpg",
-              type: "alpes",
-              price: 200,
-              duration: "1 día"
-            },
-            {
-              id: "serv-1",
-              title: "Traslados en Suiza",
-              description: "Servicio de traslados privados y personalizados en toda Suiza, con vehículos de lujo y choferes profesionales.",
-              image_url: "/lovable-uploads/dc2f3987-1f85-4f4f-9264-a540621e18a0.jpg",
-              type: "servicio",
-              price: 120,
-              duration: "Por trayecto"
-            }
-          ]);
-        } finally {
-          setIsLoading(false);
+        } else {
+          // Si no hay resultados exactos, buscar términos similares para sugerencias
+          const { data: similarTerms } = await supabase
+            .from('tours')
+            .select('title, description')
+            .limit(5);
+            
+          if (similarTerms && similarTerms.length > 0) {
+            // Extraer palabras clave de títulos y descripciones para sugerencias
+            const allTerms = similarTerms.flatMap(item => 
+              [...(item.title?.split(' ') || []), ...(item.description?.split(' ') || [])]
+                .filter(word => word.length > 3)
+            );
+            
+            // Encontrar términos similares al término de búsqueda
+            const uniqueTerms = [...new Set(allTerms)];
+            const similarSuggestions = uniqueTerms
+              .filter(term => {
+                const similarity = levenshteinDistance(term.toLowerCase(), query.toLowerCase());
+                return similarity <= 3 && similarity > 0; // términos razonablemente similares
+              })
+              .slice(0, 5);
+              
+            setSuggestions(similarSuggestions);
+          }
+          
+          setResults([]);
         }
-      };
-      
-      fetchSearchResults();
-    } else {
-      setResults([]);
-    }
+      } catch (err) {
+        console.error("Error en la búsqueda:", err);
+        setError("Ocurrió un error al buscar tours. Por favor, inténtalo de nuevo.");
+        
+        // En caso de error, usar datos de respaldo
+        setResults([]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    
+    fetchSearchResults();
   }, [query]);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -100,6 +106,35 @@ const SearchPage = () => {
     if (searchTerm.trim()) {
       setSearchParams({ q: searchTerm });
     }
+  };
+  
+  // Función auxiliar para calcular la distancia de Levenshtein (similaridad de cadenas)
+  const levenshteinDistance = (a: string, b: string): number => {
+    if (a.length === 0) return b.length;
+    if (b.length === 0) return a.length;
+  
+    const matrix = Array(a.length + 1).fill(null).map(() => Array(b.length + 1).fill(null));
+  
+    for (let i = 0; i <= a.length; i++) matrix[i][0] = i;
+    for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
+  
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        matrix[i][j] = Math.min(
+          matrix[i - 1][j] + 1,
+          matrix[i][j - 1] + 1,
+          matrix[i - 1][j - 1] + cost
+        );
+      }
+    }
+  
+    return matrix[a.length][b.length];
+  };
+  
+  const trySuggestion = (suggestion: string) => {
+    setSearchTerm(suggestion);
+    setSearchParams({ q: suggestion });
   };
 
   return (
@@ -156,6 +191,32 @@ const SearchPage = () => {
                 </Button>
               </form>
             </div>
+            
+            {error && (
+              <Alert variant="warning" className="mb-6">
+                <AlertCircle className="h-4 w-4" />
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            )}
+            
+            {results.length === 0 && !isLoading && query && suggestions.length > 0 && (
+              <div className="max-w-2xl mx-auto mb-8">
+                <p className="text-sm text-gray-600 mb-2">¿Quisiste decir?</p>
+                <div className="flex flex-wrap gap-2">
+                  {suggestions.map((suggestion, index) => (
+                    <Button
+                      key={index}
+                      variant="outline"
+                      size="sm"
+                      onClick={() => trySuggestion(suggestion)}
+                      className="text-red-600 border-red-200 hover:bg-red-50"
+                    >
+                      {suggestion}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
             
             <SearchResults query={query} results={results} isLoading={isLoading} />
           </div>

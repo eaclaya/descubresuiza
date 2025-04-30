@@ -85,7 +85,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
     
     fetchNotifications();
     
-    // Configurar suscripción a cambios en tiempo real solo si no hay notificaciones externas
+    // Configurar suscripción a cambios en tiempo real
     if (!externalNotifications && user) {
       const channel = supabase
         .channel('notifications-changes')
@@ -96,6 +96,17 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
           filter: `user_id=eq.${user?.id}`
         }, (payload) => {
           setNotifications(prev => [payload.new as Notification, ...prev]);
+          
+          // Mostrar notificación del navegador si está habilitado
+          if (browserNotifications && 'Notification' in window && Notification.permission === 'granted') {
+            const notif = new Notification('Descubre Suiza', {
+              body: (payload.new as Notification).title,
+              icon: '/lovable-uploads/49602c0e-ff64-4619-972a-b95864e1ae19.png'
+            });
+            
+            // Cerrar automáticamente después de 5 segundos
+            setTimeout(() => notif.close(), 5000);
+          }
           
           toast({
             title: "Nueva notificación",
@@ -108,7 +119,23 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
         supabase.removeChannel(channel);
       };
     }
-  }, [user, toast, externalNotifications]);
+  }, [user, toast, externalNotifications, browserNotifications]);
+  
+  useEffect(() => {
+    // Solicitar permiso para notificaciones del navegador
+    if (browserNotifications && 'Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  }, [browserNotifications]);
+  
+  // Cargar preferencias de notificaciones del usuario
+  useEffect(() => {
+    if (user?.user_metadata) {
+      setEmailNotifications(user.user_metadata.email_notifications !== false);
+      setSmsNotifications(user.user_metadata.sms_notifications === true);
+      setBrowserNotifications(user.user_metadata.browser_notifications !== false);
+    }
+  }, [user]);
   
   const unreadCount = notifications.filter(n => !n.read).length;
   

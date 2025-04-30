@@ -14,11 +14,13 @@ interface TourResult {
   id: string;
   title: string;
   type?: string;
+  description?: string;
 }
 
 const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<TourResult[]>([]);
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [popularSearches] = useState<string[]>([
     "Alpes Suizos", 
     "Zúrich", 
@@ -33,6 +35,19 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
     if (isOpen && inputRef.current) {
       inputRef.current.focus();
     }
+    
+    // Cargar búsquedas recientes de localStorage
+    const savedSearches = localStorage.getItem('recentSearches');
+    if (savedSearches) {
+      try {
+        const parsedSearches = JSON.parse(savedSearches);
+        if (Array.isArray(parsedSearches)) {
+          setRecentSearches(parsedSearches.slice(0, 3));
+        }
+      } catch (e) {
+        console.error('Error parsing recent searches:', e);
+      }
+    }
   }, [isOpen]);
 
   useEffect(() => {
@@ -40,11 +55,9 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
       if (query.length > 2) {
         setIsLoading(true);
         try {
-          // Buscar tours que coincidan con la consulta
+          // Buscar tours que coincidan con la consulta usando la función RPC
           const { data, error } = await supabase
-            .from('tours')
-            .select('id, title, type')
-            .ilike('title', `%${query}%`)
+            .rpc('search_tours', { search_term: query })
             .limit(5);
 
           if (error) {
@@ -75,6 +88,11 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
     if (query.trim()) {
+      // Guardar en búsquedas recientes
+      const updatedSearches = [query, ...recentSearches.filter(item => item !== query)].slice(0, 3);
+      setRecentSearches(updatedSearches);
+      localStorage.setItem('recentSearches', JSON.stringify(updatedSearches));
+      
       navigate(`/busqueda?q=${encodeURIComponent(query)}`);
       setQuery("");
       setSuggestions([]);
@@ -88,6 +106,11 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
 
   const selectSuggestion = (suggestion: TourResult | string) => {
     if (typeof suggestion === 'string') {
+      // Guardar en búsquedas recientes
+      const updatedSearches = [suggestion, ...recentSearches.filter(item => item !== suggestion)].slice(0, 3);
+      setRecentSearches(updatedSearches);
+      localStorage.setItem('recentSearches', JSON.stringify(updatedSearches));
+      
       navigate(`/busqueda?q=${encodeURIComponent(suggestion)}`);
     } else {
       // Si es un tour específico, dirigir a su página
@@ -97,6 +120,10 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
         navigate(`/tours/alpes`);
       } else if (suggestion.type === 'appenzell') {
         navigate(`/tours/appenzell`);
+      } else if (suggestion.type === 'combinado') {
+        navigate(`/tours/pack`);
+      } else if (suggestion.type === 'personalizado') {
+        navigate(`/tours/personalizado`);
       } else {
         navigate(`/busqueda?q=${encodeURIComponent(suggestion.title)}`);
       }
@@ -105,6 +132,22 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
     setQuery("");
     setSuggestions([]);
     if (onClose) onClose();
+  };
+
+  // Función para resaltar términos de búsqueda en el texto
+  const highlightMatch = (text: string, query: string) => {
+    if (!query || !text) return text;
+    
+    const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    const parts = text.split(regex);
+    
+    return (
+      <>
+        {parts.map((part, i) => 
+          regex.test(part) ? <span key={i} className="bg-yellow-100 font-medium">{part}</span> : part
+        )}
+      </>
+    );
   };
 
   return (
@@ -151,16 +194,30 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
           
           {/* Sugerencias de búsqueda */}
           {suggestions.length > 0 && (
-            <div className="absolute z-50 mt-1 w-full bg-white rounded-lg border border-gray-200 shadow-lg">
+            <div className="absolute z-50 mt-1 w-full bg-white rounded-lg border border-gray-200 shadow-lg max-h-80 overflow-y-auto">
               <ul>
-                {suggestions.map((suggestion, index) => (
-                  <li key={suggestion.id}>
+                {suggestions.map((suggestion) => (
+                  <li key={suggestion.id} className="border-b border-gray-100 last:border-b-0">
                     <button
                       type="button"
                       onClick={() => selectSuggestion(suggestion)}
-                      className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-red-600"
+                      className="block w-full text-left px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors"
                     >
-                      {suggestion.title}
+                      <div className="font-medium">
+                        {highlightMatch(suggestion.title, query)}
+                      </div>
+                      {suggestion.description && (
+                        <div className="text-xs text-gray-500 mt-1 line-clamp-1">
+                          {highlightMatch(suggestion.description, query)}
+                        </div>
+                      )}
+                      <div className="text-xs text-gray-400 mt-1">
+                        {suggestion.type === 'zurich' && 'Tour de Zúrich'}
+                        {suggestion.type === 'alpes' && 'Tour de los Alpes Suizos'}
+                        {suggestion.type === 'appenzell' && 'Tour de Appenzell'}
+                        {suggestion.type === 'combinado' && 'Tour Combinado'}
+                        {suggestion.type === 'personalizado' && 'Tour Personalizado'}
+                      </div>
                     </button>
                   </li>
                 ))}
@@ -169,18 +226,38 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
           )}
         </form>
         
-        {/* Búsquedas populares */}
-        <div className="mt-3 flex flex-wrap gap-2">
-          <span className="text-sm text-gray-500">Búsquedas populares:</span>
-          {popularSearches.map((term, index) => (
-            <button
-              key={index}
-              onClick={() => selectSuggestion(term)}
-              className="text-sm bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-full text-gray-700 hover:text-red-600 transition-colors"
-            >
-              {term}
-            </button>
-          ))}
+        <div className="mt-3">
+          {/* Búsquedas recientes */}
+          {recentSearches.length > 0 && (
+            <div className="mb-2">
+              <span className="text-sm text-gray-500 mr-2">Búsquedas recientes:</span>
+              <div className="flex flex-wrap gap-2 mt-1">
+                {recentSearches.map((term, index) => (
+                  <button
+                    key={index}
+                    onClick={() => selectSuggestion(term)}
+                    className="text-sm bg-gray-50 hover:bg-gray-100 border border-gray-200 px-3 py-1 rounded-full text-gray-700 hover:text-red-600 transition-colors flex items-center"
+                  >
+                    <span>{term}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          
+          {/* Búsquedas populares */}
+          <div className="flex flex-wrap gap-2 mt-2">
+            <span className="text-sm text-gray-500">Búsquedas populares:</span>
+            {popularSearches.map((term, index) => (
+              <button
+                key={index}
+                onClick={() => selectSuggestion(term)}
+                className="text-sm bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-full text-gray-700 hover:text-red-600 transition-colors"
+              >
+                {term}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </motion.div>

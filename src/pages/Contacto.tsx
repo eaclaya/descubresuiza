@@ -4,16 +4,27 @@ import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin, Clock, Send, User, Calendar } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Send, User, Calendar, Loader2 } from "lucide-react";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { useToast } from "@/hooks/use-toast";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+
+interface FormState {
+  nombre: string;
+  email: string;
+  telefono: string;
+  fecha_viaje: string;
+  tour_interes: string;
+  mensaje: string;
+  num_personas: string;
+}
 
 const Contacto = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FormState>({
     nombre: "",
     email: "",
     telefono: "",
@@ -22,7 +33,11 @@ const Contacto = () => {
     mensaje: "",
     num_personas: "1",
   });
+  const [submission, setSubmission] = useState<{ id?: string; status: string }>({
+    status: 'idle'
+  });
   const { toast } = useToast();
+  const navigate = useNavigate();
   
   // Obtener parámetros de URL si se viene desde un tour
   const [searchParams] = useSearchParams();
@@ -63,6 +78,16 @@ const Contacto = () => {
       const tourId = searchParams.get("tourId");
       const planName = searchParams.get("planName");
       
+      // Validar el formulario
+      if (!formData.nombre.trim() || !formData.email.trim() || !formData.mensaje.trim()) {
+        toast({
+          title: "Error",
+          description: "Por favor completa todos los campos obligatorios",
+          variant: "destructive"
+        });
+        return;
+      }
+      
       // Enviar datos a la función de borde de Supabase
       const response = await fetch(
         "https://dgssbglaskcvwwatnwtd.functions.supabase.co/submit-contact-form",
@@ -90,6 +115,21 @@ const Contacto = () => {
       if (!response.ok) {
         throw new Error(result.error || "Error al enviar el formulario");
       }
+      
+      // Intentar obtener el ID del formulario creado para seguimiento
+      const { data } = await supabase
+        .from('contact_forms')
+        .select('id')
+        .eq('email', formData.email)
+        .order('created_at', { ascending: false })
+        .limit(1);
+        
+      if (data && data.length > 0) {
+        setSubmission({
+          id: data[0].id,
+          status: 'success'
+        });
+      }
 
       setFormSubmitted(true);
       toast({
@@ -98,21 +138,15 @@ const Contacto = () => {
         variant: "default"
       });
 
-      // Reset form after 3 seconds
+      // Redirigir después de 3 segundos
       setTimeout(() => {
-        setFormSubmitted(false);
-        setFormData({
-          nombre: "",
-          email: "",
-          telefono: "",
-          fecha_viaje: "",
-          tour_interes: "",
-          mensaje: "",
-          num_personas: "1",
-        });
+        navigate("/");
       }, 3000);
     } catch (error) {
       console.error("Error enviando formulario:", error);
+      setSubmission({
+        status: 'error'
+      });
       toast({
         title: "Error",
         description: error instanceof Error ? error.message : "No se pudo enviar el formulario. Inténtalo de nuevo.",
@@ -151,164 +185,176 @@ const Contacto = () => {
               <div>
                 <div className="bg-white rounded-xl shadow-sm p-8 mb-8">
                   <h2 className="text-2xl font-bold mb-6">Envíanos un mensaje</h2>
+                  
                   {formSubmitted ? (
-                    <div className="bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg mb-4">
-                      <p className="font-medium">¡Mensaje enviado con éxito!</p>
-                      <p className="text-sm">Nos pondremos en contacto contigo lo antes posible.</p>
-                    </div>
-                  ) : null}
-                  <form onSubmit={handleSubmit}>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                      <div>
-                        <label htmlFor="nombre" className="block text-sm font-medium text-gray-700 mb-1">Nombre completo</label>
-                        <div className="relative">
-                          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <User className="h-5 w-5 text-gray-400" />
-                          </div>
-                          <input 
-                            type="text" 
-                            id="nombre" 
-                            required 
-                            className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
-                            placeholder="Tu nombre"
-                            value={formData.nombre}
-                            onChange={handleInputChange}
-                          />
+                    <div className="bg-green-50 border border-green-200 text-green-700 p-6 rounded-lg mb-4 flex flex-col items-center">
+                      <div className="h-16 w-16 rounded-full bg-green-100 flex items-center justify-center mb-4">
+                        <Check className="h-8 w-8 text-green-600" />
+                      </div>
+                      <p className="font-medium text-lg mb-2">¡Mensaje enviado con éxito!</p>
+                      <p className="text-sm text-center mb-4">Nos pondremos en contacto contigo lo antes posible.</p>
+                      
+                      {submission.id && (
+                        <div className="w-full mt-2 p-3 bg-green-100 rounded-md">
+                          <p className="text-xs text-center">
+                            ID de seguimiento: <span className="font-mono font-medium">{submission.id}</span>
+                          </p>
                         </div>
-                      </div>
-                      <div>
-                        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                        <div className="relative">
-                          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <Mail className="h-5 w-5 text-gray-400" />
-                          </div>
-                          <input 
-                            type="email" 
-                            id="email" 
-                            required 
-                            className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
-                            placeholder="tu@email.com"
-                            value={formData.email}
-                            onChange={handleInputChange}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                      <div>
-                        <label htmlFor="telefono" className="block text-sm font-medium text-gray-700 mb-1">Teléfono (opcional)</label>
-                        <div className="relative">
-                          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <Phone className="h-5 w-5 text-gray-400" />
-                          </div>
-                          <input 
-                            type="tel" 
-                            id="telefono" 
-                            className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
-                            placeholder="+41 783091813"
-                            value={formData.telefono}
-                            onChange={handleInputChange}
-                          />
-                        </div>
-                      </div>
-                      <div>
-                        <label htmlFor="fecha_viaje" className="block text-sm font-medium text-gray-700 mb-1">Fecha aproximada de viaje</label>
-                        <div className="relative">
-                          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <Calendar className="h-5 w-5 text-gray-400" />
-                          </div>
-                          <input 
-                            type="text" 
-                            id="fecha_viaje" 
-                            className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
-                            placeholder="Mes / Año"
-                            value={formData.fecha_viaje}
-                            onChange={handleInputChange}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div className="mb-4">
-                      <label htmlFor="tour_interes" className="block text-sm font-medium text-gray-700 mb-1">Tour de interés</label>
-                      <select 
-                        id="tour_interes" 
-                        className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
-                        value={formData.tour_interes}
-                        onChange={handleInputChange}
-                      >
-                        <option value="">Selecciona un tour</option>
-                        <option value="tour-zurich">Tour de Zúrich</option>
-                        <option value="tour-alpes">Tour de los Alpes Suizos</option>
-                        <option value="tour-appenzell">Tour de Appenzell</option>
-                        <option value="tour-combinado">Tours Combinados</option>
-                        <option value="tour-personalizado">Tour Personalizado</option>
-                        <option value="traslados">Servicio de Traslados</option>
-                        <option value="guias">Guías Turísticos</option>
-                        <option value="fotografias">Sesiones Fotográficas</option>
-                      </select>
-                    </div>
-                    
-                    <div className="mb-4">
-                      <label htmlFor="num_personas" className="block text-sm font-medium text-gray-700 mb-1">Número de personas</label>
-                      <input 
-                        type="number" 
-                        id="num_personas" 
-                        min="1" 
-                        className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
-                        value={formData.num_personas}
-                        onChange={handleInputChange}
-                      />
-                    </div>
-                    
-                    <div className="mb-6">
-                      <label htmlFor="mensaje" className="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
-                      <textarea 
-                        id="mensaje" 
-                        rows={4} 
-                        required 
-                        className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
-                        placeholder="¿En qué podemos ayudarte?"
-                        value={formData.mensaje}
-                        onChange={handleInputChange}
-                      ></textarea>
-                    </div>
-                    
-                    <div className="flex items-start mb-6">
-                      <div className="flex items-center h-5">
-                        <input id="terminos" type="checkbox" required className="focus:ring-red-500 h-4 w-4 text-red-600 border-gray-300 rounded" />
-                      </div>
-                      <div className="ml-3 text-sm">
-                        <label htmlFor="terminos" className="text-gray-600">
-                          Acepto la <a href="/politica-privacidad" className="text-red-600 hover:underline">política de privacidad</a> y el tratamiento de mis datos
-                        </label>
-                      </div>
-                    </div>
-                    
-                    <Button 
-                      type="submit" 
-                      className="w-full bg-red-600 hover:bg-red-700 text-white py-3 flex items-center justify-center"
-                      disabled={isSubmitting}
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <span className="animate-spin mr-2">
-                            <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
-                          </span>
-                          Enviando...
-                        </>
-                      ) : (
-                        <>
-                          <Send className="mr-2 h-5 w-5" />
-                          Enviar mensaje
-                        </>
                       )}
-                    </Button>
-                  </form>
+                      
+                      <div className="mt-4">
+                        <p className="text-xs text-center">Redirigiendo a la página principal en 3 segundos...</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit}>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                          <label htmlFor="nombre" className="block text-sm font-medium text-gray-700 mb-1">Nombre completo<span className="text-red-600">*</span></label>
+                          <div className="relative">
+                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                              <User className="h-5 w-5 text-gray-400" />
+                            </div>
+                            <input 
+                              type="text" 
+                              id="nombre" 
+                              required 
+                              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                              placeholder="Tu nombre"
+                              value={formData.nombre}
+                              onChange={handleInputChange}
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email<span className="text-red-600">*</span></label>
+                          <div className="relative">
+                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                              <Mail className="h-5 w-5 text-gray-400" />
+                            </div>
+                            <input 
+                              type="email" 
+                              id="email" 
+                              required 
+                              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                              placeholder="tu@email.com"
+                              value={formData.email}
+                              onChange={handleInputChange}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                          <label htmlFor="telefono" className="block text-sm font-medium text-gray-700 mb-1">Teléfono (opcional)</label>
+                          <div className="relative">
+                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                              <Phone className="h-5 w-5 text-gray-400" />
+                            </div>
+                            <input 
+                              type="tel" 
+                              id="telefono" 
+                              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                              placeholder="+41 783091813"
+                              value={formData.telefono}
+                              onChange={handleInputChange}
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <label htmlFor="fecha_viaje" className="block text-sm font-medium text-gray-700 mb-1">Fecha aproximada de viaje</label>
+                          <div className="relative">
+                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                              <Calendar className="h-5 w-5 text-gray-400" />
+                            </div>
+                            <input 
+                              type="text" 
+                              id="fecha_viaje" 
+                              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                              placeholder="Mes / Año"
+                              value={formData.fecha_viaje}
+                              onChange={handleInputChange}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="mb-4">
+                        <label htmlFor="tour_interes" className="block text-sm font-medium text-gray-700 mb-1">Tour de interés</label>
+                        <select 
+                          id="tour_interes" 
+                          className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
+                          value={formData.tour_interes}
+                          onChange={handleInputChange}
+                        >
+                          <option value="">Selecciona un tour</option>
+                          <option value="tour-zurich">Tour de Zúrich</option>
+                          <option value="tour-alpes">Tour de los Alpes Suizos</option>
+                          <option value="tour-appenzell">Tour de Appenzell</option>
+                          <option value="tour-combinado">Tours Combinados</option>
+                          <option value="tour-personalizado">Tour Personalizado</option>
+                          <option value="traslados">Servicio de Traslados</option>
+                          <option value="guias">Guías Turísticos</option>
+                          <option value="fotografias">Sesiones Fotográficas</option>
+                        </select>
+                      </div>
+                      
+                      <div className="mb-4">
+                        <label htmlFor="num_personas" className="block text-sm font-medium text-gray-700 mb-1">Número de personas</label>
+                        <input 
+                          type="number" 
+                          id="num_personas" 
+                          min="1" 
+                          className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                          value={formData.num_personas}
+                          onChange={handleInputChange}
+                        />
+                      </div>
+                      
+                      <div className="mb-6">
+                        <label htmlFor="mensaje" className="block text-sm font-medium text-gray-700 mb-1">Mensaje<span className="text-red-600">*</span></label>
+                        <textarea 
+                          id="mensaje" 
+                          rows={4} 
+                          required 
+                          className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                          placeholder="¿En qué podemos ayudarte?"
+                          value={formData.mensaje}
+                          onChange={handleInputChange}
+                        ></textarea>
+                      </div>
+                      
+                      <div className="flex items-start mb-6">
+                        <div className="flex items-center h-5">
+                          <input id="terminos" type="checkbox" required className="focus:ring-red-500 h-4 w-4 text-red-600 border-gray-300 rounded" />
+                        </div>
+                        <div className="ml-3 text-sm">
+                          <label htmlFor="terminos" className="text-gray-600">
+                            Acepto la <a href="/politica-privacidad" className="text-red-600 hover:underline">política de privacidad</a> y el tratamiento de mis datos
+                          </label>
+                        </div>
+                      </div>
+                      
+                      <Button 
+                        type="submit" 
+                        className="w-full bg-red-600 hover:bg-red-700 text-white py-3 flex items-center justify-center"
+                        disabled={isSubmitting}
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                            Enviando...
+                          </>
+                        ) : (
+                          <>
+                            <Send className="mr-2 h-5 w-5" />
+                            Enviar mensaje
+                          </>
+                        )}
+                      </Button>
+                    </form>
+                  )}
                 </div>
               </div>
               
@@ -377,5 +423,22 @@ const Contacto = () => {
     </div>
   );
 };
+
+const Check = ({ className }: { className?: string }) => (
+  <svg 
+    xmlns="http://www.w3.org/2000/svg" 
+    width="24" 
+    height="24" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="currentColor" 
+    strokeWidth="2" 
+    strokeLinecap="round" 
+    strokeLinejoin="round" 
+    className={className}
+  >
+    <path d="M20 6L9 17l-5-5"/>
+  </svg>
+);
 
 export default Contacto;

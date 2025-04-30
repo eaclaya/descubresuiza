@@ -381,10 +381,12 @@ export type Database = {
           features: string[] | null
           id: string
           image_url: string | null
+          location: string | null
           max_people: number | null
           price: number
           rating: number | null
           reviews_count: number | null
+          search_text: unknown | null
           title: string
           type: string | null
           updated_at: string
@@ -398,10 +400,12 @@ export type Database = {
           features?: string[] | null
           id?: string
           image_url?: string | null
+          location?: string | null
           max_people?: number | null
           price: number
           rating?: number | null
           reviews_count?: number | null
+          search_text?: unknown | null
           title: string
           type?: string | null
           updated_at?: string
@@ -415,10 +419,12 @@ export type Database = {
           features?: string[] | null
           id?: string
           image_url?: string | null
+          location?: string | null
           max_people?: number | null
           price?: number
           rating?: number | null
           reviews_count?: number | null
+          search_text?: unknown | null
           title?: string
           type?: string | null
           updated_at?: string
@@ -496,7 +502,23 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      search_tours: {
+        Args: { search_term: string }
+        Returns: {
+          id: string
+          title: string
+          description: string
+          price: number
+          type: string
+          image_url: string
+          duration: string
+          rating: number
+          reviews_count: number
+          features: string[]
+          max_people: number
+          relevance: number
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
