@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Search, ShoppingCart, User, Globe, Menu, X } from "lucide-react";
 import Logo from "./Logo";
@@ -13,7 +13,9 @@ const TopNav = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
   const { user, signOut } = useAuth();
+  const navigate = useNavigate();
   
   useEffect(() => {
     const handleScroll = () => {
@@ -37,6 +39,14 @@ const TopNav = () => {
       window.location.href = '/';
     } catch (error) {
       console.error("Error al cerrar sesión:", error);
+    }
+  };
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchTerm.trim()) {
+      setSearchOpen(false);
+      navigate(`/busqueda?q=${encodeURIComponent(searchTerm)}`);
     }
   };
 
@@ -168,15 +178,23 @@ const TopNav = () => {
             className="border-t border-gray-100 py-3 bg-white"
           >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="relative">
+              <form onSubmit={handleSearch} className="relative">
                 <input 
                   type="text" 
                   placeholder="Buscar destinos, tours, actividades..." 
                   className="w-full px-4 py-2 pr-10 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-transparent" 
                   aria-label="Buscar en el sitio" 
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
                 />
-                <Search className="absolute right-3 top-2.5 h-5 w-5 text-gray-400" aria-hidden="true" />
-              </div>
+                <button 
+                  type="submit" 
+                  className="absolute right-3 top-2.5 h-5 w-5 text-gray-400 hover:text-red-600"
+                  aria-label="Buscar"
+                >
+                  <Search className="h-5 w-5" />
+                </button>
+              </form>
             </div>
           </motion.div>
         )}
@@ -206,6 +224,14 @@ const TopNav = () => {
                 onClick={() => setIsMenuOpen(false)}
               >
                 Tours
+              </Link>
+              <Link 
+                to="/tours/personalizado" 
+                className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50 flex items-center"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span className="bg-red-100 text-red-600 px-1 py-0.5 rounded-sm mr-2 text-xs">Destacado</span>
+                Tour Personalizado
               </Link>
               <Link 
                 to="/servicios" 

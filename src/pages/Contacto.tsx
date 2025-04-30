@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
@@ -6,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Mail, Phone, MapPin, Clock, Send, User, Calendar } from "lucide-react";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { useToast } from "@/components/ui/use-toast";
+
 const Contacto = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const {
@@ -105,12 +107,14 @@ const Contacto = () => {
                       <label htmlFor="tour" className="block text-sm font-medium text-gray-700 mb-1">Tour de interés</label>
                       <select id="tour" className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500">
                         <option value="">Selecciona un tour</option>
-                        <option value="suiza-esencial">Suiza Esencial</option>
-                        <option value="suiza-panoramica">Suiza Panorámica</option>
-                        <option value="gran-tour-suizo">Gran Tour Suizo</option>
-                        <option value="aventura-alpina">Aventura Alpina</option>
-                        <option value="invierno-magico">Invierno Mágico</option>
+                        <option value="tour-zurich">Tour de Zúrich</option>
+                        <option value="tour-alpes">Tour de los Alpes Suizos</option>
+                        <option value="tour-appenzell">Tour de Appenzell</option>
+                        <option value="tour-combinado">Tours Combinados</option>
                         <option value="tour-personalizado">Tour Personalizado</option>
+                        <option value="traslados">Servicio de Traslados</option>
+                        <option value="guias">Guías Turísticos</option>
+                        <option value="fotografias">Sesiones Fotográficas</option>
                       </select>
                     </div>
                     
@@ -125,7 +129,7 @@ const Contacto = () => {
                       </div>
                       <div className="ml-3 text-sm">
                         <label htmlFor="terminos" className="text-gray-600">
-                          Acepto la <a href="#" className="text-red-600 hover:underline">política de privacidad</a> y el tratamiento de mis datos
+                          Acepto la <a href="/politica-privacidad" className="text-red-600 hover:underline">política de privacidad</a> y el tratamiento de mis datos
                         </label>
                       </div>
                     </div>
@@ -202,4 +206,5 @@ const Contacto = () => {
       <Footer />
     </div>;
 };
+
 export default Contacto;

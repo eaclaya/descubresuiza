@@ -6,9 +6,10 @@ import { useNavigate } from "react-router-dom";
 
 interface SearchBarProps {
   isOpen: boolean;
+  onClose?: () => void;
 }
 
-const SearchBar = ({ isOpen }: SearchBarProps) => {
+const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -19,14 +20,14 @@ const SearchBar = ({ isOpen }: SearchBarProps) => {
     "Tour de Zúrich",
     "Alpes Suizos",
     "Appenzell",
-    "Pack Promocional",
+    "Tours Combinados",
     "Tour Personalizado",
     "Traslados",
     "Lagos Cristalinos",
     "Trenes Panorámicos",
     "Paisajes Alpinos",
     "Gastronomía Local",
-    "Escursiones en Berna",
+    "Excursiones en Berna",
     "Viajes Grupales",
     "Traslados Aeropuerto",
   ];
@@ -40,9 +41,10 @@ const SearchBar = ({ isOpen }: SearchBarProps) => {
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
     if (query.trim()) {
-      navigate(`/search?q=${encodeURIComponent(query)}`);
+      navigate(`/busqueda?q=${encodeURIComponent(query)}`);
       setQuery("");
       setSuggestions([]);
+      if (onClose) onClose();
     }
   };
 
@@ -63,7 +65,8 @@ const SearchBar = ({ isOpen }: SearchBarProps) => {
   const selectSuggestion = (suggestion: string) => {
     setQuery(suggestion);
     setSuggestions([]);
-    navigate(`/search?q=${encodeURIComponent(suggestion)}`);
+    navigate(`/busqueda?q=${encodeURIComponent(suggestion)}`);
+    if (onClose) onClose();
   };
 
   return (
