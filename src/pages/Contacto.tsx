@@ -1,35 +1,130 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Mail, Phone, MapPin, Clock, Send, User, Calendar } from "lucide-react";
 import SwissProgressBar from "@/components/SwissProgressBar";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
+import { useSearchParams } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
 
 const Contacto = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const {
-    toast
-  } = useToast();
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // In a real app, you would send the form data to a server
-    setFormSubmitted(true);
-    toast({
-      title: "Mensaje enviado",
-      description: "Nos pondremos en contacto contigo lo antes posible",
-      variant: "default"
-    });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    nombre: "",
+    email: "",
+    telefono: "",
+    fecha_viaje: "",
+    tour_interes: "",
+    mensaje: "",
+    num_personas: "1",
+  });
+  const { toast } = useToast();
+  
+  // Obtener parámetros de URL si se viene desde un tour
+  const [searchParams] = useSearchParams();
+  
+  useEffect(() => {
+    // Pre-rellenar el formulario si hay parámetros en la URL
+    const tourId = searchParams.get("tourId");
+    const tourTitle = searchParams.get("tourTitle");
+    const date = searchParams.get("date");
+    const planType = searchParams.get("planType");
+    const planName = searchParams.get("planName");
+    const numPeople = searchParams.get("numPeople");
+    
+    if (tourTitle) {
+      setFormData(prev => ({
+        ...prev,
+        tour_interes: tourTitle,
+        fecha_viaje: date || "",
+        num_personas: numPeople || "1",
+        mensaje: planName ? `Estoy interesado en el plan "${planName}" para el tour ${tourTitle}.` : prev.mensaje
+      }));
+    }
+  }, [searchParams]);
 
-    // Reset form after 3 seconds
-    setTimeout(() => {
-      setFormSubmitted(false);
-      (e.target as HTMLFormElement).reset();
-    }, 3000);
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { id, value } = e.target;
+    setFormData({
+      ...formData,
+      [id]: value,
+    });
   };
-  return <div className="min-h-screen flex flex-col">
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    try {
+      const tourId = searchParams.get("tourId");
+      const planName = searchParams.get("planName");
+      
+      // Enviar datos a la función de borde de Supabase
+      const response = await fetch(
+        "https://dgssbglaskcvwwatnwtd.functions.supabase.co/submit-contact-form",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            nombre: formData.nombre,
+            email: formData.email,
+            telefono: formData.telefono || null,
+            fecha_viaje: formData.fecha_viaje || null,
+            tour_interes: formData.tour_interes || null,
+            mensaje: formData.mensaje,
+            num_personas: parseInt(formData.num_personas) || 1,
+            tour_id: tourId || null,
+            tour_plan: planName || null,
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Error al enviar el formulario");
+      }
+
+      setFormSubmitted(true);
+      toast({
+        title: "Mensaje enviado",
+        description: "Nos pondremos en contacto contigo lo antes posible",
+        variant: "default"
+      });
+
+      // Reset form after 3 seconds
+      setTimeout(() => {
+        setFormSubmitted(false);
+        setFormData({
+          nombre: "",
+          email: "",
+          telefono: "",
+          fecha_viaje: "",
+          tour_interes: "",
+          mensaje: "",
+          num_personas: "1",
+        });
+      }, 3000);
+    } catch (error) {
+      console.error("Error enviando formulario:", error);
+      toast({
+        title: "Error",
+        description: error instanceof Error ? error.message : "No se pudo enviar el formulario. Inténtalo de nuevo.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+  
+  return (
+    <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Contacto | Descubre Suiza</title>
         <meta name="description" content="Contáctanos para planificar tu viaje a Suiza o resolver cualquier duda sobre nuestros tours y servicios. Estamos aquí para ayudarte." />
@@ -56,10 +151,12 @@ const Contacto = () => {
               <div>
                 <div className="bg-white rounded-xl shadow-sm p-8 mb-8">
                   <h2 className="text-2xl font-bold mb-6">Envíanos un mensaje</h2>
-                  {formSubmitted ? <div className="bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg mb-4">
+                  {formSubmitted ? (
+                    <div className="bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg mb-4">
                       <p className="font-medium">¡Mensaje enviado con éxito!</p>
                       <p className="text-sm">Nos pondremos en contacto contigo lo antes posible.</p>
-                    </div> : null}
+                    </div>
+                  ) : null}
                   <form onSubmit={handleSubmit}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                       <div>
@@ -68,7 +165,15 @@ const Contacto = () => {
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <User className="h-5 w-5 text-gray-400" />
                           </div>
-                          <input type="text" id="nombre" required className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="Tu nombre" />
+                          <input 
+                            type="text" 
+                            id="nombre" 
+                            required 
+                            className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                            placeholder="Tu nombre"
+                            value={formData.nombre}
+                            onChange={handleInputChange}
+                          />
                         </div>
                       </div>
                       <div>
@@ -77,7 +182,15 @@ const Contacto = () => {
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <Mail className="h-5 w-5 text-gray-400" />
                           </div>
-                          <input type="email" id="email" required className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="tu@email.com" />
+                          <input 
+                            type="email" 
+                            id="email" 
+                            required 
+                            className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                            placeholder="tu@email.com"
+                            value={formData.email}
+                            onChange={handleInputChange}
+                          />
                         </div>
                       </div>
                     </div>
@@ -89,23 +202,42 @@ const Contacto = () => {
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <Phone className="h-5 w-5 text-gray-400" />
                           </div>
-                          <input type="tel" id="telefono" className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="+41 783091813" />
+                          <input 
+                            type="tel" 
+                            id="telefono" 
+                            className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                            placeholder="+41 783091813"
+                            value={formData.telefono}
+                            onChange={handleInputChange}
+                          />
                         </div>
                       </div>
                       <div>
-                        <label htmlFor="fecha" className="block text-sm font-medium text-gray-700 mb-1">Fecha aproximada de viaje</label>
+                        <label htmlFor="fecha_viaje" className="block text-sm font-medium text-gray-700 mb-1">Fecha aproximada de viaje</label>
                         <div className="relative">
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <Calendar className="h-5 w-5 text-gray-400" />
                           </div>
-                          <input type="text" id="fecha" className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="Mes / Año" />
+                          <input 
+                            type="text" 
+                            id="fecha_viaje" 
+                            className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                            placeholder="Mes / Año"
+                            value={formData.fecha_viaje}
+                            onChange={handleInputChange}
+                          />
                         </div>
                       </div>
                     </div>
                     
                     <div className="mb-4">
-                      <label htmlFor="tour" className="block text-sm font-medium text-gray-700 mb-1">Tour de interés</label>
-                      <select id="tour" className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500">
+                      <label htmlFor="tour_interes" className="block text-sm font-medium text-gray-700 mb-1">Tour de interés</label>
+                      <select 
+                        id="tour_interes" 
+                        className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
+                        value={formData.tour_interes}
+                        onChange={handleInputChange}
+                      >
                         <option value="">Selecciona un tour</option>
                         <option value="tour-zurich">Tour de Zúrich</option>
                         <option value="tour-alpes">Tour de los Alpes Suizos</option>
@@ -118,9 +250,29 @@ const Contacto = () => {
                       </select>
                     </div>
                     
+                    <div className="mb-4">
+                      <label htmlFor="num_personas" className="block text-sm font-medium text-gray-700 mb-1">Número de personas</label>
+                      <input 
+                        type="number" 
+                        id="num_personas" 
+                        min="1" 
+                        className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                        value={formData.num_personas}
+                        onChange={handleInputChange}
+                      />
+                    </div>
+                    
                     <div className="mb-6">
                       <label htmlFor="mensaje" className="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
-                      <textarea id="mensaje" rows={4} required className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" placeholder="¿En qué podemos ayudarte?"></textarea>
+                      <textarea 
+                        id="mensaje" 
+                        rows={4} 
+                        required 
+                        className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                        placeholder="¿En qué podemos ayudarte?"
+                        value={formData.mensaje}
+                        onChange={handleInputChange}
+                      ></textarea>
                     </div>
                     
                     <div className="flex items-start mb-6">
@@ -134,9 +286,27 @@ const Contacto = () => {
                       </div>
                     </div>
                     
-                    <Button type="submit" className="w-full bg-red-600 hover:bg-red-700 text-white py-3 flex items-center justify-center">
-                      <Send className="mr-2 h-5 w-5" />
-                      Enviar mensaje
+                    <Button 
+                      type="submit" 
+                      className="w-full bg-red-600 hover:bg-red-700 text-white py-3 flex items-center justify-center"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <span className="animate-spin mr-2">
+                            <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                          </span>
+                          Enviando...
+                        </>
+                      ) : (
+                        <>
+                          <Send className="mr-2 h-5 w-5" />
+                          Enviar mensaje
+                        </>
+                      )}
                     </Button>
                   </form>
                 </div>
@@ -204,7 +374,8 @@ const Contacto = () => {
       </main>
       
       <Footer />
-    </div>;
+    </div>
+  );
 };
 
 export default Contacto;

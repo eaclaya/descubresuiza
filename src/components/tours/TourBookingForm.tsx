@@ -76,6 +76,25 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
       setNumPeople(1);
     }, 1500);
   };
+  
+  // Construir URL con parámetros para el formulario de contacto
+  const contactUrlWithParams = () => {
+    const params = new URLSearchParams();
+    params.append("tourId", tourId);
+    params.append("tourTitle", tourTitle);
+    if (date) {
+      params.append("date", format(date, 'dd/MM/yyyy'));
+    }
+    if (planId) {
+      params.append("planType", planId);
+    }
+    if (planName) {
+      params.append("planName", planName);
+    }
+    params.append("numPeople", numPeople.toString());
+    
+    return `/contacto?${params.toString()}`;
+  };
 
   return (
     <div id="booking-form" className="space-y-4">
@@ -156,19 +175,13 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
 
         <div className="pt-2">
           <Button 
-            onClick={handleRequestQuote}
+            asChild
             className="w-full bg-red-600 hover:bg-red-700"
-            disabled={isSubmitting || !date || !planId}
+            disabled={!date || !planId}
           >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Enviando...
-              </>
-            ) : (
-              <>
-                <Mail className="mr-2 h-4 w-4" /> Solicitar presupuesto
-              </>
-            )}
+            <Link to={contactUrlWithParams()}>
+              <Mail className="mr-2 h-4 w-4" /> Solicitar presupuesto
+            </Link>
           </Button>
           <p className="text-center text-sm mt-2 text-gray-500">
             También puedes contactarnos directamente a{" "}

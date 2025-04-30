@@ -47,11 +47,31 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle,
   const handleSelectionChange = (planType: string) => {
     setSelectedPlan(planType);
     
+    // Emitir evento para comunicar con el componente TourBookingForm
+    const event = new CustomEvent('plan-selected', {
+      detail: { planId: planType, planName: getPlanName(planType) }
+    });
+    document.dispatchEvent(event);
+    
     toast({
       title: "Plan seleccionado",
       description: `Has seleccionado: ${getPlanName(planType)}`,
       duration: 3000,
     });
+  };
+  
+  // Construir URL con parámetros para el formulario de contacto
+  const contactUrlWithParams = () => {
+    const params = new URLSearchParams();
+    params.append("tourId", tourId);
+    params.append("tourTitle", tourTitle);
+    
+    if (selectedPlan) {
+      params.append("planType", selectedPlan);
+      params.append("planName", getPlanName(selectedPlan));
+    }
+    
+    return `/contacto?${params.toString()}`;
   };
 
   return (
@@ -149,7 +169,7 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle,
             className="w-full bg-red-600 hover:bg-red-700 flex items-center justify-center gap-2"
             asChild
           >
-            <Link to="/contacto">
+            <Link to={contactUrlWithParams()}>
               <Mail className="h-4 w-4" />
               Solicitar presupuesto personalizado
             </Link>

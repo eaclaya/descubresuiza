@@ -92,6 +92,59 @@ export type Database = {
           },
         ]
       }
+      contact_forms: {
+        Row: {
+          created_at: string
+          email: string
+          fecha_viaje: string | null
+          id: string
+          mensaje: string
+          nombre: string
+          num_personas: number | null
+          status: string
+          telefono: string | null
+          tour_id: string | null
+          tour_interes: string | null
+          tour_plan: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          fecha_viaje?: string | null
+          id?: string
+          mensaje: string
+          nombre: string
+          num_personas?: number | null
+          status?: string
+          telefono?: string | null
+          tour_id?: string | null
+          tour_interes?: string | null
+          tour_plan?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          fecha_viaje?: string | null
+          id?: string
+          mensaje?: string
+          nombre?: string
+          num_personas?: number | null
+          status?: string
+          telefono?: string | null
+          tour_id?: string | null
+          tour_interes?: string | null
+          tour_plan?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_forms_tour_id_fkey"
+            columns: ["tour_id"]
+            isOneToOne: false
+            referencedRelation: "tours"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           created_at: string | null

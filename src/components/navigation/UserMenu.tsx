@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { User, ChevronDown, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -23,7 +24,12 @@ export default function UserMenu({
   cartItemCount = 0,
   minimal = false
 }: UserMenuProps) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const textColorClass = isHomePage && !isScrolled ? "text-black" : "text-black";
+  
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
   
   if (minimal) {
     return (
@@ -72,13 +78,14 @@ export default function UserMenu({
       )}
       
       {user ? (
-        <div className="relative group">
+        <div className="relative">
           <button 
             className={cn(
               "flex items-center gap-1 rounded-md px-2 py-1.5 transition-colors",
               "hover:bg-gray-100"
             )}
-            aria-expanded="false" 
+            onClick={toggleMenu}
+            aria-expanded={isMenuOpen} 
             aria-haspopup="menu"
           >
             <User className={cn("h-5 w-5", textColorClass)} />
@@ -86,22 +93,42 @@ export default function UserMenu({
             <ChevronDown className={cn("h-4 w-4", textColorClass)} />
           </button>
           
-          <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
-            <Link to="/perfil" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-              Mi Perfil
-            </Link>
-            <Link to="/mis-reservas" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-              Mis Reservas
-            </Link>
-            {user.user_metadata?.isAdmin && (
-              <Link to="/dashboard" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                Dashboard
+          {isMenuOpen && (
+            <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+              <Link 
+                to="/perfil" 
+                className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Mi Perfil
               </Link>
-            )}
-            <button onClick={onSignOut} className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-              Cerrar Sesión
-            </button>
-          </div>
+              <Link 
+                to="/mis-reservas" 
+                className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Mis Reservas
+              </Link>
+              {user.user_metadata?.isAdmin && (
+                <Link 
+                  to="/dashboard" 
+                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Dashboard
+                </Link>
+              )}
+              <button 
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  onSignOut();
+                }} 
+                className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+              >
+                Cerrar Sesión
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <Button 
