@@ -50,7 +50,7 @@ const Dashboard = () => {
       tourId: "tour-1", // Added required property
       date: "2025-06-15",
       time: "10:00", // Added required property
-      status: "confirmada", // Changed to match expected values
+      status: "confirmada" as "confirmada" | "pendiente" | "completada" | "cancelada", // Type assertion to match expected values
       people: 2, // Renamed from peopleCount
       price: 0,
       location: "Zúrich", // Added required property
@@ -62,7 +62,7 @@ const Dashboard = () => {
       tourId: "tour-2", // Added required property
       date: "2025-07-20",
       time: "09:30", // Added required property
-      status: "pendiente", // Changed to match expected values
+      status: "pendiente" as "confirmada" | "pendiente" | "completada" | "cancelada", // Type assertion to match expected values
       people: 4, // Renamed from peopleCount
       price: 0,
       location: "Alpes", // Added required property

@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
@@ -46,11 +45,10 @@ const SearchResults: React.FC<SearchResultsProps> = ({ results, query, isLoading
                 description: result.description,
                 image_url: result.image_url,
                 type: result.type,
-                url: result.url,
                 location: "",
                 duration: "",
                 features: [],
-                price: 0, // Changed from object to number
+                price: 0,
                 max_people: 0
               }}
             />
