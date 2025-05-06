@@ -31,6 +31,8 @@ serve(async (req) => {
       );
     }
     
+    console.log("Ejecutando búsqueda con término:", searchQuery);
+    
     const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
     const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY") || "";
     const supabase = createClient(supabaseUrl, supabaseAnonKey);
@@ -44,6 +46,8 @@ serve(async (req) => {
       console.error("Error searching tours:", error);
       throw error;
     }
+
+    console.log(`Búsqueda completada. Encontrados ${data?.length || 0} resultados.`);
 
     return new Response(
       JSON.stringify({
@@ -59,7 +63,10 @@ serve(async (req) => {
   } catch (error) {
     console.error("Error in search-tours function:", error);
     return new Response(
-      JSON.stringify({ error: "Error processing search request" }),
+      JSON.stringify({ 
+        error: "Error processing search request",
+        details: error instanceof Error ? error.message : String(error)
+      }),
       {
         status: 500,
         headers: { "Content-Type": "application/json", ...corsHeaders },

@@ -33,6 +33,7 @@ const Contacto = () => {
     mensaje: "",
     num_personas: "1",
   });
+  const [formError, setFormError] = useState<string | null>(null);
   const [submission, setSubmission] = useState<{ id?: string; status: string }>({
     status: 'idle'
   });
@@ -73,10 +74,11 @@ const Contacto = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setFormError(null); // Limpiar errores previos
     
     try {
-      const tourId = searchParams.get("tourId");
-      const planName = searchParams.get("planName");
+      const tourId = searchParams.get("tourId") || null;
+      const planName = searchParams.get("planName") || null;
       
       // Validar el formulario
       if (!formData.nombre.trim() || !formData.email.trim() || !formData.mensaje.trim()) {
@@ -85,6 +87,7 @@ const Contacto = () => {
           description: "Por favor completa todos los campos obligatorios",
           variant: "destructive"
         });
+        setIsSubmitting(false);
         return;
       }
       
@@ -104,8 +107,8 @@ const Contacto = () => {
             tour_interes: formData.tour_interes || null,
             mensaje: formData.mensaje,
             num_personas: parseInt(formData.num_personas) || 1,
-            tour_id: tourId || null,
-            tour_plan: planName || null,
+            tour_id: tourId,
+            tour_plan: planName,
           }),
         }
       );
@@ -144,6 +147,7 @@ const Contacto = () => {
       }, 3000);
     } catch (error) {
       console.error("Error enviando formulario:", error);
+      setFormError(error instanceof Error ? error.message : "Ocurrió un error al enviar el formulario");
       setSubmission({
         status: 'error'
       });
@@ -208,6 +212,12 @@ const Contacto = () => {
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit}>
+                      {formError && (
+                        <Alert variant="destructive" className="mb-4">
+                          <AlertDescription>{formError}</AlertDescription>
+                        </Alert>
+                      )}
+                      
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                           <label htmlFor="nombre" className="block text-sm font-medium text-gray-700 mb-1">Nombre completo<span className="text-red-600">*</span></label>
