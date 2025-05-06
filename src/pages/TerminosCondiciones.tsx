@@ -104,7 +104,7 @@ const TerminosCondiciones = () => {
               <section className="mb-8">
                 <h2 className="text-xl font-bold mb-4">9. Contacto</h2>
                 <p>
-                  Para cualquier consulta relacionada con estos Términos y Condiciones, por favor contáctenos en legal@descubresuiza.com o a través de nuestro formulario de contacto en el sitio web.
+                  Para cualquier consulta relacionada con estos Términos y Condiciones, por favor contáctenos en info@descubresuiza.com o a través de nuestro formulario de contacto en el sitio web.
                 </p>
               </section>
             </div>

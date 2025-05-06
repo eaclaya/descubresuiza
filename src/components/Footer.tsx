@@ -12,7 +12,7 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center text-sm text-gray-600">
                 <Phone className="w-4 h-4 text-red-600 mr-3" />
-                <span>+41 783091813</span>
+                <span>+41766242662</span>
               </div>
               <div className="flex items-center text-sm text-gray-600">
                 <Mail className="w-4 h-4 text-red-600 mr-3" />

@@ -78,7 +78,7 @@ const NuestroEquipo = () => {
         </div>
       </section>
       
-      {/* Team Members Section con diseño mejorado */}
+      {/* Team Members Section con diseño mejorado y fotos centradas */}
       <section className="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-16 max-w-3xl mx-auto text-center">
@@ -97,10 +97,14 @@ const NuestroEquipo = () => {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl mx-auto">
             {teamMembers.map(member => <Card key={member.id} className="overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border-none shadow-lg rounded-xl">
                 <div className="relative h-80">
-                  <img src={member.image} alt={`${member.name} - ${member.position}`} className="w-full h-full object-cover object-center" />
+                  <img 
+                    src={member.image} 
+                    alt={`${member.name} - ${member.position}`} 
+                    className="w-full h-full object-cover object-top" 
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <h3 className="text-2xl font-bold text-white">{member.name}</h3>
@@ -133,7 +137,7 @@ const NuestroEquipo = () => {
         </div>
       </section>
       
-      {/* Credentials and Experience Section con diseño mejorado */}
+      {/* Credentials and Experience Section */}
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto bg-gradient-to-r from-red-600 to-red-700 rounded-2xl overflow-hidden shadow-xl">
@@ -159,7 +163,7 @@ const NuestroEquipo = () => {
         </div>
       </section>
       
-      {/* Join Our Team Banner con diseño y botón mejorados */}
+      {/* Join Our Team Banner */}
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-xl shadow-xl overflow-hidden transform transition-all duration-300 hover:shadow-2xl">
