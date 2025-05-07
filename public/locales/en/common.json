@@ -1,0 +1,73 @@
+
+{
+  "navigation": {
+    "home": "Home",
+    "tours": "Tours",
+    "customTour": "Custom Tour",
+    "services": "Services",
+    "experiences": "Experiences",
+    "about": "About Us",
+    "contact": "Contact",
+    "recommended": "Recommended",
+    "popular": "Popular",
+    "login": "Login",
+    "myAccount": "My Account",
+    "book": "Book Now"
+  },
+  "tours": {
+    "zurich": "Zurich",
+    "alps": "Swiss Alps",
+    "appenzell": "Appenzell",
+    "combined": "Combined Tours"
+  },
+  "servicesMenu": {
+    "transfers": "Transfers",
+    "guides": "Tour Guides",
+    "photoSessions": "Photo Sessions",
+    "travel": "Travel Consulting"
+  },
+  "aboutMenu": {
+    "team": "Meet our team",
+    "testimonials": "Testimonials",
+    "faq": "FAQ",
+    "fleet": "Our Fleet"
+  },
+  "userMenu": {
+    "profile": "My Profile",
+    "bookings": "My Bookings",
+    "dashboard": "Dashboard",
+    "logout": "Logout"
+  },
+  "booking": {
+    "date": "Approximate tour date",
+    "selectDate": "Select a date",
+    "peopleCount": "Approximate number of people",
+    "requiredField": "* Required field to request quote",
+    "approxDate": "This date is tentative and can be modified according to availability",
+    "request": "Request quote",
+    "selectPlan": "Select a plan above to continue",
+    "selectDateToContinue": "Select a date to continue",
+    "contactDirectly": "You can also contact us directly through our form",
+    "contactForm": "through our form",
+    "planSelected": "Selected plan:",
+    "selectPlanMsg": "Please select a plan above before continuing with your quote request."
+  },
+  "footer": {
+    "description": "Customized tours to discover the beauty and culture of Switzerland with expert guides in English. Since 2019 creating unique experiences in the heart of Europe.",
+    "popularTours": "Popular Tours",
+    "services": "Services",
+    "quickLinks": "Quick Links",
+    "securePayment": "Secure Payment",
+    "paymentMethods": "Visa, Mastercard, PayPal",
+    "protectedTrip": "Protected Trip",
+    "insurance": "Insurance included in all tours",
+    "awards": "Awards",
+    "partner": "Swiss Tourism Gold Partner",
+    "rights": "All rights reserved. IATA: 12345678",
+    "images": "Images used are property of Switzerland Tourism and official partners. Prices subject to availability."
+  },
+  "seo": {
+    "title": "Private Tours in Switzerland | Local Guides | Discover Switzerland",
+    "description": "Private tours in Switzerland ✓ Expert local guides ✓ Swiss Alps, Zurich, Interlaken, Grindelwald ✓ Custom tours ✓ Unique experiences ✓ 15+ years of experience"
+  }
+}

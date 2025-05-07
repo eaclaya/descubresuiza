@@ -1,22 +1,21 @@
 
 import { cn } from "@/lib/utils";
 import { Globe, ChevronDown } from "lucide-react";
+import { useLanguage } from "@/hooks/useLanguage";
+import { useTranslation } from "react-i18next";
 
 interface LanguageSelectorProps {
-  currentLanguage: { code: string; name: string };
-  languages: Array<{ code: string; name: string }>;
-  onLanguageChange: (lang: { code: string; name: string }) => void;
   isScrolled: boolean;
   isHomePage: boolean;
 }
 
 const LanguageSelector = ({ 
-  currentLanguage, 
-  languages, 
-  onLanguageChange,
   isScrolled,
   isHomePage
 }: LanguageSelectorProps) => {
+  const { t } = useTranslation();
+  const { currentLanguage, languages, changeLanguage } = useLanguage();
+  
   return (
     <div className="relative group">
       <button 
@@ -38,7 +37,7 @@ const LanguageSelector = ({
         {languages.map(lang => (
           <button 
             key={lang.code} 
-            onClick={() => onLanguageChange(lang)} 
+            onClick={() => changeLanguage(lang)} 
             className={`block w-full text-left px-4 py-2 text-sm ${currentLanguage.code === lang.code ? "bg-red-50 text-red-600" : "text-gray-700 hover:bg-gray-100"}`}
           >
             {lang.name}

@@ -1,14 +1,16 @@
 
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { HelmetProvider } from 'react-helmet-async'
-import App from './App'
+import App from './App.tsx'
 import './index.css'
+import './i18n/config' // Importamos la configuración de i18n
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <HelmetProvider>
+    <React.Suspense fallback={<div className="flex items-center justify-center min-h-screen">
+      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+    </div>}>
       <App />
-    </HelmetProvider>
+    </React.Suspense>
   </React.StrictMode>,
 )

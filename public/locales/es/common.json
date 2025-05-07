@@ -1,0 +1,73 @@
+
+{
+  "navigation": {
+    "home": "Inicio",
+    "tours": "Tours",
+    "customTour": "Tour Personalizado",
+    "services": "Servicios",
+    "experiences": "Experiencias",
+    "about": "Sobre Nosotros",
+    "contact": "Contacto",
+    "recommended": "Recomendado",
+    "popular": "Popular",
+    "login": "Iniciar Sesión",
+    "myAccount": "Mi Cuenta",
+    "book": "Reservar"
+  },
+  "tours": {
+    "zurich": "Zúrich",
+    "alps": "Alpes Suizos",
+    "appenzell": "Appenzell",
+    "combined": "Tours Combinados"
+  },
+  "servicesMenu": {
+    "transfers": "Traslados",
+    "guides": "Guías Turísticos",
+    "photoSessions": "Sesiones Fotográficas",
+    "travel": "Consultoría de Viaje"
+  },
+  "aboutMenu": {
+    "team": "Conoce a nuestro equipo",
+    "testimonials": "Testimonios",
+    "faq": "FAQ",
+    "fleet": "Nuestra Flota"
+  },
+  "userMenu": {
+    "profile": "Mi Perfil",
+    "bookings": "Mis Reservas",
+    "dashboard": "Dashboard",
+    "logout": "Cerrar Sesión"
+  },
+  "booking": {
+    "date": "Fecha aproximada del tour",
+    "selectDate": "Selecciona una fecha",
+    "peopleCount": "Número aproximado de personas",
+    "requiredField": "* Campo requerido para solicitar presupuesto",
+    "approxDate": "Esta fecha es orientativa y podrá modificarse según disponibilidad",
+    "request": "Solicitar presupuesto",
+    "selectPlan": "Selecciona un plan arriba para continuar",
+    "selectDateToContinue": "Selecciona una fecha para continuar",
+    "contactDirectly": "También puedes contactarnos directamente a través de nuestro formulario",
+    "contactForm": "través de nuestro formulario",
+    "planSelected": "Plan seleccionado:",
+    "selectPlanMsg": "Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto."
+  },
+  "footer": {
+    "description": "Tours personalizados para descubrir la belleza y cultura de Suiza con guías expertos en español. Desde 2019 creando experiencias únicas en el corazón de Europa.",
+    "popularTours": "Tours Populares",
+    "services": "Servicios",
+    "quickLinks": "Enlaces rápidos",
+    "securePayment": "Pago seguro",
+    "paymentMethods": "Visa, Mastercard, PayPal",
+    "protectedTrip": "Viaje protegido",
+    "insurance": "Seguro incluido en todos los tours",
+    "awards": "Reconocimientos",
+    "partner": "Swiss Tourism Gold Partner",
+    "rights": "Todos los derechos reservados. IATA: 12345678",
+    "images": "Las imágenes utilizadas son propiedad de Suiza Turismo y socios oficiales. Precios sujetos a disponibilidad."
+  },
+  "seo": {
+    "title": "Tours Privados en Suiza | Guías Locales | Descubre Suiza",
+    "description": "Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia"
+  }
+}

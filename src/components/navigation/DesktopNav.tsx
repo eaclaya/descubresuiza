@@ -5,64 +5,24 @@ import { cn } from "@/lib/utils";
 import { ChevronDown, Flame, HelpCircle, MessageSquareQuote, Users, Car, Info, Camera, Wand2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 type SubmenuItem = {
   path: string;
   text: string;
+  translationKey?: string;
   icon?: React.ComponentType<{ className?: string }>;
 };
 
 type NavItem = {
   path: string;
   text: string;
+  translationKey?: string;
   highlight?: boolean;
   submenu?: SubmenuItem[];
   icon?: React.ComponentType<{ className?: string }>;
   special?: boolean;
 };
-
-const navItems: NavItem[] = [
-  { path: "/", text: "Inicio" },
-  { 
-    path: "/tours", 
-    text: "Tours",
-    highlight: true,
-    submenu: [
-      { path: "/tours/zurich", text: "Zúrich" },
-      { path: "/tours/alpes", text: "Alpes Suizos" },
-      { path: "/tours/appenzell", text: "Appenzell" },
-      { path: "/tours/pack", text: "Pack Promocional" }
-    ]
-  },
-  { 
-    path: "/tours/personalizado", 
-    text: "Tour Personalizado", 
-    icon: Wand2,
-    special: true 
-  },
-  { 
-    path: "/servicios", 
-    text: "Servicios",
-    submenu: [
-      { path: "/servicios/traslados", text: "Traslados" },
-      { path: "/servicios/guias", text: "Guías Turísticos" },
-      { path: "/servicios/fotografias", text: "Sesiones Fotográficas", icon: Camera }
-    ] 
-  },
-  { 
-    path: "/sobre-nosotros", 
-    text: "Sobre Nosotros",
-    icon: Info,
-    submenu: [
-      { path: "/nuestro-equipo", text: "Conoce a nuestro equipo", icon: Users },
-      { path: "/testimonios", text: "Testimonios", icon: MessageSquareQuote },
-      { path: "/faq", text: "FAQ", icon: HelpCircle },
-      { path: "/flota", text: "Nuestra Flota", icon: Car }
-    ]
-  },
-  { path: "/experiencias", text: "Experiencias" },
-  { path: "/contacto", text: "Contacto" }
-];
 
 export function DesktopNav({
   className,
@@ -75,6 +35,7 @@ export function DesktopNav({
   isHomePage?: boolean;
   navTextColor?: string;
 }) {
+  const { t } = useTranslation();
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
 
   const handleMouseEnter = (path: string) => {
@@ -86,6 +47,54 @@ export function DesktopNav({
   };
 
   const textColorClass = isHomePage && !isScrolled ? "text-black" : navTextColor;
+  
+  // Definir los elementos de navegación con claves de traducción
+  const navItems: NavItem[] = [
+    { path: "/", text: t('navigation.home'), translationKey: 'navigation.home' },
+    { 
+      path: "/tours", 
+      text: t('navigation.tours'),
+      translationKey: 'navigation.tours',
+      highlight: true,
+      submenu: [
+        { path: "/tours/zurich", text: t('tours.zurich'), translationKey: 'tours.zurich' },
+        { path: "/tours/alpes", text: t('tours.alps'), translationKey: 'tours.alps' },
+        { path: "/tours/appenzell", text: t('tours.appenzell'), translationKey: 'tours.appenzell' },
+        { path: "/tours/pack", text: t('tours.combined'), translationKey: 'tours.combined' }
+      ]
+    },
+    { 
+      path: "/tours/personalizado", 
+      text: t('navigation.customTour'),
+      translationKey: 'navigation.customTour',
+      icon: Wand2,
+      special: true 
+    },
+    { 
+      path: "/servicios", 
+      text: t('navigation.services'),
+      translationKey: 'navigation.services',
+      submenu: [
+        { path: "/servicios/traslados", text: t('servicesMenu.transfers'), translationKey: 'servicesMenu.transfers' },
+        { path: "/servicios/guias", text: t('servicesMenu.guides'), translationKey: 'servicesMenu.guides' },
+        { path: "/servicios/fotografias", text: t('servicesMenu.photoSessions'), translationKey: 'servicesMenu.photoSessions', icon: Camera }
+      ] 
+    },
+    { 
+      path: "/sobre-nosotros", 
+      text: t('navigation.about'),
+      translationKey: 'navigation.about',
+      icon: Info,
+      submenu: [
+        { path: "/nuestro-equipo", text: t('aboutMenu.team'), translationKey: 'aboutMenu.team', icon: Users },
+        { path: "/testimonios", text: t('aboutMenu.testimonials'), translationKey: 'aboutMenu.testimonials', icon: MessageSquareQuote },
+        { path: "/faq", text: t('aboutMenu.faq'), translationKey: 'aboutMenu.faq', icon: HelpCircle },
+        { path: "/flota", text: t('aboutMenu.fleet'), translationKey: 'aboutMenu.fleet', icon: Car }
+      ]
+    },
+    { path: "/experiencias", text: t('navigation.experiences'), translationKey: 'navigation.experiences' },
+    { path: "/contacto", text: t('navigation.contact'), translationKey: 'navigation.contact' }
+  ];
 
   return (
     <nav
@@ -127,7 +136,7 @@ export function DesktopNav({
               {item.highlight && (
                 <span className="ml-1 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
                   <Flame className="h-3 w-3 mr-0.5" aria-hidden="true" />
-                  <span>Popular</span>
+                  <span>{t('navigation.popular')}</span>
                 </span>
               )}
               {item.submenu && (

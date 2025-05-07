@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
-import { es } from "date-fns/locale";
+import { es, enUS, fr, de } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { useTranslation } from "react-i18next";
 
 export interface TourBookingFormProps {
   tourId: string;
@@ -20,13 +21,25 @@ export interface TourBookingFormProps {
   tourImage?: string;
 }
 
+// Objeto para mapear los locales de i18n a los de date-fns
+const locales: Record<string, Locale> = {
+  es,
+  en: enUS,
+  de,
+  fr
+};
+
 const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle, tourImage }) => {
+  const { t, i18n } = useTranslation();
   const { toast } = useToast();
   const [date, setDate] = useState<Date>();
   const [numPeople, setNumPeople] = useState(1);
   const [planId, setPlanId] = useState<string>();
   const [planName, setPlanName] = useState<string>();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  // Obtener el locale actual para date-fns
+  const currentLocale = locales[i18n.language] || es;
 
   useEffect(() => {
     const handlePlanSelected = (e: Event) => {
@@ -74,21 +87,21 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle, to
         <Alert variant="default" className="bg-amber-50 border border-amber-200">
           <AlertCircle className="h-4 w-4 text-amber-700" />
           <AlertDescription className="text-sm text-amber-700">
-            Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto.
+            {t('booking.selectPlanMsg')}
           </AlertDescription>
         </Alert>
       ) : (
         <Alert variant="default" className="bg-green-50 border border-green-200">
           <Check className="h-4 w-4 text-green-600" />
           <AlertDescription className="text-sm">
-            <span className="font-medium">Plan seleccionado:</span> {planName}
+            <span className="font-medium">{t('booking.planSelected')}</span> {planName}
           </AlertDescription>
         </Alert>
       )}
 
       <div className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="date">Fecha aproximada del tour</Label>
+          <Label htmlFor="date">{t('booking.date')}</Label>
           <Popover>
             <PopoverTrigger asChild>
               <Button
@@ -99,7 +112,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle, to
                 )}
               >
                 <CalendarIcon className="mr-2 h-4 w-4" />
-                {date ? format(date, "PPP", { locale: es }) : <span>Selecciona una fecha</span>}
+                {date ? format(date, "PPP", { locale: currentLocale }) : <span>{t('booking.selectDate')}</span>}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0">
@@ -109,18 +122,18 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle, to
                 onSelect={setDate}
                 initialFocus
                 disabled={(date) => date < new Date()}
-                locale={es}
+                locale={currentLocale}
               />
             </PopoverContent>
           </Popover>
           {!date && (
-            <p className="text-xs text-amber-600">* Campo requerido para solicitar presupuesto</p>
+            <p className="text-xs text-amber-600">{t('booking.requiredField')}</p>
           )}
-          <p className="text-xs text-gray-500">Esta fecha es orientativa y podrá modificarse según disponibilidad</p>
+          <p className="text-xs text-gray-500">{t('booking.approxDate')}</p>
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="numPeople">Número aproximado de personas</Label>
+          <Label htmlFor="numPeople">{t('booking.peopleCount')}</Label>
           <div className="flex">
             <Button
               type="button"
@@ -153,24 +166,24 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle, to
             disabled={!isFormComplete()}
           >
             <Link to={contactUrlWithParams()}>
-              <Mail className="mr-2 h-4 w-4" /> Solicitar presupuesto
+              <Mail className="mr-2 h-4 w-4" /> {t('booking.request')}
             </Link>
           </Button>
           
           {!isFormComplete() && (
             <p className="text-center text-sm mt-2 text-amber-600">
               {!planId 
-                ? "Selecciona un plan arriba para continuar" 
+                ? t('booking.selectPlan') 
                 : !date 
-                  ? "Selecciona una fecha para continuar" 
+                  ? t('booking.selectDateToContinue') 
                   : ""}
             </p>
           )}
           
           <p className="text-center text-sm mt-3 text-gray-500">
-            También puedes contactarnos directamente a{" "}
+            {t('booking.contactDirectly')}{" "}
             <Link to="/contacto" className="text-red-600 hover:underline">
-              través de nuestro formulario
+              {t('booking.contactForm')}
             </Link>
           </p>
         </div>

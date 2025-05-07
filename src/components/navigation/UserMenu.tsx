@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { User, ChevronDown, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 type UserMenuProps = {
   user: any | null;
@@ -24,6 +25,7 @@ export default function UserMenu({
   cartItemCount = 0,
   minimal = false
 }: UserMenuProps) {
+  const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const textColorClass = isHomePage && !isScrolled ? "text-black" : "text-black";
   
@@ -89,7 +91,7 @@ export default function UserMenu({
             aria-haspopup="menu"
           >
             <User className={cn("h-5 w-5", textColorClass)} />
-            <span className={cn("hidden 2xl:inline text-sm font-medium", textColorClass)}>Mi Cuenta</span>
+            <span className={cn("hidden 2xl:inline text-sm font-medium", textColorClass)}>{t('navigation.myAccount')}</span>
             <ChevronDown className={cn("h-4 w-4", textColorClass)} />
           </button>
           
@@ -100,14 +102,14 @@ export default function UserMenu({
                 className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Mi Perfil
+                {t('userMenu.profile')}
               </Link>
               <Link 
                 to="/mis-reservas" 
                 className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Mis Reservas
+                {t('userMenu.bookings')}
               </Link>
               {user.user_metadata?.isAdmin && (
                 <Link 
@@ -115,7 +117,7 @@ export default function UserMenu({
                   className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  Dashboard
+                  {t('userMenu.dashboard')}
                 </Link>
               )}
               <button 
@@ -125,7 +127,7 @@ export default function UserMenu({
                 }} 
                 className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
               >
-                Cerrar Sesión
+                {t('userMenu.logout')}
               </button>
             </div>
           )}
@@ -138,7 +140,7 @@ export default function UserMenu({
           onClick={onLoginClick}
         >
           <User className="h-5 w-5" />
-          <span className="hidden 2xl:inline">Iniciar Sesión</span>
+          <span className="hidden 2xl:inline">{t('navigation.login')}</span>
         </Button>
       )}
     </>
