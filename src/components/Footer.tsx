@@ -1,4 +1,3 @@
-
 import { Phone, Mail, MapPin, Clock, Facebook, Twitter, Instagram, Youtube, CreditCard, Shield, Award } from "lucide-react";
 import { Link } from "react-router-dom";
 const Footer = () => {
