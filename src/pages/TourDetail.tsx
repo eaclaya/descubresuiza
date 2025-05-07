@@ -1,746 +1,256 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import TourMap from "@/components/tours/TourMap";
-import TourItinerary from "@/components/tours/TourItinerary";
-import TourImages from "@/components/tours/TourImages";
-import TourPricing from "@/components/tours/TourPricing";
-import TourBookingForm from "@/components/tours/TourBookingForm";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CalendarCheck, Clock, MapPin, Users, Star, Heart, Share2, Camera, Compass, Coffee, Sun, Footprints, Bus, PhoneCall, Mail, MessageCircle, ChevronUp, ChevronDown, Languages, Snowflake, CheckCircle2, ExternalLink } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { useToast } from "@/hooks/use-toast";
-import { Separator } from "@/components/ui/separator";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { format, parseISO } from 'date-fns';
+import { es } from 'date-fns/locale';
+import { Calendar } from "lucide-react";
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
-interface TourData {
+import BookingForm from "../components/BookingForm";
+import { SITE_DOMAIN } from "../utils/constants";
+import { Button } from "@/components/ui/button";
+
+interface Tour {
   id: string;
   title: string;
-  subtitle?: string;
-  description: string;
-  price?: number;
-  regularPrice?: number;
+  slug: string;
   duration: string;
-  location?: string;
-  maxPeople?: number;
-  rating?: number;
-  reviewsCount?: number;
-  images?: string[];
-  mainImage?: string;
-  features?: string[];
-  lat?: number;
-  lng?: number;
-  languages?: string[];
-  activities?: string[];
-  tourPlans?: {
-    group?: {
-      regular: number;
-      discount: number;
-    };
-    private?: {
-      regular: number;
-      discount: number;
-    };
-    photoSession?: {
-      regular: number;
-      discount: number;
-    };
+  price: number;
+  oldPrice?: number;
+  description: string;
+  featuredImage: {
+    url: string;
+    alt: string;
   };
-  faq?: Array<{
+  gallery: {
+    url: string;
+    alt: string;
+  }[];
+  itinerary: {
+    day: string;
+    description: string;
+  }[];
+  included: string[];
+  notIncluded: string[];
+  meetingPoint: string;
+  startTime: string;
+  additionalInfo: string;
+  faqs: {
     question: string;
     answer: string;
-  }>;
-  stops?: Array<{
-    id: string;
-    title: string;
-    duration: string;
-    description: string;
-    imageUrl?: string;
-    rating?: number;
-    reviewCount?: number;
-    includesEntry?: boolean;
-  }>;
-  includedServices?: string[];
-  notIncludedServices?: string[];
-  tripAdvisorUrl?: string;
+  }[];
+  reviews: {
+    author: string;
+    comment: string;
+    rating: number;
+    date: string;
+  }[];
 }
 
-const getTourData = (tourId: string): TourData => {
-  if (tourId === 'zurich') {
-    return {
-      id: "zurich",
-      title: "Tour de Zúrich",
-      subtitle: "Descubre la esencia de la ciudad más vibrante de Suiza",
-      description: "Descubre la belleza y el encanto de Zúrich con nuestro exclusivo tour. Iniciaremos el día visitando las impresionantes Cascadas del Rin, las cataratas más grandes de Europa, donde podrás admirar su majestuosidad y poder. A continuación, recorreremos a pie la vibrante ciudad de Zúrich, explorando sus calles adoquinadas y monumentos históricos, desde la Bahnhofstrasse hasta el casco antiguo, para que te sumerjas en su rica historia y ambiente único. \n\nDespués de una pausa para almorzar en un acogedor restaurante local, nos dirigiremos a la famosa fábrica de chocolate Lindt, donde aprenderás sobre el proceso de elaboración del chocolate y disfrutarás de una degustación exclusiva. Para finalizar, te llevaremos de regreso a tu hotel, asegurándonos de que vivas una jornada llena de recuerdos memorables. \n\nHablamos inglés y español para garantizar una comunicación fluida durante todo el recorrido. Además, personalizamos el itinerario según las preferencias de nuestros clientes; aunque tenemos un guion de viaje, nos adaptamos a tus gustos y necesidades. Nuestros tours se realizan en grupos pequeños (máximo 7 personas) para ofrecer una experiencia íntima y personalizada.",
-      duration: "8 horas",
-      location: "Zúrich, Suiza",
-      maxPeople: 7,
-      rating: 4.9,
-      reviewsCount: 128,
-      languages: ["Español", "Inglés", "Alemán"],
-      activities: ["Visita guiada", "Degustación", "Paseo fluvial"],
-      mainImage: "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png",
-      images: ["/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png", "/lovable-uploads/fd794002-121c-439b-ade9-bda9c734a8b3.png", "/lovable-uploads/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png", "/lovable-uploads/db214420-a0c1-488d-b6a5-2cd59508991e.png", "/lovable-uploads/8b9e4e47-c0a9-4a8a-9f2f-38a3969ea18b.png", "/lovable-uploads/53133489-b160-4d46-a2b8-788d35bdf2f6.png", "/lovable-uploads/8af22347-7a90-405e-9a8b-790e7c592700.png"],
-      features: ["Visita a las Cascadas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt", "Transporte privado con aire acondicionado", "Guía local experto multilingüe"],
-      lat: 47.3769,
-      lng: 8.5417,
-      tourPlans: {
-        group: {
-          regular: 195,
-          discount: 170
-        },
-        private: {
-          regular: 850,
-          discount: 750
-        },
-        photoSession: {
-          regular: 1200,
-          discount: 1050
-        }
-      },
-      tripAdvisorUrl: "https://www.tripadvisor.com/Attraction_Review-g188113-d12990957-Reviews-Descubre_Suiza-Zurich.html",
-      faq: [{
-        question: "¿Está incluido el almuerzo?",
-        answer: "No, el almuerzo no está incluido, pero haremos una parada en un lugar con varias opciones gastronómicas donde podrás elegir según tus preferencias."
-      }, {
-        question: "¿Es adecuado para niños?",
-        answer: "Sí, este tour es apto para todas las edades. Los niños suelen disfrutar especialmente de la visita a la fábrica de chocolate Lindt."
-      }, {
-        question: "¿Qué debo llevar?",
-        answer: "Recomendamos ropa y calzado cómodo, protección solar, una botella de agua y, según la temporada, un paraguas o impermeable."
-      }, {
-        question: "¿El precio incluye las entradas?",
-        answer: "Sí, el precio incluye la entrada a la fábrica de chocolate Lindt y a las Cascadas del Rin."
-      }, {
-        question: "¿Cuál es el punto de encuentro?",
-        answer: "Te recogemos directamente en tu hotel en Zúrich o en cualquier punto acordado dentro de la ciudad."
-      }, {
-        question: "¿Qué ocurre en caso de mal tiempo?",
-        answer: "El tour se realiza con lluvia o sol. En caso de condiciones extremas, adaptamos el itinerario para incluir más actividades en interiores."
-      }, {
-        question: "¿Puedo personalizar el itinerario?",
-        answer: "Sí, especialmente en tours privados. Podemos adaptar el recorrido según tus intereses. Comunícanos tus preferencias al reservar."
-      }, {
-        question: "¿El tour es accesible para personas con movilidad reducida?",
-        answer: "Hacemos lo posible por adaptarnos, pero algunas partes del recorrido pueden presentar dificultades. Contacta con nosotros previamente para informarnos de tus necesidades específicas."
-      }],
-      stops: [{
-        id: "cascadas-rin",
-        title: "Cascadas del Rin",
-        duration: "1 hora",
-        description: "Comenzamos el día con una visita a las impresionantes Cascadas del Rin, donde podrás admirar la fuerza y la belleza de estas majestuosas cataratas.",
-        imageUrl: "/lovable-uploads/357fa058-ff2e-4ff4-a13c-d27b63b7903a.png",
-        rating: 4.8,
-        reviewCount: 156,
-        includesEntry: true
-      }, {
-        id: "zurich-centro",
-        title: "Recorrido por Zúrich",
-        duration: "2 horas",
-        description: "Continuamos con una visita a pie por la ciudad, recorriendo calles históricas y monumentos emblemáticos como la Bahnhofstrasse y el casco antiguo.",
-        imageUrl: "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png",
-        rating: 4.9,
-        reviewCount: 187,
-        includesEntry: false
-      }, {
-        id: "parada-almuerzo",
-        title: "Parada para Comer",
-        duration: "1 hora",
-        description: "Hacemos una pausa en un restaurante local para que disfrutes de la auténtica gastronomía suiza.",
-        imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1170&auto=format&fit=crop",
-        rating: 4.6,
-        reviewCount: 95,
-        includesEntry: false
-      }, {
-        id: "fabrica-lindt",
-        title: "Fábrica de Chocolate Lindt",
-        duration: "2 horas",
-        description: "Visitamos la famosa fábrica, donde conocerás el proceso de elaboración del chocolate y disfrutarás de degustaciones.",
-        imageUrl: "/lovable-uploads/b8ae24af-725e-47b9-bcf5-3e2f15767ff9.png",
-        rating: 4.7,
-        reviewCount: 134,
-        includesEntry: true
-      }, {
-        id: "regreso-hotel",
-        title: "Regreso al Hotel",
-        duration: "1 hora",
-        description: "Finalizamos el día llevando de regreso a los clientes a su hotel en Zúrich, asegurándonos de que hayan disfrutado de cada momento.",
-        imageUrl: "/lovable-uploads/57c8b800-6bb2-4812-ac1e-522e7a66951d.png",
-        rating: 4.9,
-        reviewCount: 72,
-        includesEntry: false
-      }],
-      includedServices: ["Conexión Wi-Fi a bordo", "Vehículo con aire acondicionado", "Guía conductor y atención personalizada", "Recogida en el hotel", "Entrada a la Fábrica de Chocolate Lindt", "Entrada a las Cascadas del Rin"],
-      notIncludedServices: ["Almuerzo", "Propina"]
-    };
-  }
-  if (tourId === 'alpes') {
-    return {
-      id: "alpes",
-      title: "Tour de los Alpes Suizos",
-      subtitle: "Una aventura por los paisajes más espectaculares de Suiza",
-      description: "Descubre los majestuosos Alpes suizos con un recorrido por paisajes impresionantes y los rincones más emblemáticos de la región. Visitaremos el cristalino Lago Lungern, las espectaculares Cataratas de Giessbach, el encantador pueblo alpino de Grindelwald y el impresionante Valle de Lauterbrunnen con sus 72 cascadas.",
-      duration: "10 horas",
-      location: "Región de los Alpes, Suiza",
-      maxPeople: 8,
-      rating: 4.8,
-      reviewsCount: 22,
-      languages: ["Español", "Inglés", "Francés", "Alemán"],
-      activities: ["Senderismo", "Fotografía paisajística", "Paseos en teleférico"],
-      mainImage: "/lovable-uploads/4c9c0c5b-e11b-486c-8fe5-df285ce99659.png",
-      images: [
-        "/lovable-uploads/4c9c0c5b-e11b-486c-8fe5-df285ce99659.png",
-        "/lovable-uploads/02566a08-17d5-4903-ae02-6ec11d45f518.png",
-        "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png",
-        "/lovable-uploads/98ba6cb1-00d6-4539-8cd0-9f5683146698.png",
-        "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png",
-        "/lovable-uploads/647cedaf-debd-4bbd-876b-f4a3983d8dc6.png",
-        "/lovable-uploads/497f7bfa-6ece-4620-8504-9302a4dd706b.png",
-        "/lovable-uploads/15aae6ab-8fc7-4232-b4c6-c7b0fd9db706.png",
-        "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png"
-      ],
-      features: ["Visita al Lago Lungern", "Cataratas de Giessbach", "Recorrido por Grindelwald", "Valle de Lauterbrunnen", "Transporte cómodo con vistas panorámicas"],
-      lat: 46.6546,
-      lng: 8.1090,
-      tourPlans: {
-        group: {
-          regular: 250,
-          discount: 200
-        },
-        private: {
-          regular: 1100,
-          discount: 950
-        },
-        photoSession: {
-          regular: 1400,
-          discount: 1250
-        }
-      },
-      faq: [{
-        question: "¿Cuál es el nivel de dificultad de las caminatas?",
-        answer: "Las caminatas son de nivel fácil a moderado, adaptadas para la mayoría de los visitantes. No se requiere experiencia previa en senderismo."
-      }, {
-        question: "¿Cómo es el clima en los Alpes?",
-        answer: "El clima en los Alpes puede cambiar rápidamente. Recomendamos llevar ropa abrigada incluso en verano, así como protección para la lluvia."
-      }, {
-        question: "¿Es posible ver nieve durante el tour?",
-        answer: "Sí, dependiendo de la temporada. En las zonas más elevadas suele haber nieve incluso en verano. En invierno, todo el paisaje estará cubierto de nieve."
-      }, {
-        question: "¿Qué tipo de calzado debo usar?",
-        answer: "Recomendamos calzado cómodo y cerrado, preferiblemente botas de montaña o zapatillas con buen agarre, ya que caminaremos por diversos terrenos."
-      }],
-      stops: [{
-        id: "lago-lungern",
-        title: "Lago Lungern",
-        duration: "1.5 horas",
-        description: "Comenzamos el recorrido en el espectacular Lago Lungern, conocido por sus aguas turquesas y rodeado de imponentes montañas. Tendremos tiempo para pasear por sus orillas, tomar fotografías y disfrutar de la tranquilidad del entorno.",
-        imageUrl: "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png",
-        rating: 4.7,
-        reviewCount: 89,
-        includesEntry: false
-      }, {
-        id: "cataratas-giessbach",
-        title: "Cataratas de Giessbach",
-        duration: "2 horas",
-        description: "Visitaremos las impresionantes Cataratas de Giessbach, que caen en 14 etapas hacia el Lago de Brienz. Realizaremos una caminata corta para admirar estas cascadas desde diferentes puntos y veremos el histórico Hotel Giessbach, una joya arquitectónica.",
-        imageUrl: "/lovable-uploads/d11a3339-359e-4f27-ba32-bf529db915b4.png",
-        rating: 4.8,
-        reviewCount: 104,
-        includesEntry: true
-      }, {
-        id: "grindelwald",
-        title: "Pueblo de Grindelwald",
-        duration: "2.5 horas",
-        description: "Exploraremos el encantador pueblo alpino de Grindelwald, situado al pie del impresionante Eiger. Tiempo libre para almorzar, comprar recuerdos o tomar el teleférico opcional para disfrutar de panorámicas inigualables de los Alpes.",
-        imageUrl: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png",
-        rating: 4.9,
-        reviewCount: 132,
-        includesEntry: false
-      }, {
-        id: "lauterbrunnen",
-        title: "Valle de Lauterbrunnen",
-        duration: "2 horas",
-        description: "Finalizamos el día en el espectacular Valle de Lauterbrunnen, conocido como el 'valle de las 72 cascadas'. Admiraremos la cascada de Staubbach y pasearemos por este valle glaciar que inspiró a Tolkien para crear la Tierra Media.",
-        imageUrl: "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png",
-        rating: 4.9,
-        reviewCount: 156,
-        includesEntry: false
-      }],
-      includedServices: ["Transporte en vehículo confortable", "Guía de montaña especializado", "Wi-Fi a bordo", "Botella de agua de cortesía", "Entrada a las Cataratas de Giessbach"],
-      notIncludedServices: ["Almuerzo", "Teleféricos opcionales", "Propina para el guía", "Equipo personal de senderismo"]
-    };
-  }
-  if (tourId === 'appenzell') {
-    return {
-      id: "appenzell",
-      title: "Tour de Appenzell",
-      subtitle: "Tradición, naturaleza y autenticidad suiza",
-      description: "Disfruta de un día completo de aventura, cultura y gastronomía en la auténtica región suiza de Appenzell, uno de los destinos más pintorescos de Suiza. Experimenta el emocionante tobogán alpino Kronberg Schlitteln, visita el encantador pueblo de Appenzell, descubre la tradicional cervecería local Locher y finalmente con una dulce visita al museo del chocolate Chocolarium.",
-      duration: "9 horas",
-      location: "Appenzell, Suiza",
-      maxPeople: 7,
-      rating: 4.7,
-      reviewsCount: 16,
-      languages: ["Español", "Inglés", "Alemán"],
-      activities: ["Aventura", "Gastronomía", "Cultura local"],
-      mainImage: "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png",
-      images: [
-        "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png",
-        "/lovable-uploads/e26957ee-4a8f-4c4b-9922-58f0406399f0.png",
-        "/lovable-uploads/206648a2-3c73-4407-a679-47d7eb763a51.png",
-        "/lovable-uploads/48825854-afed-4b9b-84c2-349da716daac.png",
-        "/lovable-uploads/fe8995d3-1cfc-4c5d-9fc6-9c37c004a1dd.png"
-      ],
-      features: ["Tobogán alpino Kronberg Schlitteln", "Pueblo de Appenzell", "Cervecería Brauerei Locher", "Museo del Chocolate Chocolarium", "Gastronomía local"],
-      lat: 47.3333,
-      lng: 9.4000,
-      tourPlans: {
-        group: {
-          regular: 205,
-          discount: 180
-        },
-        private: {
-          regular: 850,
-          discount: 750
-        },
-        photoSession: {
-          regular: 1200,
-          discount: 1050
-        }
-      },
-      faq: [{
-        question: "¿En qué épocas del año está disponible el tobogán alpino?",
-        answer: "El tobogán alpino Kronberg Schlitteln está generalmente disponible desde mayo hasta octubre, dependiendo de las condiciones climáticas. En caso de no estar operativo, se ofrecerá una actividad alternativa."
-      }, {
-        question: "¿Qué tipo de ropa se recomienda?",
-        answer: "Recomendamos ropa cómoda y abrigada, así como calzado adecuado para caminar. Incluso en verano, las temperaturas en la montaña pueden ser frescas."
-      }, {
-        question: "¿Hay opciones para vegetarianos o personas con restricciones dietéticas?",
-        answer: "Sí, hay opciones para diferentes preferencias alimenticias. Por favor, infórmanos con antelación sobre cualquier restricción dietética."
-      }, {
-        question: "¿Se puede comprar queso y chocolate para llevar?",
-        answer: "Sí, tanto en Appenzell como en el Chocolarium tendrás la oportunidad de comprar productos locales como queso y chocolate para llevar."
-      }],
-      stops: [{
-        id: "kronberg-schlitteln",
-        title: "Tobogán Alpino Kronberg Schlitteln",
-        duration: "2 horas",
-        description: "Comienza el día con una emocionante actividad en Kronberg Schlitteln en Jakobsbad. Este tobogán alpino ofrece diversión y adrenalina con vistas panorámicas impresionantes. Una experiencia única para todas las edades que te hará sentir la emoción de deslizarte por los Alpes suizos.",
-        imageUrl: "/lovable-uploads/206648a2-3c73-4407-a679-47d7eb763a51.png",
-        rating: 4.8,
-        reviewCount: 67,
-        includesEntry: true
-      }, {
-        id: "pueblo-appenzell",
-        title: "Pueblo de Appenzell",
-        duration: "2.5 horas",
-        description: "Explora las pintorescas calles del tradicional pueblo de Appenzell, famoso por sus casas coloridas y fachadas pintadas. Descubrirás tiendas de artesanía local, la plaza central con su ayuntamiento histórico y tendrás tiempo para disfrutar del ambiente auténtico de este rincón suizo.",
-        imageUrl: "/lovable-uploads/e26957ee-4a8f-4c4b-9922-58f0406399f0.png",
-        rating: 4.7,
-        reviewCount: 93,
-        includesEntry: false
-      }, {
-        id: "cerveceria-locher",
-        title: "Cervecería Brauerei Locher",
-        duration: "1.5 horas",
-        description: "Visita a la tradicional cervecería Brauerei Locher, donde se produce la famosa cerveza Appenzeller. Conocerás el proceso de elaboración artesanal que mantiene más de 130 años de tradición y podrás degustar algunas de sus variedades más emblemáticas.",
-        imageUrl: "/lovable-uploads/fe8995d3-1cfc-4c5d-9fc6-9c37c004a1dd.png",
-        rating: 4.6,
-        reviewCount: 71,
-        includesEntry: true
-      }, {
-        id: "chocolarium",
-        title: "Museo del Chocolate Chocolarium",
-        duration: "2 horas",
-        description: "Finaliza el día con una dulce visita al Chocolarium, un fascinante museo interactivo donde descubrirás todos los secretos del chocolate suizo. Podrás participar en talleres, conocer el proceso de elaboración y, por supuesto, disfrutar de deliciosas degustaciones.",
-        imageUrl: "/lovable-uploads/48825854-afed-4b9b-84c2-349da716daac.png",
-        rating: 4.9,
-        reviewCount: 108,
-        includesEntry: true
-      }],
-      includedServices: ["Transporte privado con aire acondicionado", "Guía local experto", "Entrada al tobogán alpino Kronberg", "Visita y degustación en la Cervecería Locher", "Entrada al Chocolarium con degustación", "Wi-Fi a bordo"],
-      notIncludedServices: ["Almuerzo", "Bebidas adicionales", "Artículos de compra personal", "Propina para el guía"]
-    };
-  }
-  if (tourId === 'pack') {
-    return {
-      id: "pack",
-      title: "Pack Promocional 3 Tours Privados",
-      subtitle: "Zúrich, Alpes y Appenzell - La experiencia suiza definitiva",
-      description: "¡Descubre lo mejor de Suiza en tan solo 3 días con nuestro exclusivo pack promocional! Este paquete está diseñado para ofrecerte una experiencia completa y variada, combinando lo mejor de la ciudad, la majestuosidad de los Alpes y la autenticidad de la Suiza rural en Appenzell.",
-      duration: "3 días",
-      location: "Zúrich, Alpes y Appenzell, Suiza",
-      maxPeople: 6,
-      rating: 5.0,
-      reviewsCount: 8,
-      languages: ["Español", "Inglés", "Alemán", "Francés"],
-      activities: ["Visitas culturales", "Aventura en montaña", "Gastronomía", "Fotografía"],
-      mainImage: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
-      images: [
-        "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png", 
-        "/lovable-uploads/9709428b-4943-440c-9352-eeb092e6e4cc.png", 
-        "/lovable-uploads/e239a4bd-5a81-4c2f-9048-3b64749b5617.png", 
-        "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
-        "/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png",
-        "/lovable-uploads/e239379e-0245-4899-a67f-1dca34c1250d.png",
-        "/lovable-uploads/387710b6-a3af-4e9a-b1f8-446b7c48d2b2.png",
-        "/lovable-uploads/3d24eb01-d79d-4282-b393-25ad958bccf1.png",
-        "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
-      ],
-      features: ["Tour privado por Zúrich", "Exploración de los Alpes Suizos", "Descubrimiento de Appenzell", "Actividades y entradas incluidas", "Guía exclusivo multilingüe los 3 días"],
-      lat: 47.3769,
-      lng: 8.5417,
-      tourPlans: {
-        private: {
-          regular: 2550,
-          discount: 1850
-        },
-        photoSession: {
-          regular: 3200,
-          discount: 2450
-        }
-      },
-      faq: [{
-        question: "¿Dónde se aloja durante los 3 días?",
-        answer: "El pack no incluye alojamiento, lo que te da la flexibilidad de elegir tu hotel según tus preferencias y presupuesto. Podemos recogerte cada día en tu hotel en Zúrich y te traeremos de vuelta al finalizar cada jornada."
-      }, {
-        question: "¿Es posible personalizar algunos aspectos del itinerario?",
-        answer: "Sí, aunque tenemos un itinerario establecido, podemos hacer pequeñas modificaciones para adaptarnos a tus intereses específicos. Por favor, comunícanos tus preferencias con antelación."
-      }, {
-        question: "¿Qué incluye la opción con fotógrafo?",
-        answer: "La opción con fotógrafo incluye un profesional que te acompañará durante los 3 días para capturar los mejores momentos de tu experiencia. Recibirás todas las fotos editadas digitalmente después del tour."
-      }, {
-        question: "¿Cuál es la mejor época del año para realizar este pack?",
-        answer: "El pack está disponible durante todo el año. Cada temporada ofrece una perspectiva diferente de Suiza: primavera con flores alpinas, verano con días largos, otoño con colores espectaculares e invierno con paisajes nevados."
-      }],
-      stops: [{
-        id: "dia-1-zurich",
-        title: "Día 1: Tour por Zúrich",
-        duration: "8 horas",
-        description: "Comenzamos nuestro programa de 3 días con una completa visita a Zúrich y sus alrededores. Visitaremos las impresionantes Cataratas del Rin, recorreremos el centro histórico de la ciudad y disfrutaremos de una deliciosa experiencia en la fábrica de chocolate Lindt.",
-        imageUrl: "/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png",
-        rating: 4.9,
-        reviewCount: 28,
-        includesEntry: true
-      }, {
-        id: "dia-2-alpes",
-        title: "Día 2: Tour por los Alpes Suizos",
-        duration: "10 horas",
-        description: "El segundo día nos aventuramos hacia los majestuosos Alpes suizos. Visitaremos el cristalino Lago Lungern, las Cataratas de Giessbach, el encantador pueblo de Grindelwald y el impresionante Valle de Lauterbrunnen con sus 72 cascadas.",
-        imageUrl: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
-        rating: 4.8,
-        reviewCount: 22,
-        includesEntry: true
-      }, {
-        id: "dia-3-appenzell",
-        title: "Día 3: Tour por Appenzell",
-        duration: "9 horas",
-        description: "Finalizamos nuestro programa de 3 días descubriendo la auténtica Suiza rural en Appenzell. Disfrutaremos del emocionante tobogán alpino Kronberg, visitaremos el pintoresco pueblo, conoceremos la tradicional cervecería local y culminaremos con una dulce experiencia en el museo del chocolate.",
-        imageUrl: "/lovable-uploads/9709428b-4943-440c-9352-eeb092e6e4cc.png",
-        rating: 4.7,
-        reviewCount: 16,
-        includesEntry: true
-      }],
-      includedServices: ["Conexión Wi-Fi a bordo", "Vehículo con aire acondicionado", "Guía conductor multilingüe (inglés, español y alemán)", "Recogida y regreso al hotel en Zúrich", "Todas las entradas mencionadas en el itinerario", "Botella de agua de cortesía"],
-      notIncludedServices: ["Comidas (almuerzo, cena y desayuno)", "Teleféricos opcionales", "Propina para el guía", "Alojamiento", "Seguro de viaje"]
-    };
-  }
-  return {
-    id: "default",
-    title: "Tour no encontrado",
-    description: "Lo sentimos, el tour que buscas no está disponible actualmente.",
-    duration: "N/A",
-    features: []
-  };
-};
-
-const TourDetail = ({
-  tourId: propsTourId,
-  makeStickyBookingForm = false,
-  moveBookingFormUp = false,
-  tourImage
-}: {
-  tourId?: string;
-  makeStickyBookingForm?: boolean;
-  moveBookingFormUp?: boolean;
-  tourImage?: string;
-}) => {
-  const params = useParams();
-  const {
-    toast
-  } = useToast();
-  const tourId = propsTourId || params.tourId || "";
-  const [tour, setTour] = useState<TourData | null>(null);
+const TourDetail = ({ tourId, makeStickyBookingForm }: { tourId?: string, makeStickyBookingForm?: boolean }) => {
+  const { slug } = useParams<{ slug?: string }>();
+  const [tour, setTour] = useState<Tour | null>(null);
   const [loading, setLoading] = useState(true);
-  const [showFullDescription, setShowFullDescription] = useState(false);
-  const [activeTab, setActiveTab] = useState("descripcion");
-  const [showScrollTop, setShowScrollTop] = useState(false);
+  const bookingFormRef = useRef<HTMLDivElement>(null);
+  const [isBookingFormSticky, setIsBookingFormSticky] = useState(false);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-    try {
-      const tourData = getTourData(tourId);
-      
-      if (tourImage && tourData) {
-        tourData.mainImage = tourImage;
+    const fetchTour = async () => {
+      setLoading(true);
+      try {
+        const apiUrl = process.env.NODE_ENV === 'development'
+          ? 'http://localhost:3000/api/tours'
+          : `${SITE_DOMAIN}/api/tours`;
+
+        const response = await fetch(`${apiUrl}/${tourId || slug}`);
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        setTour(data);
+      } catch (error) {
+        console.error("Could not fetch tour:", error);
+        toast.error("Error al cargar el tour. Por favor, inténtalo de nuevo más tarde.", {
+          position: "top-right",
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+        });
+      } finally {
+        setLoading(false);
       }
-      
-      setTour(tourData);
-    } catch (error) {
-      console.error("Error al cargar los datos del tour:", error);
-    } finally {
-      setLoading(false);
+    };
+
+    fetchTour();
+  }, [slug, tourId]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (bookingFormRef.current) {
+        const rect = bookingFormRef.current.getBoundingClientRect();
+        const shouldBeSticky = rect.top <= 80; // Adjust 80 to your header's height
+        setIsBookingFormSticky(shouldBeSticky);
+      }
+    };
+
+    if (makeStickyBookingForm) {
+      window.addEventListener('scroll', handleScroll);
+      return () => window.removeEventListener('scroll', handleScroll);
     }
-  }, [tourId, tourImage]);
+
+  }, [makeStickyBookingForm]);
 
   if (loading) {
-    return <div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-grow container mx-auto px-4 py-8">
-          <div className="animate-pulse space-y-4">
-            <div className="h-8 bg-gray-200 rounded w-3/4"></div>
-            <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-            <div className="h-64 bg-gray-200 rounded"></div>
-            <div className="h-32 bg-gray-200 rounded"></div>
-            <div className="h-32 bg-gray-200 rounded"></div>
-          </div>
-        </main>
-        <Footer />
-      </div>;
+    return <div className="text-center py-10">Cargando...</div>;
   }
 
   if (!tour) {
-    return <div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-grow container mx-auto px-4 py-8">
-          <div className="text-center py-10">
-            <h1 className="text-3xl font-bold text-red-600">Tour no encontrado</h1>
-            <p className="mt-4 text-gray-600">Lo sentimos, el tour que estás buscando no existe o ha sido eliminado.</p>
-            <Button className="mt-6">
-              <Link to="/tours">Ver todos los tours</Link>
-            </Button>
-          </div>
-        </main>
-        <Footer />
-      </div>;
+    return <div className="text-center py-10">Tour no encontrado.</div>;
   }
 
-  return <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-grow">
-        <div className="container mx-auto px-4 py-[10px]">
-          <div className="mb-6">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900">{tour.title}</h1>
-            {tour.subtitle && <p className="mt-2 text-xl text-gray-600">{tour.subtitle}</p>}
-            
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": tour.title,
+    "image": tour.featuredImage.url,
+    "description": tour.description,
+    "sku": tour.id,
+    "brand": "Descubre Suiza",
+    "offers": {
+      "@type": "Offer",
+      "url": `${SITE_DOMAIN}/tours/${tour.slug}`,
+      "priceCurrency": "CHF",
+      "price": tour.price,
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@type": "Organization",
+        "name": "Descubre Suiza"
+      }
+    }
+  };
+
+  return (
+    <>
+      <Helmet>
+        <title>{tour.title} | Descubre Suiza</title>
+        <meta name="description" content={tour.description} />
+        <link rel="canonical" href={`${SITE_DOMAIN}/tours/${tour.slug}`} />
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
+      </Helmet>
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-800 mb-4">{tour.title}</h1>
+            <div className="flex items-center gap-2 text-gray-600 mb-2">
+              <Calendar className="w-4 h-4" />
+              <span>Duración: {tour.duration}</span>
+            </div>
+            <img src={tour.featuredImage.url} alt={tour.featuredImage.alt} className="rounded-lg shadow-md mb-4" />
+
             <div className="flex flex-wrap items-center gap-4 mt-4">
-              {tour.duration && <div className="flex items-center text-gray-600">
-                  <Clock className="w-5 h-5 mr-1" />
-                  <span>{tour.duration}</span>
-                </div>}
-              
-              {tour.location && <div className="flex items-center text-gray-600">
-                  <MapPin className="w-5 h-5 mr-1" />
-                  <span>{tour.location}</span>
-                </div>}
-              
-              {tour.maxPeople && <div className="flex items-center text-gray-600">
-                  <Users className="w-5 h-5 mr-1" />
-                  <span>Máx. {tour.maxPeople} personas</span>
-                </div>}
-              
-              {tour.languages && tour.languages.length > 0 && <div className="flex items-center text-gray-600">
-                  <Languages className="w-5 h-5 mr-1" />
-                  <span>{tour.languages.join(", ")}</span>
-                </div>}
-              
-              {tour.rating && <div className="flex items-center">
-                  <div className="flex">
-                    {[...Array(5)].map((_, i) => <Star key={i} className={`w-4 h-4 ${i < Math.floor(tour.rating) ? "text-yellow-400 fill-yellow-400" : "text-gray-300"}`} />)}
+              {tour.oldPrice && (
+                <div className="text-red-600 font-bold text-lg">
+                  CHF {tour.price}
+                </div>
+              )}
+              {tour.oldPrice && (
+                <div className="text-gray-500 line-through">
+                  Antes: CHF {tour.oldPrice}
+                </div>
+              )}
+
+              <a 
+                href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="flex items-center gap-2 text-sm bg-white border border-gray-200 rounded-md px-3 py-2 hover:bg-gray-50 transition-colors"
+              >
+                <svg viewBox="0 0 24 24" className="w-5 h-5 text-green-600" fill="currentColor">
+                  <path d="M12.006 14.793c-1.472 0-2.668-1.195-2.668-2.668s1.196-2.668 2.668-2.668c1.473 0 2.669 1.195 2.669 2.668s-1.196 2.668-2.669 2.668zm0-7.735c-2.788 0-5.067 2.279-5.067 5.067s2.279 5.066 5.067 5.066c2.789 0 5.067-2.277 5.067-5.066s-2.278-5.067-5.067-5.067zm8.87 6.917c-1.703-1.703-1.703-4.454 0-6.156-1.704 1.703-4.454 1.703-6.157 0 1.703 1.703 1.703 4.454 0 6.156 1.703-1.703 4.454-1.703 6.157 0zm-17.74 0c1.703-1.703 4.453-1.703 6.156 0-1.703-1.703-1.703-4.454 0-6.156-1.703 1.703-4.453 1.703-6.156 0 1.703 1.703 1.703 4.454 0 6.156zm13.598-10.39C14.592 1.343 12.35 0 9.996 0c2.355 1.343 3.698 3.584 3.698 6.196-1.343-2.354-3.584-3.698-6.196-3.698 2.355 1.343 3.698 3.584 3.698 6.196 0 3.371-2.236 6.174-5.396 6.957 1.322.74 2.852 1.169 4.475 1.169 5.13 0 9.292-4.162 9.292-9.292 0-2.12-.761-4.039-1.935-5.552zM12 21.953c-5.527 0-10.02-4.493-10.02-10.02 0-2.25.756-4.32 2.019-5.992-2.945 1.747-4.94 4.876-5.008 8.478C-1.09 20.635 4.506 24.09 10.724 24c3.932-.058 7.298-2.908 8.855-6.952-1.908 3.017-5.263 4.905-8.969 4.905z" />
+                </svg>
+                <span>Ver en TripAdvisor</span>
+              </a>
+            </div>
+
+            <h2 className="text-xl font-semibold text-gray-700 mt-6 mb-3">Descripción</h2>
+            <p className="text-gray-600 leading-relaxed">{tour.description}</p>
+
+            <h2 className="text-xl font-semibold text-gray-700 mt-6 mb-3">Itinerario</h2>
+            {tour.itinerary.map((item, index) => (
+              <div key={index} className="mb-4">
+                <h3 className="font-semibold text-gray-700">{item.day}</h3>
+                <p className="text-gray-600 leading-relaxed">{item.description}</p>
+              </div>
+            ))}
+
+            <h2 className="text-xl font-semibold text-gray-700 mt-6 mb-3">Qué incluye</h2>
+            <ul className="list-disc list-inside text-gray-600">
+              {tour.included.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
+
+            <h2 className="text-xl font-semibold text-gray-700 mt-6 mb-3">No incluye</h2>
+            <ul className="list-disc list-inside text-gray-600">
+              {tour.notIncluded.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
+
+            <h2 className="text-xl font-semibold text-gray-700 mt-6 mb-3">Punto de encuentro</h2>
+            <p className="text-gray-600">{tour.meetingPoint}</p>
+
+            <h2 className="text-xl font-semibold text-gray-700 mt-6 mb-3">Hora de inicio</h2>
+            <p className="text-gray-600">{tour.startTime}</p>
+
+            <h2 className="text-xl font-semibold text-gray-700 mt-6 mb-3">Información adicional</h2>
+            <p className="text-gray-600 leading-relaxed">{tour.additionalInfo}</p>
+
+            {tour.faqs && tour.faqs.length > 0 && (
+              <>
+                <h2 className="text-xl font-semibold text-gray-700 mt-6 mb-3">Preguntas Frecuentes</h2>
+                {tour.faqs.map((faq, index) => (
+                  <div key={index} className="mb-4">
+                    <h3 className="font-semibold text-gray-700">{faq.question}</h3>
+                    <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
                   </div>
-                  <span className="ml-1 text-gray-600">
-                    {tour.rating.toFixed(1)} {tour.reviewsCount && `(${tour.reviewsCount})`}
-                  </span>
-                </div>}
-                
-              {tourId === 'zurich' && <a href="https://www.tripadvisor.es/Attraction_Review-g188113-d12990957-Reviews-Descubre_Suiza-Zurich.html" target="_blank" rel="noopener noreferrer" className="flex items-center text-green-600 hover:text-green-800 transition-colors">
-                  <span>Ver en TripAdvisor</span>
-                  <ExternalLink className="w-4 h-4 ml-1" />
-                </a>}
-              
-              {tourId !== 'zurich' && tour.tripAdvisorUrl && <a href={tour.tripAdvisorUrl} target="_blank" rel="noopener noreferrer" className="flex items-center text-green-600 hover:text-green-800 transition-colors">
-                  <span>Ver en TripAdvisor</span>
-                  <ExternalLink className="w-4 h-4 ml-1" />
-                </a>}
-            </div>
+                ))}
+              </>
+            )}
+
+            {tour.reviews && tour.reviews.length > 0 && (
+              <>
+                <h2 className="text-xl font-semibold text-gray-700 mt-6 mb-3">Reseñas</h2>
+                {tour.reviews.map((review, index) => (
+                  <div key={index} className="mb-4 p-4 bg-gray-50 rounded-md shadow-sm">
+                    <div className="font-semibold text-gray-700">{review.author}</div>
+                    <div className="text-gray-600">
+                      {Array.from({ length: review.rating }, (_, i) => <span key={i}>⭐</span>)}
+                    </div>
+                    <div className="text-gray-600">{review.comment}</div>
+                    <div className="text-gray-500 text-sm">
+                      {format(parseISO(review.date), 'dd MMMM yyyy', { locale: es })}
+                    </div>
+                  </div>
+                ))}
+              </>
+            )}
           </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2">
-              {tour.images && <TourImages images={tour.images} title={tour.title} />}
-              
-              <Tabs defaultValue="descripcion" value={activeTab} onValueChange={setActiveTab} className="mb-8">
-                <TabsList className="w-full grid grid-cols-3 mb-4 my-[15px]">
-                  <TabsTrigger value="descripcion">Descripción</TabsTrigger>
-                  <TabsTrigger value="itinerario">Itinerario</TabsTrigger>
-                  <TabsTrigger value="incluido">Incluido/No incluido</TabsTrigger>
-                </TabsList>
-                
-                <TabsContent value="descripcion" className="space-y-6">
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>Sobre este tour</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="relative">
-                        <div className={`prose max-w-none ${!showFullDescription ? "line-clamp-5" : ""}`}>
-                          <p>{tour.description}</p>
-                        </div>
-                        {tour.description.length > 300 && <button onClick={() => setShowFullDescription(!showFullDescription)} className="flex items-center mt-2 text-red-600 hover:text-red-800 font-medium">
-                            {showFullDescription ? <>Mostrar menos <ChevronUp className="ml-1 w-4 h-4" /></> : <>Mostrar más <ChevronDown className="ml-1 w-4 h-4" /></>}
-                          </button>}
-                      </div>
-                      
-                      {tour.features && tour.features.length > 0 && <div className="mt-6">
-                          <h3 className="font-semibold text-lg mb-3">Características del tour</h3>
-                          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                            {tour.features.map((feature, index) => <li key={index} className="flex items-start">
-                                <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                                <span>{feature}</span>
-                              </li>)}
-                          </ul>
-                        </div>}
-                    </CardContent>
-                  </Card>
-                  
-                  {tour.activities && tour.activities.length > 0 && <Card>
-                      <CardHeader>
-                        <CardTitle>Actividades</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="flex flex-wrap gap-2">
-                          {tour.activities.map((activity, index) => <Badge key={index} variant="secondary" className="text-sm py-1.5">
-                              {activity}
-                            </Badge>)}
-                        </div>
-                      </CardContent>
-                    </Card>}
-                  
-                  {tour.location && <Card>
-                      <CardHeader>
-                        <CardTitle>Ubicación</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        {tour.lat && tour.lng && <TourMap lat={tour.lat} lng={tour.lng} zoom={10} />}
-                      </CardContent>
-                    </Card>}
-                  
-                  {tour.faq && tour.faq.length > 0 && <Card>
-                      <CardHeader>
-                        <CardTitle>Preguntas frecuentes</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-4">
-                          {tour.faq.map((faq, index) => <Collapsible key={index} className="border-b pb-2 last:border-b-0">
-                              <CollapsibleTrigger className="flex justify-between items-center w-full py-2 text-left font-medium hover:text-red-600">
-                                {faq.question}
-                                <ChevronDown className="w-5 h-5" />
-                              </CollapsibleTrigger>
-                              <CollapsibleContent className="pt-2 pb-4 text-gray-600">
-                                {faq.answer}
-                              </CollapsibleContent>
-                            </Collapsible>)}
-                        </div>
-                      </CardContent>
-                    </Card>}
-                </TabsContent>
-                
-                <TabsContent value="itinerario" id="itinerario">
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>Itinerario detallado</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      {tour.stops && tour.stops.length > 0 ? <TourItinerary stops={tour.stops} /> : <p className="text-gray-600 italic">No hay información de itinerario disponible para este tour.</p>}
-                    </CardContent>
-                  </Card>
-                </TabsContent>
-                
-                <TabsContent value="incluido">
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>¿Qué incluye este tour?</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div>
-                          <h3 className="font-semibold text-lg mb-3 flex items-center text-green-600">
-                            <CheckCircle2 className="w-5 h-5 mr-2" />
-                            Incluido
-                          </h3>
-                          {tour.includedServices && tour.includedServices.length > 0 ? <ul className="space-y-2">
-                              {tour.includedServices.map((service, index) => <li key={index} className="flex items-start">
-                                  <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                                  <span>{service}</span>
-                                </li>)}
-                            </ul> : <p className="text-gray-500 italic">No hay información disponible.</p>}
-                        </div>
-                        
-                        <div>
-                          <h3 className="font-semibold text-lg mb-3 flex items-center text-gray-500">
-                            <ChevronDown className="w-5 h-5 mr-2" />
-                            No incluido
-                          </h3>
-                          {tour.notIncludedServices && tour.notIncludedServices.length > 0 ? <ul className="space-y-2">
-                              {tour.notIncludedServices.map((service, index) => <li key={index} className="flex items-start text-gray-600">
-                                  <span className="w-5 h-5 mr-2 flex-shrink-0 mt-0.5">-</span>
-                                  <span>{service}</span>
-                                </li>)}
-                            </ul> : <p className="text-gray-500 italic">No hay información disponible.</p>}
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </TabsContent>
-              </Tabs>
-            </div>
-            
-            <div className="lg:col-span-1">
-              <Card className={`${makeStickyBookingForm ? 'lg:sticky lg:top-6' : ''}`}>
-                <CardHeader className="pb-3">
-                  <CardTitle>Reserva este tour</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  {tour.tourPlans && (
-                    <TourPricing 
-                      tourPlans={tour.tourPlans} 
-                      tourId={tour.id} 
-                      tourTitle={tour.title} 
-                      tourImage={tour.mainImage || tourImage}
-                    />
-                  )}
-                  
-                  <TourBookingForm 
-                    tourId={tour.id} 
-                    tourTitle={tour.title}
-                  />
-                </CardContent>
-              </Card>
-            </div>
+
+          <div ref={bookingFormRef} className={`lg:sticky top-20 ${isBookingFormSticky ? 'shadow-lg rounded-md' : ''}`}>
+            <BookingForm tourId={tour.id} tourPrice={tour.price} />
           </div>
         </div>
-      </main>
-      
-      <Footer />
-    </div>;
+      </div>
+    </>
+  );
 };
 
 export default TourDetail;
