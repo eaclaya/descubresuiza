@@ -13,6 +13,7 @@ import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { TopNav } from "./navigation/TopNav";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const languages = [
   { code: 'es', name: 'Español' }, 
@@ -30,7 +31,6 @@ type Language = {
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [currentLanguage, setCurrentLanguage] = useState<Language>(languages[0]);
   const [scrolled, setScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -42,6 +42,7 @@ const Header = () => {
   const isHomePage = location.pathname === "/";
   const isSmallScreen = window.innerWidth < 768; // Para determinar pantallas pequeñas
   const isMediumScreen = !isMobile && window.innerWidth < 1280; // Para determinar pantallas medianas
+  const { currentLanguage, languages, changeLanguage } = useLanguage();
 
   // Evitar scroll cuando el menú está abierto y aplicar a body
   useEffect(() => {
@@ -116,14 +117,6 @@ const Header = () => {
     setSearchOpen(false);
   }, [location.pathname]);
 
-  const changeLanguage = (lang: Language) => {
-    setCurrentLanguage(lang);
-    console.log(`Idioma cambiado a: ${lang.name}`);
-    if (isMenuOpen) {
-      setIsMenuOpen(false);
-    }
-  };
-
   const handleSignOut = async () => {
     try {
       await signOut();
@@ -197,9 +190,6 @@ const Header = () => {
               </button>
 
               <LanguageSelector 
-                currentLanguage={currentLanguage} 
-                languages={languages} 
-                onLanguageChange={changeLanguage} 
                 isScrolled={scrolled} 
                 isHomePage={isHomePage} 
               />
@@ -225,11 +215,8 @@ const Header = () => {
             {/* Botones para pantallas medianas - Mostrar de manera más completa */}
             <div className={cn("hidden md:flex lg:flex xl:hidden items-center space-x-2")}>
               <LanguageSelector 
-                currentLanguage={currentLanguage} 
-                languages={languages} 
-                onLanguageChange={changeLanguage} 
                 isScrolled={scrolled} 
-                isHomePage={isHomePage} 
+                isHomePage={isHomePage}
               />
               
               <button 

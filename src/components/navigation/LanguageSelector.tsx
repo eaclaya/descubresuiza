@@ -7,14 +7,26 @@ import { useTranslation } from "react-i18next";
 interface LanguageSelectorProps {
   isScrolled: boolean;
   isHomePage: boolean;
+  // Las siguientes props son opcionales ya que podemos usar useLanguage dentro del componente
+  currentLanguage?: { code: string; name: string };
+  languages?: { code: string; name: string }[];
+  onLanguageChange?: (lang: { code: string; name: string }) => void;
 }
 
 const LanguageSelector = ({ 
   isScrolled,
-  isHomePage
+  isHomePage,
+  currentLanguage: propCurrentLanguage,
+  languages: propLanguages,
+  onLanguageChange: propOnLanguageChange
 }: LanguageSelectorProps) => {
   const { t } = useTranslation();
-  const { currentLanguage, languages, changeLanguage } = useLanguage();
+  const { currentLanguage: hookCurrentLanguage, languages: hookLanguages, changeLanguage } = useLanguage();
+  
+  // Usar props si se proporcionan, de lo contrario usar valores del hook
+  const currentLanguage = propCurrentLanguage || hookCurrentLanguage;
+  const languages = propLanguages || hookLanguages;
+  const handleLanguageChange = propOnLanguageChange || changeLanguage;
   
   return (
     <div className="relative group">
@@ -37,7 +49,7 @@ const LanguageSelector = ({
         {languages.map(lang => (
           <button 
             key={lang.code} 
-            onClick={() => changeLanguage(lang)} 
+            onClick={() => handleLanguageChange(lang)} 
             className={`block w-full text-left px-4 py-2 text-sm ${currentLanguage.code === lang.code ? "bg-red-50 text-red-600" : "text-gray-700 hover:bg-gray-100"}`}
           >
             {lang.name}

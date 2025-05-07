@@ -1,0 +1,45 @@
+
+{
+  "navigation": {
+    "home": "Accueil",
+    "tours": "Visites",
+    "services": "Services",
+    "about": "À propos",
+    "contact": "Contact",
+    "experiences": "Expériences",
+    "customTour": "Tour personnalisé",
+    "popular": "Populaire",
+    "recommended": "Recommandé"
+  },
+  "tours": {
+    "zurich": "Tour de Zurich",
+    "alps": "Alpes Suisses",
+    "appenzell": "Appenzell",
+    "combined": "Pack Promo"
+  },
+  "servicesMenu": {
+    "transfers": "Transferts",
+    "guides": "Guides touristiques",
+    "photoSessions": "Séances photos"
+  },
+  "aboutMenu": {
+    "team": "Notre équipe",
+    "testimonials": "Témoignages",
+    "faq": "FAQ",
+    "fleet": "Notre flotte"
+  },
+  "booking": {
+    "selectPlanMsg": "Veuillez sélectionner un plan de visite pour continuer avec la réservation",
+    "planSelected": "Plan sélectionné :",
+    "date": "Date",
+    "selectDate": "Sélectionnez une date",
+    "requiredField": "Ce champ est obligatoire",
+    "approxDate": "Vous pourrez ajuster la date exacte ultérieurement",
+    "peopleCount": "Nombre de personnes",
+    "request": "Demander une réservation",
+    "selectPlan": "Veuillez sélectionner un plan ci-dessous",
+    "selectDateToContinue": "Veuillez sélectionner une date pour continuer",
+    "contactDirectly": "Besoin de discuter des détails ?",
+    "contactForm": "Contactez-nous directement"
+  }
+}
