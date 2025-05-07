@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -20,6 +21,13 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+
+export interface TourDetailProps {
+  tourId?: string;
+  makeStickyBookingForm?: boolean;
+  moveBookingFormUp?: boolean;
+  tourImage?: string;
+}
 
 interface TourData {
   id: string;
@@ -106,7 +114,7 @@ const getTourData = (tourId: string): TourData => {
           discount: 1050
         }
       },
-      tripAdvisorUrl: "https://www.tripadvisor.com/Attraction_Review-g188113-d12990957-Reviews-Descubre_Suiza-Zurich.html",
+      tripAdvisorUrl: "https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html",
       faq: [{
         question: "¿Está incluido el almuerzo?",
         answer: "No, el almuerzo no está incluido, pero haremos una parada en un lugar con varias opciones gastronómicas donde podrás elegir según tus preferencias."
@@ -462,16 +470,11 @@ const getTourData = (tourId: string): TourData => {
   };
 };
 
-const TourDetail = ({
+const TourDetail: React.FC<TourDetailProps> = ({
   tourId: propsTourId,
   makeStickyBookingForm = false,
   moveBookingFormUp = false,
   tourImage
-}: {
-  tourId?: string;
-  makeStickyBookingForm?: boolean;
-  moveBookingFormUp?: boolean;
-  tourImage?: string;
 }) => {
   const params = useParams();
   const {
@@ -571,15 +574,15 @@ const TourDetail = ({
                   </span>
                 </div>}
                 
-              {tourId === 'zurich' && <a href="https://www.tripadvisor.es/Attraction_Review-g188113-d12990957-Reviews-Descubre_Suiza-Zurich.html" target="_blank" rel="noopener noreferrer" className="flex items-center text-green-600 hover:text-green-800 transition-colors">
-                  <span>Ver en TripAdvisor</span>
-                  <ExternalLink className="w-4 h-4 ml-1" />
-                </a>}
-              
-              {tourId !== 'zurich' && tour.tripAdvisorUrl && <a href={tour.tripAdvisorUrl} target="_blank" rel="noopener noreferrer" className="flex items-center text-green-600 hover:text-green-800 transition-colors">
-                  <span>Ver en TripAdvisor</span>
-                  <ExternalLink className="w-4 h-4 ml-1" />
-                </a>}
+              <a 
+                href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="flex items-center text-green-600 hover:text-green-800 transition-colors"
+              >
+                <span>Ver en TripAdvisor</span>
+                <ExternalLink className="w-4 h-4 ml-1" />
+              </a>
             </div>
           </div>
           
@@ -731,6 +734,7 @@ const TourDetail = ({
                   <TourBookingForm 
                     tourId={tour.id} 
                     tourTitle={tour.title}
+                    tourImage={tour.mainImage || tourImage}
                   />
                 </CardContent>
               </Card>

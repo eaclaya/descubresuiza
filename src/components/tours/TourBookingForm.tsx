@@ -20,7 +20,7 @@ export interface TourBookingFormProps {
   tourImage?: string;
 }
 
-const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) => {
+const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle, tourImage }) => {
   const { toast } = useToast();
   const [date, setDate] = useState<Date>();
   const [numPeople, setNumPeople] = useState(1);
@@ -55,6 +55,9 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourTitle }) 
     }
     if (planName) {
       params.append("planName", planName);
+    }
+    if (tourImage) {
+      params.append("tourImage", tourImage);
     }
     params.append("numPeople", numPeople.toString());
     
