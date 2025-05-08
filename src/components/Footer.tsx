@@ -1,13 +1,18 @@
+
 import { Phone, Mail, MapPin, Clock, Facebook, Twitter, Instagram, Youtube, CreditCard, Shield, Award } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
 const Footer = () => {
+  const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
+  
   return <footer className="bg-gray-100 pt-16 pb-8">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-gray-200">
           <div className="lg:col-span-2">
             <h3 className="text-xl font-bold mb-4 text-red-600">Descubre Suiza</h3>
-            <p className="text-sm text-gray-600 mb-6">Tours personalizados para descubrir la belleza y cultura de Suiza con guías expertos en español. Desde 2019 creando experiencias únicas en el corazón de Europa.</p>
+            <p className="text-sm text-gray-600 mb-6">{t('footer.description')}</p>
             <div className="space-y-3">
               <div className="flex items-center text-sm text-gray-600">
                 <Phone className="w-4 h-4 text-red-600 mr-3" />
@@ -29,42 +34,41 @@ const Footer = () => {
           </div>
           
           <div>
-            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Tours Populares</h4>
+            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">{t('footer.popularTours')}</h4>
             <ul className="space-y-2">
-              <li><Link to="/tours/zurich" className="text-sm text-gray-600 hover:text-red-600">Tour por Zúrich</Link></li>
-              <li><Link to="/tours/alpes" className="text-sm text-gray-600 hover:text-red-600">Alpes Suizos</Link></li>
-              <li><Link to="/tours/appenzell" className="text-sm text-gray-600 hover:text-red-600">Appenzell</Link></li>
-              <li><Link to="/tours/pack" className="text-sm text-gray-600 hover:text-red-600">Pack Suizo</Link></li>
-              <li><Link to="/tours/personalizado" className="text-sm text-gray-600 hover:text-red-600">Tour Personalizado</Link></li>
-              <li><Link to="/flota" className="text-sm text-gray-600 hover:text-red-600">Nuestra Flota</Link></li>
+              <li><Link to="/tours/zurich" className="text-sm text-gray-600 hover:text-red-600">{t('tours.zurich')}</Link></li>
+              <li><Link to="/tours/alpes" className="text-sm text-gray-600 hover:text-red-600">{t('tours.alps')}</Link></li>
+              <li><Link to="/tours/appenzell" className="text-sm text-gray-600 hover:text-red-600">{t('tours.appenzell')}</Link></li>
+              <li><Link to="/tours/pack" className="text-sm text-gray-600 hover:text-red-600">{t('tours.combined')}</Link></li>
+              <li><Link to="/tours/personalizado" className="text-sm text-gray-600 hover:text-red-600">{t('navigation.customTour')}</Link></li>
+              <li><Link to="/flota" className="text-sm text-gray-600 hover:text-red-600">{t('aboutMenu.fleet')}</Link></li>
             </ul>
           </div>
           
           <div>
-            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Servicios</h4>
+            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">{t('footer.services')}</h4>
             <ul className="space-y-2">
-              <li><Link to="/servicios/traslados" className="text-sm text-gray-600 hover:text-red-600">Traslados</Link></li>
-              <li><Link to="/servicios/fotografias" className="text-sm text-gray-600 hover:text-red-600">Fotografías</Link></li>
-              
-              <li><Link to="/servicios/guias" className="text-sm text-gray-600 hover:text-red-600">Guías</Link></li>
-              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">Experiencias</Link></li>
-              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Contacto</Link></li>
+              <li><Link to="/servicios/traslados" className="text-sm text-gray-600 hover:text-red-600">{t('servicesMenu.transfers')}</Link></li>
+              <li><Link to="/servicios/fotografias" className="text-sm text-gray-600 hover:text-red-600">{t('servicesMenu.photoSessions')}</Link></li>
+              <li><Link to="/servicios/guias" className="text-sm text-gray-600 hover:text-red-600">{t('servicesMenu.guides')}</Link></li>
+              <li><Link to="/experiencias" className="text-sm text-gray-600 hover:text-red-600">{t('navigation.experiences')}</Link></li>
+              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">{t('navigation.contact')}</Link></li>
               <li><a 
                 href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="text-sm text-gray-600 hover:text-red-600">Reseñas en TripAdvisor</a></li>
+                className="text-sm text-gray-600 hover:text-red-600">TripAdvisor</a></li>
             </ul>
           </div>
           
           <div>
-            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">Enlaces rápidos</h4>
+            <h4 className="text-sm font-semibold uppercase text-gray-500 mb-4">{t('footer.quickLinks')}</h4>
             <ul className="space-y-2">
-              <li><Link to="/sobre-nosotros" className="text-sm text-gray-600 hover:text-red-600">Sobre nosotros</Link></li>
-              <li><Link to="/nuestro-equipo" className="text-sm text-gray-600 hover:text-red-600">Nuestro equipo</Link></li>
-              <li><Link to="/faq" className="text-sm text-gray-600 hover:text-red-600">Preguntas frecuentes</Link></li>
-              <li><Link to="/testimonios" className="text-sm text-gray-600 hover:text-red-600">Testimonios</Link></li>
-              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">Contacto</Link></li>
+              <li><Link to="/sobre-nosotros" className="text-sm text-gray-600 hover:text-red-600">{t('navigation.about')}</Link></li>
+              <li><Link to="/nuestro-equipo" className="text-sm text-gray-600 hover:text-red-600">{t('aboutMenu.team')}</Link></li>
+              <li><Link to="/faq" className="text-sm text-gray-600 hover:text-red-600">{t('aboutMenu.faq')}</Link></li>
+              <li><Link to="/testimonios" className="text-sm text-gray-600 hover:text-red-600">{t('aboutMenu.testimonials')}</Link></li>
+              <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">{t('navigation.contact')}</Link></li>
               <li><Link to="/terminos-condiciones" className="text-sm text-gray-600 hover:text-red-600">Términos y condiciones</Link></li>
               <li><Link to="/politica-privacidad" className="text-sm text-gray-600 hover:text-red-600">Política de privacidad</Link></li>
               <li><Link to="/politica-cookies" className="text-sm text-gray-600 hover:text-red-600">Política de cookies</Link></li>
@@ -76,31 +80,31 @@ const Footer = () => {
           <div className="flex items-center justify-center md:justify-start">
             <CreditCard className="w-8 h-8 text-gray-400 mr-4" />
             <div>
-              <h5 className="font-medium text-gray-700">Pago seguro</h5>
-              <p className="text-xs text-gray-500">Visa, Mastercard, PayPal</p>
+              <h5 className="font-medium text-gray-700">{t('footer.securePayment')}</h5>
+              <p className="text-xs text-gray-500">{t('footer.paymentMethods')}</p>
             </div>
           </div>
           
           <div className="flex items-center justify-center">
             <Shield className="w-8 h-8 text-gray-400 mr-4" />
             <div>
-              <h5 className="font-medium text-gray-700">Viaje protegido</h5>
-              <p className="text-xs text-gray-500">Seguro incluido en todos los tours</p>
+              <h5 className="font-medium text-gray-700">{t('footer.protectedTrip')}</h5>
+              <p className="text-xs text-gray-500">{t('footer.insurance')}</p>
             </div>
           </div>
           
           <div className="flex items-center justify-center md:justify-end">
             <Award className="w-8 h-8 text-gray-400 mr-4" />
             <div>
-              <h5 className="font-medium text-gray-700">Reconocimientos</h5>
-              <p className="text-xs text-gray-500">Swiss Tourism Gold Partner</p>
+              <h5 className="font-medium text-gray-700">{t('footer.awards')}</h5>
+              <p className="text-xs text-gray-500">{t('footer.partner')}</p>
             </div>
           </div>
         </div>
         
         <div className="mt-10 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-gray-500 mb-4 md:mb-0">
-            &copy; {currentYear} Descubre Suiza. Todos los derechos reservados. IATA: 12345678
+            &copy; {currentYear} Descubre Suiza. {t('footer.rights')}
           </p>
           <div className="flex space-x-6">
             <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Facebook">
@@ -125,10 +129,11 @@ const Footer = () => {
         
         <div className="mt-8 text-center">
           <p className="text-xs text-gray-400">
-            Las imágenes utilizadas son propiedad de Suiza Turismo y socios oficiales. Precios sujetos a disponibilidad.
+            {t('footer.images')}
           </p>
         </div>
       </div>
     </footer>;
 };
+
 export default Footer;

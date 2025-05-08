@@ -1,22 +1,22 @@
 
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const ServicesHeader: React.FC = () => {
+  const { t } = useTranslation();
+  
   return (
     <div className="text-center mb-12 pt-10">
       <div className="inline-block bg-red-100 text-red-800 text-sm font-medium px-3 py-1 rounded-full mb-3">
-        Desde 2008
+        {t('services.header.badge')}
       </div>
-      <h1 className="text-4xl font-bold text-red-600 mb-4">Servicios Exclusivos en Suiza</h1>
+      <h1 className="text-4xl font-bold text-red-600 mb-4">{t('services.header.title')}</h1>
       <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-        En Descubre Suiza nos enorgullece ofrecer una amplia variedad de experiencias diseñadas para que tu visita a Suiza sea inolvidable. Con más de 15 años de experiencia, nos enfocamos en crear recuerdos únicos a través de tours personalizados y servicios de calidad.
+        {t('services.header.description')}
       </p>
       <div className="mt-8 max-w-4xl mx-auto">
         <p className="text-md text-gray-500">
-          Nuestros guías locales te acompañarán en cada paso del camino, compartiendo conocimientos privilegiados sobre la cultura, historia y secretos de cada rincón que visites. Nos distinguimos por ofrecer una experiencia completamente personalizada y adaptada a tus intereses y necesidades.
-        </p>
-        <p className="text-md text-gray-500 mt-4">
-          Ya sea que desees explorar los impresionantes Alpes Suizos, descubrir el encanto de Zúrich, sumergirte en la auténtica tradición de Appenzell o simplemente disfrutar de los paisajes más espectaculares, tenemos el servicio perfecto para ti. Todos nuestros tours incluyen transporte privado, guía personal, y múltiples paradas fotográficas para capturar recuerdos inolvidables.
+          {t('services.header.additionalInfo')}
         </p>
       </div>
     </div>

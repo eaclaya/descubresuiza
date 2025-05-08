@@ -7,39 +7,228 @@
     "about": "Über uns",
     "contact": "Kontakt",
     "experiences": "Erlebnisse",
-    "customTour": "Benutzerdefinierte Tour",
+    "customTour": "Individuelle Tour",
     "popular": "Beliebt",
-    "recommended": "Empfohlen"
+    "recommended": "Empfohlen",
+    "login": "Anmelden",
+    "myAccount": "Mein Konto",
+    "book": "Buchen"
   },
   "tours": {
     "zurich": "Zürich Tour",
     "alps": "Schweizer Alpen",
     "appenzell": "Appenzell",
-    "combined": "Aktionspaket"
+    "combined": "Kombinierte Touren"
   },
   "servicesMenu": {
     "transfers": "Transfers",
     "guides": "Reiseführer",
-    "photoSessions": "Fotosessions"
+    "photoSessions": "Fotosessions",
+    "travel": "Reiseberatung"
   },
   "aboutMenu": {
-    "team": "Unser Team",
-    "testimonials": "Erfahrungen",
+    "team": "Unser Team kennenlernen",
+    "testimonials": "Erfahrungsberichte",
     "faq": "FAQ",
     "fleet": "Unsere Flotte"
   },
+  "userMenu": {
+    "profile": "Mein Profil",
+    "bookings": "Meine Buchungen",
+    "dashboard": "Dashboard",
+    "logout": "Abmelden"
+  },
   "booking": {
-    "selectPlanMsg": "Bitte wählen Sie einen Reiseplan aus, um mit der Reservierung fortzufahren",
+    "date": "Ungefähres Tourdatum",
+    "selectDate": "Datum auswählen",
+    "peopleCount": "Ungefähre Anzahl an Personen",
+    "requiredField": "* Pflichtfeld für Angebotsanfrage",
+    "approxDate": "Dieses Datum ist vorläufig und kann je nach Verfügbarkeit angepasst werden",
+    "request": "Angebot anfragen",
+    "selectPlan": "Wählen Sie oben einen Plan aus, um fortzufahren",
+    "selectDateToContinue": "Wählen Sie ein Datum, um fortzufahren",
+    "contactDirectly": "Sie können uns auch direkt über unser Formular kontaktieren",
+    "contactForm": "über unser Formular",
     "planSelected": "Ausgewählter Plan:",
-    "date": "Datum",
-    "selectDate": "Wählen Sie ein Datum",
-    "requiredField": "Dieses Feld ist erforderlich",
-    "approxDate": "Sie können das genaue Datum später anpassen",
-    "peopleCount": "Anzahl der Personen",
-    "request": "Reservierung anfragen",
-    "selectPlan": "Bitte wählen Sie unten einen Plan aus",
-    "selectDateToContinue": "Bitte wählen Sie ein Datum, um fortzufahren",
-    "contactDirectly": "Müssen Sie Details besprechen?",
-    "contactForm": "Kontaktieren Sie uns direkt"
+    "selectPlanMsg": "Bitte wählen Sie oben einen Plan aus, bevor Sie mit Ihrer Angebotsanfrage fortfahren."
+  },
+  "footer": {
+    "description": "Personalisierte Touren zum Entdecken der Schönheit und Kultur der Schweiz mit fachkundigen Reiseführern auf Deutsch. Seit 2019 schaffen wir einzigartige Erlebnisse im Herzen Europas.",
+    "popularTours": "Beliebte Touren",
+    "services": "Dienstleistungen",
+    "quickLinks": "Schnellzugriff",
+    "securePayment": "Sichere Zahlung",
+    "paymentMethods": "Visa, Mastercard, PayPal",
+    "protectedTrip": "Geschützte Reise",
+    "insurance": "Versicherung bei allen Touren inbegriffen",
+    "awards": "Auszeichnungen",
+    "partner": "Swiss Tourism Gold Partner",
+    "rights": "Alle Rechte vorbehalten. IATA: 12345678",
+    "images": "Verwendete Bilder sind Eigentum von Schweiz Tourismus und offiziellen Partnern. Preise vorbehaltlich Verfügbarkeit."
+  },
+  "seo": {
+    "title": "Private Touren in der Schweiz | Lokale Reiseführer | Entdecke die Schweiz",
+    "description": "Private Touren in der Schweiz ✓ Erfahrene lokale Reiseführer ✓ Schweizer Alpen, Zürich, Interlaken, Grindelwald ✓ Maßgeschneiderte Touren ✓ Einzigartige Erlebnisse ✓ Über 15 Jahre Erfahrung"
+  },
+  "hero": {
+    "badge": "Mehr als 5 Jahre Erfahrung",
+    "cta": {
+      "book": "Tour buchen",
+      "discover": "Mehr entdecken"
+    },
+    "viewpoints": "Alpine Aussichtspunkte",
+    "viewpointsSubtitle": "Einzigartige Erlebnisse über den Wolken",
+    "zurich": "Zürich entdecken",
+    "zurichSubtitle": "Geschichte, Kultur und Schönheit entlang der Limmat",
+    "valleys": "Alpine Täler und Wasserfälle",
+    "valleysSubtitle": "Natur in ihrer schönsten Pracht"
+  },
+  "features": {
+    "title": "Einzigartige Erlebnisse",
+    "subtitle": "Unvergessliche Erlebnisse in der Schweiz",
+    "description": "Entdecken Sie das Beste der Schweiz mit unseren Touren, die darauf ausgelegt sind, Ihnen das Wesen dieses Alpenlandes zu zeigen, von seinen Naturlandschaften bis zu seiner reichen Kultur und jahrhundertealten Traditionen.",
+    "landscapes": {
+      "title": "Alpine Landschaften",
+      "description": "Majestätische Schweizer Alpen mit schneebedeckten Gipfeln, beeindruckenden Gletschern und Panoramablicken, die Ihnen den Atem rauben werden.",
+      "details": "Geführte Ausflüge auf über 3.000 Meter Höhe mit professioneller Ausrüstung und erfahrenen Führern."
+    },
+    "lakes": {
+      "title": "Kristallklare Seen",
+      "description": "Erkunden Sie die schönsten Seen Europas, perfekt für Fotografie, Bootsfahrten und Momente absoluter Entspannung.",
+      "details": "Traditionelle Bootsfahrten, Kajakfahren und Wasseraktivitäten in geschützten Naturgebieten."
+    },
+    "trains": {
+      "title": "Panoramazüge",
+      "description": "Reisen Sie in den berühmten Schweizer Zügen, die spektakuläre Routen durch Berge, Täler und Wasserfälle führen.",
+      "details": "Erlebnisse im Glacier Express, Bernina Express und GoldenPass mit Panoramafenstern und Premium-Service."
+    },
+    "gastronomy": {
+      "title": "Lokale Gastronomie",
+      "description": "Genießen Sie Fondues, Raclettes, handgemachte Schokoladen und andere Köstlichkeiten der exquisiten Schweizer Küche.",
+      "details": "Geführte Verkostungen, Kochkurse und Besuche bei lokalen Käse- und Schokoladenproduzenten."
+    },
+    "winter": {
+      "title": "Wintersport",
+      "description": "Ski, Snowboard und Rodeln in einigen der besten Skigebiete der Welt mit garantiertem Schnee.",
+      "details": "Zugang zu mehr als 200 Skigebieten, darunter Zermatt, St. Moritz und Verbier mit deutschsprachigen Lehrern."
+    },
+    "cities": {
+      "title": "Historische Städte",
+      "description": "Besuchen Sie Städte wie Zürich, Genf, Bern und Luzern mit ihrer reichen Geschichte, Architektur und Kultur.",
+      "details": "Geführte Touren durch Altstädte, erstklassige Museen und einzigartige historische Denkmäler."
+    },
+    "commitment": {
+      "title": "Warum Sie uns für Ihr Schweizer Abenteuer wählen sollten",
+      "description": "Mit mehr als 5 Jahren Erfahrung in der Organisation von Reisen in die Schweiz garantiert Ihnen unser Team von lokalen Experten ein authentisches, personalisiertes und sorgenfreies Erlebnis.",
+      "localGuides": "Lokale Reiseführer",
+      "localGuidesDescription": "Experten, die jede Ecke kennen.",
+      "smallGroups": "Kleine Gruppen",
+      "smallGroupsDescription": "Maximal 8 Personen plus Fahrer für ein personalisiertes und komfortables Erlebnis.",
+      "modernVehicles": "Moderne und komfortable Fahrzeuge",
+      "modernVehiclesDescription": "Premium-Flotte von Mercedes-Benz-Fahrzeugen mit allen Annehmlichkeiten.",
+      "support": "24/7 Support",
+      "supportDescription": "Unterstützung während Ihrer gesamten Reise für jeden Bedarf."
+    }
+  },
+  "services": {
+    "header": {
+      "badge": "Seit 2008",
+      "title": "Exklusive Dienstleistungen in der Schweiz",
+      "description": "Bei Entdecke Schweiz sind wir stolz darauf, eine breite Palette von Erlebnissen anzubieten, die Ihren Besuch in der Schweiz unvergesslich machen. Mit mehr als 15 Jahren Erfahrung konzentrieren wir uns darauf, durch personalisierte Touren und qualitativ hochwertige Dienstleistungen einzigartige Erinnerungen zu schaffen.",
+      "additionalInfo": "Unsere lokalen Reiseführer begleiten Sie bei jedem Schritt und teilen privilegiertes Wissen über die Kultur, Geschichte und Geheimnisse jeder Ecke, die Sie besuchen. Wir zeichnen uns durch ein vollständig personalisiertes Erlebnis aus, das auf Ihre Interessen und Bedürfnisse zugeschnitten ist."
+    },
+    "features": {
+      "title": "Warum unsere Dienstleistungen wählen?",
+      "description": "Bei Entdecke Schweiz sind wir stolz darauf, mehr als nur Touren anzubieten; wir schaffen unvergessliche Erlebnisse, die unsere Kunden mit der Schweizer Kultur, Natur und Geschichte verbinden. Mit einer Zufriedenheitsrate von 95% unter unseren Kunden arbeiten wir Tag für Tag daran, die Erwartungen zu übertreffen.",
+      "experience": "5+ Jahre Erfahrung",
+      "experienceDescription": "Mehr als ein Jahrzehnt beim Schaffen unvergesslicher Erlebnisse.",
+      "localKnowledge": "Lokales Wissen",
+      "localKnowledgeDescription": "Erfahrene Reiseführer mit fundiertem Wissen über die Schweiz.",
+      "personalizedAttention": "Personalisierte Aufmerksamkeit",
+      "personalizedAttentionDescription": "Service maßgeschneidert nach Ihren Vorlieben und Bedürfnissen.",
+      "securePayment": "Sichere Bezahlung",
+      "securePaymentDescription": "Sichere Transaktionen und flexible Stornierungspolitik."
+    },
+    "cta": {
+      "title": "Bereit, die Schweiz auf einzigartige Weise zu erleben?",
+      "description": "Kontaktieren Sie uns und beginnen Sie mit der Planung Ihres personalisierten Erlebnisses in der Schweiz. Unser Team von lokalen Experten wird sich freuen, Ihnen zu helfen, unvergessliche Erinnerungen zu schaffen.",
+      "availability": "Verfügbarkeit",
+      "availabilityDescription": "Touren das ganze Jahr über",
+      "smallGroups": "Kleine Gruppen",
+      "smallGroupsDescription": "Maximal 8 Personen",
+      "flexibleDuration": "Flexible Dauer",
+      "flexibleDurationDescription": "Von 4h bis mehrere Tage",
+      "securePayment": "Sichere Bezahlung",
+      "securePaymentDescription": "Keine versteckten Kosten",
+      "contact": "Jetzt kontaktieren",
+      "viewTours": "Alle Touren ansehen",
+      "taxIncluded": "Alle unsere Touren beinhalten Steuern und können nach Ihren Vorlieben angepasst werden"
+    }
+  },
+  "toursCTA": {
+    "title": "Erleben Sie das ultimative Schweizer Abenteuer",
+    "description": "Genießen Sie Touren, die von lokalen Experten entwickelt wurden, die jede Ecke der Schweiz kennen. Unsere Erlebnisse zeichnen sich durch ihre Personalisierung, Liebe zum Detail und exklusive Momente aus, die Sie nirgendwo sonst finden werden.",
+    "benefits": {
+      "flexibleTours": {
+        "title": "Flexible Touren",
+        "description": "Termine anpassbar an Ihre Reiseroute"
+      },
+      "uniqueExperience": {
+        "title": "Einzigartiges Erlebnis",
+        "description": "Personalisierte Touren nach Ihren Interessen"
+      },
+      "optimizedTime": {
+        "title": "Optimierte Zeit",
+        "description": "Nutzen Sie jede Minute in der Schweiz optimal"
+      },
+      "exclusiveDestinations": {
+        "title": "Exklusive Ziele",
+        "description": "Besuchen Sie Orte abseits der Touristenpfade"
+      }
+    },
+    "contactUs": "Kontaktieren Sie uns jetzt",
+    "aboutUs": "Erfahren Sie mehr über uns",
+    "discount": "Erhalten Sie 10% Rabatt",
+    "subscribe": "Abonnieren Sie unseren Newsletter und erhalten Sie exklusive Angebote für Ihre nächste Reise in die Schweiz.",
+    "email": "E-Mail",
+    "subscribeButton": "Abonnieren und Rabatte erhalten",
+    "privacyNote": "Durch das Abonnieren stimmen Sie zu, E-Mails mit Angeboten und Neuigkeiten von Entdecke Schweiz zu erhalten.",
+    "thankYou": "Vielen Dank für Ihr Abonnement!",
+    "confirmationSent": "Wir haben Ihnen eine Bestätigungs-E-Mail gesendet.",
+    "back": "Zurück",
+    "securePayment": "Sichere Bezahlung",
+    "support": "24/7 Support",
+    "freeCancellation": "Kostenlose Stornierung"
+  },
+  "tours": {
+    "filter": {
+      "search": "Touren suchen...",
+      "sort": {
+        "label": "Sortieren nach",
+        "recommended": "Empfohlen",
+        "priceAsc": "Preis: niedrig zu hoch",
+        "priceDesc": "Preis: hoch zu niedrig",
+        "rating": "Bestbewertet",
+        "duration": "Dauer"
+      },
+      "locations": "Orte",
+      "duration": "Dauer",
+      "priceRange": "Preisbereich",
+      "reset": "Filter zurücksetzen"
+    },
+    "tabs": {
+      "all": "Alle Touren",
+      "group": "Gruppentouren",
+      "private": "Private Touren"
+    },
+    "featured": "Empfohlen",
+    "groupTour": "Gruppentour",
+    "privateTour": "Private Tour",
+    "tourism": "Tourismus", 
+    "favorite": "Zu Favoriten hinzufügen",
+    "unfavorite": "Von Favoriten entfernen",
+    "requestBudget": "Budget anfragen",
+    "viewItinerary": "Reiseplan ansehen",
+    "customBudget": "Individuelles Budget"
   }
 }

@@ -1,25 +1,35 @@
+
 import { useState, useEffect, useRef } from "react";
 import { ChevronRight, ChevronDown, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
 const HeroSection = () => {
+  const { t } = useTranslation();
   const [backgroundIndex, setBackgroundIndex] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const autoplayTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const backgrounds = [{
-    image: "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png",
-    title: "Mirador en los Alpes Suizos",
-    subtitle: "Experiencias únicas sobre las nubes"
-  }, {
-    image: "/lovable-uploads/11a2ebc2-32d4-45bc-9095-018f9bd7ec0a.png",
-    title: "Descubre Zúrich",
-    subtitle: "Historia, cultura y belleza junto al río Limmat"
-  }, {
-    image: "/lovable-uploads/2eca5d62-53c7-47ea-a14a-04cca3059383.png",
-    title: "Valles alpinos y cascadas",
-    subtitle: "Naturaleza en su máximo esplendor"
-  }];
+  
+  const backgrounds = [
+    {
+      image: "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png",
+      title: t("hero.viewpoints"),
+      subtitle: t("hero.viewpointsSubtitle")
+    }, 
+    {
+      image: "/lovable-uploads/11a2ebc2-32d4-45bc-9095-018f9bd7ec0a.png",
+      title: t("hero.zurich"),
+      subtitle: t("hero.zurichSubtitle")
+    }, 
+    {
+      image: "/lovable-uploads/2eca5d62-53c7-47ea-a14a-04cca3059383.png",
+      title: t("hero.valleys"),
+      subtitle: t("hero.valleysSubtitle")
+    }
+  ];
+  
   const startAutoplay = () => {
     if (autoplayTimerRef.current) {
       clearInterval(autoplayTimerRef.current);
@@ -30,6 +40,7 @@ const HeroSection = () => {
       }
     }, 6000);
   };
+  
   useEffect(() => {
     startAutoplay();
     return () => {
@@ -38,6 +49,7 @@ const HeroSection = () => {
       }
     };
   }, [isVideoPlaying]);
+  
   const handleLearnMore = () => {
     const featuresSection = document.getElementById("features");
     if (featuresSection) {
@@ -46,20 +58,25 @@ const HeroSection = () => {
       });
     }
   };
+  
   const handlePrevSlide = () => {
     setBackgroundIndex(prevIndex => prevIndex === 0 ? backgrounds.length - 1 : prevIndex - 1);
     startAutoplay();
   };
+  
   const handleNextSlide = () => {
     setBackgroundIndex(prevIndex => (prevIndex + 1) % backgrounds.length);
     startAutoplay();
   };
+  
   const handlePlayVideo = () => {
     setIsVideoPlaying(true);
   };
+  
   const handleCloseVideo = () => {
     setIsVideoPlaying(false);
   };
+  
   return <section className="relative h-screen w-full overflow-hidden">
       {backgrounds.map((bg, index) => <div key={index} className={`absolute inset-0 transition-opacity duration-2000 ${backgroundIndex === index ? "opacity-100" : "opacity-0"}`}>
           <div className="absolute inset-0 bg-black/30 z-10"></div>
@@ -86,7 +103,9 @@ const HeroSection = () => {
             opacity: 1
           }} transition={{
             delay: 0.2
-          }} className="bg-red-600 text-white px-4 py-1 rounded-full text-sm font-semibold inline-block mb-4">Más de 5 años de experiencia</motion.span>
+          }} className="bg-red-600 text-white px-4 py-1 rounded-full text-sm font-semibold inline-block mb-4">
+              {t('hero.badge')}
+            </motion.span>
             <motion.h1 initial={{
             opacity: 0,
             y: 20
@@ -120,11 +139,11 @@ const HeroSection = () => {
           }} className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild className="bg-red-600 hover:bg-red-700 text-white rounded-full px-8 py-6 text-lg font-semibold">
                 <Link to="/tours">
-                  Reserva tu Tour <ChevronRight className="ml-2 h-5 w-5" />
+                  {t('hero.cta.book')} <ChevronRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
               <Button variant="outline" onClick={handleLearnMore} className="bg-transparent hover:bg-white/10 text-white border-white rounded-full px-8 py-6 text-lg font-semibold">
-                Descubre más <ChevronDown className="ml-2 h-5 w-5" />
+                {t('hero.cta.discover')} <ChevronDown className="ml-2 h-5 w-5" />
               </Button>
             </motion.div>
           </motion.div>
@@ -164,7 +183,7 @@ const HeroSection = () => {
           scale: 0.9
         }} className="relative w-full max-w-5xl aspect-video bg-black">
               <button onClick={handleCloseVideo} className="absolute -top-12 right-0 text-white hover:text-red-500">
-                Cerrar video
+                {t('toursCTA.back')}
               </button>
               <iframe width="100%" height="100%" src="https://www.youtube.com/embed/linYDTyIPnI?autoplay=1" title="Suiza Video" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
             </motion.div>
@@ -182,11 +201,12 @@ const HeroSection = () => {
           e.preventDefault();
           handleLearnMore();
         }} className="flex flex-col items-center text-white hover:text-white/80 transition-colors">
-            <span className="text-sm mb-2 font-medium">Descubre más</span>
+            <span className="text-sm mb-2 font-medium">{t('hero.cta.discover')}</span>
             <ChevronDown className="h-6 w-6" />
           </a>
         </motion.div>
       </div>
     </section>;
 };
+
 export default HeroSection;

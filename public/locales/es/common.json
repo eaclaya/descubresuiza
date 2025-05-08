@@ -69,5 +69,166 @@
   "seo": {
     "title": "Tours Privados en Suiza | Guías Locales | Descubre Suiza",
     "description": "Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia"
+  },
+  "hero": {
+    "badge": "Más de 5 años de experiencia",
+    "cta": {
+      "book": "Reserva tu Tour",
+      "discover": "Descubre más"
+    },
+    "viewpoints": "Miradores en los Alpes",
+    "viewpointsSubtitle": "Experiencias únicas sobre las nubes",
+    "zurich": "Descubre Zúrich",
+    "zurichSubtitle": "Historia, cultura y belleza junto al río Limmat",
+    "valleys": "Valles alpinos y cascadas",
+    "valleysSubtitle": "Naturaleza en su máximo esplendor"
+  },
+  "features": {
+    "title": "Experiencias Únicas",
+    "subtitle": "Experiencias Inolvidables en Suiza",
+    "description": "Descubre lo mejor de Suiza con nuestros tours diseñados para mostrarte la esencia de este país alpino, desde sus paisajes naturales hasta su rica cultura y tradiciones centenarias.",
+    "landscapes": {
+      "title": "Paisajes Alpinos",
+      "description": "Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento.",
+      "details": "Excursiones guiadas a más de 3.000 metros de altitud con equipo profesional y guías expertos."
+    },
+    "lakes": {
+      "title": "Lagos Cristalinos",
+      "description": "Explora los lagos más hermosos de Europa, perfectos para fotografía, navegación y momentos de relajación absoluta.",
+      "details": "Paseos en barco tradicional, kayak y actividades acuáticas en entornos naturales protegidos."
+    },
+    "trains": {
+      "title": "Trenes Panorámicos",
+      "description": "Viaja en los famosos trenes suizos que recorren rutas espectaculares entre montañas, valles y cascadas.",
+      "details": "Experiencias en el Glacier Express, Bernina Express y GoldenPass con ventanas panorámicas y servicio premium."
+    },
+    "gastronomy": {
+      "title": "Gastronomía Local",
+      "description": "Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza.",
+      "details": "Degustaciones guiadas, clases de cocina y visitas a productores locales de queso y chocolate."
+    },
+    "winter": {
+      "title": "Deportes de Invierno",
+      "description": "Esquí, snowboard y trineos en algunas de las mejores estaciones de esquí del mundo con nieve garantizada.",
+      "details": "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles."
+    },
+    "cities": {
+      "title": "Ciudades Históricas",
+      "description": "Visita ciudades como Zúrich, Ginebra, Berna y Lucerna con su rica historia, arquitectura y cultura.",
+      "details": "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos."
+    },
+    "commitment": {
+      "title": "Por qué elegirnos para tu aventura suiza",
+      "description": "Con más de 5 años de experiencia organizando viajes a Suiza, nuestro equipo de expertos locales te garantiza una experiencia auténtica, personalizada y sin preocupaciones.",
+      "localGuides": "Guías locales",
+      "localGuidesDescription": "Expertos que conocen cada rincón.",
+      "smallGroups": "Grupos reducidos",
+      "smallGroupsDescription": "Máximo 8 personas más el conductor para una experiencia personalizada y cómoda.",
+      "modernVehicles": "Vehículos modernos y confortables",
+      "modernVehiclesDescription": "Flota premium de vehículos Mercedes-Benz con todas las comodidades.",
+      "support": "Asistencia 24/7",
+      "supportDescription": "Soporte durante todo tu viaje para cualquier necesidad."
+    }
+  },
+  "services": {
+    "header": {
+      "badge": "Desde 2008",
+      "title": "Servicios Exclusivos en Suiza",
+      "description": "En Descubre Suiza nos enorgullece ofrecer una amplia variedad de experiencias diseñadas para que tu visita a Suiza sea inolvidable. Con más de 15 años de experiencia, nos enfocamos en crear recuerdos únicos a través de tours personalizados y servicios de calidad.",
+      "additionalInfo": "Nuestros guías locales te acompañarán en cada paso del camino, compartiendo conocimientos privilegiados sobre la cultura, historia y secretos de cada rincón que visites. Nos distinguimos por ofrecer una experiencia completamente personalizada y adaptada a tus intereses y necesidades."
+    },
+    "features": {
+      "title": "¿Por qué elegir nuestros servicios?",
+      "description": "En Descubre Suiza, nos enorgullece ofrecer más que simples tours; creamos experiencias memorables que conectan a nuestros clientes con la cultura, la naturaleza y la historia de Suiza. Con un 95% de satisfacción entre nuestros clientes, trabajamos día a día para superar las expectativas.",
+      "experience": "5+ años de experiencia",
+      "experienceDescription": "Más de una década creando experiencias inolvidables.",
+      "localKnowledge": "Conocimiento local",
+      "localKnowledgeDescription": "Guías expertos con profundo conocimiento de Suiza.",
+      "personalizedAttention": "Atención personalizada",
+      "personalizedAttentionDescription": "Servicio adaptado a tus preferencias y necesidades.",
+      "securePayment": "Pago seguro",
+      "securePaymentDescription": "Transacciones seguras y política de cancelación flexible."
+    },
+    "cta": {
+      "title": "¿Listo para vivir Suiza de una manera única?",
+      "description": "Contacta con nosotros y empieza a planificar tu experiencia personalizada en Suiza. Nuestro equipo de expertos locales estará encantado de ayudarte a crear recuerdos inolvidables.",
+      "availability": "Disponibilidad",
+      "availabilityDescription": "Tours todo el año",
+      "smallGroups": "Grupos reducidos",
+      "smallGroupsDescription": "Máximo 8 personas",
+      "flexibleDuration": "Duración flexible",
+      "flexibleDurationDescription": "De 4h a varios días",
+      "securePayment": "Pago seguro",
+      "securePaymentDescription": "Sin cargos ocultos",
+      "contact": "Contactar ahora",
+      "viewTours": "Ver todos los tours",
+      "taxIncluded": "Todos nuestros tours incluyen impuestos y pueden personalizarse según tus preferencias"
+    }
+  },
+  "toursCTA": {
+    "title": "Vive la experiencia suiza definitiva",
+    "description": "Disfruta de tours diseñados por expertos locales que conocen cada rincón de Suiza. Nuestras experiencias destacan por la personalización, atención al detalle y momentos exclusivos que no encontrarás en ningún otro lugar.",
+    "benefits": {
+      "flexibleTours": {
+        "title": "Tours flexibles",
+        "description": "Fechas adaptables a tu itinerario de viaje"
+      },
+      "uniqueExperience": {
+        "title": "Experiencia única",
+        "description": "Recorridos personalizados según tus intereses"
+      },
+      "optimizedTime": {
+        "title": "Tiempo optimizado",
+        "description": "Aprovecha al máximo cada minuto en Suiza"
+      },
+      "exclusiveDestinations": {
+        "title": "Destinos exclusivos",
+        "description": "Visita lugares fuera de las rutas turísticas"
+      }
+    },
+    "contactUs": "Contáctanos ahora",
+    "aboutUs": "Conoce más sobre nosotros",
+    "discount": "Obtén un 10% de descuento",
+    "subscribe": "Suscríbete a nuestra newsletter y recibe ofertas exclusivas para tu próximo viaje a Suiza.",
+    "email": "Email",
+    "subscribeButton": "Suscribirme y recibir descuentos",
+    "privacyNote": "Al suscribirte, aceptas recibir correos con ofertas y noticias de Descubre Suiza.",
+    "thankYou": "¡Gracias por suscribirte!",
+    "confirmationSent": "Te hemos enviado un correo de confirmación.",
+    "back": "Volver",
+    "securePayment": "Pago seguro",
+    "support": "Soporte 24/7",
+    "freeCancellation": "Cancelación gratuita"
+  },
+  "tours": {
+    "filter": {
+      "search": "Buscar tours...",
+      "sort": {
+        "label": "Ordenar por",
+        "recommended": "Recomendados",
+        "priceAsc": "Precio: menor a mayor",
+        "priceDesc": "Precio: mayor a menor",
+        "rating": "Mejor valorados",
+        "duration": "Duración"
+      },
+      "locations": "Ubicaciones",
+      "duration": "Duración",
+      "priceRange": "Rango de precios",
+      "reset": "Restablecer filtros"
+    },
+    "tabs": {
+      "all": "Todos los Tours",
+      "group": "Tours Grupales",
+      "private": "Tours Privados"
+    },
+    "featured": "Destacado",
+    "groupTour": "Tour Grupal",
+    "privateTour": "Tour Privado",
+    "tourism": "Turismo", 
+    "favorite": "Añadir a favoritos",
+    "unfavorite": "Quitar de favoritos",
+    "requestBudget": "Solicitar presupuesto",
+    "viewItinerary": "Ver itinerario",
+    "customBudget": "Presupuesto personalizado"
   }
 }

@@ -8,6 +8,7 @@ import { MapPin, Clock, Users, Star, ChevronRight, Heart } from "lucide-react";
 import { Tour } from "../ToursPage";
 import ImageWithFallback from "@/components/ImageWithFallback";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 // Interface for blog posts
 export interface BlogPost {
@@ -42,6 +43,7 @@ interface TourCardProps {
 }
 
 export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) => {
+  const { t } = useTranslation();
   const [isHovered, setIsHovered] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
 
@@ -90,26 +92,26 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
           
           {/* Featured badge */}
           {tour.type === "featured" && (
-            <Badge className="absolute top-2 right-2 bg-amber-500 text-white">Destacado</Badge>
+            <Badge className="absolute top-2 right-2 bg-amber-500 text-white">{t('tours.featured')}</Badge>
           )}
           
           {/* Tour type badges */}
           {tour.type === "grupal" && (
             <Badge className="absolute top-2 left-2 bg-blue-600 hover:bg-blue-700 text-white">
-              Tour Grupal
+              {t('tours.groupTour')}
             </Badge>
           )}
           
           {tour.type === "privado" && (
             <Badge className="absolute top-2 left-2 bg-purple-600 hover:bg-purple-700 text-white">
-              Tour Privado
+              {t('tours.privateTour')}
             </Badge>
           )}
           
           {/* Blog category badge */}
           {blogStyle && isBlogPost(tour) && (
             <div className="absolute top-2 left-2">
-              <Badge className="bg-white text-red-600 border border-red-200">{tour.category || "Turismo"}</Badge>
+              <Badge className="bg-white text-red-600 border border-red-200">{tour.category || t('tours.tourism')}</Badge>
             </div>
           )}
           
@@ -117,7 +119,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
           <button 
             onClick={handleFavoriteClick}
             className={`absolute top-2 right-2 bg-white/80 hover:bg-white rounded-full p-1.5 transition-colors duration-200 ${isFavorite ? 'text-red-600' : 'text-gray-600'}`}
-            aria-label={isFavorite ? "Quitar de favoritos" : "Añadir a favoritos"}
+            aria-label={isFavorite ? t('tours.unfavorite') : t('tours.favorite')}
           >
             <Heart className={`h-4 w-4 ${isFavorite ? 'fill-red-600' : 'fill-transparent'}`} />
           </button>
@@ -171,7 +173,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
                 
                 <div className="pt-4 border-t border-gray-100">
                   <div className="mb-3">
-                    <span className="text-green-600 font-medium">Presupuesto personalizado</span>
+                    <span className="text-green-600 font-medium">{t('tours.customBudget')}</span>
                   </div>
                 </div>
               </div>
@@ -190,7 +192,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
                 className={`w-full ${isCustomTour ? 'bg-gradient-to-r from-orange-500 to-orange-600' : 'bg-gradient-to-r from-red-600 to-red-700'} hover:from-red-700 hover:to-red-800 flex items-center justify-center group shadow-md`}
                 size="lg"
               >
-                {blogStyle ? "Leer artículo" : "Solicitar presupuesto"}
+                {blogStyle ? "Leer artículo" : t('tours.requestBudget')}
                 <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </Link>

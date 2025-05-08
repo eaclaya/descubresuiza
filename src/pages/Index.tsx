@@ -16,34 +16,39 @@ import {
   faqSchema, 
   homePageSchema 
 } from "@/utils/schemaData";
+import { useTranslation } from "react-i18next";
 
 const Index = () => {
+  const { t, i18n } = useTranslation();
+  
+  const currentLang = i18n.language;
+  
   return (
     <>
       <Helmet>
-        <title>Tours Privados en Suiza | Descubre Suiza | Guías en Español</title>
+        <title>{t('seo.title')}</title>
         <meta 
           name="description" 
-          content="Descubre Suiza con tours privados, guías locales expertos en español. Alpes Suizos, Zúrich, Interlaken, Grindelwald. Tours personalizados y experiencias únicas. 15+ años de experiencia." 
+          content={t('seo.description')}
         />
         <meta 
           name="keywords" 
           content="descubre suiza, tours suiza, excursiones suiza, guía turístico suiza, alpes suizos, tours zúrich, tours privados suiza, tours en español suiza, visitar suiza, qué ver en suiza" 
         />
-        <meta property="og:title" content="Tours Privados en Suiza | Descubre Suiza | Guías en Español" />
-        <meta property="og:description" content="Descubre Suiza con tours privados y guías locales expertos. Visita los Alpes Suizos, Zúrich, Interlaken y Appenzell. Experiencias personalizadas de calidad." />
+        <meta property="og:title" content={t('seo.title')} />
+        <meta property="og:description" content={t('seo.description')} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://descubresuiza.com" />
+        <meta property="og:url" content={`https://descubresuiza.com${currentLang !== 'es' ? '/' + currentLang : ''}`} />
         <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
         <meta property="og:image:alt" content="Descubre Suiza - Tours privados con guías expertos" />
         <meta property="og:site_name" content="Descubre Suiza" />
         
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Tours Privados en Suiza | Descubre Suiza | Guías en Español" />
-        <meta name="twitter:description" content="Descubre Suiza con tours privados y guías locales expertos. Visita los Alpes Suizos, Zúrich, Interlaken y Appenzell. Experiencias personalizadas de calidad." />
+        <meta name="twitter:title" content={t('seo.title')} />
+        <meta name="twitter:description" content={t('seo.description')} />
         <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
         
-        <link rel="canonical" href="https://descubresuiza.com" />
+        <link rel="canonical" href={`https://descubresuiza.com${currentLang !== 'es' ? '/' + currentLang : ''}`} />
         
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
         <meta name="geo.region" content="CH" />

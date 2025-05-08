@@ -5,6 +5,7 @@ import { Mail } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 interface TourPlan {
   id: string;
@@ -21,6 +22,7 @@ interface AddToCartButtonProps {
 }
 
 const AddToCartButton = ({ tourId, tourTitle }: AddToCartButtonProps) => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -53,7 +55,7 @@ const AddToCartButton = ({ tourId, tourTitle }: AddToCartButtonProps) => {
         asChild
       >
         <Link to="/contacto">
-          <Mail className="mr-2 h-4 w-4" /> Solicitar presupuesto
+          <Mail className="mr-2 h-4 w-4" /> {t('tours.requestBudget')}
         </Link>
       </Button>
       
@@ -62,7 +64,7 @@ const AddToCartButton = ({ tourId, tourTitle }: AddToCartButtonProps) => {
         asChild
         className="border-red-600 text-red-600 hover:bg-red-50"
       >
-        <Link to="#itinerario">Ver itinerario</Link>
+        <Link to="#itinerario">{t('tours.viewItinerary')}</Link>
       </Button>
     </div>
   );

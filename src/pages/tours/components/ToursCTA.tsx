@@ -5,8 +5,10 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Calendar, Heart, Clock, Map, Mail } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export const ToursCTA = () => {
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
   
@@ -20,23 +22,23 @@ export const ToursCTA = () => {
   const benefits = [
     { 
       icon: <Calendar className="h-6 w-6 text-red-500" />, 
-      title: "Tours flexibles", 
-      text: "Fechas adaptables a tu itinerario de viaje" 
+      title: t('toursCTA.benefits.flexibleTours.title'), 
+      text: t('toursCTA.benefits.flexibleTours.description')
     },
     { 
       icon: <Heart className="h-6 w-6 text-red-500" />, 
-      title: "Experiencia única", 
-      text: "Recorridos personalizados según tus intereses" 
+      title: t('toursCTA.benefits.uniqueExperience.title'), 
+      text: t('toursCTA.benefits.uniqueExperience.description')
     },
     { 
       icon: <Clock className="h-6 w-6 text-red-500" />, 
-      title: "Tiempo optimizado", 
-      text: "Aprovecha al máximo cada minuto en Suiza" 
+      title: t('toursCTA.benefits.optimizedTime.title'), 
+      text: t('toursCTA.benefits.optimizedTime.description')
     },
     { 
       icon: <Map className="h-6 w-6 text-red-500" />, 
-      title: "Destinos exclusivos", 
-      text: "Visita lugares fuera de las rutas turísticas" 
+      title: t('toursCTA.benefits.exclusiveDestinations.title'), 
+      text: t('toursCTA.benefits.exclusiveDestinations.description')
     }
   ];
   
@@ -54,13 +56,11 @@ export const ToursCTA = () => {
             transition={{ duration: 0.7 }}
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Vive la experiencia suiza definitiva
+              {t('toursCTA.title')}
             </h2>
             
             <p className="text-lg text-gray-700 mb-8 max-w-xl">
-              Disfruta de tours diseñados por expertos locales que conocen cada rincón de Suiza. 
-              Nuestras experiencias destacan por la personalización, atención al detalle y 
-              momentos exclusivos que no encontrarás en ningún otro lugar.
+              {t('toursCTA.description')}
             </p>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8 mb-10">
@@ -89,7 +89,7 @@ export const ToursCTA = () => {
                 size="lg" 
                 className="bg-red-600 hover:bg-red-700 shadow-md font-medium"
               >
-                <Link to="/contacto">Contáctanos ahora</Link>
+                <Link to="/contacto">{t('toursCTA.contactUs')}</Link>
               </Button>
               
               <Button 
@@ -97,7 +97,7 @@ export const ToursCTA = () => {
                 variant="outline" 
                 className="border-red-600 text-red-600 hover:bg-red-50 font-medium"
               >
-                <Link to="/sobre-nosotros">Conoce más sobre nosotros</Link>
+                <Link to="/sobre-nosotros">{t('toursCTA.aboutUs')}</Link>
               </Button>
             </div>
           </motion.div>
@@ -115,14 +115,14 @@ export const ToursCTA = () => {
               </div>
             </div>
             
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">Obtén un 10% de descuento</h3>
-            <p className="text-gray-600 mb-6">Suscríbete a nuestra newsletter y recibe ofertas exclusivas para tu próximo viaje a Suiza.</p>
+            <h3 className="text-2xl font-bold text-gray-900 mb-2">{t('toursCTA.discount')}</h3>
+            <p className="text-gray-600 mb-6">{t('toursCTA.subscribe')}</p>
             
             {!isSubmitted ? (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="flex flex-col">
                   <label htmlFor="email" className="text-sm font-medium text-gray-700 mb-1">
-                    Email
+                    {t('toursCTA.email')}
                   </label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
@@ -143,11 +143,11 @@ export const ToursCTA = () => {
                   className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 font-medium text-base"
                   size="lg"
                 >
-                  Suscribirme y recibir descuentos
+                  {t('toursCTA.subscribeButton')}
                 </Button>
                 
                 <p className="text-xs text-gray-500 text-center">
-                  Al suscribirte, aceptas recibir correos con ofertas y noticias de Descubre Suiza.
+                  {t('toursCTA.privacyNote')}
                 </p>
               </form>
             ) : (
@@ -155,13 +155,13 @@ export const ToursCTA = () => {
                 <svg className="mx-auto h-12 w-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
-                <h3 className="mt-2 text-lg font-medium text-gray-900">¡Gracias por suscribirte!</h3>
-                <p className="mt-1 text-gray-600">Te hemos enviado un correo de confirmación.</p>
+                <h3 className="mt-2 text-lg font-medium text-gray-900">{t('toursCTA.thankYou')}</h3>
+                <p className="mt-1 text-gray-600">{t('toursCTA.confirmationSent')}</p>
                 <Button 
                   className="mt-4 bg-gray-100 text-gray-700 hover:bg-gray-200"
                   onClick={() => setIsSubmitted(false)}
                 >
-                  Volver
+                  {t('toursCTA.back')}
                 </Button>
               </div>
             )}
@@ -172,19 +172,19 @@ export const ToursCTA = () => {
                   <svg className="h-5 w-5 text-green-500 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                   </svg>
-                  <span>Pago seguro</span>
+                  <span>{t('toursCTA.securePayment')}</span>
                 </div>
                 <div className="flex items-center">
                   <svg className="h-5 w-5 text-green-500 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                   </svg>
-                  <span>Soporte 24/7</span>
+                  <span>{t('toursCTA.support')}</span>
                 </div>
                 <div className="flex items-center">
                   <svg className="h-5 w-5 text-green-500 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 15v-1a4 4 0 00-4-4H8m0 0l3 3m-3-3l3-3m9 14V5a2 2 0 00-2-2H6a2 2 0 00-2 2v16l4-2 4 2 4-2 4 2z"></path>
                   </svg>
-                  <span>Cancelación gratuita</span>
+                  <span>{t('toursCTA.freeCancellation')}</span>
                 </div>
               </div>
             </div>

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 interface TourHeroProps {
   title: string;
@@ -15,6 +16,8 @@ export const TourHero = ({
   subtitle,
   bgImageUrl
 }: TourHeroProps) => {
+  const { t } = useTranslation();
+  
   const scrollToTours = () => {
     const toursSection = document.getElementById('tours-section');
     if (toursSection) {
@@ -74,7 +77,7 @@ export const TourHero = ({
           delay: 0.3
         }}>
             <Button size="lg" className="bg-white text-black border-white mr-4 hover:bg-red-50">
-              Ver todos los tours
+              {t('tours.tabs.all')}
             </Button>
             <Button 
               size="lg" 
@@ -82,7 +85,7 @@ export const TourHero = ({
               className="border-white bg-white text-black hover:bg-red-500 hover:text-white active:bg-red-500 active:text-white"
               asChild
             >
-              <Link to="/tours/personalizado">Solicitar tour personalizado</Link>
+              <Link to="/tours/personalizado">{t('navigation.customTour')}</Link>
             </Button>
           </motion.div>
         </motion.div>
