@@ -11,7 +11,7 @@ const Footer = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-gray-200">
           <div className="lg:col-span-2">
-            <h3 className="text-xl font-bold mb-4 text-red-600">Descubre Suiza</h3>
+            <h3 className="text-xl font-bold mb-4 text-red-600">Discover Switzerland</h3>
             <p className="text-sm text-gray-600 mb-6">{t('footer.description')}</p>
             <div className="space-y-3">
               <div className="flex items-center text-sm text-gray-600">
@@ -69,7 +69,7 @@ const Footer = () => {
               <li><Link to="/faq" className="text-sm text-gray-600 hover:text-red-600">{t('aboutMenu.faq')}</Link></li>
               <li><Link to="/testimonios" className="text-sm text-gray-600 hover:text-red-600">{t('aboutMenu.testimonials')}</Link></li>
               <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">{t('navigation.contact')}</Link></li>
-              <li><Link to="/terminos-condiciones" className="text-sm text-gray-600 hover:text-red-600">{t('legal.termsAndConditions')}</Link></li>
+              <li><Link to="/terminos-condiciones" className="text-sm text-gray-600 hover:text-red-600">{t('footer.termsAndConditions')}</Link></li>
               <li><Link to="/politica-privacidad" className="text-sm text-gray-600 hover:text-red-600">{t('footer.privacyPolicy')}</Link></li>
               <li><Link to="/politica-cookies" className="text-sm text-gray-600 hover:text-red-600">{t('footer.cookiePolicy')}</Link></li>
             </ul>
@@ -104,7 +104,7 @@ const Footer = () => {
         
         <div className="mt-10 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-gray-500 mb-4 md:mb-0">
-            &copy; {currentYear} Descubre Suiza. {t('footer.rights')}
+            &copy; {currentYear} Discover Switzerland. {t('footer.rights')}
           </p>
           <div className="flex space-x-6">
             <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600" aria-label="Facebook">

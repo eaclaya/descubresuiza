@@ -21,14 +21,22 @@ export const useLanguage = () => {
     if (lang.code !== i18n.language) {
       i18n.changeLanguage(lang.code);
       
-      // Si estamos usando rutas con prefijo de idioma, redirigir a la ruta equivalente
-      // en el nuevo idioma
+      // Update routes to reflect language change
       const currentPath = location.pathname;
+      const languagePrefixRegex = /^\/(es|en|de|fr)/;
       
-      // Implementación simple: solo cambiamos el idioma sin cambiar la ruta
-      // En una implementación más avanzada, podrías querer manejar rutas con prefijos de idioma
+      if (languagePrefixRegex.test(currentPath)) {
+        // Replace current language prefix with new language
+        const newPath = currentPath.replace(languagePrefixRegex, `/${lang.code}`);
+        navigate(newPath);
+      } else {
+        // Add language prefix if not present
+        if (lang.code !== 'es') { // Spanish is default, no need for prefix
+          navigate(`/${lang.code}${currentPath}`);
+        }
+      }
       
-      // Almacenar preferencia en localStorage
+      // Store language preference in localStorage
       localStorage.setItem('i18nextLng', lang.code);
     }
   };

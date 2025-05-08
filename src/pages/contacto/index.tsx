@@ -1,4 +1,14 @@
 
+import React from 'react';
 import Contacto from "../Contacto";
+import { useEffect } from 'react';
 
-export default Contacto;
+const ContactoPage: React.FC = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  
+  return <Contacto />;
+};
+
+export default ContactoPage;

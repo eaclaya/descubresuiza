@@ -32,7 +32,7 @@ export function MainNav({
       <Link
         to="/tours/appenzell"
         className="text-sm font-medium transition-colors hover:text-red-600"
-        title="Tour de Appenzell"
+        title={t('tours.appenzell')}
       >
         {t('tours.appenzell')}
       </Link>

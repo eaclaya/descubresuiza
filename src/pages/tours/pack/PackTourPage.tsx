@@ -22,20 +22,20 @@ const TourPackDetail = () => {
         />
         <meta 
           name="keywords" 
-          content="pack tours suiza, zurich, alpes, appenzell, tour privado, paquete promocional, vacaciones suiza, experiencias premium suiza" 
+          content="pack tours switzerland, zurich, alps, appenzell, private tour, promotional package, switzerland vacation, premium swiss experiences" 
         />
         <meta 
           name="robots" 
           content="index, follow"
         />
         
-        <link rel="canonical" href="https://descubresuiza.com/tours/pack" />
+        <link rel="canonical" href="https://descubresuiza.com/en/tours/pack" />
         
         {/* Open Graph Tags */}
         <meta property="og:title" content={t('seo.packTitle')} />
         <meta property="og:description" content={t('seo.packDescription')} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://descubresuiza.com/tours/pack" />
+        <meta property="og:url" content="https://descubresuiza.com/en/tours/pack" />
         <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg" />
         <meta property="og:image:alt" content="Pack of 3 tours in Switzerland with Discover Switzerland" />
         
