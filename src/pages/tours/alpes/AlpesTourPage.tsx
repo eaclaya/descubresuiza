@@ -2,8 +2,11 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import TourDetail from "@/pages/TourDetail";
+import { useTranslation } from "react-i18next";
 
 const TourAlpesDetail = () => {
+  const { t } = useTranslation();
+  
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -11,10 +14,10 @@ const TourAlpesDetail = () => {
   return (
     <>
       <Helmet>
-        <title>Tour de los Alpes Suizos | Grindelwald, Lauterbrunnen | Descubre Suiza</title>
+        <title>{t('seo.alpsTitle')}</title>
         <meta 
           name="description" 
-          content="Tour privado por los Alpes Suizos ✓ Visita Grindelwald y Lauterbrunnen ✓ Guías locales expertos ✓ Lago Lungern y Cataratas Giessbach ✓ 15+ años experiencia" 
+          content={t('seo.alpsDescription')} 
         />
         <meta 
           name="keywords" 

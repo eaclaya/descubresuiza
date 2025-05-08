@@ -18,7 +18,61 @@
     "zurich": "Zurich Tour",
     "alps": "Swiss Alps",
     "appenzell": "Appenzell",
-    "combined": "Combined Tours"
+    "combined": "Combined Tours",
+    "filter": {
+      "search": "Search tours...",
+      "sort": {
+        "label": "Sort by",
+        "recommended": "Recommended",
+        "priceAsc": "Price: low to high",
+        "priceDesc": "Price: high to low",
+        "rating": "Best rated",
+        "duration": "Duration"
+      },
+      "locations": "Locations",
+      "duration": "Duration",
+      "priceRange": "Price range",
+      "reset": "Reset filters"
+    },
+    "tabs": {
+      "all": "All Tours",
+      "group": "Group Tours",
+      "private": "Private Tours"
+    },
+    "featured": "Featured",
+    "groupTour": "Group Tour",
+    "privateTour": "Private Tour",
+    "tourism": "Tourism", 
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "requestBudget": "Request budget",
+    "viewItinerary": "View itinerary",
+    "customBudget": "Custom budget",
+    "itinerary": "Itinerary",
+    "information": "Information",
+    "map": "Map",
+    "pricing": "Pricing",
+    "reviews": "Reviews",
+    "faq": "FAQ",
+    "details": "Details",
+    "includes": "Included",
+    "notIncludes": "Not Included",
+    "bookNow": "Book Now",
+    "selectDate": "Select Date",
+    "duration": "Duration",
+    "tourDuration": "{{hours}} hours",
+    "people": "People",
+    "location": "Location",
+    "languages": "Languages",
+    "activities": "Activities",
+    "perPerson": "per person",
+    "regularPrice": "Regular price",
+    "discountedPrice": "Discounted price",
+    "save": "Save",
+    "groupPricing": "Group Tour",
+    "privatePricing": "Private Tour",
+    "photoSessionPricing": "Photo Session",
+    "moreInfo": "More Info"
   },
   "servicesMenu": {
     "transfers": "Transfers",
@@ -64,11 +118,26 @@
     "awards": "Awards",
     "partner": "Swiss Tourism Gold Partner",
     "rights": "All rights reserved. IATA: 12345678",
-    "images": "Images used are property of Switzerland Tourism and official partners. Prices subject to availability."
+    "images": "Images used are property of Switzerland Tourism and official partners. Prices subject to availability.",
+    "address": "Wilenstrasse 36, 9532 Rickenbach (Thurgau), Switzerland",
+    "schedule": "Mon-Fri: 9:00-18:00 | Sat: 10:00-14:00",
+    "termsAndConditions": "Terms and Conditions",
+    "privacyPolicy": "Privacy Policy",
+    "cookiePolicy": "Cookie Policy"
   },
   "seo": {
     "title": "Private Tours in Switzerland | Local Guides | Discover Switzerland",
-    "description": "Private tours in Switzerland ✓ Expert local guides ✓ Swiss Alps, Zurich, Interlaken, Grindelwald ✓ Custom tours ✓ Unique experiences ✓ 15+ years of experience"
+    "description": "Private tours in Switzerland ✓ Expert local guides ✓ Swiss Alps, Zurich, Interlaken, Grindelwald ✓ Custom tours ✓ Unique experiences ✓ 15+ years of experience",
+    "zurichTitle": "Zurich Tour | Guided Visit in English | Discover Switzerland",
+    "zurichDescription": "Private Zurich tour with local guide ✓ Visit Rhine Falls and Lindt chocolate factory ✓ Customized tours ✓ 15+ years experience",
+    "alpsTitle": "Swiss Alps Tour | Grindelwald, Lauterbrunnen | Discover Switzerland",
+    "alpsDescription": "Private tour of the Swiss Alps ✓ Visit Grindelwald and Lauterbrunnen ✓ Expert local guides ✓ Lake Lungern and Giessbach Falls ✓ 15+ years experience",
+    "appenzellTitle": "Appenzell Tour | Traditional Switzerland | Discover Switzerland",
+    "appenzellDescription": "Private tour of Appenzell ✓ Visit Kronberg Schlitteln, Brauerei Locher and Chocolarium ✓ Local guide ✓ Authentic gastronomy ✓ 15+ years experience",
+    "packTitle": "3 Tours Pack | Discover Switzerland | Zurich, Alps and Appenzell",
+    "packDescription": "Discover Switzerland offers an exclusive 3-tour pack: Zurich, Swiss Alps and Appenzell. Save up to 20% with our expert guides in English. Premium experience with 15+ years.",
+    "servicesTitle": "Services and Tours in Switzerland | Premium Guides and Experiences | Discover Switzerland",
+    "servicesDescription": "Private tours and premium services in Switzerland ✓ Zurich, Alps, Appenzell ✓ Photo sessions ✓ Transfers ✓ Personalized experiences ✓ Expert local guides"
   },
   "hero": {
     "badge": "More than 5 years of experience",
@@ -163,6 +232,82 @@
       "contact": "Contact now",
       "viewTours": "View all tours",
       "taxIncluded": "All our tours include taxes and can be customized according to your preferences"
+    },
+    "cards": {
+      "transfers": {
+        "title": "Transfers",
+        "description": "Comfortable and punctual transportation service throughout Switzerland.",
+        "features": ["Luxury vehicles", "Experienced drivers", "24/7 service", "Competitive rates"]
+      },
+      "guides": {
+        "title": "Tour Guides",
+        "description": "Expert local guides with deep knowledge of Swiss culture and history.",
+        "features": ["Multilingual guides", "Tailored experiences", "Hidden gems", "Insider knowledge"]
+      },
+      "photoSessions": {
+        "title": "Photo Sessions",
+        "description": "Professional photography service to immortalize your Swiss adventure.",
+        "features": ["Professional equipment", "Scenic locations", "Digital delivery", "Print options"]
+      },
+      "consultancy": {
+        "title": "Travel Consultancy",
+        "description": "Personalized advice to optimize your travel time and budget in Switzerland.",
+        "features": ["Itinerary planning", "Accommodation booking", "Restaurant recommendations", "Activity scheduling"]
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "We're here to help you plan your perfect Swiss adventure",
+    "description": "Have questions or ready to book? Fill out the form below and our team of Swiss travel experts will get back to you within 24 hours.",
+    "form": {
+      "name": "Full name",
+      "email": "Email address",
+      "phone": "Phone number (optional)",
+      "subject": "Subject",
+      "message": "Your message",
+      "submit": "Send Message",
+      "success": "Your message has been sent successfully. We'll contact you soon!",
+      "error": "There was an error sending your message. Please try again.",
+      "required": "This field is required",
+      "validEmail": "Please enter a valid email address",
+      "selectSubject": "Select a subject",
+      "subjects": {
+        "information": "Request information",
+        "booking": "New booking",
+        "modification": "Modify an existing booking",
+        "cancellation": "Cancel a booking",
+        "complaint": "File a complaint",
+        "other": "Other"
+      }
+    },
+    "contactInfo": {
+      "title": "Contact Information",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "hours": "Opening Hours",
+      "social": "Social Media"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "questions": [
+        {
+          "question": "How far in advance should I book a tour?",
+          "answer": "We recommend booking at least 2 weeks in advance, especially during high season (June-September). For group tours, earlier is better to secure your spot."
+        },
+        {
+          "question": "What is your cancellation policy?",
+          "answer": "Free cancellation up to 48 hours before the tour. Cancellations within 48 hours may be subject to a fee. Full details are available in our Terms and Conditions."
+        },
+        {
+          "question": "Can tours be customized?",
+          "answer": "Absolutely! We specialize in tailoring experiences to your preferences. Just let us know what you're interested in, and we'll create a personalized itinerary."
+        }
+      ]
+    },
+    "map": {
+      "title": "Find Us"
     }
   },
   "toursCTA": {
@@ -200,35 +345,20 @@
     "support": "24/7 Support",
     "freeCancellation": "Free cancellation"
   },
-  "tours": {
-    "filter": {
-      "search": "Search tours...",
-      "sort": {
-        "label": "Sort by",
-        "recommended": "Recommended",
-        "priceAsc": "Price: low to high",
-        "priceDesc": "Price: high to low",
-        "rating": "Best rated",
-        "duration": "Duration"
-      },
-      "locations": "Locations",
-      "duration": "Duration",
-      "priceRange": "Price range",
-      "reset": "Reset filters"
-    },
-    "tabs": {
-      "all": "All Tours",
-      "group": "Group Tours",
-      "private": "Private Tours"
-    },
-    "featured": "Featured",
-    "groupTour": "Group Tour",
-    "privateTour": "Private Tour",
-    "tourism": "Tourism", 
-    "favorite": "Add to favorites",
-    "unfavorite": "Remove from favorites",
-    "requestBudget": "Request budget",
-    "viewItinerary": "View itinerary",
-    "customBudget": "Custom budget"
+  "legal": {
+    "termsTitle": "Terms and Conditions",
+    "privacyTitle": "Privacy Policy",
+    "cookiesTitle": "Cookie Policy",
+    "lastUpdated": "Last updated",
+    "introduction": "Introduction",
+    "generalTerms": "General Terms",
+    "bookingProcess": "Booking Process",
+    "cancellationPolicy": "Cancellation Policy",
+    "responsabilities": "Responsibilities",
+    "infoCollection": "Information Collection",
+    "infoUsage": "Information Usage",
+    "dataProtection": "Data Protection",
+    "cookiesUsage": "Cookies Usage",
+    "cookiesManagement": "Cookies Management"
   }
 }

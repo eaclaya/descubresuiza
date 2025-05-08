@@ -40,7 +40,7 @@ const Index = () => {
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`https://descubresuiza.com${currentLang !== 'es' ? '/' + currentLang : ''}`} />
         <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
-        <meta property="og:image:alt" content="Descubre Suiza - Tours privados con guías expertos" />
+        <meta property="og:image:alt" content="Descubre Suiza - Private tours with expert guides" />
         <meta property="og:site_name" content="Descubre Suiza" />
         
         <meta name="twitter:card" content="summary_large_image" />

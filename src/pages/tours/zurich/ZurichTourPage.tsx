@@ -2,8 +2,11 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import TourDetail from "@/pages/TourDetail";
+import { useTranslation } from "react-i18next";
 
 const TourZurichDetail = () => {
+  const { t } = useTranslation();
+  
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -11,10 +14,10 @@ const TourZurichDetail = () => {
   return (
     <>
       <Helmet>
-        <title>Tour de Zúrich | Visita Guiada en Español | Descubre Suiza</title>
+        <title>{t('seo.zurichTitle')}</title>
         <meta 
           name="description" 
-          content="Tour privado de Zúrich con guía local ✓ Visita las Cascadas del Rin y la fábrica de chocolate Lindt ✓ Recorridos personalizados ✓ 15+ años experiencia" 
+          content={t('seo.zurichDescription')}
         />
         <meta 
           name="keywords" 

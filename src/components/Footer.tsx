@@ -24,11 +24,11 @@ const Footer = () => {
               </div>
               <div className="flex items-center text-sm text-gray-600">
                 <MapPin className="w-4 h-4 text-red-600 mr-3" />
-                <span>Wilenstrasse 36, 9532 Rickenbach (Thurgau), Suiza</span>
+                <span>{t('footer.address')}</span>
               </div>
               <div className="flex items-center text-sm text-gray-600">
                 <Clock className="w-4 h-4 text-red-600 mr-3" />
-                <span>Lun-Vie: 9:00-18:00 | Sáb: 10:00-14:00</span>
+                <span>{t('footer.schedule')}</span>
               </div>
             </div>
           </div>
@@ -69,9 +69,9 @@ const Footer = () => {
               <li><Link to="/faq" className="text-sm text-gray-600 hover:text-red-600">{t('aboutMenu.faq')}</Link></li>
               <li><Link to="/testimonios" className="text-sm text-gray-600 hover:text-red-600">{t('aboutMenu.testimonials')}</Link></li>
               <li><Link to="/contacto" className="text-sm text-gray-600 hover:text-red-600">{t('navigation.contact')}</Link></li>
-              <li><Link to="/terminos-condiciones" className="text-sm text-gray-600 hover:text-red-600">Términos y condiciones</Link></li>
-              <li><Link to="/politica-privacidad" className="text-sm text-gray-600 hover:text-red-600">Política de privacidad</Link></li>
-              <li><Link to="/politica-cookies" className="text-sm text-gray-600 hover:text-red-600">Política de cookies</Link></li>
+              <li><Link to="/terminos-condiciones" className="text-sm text-gray-600 hover:text-red-600">{t('legal.termsAndConditions')}</Link></li>
+              <li><Link to="/politica-privacidad" className="text-sm text-gray-600 hover:text-red-600">{t('footer.privacyPolicy')}</Link></li>
+              <li><Link to="/politica-cookies" className="text-sm text-gray-600 hover:text-red-600">{t('footer.cookiePolicy')}</Link></li>
             </ul>
           </div>
         </div>

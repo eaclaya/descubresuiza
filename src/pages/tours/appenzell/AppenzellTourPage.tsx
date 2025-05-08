@@ -2,8 +2,11 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import TourDetail from "@/pages/TourDetail";
+import { useTranslation } from "react-i18next";
 
 const TourAppenzellDetail = () => {
+  const { t } = useTranslation();
+  
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -11,10 +14,10 @@ const TourAppenzellDetail = () => {
   return (
     <>
       <Helmet>
-        <title>Tour de Appenzell | Suiza Tradicional | Descubre Suiza</title>
+        <title>{t('seo.appenzellTitle')}</title>
         <meta 
           name="description" 
-          content="Tour privado por Appenzell ✓ Visita Kronberg Schlitteln, Brauerei Locher y Chocolarium ✓ Guía local ✓ Gastronomía auténtica ✓ 15+ años experiencia" 
+          content={t('seo.appenzellDescription')}
         />
         <meta 
           name="keywords" 

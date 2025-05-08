@@ -6,37 +6,40 @@ import ServicesHeader from "@/components/servicios/ServicesHeader";
 import ServicesCardGrid from "@/components/servicios/ServicesCardGrid";
 import ServicesFeatures from "@/components/servicios/ServicesFeatures";
 import ServicesCTA from "@/components/servicios/ServicesCTA";
+import { useTranslation } from "react-i18next";
 
 const Servicios = () => {
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.language;
+  
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Servicios y Tours en Suiza | Guías y Experiencias Premium | Descubre Suiza</title>
-        <meta name="description" content="Tours privados y servicios premium en Suiza ✓ Zúrich, Alpes, Appenzell ✓ Sesiones fotográficas ✓ Traslados ✓ Experiencias personalizadas ✓ Guías locales expertos" />
+        <title>{t('seo.servicesTitle')}</title>
+        <meta name="description" content={t('seo.servicesDescription')} />
         <meta name="keywords" content="servicios turísticos suiza, tours privados suiza, guías suiza, traslados suiza, fotografía profesional suiza, experiencias personalizadas suiza" />
-        <link rel="canonical" href="https://descubresuiza.com/servicios" />
+        <link rel="canonical" href={`https://descubresuiza.com${currentLang !== 'es' ? '/' + currentLang : ''}/servicios`} />
         
         {/* Open Graph Tags */}
-        <meta property="og:title" content="Servicios y Tours en Suiza | Guías y Experiencias Premium | Descubre Suiza" />
-        <meta property="og:description" content="Descubre nuestros tours privados y servicios premium en Suiza: Zúrich, Alpes, Appenzell, sesiones fotográficas, traslados y experiencias personalizadas." />
+        <meta property="og:title" content={t('seo.servicesTitle')} />
+        <meta property="og:description" content={t('seo.servicesDescription')} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://descubresuiza.com/servicios" />
+        <meta property="og:url" content={`https://descubresuiza.com${currentLang !== 'es' ? '/' + currentLang : ''}/servicios`} />
         <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
         
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Servicios y Tours en Suiza | Guías y Experiencias Premium | Descubre Suiza" />
-        <meta name="twitter:description" content="Descubre nuestros tours privados y servicios premium en Suiza: Zúrich, Alpes, Appenzell, sesiones fotográficas, traslados y experiencias personalizadas." />
+        <meta name="twitter:title" content={t('seo.servicesTitle')} />
+        <meta name="twitter:description" content={t('seo.servicesDescription')} />
         <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
         
         {/* Viewport para dispositivos móviles */}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         {/* Idiomas alternativos */}
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/servicios" />
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/servicios" />
-        <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/servicios" className="py-0" />
+        <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/servicios" />
         <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/servicios" />
         <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com/servicios" />
       </Helmet>
