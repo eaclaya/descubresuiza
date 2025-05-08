@@ -30,15 +30,15 @@ const AddToCartButton = ({ tourId, tourTitle }: AddToCartButtonProps) => {
   const handleRequestBudget = () => {
     setLoading(true);
     
-    // Simular proceso
+    // Simulate process
     setTimeout(() => {
       toast({
-        title: "Solicitud recibida",
-        description: "Te redirigiremos a nuestro formulario de contacto",
+        title: "Request received",
+        description: "We'll redirect you to our contact form",
         duration: 3000,
       });
       
-      // Navegar a contacto con un pequeño retraso para que la notificación sea visible
+      // Navigate to contact with a small delay so the notification is visible
       setTimeout(() => {
         window.scrollTo(0, 0); 
         navigate('/contacto');

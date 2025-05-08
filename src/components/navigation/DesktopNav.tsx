@@ -48,7 +48,7 @@ export function DesktopNav({
 
   const textColorClass = isHomePage && !isScrolled ? "text-black" : navTextColor;
   
-  // Definir los elementos de navegación con claves de traducción
+  // Define navigation items with translation keys
   const navItems: NavItem[] = [
     { path: "/", text: t('navigation.home'), translationKey: 'navigation.home' },
     { 

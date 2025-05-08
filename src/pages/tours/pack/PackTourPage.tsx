@@ -45,7 +45,7 @@ const TourPackDetail = () => {
         <meta name="twitter:description" content={t('seo.packDescription')} />
         <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg" />
         
-        {/* Idiomas alternativos */}
+        {/* Alternative languages */}
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/tours/pack" />
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/tours/pack" />
         <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/tours/pack" />

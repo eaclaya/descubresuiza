@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 interface LanguageSelectorProps {
   isScrolled: boolean;
   isHomePage: boolean;
-  // Las siguientes props son opcionales ya que podemos usar useLanguage dentro del componente
+  // The following props are optional since we can use useLanguage inside the component
   currentLanguage?: { code: string; name: string };
   languages?: { code: string; name: string }[];
   onLanguageChange?: (lang: { code: string; name: string }) => void;
@@ -23,7 +23,7 @@ const LanguageSelector = ({
   const { t } = useTranslation();
   const { currentLanguage: hookCurrentLanguage, languages: hookLanguages, changeLanguage } = useLanguage();
   
-  // Usar props si se proporcionan, de lo contrario usar valores del hook
+  // Use props if provided, otherwise use values from the hook
   const currentLanguage = propCurrentLanguage || hookCurrentLanguage;
   const languages = propLanguages || hookLanguages;
   const handleLanguageChange = propOnLanguageChange || changeLanguage;
