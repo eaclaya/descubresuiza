@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useLanguage } from "@/hooks/useLanguage";
 
 interface TourPlan {
   id: string;
@@ -22,10 +23,14 @@ interface AddToCartButtonProps {
 }
 
 const AddToCartButton = ({ tourId, tourTitle }: AddToCartButtonProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { currentLanguage } = useLanguage();
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
+  
+  // Prepare contact path with current language prefix
+  const contactPath = currentLanguage.code === 'es' ? '/contacto' : `/${currentLanguage.code}/contacto`;
   
   const handleRequestBudget = () => {
     setLoading(true);
@@ -33,15 +38,15 @@ const AddToCartButton = ({ tourId, tourTitle }: AddToCartButtonProps) => {
     // Simulate process
     setTimeout(() => {
       toast({
-        title: "Request received",
-        description: "We'll redirect you to our contact form",
+        title: t('tours.requestReceived'),
+        description: t('tours.redirectingToContact'),
         duration: 3000,
       });
       
       // Navigate to contact with a small delay so the notification is visible
       setTimeout(() => {
         window.scrollTo(0, 0); 
-        navigate('/contacto');
+        navigate(contactPath);
       }, 800);
     }, 500);
   };
@@ -54,7 +59,7 @@ const AddToCartButton = ({ tourId, tourTitle }: AddToCartButtonProps) => {
         className="bg-red-600 hover:bg-red-700 text-white transition-colors duration-300"
         asChild
       >
-        <Link to="/contacto">
+        <Link to={contactPath}>
           <Mail className="mr-2 h-4 w-4" /> {t('tours.requestBudget')}
         </Link>
       </Button>

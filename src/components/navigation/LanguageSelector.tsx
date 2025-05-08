@@ -1,8 +1,14 @@
 
 import { cn } from "@/lib/utils";
-import { Globe, ChevronDown } from "lucide-react";
+import { Globe } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useTranslation } from "react-i18next";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { useState } from "react";
 
 interface LanguageSelectorProps {
   isScrolled: boolean;
@@ -22,41 +28,52 @@ const LanguageSelector = ({
 }: LanguageSelectorProps) => {
   const { t } = useTranslation();
   const { currentLanguage: hookCurrentLanguage, languages: hookLanguages, changeLanguage } = useLanguage();
+  const [open, setOpen] = useState(false);
   
   // Use props if provided, otherwise use values from the hook
   const currentLanguage = propCurrentLanguage || hookCurrentLanguage;
   const languages = propLanguages || hookLanguages;
-  const handleLanguageChange = propOnLanguageChange || changeLanguage;
+  const handleLanguageChange = (lang: { code: string; name: string }) => {
+    const changeFn = propOnLanguageChange || changeLanguage;
+    changeFn(lang);
+    setOpen(false);
+  };
   
   return (
-    <div className="relative group">
-      <button 
-        type="button" 
-        className={cn(
-          "flex items-center gap-1 transition-colors",
-          isScrolled || !isHomePage
-            ? "text-black hover:text-red-600" 
-            : "text-black hover:text-red-600"
-        )} 
-        aria-expanded="false" 
-        aria-haspopup="true"
-      >
-        <Globe className="h-5 w-5" />
-        <span className="text-sm font-medium">{currentLanguage.code.toUpperCase()}</span>
-        <ChevronDown className="h-4 w-4" />
-      </button>
-      <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg py-1 z-50 hidden group-hover:block">
-        {languages.map(lang => (
-          <button 
-            key={lang.code} 
-            onClick={() => handleLanguageChange(lang)} 
-            className={`block w-full text-left px-4 py-2 text-sm ${currentLanguage.code === lang.code ? "bg-red-50 text-red-600" : "text-gray-700 hover:bg-gray-100"}`}
-          >
-            {lang.name}
-          </button>
-        ))}
-      </div>
-    </div>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button 
+          type="button" 
+          className={cn(
+            "flex items-center gap-1 transition-colors p-2 rounded-md",
+            isScrolled || !isHomePage
+              ? "text-black hover:text-red-600 hover:bg-gray-100" 
+              : "text-black hover:text-red-600 hover:bg-gray-100"
+          )} 
+          aria-label={t('navigation.languageSelector')}
+          title={t('navigation.languageSelector')}
+        >
+          <Globe className="h-5 w-5" />
+          <span className="text-sm font-medium">{currentLanguage.code.toUpperCase()}</span>
+        </button>
+      </PopoverTrigger>
+      <PopoverContent className="w-48 p-0" align="end">
+        <div className="bg-gradient-to-r from-red-500 to-red-600 py-2 px-4">
+          <h3 className="text-white text-sm font-medium">{t('navigation.selectLanguage')}</h3>
+        </div>
+        <div className="py-1">
+          {languages.map(lang => (
+            <button 
+              key={lang.code} 
+              onClick={() => handleLanguageChange(lang)} 
+              className={`block w-full text-left px-4 py-2 text-sm ${currentLanguage.code === lang.code ? "bg-red-50 text-red-600" : "text-gray-700 hover:bg-gray-100"}`}
+            >
+              {lang.name}
+            </button>
+          ))}
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 };
 

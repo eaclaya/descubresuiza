@@ -25,16 +25,21 @@ export const useLanguage = () => {
       const currentPath = location.pathname;
       const languagePrefixRegex = /^\/(es|en|de|fr)/;
       
+      let newPath;
       if (languagePrefixRegex.test(currentPath)) {
         // Replace current language prefix with new language
-        const newPath = currentPath.replace(languagePrefixRegex, `/${lang.code}`);
-        navigate(newPath);
+        newPath = currentPath.replace(languagePrefixRegex, lang.code === 'es' ? '' : `/${lang.code}`);
+        if (newPath === '') newPath = '/'; // If path becomes empty, use root
       } else {
-        // Add language prefix if not present
-        if (lang.code !== 'es') { // Spanish is default, no need for prefix
-          navigate(`/${lang.code}${currentPath}`);
-        }
+        // Add language prefix if not present and not default language
+        newPath = lang.code === 'es' ? currentPath : `/${lang.code}${currentPath}`;
       }
+      
+      // Preserve query parameters if they exist
+      const queryParams = location.search;
+      
+      // Navigate to the new path
+      navigate(newPath + queryParams);
       
       // Store language preference in localStorage
       localStorage.setItem('i18nextLng', lang.code);
