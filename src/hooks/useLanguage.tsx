@@ -2,7 +2,7 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 
-// Define los idiomas soportados
+// Define los idiomas soportados (removed German and French)
 export const languages = [
   { code: 'es', name: 'Español' },
   { code: 'en', name: 'English' }
@@ -13,36 +13,31 @@ export const useLanguage = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Asegurar que siempre tengamos un idioma válido
   const currentLanguage = languages.find(lang => lang.code === i18n.language) || languages[0];
 
   const changeLanguage = (lang: { code: string; name: string }) => {
     if (lang.code !== i18n.language) {
-      // Primero cambiamos el idioma en i18next
       i18n.changeLanguage(lang.code);
       
       // Update routes to reflect language change
       const currentPath = location.pathname;
+      const languagePrefixRegex = /^\/(es|en)/; // Updated to only include es and en
       
-      // Handle routes with language prefix
-      if (currentPath.startsWith('/en/')) {
-        // Change from English to Spanish (remove /en prefix)
-        if (lang.code === 'es') {
-          const newPath = currentPath.replace('/en', '');
-          navigate(newPath + location.search);
-        }
-      } else if (currentPath.startsWith('/en')) {
-        // Handle root English route
-        if (lang.code === 'es') {
-          navigate('/' + location.search);
-        }
+      let newPath;
+      if (languagePrefixRegex.test(currentPath)) {
+        // Replace current language prefix with new language
+        newPath = currentPath.replace(languagePrefixRegex, lang.code === 'es' ? '' : `/${lang.code}`);
+        if (newPath === '') newPath = '/'; // If path becomes empty, use root
       } else {
-        // Change from Spanish to English (add /en prefix)
-        if (lang.code === 'en') {
-          const newPath = '/en' + (currentPath === '/' ? '' : currentPath);
-          navigate(newPath + location.search);
-        }
+        // Add language prefix if not present and not default language
+        newPath = lang.code === 'es' ? currentPath : `/${lang.code}${currentPath}`;
       }
+      
+      // Preserve query parameters if they exist
+      const queryParams = location.search;
+      
+      // Navigate to the new path
+      navigate(newPath + queryParams);
       
       // Store language preference in localStorage
       localStorage.setItem('i18nextLng', lang.code);
