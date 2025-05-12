@@ -7,10 +7,18 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Home } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const NotFound = () => {
   const location = useLocation();
-
+  const { t } = useTranslation();
+  const { currentLanguage } = useLanguage();
+  
+  // Determine if we're in an English route
+  const isEnglishPath = location.pathname.startsWith('/en');
+  const langPrefix = isEnglishPath ? '/en' : '';
+  
   useEffect(() => {
     console.error(
       "404 Error: Usuario intentó acceder a una ruta inexistente:",
@@ -21,10 +29,10 @@ const NotFound = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Página no encontrada | Error 404 | Descubre Suiza</title>
-        <meta name="description" content="Lo sentimos, la página que buscas no existe o ha sido movida. Explora nuestros tours privados en Suiza con guías locales expertos." />
+        <title>{t('notFound.title', 'Página no encontrada | Error 404 | Descubre Suiza')}</title>
+        <meta name="description" content={t('notFound.metaDescription', 'Lo sentimos, la página que buscas no existe o ha sido movida. Explora nuestros tours privados en Suiza con guías locales expertos.')} />
         <meta name="robots" content="noindex, follow" />
-        <link rel="canonical" href="https://descubresuiza.com" />
+        <link rel="canonical" href={`https://descubresuiza.com${langPrefix}`} />
         
         {/* Viewport para dispositivos móviles */}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,13 +52,13 @@ const NotFound = () => {
             
             <h1 className="text-4xl md:text-5xl font-bold text-red-600 mb-4">404</h1>
             <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-6">
-              Página no encontrada
+              {t('notFound.pageNotFound', 'Página no encontrada')}
             </h2>
             
             <p className="text-lg text-gray-600 mb-8">
-              Lo sentimos, la página que estás buscando no existe o ha sido movida.
+              {t('notFound.sorry', 'Lo sentimos, la página que estás buscando no existe o ha sido movida.')}
               <br />
-              Por favor, utiliza uno de los enlaces a continuación para continuar navegando.
+              {t('notFound.useLinks', 'Por favor, utiliza uno de los enlaces a continuación para continuar navegando.')}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -58,34 +66,34 @@ const NotFound = () => {
                 onClick={() => window.history.back()} 
                 variant="outline" 
                 className="flex items-center gap-2"
-                title="Volver a la página anterior"
+                title={t('notFound.goBack', 'Volver a la página anterior')}
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Volver atrás
+                {t('notFound.back', 'Volver atrás')}
               </Button>
               
-              <Link to="/" title="Ir a la página de inicio">
+              <Link to={langPrefix || "/"} title={t('notFound.goHome', 'Ir a la página de inicio')}>
                 <Button className="bg-red-600 hover:bg-red-700 flex items-center gap-2">
                   <Home className="h-4 w-4" aria-hidden="true" />
-                  Ir a inicio
+                  {t('notFound.home', 'Ir a inicio')}
                 </Button>
               </Link>
             </div>
             
             <div className="mt-12">
-              <h3 className="text-xl font-medium text-gray-700 mb-4">¿Buscabas alguno de nuestros tours?</h3>
+              <h3 className="text-xl font-medium text-gray-700 mb-4">{t('notFound.lookingFor', '¿Buscabas alguno de nuestros tours?')}</h3>
               <div className="flex flex-wrap gap-3 justify-center">
-                <Link to="/tours/zurich" title="Tour de Zúrich">
-                  <Button variant="outline" size="sm">Tour de Zúrich</Button>
+                <Link to={`${langPrefix}/tours/zurich`} title={t('tours.zurich', 'Tour de Zúrich')}>
+                  <Button variant="outline" size="sm">{t('tours.zurich', 'Tour de Zúrich')}</Button>
                 </Link>
-                <Link to="/tours/alpes" title="Tour de los Alpes Suizos">
-                  <Button variant="outline" size="sm">Tour Alpes Suizos</Button>
+                <Link to={`${langPrefix}/tours/alpes`} title={t('tours.alps', 'Tour de los Alpes Suizos')}>
+                  <Button variant="outline" size="sm">{t('tours.alps', 'Tour Alpes Suizos')}</Button>
                 </Link>
-                <Link to="/tours/appenzell" title="Tour de Appenzell">
-                  <Button variant="outline" size="sm">Tour de Appenzell</Button>
+                <Link to={`${langPrefix}/tours/appenzell`} title={t('tours.appenzell', 'Tour de Appenzell')}>
+                  <Button variant="outline" size="sm">{t('tours.appenzell', 'Tour de Appenzell')}</Button>
                 </Link>
-                <Link to="/tours" title="Ver todos los tours">
-                  <Button variant="outline" size="sm">Ver todos los tours</Button>
+                <Link to={`${langPrefix}/tours`} title={t('tours.viewAll', 'Ver todos los tours')}>
+                  <Button variant="outline" size="sm">{t('tours.viewAll', 'Ver todos los tours')}</Button>
                 </Link>
               </div>
             </div>
