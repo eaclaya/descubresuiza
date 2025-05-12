@@ -15,15 +15,10 @@
     "book": "Book",
     "languageSelector": "Language Selector",
     "selectLanguage": "Select Language",
-    "cart": "My Cart",
-    "menu": "Menu",
-    "closeMenu": "Close Menu",
-    "openSubmenu": "Open submenu for {name}",
-    "closeSubmenu": "Close submenu for {name}",
     "language": "Language"
   },
   "tours": {
-    "zurich": "Zurich Tour",
+    "zurich": "Zurich",
     "alps": "Swiss Alps",
     "appenzell": "Appenzell",
     "combined": "Combined Tours",
@@ -56,31 +51,6 @@
     "requestBudget": "Request budget",
     "viewItinerary": "View itinerary",
     "customBudget": "Custom budget",
-    "itinerary": "Itinerary",
-    "information": "Information",
-    "map": "Map",
-    "pricing": "Pricing",
-    "reviews": "Reviews",
-    "faq": "FAQ",
-    "details": "Details",
-    "includes": "Included",
-    "notIncludes": "Not Included",
-    "bookNow": "Book Now",
-    "selectDate": "Select Date",
-    "duration": "Duration",
-    "tourDuration": "{{hours}} hours",
-    "people": "People",
-    "location": "Location",
-    "languages": "Languages",
-    "activities": "Activities",
-    "perPerson": "per person",
-    "regularPrice": "Regular price",
-    "discountedPrice": "Discounted price",
-    "save": "Save",
-    "groupPricing": "Group Tour",
-    "privatePricing": "Private Tour",
-    "photoSessionPricing": "Photo Session",
-    "moreInfo": "More Info",
     "requestReceived": "Request received",
     "redirectingToContact": "We'll redirect you to our contact form"
   },
@@ -114,8 +84,7 @@
     "contactDirectly": "You can also contact us directly through our form",
     "contactForm": "through our form",
     "planSelected": "Selected plan:",
-    "selectPlanMsg": "Please select a plan above before continuing with your quote request.",
-    "interestedInPlan": "I'm interested in the plan \"{planName}\" for the tour {tourTitle}."
+    "selectPlanMsg": "Please select a plan above before continuing with your quote request."
   },
   "footer": {
     "description": "Personalized tours to discover the beauty and culture of Switzerland with expert guides in English. Since 2019 creating unique experiences in the heart of Europe.",
@@ -135,10 +104,6 @@
     "termsAndConditions": "Terms and Conditions",
     "privacyPolicy": "Privacy Policy",
     "cookiePolicy": "Cookie Policy"
-  },
-  "common": {
-    "error": "Error",
-    "success": "Success"
   },
   "contact": {
     "title": "Contact Us",
@@ -310,28 +275,6 @@
       "contact": "Contact now",
       "viewTours": "View all tours",
       "taxIncluded": "All our tours include taxes and can be customized according to your preferences"
-    },
-    "cards": {
-      "transfers": {
-        "title": "Transfers",
-        "description": "Comfortable and punctual transportation service throughout Switzerland.",
-        "features": ["Luxury vehicles", "Experienced drivers", "24/7 service", "Competitive rates"]
-      },
-      "guides": {
-        "title": "Tour Guides",
-        "description": "Expert local guides with deep knowledge of Swiss culture and history.",
-        "features": ["Multilingual guides", "Tailored experiences", "Hidden gems", "Insider knowledge"]
-      },
-      "photoSessions": {
-        "title": "Photo Sessions",
-        "description": "Professional photography service to immortalize your Swiss adventure.",
-        "features": ["Professional equipment", "Scenic locations", "Digital delivery", "Print options"]
-      },
-      "consultancy": {
-        "title": "Travel Consultancy",
-        "description": "Personalized advice to optimize your travel time and budget in Switzerland.",
-        "features": ["Itinerary planning", "Accommodation booking", "Restaurant recommendations", "Activity scheduling"]
-      }
     }
   },
   "toursCTA": {
@@ -369,20 +312,171 @@
     "support": "24/7 Support",
     "freeCancellation": "Free cancellation"
   },
-  "legal": {
-    "termsTitle": "Terms and Conditions",
-    "privacyTitle": "Privacy Policy",
-    "cookiesTitle": "Cookie Policy",
-    "lastUpdated": "Last updated",
-    "introduction": "Introduction",
-    "generalTerms": "General Terms",
-    "bookingProcess": "Booking Process",
-    "cancellationPolicy": "Cancellation Policy",
-    "responsabilities": "Responsibilities",
-    "infoCollection": "Information Collection",
-    "infoUsage": "Information Usage",
-    "dataProtection": "Data Protection",
-    "cookiesUsage": "Cookies Usage",
-    "cookiesManagement": "Cookies Management"
+  "specs": {
+    "title": "Experience Switzerland like never before",
+    "description": "Our tours are designed to offer you the best experience with all guarantees and facilities",
+    "dates": {
+      "title": "Available dates",
+      "description": "Tours available every day of the year. Book up to 48h in advance."
+    },
+    "safety": {
+      "title": "Maximum security",
+      "description": "Regularly sanitized vehicles equipped with all required safety measures."
+    },
+    "payment": {
+      "title": "Flexible payment",
+      "description": "Pay online with credit card or PayPal. We also accept bank transfers."
+    },
+    "duration": {
+      "title": "Adapted duration",
+      "description": "Tours of different durations adapted to your needs, from 4 hours to several days."
+    },
+    "features": {
+      "multilingual": {
+        "title": "Multilingual expert guides",
+        "description": "We have multilingual tour guides who speak English, Spanish, French, Italian and Arabic. Indicate your language preference when booking."
+      },
+      "customized": {
+        "title": "Customized tours",
+        "description": "We adapt our routes to your specific preferences and needs."
+      },
+      "transport": {
+        "title": "Premium transport",
+        "description": "Comfortable and spacious Mercedes-Benz vehicles with WiFi and drinks included."
+      },
+      "authentic": {
+        "title": "Authentic experiences",
+        "description": "Discover the true Swiss culture away from the crowded tourist routes."
+      }
+    }
+  },
+  "destinations": {
+    "badge": "Explore Switzerland",
+    "title": "Explore the Best of Switzerland",
+    "description": "Discover the most impressive destinations Switzerland has to offer, from historic cities to natural wonders in the Alps.",
+    "viewAll": "View all destinations",
+    "prevButton": "Previous destinations",
+    "nextButton": "Next destinations",
+    "pageLabel": "Page",
+    "zurich": {
+      "name": "Zurich",
+      "description": "Switzerland's largest city, combining a vibrant urban environment with beautiful natural landscapes."
+    },
+    "alps": {
+      "name": "Swiss Alps",
+      "description": "Majestic mountains with snow-capped peaks, glaciers and impressive panoramic views."
+    },
+    "interlaken": {
+      "name": "Interlaken",
+      "description": "Tourist city located between lakes Thun and Brienz, gateway to the mountains."
+    },
+    "lucerne": {
+      "name": "Lucerne",
+      "description": "Picturesque city with the famous Chapel Bridge and surrounded by the Lake of the Four Cantons."
+    },
+    "grindelwald": {
+      "name": "Grindelwald",
+      "description": "Alpine village with impressive views of the glacier and the north face of the Eiger."
+    },
+    "bern": {
+      "name": "Bern",
+      "description": "The capital of Switzerland with its beautiful old town, declared a World Heritage Site."
+    },
+    "lausanne": {
+      "name": "Lausanne",
+      "description": "Olympic city on the shores of Lake Geneva, headquarters of the International Olympic Committee."
+    },
+    "zermatt": {
+      "name": "Zermatt",
+      "description": "Famous alpine village at the foot of the Matterhorn, known for its ski resorts."
+    }
+  },
+  "ctaSection": {
+    "mainTitle": "Explore the Best of Switzerland",
+    "title": "Looking for a unique experience in Switzerland?",
+    "description": "We design custom tours that perfectly adapt to your interests, time and budget. Our local guides will take you to discover the true essence of Switzerland.",
+    "features": {
+      "dates": {
+        "title": "Flexible Dates",
+        "description": "Travel whenever you want, we still have availability for {currentYear} and {nextYear}."
+      },
+      "safety": {
+        "title": "Safety Guarantee",
+        "description": "Cancellation up to 24 hours in advance."
+      },
+      "service": {
+        "title": "Personalized Service",
+        "description": "Individual attention to create the perfect experience for you."
+      }
+    },
+    "form": {
+      "title": "Create your custom tour",
+      "description": "Tell us what you'd like to see and do in Switzerland, and together we'll design the perfect journey. Our local experts will advise you without commitment.",
+      "button": "Request a proposal with no commitment",
+      "response": "Response in less than 24 hours",
+      "benefits": {
+        "itinerary": "Personalized itinerary according to your interests",
+        "guide": "Private guide in your language throughout the trip",
+        "duration": "Duration and dates adapted to your availability",
+        "accommodation": "Accommodation proposals according to your budget"
+      }
+    }
+  },
+  "fleet": {
+    "badge": "Travel with Style and Comfort",
+    "title": "Our Vehicle Fleet",
+    "description": "Enjoy the best travel experience in our modern fleet of Mercedes-Benz vehicles, equipped with all the comforts for your journey through Switzerland.",
+    "premium": "Mercedes-Benz Premium Fleet",
+    "premiumDescription": "At Discover Switzerland, quality and comfort are our priority. Our fleet of Mercedes-Benz vehicles combines elegance and functionality to ensure your experience in Switzerland is perfect from the first moment.",
+    "viewAllFleet": "View Our Entire Fleet",
+    "qualityCertified": "Certified Quality Service",
+    "vehicleImageAlt": "Mercedes-Benz Vehicle {index}",
+    "prevVehicle": "Previous vehicle",
+    "nextVehicle": "Next vehicle",
+    "goToVehicle": "Go to vehicle {index}",
+    "tripAdvisorRating": "5.0/5 on TripAdvisor",
+    "tripAdvisorDescription": "Discover the authentic experiences of our clients on TripAdvisor. More than 400 verified reviews endorse the quality of our service and the exceptional nature of our experiences in Switzerland.",
+    "viewAllReviews": "View all reviews on TripAdvisor",
+    "travelersChoice": "Travelers' Choice 2024",
+    "travelersChoiceDescription": "Among the top 10% of attractions worldwide",
+    "features": {
+      "comfort": {
+        "title": "Maximum Comfort",
+        "description": "Ergonomic seats, advanced climate control and generous interior space for you to enjoy every kilometer."
+      },
+      "safety": {
+        "title": "Guaranteed Safety",
+        "description": "Vehicles equipped with the most advanced safety systems and professional drivers."
+      },
+      "capacity": {
+        "title": "Adaptable Capacity",
+        "description": "Different models and configurations for groups of all sizes, from couples to groups of up to 7 people."
+      }
+    }
+  },
+  "reviews": {
+    "badge": "Testimonials",
+    "title": "What our travelers say",
+    "description": "Thousands of people have already discovered Switzerland with us. Visit our profile on TripAdvisor to see all verified reviews from our customers.",
+    "viewAllButton": "View all our reviews",
+    "bookButton": "Book your experience",
+    "tripadvisor": {
+      "viewAll": "View all reviews on TripAdvisor",
+      "rating": "5.0 (432 reviews)"
+    },
+    "experience": {
+      "badge": "The Swiss Experience",
+      "title": "Numbers that speak for themselves",
+      "description": "Over the years, we have established ourselves as specialists in travel to Switzerland, offering quality experiences and creating unforgettable moments for our clients."
+    },
+    "stats": {
+      "years": "Years of experience",
+      "tours": "Tours completed"
+    },
+    "award": {
+      "title": "TripAdvisor Travelers' Choice",
+      "description": "We are proud to have been recognized with the prestigious TripAdvisor Travelers' Choice award, which positions us among the top 10% of the world's best attractions.",
+      "button": "Read reviews"
+    }
   }
 }

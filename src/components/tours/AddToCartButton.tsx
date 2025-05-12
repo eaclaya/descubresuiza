@@ -23,7 +23,7 @@ interface AddToCartButtonProps {
 }
 
 const AddToCartButton = ({ tourId, tourTitle }: AddToCartButtonProps) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { currentLanguage } = useLanguage();
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();

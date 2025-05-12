@@ -4,69 +4,72 @@ import { ChevronRight, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-
-const destinations = [
-  {
-    id: 1,
-    name: "Zúrich",
-    image: "https://images.unsplash.com/photo-1515488764276-beab7607c1e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    description: "La mayor ciudad de Suiza, combina un vibrante entorno urbano con hermosos paisajes naturales.",
-    link: "/tours/zurich"
-  },
-  {
-    id: 2,
-    name: "Los Alpes Suizos",
-    image: "/lovable-uploads/49602c0e-ff64-4619-972a-b95864e1ae19.png", // Updated image
-    description: "Majestuosas montañas con picos nevados, glaciares y vistas panorámicas impresionantes.",
-    link: "/tours/alpes"
-  },
-  {
-    id: 3,
-    name: "Interlaken",
-    image: "/lovable-uploads/221b27b7-d736-4f11-9425-109fce9391ff.png",
-    description: "Ciudad turística ubicada entre los lagos Thun y Brienz, puerta de entrada a las montañas.",
-    link: "/tours/personalizado"
-  },
-  {
-    id: 4,
-    name: "Lucerna",
-    image: "/lovable-uploads/8e081e22-9636-4136-8172-703fc79b9b48.png",
-    description: "Pintoresca ciudad con el famoso Puente de la Capilla y rodeada por el lago de los Cuatro Cantones.",
-    link: "/tours/personalizado"
-  },
-  {
-    id: 5,
-    name: "Grindelwald",
-    image: "/lovable-uploads/bc26a535-21fb-4932-b466-6c6c02c3f0d9.png",
-    description: "Aldea alpina con vistas impresionantes al glaciar y la cara norte del Eiger.",
-    link: "/tours/personalizado"
-  },
-  {
-    id: 6,
-    name: "Berna",
-    image: "/lovable-uploads/b973532c-c1ca-4f8b-930c-0ccda7c26c59.png",
-    description: "La capital de Suiza con su hermoso casco antiguo, declarado Patrimonio de la Humanidad.",
-    link: "/tours/personalizado"
-  },
-  {
-    id: 7,
-    name: "Lausana",
-    image: "/lovable-uploads/de7ad7f8-0ca6-457f-b085-ff3ac124b117.png",
-    description: "Ciudad olímpica a orillas del Lago Lemán, sede del Comité Olímpico Internacional.",
-    link: "/tours/personalizado"
-  },
-  {
-    id: 8,
-    name: "Zermatt",
-    image: "/lovable-uploads/e007e3e6-e530-4d83-9181-5dc0ec89a7ba.png",
-    description: "Famoso pueblo alpino al pie del Matterhorn, conocido por sus estaciones de esquí.",
-    link: "/tours/personalizado"
-  }
-];
+import { useTranslation } from "react-i18next";
 
 const DestinationsSection = () => {
+  const { t } = useTranslation();
   const [currentPage, setCurrentPage] = useState(0);
   const itemsPerPage = 4;
+  
+  const destinations = [
+    {
+      id: 1,
+      name: t('destinations.zurich.name'),
+      image: "https://images.unsplash.com/photo-1515488764276-beab7607c1e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      description: t('destinations.zurich.description'),
+      link: "/tours/zurich"
+    },
+    {
+      id: 2,
+      name: t('destinations.alps.name'),
+      image: "/lovable-uploads/49602c0e-ff64-4619-972a-b95864e1ae19.png",
+      description: t('destinations.alps.description'),
+      link: "/tours/alpes"
+    },
+    {
+      id: 3,
+      name: t('destinations.interlaken.name'),
+      image: "/lovable-uploads/221b27b7-d736-4f11-9425-109fce9391ff.png",
+      description: t('destinations.interlaken.description'),
+      link: "/tours/personalizado"
+    },
+    {
+      id: 4,
+      name: t('destinations.lucerne.name'),
+      image: "/lovable-uploads/8e081e22-9636-4136-8172-703fc79b9b48.png",
+      description: t('destinations.lucerne.description'),
+      link: "/tours/personalizado"
+    },
+    {
+      id: 5,
+      name: t('destinations.grindelwald.name'),
+      image: "/lovable-uploads/bc26a535-21fb-4932-b466-6c6c02c3f0d9.png",
+      description: t('destinations.grindelwald.description'),
+      link: "/tours/personalizado"
+    },
+    {
+      id: 6,
+      name: t('destinations.bern.name'),
+      image: "/lovable-uploads/b973532c-c1ca-4f8b-930c-0ccda7c26c59.png",
+      description: t('destinations.bern.description'),
+      link: "/tours/personalizado"
+    },
+    {
+      id: 7,
+      name: t('destinations.lausanne.name'),
+      image: "/lovable-uploads/de7ad7f8-0ca6-457f-b085-ff3ac124b117.png",
+      description: t('destinations.lausanne.description'),
+      link: "/tours/personalizado"
+    },
+    {
+      id: 8,
+      name: t('destinations.zermatt.name'),
+      image: "/lovable-uploads/e007e3e6-e530-4d83-9181-5dc0ec89a7ba.png",
+      description: t('destinations.zermatt.description'),
+      link: "/tours/personalizado"
+    }
+  ];
+
   const totalPages = Math.ceil(destinations.length / itemsPerPage);
 
   const nextPage = () => {
@@ -84,13 +87,13 @@ const DestinationsSection = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
-            Explora Suiza
+            {t('destinations.badge')}
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-            Explora lo Mejor de Suiza
+            {t('destinations.title')}
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Descubre los destinos más impresionantes que Suiza tiene para ofrecer, desde ciudades históricas hasta maravillas naturales en los Alpes.
+            {t('destinations.description')}
           </p>
         </div>
 
@@ -123,15 +126,15 @@ const DestinationsSection = () => {
           </div>
 
           <div className="flex justify-center items-center mt-8 space-x-2">
-            <button onClick={prevPage} className="p-2 rounded-full bg-gray-200 hover:bg-gray-300 text-gray-800 transition-colors" aria-label="Destinos anteriores">
+            <button onClick={prevPage} className="p-2 rounded-full bg-gray-200 hover:bg-gray-300 text-gray-800 transition-colors" aria-label={t('destinations.prevButton')}>
               <ChevronLeft className="h-5 w-5" />
             </button>
 
             {Array.from({
               length: totalPages
-            }).map((_, index) => <button key={index} onClick={() => setCurrentPage(index)} className={`w-2.5 h-2.5 rounded-full transition-colors ${currentPage === index ? "bg-red-600" : "bg-gray-300 hover:bg-gray-400"}`} aria-label={`Página ${index + 1}`} />)}
+            }).map((_, index) => <button key={index} onClick={() => setCurrentPage(index)} className={`w-2.5 h-2.5 rounded-full transition-colors ${currentPage === index ? "bg-red-600" : "bg-gray-300 hover:bg-gray-400"}`} aria-label={`${t('destinations.pageLabel')} ${index + 1}`} />)}
 
-            <button onClick={nextPage} className="p-2 rounded-full bg-gray-200 hover:bg-gray-300 text-gray-800 transition-colors" aria-label="Siguientes destinos">
+            <button onClick={nextPage} className="p-2 rounded-full bg-gray-200 hover:bg-gray-300 text-gray-800 transition-colors" aria-label={t('destinations.nextButton')}>
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
@@ -140,7 +143,7 @@ const DestinationsSection = () => {
         <div className="mt-12 text-center">
           <Button asChild className="bg-red-600 hover:bg-red-700 text-white px-8 py-6">
             <Link to="/experiencias">
-              Ver todos los destinos <ChevronRight className="ml-2 h-5 w-5" />
+              {t('destinations.viewAll')} <ChevronRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>
         </div>
