@@ -28,11 +28,9 @@ const ContactoPage: React.FC = () => {
         <meta name="keywords" content="contact switzerland tours, swiss travel experts, book switzerland tour, discover switzerland contact" />
         <link rel="canonical" href={canonicalUrl} />
         
-        {/* Alternative languages */}
+        {/* Alternative languages - removed German and French */}
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/contacto" />
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/contacto" />
-        <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/contacto" />
-        <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/contacto" />
       </Helmet>
       <Contacto />
     </>

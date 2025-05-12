@@ -13,8 +13,8 @@ i18n
   .use(initReactI18next)
   // Inicializa i18n
   .init({
-    // Idiomas soportados
-    supportedLngs: ['es', 'en', 'de', 'fr'],
+    // Idiomas soportados (removed German and French)
+    supportedLngs: ['es', 'en'],
     // Idioma por defecto
     fallbackLng: 'es',
     // Nivel de debug

@@ -12,7 +12,7 @@ const CTASection = () => {
   const nextYear = currentYear + 1;
   
   // Prepare contact path with current language prefix
-  const contactPath = currentLanguage.code === 'es' ? '/contacto' : `/${currentLanguage.code}/contacto`;
+  const contactPath = currentLanguage.code === 'es' ? '/contacto' : `/en/contacto`;
   
   return <section className="relative overflow-hidden bg-gradient-to-r from-red-700 to-red-900 py-24" id="custom-tour">
       <div className="absolute inset-0 bg-[url('/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg')] bg-cover bg-center opacity-20"></div>

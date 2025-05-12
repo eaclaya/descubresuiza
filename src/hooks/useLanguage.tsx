@@ -2,12 +2,10 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 
-// Define los idiomas soportados
+// Define los idiomas soportados (removed German and French)
 export const languages = [
   { code: 'es', name: 'Español' },
-  { code: 'en', name: 'English' },
-  { code: 'de', name: 'Deutsch' },
-  { code: 'fr', name: 'Français' }
+  { code: 'en', name: 'English' }
 ];
 
 export const useLanguage = () => {
@@ -23,7 +21,7 @@ export const useLanguage = () => {
       
       // Update routes to reflect language change
       const currentPath = location.pathname;
-      const languagePrefixRegex = /^\/(es|en|de|fr)/;
+      const languagePrefixRegex = /^\/(es|en)/; // Updated to only include es and en
       
       let newPath;
       if (languagePrefixRegex.test(currentPath)) {

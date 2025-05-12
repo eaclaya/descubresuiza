@@ -30,7 +30,7 @@ const AddToCartButton = ({ tourId, tourTitle }: AddToCartButtonProps) => {
   const navigate = useNavigate();
   
   // Prepare contact path with current language prefix
-  const contactPath = currentLanguage.code === 'es' ? '/contacto' : `/${currentLanguage.code}/contacto`;
+  const contactPath = currentLanguage.code === 'es' ? '/contacto' : `/en/contacto`;
   
   const handleRequestBudget = () => {
     setLoading(true);

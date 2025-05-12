@@ -3,21 +3,33 @@ import { Link } from "react-router-dom";
 import { Flame, Wand2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export function TopNav({ className }: { className?: string }) {
   const { t } = useTranslation();
+  const { currentLanguage } = useLanguage();
+  
+  // Define base paths with language prefix
+  const langPrefix = currentLanguage.code === 'es' ? '' : `/${currentLanguage.code}`;
+  const homePath = langPrefix ? langPrefix : '/';
+  const toursPath = `${langPrefix}/tours`;
+  const customTourPath = `${langPrefix}/tours/personalizado`;
+  const servicesPath = `${langPrefix}/servicios`;
+  const experiencesPath = `${langPrefix}/experiencias`;
+  const aboutPath = `${langPrefix}/sobre-nosotros`;
+  const contactPath = `${langPrefix}/contacto`;
   
   return (
     <nav className={cn("flex items-center gap-x-3 lg:gap-x-4", className)}>
       <Link
-        to="/"
+        to={homePath}
         className="text-sm font-medium transition-colors hover:text-red-600"
         title={t('navigation.home')}
       >
         {t('navigation.home')}
       </Link>
       <Link
-        to="/tours"
+        to={toursPath}
         className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
         title={t('navigation.tours')}
       >
@@ -28,7 +40,7 @@ export function TopNav({ className }: { className?: string }) {
         </span>
       </Link>
       <Link
-        to="/tours/personalizado"
+        to={customTourPath}
         className="text-sm font-medium transition-colors hover:text-red-600 flex items-center bg-red-50 px-2 py-1 rounded-full"
         title={t('navigation.customTour')}
       >
@@ -36,28 +48,28 @@ export function TopNav({ className }: { className?: string }) {
         <span className="whitespace-nowrap">{t('navigation.customTour')}</span>
       </Link>
       <Link
-        to="/servicios"
+        to={servicesPath}
         className="text-sm font-medium transition-colors hover:text-red-600 hidden sm:block"
         title={t('navigation.services')}
       >
         {t('navigation.services')}
       </Link>
       <Link
-        to="/experiencias"
+        to={experiencesPath}
         className="text-sm font-medium transition-colors hover:text-red-600 hidden sm:block"
         title={t('navigation.experiences')}
       >
         {t('navigation.experiences')}
       </Link>
       <Link
-        to="/sobre-nosotros"
+        to={aboutPath}
         className="hidden md:block text-sm font-medium transition-colors hover:text-red-600"
         title={t('navigation.about')}
       >
         {t('navigation.about')}
       </Link>
       <Link
-        to="/contacto"
+        to={contactPath}
         className="hidden md:block text-sm font-medium transition-colors hover:text-red-600"
         title={t('navigation.contact')}
       >
