@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 interface TourPlanOption {
   regular: number;
@@ -25,6 +26,7 @@ export interface TourPricingProps {
 
 const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle, tourImage }) => {
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [selectedPlan, setSelectedPlan] = useState<string | null>(
     tourPlans.group ? "group" : tourPlans.private ? "private" : "photoSession"
   );
@@ -32,13 +34,13 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle,
   const getPlanName = (planType: string): string => {
     switch (planType) {
       case "group":
-        return "Tour en grupo";
+        return t('tours.pricing.groupTour');
       case "private":
-        return "Tour privado";
+        return t('tours.pricing.privateTour');
       case "photoSession":
-        return "Tour con fotógrafo";
+        return t('tours.pricing.photoTour');
       default:
-        return "Plan desconocido";
+        return t('tours.pricing.unknownPlan');
     }
   };
 
@@ -52,15 +54,15 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle,
     document.dispatchEvent(event);
     
     toast({
-      title: "Plan seleccionado",
-      description: `Has seleccionado: ${getPlanName(planType)}`,
+      title: t('tours.pricing.planSelected'),
+      description: `${t('tours.pricing.youSelected')}: ${getPlanName(planType)}`,
       duration: 3000,
     });
   };
 
   return (
     <div className="space-y-4">
-      <h3 className="text-lg font-semibold">Selecciona una opción:</h3>
+      <h3 className="text-lg font-semibold">{t('tours.pricing.selectOption')}:</h3>
       
       <RadioGroup 
         value={selectedPlan || undefined} 
@@ -93,15 +95,15 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle,
                       <ul className="space-y-1">
                         <li className="flex items-center">
                           <Check className="w-4 h-4 text-green-500 mr-2" />
-                          Grupo pequeño {tourId === "alpes" ? "(máx. 8 personas)" : "(máx. 7 personas)"}
+                          {t('tours.pricing.smallGroup')} {tourId === "alpes" ? t('tours.pricing.maxPeopleAlps') : t('tours.pricing.maxPeopleDefault')}
                         </li>
                         <li className="flex items-center">
                           <Check className="w-4 h-4 text-green-500 mr-2" />
-                          Guía multilingüe
+                          {t('tours.pricing.multilingualGuide')}
                         </li>
                         <li className="flex items-center">
                           <X className="w-4 h-4 text-red-500 mr-2" />
-                          Sin personalización
+                          {t('tours.pricing.noCustomization')}
                         </li>
                       </ul>
                     )}
@@ -110,15 +112,15 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle,
                       <ul className="space-y-1">
                         <li className="flex items-center">
                           <Check className="w-4 h-4 text-green-500 mr-2" />
-                          Exclusivo para ti y tus acompañantes
+                          {t('tours.pricing.exclusiveForYou')}
                         </li>
                         <li className="flex items-center">
                           <Check className="w-4 h-4 text-green-500 mr-2" />
-                          Personaliza el itinerario
+                          {t('tours.pricing.customizeItinerary')}
                         </li>
                         <li className="flex items-center">
                           <Check className="w-4 h-4 text-green-500 mr-2" />
-                          Elige tu idioma preferido
+                          {t('tours.pricing.chooseLanguage')}
                         </li>
                       </ul>
                     )}
@@ -127,15 +129,15 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle,
                       <ul className="space-y-1">
                         <li className="flex items-center">
                           <Check className="w-4 h-4 text-green-500 mr-2" />
-                          Tour privado con todas sus ventajas
+                          {t('tours.pricing.privateTourBenefits')}
                         </li>
                         <li className="flex items-center">
                           <Check className="w-4 h-4 text-green-500 mr-2" />
-                          Fotógrafo profesional incluido
+                          {t('tours.pricing.professionalPhotographer')}
                         </li>
                         <li className="flex items-center">
                           <Check className="w-4 h-4 text-green-500 mr-2" />
-                          Recibe 50+ fotos editadas
+                          {t('tours.pricing.editedPhotos')}
                         </li>
                       </ul>
                     )}
@@ -150,7 +152,7 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle,
       {selectedPlan && (
         <div className="mt-6">
           <p className="text-sm text-center text-gray-600">
-            Selecciona una fecha y opciones adicionales a continuación para continuar con tu reserva.
+            {t('tours.pricing.selectDateAndOptions')}
           </p>
         </div>
       )}
