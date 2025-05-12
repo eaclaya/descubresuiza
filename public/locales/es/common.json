@@ -40,7 +40,10 @@
     "tabs": {
       "all": "Todos los Tours",
       "group": "Tours Grupales",
-      "private": "Tours Privados"
+      "private": "Tours Privados",
+      "description": "Descripción",
+      "itinerary": "Itinerario",
+      "included": "Incluido/No incluido"
     },
     "featured": "Destacado",
     "groupTour": "Tour Grupal",
@@ -52,7 +55,26 @@
     "viewItinerary": "Ver itinerario",
     "customBudget": "Presupuesto personalizado",
     "requestReceived": "Solicitud recibida",
-    "redirectingToContact": "Te redirigiremos a nuestro formulario de contacto"
+    "redirectingToContact": "Te redirigiremos a nuestro formulario de contacto",
+    "aboutThisTour": "Sobre este tour",
+    "showMore": "Mostrar más",
+    "showLess": "Mostrar menos",
+    "tourFeatures": "Características del tour",
+    "activities": "Actividades",
+    "location": "Ubicación",
+    "faq": "Preguntas frecuentes",
+    "detailedItinerary": "Itinerario detallado",
+    "noItineraryInfo": "No hay información de itinerario disponible para este tour.",
+    "tourIncludes": "¿Qué incluye este tour?",
+    "included": "Incluido",
+    "notIncluded": "No incluido",
+    "noInfoAvailable": "No hay información disponible.",
+    "bookThisTour": "Reserva este tour",
+    "maxPeople": "Máx. {{count}} personas",
+    "viewOnTripadvisor": "Ver en TripAdvisor",
+    "notFound": "Tour no encontrado",
+    "tourNotExistsOrRemoved": "Lo sentimos, el tour que buscas no existe o ha sido eliminado.",
+    "viewAllTours": "Ver todos los tours"
   },
   "servicesMenu": {
     "transfers": "Traslados",

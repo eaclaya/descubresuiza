@@ -40,7 +40,10 @@
     "tabs": {
       "all": "All Tours",
       "group": "Group Tours",
-      "private": "Private Tours"
+      "private": "Private Tours",
+      "description": "Description",
+      "itinerary": "Itinerary",
+      "included": "Included/Not included"
     },
     "featured": "Featured",
     "groupTour": "Group Tour",
@@ -52,7 +55,26 @@
     "viewItinerary": "View itinerary",
     "customBudget": "Custom budget",
     "requestReceived": "Request received",
-    "redirectingToContact": "We'll redirect you to our contact form"
+    "redirectingToContact": "We'll redirect you to our contact form",
+    "aboutThisTour": "About this tour",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "tourFeatures": "Tour features",
+    "activities": "Activities",
+    "location": "Location",
+    "faq": "Frequently Asked Questions",
+    "detailedItinerary": "Detailed itinerary",
+    "noItineraryInfo": "No itinerary information available for this tour.",
+    "tourIncludes": "What includes this tour?",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "noInfoAvailable": "No information available.",
+    "bookThisTour": "Book this tour",
+    "maxPeople": "Max. {{count}} people",
+    "viewOnTripadvisor": "View on TripAdvisor",
+    "notFound": "Tour not found",
+    "tourNotExistsOrRemoved": "Sorry, the tour you are looking for does not exist or has been removed.",
+    "viewAllTours": "View all tours"
   },
   "servicesMenu": {
     "transfers": "Transfers",

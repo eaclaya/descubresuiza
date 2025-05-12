@@ -21,6 +21,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export interface TourDetailProps {
   tourId?: string;
@@ -476,6 +478,8 @@ const TourDetail: React.FC<TourDetailProps> = ({
   moveBookingFormUp = false,
   tourImage
 }) => {
+  const { t } = useTranslation();
+  const { currentLanguage } = useLanguage();
   const params = useParams();
   const {
     toast
@@ -525,10 +529,10 @@ const TourDetail: React.FC<TourDetailProps> = ({
         <Header />
         <main className="flex-grow container mx-auto px-4 py-8">
           <div className="text-center py-10">
-            <h1 className="text-3xl font-bold text-red-600">Tour no encontrado</h1>
-            <p className="mt-4 text-gray-600">Lo sentimos, el tour que estás buscando no existe o ha sido eliminado.</p>
+            <h1 className="text-3xl font-bold text-red-600">{t('tours.notFound')}</h1>
+            <p className="mt-4 text-gray-600">{t('tours.tourNotExistsOrRemoved')}</p>
             <Button className="mt-6">
-              <Link to="/tours">Ver todos los tours</Link>
+              <Link to="/tours">{t('tours.viewAllTours')}</Link>
             </Button>
           </div>
         </main>
@@ -536,7 +540,18 @@ const TourDetail: React.FC<TourDetailProps> = ({
       </div>;
   }
 
+  // Build canonical URL based on the current language
+  const canonicalUrl = `https://descubresuiza.com${currentLanguage.code !== 'es' ? '/' + currentLanguage.code : ''}/tours/${tourId}`;
+
   return <div className="min-h-screen flex flex-col">
+      <Helmet>
+        <title>{tour.title} | {currentLanguage.code === 'es' ? 'Descubre Suiza' : 'Discover Switzerland'}</title>
+        <meta name="description" content={tour.description.substring(0, 160)} />
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="es" href={`https://descubresuiza.com/tours/${tourId}`} />
+        <link rel="alternate" hrefLang="en" href={`https://descubresuiza.com/en/tours/${tourId}`} />
+      </Helmet>
+      
       <Header />
       <main className="flex-grow">
         <div className="container mx-auto px-4 py-[10px]">
@@ -557,7 +572,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
               
               {tour.maxPeople && <div className="flex items-center text-gray-600">
                   <Users className="w-5 h-5 mr-1" />
-                  <span>Máx. {tour.maxPeople} personas</span>
+                  <span>{t('tours.maxPeople', {count: tour.maxPeople})}</span>
                 </div>}
               
               {tour.languages && tour.languages.length > 0 && <div className="flex items-center text-gray-600">
@@ -580,7 +595,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
                 rel="noopener noreferrer" 
                 className="flex items-center text-green-600 hover:text-green-800 transition-colors"
               >
-                <span>Ver en TripAdvisor</span>
+                <span>{t('tours.viewOnTripadvisor')}</span>
                 <ExternalLink className="w-4 h-4 ml-1" />
               </a>
             </div>
@@ -592,15 +607,15 @@ const TourDetail: React.FC<TourDetailProps> = ({
               
               <Tabs defaultValue="descripcion" value={activeTab} onValueChange={setActiveTab} className="mb-8">
                 <TabsList className="w-full grid grid-cols-3 mb-4 my-[15px]">
-                  <TabsTrigger value="descripcion">Descripción</TabsTrigger>
-                  <TabsTrigger value="itinerario">Itinerario</TabsTrigger>
-                  <TabsTrigger value="incluido">Incluido/No incluido</TabsTrigger>
+                  <TabsTrigger value="descripcion">{t('tours.tabs.description')}</TabsTrigger>
+                  <TabsTrigger value="itinerario">{t('tours.tabs.itinerary')}</TabsTrigger>
+                  <TabsTrigger value="incluido">{t('tours.tabs.included')}</TabsTrigger>
                 </TabsList>
                 
                 <TabsContent value="descripcion" className="space-y-6">
                   <Card>
                     <CardHeader>
-                      <CardTitle>Sobre este tour</CardTitle>
+                      <CardTitle>{t('tours.aboutThisTour')}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="relative">
@@ -608,12 +623,15 @@ const TourDetail: React.FC<TourDetailProps> = ({
                           <p>{tour.description}</p>
                         </div>
                         {tour.description.length > 300 && <button onClick={() => setShowFullDescription(!showFullDescription)} className="flex items-center mt-2 text-red-600 hover:text-red-800 font-medium">
-                            {showFullDescription ? <>Mostrar menos <ChevronUp className="ml-1 w-4 h-4" /></> : <>Mostrar más <ChevronDown className="ml-1 w-4 h-4" /></>}
+                            {showFullDescription ? 
+                              <>{t('tours.showLess')} <ChevronUp className="ml-1 w-4 h-4" /></> : 
+                              <>{t('tours.showMore')} <ChevronDown className="ml-1 w-4 h-4" /></>
+                            }
                           </button>}
                       </div>
                       
                       {tour.features && tour.features.length > 0 && <div className="mt-6">
-                          <h3 className="font-semibold text-lg mb-3">Características del tour</h3>
+                          <h3 className="font-semibold text-lg mb-3">{t('tours.tourFeatures')}</h3>
                           <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
                             {tour.features.map((feature, index) => <li key={index} className="flex items-start">
                                 <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
@@ -626,7 +644,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
                   
                   {tour.activities && tour.activities.length > 0 && <Card>
                       <CardHeader>
-                        <CardTitle>Actividades</CardTitle>
+                        <CardTitle>{t('tours.activities')}</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <div className="flex flex-wrap gap-2">
@@ -639,7 +657,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
                   
                   {tour.location && <Card>
                       <CardHeader>
-                        <CardTitle>Ubicación</CardTitle>
+                        <CardTitle>{t('tours.location')}</CardTitle>
                       </CardHeader>
                       <CardContent>
                         {tour.lat && tour.lng && <TourMap lat={tour.lat} lng={tour.lng} zoom={10} />}
@@ -648,7 +666,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
                   
                   {tour.faq && tour.faq.length > 0 && <Card>
                       <CardHeader>
-                        <CardTitle>Preguntas frecuentes</CardTitle>
+                        <CardTitle>{t('tours.faq')}</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-4">
@@ -669,10 +687,13 @@ const TourDetail: React.FC<TourDetailProps> = ({
                 <TabsContent value="itinerario" id="itinerario">
                   <Card>
                     <CardHeader>
-                      <CardTitle>Itinerario detallado</CardTitle>
+                      <CardTitle>{t('tours.detailedItinerary')}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      {tour.stops && tour.stops.length > 0 ? <TourItinerary stops={tour.stops} /> : <p className="text-gray-600 italic">No hay información de itinerario disponible para este tour.</p>}
+                      {tour.stops && tour.stops.length > 0 ? 
+                        <TourItinerary stops={tour.stops} /> : 
+                        <p className="text-gray-600 italic">{t('tours.noItineraryInfo')}</p>
+                      }
                     </CardContent>
                   </Card>
                 </TabsContent>
@@ -680,34 +701,44 @@ const TourDetail: React.FC<TourDetailProps> = ({
                 <TabsContent value="incluido">
                   <Card>
                     <CardHeader>
-                      <CardTitle>¿Qué incluye este tour?</CardTitle>
+                      <CardTitle>{t('tours.tourIncludes')}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div>
                           <h3 className="font-semibold text-lg mb-3 flex items-center text-green-600">
                             <CheckCircle2 className="w-5 h-5 mr-2" />
-                            Incluido
+                            {t('tours.included')}
                           </h3>
-                          {tour.includedServices && tour.includedServices.length > 0 ? <ul className="space-y-2">
-                              {tour.includedServices.map((service, index) => <li key={index} className="flex items-start">
+                          {tour.includedServices && tour.includedServices.length > 0 ? 
+                            <ul className="space-y-2">
+                              {tour.includedServices.map((service, index) => 
+                                <li key={index} className="flex items-start">
                                   <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
                                   <span>{service}</span>
-                                </li>)}
-                            </ul> : <p className="text-gray-500 italic">No hay información disponible.</p>}
+                                </li>
+                              )}
+                            </ul> : 
+                            <p className="text-gray-500 italic">{t('tours.noInfoAvailable')}</p>
+                          }
                         </div>
                         
                         <div>
                           <h3 className="font-semibold text-lg mb-3 flex items-center text-gray-500">
                             <ChevronDown className="w-5 h-5 mr-2" />
-                            No incluido
+                            {t('tours.notIncluded')}
                           </h3>
-                          {tour.notIncludedServices && tour.notIncludedServices.length > 0 ? <ul className="space-y-2">
-                              {tour.notIncludedServices.map((service, index) => <li key={index} className="flex items-start text-gray-600">
+                          {tour.notIncludedServices && tour.notIncludedServices.length > 0 ? 
+                            <ul className="space-y-2">
+                              {tour.notIncludedServices.map((service, index) => 
+                                <li key={index} className="flex items-start text-gray-600">
                                   <span className="w-5 h-5 mr-2 flex-shrink-0 mt-0.5">-</span>
                                   <span>{service}</span>
-                                </li>)}
-                            </ul> : <p className="text-gray-500 italic">No hay información disponible.</p>}
+                                </li>
+                              )}
+                            </ul> : 
+                            <p className="text-gray-500 italic">{t('tours.noInfoAvailable')}</p>
+                          }
                         </div>
                       </div>
                     </CardContent>
@@ -719,7 +750,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
             <div className="lg:col-span-1">
               <Card className={`${makeStickyBookingForm ? 'lg:sticky lg:top-6' : ''}`}>
                 <CardHeader className="pb-3">
-                  <CardTitle>Reserva este tour</CardTitle>
+                  <CardTitle>{t('tours.bookThisTour')}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   {tour.tourPlans && (
