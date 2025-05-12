@@ -13,10 +13,12 @@ export const useLanguage = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  // Asegurar que siempre tengamos un idioma válido
   const currentLanguage = languages.find(lang => lang.code === i18n.language) || languages[0];
 
   const changeLanguage = (lang: { code: string; name: string }) => {
     if (lang.code !== i18n.language) {
+      // Primero cambiamos el idioma en i18next
       i18n.changeLanguage(lang.code);
       
       // Update routes to reflect language change

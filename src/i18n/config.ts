@@ -13,7 +13,7 @@ i18n
   .use(initReactI18next)
   // Inicializa i18n
   .init({
-    // Idiomas soportados (removed German and French)
+    // Idiomas soportados
     supportedLngs: ['es', 'en'],
     // Idioma por defecto
     fallbackLng: 'es',
@@ -21,9 +21,8 @@ i18n
     debug: process.env.NODE_ENV === 'development',
     // Opciones de detección de idioma
     detection: {
-      order: ['path', 'cookie', 'localStorage', 'navigator'],
-      caches: ['cookie', 'localStorage'],
-      lookupFromPathIndex: 0,
+      order: ['path', 'localStorage', 'navigator', 'cookie'],
+      caches: ['localStorage', 'cookie'],
     },
     // Opciones de backend
     backend: {
@@ -36,7 +35,7 @@ i18n
       escapeValue: false, // No es necesario con React
     },
     react: {
-      useSuspense: true,
+      useSuspense: false, // Cambiamos esto para evitar problemas de carga
     },
   });
 
