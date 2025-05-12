@@ -17,6 +17,68 @@
     "selectLanguage": "Seleccionar idioma",
     "language": "Idioma"
   },
+  "hero": {
+    "title": "Descubre Suiza",
+    "subtitle": "Tours privados con guías expertos",
+    "badge": "Tours disponibles todo el año",
+    "viewpoints": "Miradores Alpinos",
+    "viewpointsSubtitle": "Las mejores vistas panorámicas",
+    "zurich": "Ciudad de Zúrich",
+    "zurichSubtitle": "Historia, cultura y modernidad",
+    "valleys": "Valles Espectaculares",
+    "valleysSubtitle": "Paisajes de ensueño",
+    "cta": {
+      "book": "Reservar Tour",
+      "discover": "Descubrir Tours"
+    }
+  },
+  "features": {
+    "title": "Nuestras Experiencias",
+    "subtitle": "Descubre Suiza como nunca antes",
+    "description": "Ofrecemos tours personalizados que combinan los mejores lugares, cultura local y experiencias únicas que Suiza tiene para ofrecer.",
+    "landscapes": {
+      "title": "Paisajes Alpinos",
+      "description": "Descubre las vistas más impresionantes de los Alpes suizos y sus panorámicas de ensueño.",
+      "details": "Montañas, valles y vistas panorámicas inolvidables"
+    },
+    "lakes": {
+      "title": "Lagos Cristalinos",
+      "description": "Visita los lagos más hermosos de Suiza, con sus aguas cristalinas y paisajes de postal.",
+      "details": "Navega, nada o simplemente contempla la belleza natural"
+    },
+    "trains": {
+      "title": "Trenes Panorámicos",
+      "description": "Viaja en los famosos trenes panorámicos suizos, atravesando paisajes de ensueño.",
+      "details": "Glacier Express, Bernina Express y otras rutas emblemáticas"
+    },
+    "gastronomy": {
+      "title": "Gastronomía Local",
+      "description": "Deléitate con los sabores auténticos de la cocina suiza tradicional y moderna.",
+      "details": "Fondue, raclette, chocolate y mucho más"
+    },
+    "winter": {
+      "title": "Experiencias Invernales",
+      "description": "Disfruta de la magia del invierno suizo con actividades únicas en la nieve.",
+      "details": "Esquí, snowboard, trineos y pueblos nevados"
+    },
+    "cities": {
+      "title": "Ciudades Históricas",
+      "description": "Explora las encantadoras ciudades suizas llenas de historia, cultura y encanto.",
+      "details": "Cascos antiguos, museos, tiendas y arquitectura única"
+    },
+    "commitment": {
+      "title": "Nuestro Compromiso",
+      "description": "Creemos en ofrecer experiencias genuinas y sostenibles que respetan la cultura y el entorno natural de Suiza.",
+      "localGuides": "Guías Locales",
+      "localGuidesDescription": "Nuestros guías son locales con profundo conocimiento cultural e histórico",
+      "smallGroups": "Grupos Pequeños",
+      "smallGroupsDescription": "Máximo 8 personas para una experiencia íntima y personalizada",
+      "modernVehicles": "Vehículos Modernos",
+      "modernVehiclesDescription": "Flota de vehículos cómodos y modernos para tu seguridad",
+      "support": "Soporte 24/7",
+      "supportDescription": "Asistencia disponible en todo momento durante tu estancia con nosotros"
+    }
+  },
   "tours": {
     "zurich": "Zúrich",
     "alps": "Alpes Suizos",

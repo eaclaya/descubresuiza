@@ -17,6 +17,68 @@
     "selectLanguage": "Select Language",
     "language": "Language"
   },
+  "hero": {
+    "title": "Discover Switzerland",
+    "subtitle": "Private tours with expert guides",
+    "badge": "Tours available all year round",
+    "viewpoints": "Alpine Viewpoints",
+    "viewpointsSubtitle": "The best panoramic views",
+    "zurich": "Zurich City",
+    "zurichSubtitle": "History, culture and modernity",
+    "valleys": "Spectacular Valleys",
+    "valleysSubtitle": "Dreamlike landscapes",
+    "cta": {
+      "book": "Book Tour",
+      "discover": "Discover Tours"
+    }
+  },
+  "features": {
+    "title": "Our Experiences",
+    "subtitle": "Discover Switzerland like never before",
+    "description": "We offer personalized tours that combine the best places, local culture, and unique experiences that Switzerland has to offer.",
+    "landscapes": {
+      "title": "Alpine Landscapes",
+      "description": "Discover the most impressive views of the Swiss Alps and their dreamy panoramas.",
+      "details": "Mountains, valleys, and unforgettable panoramic views"
+    },
+    "lakes": {
+      "title": "Crystal Clear Lakes",
+      "description": "Visit Switzerland's most beautiful lakes, with their crystal-clear waters and postcard landscapes.",
+      "details": "Sail, swim, or simply contemplate the natural beauty"
+    },
+    "trains": {
+      "title": "Panoramic Trains",
+      "description": "Travel on famous Swiss panoramic trains, crossing dreamlike landscapes.",
+      "details": "Glacier Express, Bernina Express, and other iconic routes"
+    },
+    "gastronomy": {
+      "title": "Local Gastronomy",
+      "description": "Delight with the authentic flavors of traditional and modern Swiss cuisine.",
+      "details": "Fondue, raclette, chocolate, and much more"
+    },
+    "winter": {
+      "title": "Winter Experiences",
+      "description": "Enjoy the magic of Swiss winter with unique snow activities.",
+      "details": "Skiing, snowboarding, sledding, and snowy villages"
+    },
+    "cities": {
+      "title": "Historic Cities",
+      "description": "Explore the charming Swiss cities full of history, culture, and charm.",
+      "details": "Old towns, museums, shops, and unique architecture"
+    },
+    "commitment": {
+      "title": "Our Commitment",
+      "description": "We believe in offering genuine and sustainable experiences that respect Switzerland's culture and natural environment.",
+      "localGuides": "Local Guides",
+      "localGuidesDescription": "Our guides are locals with deep cultural and historical knowledge",
+      "smallGroups": "Small Groups",
+      "smallGroupsDescription": "Maximum of 8 people for an intimate and personalized experience",
+      "modernVehicles": "Modern Vehicles",
+      "modernVehiclesDescription": "Fleet of comfortable and modern vehicles for your safety",
+      "support": "24/7 Support",
+      "supportDescription": "Assistance available at all times during your stay with us"
+    }
+  },
   "tours": {
     "zurich": "Zurich",
     "alps": "Swiss Alps",
