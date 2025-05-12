@@ -36,10 +36,8 @@ const TourZurichDetail = () => {
         <meta property="og:image:alt" content="Zurich City Tour - Swiss Urban Experience" />
         
         {/* Alternative languages */}
-        <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/tours/zurich" />
+        <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/tours/zurich" />
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/tours/zurich" />
-        <link rel="alternate" hrefLang="de" href="https://descubresuiza.com/de/tours/zurich" />
-        <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/tours/zurich" />
         
         {/* Schema.org data */}
         <script type="application/ld+json">

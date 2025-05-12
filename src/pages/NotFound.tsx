@@ -7,9 +7,11 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Home } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import { useTranslation } from "react-i18next";
 
 const NotFound = () => {
   const location = useLocation();
+  const { t } = useTranslation();
 
   useEffect(() => {
     console.error(
@@ -21,8 +23,8 @@ const NotFound = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Página no encontrada | Error 404 | Descubre Suiza</title>
-        <meta name="description" content="Lo sentimos, la página que buscas no existe o ha sido movida. Explora nuestros tours privados en Suiza con guías locales expertos." />
+        <title>Page Not Found | Error 404 | Discover Switzerland</title>
+        <meta name="description" content="Sorry, the page you're looking for doesn't exist or has been moved. Explore our private tours in Switzerland with expert local guides." />
         <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href="https://descubresuiza.com" />
         
@@ -44,13 +46,13 @@ const NotFound = () => {
             
             <h1 className="text-4xl md:text-5xl font-bold text-red-600 mb-4">404</h1>
             <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-6">
-              Página no encontrada
+              {t('tours.notFound')}
             </h2>
             
             <p className="text-lg text-gray-600 mb-8">
-              Lo sentimos, la página que estás buscando no existe o ha sido movida.
+              {t('tours.tourNotExistsOrRemoved')}
               <br />
-              Por favor, utiliza uno de los enlaces a continuación para continuar navegando.
+              {t('contact.form.redirectingToHome')}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -58,34 +60,36 @@ const NotFound = () => {
                 onClick={() => window.history.back()} 
                 variant="outline" 
                 className="flex items-center gap-2"
-                title="Volver a la página anterior"
+                title="Go back to previous page"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Volver atrás
+                {t('toursCTA.back')}
               </Button>
               
-              <Link to="/" title="Ir a la página de inicio">
+              <Link to="/" title="Go to home page">
                 <Button className="bg-red-600 hover:bg-red-700 flex items-center gap-2">
                   <Home className="h-4 w-4" aria-hidden="true" />
-                  Ir a inicio
+                  {t('navigation.home')}
                 </Button>
               </Link>
             </div>
             
             <div className="mt-12">
-              <h3 className="text-xl font-medium text-gray-700 mb-4">¿Buscabas alguno de nuestros tours?</h3>
+              <h3 className="text-xl font-medium text-gray-700 mb-4">
+                {t('tours.viewAllTours')}
+              </h3>
               <div className="flex flex-wrap gap-3 justify-center">
-                <Link to="/tours/zurich" title="Tour de Zúrich">
-                  <Button variant="outline" size="sm">Tour de Zúrich</Button>
+                <Link to="/tours/zurich" title="Tour of Zurich">
+                  <Button variant="outline" size="sm">{t('tours.zurich')}</Button>
                 </Link>
-                <Link to="/tours/alpes" title="Tour de los Alpes Suizos">
-                  <Button variant="outline" size="sm">Tour Alpes Suizos</Button>
+                <Link to="/tours/alpes" title="Swiss Alps Tour">
+                  <Button variant="outline" size="sm">{t('tours.alps')}</Button>
                 </Link>
-                <Link to="/tours/appenzell" title="Tour de Appenzell">
-                  <Button variant="outline" size="sm">Tour de Appenzell</Button>
+                <Link to="/tours/appenzell" title="Appenzell Tour">
+                  <Button variant="outline" size="sm">{t('tours.appenzell')}</Button>
                 </Link>
-                <Link to="/tours" title="Ver todos los tours">
-                  <Button variant="outline" size="sm">Ver todos los tours</Button>
+                <Link to="/tours" title="View all tours">
+                  <Button variant="outline" size="sm">{t('tours.viewAllTours')}</Button>
                 </Link>
               </div>
             </div>

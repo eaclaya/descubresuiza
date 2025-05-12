@@ -15,8 +15,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { ArrowRight, CalendarClock, Clock, FileCheck, FileText, Mail } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const Dashboard = () => {
+  const { t } = useTranslation();
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   
@@ -108,8 +110,8 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Mi Cuenta | Descubre Suiza</title>
-        <meta name="description" content="Gestiona tus reservas, favoritos y perfil en Descubre Suiza." />
+        <title>{t('userMenu.dashboard')} | Descubre Suiza</title>
+        <meta name="description" content={t('dashboard.manageRequests')} />
         <meta name="robots" content="noindex" />
       </Helmet>
       
@@ -123,17 +125,17 @@ const Dashboard = () => {
       <main className="flex-grow pt-32 pb-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold mb-2">Bienvenido/a, {user.user_metadata?.name || "Usuario"}</h1>
+            <h1 className="text-3xl font-bold mb-2">{t('dashboard.welcome')} {user.user_metadata?.name || t('userMenu.profile')}</h1>
             <p className="text-gray-600">
-              Gestiona tus solicitudes de presupuesto, favoritos y actualiza tus datos desde aquí.
+              {t('dashboard.manageRequests')}
             </p>
             
             {isAdmin && (
               <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
                 <p className="text-amber-800 font-medium">
-                  Tienes acceso de administrador.{" "}
+                  {t('dashboard.adminAccess')}{" "}
                   <Link to="/admin" className="text-red-600 hover:underline">
-                    Ir al panel de administración
+                    {t('dashboard.goToAdminPanel')}
                   </Link>
                 </p>
               </div>
@@ -145,15 +147,15 @@ const Dashboard = () => {
               <CardHeader className="pb-3">
                 <CardTitle className="text-lg font-medium flex items-center">
                   <FileText className="mr-2 h-4 w-4 text-red-600" />
-                  Solicitudes de presupuesto
+                  {t('dashboard.quoteRequests')}
                 </CardTitle>
-                <CardDescription>Gestiona tus solicitudes</CardDescription>
+                <CardDescription>{t('dashboard.manageQuotes')}</CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-3xl font-bold">3</p>
-                <p className="text-sm text-gray-500 mt-1">2 pendientes de respuesta</p>
+                <p className="text-sm text-gray-500 mt-1">2 {t('dashboard.pendingResponses')}</p>
                 <Button variant="link" className="p-0 h-auto mt-2 text-red-600" asChild>
-                  <Link to="#requests">Ver solicitudes <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                  <Link to="#requests">{t('dashboard.viewRequests')} <ArrowRight className="ml-1 h-4 w-4" /></Link>
                 </Button>
               </CardContent>
             </Card>
@@ -162,15 +164,15 @@ const Dashboard = () => {
               <CardHeader className="pb-3">
                 <CardTitle className="text-lg font-medium flex items-center">
                   <FileCheck className="mr-2 h-4 w-4 text-red-600" />
-                  Presupuestos recibidos
+                  {t('dashboard.quotesReceived')}
                 </CardTitle>
-                <CardDescription>Presupuestos personalizados</CardDescription>
+                <CardDescription>{t('dashboard.customQuotes')}</CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-3xl font-bold">2</p>
-                <p className="text-sm text-gray-500 mt-1">1 nuevo esta semana</p>
+                <p className="text-sm text-gray-500 mt-1">1 {t('dashboard.newThisWeek')}</p>
                 <Button variant="link" className="p-0 h-auto mt-2 text-red-600" asChild>
-                  <Link to="#quotes">Ver presupuestos <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                  <Link to="#quotes">{t('dashboard.viewQuotes')} <ArrowRight className="ml-1 h-4 w-4" /></Link>
                 </Button>
               </CardContent>
             </Card>
@@ -179,15 +181,15 @@ const Dashboard = () => {
               <CardHeader className="pb-3">
                 <CardTitle className="text-lg font-medium flex items-center">
                   <CalendarClock className="mr-2 h-4 w-4 text-red-600" />
-                  Próximos tours
+                  {t('dashboard.upcomingTours')}
                 </CardTitle>
-                <CardDescription>Tours pendientes de realizar</CardDescription>
+                <CardDescription>{t('dashboard.pendingTours')}</CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-3xl font-bold">1</p>
                 <p className="text-sm text-gray-500 mt-1">Tour Zúrich - 15/06/2025</p>
                 <Button variant="link" className="p-0 h-auto mt-2 text-red-600" asChild>
-                  <Link to="#upcoming">Ver detalles <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                  <Link to="#upcoming">{t('dashboard.viewDetails')} <ArrowRight className="ml-1 h-4 w-4" /></Link>
                 </Button>
               </CardContent>
             </Card>
@@ -196,22 +198,22 @@ const Dashboard = () => {
           <Tabs defaultValue="reservations" className="space-y-6">
             <TabsList className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <TabsTrigger value="reservations" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
-                Mis Solicitudes
+                {t('dashboard.myRequests')}
               </TabsTrigger>
               <TabsTrigger value="favorites" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
-                Favoritos
+                {t('dashboard.favorites')}
               </TabsTrigger>
               <TabsTrigger value="notifications" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
-                Notificaciones
+                {t('dashboard.notifications')}
               </TabsTrigger>
               <TabsTrigger value="profile" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
-                Perfil
+                {t('dashboard.profile')}
               </TabsTrigger>
             </TabsList>
             
             <TabsContent value="reservations" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-6">Mis solicitudes de presupuesto</h2>
+                <h2 className="text-2xl font-bold mb-6">{t('dashboard.myRequests')}</h2>
                 <ReservationsList 
                   reservations={mockReservations}
                   loading={false}
@@ -222,7 +224,7 @@ const Dashboard = () => {
             
             <TabsContent value="favorites" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-6">Mis Tours Favoritos</h2>
+                <h2 className="text-2xl font-bold mb-6">{t('dashboard.favorites')}</h2>
                 <FavoritesList 
                   favorites={mockFavorites}
                   loading={false}
@@ -232,14 +234,14 @@ const Dashboard = () => {
             
             <TabsContent value="notifications" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-6">Centro de Notificaciones</h2>
+                <h2 className="text-2xl font-bold mb-6">{t('dashboard.notifications')}</h2>
                 <NotificationsCenter />
               </div>
             </TabsContent>
             
             <TabsContent value="profile" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-6">Editar mi Perfil</h2>
+                <h2 className="text-2xl font-bold mb-6">{t('profile.editProfile')}</h2>
                 <ProfileEditor />
               </div>
             </TabsContent>
@@ -248,15 +250,15 @@ const Dashboard = () => {
           <div className="mt-12 bg-gradient-to-r from-red-50 to-gray-50 rounded-xl p-6 border border-red-100">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between">
               <div>
-                <h2 className="text-xl font-bold text-red-800 mb-2">¿Necesitas ayuda con tus reservas?</h2>
+                <h2 className="text-xl font-bold text-red-800 mb-2">{t('dashboard.helpWithBookings')}</h2>
                 <p className="text-gray-600 mb-4 md:mb-0">
-                  Nuestro equipo está disponible para resolver cualquier duda sobre tus tours o solicitudes de presupuesto.
+                  {t('dashboard.teamAvailable')}
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button className="bg-red-600 hover:bg-red-700" asChild>
                   <Link to="/contacto" className="flex items-center">
-                    <Mail className="mr-2 h-4 w-4" /> Contáctanos
+                    <Mail className="mr-2 h-4 w-4" /> {t('dashboard.contactUs')}
                   </Link>
                 </Button>
                 <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50">

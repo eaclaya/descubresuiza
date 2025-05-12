@@ -6,10 +6,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/components/AuthContext";
 import { NotificationCard } from "./NotificationCard";
+import { useTranslation } from "react-i18next";
 
 interface Notification {
   id: string;
@@ -35,6 +36,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
   onDeleteNotification: externalDeleteNotification,
   notifications: externalNotifications
 }) => {
+  const { t } = useTranslation();
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [smsNotifications, setSmsNotifications] = useState(false);
   const [browserNotifications, setBrowserNotifications] = useState(true);
@@ -76,7 +78,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
         toast({
           variant: "destructive",
           title: "Error",
-          description: "No se pudieron cargar las notificaciones.",
+          description: t('notifications.errorUpdatingPreferencesDesc'),
         });
       } finally {
         setLoading(false);
@@ -109,7 +111,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
           }
           
           toast({
-            title: "Nueva notificación",
+            title: t('notifications.recent'),
             description: (payload.new as Notification).title,
           });
         })
@@ -119,7 +121,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
         supabase.removeChannel(channel);
       };
     }
-  }, [user, toast, externalNotifications, browserNotifications]);
+  }, [user, toast, externalNotifications, browserNotifications, t]);
   
   useEffect(() => {
     // Solicitar permiso para notificaciones del navegador
@@ -160,7 +162,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
       if (error) throw error;
       
       toast({
-        title: "Notificación marcada como leída",
+        title: t('notifications.markAsRead'),
         duration: 2000
       });
     } catch (error) {
@@ -172,7 +174,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
       toast({
         variant: "destructive",
         title: "Error",
-        description: "No se pudo actualizar la notificación.",
+        description: t('notifications.errorUpdatingPreferencesDesc'),
       });
     }
   };
@@ -202,7 +204,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
       if (error) throw error;
       
       toast({
-        title: "Todas las notificaciones marcadas como leídas",
+        title: t('notifications.markAllAsRead'),
         duration: 2000
       });
     } catch (error) {
@@ -214,7 +216,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
       toast({
         variant: "destructive",
         title: "Error",
-        description: "No se pudieron actualizar las notificaciones.",
+        description: t('notifications.errorUpdatingPreferencesDesc'),
       });
     }
   };
@@ -238,7 +240,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
       if (error) throw error;
       
       toast({
-        title: "Notificación eliminada",
+        title: t('notifications.markAsRead'),
         duration: 2000
       });
     } catch (error) {
@@ -250,7 +252,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
       toast({
         variant: "destructive",
         title: "Error",
-        description: "No se pudo eliminar la notificación.",
+        description: t('notifications.errorUpdatingPreferencesDesc'),
       });
     }
   };
@@ -268,15 +270,15 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
       });
       
       toast({
-        title: "Preferencias guardadas",
-        description: "Tus preferencias de notificación han sido actualizadas.",
+        title: t('notifications.preferencesUpdated'),
+        description: t('notifications.preferencesUpdatedDesc'),
       });
     } catch (error) {
       console.error('Error al guardar preferencias:', error);
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "No se pudieron guardar las preferencias de notificación.",
+        title: t('notifications.errorUpdatingPreferences'),
+        description: t('notifications.errorUpdatingPreferencesDesc'),
       });
     }
   };
@@ -285,25 +287,25 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle>Centro de Notificaciones</CardTitle>
+          <CardTitle>{t('notifications.center')}</CardTitle>
           <CardDescription>
-            Gestiona tus alertas y notificaciones
+            {t('notifications.manage')}
           </CardDescription>
         </div>
         {unreadCount > 0 && (
-          <Badge variant="destructive">{unreadCount} nueva{unreadCount !== 1 ? 's' : ''}</Badge>
+          <Badge variant="destructive">{unreadCount} {t('notifications.new')}{unreadCount !== 1 ? 's' : ''}</Badge>
         )}
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Notification preferences */}
         <div>
-          <h3 className="text-sm font-medium mb-3">Preferencias de notificación</h3>
+          <h3 className="text-sm font-medium mb-3">{t('notifications.preferences')}</h3>
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label htmlFor="email-notifications">Notificaciones por email</Label>
+                <Label htmlFor="email-notifications">{t('notifications.emailNotifications')}</Label>
                 <p className="text-xs text-muted-foreground">
-                  Recibe alertas sobre reservas y promociones por email
+                  {t('notifications.emailNotificationsDesc')}
                 </p>
               </div>
               <Switch 
@@ -315,9 +317,9 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
             
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label htmlFor="sms-notifications">Notificaciones SMS</Label>
+                <Label htmlFor="sms-notifications">{t('notifications.smsNotifications')}</Label>
                 <p className="text-xs text-muted-foreground">
-                  Recibe alertas urgentes por SMS
+                  {t('notifications.smsNotificationsDesc')}
                 </p>
               </div>
               <Switch 
@@ -329,9 +331,9 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
             
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label htmlFor="browser-notifications">Notificaciones del navegador</Label>
+                <Label htmlFor="browser-notifications">{t('notifications.browserNotifications')}</Label>
                 <p className="text-xs text-muted-foreground">
-                  Recibe notificaciones mientras navegas en el sitio web
+                  {t('notifications.browserNotificationsDesc')}
                 </p>
               </div>
               <Switch 
@@ -347,7 +349,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
               onClick={saveNotificationPreferences}
               className="mt-2"
             >
-              Guardar preferencias
+              {t('notifications.savePreferences')}
             </Button>
           </div>
         </div>
@@ -355,7 +357,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
         <div className="space-y-2">
           {/* Actions header */}
           <div className="flex justify-between items-center">
-            <h3 className="text-sm font-medium">Notificaciones recientes</h3>
+            <h3 className="text-sm font-medium">{t('notifications.recent')}</h3>
             {notifications.length > 0 && (
               <Button 
                 variant="outline" 
@@ -363,7 +365,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
                 onClick={handleMarkAllAsRead}
                 disabled={unreadCount === 0}
               >
-                Marcar todo como leído
+                {t('notifications.markAllAsRead')}
               </Button>
             )}
           </div>
@@ -379,7 +381,7 @@ const NotificationsCenter: React.FC<NotificationsCenterProps> = ({
                 <div className="text-center py-12 border rounded-md bg-gray-50">
                   <Bell className="h-10 w-10 text-gray-300 mx-auto mb-3" />
                   <p className="text-sm text-muted-foreground">
-                    No tienes notificaciones
+                    {t('notifications.noNotifications')}
                   </p>
                 </div>
               ) : (

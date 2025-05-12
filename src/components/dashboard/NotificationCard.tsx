@@ -2,8 +2,9 @@
 import React from 'react';
 import { Bell, CheckCircle, Clock, Info, AlertTriangle, X } from "lucide-react";
 import { format, formatDistanceToNow } from 'date-fns';
-import { es } from 'date-fns/locale';
+import { es, enUS } from 'date-fns/locale';
 import { cn } from "@/lib/utils";
+import { useTranslation } from 'react-i18next';
 
 interface Notification {
   id: string;
@@ -26,6 +27,8 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
   onMarkAsRead,
   onDelete
 }) => {
+  const { i18n, t } = useTranslation();
+  
   const getIcon = () => {
     switch (notification.type) {
       case 'success':
@@ -58,8 +61,9 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
   
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
+    const currentLocale = i18n.language === 'es' ? es : enUS;
     try {
-      return formatDistanceToNow(date, { addSuffix: true, locale: es });
+      return formatDistanceToNow(date, { addSuffix: true, locale: currentLocale });
     } catch {
       return format(date, 'dd/MM/yyyy');
     }
@@ -91,7 +95,7 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
                 onClick={() => onMarkAsRead(notification.id)}
                 className="text-xs text-blue-600 hover:underline"
               >
-                Marcar como leída
+                {t('notifications.markAsRead')}
               </button>
             )}
           </div>
