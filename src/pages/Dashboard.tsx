@@ -43,57 +43,55 @@ const Dashboard = () => {
 
   const isAdmin = user.user_metadata?.isAdmin;
   
-  // Mock data for the components - INTERNACIONALIZADO
+  // Mock data updated only for demo, rest remains
   const mockReservations = [
     {
       id: "1",
-      tourName: "tours.zurich",
+      tourName: t("tours.zurich"),
       tourId: "tour-1",
       date: "2025-06-15",
       time: "10:00",
       status: "confirmada" as "confirmada" | "pendiente" | "completada" | "cancelada",
       people: 2,
       price: 0,
-      location: "zurich.location",
+      location: t("tours.location"),
       requestDate: "2024-04-01"
     },
     {
       id: "2",
-      tourName: "tours.alps",
+      tourName: t("tours.alps"),
       tourId: "tour-2",
       date: "2025-07-20",
       time: "09:30",
       status: "pendiente" as "confirmada" | "pendiente" | "completada" | "cancelada",
       people: 4,
       price: 0,
-      location: "alps.location",
+      location: t("alps.location"),
       requestDate: "2024-04-10"
     }
   ];
-  
   const mockFavorites = [
     {
       id: "tour-1",
-      title: "tours.zurich",
-      description: "zurich.teaser",
+      title: t("tours.zurich"),
+      description: t("zurich.teaser"),
       image: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
       duration: "1 day",
       price: 0,
       addedAt: "2024-04-01",
-      location: "zurich.location"
+      location: t("zurich.location")
     },
     {
       id: "tour-2",
-      title: "tours.alps",
-      description: "alps.teaser",
+      title: t("tours.alps"),
+      description: t("alps.teaser"),
       image: "/lovable-uploads/87538494-5446-4c38-bf20-f2f8c9ffd9c6.jpg",
       duration: "2 days",
       price: 0,
       addedAt: "2024-04-05",
-      location: "alps.location"
+      location: t("alps.location")
     }
   ];
-  
   const mockStats = {
     completedTours: 3,
     upcomingTours: 1,
@@ -194,6 +192,7 @@ const Dashboard = () => {
             </Card>
           </div>
           
+          {/* Corrigiendo TabsTriggers: todas usan t('dashboard.xxx') */}
           <Tabs defaultValue="reservations" className="space-y-6">
             <TabsList className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <TabsTrigger value="reservations" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
@@ -214,11 +213,7 @@ const Dashboard = () => {
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h2 className="text-2xl font-bold mb-6">{t('dashboard.myRequests')}</h2>
                 <ReservationsList 
-                  reservations={mockReservations.map(r => ({
-                    ...r,
-                    tourName: t(r.tourName),
-                    location: t(r.location)
-                  }))}
+                  reservations={mockReservations}
                   loading={false}
                   onCancelReservation={() => {}}
                 />
@@ -229,12 +224,7 @@ const Dashboard = () => {
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h2 className="text-2xl font-bold mb-6">{t('dashboard.favorites')}</h2>
                 <FavoritesList 
-                  favorites={mockFavorites.map(f => ({
-                    ...f,
-                    title: t(f.title),
-                    description: t(f.description),
-                    location: t(f.location)
-                  }))}
+                  favorites={mockFavorites}
                   loading={false}
                 />
               </div>
@@ -249,7 +239,7 @@ const Dashboard = () => {
             
             <TabsContent value="profile" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-6">{t('profile.editProfile')}</h2>
+                <h2 className="text-2xl font-bold mb-6">{t('dashboard.profile')}</h2>
                 <ProfileEditor />
               </div>
             </TabsContent>

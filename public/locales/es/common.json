@@ -508,5 +508,11 @@
     "helpWithBookings": "¿Necesitas ayuda con tus reservas?",
     "teamAvailable": "Nuestro equipo está disponible para resolver cualquier duda sobre tus tours o presupuestos.",
     "contactUs": "Contáctanos"
+  },
+  "notifications": {
+    "center": "Centro de notificaciones",
+    "markAsRead": "Marcar como leída",
+    "noNotifications": "Aún no tienes notificaciones.",
+    "allRead": "Todas las notificaciones leídas"
   }
 }
