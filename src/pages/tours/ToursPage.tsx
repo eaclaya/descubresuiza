@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,6 +10,7 @@ import { ToursCTA } from "./components/ToursCTA";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useTourData } from "./hooks/useToursData";
 import { useTourFilters } from "./hooks/useTourFilters";
+import { useTranslation } from "react-i18next";
 
 // Tipos
 export interface Tour {
@@ -78,17 +78,19 @@ const Tours = () => {
     show: { opacity: 1, y: 0 }
   };
 
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Tours en Suiza | Descubre Suiza</title>
+        <title>{t("tours.tabs.all")} | Descubre Suiza</title>
         <meta 
           name="description" 
-          content="Explora nuestra selección de tours privados y grupales en Suiza. Visita Zúrich, los Alpes Suizos, Appenzell y descubre experiencias personalizadas con guías locales expertos." 
+          content={t("seo.servicesDescription")} 
         />
         <meta 
           name="keywords" 
-          content="tours suiza, excursiones suiza, visitar zurich, alpes suizos, tours privados, tours grupales, tours personalizados" 
+          content={t('seo.zurichTitle') + ", " + t('seo.alpsTitle') + ", " + t('seo.packTitle')}
         />
       </Helmet>
       
@@ -97,8 +99,8 @@ const Tours = () => {
       <main className="flex-grow">
         {/* Hero section */}
         <TourHero 
-          title="Tours en Suiza" 
-          subtitle="Descubre la belleza de Suiza con nuestros tours guiados por expertos locales"
+          title={t("tours.tabs.all")}
+          subtitle={t("toursCTA.description")}
           bgImageUrl="/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png"
         />
         
@@ -110,6 +112,7 @@ const Tours = () => {
               <TourSearch 
                 searchTerm={searchTerm} 
                 setSearchTerm={setSearchTerm} 
+                placeholder={t('tours.filter.search')}
               />
               
               <div className="flex gap-2">
@@ -117,14 +120,14 @@ const Tours = () => {
                 <div className="w-full md:w-48">
                   <Select value={sortOrder} onValueChange={setSortOrder}>
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Ordenar por" />
+                      <SelectValue placeholder={t("tours.filter.sort.label")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="recommended">Recomendados</SelectItem>
-                      <SelectItem value="price_asc">Precio: menor a mayor</SelectItem>
-                      <SelectItem value="price_desc">Precio: mayor a menor</SelectItem>
-                      <SelectItem value="rating">Mejor valorados</SelectItem>
-                      <SelectItem value="duration">Duración</SelectItem>
+                      <SelectItem value="recommended">{t("tours.filter.sort.recommended")}</SelectItem>
+                      <SelectItem value="price_asc">{t("tours.filter.sort.priceAsc")}</SelectItem>
+                      <SelectItem value="price_desc">{t("tours.filter.sort.priceDesc")}</SelectItem>
+                      <SelectItem value="rating">{t("tours.filter.sort.rating")}</SelectItem>
+                      <SelectItem value="duration">{t("tours.filter.sort.duration")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -141,6 +144,7 @@ const Tours = () => {
                   handleDurationChange={handleDurationChange}
                   hasActiveFilters={hasActiveFilters}
                   resetFilters={resetFilters}
+                  t={t}
                 />
               </div>
             </div>
@@ -154,9 +158,15 @@ const Tours = () => {
               <Tabs defaultValue="all" value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <div className="flex justify-center mb-8">
                   <TabsList className="bg-white shadow-md rounded-full p-1">
-                    <TabsTrigger value="all" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white">Todos los Tours</TabsTrigger>
-                    <TabsTrigger value="grupal" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white">Tours Grupales</TabsTrigger>
-                    <TabsTrigger value="privado" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white">Tours Privados</TabsTrigger>
+                    <TabsTrigger value="all" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                      {t("tours.tabs.all")}
+                    </TabsTrigger>
+                    <TabsTrigger value="grupal" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                      {t("tours.tabs.group")}
+                    </TabsTrigger>
+                    <TabsTrigger value="privado" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                      {t("tours.tabs.private")}
+                    </TabsTrigger>
                   </TabsList>
                 </div>
                 
@@ -170,6 +180,7 @@ const Tours = () => {
                     item={item}
                     tourPrices={tourPrices}
                     resetFilters={resetFilters}
+                    t={t}
                   />
                 </TabsContent>
                 
@@ -184,6 +195,7 @@ const Tours = () => {
                     tourPrices={tourPrices}
                     resetFilters={resetFilters}
                     showTotal={false}
+                    t={t}
                   />
                 </TabsContent>
                 
@@ -198,6 +210,7 @@ const Tours = () => {
                     tourPrices={tourPrices}
                     resetFilters={resetFilters}
                     showTotal={false}
+                    t={t}
                   />
                 </TabsContent>
               </Tabs>
