@@ -12,19 +12,20 @@ import { Clock, Users, Settings, Star, Check, MapPin, CalendarClock, Compass, He
 import { Card, CardContent } from "@/components/ui/card";
 import { ToursCTA } from "../components/ToursCTA";
 import { useToast } from "@/components/ui/use-toast";
+import { useTranslation, Trans } from "react-i18next";
 
 const PersonalizadoPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-  const {
-    toast
-  } = useToast();
+  const { t } = useTranslation();
+  const { toast } = useToast();
+
   const handleSubscribe = e => {
     e.preventDefault();
     toast({
-      title: "¡Gracias por tu interés!",
-      description: "Te enviaremos novedades sobre tours personalizados.",
+      title: t("tours.personalized.thankYou", "¡Gracias por tu interés!"),
+      description: t("tours.personalized.notifications", "Te enviaremos novedades sobre tours personalizados."),
       variant: "default"
     });
   };
@@ -54,10 +55,9 @@ const PersonalizadoPage = () => {
   };
   return <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Tour Personalizado en Suiza | A Tu Medida | Descubre Suiza</title>
-        <meta name="description" content="Diseña tu propio tour en Suiza con expertos locales. Tours completamente personalizados según tus intereses, tiempo y presupuesto. Experiencia exclusiva y a medida." />
+        <title>{t("tours.personalized.metaTitle", "Tour Personalizado en Suiza | A Tu Medida | Descubre Suiza")}</title>
+        <meta name="description" content={t("tours.personalized.metaDesc", "Diseña tu propio tour en Suiza con expertos locales. Tours completamente personalizados según tus intereses, tiempo y presupuesto. Experiencia exclusiva y a medida.")} />
         <link rel="canonical" href="https://descubresuiza.com/tours/personalizado" />
-        
         {/* Open Graph Tags */}
         <meta property="og:title" content="Tour Personalizado en Suiza | A Tu Medida | Descubre Suiza" />
         <meta property="og:description" content="Diseña tu propio tour en Suiza con expertos locales. Tours completamente personalizados según tus intereses, tiempo y presupuesto." />
@@ -91,7 +91,7 @@ const PersonalizadoPage = () => {
             }} transition={{
               duration: 0.5
             }} className="inline-block px-4 py-1.5 bg-gradient-to-r from-red-600 to-red-500 text-white text-sm font-semibold rounded-full mb-3 shadow-md">
-                <Sparkles className="h-4 w-4 inline mr-1" aria-hidden="true" /> Experiencia Premium
+                {t("tours.personalized.badge", "Experiencia Premium")}
               </motion.div>
               
               <motion.h1 initial={{
@@ -104,7 +104,9 @@ const PersonalizadoPage = () => {
               duration: 0.5,
               delay: 0.2
             }} className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-                Tu Suiza, <span className="text-red-600 italic">Tu Manera</span>
+                <Trans i18nKey="tours.personalized.heroTitle" defaults="Tu Suiza, <1>Tu Manera</1>">
+                  Tu Suiza, <span className="text-red-600 italic">Tu Manera</span>
+                </Trans>
               </motion.h1>
               
               <motion.p initial={{
@@ -117,8 +119,7 @@ const PersonalizadoPage = () => {
               duration: 0.5,
               delay: 0.3
             }} className="text-lg md:text-xl text-gray-700 max-w-3xl mb-8">
-                Diseñamos experiencias inolvidables completamente adaptadas a tus intereses,
-                tiempo y presupuesto. Tu aventura suiza, exactamente como la imaginas.
+                {t("tours.personalized.heroSubtitle", "Diseñamos experiencias inolvidables completamente adaptadas a tus intereses, tiempo y presupuesto. Tu aventura suiza, exactamente como la imaginas.")}
               </motion.p>
               
               <motion.div initial={{
@@ -133,20 +134,20 @@ const PersonalizadoPage = () => {
             }} className="flex flex-wrap justify-center gap-6 mb-10">
                 <div className="flex items-center space-x-2 text-sm font-medium bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
                   <Clock className="h-5 w-5 text-red-500" aria-hidden="true" />
-                  <span>Duración flexible</span>
+                  <span>{t("tours.personalized.flexibleDuration", "Duración flexible")}</span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm font-medium bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
                   <Users className="h-5 w-5 text-red-500" aria-hidden="true" />
-                  <span>Grupos personalizados</span>
+                  <span>{t("tours.personalized.groups", "Grupos personalizados")}</span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm font-medium bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
                   <Settings className="h-5 w-5 text-red-500" aria-hidden="true" />
-                  <span>100% configurable</span>
+                  <span>{t("tours.personalized.configurable", "100% configurable")}</span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm font-medium bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
                   <Star className="h-5 w-5 text-yellow-500" aria-hidden="true" />
-                  <span className="font-semibold">5.0/5</span>
-                  <span className="text-gray-600">(146 reseñas)</span>
+                  <span className="font-semibold">{t("tours.personalized.rating", "5.0/5")}</span>
+                  <span className="text-gray-600">{t("tours.personalized.reviewsCount", "(146 reseñas)")}</span>
                 </div>
               </motion.div>
               
@@ -168,7 +169,7 @@ const PersonalizadoPage = () => {
                   <div className="bg-red-600 rounded-full p-2 flex items-center justify-center">
                     <PlayCircle className="h-4 w-4 text-white" />
                   </div>
-                  <p className="text-sm font-medium">Mira cómo creamos experiencias únicas</p>
+                  <p className="text-sm font-medium">{t("tours.personalized.howWeCreate", "Mira cómo creamos experiencias únicas")}</p>
                 </div>
               </motion.div>
               
@@ -182,13 +183,13 @@ const PersonalizadoPage = () => {
             }} className="mt-8 flex flex-col sm:flex-row gap-4">
                 <Button size="lg" variant="swiss" className="text-base shadow-lg group focus:ring-2 focus:ring-red-400 focus:ring-offset-2">
                   <Link to="/contacto" className="flex items-center">
-                    Diseñar mi tour ahora
+                    {t("tours.personalized.designNow", "Diseñar mi tour ahora")}
                     <ChevronRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button size="lg" variant="swissOutline" className="text-base hover:bg-red-50">
                   <Link to="#como-funciona" className="flex items-center">
-                    Ver cómo funciona
+                    {t("tours.personalized.seeHow", "Ver cómo funciona")}
                     <ChevronRight className="ml-2 h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Button>
@@ -203,11 +204,10 @@ const PersonalizadoPage = () => {
             once: true
           }} variants={fadeInUp} className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Una experiencia incomparable
+                {t("tours.personalized.uniqueExperienceTitle", "Una experiencia incomparable")}
               </h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Descubre por qué nuestros tours personalizados ofrecen una experiencia única
-                que no encontrarás en ninguna agencia convencional.
+                {t("tours.personalized.uniqueExperienceDescription", "Descubre por qué nuestros tours personalizados ofrecen una experiencia única que no encontrarás en ninguna agencia convencional.")
               </p>
             </motion.div>
             
@@ -370,7 +370,7 @@ const PersonalizadoPage = () => {
                 Experiencias de viajeros como tú
               </h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Descubre lo que dicen nuestros clientes sobre sus tours personalizados
+                {t("tours.personalized.testimonialsTitle", "Descubre lo que dicen nuestros clientes sobre sus tours personalizados")}
               </p>
             </motion.div>
             
@@ -422,7 +422,7 @@ const PersonalizadoPage = () => {
             once: true
           }} variants={fadeInUp} className="text-center mt-12">
               <Link to="/testimonios" className="text-red-600 hover:text-red-700 font-medium inline-flex items-center">
-                Ver más testimonios
+                {t("tours.personalized.viewMoreTestimonials", "Ver más testimonios")}
                 <ChevronRight className="ml-1 h-4 w-4" />
               </Link>
             </motion.div>
@@ -439,7 +439,7 @@ const PersonalizadoPage = () => {
                 Todo lo que necesitas saber
               </h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Respuestas a las preguntas más comunes sobre nuestros tours personalizados
+                {t("tours.personalized.faqTitle", "Respuestas a las preguntas más comunes sobre nuestros tours personalizados")}
               </p>
             </motion.div>
             
@@ -480,7 +480,7 @@ const PersonalizadoPage = () => {
             once: true
           }} variants={fadeInUp} className="bg-red-50 border border-red-100 rounded-lg p-6 mt-10 text-center">
               <p className="text-gray-700 mb-4">
-                ¿No encuentras respuesta a tu pregunta? Contáctanos directamente y te responderemos a la mayor brevedad.
+                {t("tours.personalized.contactUs", "¿No encuentras respuesta a tu pregunta? Contáctanos directamente y te responderemos a la mayor brevedad.")}
               </p>
               <Button className="bg-red-600 hover:bg-red-700 text-white shadow-sm">
                 <Link to="/contacto">Hacer una consulta</Link>
@@ -498,7 +498,7 @@ const PersonalizadoPage = () => {
                 Perfecto para...
               </h2>
               <p className="text-lg opacity-90 max-w-3xl mx-auto">
-                Nuestros tours personalizados son ideales para diversos tipos de viajeros
+                {t("tours.personalized.targetAudienceTitle", "Nuestros tours personalizados son ideales para diversos tipos de viajeros")}
               </p>
             </motion.div>
             
@@ -550,22 +550,22 @@ const PersonalizadoPage = () => {
               <div className="text-center mb-8">
                 <Badge className="bg-red-100 text-red-600 hover:bg-red-100 mb-4">INSPIRACIÓN DE VIAJE</Badge>
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                  Suscríbete a nuestras novedades
+                  {t("tours.personalized.subscribeTitle", "Suscríbete a nuestras novedades")}
                 </h2>
                 <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                  Recibe inspiración para tu próxima aventura en Suiza, consejos de expertos locales y ofertas exclusivas.
+                  {t("tours.personalized.subscribeDescription", "Recibe inspiración para tu próxima aventura en Suiza, consejos de expertos locales y ofertas exclusivas.")}
                 </p>
               </div>
               
               <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-4">
                 <input type="email" placeholder="Tu correo electrónico" className="flex-1 p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent" required aria-label="Correo electrónico" />
                 <Button type="submit" variant="swiss" className="sm:whitespace-nowrap" aria-label="Suscribirse">
-                  Me quiero inspirar
+                  {t("tours.personalized.subscribeButton", "Me quiero inspirar")}
                 </Button>
               </form>
               
               <p className="text-xs text-gray-500 mt-4 text-center">
-                Al suscribirte aceptas nuestra política de privacidad. Puedes darte de baja en cualquier momento.
+                {t("tours.personalized.privacyPolicy", "Al suscribirte aceptas nuestra política de privacidad. Puedes darte de baja en cualquier momento.")}
               </p>
             </motion.div>
           </div>
@@ -579,10 +579,10 @@ const PersonalizadoPage = () => {
               <div className="grid grid-cols-1 lg:grid-cols-2">
                 <div className="p-8 md:p-12 lg:p-16 flex flex-col justify-center">
                   <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                    ¿Listo para diseñar tu experiencia suiza ideal?
+                    {t("tours.personalized.designYourExperience", "¿Listo para diseñar tu experiencia suiza ideal?")}
                   </h2>
                   <p className="text-lg text-blue-100 mb-8">
-                    Nuestros expertos locales están esperando para crear un viaje inolvidable adaptado perfectamente a ti. ¡El viaje de tus sueños está a solo un mensaje de distancia!
+                    {t("tours.personalized.designYourExperienceDescription", "Nuestros expertos locales están esperando para crear un viaje inolvidable adaptado perfectamente a ti. ¡El viaje de tus sueños está a solo un mensaje de distancia!")
                   </p>
                   <div className="space-y-4 sm:space-y-0 sm:flex sm:gap-4">
                     <Button size="lg" className="w-full sm:w-auto bg-white text-blue-900 hover:bg-blue-50 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-800">
@@ -629,4 +629,5 @@ const PersonalizadoPage = () => {
       <Footer />
     </div>;
 };
+
 export default PersonalizadoPage;

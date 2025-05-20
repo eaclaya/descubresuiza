@@ -79,7 +79,30 @@
     "noToursFound": "No tours found",
     "noToursFoundDesc": "No tours matching your search were found. Try adjusting the filters or search for another experience.",
     "showingTours": "Showing {{count}} of {{total}} available tours",
-    "altTourImage": "Tour of {{title}}"
+    "altTourImage": "Tour of {{title}}",
+    "personalized": {
+      "metaTitle": "Personalized Tour in Switzerland | Tailor-made | Discover Switzerland",
+      "metaDesc": "Design your own tour in Switzerland with local experts. Completely personalized tours tailored to your interests, time, and budget. Exclusive and tailor-made experience.",
+      "badge": "Premium Experience",
+      "heroTitle": "Your Switzerland, <1>Your Way</1>",
+      "heroSubtitle": "We design unforgettable experiences completely tailored to your interests, time and budget. Your Swiss adventure, exactly as you imagine it.",
+      "flexibleDuration": "Flexible duration",
+      "groups": "Custom groups",
+      "configurable": "100% configurable",
+      "rating": "5.0/5",
+      "reviewsCount": "(146 reviews)",
+      "howWeCreate": "See how we create unique experiences",
+      "designNow": "Design my tour now",
+      "seeHow": "See how it works",
+      "thankYou": "Thank you for your interest!",
+      "notifications": "We will send you news about personalized tours.",
+      "uniqueExperienceTitle": "An unmatched experience",
+      "uniqueExperienceDescription": "Discover why our personalized tours offer a unique experience you won't find in any conventional agency.",
+      "features": {
+        "atYourOwnPace": "At your pace",
+        "byYourPassions": "By your passions"
+      }
+    }
   },
   "servicesMenu": {
     "transfers": "Transfers",
@@ -550,7 +573,7 @@
     "markAsRead": "Mark as read",
     "preferencesUpdated": "Preferences updated",
     "preferencesUpdatedDesc": "Your notification preferences have been updated.",
-    "errorUpdatingPreferences": "Error updating preferences",
+    "errorUpdatingPreferences": "Error updating preferencesDesc",
     "errorUpdatingPreferencesDesc": "Your notification preferences could not be updated."
   },
   "reservations": {
