@@ -18,6 +18,9 @@ serve(async (req) => {
     const resend = new Resend(Deno.env.get("RESEND_API_KEY") ?? "");
     const payload = await req.json();
 
+    // Log payload para diagnóstico
+    console.log("Payload recibido en send-admin-notification:", JSON.stringify(payload, null, 2));
+
     // Determina si es contacto o reserva
     const { type, data } = payload;
 
@@ -60,15 +63,25 @@ serve(async (req) => {
 
     html += `<hr style="margin-top:2em"/><small>Descubre Suiza – Notificación automática</small></div>`;
 
-    const emailRes = await resend.emails.send({
-      from: "Descubre Suiza <onboarding@resend.dev>",
-      to: [ADMIN_EMAIL],
-      subject,
-      html,
-    });
+    // Mejor manejo de errores de Resend
+    let emailRes;
+    try {
+      emailRes = await resend.emails.send({
+        from: "Descubre Suiza <onboarding@resend.dev>",
+        to: [ADMIN_EMAIL],
+        subject,
+        html,
+      });
+    } catch (emailError) {
+      console.error("Fallo en intento de envío de email de notificación:", emailError);
+      return new Response(
+        JSON.stringify({ error: (emailError instanceof Error ? emailError.message : JSON.stringify(emailError)) }),
+        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
 
     if (emailRes.error) {
-      console.error("Error enviando email:", emailRes.error);
+      console.error("Error enviando email (respuesta de Resend):", emailRes.error);
       return new Response(
         JSON.stringify({ error: emailRes.error }),
         { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
