@@ -1,4 +1,3 @@
-
 {
   "navigation": {
     "home": "Home",
@@ -382,11 +381,13 @@
     "pageLabel": "Page",
     "zurich": {
       "name": "Zurich",
-      "description": "Switzerland's largest city, combining a vibrant urban environment with beautiful natural landscapes."
+      "location": "Zurich, Switzerland",
+      "teaser": "Discover the vibrant city of Zurich with expert guides."
     },
     "alps": {
       "name": "Swiss Alps",
-      "description": "Majestic mountains with snow-capped peaks, glaciers and impressive panoramic views."
+      "location": "Interlaken, Switzerland",
+      "teaser": "Explore the breathtaking Swiss Alps and their magnificent landscapes."
     },
     "interlaken": {
       "name": "Interlaken",

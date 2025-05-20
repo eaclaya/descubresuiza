@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useNavigate, Link } from "react-router-dom";
@@ -44,30 +43,30 @@ const Dashboard = () => {
 
   const isAdmin = user.user_metadata?.isAdmin;
   
-  // Mock data for the components - Updated to match expected types
+  // Mock data for the components - INTERNACIONALIZADO
   const mockReservations = [
     {
       id: "1",
-      tourName: "Tour Zúrich",
-      tourId: "tour-1", // Added required property
+      tourName: "tours.zurich",
+      tourId: "tour-1",
       date: "2025-06-15",
-      time: "10:00", // Added required property
-      status: "confirmada" as "confirmada" | "pendiente" | "completada" | "cancelada", // Type assertion to match expected values
-      people: 2, // Renamed from peopleCount
+      time: "10:00",
+      status: "confirmada" as "confirmada" | "pendiente" | "completada" | "cancelada",
+      people: 2,
       price: 0,
-      location: "Zúrich", // Added required property
+      location: "zurich.location",
       requestDate: "2024-04-01"
     },
     {
       id: "2",
-      tourName: "Alpes Suizos",
-      tourId: "tour-2", // Added required property
+      tourName: "tours.alps",
+      tourId: "tour-2",
       date: "2025-07-20",
-      time: "09:30", // Added required property
-      status: "pendiente" as "confirmada" | "pendiente" | "completada" | "cancelada", // Type assertion to match expected values
-      people: 4, // Renamed from peopleCount
+      time: "09:30",
+      status: "pendiente" as "confirmada" | "pendiente" | "completada" | "cancelada",
+      people: 4,
       price: 0,
-      location: "Alpes", // Added required property
+      location: "alps.location",
       requestDate: "2024-04-10"
     }
   ];
@@ -75,23 +74,23 @@ const Dashboard = () => {
   const mockFavorites = [
     {
       id: "tour-1",
-      title: "Tour de Zúrich",
-      description: "Descubre la vibrante ciudad de Zúrich",
-      image: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg", // Changed from image_url to image
-      duration: "1 día", // Added required property
-      price: 0, // Added required property
+      title: "tours.zurich",
+      description: "zurich.teaser",
+      image: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
+      duration: "1 day",
+      price: 0,
       addedAt: "2024-04-01",
-      location: "Zúrich" // Optional, but added for completeness
+      location: "zurich.location"
     },
     {
       id: "tour-2",
-      title: "Alpes Suizos",
-      description: "Explora los majestuosos Alpes Suizos",
-      image: "/lovable-uploads/87538494-5446-4c38-bf20-f2f8c9ffd9c6.jpg", // Changed from image_url to image
-      duration: "2 días", // Added required property
-      price: 0, // Added required property
+      title: "tours.alps",
+      description: "alps.teaser",
+      image: "/lovable-uploads/87538494-5446-4c38-bf20-f2f8c9ffd9c6.jpg",
+      duration: "2 days",
+      price: 0,
       addedAt: "2024-04-05",
-      location: "Alpes" // Optional, but added for completeness
+      location: "alps.location"
     }
   ];
   
@@ -215,7 +214,11 @@ const Dashboard = () => {
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h2 className="text-2xl font-bold mb-6">{t('dashboard.myRequests')}</h2>
                 <ReservationsList 
-                  reservations={mockReservations}
+                  reservations={mockReservations.map(r => ({
+                    ...r,
+                    tourName: t(r.tourName),
+                    location: t(r.location)
+                  }))}
                   loading={false}
                   onCancelReservation={() => {}}
                 />
@@ -226,7 +229,12 @@ const Dashboard = () => {
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h2 className="text-2xl font-bold mb-6">{t('dashboard.favorites')}</h2>
                 <FavoritesList 
-                  favorites={mockFavorites}
+                  favorites={mockFavorites.map(f => ({
+                    ...f,
+                    title: t(f.title),
+                    description: t(f.description),
+                    location: t(f.location)
+                  }))}
                   loading={false}
                 />
               </div>

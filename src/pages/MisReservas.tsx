@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
@@ -24,14 +23,14 @@ interface Reservation {
   image: string;
 }
 
-// Datos de ejemplo para mostrar en la interfaz
+// Datos de ejemplo para mostrar en la interfaz (INTERNACIONALIZADO)
 const dummyReservations: Reservation[] = [
   {
     id: "res-001",
-    title: "Tour por Zúrich",
+    title: "tours.zurich", // Key para traducir
     date: "2025-05-15",
     status: "confirmada",
-    location: "Zúrich, Suiza",
+    location: "zurich.location", // Key para traducir
     time: "09:00",
     people: 2,
     price: 149,
@@ -39,10 +38,10 @@ const dummyReservations: Reservation[] = [
   },
   {
     id: "res-002",
-    title: "Excursión Alpes Suizos",
+    title: "tours.alps",
     date: "2025-06-20",
     status: "pendiente",
-    location: "Interlaken, Suiza",
+    location: "alps.location",
     time: "08:30",
     people: 3,
     price: 249,
@@ -161,7 +160,8 @@ export default function MisReservas() {
                     <CardHeader>
                       <div className="flex justify-between items-center">
                         <div>
-                          <CardTitle>{reservation.title}</CardTitle>
+                          {/* Usamos t() para traducir title y location */}
+                          <CardTitle>{t(reservation.title)}</CardTitle>
                           <CardDescription>{t('reservations.bookingNumber')}{reservation.id}</CardDescription>
                         </div>
                         <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(reservation.status)}`}>
@@ -173,7 +173,7 @@ export default function MisReservas() {
                       <div className="flex space-x-4">
                         <img 
                           src={reservation.image} 
-                          alt={reservation.title}
+                          alt={t(reservation.title)}
                           className="h-24 w-24 object-cover rounded"
                           onError={(e) => {
                             (e.target as HTMLImageElement).src = "/placeholder.svg";
@@ -191,7 +191,7 @@ export default function MisReservas() {
                           
                           <div className="flex items-center text-sm text-gray-500">
                             <MapPin className="mr-2 h-4 w-4" />
-                            <span>{reservation.location}</span>
+                            <span>{t(reservation.location)}</span>
                           </div>
                           
                           <div className="flex items-center text-sm text-gray-500">
