@@ -362,8 +362,6 @@ const PersonalizadoPage = () => {
           </div>
         </section>
         
-        
-        
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{
@@ -587,7 +585,7 @@ const PersonalizadoPage = () => {
                   </h2>
                   <p className="text-lg text-blue-100 mb-8">
                     {t("tours.personalized.designYourExperienceDescription", "Nuestros expertos locales están esperando para crear un viaje inolvidable adaptado perfectamente a ti. ¡El viaje de tus sueños está a solo un mensaje de distancia!")
-                  </p>
+                  }</p>
                   <div className="space-y-4 sm:space-y-0 sm:flex sm:gap-4">
                     <Button size="lg" className="w-full sm:w-auto bg-white text-blue-900 hover:bg-blue-50 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-800">
                       <Link to="/contacto" className="flex items-center">
