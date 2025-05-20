@@ -131,6 +131,7 @@ const AppRoutes = () => {
             <ProfileEditPage />
           </ProtectedRoute>
         } />
+        <Route path="/perfil" element={<Navigate to="/dashboard" replace />} />
         <Route path="/mis-reservas" element={
           <ProtectedRoute>
             <MisReservas />

@@ -92,7 +92,7 @@ const Contacto = () => {
         return;
       }
       
-      // Enviar datos a la función de borde de Supabase
+      // Enviar datos a la función de borde de Supabase (guardar en DB)
       const response = await fetch(
         "https://dgssbglaskcvwwatnwtd.functions.supabase.co/submit-contact-form",
         {
@@ -118,6 +118,31 @@ const Contacto = () => {
 
       if (!response.ok) {
         throw new Error(result.error || t('contact.form.submitError'));
+      }
+
+      // Enviar email al admin notificando el nuevo contacto
+      try {
+        await fetch("https://dgssbglaskcvwwatnwtd.functions.supabase.co/send-admin-notification", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "contact",
+            data: {
+              nombre: formData.nombre,
+              email: formData.email,
+              telefono: formData.telefono,
+              fecha_viaje: formData.fecha_viaje,
+              tour_interes: formData.tour_interes,
+              mensaje: formData.mensaje,
+              num_personas: formData.num_personas,
+              tour_id: tourId,
+              tour_plan: planName
+            }
+          })
+        });
+      } catch (mailErr) {
+        // No bloquea al usuario si el email falla, solo loguea
+        console.warn("No se pudo enviar email admin:", mailErr);
       }
       
       // Intentar obtener el ID del formulario creado para seguimiento
