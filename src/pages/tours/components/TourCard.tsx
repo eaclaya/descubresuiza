@@ -84,7 +84,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
         <div className="relative">
           <img 
             src={getMainImage()}
-            alt={t('tours.altTourImage', {title: tour.title}, `Tour of ${tour.title}`)}
+            alt={t('tours.altTourImage', { title: tour.title, defaultValue: `Tour of ${tour.title}` })}
             className={`w-full h-full object-cover transition-all duration-700 rounded-t-md ${isHovered ? 'scale-110' : 'scale-100'}`}
             style={{ aspectRatio: '16/9' }}
           />

@@ -84,7 +84,7 @@ export const ToursList = ({
       {showTotal && filteredTours.length > 0 && (
         <div className="flex justify-center mt-10">
           <p className="text-gray-600">
-            {t('tours.showingTours', {count: filteredTours.length, total: filteredTours.length}, `Showing ${filteredTours.length} of ${filteredTours.length} available tours`)}
+            {t('tours.showingTours', { count: filteredTours.length, total: filteredTours.length, defaultValue: `Showing ${filteredTours.length} of ${filteredTours.length} available tours` })}
           </p>
         </div>
       )}
