@@ -207,7 +207,10 @@ const PersonalizadoPage = () => {
                 {t("tours.personalized.uniqueExperienceTitle", "Una experiencia incomparable")}
               </h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                {t("tours.personalized.uniqueExperienceDescription", "Descubre por qué nuestros tours personalizados ofrecen una experiencia única que no encontrarás en ninguna agencia convencional.")
+                {t(
+                  "tours.personalized.uniqueExperienceDescription",
+                  "Descubre por qué nuestros tours personalizados ofrecen una experiencia única que no encontrarás en ninguna agencia convencional."
+                )}
               </p>
             </motion.div>
             
