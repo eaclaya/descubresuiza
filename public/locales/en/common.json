@@ -618,5 +618,8 @@
   },
   "blog": {
     "readArticle": "Read article"
+  },
+  "categories": {
+    "tourism": "Tourism"
   }
 }
