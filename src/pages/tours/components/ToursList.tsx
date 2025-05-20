@@ -1,4 +1,4 @@
-
+import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { TourCard } from "./TourCard";
@@ -29,6 +29,7 @@ export const ToursList = ({
   resetFilters,
   showTotal = true
 }: ToursListProps) => {
+  const { t } = useTranslation();
   // Filtrar solo los tours permitidos
   const filteredTours = tours.filter(tour => ALLOWED_TOURS.includes(tour.id));
   
@@ -36,7 +37,7 @@ export const ToursList = ({
     return (
       <div className="flex flex-col items-center justify-center py-20">
         <div className="animate-spin rounded-full h-16 w-16 border-t-3 border-b-3 border-red-600"></div>
-        <p className="mt-4 text-gray-600">Cargando tours disponibles...</p>
+        <p className="mt-4 text-gray-600">{t('tours.loading', 'Loading available tours...')}</p>
       </div>
     );
   }
@@ -47,14 +48,16 @@ export const ToursList = ({
         <div className="flex justify-center mb-6">
           <FileSearch className="h-16 w-16 text-gray-400" />
         </div>
-        <h3 className="text-xl font-semibold text-gray-700 mb-2">No se encontraron tours</h3>
-        <p className="text-gray-500 mb-6 max-w-md mx-auto">No se encontraron tours que coincidan con tu búsqueda. Intenta ajustar los filtros o buscar otra experiencia.</p>
+        <h3 className="text-xl font-semibold text-gray-700 mb-2">{t('tours.noToursFound', 'No tours found')}</h3>
+        <p className="text-gray-500 mb-6 max-w-md mx-auto">
+          {t('tours.noToursFoundDesc', 'No tours matching your search were found. Try adjusting the filters or search for another experience.')}
+        </p>
         <Button 
           variant="outline" 
           onClick={resetFilters} 
           className="px-8 py-2 border-red-500 text-red-600 hover:bg-red-50"
         >
-          Limpiar filtros
+          {t('tours.filter.reset')}
         </Button>
       </div>
     );
@@ -81,7 +84,7 @@ export const ToursList = ({
       {showTotal && filteredTours.length > 0 && (
         <div className="flex justify-center mt-10">
           <p className="text-gray-600">
-            Mostrando {filteredTours.length} de {filteredTours.length} tours disponibles
+            {t('tours.showingTours', {count: filteredTours.length, total: filteredTours.length}, `Showing ${filteredTours.length} of ${filteredTours.length} available tours`)}
           </p>
         </div>
       )}

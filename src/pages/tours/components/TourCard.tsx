@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -85,7 +84,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
         <div className="relative">
           <img 
             src={getMainImage()}
-            alt={`Tour de ${tour.title}`}
+            alt={t('tours.altTourImage', {title: tour.title}, `Tour of ${tour.title}`)}
             className={`w-full h-full object-cover transition-all duration-700 rounded-t-md ${isHovered ? 'scale-110' : 'scale-100'}`}
             style={{ aspectRatio: '16/9' }}
           />
@@ -138,7 +137,9 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
         
         <CardContent className="pt-5 px-5 pb-5 flex flex-col flex-grow">
           <Link to={blogStyle ? `/blog/${tour.id}` : `/tours/${tour.id}`}>
-            <h3 className="text-xl font-bold mb-2 text-gray-900 line-clamp-2 hover:text-red-600 transition-colors">{tour.title}</h3>
+            <h3 className="text-xl font-bold mb-2 text-gray-900 line-clamp-2 hover:text-red-600 transition-colors">
+              {tour.title}
+            </h3>
           </Link>
           
           {!blogStyle && isTour(tour) && (
@@ -192,7 +193,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
                 className={`w-full ${isCustomTour ? 'bg-gradient-to-r from-orange-500 to-orange-600' : 'bg-gradient-to-r from-red-600 to-red-700'} hover:from-red-700 hover:to-red-800 flex items-center justify-center group shadow-md`}
                 size="lg"
               >
-                {blogStyle ? "Leer artículo" : t('tours.requestBudget')}
+                {blogStyle ? t('blog.readArticle', 'Read article') : t('tours.requestBudget')}
                 <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </Link>
