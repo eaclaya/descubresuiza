@@ -39,7 +39,10 @@
     "tabs": {
       "all": "All Tours",
       "group": "Group Tours",
-      "private": "Private Tours"
+      "private": "Private Tours",
+      "description": "Description",
+      "itinerary": "Itinerary",
+      "included": "Included/Not included"
     },
     "featured": "Featured",
     "groupTour": "Group Tour",
