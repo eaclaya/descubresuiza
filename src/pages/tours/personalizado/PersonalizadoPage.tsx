@@ -53,7 +53,8 @@ const PersonalizadoPage = () => {
       }
     }
   };
-  return <div className="min-h-screen flex flex-col">
+  return (
+    <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>{t("tours.personalized.metaTitle", "Tour Personalizado en Suiza | A Tu Medida | Descubre Suiza")}</title>
         <meta name="description" content={t("tours.personalized.metaDesc", "Diseña tu propio tour en Suiza con expertos locales. Tours completamente personalizados según tus intereses, tiempo y presupuesto. Experiencia exclusiva y a medida.")} />
@@ -201,8 +202,8 @@ const PersonalizadoPage = () => {
         <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{
-            once: true
-          }} variants={fadeInUp} className="text-center mb-16">
+              once: true
+            }} variants={fadeInUp} className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
                 {t("tours.personalized.uniqueExperienceTitle", "Una experiencia incomparable")}
               </h2>
@@ -215,8 +216,8 @@ const PersonalizadoPage = () => {
             </motion.div>
             
             <motion.div initial="hidden" whileInView="visible" viewport={{
-            once: true
-          }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              once: true
+            }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[{
               icon: <Clock className="h-10 w-10" />,
               title: "A tu ritmo",
@@ -630,7 +631,8 @@ const PersonalizadoPage = () => {
       </main>
       
       <Footer />
-    </div>;
+    </div>
+  );
 };
 
 export default PersonalizadoPage;
