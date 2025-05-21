@@ -108,10 +108,32 @@
     "selectPlanMsg": "Please select a plan above before continuing with your quote request."
   },
   "footer": {
+    "title": "Discover Switzerland",
     "description": "Customized tours to discover the beauty and culture of Switzerland with expert guides in Spanish. Since 2019 creating unique experiences in the heart of Europe.",
+    "address": "Wilenstrasse 36, 9532 Rickenbach (Thurgau), Switzerland",
+    "schedule": "Mon-Fri: 9:00-18:00 | Sat: 10:00-14:00",
     "popularTours": "Popular Tours",
+    "zurich": "Zurich Tour",
+    "alps": "Swiss Alps",
+    "appenzell": "Appenzell",
+    "combined": "Swiss Pack",
+    "customTour": "Custom Tour",
+    "fleet": "Our Fleet",
     "services": "Services",
+    "transfers": "Transfers",
+    "photographies": "Photographs",
+    "guides": "Guides",
+    "experiences": "Experiences",
+    "contact": "Contact",
+    "tripadvisorReviews": "TripAdvisor Reviews",
     "quickLinks": "Quick Links",
+    "aboutUs": "About Us",
+    "team": "Our team",
+    "faq": "Frequently Asked Questions",
+    "testimonials": "Testimonials",
+    "termsAndConditions": "Terms and Conditions",
+    "privacyPolicy": "Privacy Policy",
+    "cookiePolicy": "Cookie Policy",
     "securePayment": "Secure Payment",
     "paymentMethods": "Visa, Mastercard, PayPal",
     "protectedTrip": "Protected Trip",
@@ -514,5 +536,24 @@
     "markAsRead": "Mark as read",
     "noNotifications": "You have no notifications yet.",
     "allRead": "All notifications read"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms and Conditions",
+    "cookiesTitle": "Cookie Policy",
+    "privacyContent": "Read our full privacy policy here.",
+    "termsContent": "Read our full terms and conditions here.",
+    "cookiesContent": "Read our full cookie policy here."
+  },
+  "pages": {
+    "about": "About Us",
+    "contact": "Contact",
+    "faq": "Frequently Asked Questions",
+    "testimonials": "Testimonials",
+    "team": "Our Team",
+    "fleet": "Our Fleet",
+    "privacy": "Privacy Policy",
+    "terms": "Terms and Conditions",
+    "cookies": "Cookie Policy"
   }
 }
