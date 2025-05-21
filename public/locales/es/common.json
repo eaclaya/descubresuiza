@@ -569,5 +569,81 @@
     "markAsRead": "Marcar como leída",
     "noNotifications": "Aún no tienes notificaciones.",
     "allRead": "Todas las notificaciones leídas"
+  },
+  "experiences": {
+    "hero": {
+      "title": "Experiencias en Suiza",
+      "subtitle": "Descubre un país donde la belleza natural se fusiona con la precisión y el refinamiento. De los Alpes majestuosos a la exquisita gastronomía, Suiza te espera con experiencias que transformarán tu manera de viajar.",
+      "cta": "Diseña tu experiencia"
+    },
+    "intro": {
+      "title": "Un viaje a través de los sentidos",
+      "paragraph": "En Descubre Suiza no ofrecemos simples tours; creamos momentos memorables que despiertan todos tus sentidos. Te invitamos a explorar las múltiples facetas de este país extraordinario, donde cada rincón cuenta una historia y cada experiencia merece ser vivida.",
+      "tradition": "Tradición",
+      "nature": "Naturaleza",
+      "gastronomy": "Gastronomía",
+      "innovation": "Innovación"
+    },
+    "culture": {
+      "badge": "Herencia Histórica",
+      "title": "Cultura y Tradiciones",
+      "paragraph": "Un viaje al corazón de las tradiciones suizas, donde el pasado y el presente conviven en perfecta armonía.",
+      "watchTitle": "La artesanía relojera",
+      "watchText": "Descubre el arte y la precisión detrás de los legendarios relojes suizos. Visita talleres centenarios donde maestros relojeros mantienen viva una tradición reconocida mundialmente.",
+      "watchCta": "Organiza tu visita a una manufactura",
+      "museumTitle": "Museos excepcionales",
+      "museumText": "Explora museos de clase mundial que albergan desde arte contemporáneo hasta colecciones históricas únicas, narran la rica historia cultural de este pequeño pero influyente país.",
+      "museumCta": "Planifica tu recorrido cultural"
+    },
+    "gastronomy": {
+      "badge": "Sabores Alpinos",
+      "title": "Gastronomía Excepcional",
+      "paragraph": "La gastronomía suiza es un reflejo de su diversidad cultural, influenciada por las tradiciones culinarias de Francia, Alemania e Italia, pero con un carácter distintivamente propio.",
+      "chocolateTitle": "Chocolate artesanal",
+      "chocolateText": "Visita chocolaterías donde maestros chocolateros transforman el cacao en pequeñas obras de arte, siguiendo técnicas perfeccionadas durante generaciones.",
+      "fondueTitle": "Fondue y raclette",
+      "fondueText": "Experimenta estas tradiciones alpinas en auténticos chalets de montaña, donde el queso se convierte en el protagonista de una experiencia social única.",
+      "beerTitle": "Cervezas artesanales",
+      "beerText": "Descubre pequeñas cervecerías que están revolucionando la escena con ingredientes locales y técnicas innovadoras, manteniendo viva una tradición centenaria.",
+      "cta": "Reserva una experiencia gastronómica"
+    },
+    "innovation": {
+      "badge": "Ingenio Suizo",
+      "title": "Innovación y Diseño",
+      "paragraph": "Suiza no es solo naturaleza y tradición, es también sinónimo de innovación, precisión y diseño de vanguardia en múltiples sectores.",
+      "watchTitle": "Ingeniería relojera",
+      "watchText": "Conoce cómo la precisión suiza ha definido no solo la industria relojera, sino también un enfoque hacia la excelencia en todos los ámbitos.",
+      "carTitle": "Diseño automotriz",
+      "carText": "Desde conceptos futuristas hasta soluciones de movilidad sostenible, el diseño suizo marca tendencias en la industria automotriz.",
+      "rocketTitle": "Ciencia y tecnología",
+      "rocketText": "Visita centros de investigación e instituciones que lideran avances científicos y tecnológicos con impacto global.",
+      "cta": "Descubre el genio suizo"
+    },
+    "cta": {
+      "title": "Crea tu experiencia suiza a medida",
+      "paragraph": "Nuestro equipo de expertos locales puede diseñar una experiencia personalizada basada en tus intereses, tiempo y presupuesto. Déjanos crear un itinerario que destaque lo mejor que Suiza tiene para ofrecer.",
+      "contact": "Contáctanos",
+      "explore": "Explorar tours disponibles"
+    },
+    "testimonials": {
+      "badge": "Lo que dicen nuestros viajeros",
+      "title": "Experiencias inolvidables",
+      "paragraph": "Descubre cómo hemos transformado viajes en recuerdos para toda la vida a través de las palabras de quienes han confiado en nosotros.",
+      "maria": {
+        "text": "Una experiencia extraordinaria. Nuestro guía nos mostró lugares que jamás habríamos descubierto por nuestra cuenta. La combinación de paisajes, gastronomía y cultura hizo de este viaje algo realmente especial.",
+        "name": "María López",
+        "location": "Madrid, España"
+      },
+      "carlos": {
+        "text": "La atención al detalle fue impresionante. Desde hoteles boutique con encanto hasta restaurantes locales escondidos, cada parte del viaje estaba perfectamente planeada. Una forma única de experimentar la auténtica Suiza.",
+        "name": "Carlos Ramírez",
+        "location": "Ciudad de México"
+      },
+      "ana": {
+        "text": "Viajamos con nuestra familia y Descubre Suiza creó un itinerario perfecto para todas las edades. Los niños quedaron fascinados con las montañas y la visita a la fábrica de chocolate. Una experiencia que todos recordaremos siempre.",
+        "name": "Ana Torres",
+        "location": "Santiago, Chile"
+      }
+    }
   }
 }

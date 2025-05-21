@@ -624,5 +624,81 @@
     "updateDescription": "This cookie policy may be updated periodically to reflect, for example, changes to the cookies we use or for other operational, legal or regulatory reasons. Please review this page regularly to stay informed about our use of cookies and related technologies.",
     "contactTitle": "Contact",
     "contactDescription": "If you have any questions about our use of cookies, please contact us at info@descubresuiza.com or through our contact form on the website."
+  },
+  "experiences": {
+    "hero": {
+      "title": "Experiences in Switzerland",
+      "subtitle": "Discover a country where natural beauty merges with precision and refinement. From majestic Alps to exquisite gastronomy, Switzerland awaits you with experiences that will transform your way of traveling.",
+      "cta": "Design your experience"
+    },
+    "intro": {
+      "title": "A journey through the senses",
+      "paragraph": "At Discover Switzerland, we don't just offer tours; we create memorable moments that awaken all your senses. We invite you to explore the many facets of this extraordinary country, where every corner tells a story and every experience deserves to be lived.",
+      "tradition": "Tradition",
+      "nature": "Nature",
+      "gastronomy": "Gastronomy",
+      "innovation": "Innovation"
+    },
+    "culture": {
+      "badge": "Historical Heritage",
+      "title": "Culture and Traditions",
+      "paragraph": "A journey to the heart of Swiss traditions, where past and present coexist in perfect harmony.",
+      "watchTitle": "Watchmaking craftsmanship",
+      "watchText": "Discover the art and precision behind legendary Swiss watches. Visit centuries-old workshops where master watchmakers keep a world-renowned tradition alive.",
+      "watchCta": "Organize your visit to a manufacture",
+      "museumTitle": "Outstanding museums",
+      "museumText": "Explore world-class museums housing everything from contemporary art to unique historical collections, telling the rich cultural story of this small but influential country.",
+      "museumCta": "Plan your cultural tour"
+    },
+    "gastronomy": {
+      "badge": "Alpine flavors",
+      "title": "Exceptional gastronomy",
+      "paragraph": "Swiss gastronomy reflects its cultural diversity, influenced by the culinary traditions of France, Germany, and Italy, but with a distinctly Swiss character.",
+      "chocolateTitle": "Artisan chocolate",
+      "chocolateText": "Visit chocolateries where master chocolatiers turn cocoa into small works of art, following techniques perfected over generations.",
+      "fondueTitle": "Fondue and raclette",
+      "fondueText": "Experience these Alpine traditions in authentic mountain chalets, where cheese becomes the star of a unique social experience.",
+      "beerTitle": "Craft beers",
+      "beerText": "Discover small breweries revolutionizing the scene with local ingredients and innovative techniques, keeping a centuries-old tradition alive.",
+      "cta": "Book a gastronomic experience"
+    },
+    "innovation": {
+      "badge": "Swiss ingenuity",
+      "title": "Innovation and Design",
+      "paragraph": "Switzerland is not just about nature and tradition; it's also a byword for innovation, precision and avant-garde design across multiple sectors.",
+      "watchTitle": "Watchmaking engineering",
+      "watchText": "Discover how Swiss precision has defined not only the watch industry but also an approach to excellence in all areas.",
+      "carTitle": "Automotive design",
+      "carText": "From futuristic concepts to sustainable mobility solutions, Swiss design sets trends in the automotive industry.",
+      "rocketTitle": "Science and technology",
+      "rocketText": "Visit research centers and institutions leading scientific and technological advances with a global impact.",
+      "cta": "Discover Swiss genius"
+    },
+    "cta": {
+      "title": "Create your tailor-made Swiss experience",
+      "paragraph": "Our team of local experts can design a personalized experience based on your interests, time, and budget. Let us create an itinerary that highlights the best Switzerland has to offer.",
+      "contact": "Contact us",
+      "explore": "Explore available tours"
+    },
+    "testimonials": {
+      "badge": "What our travelers say",
+      "title": "Unforgettable experiences",
+      "paragraph": "Discover how we've transformed trips into lifelong memories through the words of those who trusted us.",
+      "maria": {
+        "text": "An extraordinary experience. Our guide showed us places we would never have discovered on our own. The combination of landscapes, gastronomy, and culture made this trip truly special.",
+        "name": "María López",
+        "location": "Madrid, Spain"
+      },
+      "carlos": {
+        "text": "The attention to detail was impressive. From charming boutique hotels to hidden local restaurants, every part of the trip was perfectly planned. A unique way to experience authentic Switzerland.",
+        "name": "Carlos Ramírez",
+        "location": "Mexico City"
+      },
+      "ana": {
+        "text": "We traveled with our family and Discover Switzerland created a perfect itinerary for all ages. The children were fascinated by the mountains and the visit to the chocolate factory. An experience we will all remember forever.",
+        "name": "Ana Torres",
+        "location": "Santiago, Chile"
+      }
+    }
   }
 }
