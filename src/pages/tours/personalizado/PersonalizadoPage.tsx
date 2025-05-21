@@ -165,7 +165,15 @@ const PersonalizadoPage = () => {
                 <div className="absolute -right-4 -top-4 md:-right-10 md:-top-10 bg-red-600 text-white p-3 md:p-4 rounded-lg shadow-lg z-10 transform rotate-6">
                   <Wand className="h-6 w-6 md:h-8 md:w-8" />
                 </div>
-                <img src="/lovable-uploads/518e23a1-0e57-48c5-86b5-75da53e07e13.png" alt="Tour personalizado en Suiza con vistas panorámicas del Matterhorn" title="Diseña tu propia aventura en los Alpes Suizos" className="w-full h-auto rounded-xl shadow-xl object-cover" />
+                <div className="w-full h-auto rounded-xl shadow-xl overflow-hidden aspect-video relative">
+                  <iframe
+                    src="https://www.youtube.com/embed/RcB4_4U5-Ow"
+                    title="Tour personalizado en Suiza - video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="w-full h-full absolute inset-0 rounded-xl"
+                  ></iframe>
+                </div>
                 <div className="absolute left-4 bottom-4 md:left-8 md:bottom-8 bg-white/90 backdrop-blur-sm p-3 rounded-lg shadow-lg flex items-center space-x-2 max-w-xs">
                   <div className="bg-red-600 rounded-full p-2 flex items-center justify-center">
                     <PlayCircle className="h-4 w-4 text-white" />
