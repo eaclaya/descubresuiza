@@ -58,7 +58,6 @@
     "aboutThisTour": "Sobre este tour",
     "showMore": "Mostrar más",
     "showLess": "Mostrar menos",
-    "tourFeatures": "Características del tour",
     "activities": "Actividades",
     "location": "Ubicación",
     "faq": "Preguntas frecuentes",
@@ -95,6 +94,18 @@
       "selectDateAndOptions": "Selecciona una fecha y opciones adicionales a continuación para continuar con tu reserva.",
       "unknownPlan": "Plan desconocido",
       "selectPlanMsg": "Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto."
+    },
+    "filters": {
+      "reset": "Restablecer filtros",
+      "priceRange": "Rango de precios",
+      "apply": "Aplicar",
+      "clear": "Limpiar",
+      "allDurations": "Todas las duraciones",
+      "allLocations": "Todas las ubicaciones",
+      "foundResults": "{{count}} resultados encontrados",
+      "noResultsTitle": "No se han encontrado tours",
+      "noResultsText": "Prueba a modificar tus filtros o tu búsqueda.",
+      "filterLabel": "Filtrar tours por"
     }
   },
   "servicesMenu": {

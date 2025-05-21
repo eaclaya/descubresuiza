@@ -61,7 +61,7 @@
     "tourFeatures": "Tour features",
     "activities": "Activities",
     "location": "Location",
-    "faq": "FAQ",
+    "faq": "Frequently asked questions",
     "detailedItinerary": "Detailed itinerary",
     "noItineraryInfo": "No itinerary information available for this tour.",
     "tourIncludes": "What does this tour include?",
@@ -74,6 +74,18 @@
     "notFound": "Tour not found",
     "tourNotExistsOrRemoved": "Sorry, the tour you are looking for does not exist or has been removed.",
     "viewAllTours": "View all tours",
+    "filters": {
+      "reset": "Reset filters",
+      "priceRange": "Price range",
+      "apply": "Apply",
+      "clear": "Clear",
+      "allDurations": "All durations",
+      "allLocations": "All locations",
+      "foundResults": "{{count}} results found",
+      "noResultsTitle": "No tours found",
+      "noResultsText": "Try modifying your filters or search.",
+      "filterLabel": "Filter tours by"
+    },
     "pricing": {
       "selectOption": "Select an option:",
       "groupTour": "Group tour",
