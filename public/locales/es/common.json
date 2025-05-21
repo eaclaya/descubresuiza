@@ -73,7 +73,29 @@
     "viewOnTripadvisor": "Ver en TripAdvisor",
     "notFound": "Tour no encontrado",
     "tourNotExistsOrRemoved": "Lo sentimos, el tour que buscas no existe o ha sido eliminado.",
-    "viewAllTours": "Ver todos los tours"
+    "viewAllTours": "Ver todos los tours",
+    "pricing": {
+      "selectOption": "Selecciona una opción:",
+      "groupTour": "Tour grupal",
+      "privateTour": "Tour privado",
+      "photoTour": "Tour con fotógrafo",
+      "smallGroup": "Grupo reducido",
+      "maxPeopleAlps": "Máx. 12 personas en los Alpes",
+      "maxPeopleDefault": "Máx. 16 personas",
+      "multilingualGuide": "Guía multilingüe en español (otros idiomas bajo petición)",
+      "noCustomization": "Itinerario fijo (sin personalización)",
+      "exclusiveForYou": "Exclusivo para ti y tus acompañantes",
+      "customizeItinerary": "Personaliza el itinerario",
+      "chooseLanguage": "Elige tu idioma preferido",
+      "privateTourBenefits": "Tour privado con todas sus ventajas",
+      "professionalPhotographer": "Fotógrafo profesional incluido",
+      "editedPhotos": "Recibe 50+ fotos editadas",
+      "planSelected": "Plan seleccionado",
+      "youSelected": "Has seleccionado",
+      "selectDateAndOptions": "Selecciona una fecha y opciones adicionales a continuación para continuar con tu reserva.",
+      "unknownPlan": "Plan desconocido",
+      "selectPlanMsg": "Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto."
+    }
   },
   "servicesMenu": {
     "transfers": "Traslados",
