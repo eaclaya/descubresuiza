@@ -1,4 +1,3 @@
-
 {
   "navigation": {
     "home": "Home",
@@ -141,7 +140,7 @@
     "insurance": "Insurance included in all tours",
     "awards": "Awards",
     "partner": "Swiss Tourism Gold Partner",
-    "rights": "All rights reserved. IATA: 12345678",
+    "rights": "All rights reserved.",
     "images": "The images used are the property of Switzerland Tourism and official partners. Prices subject to availability."
   },
   "seo": {
