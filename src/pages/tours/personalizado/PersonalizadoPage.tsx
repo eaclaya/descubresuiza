@@ -166,15 +166,13 @@ const PersonalizadoPage = () => {
                   <Wand className="h-6 w-6 md:h-8 md:w-8" />
                 </div>
                 <div className="w-full h-auto rounded-xl shadow-xl overflow-hidden aspect-video relative">
-                  <video
-                    className="w-full h-full absolute inset-0 rounded-xl object-cover"
-                    controls
-                    poster="/placeholder.svg"
-                    preload="metadata"
-                  >
-                    <source src="/lovable-uploads/DESCUBRE SUIZA SPOT PARA YOUTUBE.mp4" type="video/mp4" />
-                    Tu navegador no soporta la visualización de videos.
-                  </video>
+                  <iframe
+                    src="https://www.youtube.com/embed/aZh_U6_Vf8g"
+                    title="Tour personalizado en Suiza - video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="w-full h-full absolute inset-0 rounded-xl"
+                  ></iframe>
                 </div>
                 <div className="absolute left-4 bottom-4 md:left-8 md:bottom-8 bg-white/90 backdrop-blur-sm p-3 rounded-lg shadow-lg flex items-center space-x-2 max-w-xs">
                   <div className="bg-red-600 rounded-full p-2 flex items-center justify-center">
