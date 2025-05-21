@@ -128,7 +128,7 @@
     "tripadvisorReviews": "TripAdvisor Reviews",
     "quickLinks": "Quick Links",
     "aboutUs": "About Us",
-    "team": "Our team",
+    "team": "Our Team",
     "faq": "Frequently Asked Questions",
     "testimonials": "Testimonials",
     "termsAndConditions": "Terms and Conditions",
@@ -555,5 +555,40 @@
     "privacy": "Privacy Policy",
     "terms": "Terms and Conditions",
     "cookies": "Cookie Policy"
+  },
+  "cookies": {
+    "title": "Cookie Policy",
+    "description": "Discover Switzerland Cookie Policy. Information on how we use cookies on our website.",
+    "lastUpdateLabel": "Last updated:",
+    "lastUpdateDate": "April 6, 2025",
+    "whatAreCookiesTitle": "What are cookies?",
+    "whatAreCookiesDescription": "Cookies are small text files stored on your device (computer, tablet or mobile) when you visit a website. Cookies are widely used to make websites work more efficiently, as well as to provide information to the site owners.",
+    "howWeUseCookiesTitle": "How do we use cookies?",
+    "howWeUseCookiesDescription": "We use different types of cookies to improve your experience on our website:",
+    "table": {
+      "type": "Type of cookie",
+      "purpose": "Purpose",
+      "necessary": "Necessary",
+      "necessaryDesc": "These cookies are essential for you to use basic features of the website, such as maintaining your login.",
+      "preferences": "Preferences",
+      "preferencesDesc": "These cookies allow us to remember information that changes how the site behaves or looks, such as your preferred language.",
+      "statistics": "Statistics",
+      "statisticsDesc": "These cookies help us understand how visitors interact with the site by collecting and reporting information anonymously.",
+      "marketing": "Marketing",
+      "marketingDesc": "These cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user."
+    },
+    "controlTitle": "Cookie control",
+    "controlDescription": "You can control and/or delete cookies as you wish. You can delete all cookies that are already on your device and you can set most browsers not to accept them. However, if you do this, you may have to manually adjust some preferences every time you visit a site and some services and functionalities may not work.",
+    "button": {
+      "acceptAll": "Accept all cookies",
+      "onlyNecessary": "Only necessary cookies",
+      "customize": "Customize preferences"
+    },
+    "thirdPartyTitle": "Third-party cookies",
+    "thirdPartyDescription": "Our website also uses third-party cookies, mainly from analytics services like Google Analytics and social networks like Facebook and Twitter. These cookies help us understand how you use our website and improve your experience.",
+    "updateTitle": "Updating our cookie policy",
+    "updateDescription": "This cookie policy may be updated periodically to reflect, for example, changes to the cookies we use or for other operational, legal or regulatory reasons. Please review this page regularly to stay informed about our use of cookies and related technologies.",
+    "contactTitle": "Contact",
+    "contactDescription": "If you have any questions about our use of cookies, please contact us at info@descubresuiza.com or through our contact form on the website."
   }
 }
