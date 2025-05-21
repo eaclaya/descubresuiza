@@ -167,7 +167,7 @@ const PersonalizadoPage = () => {
                 </div>
                 <div className="w-full h-auto rounded-xl shadow-xl overflow-hidden aspect-video relative">
                   <iframe
-                    src="https://www.youtube.com/embed/RcB4_4U5-Ow"
+                    src="https://www.youtube.com/embed/aZh_U6_Vf8g"
                     title="Tour personalizado en Suiza - video"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
