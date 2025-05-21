@@ -174,12 +174,20 @@ const PersonalizadoPage = () => {
                     className="w-full h-full absolute inset-0 rounded-xl"
                   ></iframe>
                 </div>
-                <div className="absolute left-4 bottom-4 md:left-8 md:bottom-8 bg-white/90 backdrop-blur-sm p-3 rounded-lg shadow-lg flex items-center space-x-2 max-w-xs">
-                  <div className="bg-red-600 rounded-full p-2 flex items-center justify-center">
-                    <PlayCircle className="h-4 w-4 text-white" />
+                {/* NUEVO: Mensaje debajo del video, visible, sin tapar controles */}
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.6 }}
+                  className="w-full flex justify-center mt-4"
+                >
+                  <div className="bg-white/90 backdrop-blur-sm p-3 rounded-lg shadow-lg flex items-center space-x-2 max-w-xs">
+                    <div className="bg-red-600 rounded-full p-2 flex items-center justify-center">
+                      <PlayCircle className="h-4 w-4 text-white" />
+                    </div>
+                    <p className="text-sm font-medium">{t("tours.personalized.howWeCreate", "Mira cómo creamos experiencias únicas")}</p>
                   </div>
-                  <p className="text-sm font-medium">{t("tours.personalized.howWeCreate", "Mira cómo creamos experiencias únicas")}</p>
-                </div>
+                </motion.div>
               </motion.div>
               
               <motion.div initial={{
