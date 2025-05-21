@@ -1,20 +1,14 @@
-
 import React from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-
 const PoliticaCookies = () => {
-  return (
-    <div className="min-h-screen flex flex-col">
+  return <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Política de Cookies | Descubre Suiza</title>
-        <meta 
-          name="description" 
-          content="Política de cookies de Descubre Suiza. Información sobre cómo utilizamos las cookies en nuestro sitio web." 
-        />
+        <meta name="description" content="Política de cookies de Descubre Suiza. Información sobre cómo utilizamos las cookies en nuestro sitio web." />
       </Helmet>
       
       <Header />
@@ -107,9 +101,7 @@ const PoliticaCookies = () => {
               
               <section className="mb-8">
                 <h2 className="text-xl font-bold mb-4">Contacto</h2>
-                <p>
-                  Si tiene alguna pregunta sobre nuestro uso de cookies, por favor contáctenos en privacy@descubresuiza.com o a través de nuestro formulario de contacto en el sitio web.
-                </p>
+                <p>Si tiene alguna pregunta sobre nuestro uso de cookies, por favor contáctenos en info@descubresuiza.com o a través de nuestro formulario de contacto en el sitio web.</p>
               </section>
             </div>
           </div>
@@ -117,8 +109,6 @@ const PoliticaCookies = () => {
       </main>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default PoliticaCookies;
