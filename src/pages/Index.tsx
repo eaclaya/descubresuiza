@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
@@ -83,77 +84,6 @@ const Index = () => {
             <FeaturesSection />
           </div>
           <DestinationsSection />
-          {/* EXPERIENCIAS ÚNICAS SECCIÓN */}
-          <section id="experiencias-unicas" className="py-20 bg-white">
-            <div className="container mx-auto px-4">
-              <div className="max-w-3xl mx-auto text-center mb-12">
-                <span className="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full mb-3">
-                  Experiencias Únicas
-                </span>
-                <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                  Experiencias Inolvidables en Suiza
-                </h2>
-                <p className="text-lg text-gray-700 mb-8 leading-relaxed">
-                  Descubre lo mejor de Suiza con nuestros tours diseñados para mostrarte la esencia de este país alpino, desde sus paisajes naturales hasta su rica cultura y tradiciones centenarias.
-                </p>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-                {/* Paisajes Alpinos */}
-                <div className="bg-gray-50 rounded-xl p-6 shadow-sm">
-                  <h3 className="text-xl font-semibold mb-2">Paisajes Alpinos</h3>
-                  <p className="text-gray-700 mb-2">
-                    Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento.
-                  </p>
-                  <p className="text-sm text-gray-500">
-                    Excursiones guiadas a más de 3.000 metros de altitud con equipo profesional y guías expertos.
-                  </p>
-                </div>
-                {/* Lagos Cristalinos */}
-                <div className="bg-gray-50 rounded-xl p-6 shadow-sm">
-                  <h3 className="text-xl font-semibold mb-2">Lagos Cristalinos</h3>
-                  <p className="text-gray-700 mb-2">
-                    Explora los lagos más hermosos de Europa, perfectos para fotografía, navegación y momentos de relajación absoluta.
-                  </p>
-                  <p className="text-sm text-gray-500">
-                    Paseos en barco tradicional, kayak y actividades acuáticas en entornos naturales protegidos.
-                  </p>
-                </div>
-                {/* Trenes Panorámicos */}
-                <div className="bg-gray-50 rounded-xl p-6 shadow-sm">
-                  <h3 className="text-xl font-semibold mb-2">Trenes Panorámicos</h3>
-                  <p className="text-gray-700 mb-2">
-                    Viaja en los famosos trenes suizos que recorren rutas espectaculares entre montañas, valles y cascadas.
-                  </p>
-                  <p className="text-sm text-gray-500">
-                    Experiencias en el Glacier Express, Bernina Express y GoldenPass con ventanas panorámicas y servicio premium.
-                  </p>
-                </div>
-                {/* Gastronomía Local */}
-                <div className="bg-gray-50 rounded-xl p-6 shadow-sm">
-                  <h3 className="text-xl font-semibold mb-2">Gastronomía Local</h3>
-                  <p className="text-gray-700 mb-2">
-                    Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza.
-                  </p>
-                  <p className="text-sm text-gray-500">
-                    Degustaciones guiadas, clases de cocina y visitas a productores locales de queso y chocolate.
-                  </p>
-                </div>
-              </div>
-
-              {/* VIDEO YOUTUBE */}
-              <div className="max-w-3xl mx-auto mb-0">
-                <div className="aspect-w-16 aspect-h-9 rounded-xl overflow-hidden shadow-lg border border-gray-200">
-                  <iframe
-                    src="https://www.youtube.com/embed/aZh_U6_Vf8g"
-                    title="Experiencias en Suiza - Descubre Suiza"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="w-full h-80 md:h-[400px] rounded-xl"
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
           <CTASection />
           <FleetSection />
           <SpecsSection />
