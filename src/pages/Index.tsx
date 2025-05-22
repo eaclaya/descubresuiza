@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
@@ -9,7 +10,6 @@ import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import FleetSection from "@/components/FleetSection";
 import DestinationsSection from "@/components/DestinationsSection";
-import ExperienceVideoSection from "@/components/ExperienceVideoSection";
 import { 
   organizationSchema, 
   tourSchema, 
@@ -84,7 +84,6 @@ const Index = () => {
             <FeaturesSection />
           </div>
           <DestinationsSection />
-          <ExperienceVideoSection />
           <CTASection />
           <FleetSection />
           <SpecsSection />
