@@ -13,8 +13,8 @@ import { organizationSchema, tourSchema } from "@/utils/schemaData";
 import { useTranslation } from "react-i18next";
 
 const Index_Updated = () => {
-  const { t } = useTranslation();
-  
+  const { t, i18n } = useTranslation();
+
   return (
     <>
       <Helmet>
