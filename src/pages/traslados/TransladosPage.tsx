@@ -99,7 +99,7 @@ const TransladosPage = () => {
         <SwissProgressBar />
       </div>
       
-      <main className="flex-grow pt-24 md:pt-32 py-[80px]">
+      <main className="flex-grow pt-24 md:pt-32 py-0">
         {/* Hero Section */}
         <section className="bg-gradient-to-b from-red-700 to-red-900 py-16 md:py-24 text-white">
           <div className="container mx-auto px-4">
