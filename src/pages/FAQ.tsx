@@ -1,70 +1,89 @@
+
 import React from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
 const FAQ = () => {
-  const faqs = [{
-    question: "¿Cuál es la política de cancelación?",
-    answer: "Ofrecemos una política de cancelación flexible:\n\n- Cancelación hasta 24 horas antes: reembolso completo\n- Menos de 24 horas: no hay reembolso\n\nPara casos especiales (enfermedad, etc.), contáctanos y evaluaremos tu situación."
-  }, {
-    question: "¿En qué idiomas ofrecen los tours?",
-    answer: "Contamos con guías turísticos multilingües que hablan español, inglés, francés, italiano y árabe. Indica tu preferencia de idioma al reservar."
-  }, {
-    question: "¿Qué incluye el precio del tour?",
-    answer: "El precio generalmente incluye transporte, alojamiento (si es un tour de varios días), entradas a atracciones y guía turístico. Los detalles específicos se encuentran en la descripción de cada tour."
-  }, {
-    question: "¿Cómo puedo reservar un tour?",
-    answer: "Puedes reservar directamente a través de nuestro sitio web. Selecciona el tour deseado, elige la fecha y el número de participantes, y sigue los pasos para completar la reserva."
-  }, {
-    question: "¿Es seguro viajar en Suiza?",
-    answer: "Suiza es uno de los países más seguros del mundo. Sin embargo, recomendamos tomar precauciones básicas, como cuidar tus pertenencias y seguir las indicaciones de seguridad."
-  }, {
-    question: "¿Qué debo llevar a un tour?",
-    answer: "Recomendamos llevar ropa cómoda y adecuada para el clima, calzado apropiado para caminar, protector solar, sombrero, gafas de sol y una botella de agua. No olvides tu cámara para capturar los mejores momentos."
-  }, {
-    question: "¿Ofrecen tours privados?",
-    answer: "Sí, ofrecemos tours privados diseñados a medida para tus necesidades y preferencias. Contáctanos para más información y para solicitar un presupuesto personalizado."
-  }, {
-    question: "¿Qué medidas de seguridad están implementadas debido al COVID-19?",
-    answer: "Hemos implementado medidas de seguridad adicionales para proteger a nuestros clientes y guías, incluyendo el uso de mascarillas, la desinfección regular de vehículos y el cumplimiento de las normas de distanciamiento social."
-  }, {
-    question: "¿Puedo solicitar un tour personalizado?",
-    answer: "¡Por supuesto! Nos especializamos en crear experiencias únicas y personalizadas. Simplemente contáctanos con tus ideas y nosotros nos encargaremos del resto."
-  }, {
-    question: "¿Cómo puedo contactarlos si tengo alguna pregunta?",
-    answer: "Puedes contactarnos a través de nuestro formulario de contacto en el sitio web, por correo electrónico a info@descubresuiza.com, o por teléfono al +41 123 456 789. ¡Estamos aquí para ayudarte!"
-  }];
-  return <div className="min-h-screen flex flex-col">
+  const faqs = [
+    {
+      question: "What is your cancellation policy?",
+      answer: "We offer a flexible cancellation policy:\n\n- Cancel up to 24 hours before: full refund\n- Less than 24 hours: no refund\n\nFor special cases (illness, etc.), please contact us so we can evaluate your situation."
+    },
+    {
+      question: "In which languages are tours offered?",
+      answer: "We have multilingual guides who speak Spanish, English, French, Italian, and Arabic. Let us know your language preference when booking."
+    },
+    {
+      question: "What does the tour price include?",
+      answer: "Prices typically include transportation, accommodation (for multi-day tours), entry tickets to attractions, and a tour guide. See each tour’s description for specific details."
+    },
+    {
+      question: "How can I book a tour?",
+      answer: "You can book directly through our website. Select your desired tour, choose the date and number of participants, and follow the steps to complete your reservation."
+    },
+    {
+      question: "Is it safe to travel in Switzerland?",
+      answer: "Switzerland is one of the safest countries in the world. Nevertheless, we recommend taking basic precautions, such as taking care of your belongings and following safety guidance."
+    },
+    {
+      question: "What should I bring to a tour?",
+      answer: "We recommend bringing comfortable clothing suitable for the weather, appropriate footwear for walking, sunscreen, a hat, sunglasses, and a water bottle. Don’t forget your camera to capture the best moments."
+    },
+    {
+      question: "Do you offer private tours?",
+      answer: "Yes, we offer private tours tailored to your needs and preferences. Contact us for more information and to request a personalized quote."
+    },
+    {
+      question: "What safety measures are implemented due to COVID-19?",
+      answer: "We have implemented additional safety protocols to protect our clients and guides, including the use of face masks, regular vehicle disinfection, and compliance with social distancing guidelines."
+    },
+    {
+      question: "Can I request a custom tour?",
+      answer: "Absolutely! We specialize in creating unique, personalized experiences. Just contact us with your ideas and we will take care of the rest."
+    },
+    {
+      question: "How can I contact you if I have a question?",
+      answer: "You can contact us through our online contact form, by email at info@descubresuiza.com, or by phone at +41 123 456 789. We’re here to help you!"
+    }
+  ];
+  return (
+    <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Preguntas Frecuentes | Descubre Suiza</title>
-        <meta name="description" content="Encuentra respuestas a las preguntas más frecuentes sobre nuestros tours y servicios en Suiza. Información sobre reservas, cancelaciones, idiomas y más." />
+        <title>Frequently Asked Questions | Discover Switzerland</title>
+        <meta
+          name="description"
+          content="Find answers to the most common questions about our tours and services in Switzerland. Information about bookings, cancellations, languages and more."
+        />
       </Helmet>
-      
+
       <Header />
-      
+
       <main className="flex-grow bg-white py-16">
         <div className="container mx-auto px-4 py-[20px]">
           <div className="max-w-3xl mx-auto">
             <h1 className="text-4xl font-bold text-gray-900 mb-8 text-center">
-              Preguntas Frecuentes
+              Frequently Asked Questions
             </h1>
-            
+
             <Accordion type="single" collapsible className="w-full">
-              {faqs.map((faq, index) => <AccordionItem key={index} value={`item-${index}`}>
+              {faqs.map((faq, index) => (
+                <AccordionItem key={index} value={`item-${index}`}>
                   <AccordionTrigger className="text-left">
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-600 whitespace-pre-wrap">
                     {faq.answer}
                   </AccordionContent>
-                </AccordionItem>)}
+                </AccordionItem>
+              ))}
             </Accordion>
           </div>
         </div>
       </main>
-      
+
       <Footer />
-    </div>;
+    </div>
+  );
 };
 export default FAQ;
