@@ -710,7 +710,7 @@
     },
     "cta": {
       "title": "Create your tailor-made Swiss experience",
-      "paragraph": "Our team of local experts can design a personalized experience based on your interests, time, and budget. Let us create an itinerary that highlights the best Switzerland has to offer.",
+      "paragraph": "Our team of local experts can design a personalized experience based on your interests, time and budget. Let us create an itinerary that highlights the best Switzerland has to offer.",
       "contact": "Contact us",
       "explore": "Explore available tours"
     },
@@ -792,5 +792,106 @@
         "Travel insurance"
       ]
     }
+  },
+  "personalized": {
+    "metaTitle": "Customized Tour in Switzerland | Tailored for You | Discover Switzerland",
+    "metaDesc": "Design your own tour in Switzerland with local experts. Fully personalized tours to your interests, time, and budget. Exclusive, tailor-made experience.",
+    "badge": "Premium Experience",
+    "heroTitle": "Your Switzerland, <1>Your Way</1>",
+    "heroSubtitle": "We design unforgettable experiences completely adapted to your interests, time and budget. Your Swiss adventure, exactly as you imagine.",
+    "flexibleDuration": "Flexible Duration",
+    "groups": "Custom Groups",
+    "configurable": "Fully Configurable",
+    "rating": "5.0/5",
+    "reviewsCount": "(146 reviews)",
+    "howWeCreate": "See how we create unique experiences",
+    "designNow": "Design my tour now",
+    "seeHow": "See how it works",
+    "uniqueExperienceTitle": "An Unparalleled Experience",
+    "uniqueExperienceDescription": "Discover why our personalized tours offer a unique experience you won't find at any conventional agency.",
+    "features": {
+      "yourPace": {
+        "title": "At Your Own Pace",
+        "description": "No rush or imposed schedules. Dedicate as much time as you want to each place and fully enjoy."
+      },
+      "byPassion": {
+        "title": "By Your Passions",
+        "description": "Do you love photography, gastronomy or history? We design the tour around your interests."
+      },
+      "forYourGroup": {
+        "title": "For Your Group",
+        "description": "Whether you're a family with kids, a couple or a group of friends, we adapt the experience."
+      },
+      "secretSpots": {
+        "title": "Secret Spots",
+        "description": "You'll discover magical places off the beaten path that only locals know."
+      },
+      "flexDates": {
+        "title": "Flexible Dates",
+        "description": "Choose the perfect time for your trip, even on short notice subject to availability."
+      },
+      "exclusiveExperiences": {
+        "title": "Exclusive Experiences",
+        "description": "Access to activities and places not usually included in conventional tours."
+      }
+    },
+    "howItWorksTitle": "Four Steps to Your Perfect Adventure",
+    "howItWorksSteps": {
+      "01": {
+        "title": "Share Your Dreams",
+        "description": "Tell us your interests, your available time, travel dates, and any special preferences you have for your Swiss adventure."
+      },
+      "02": {
+        "title": "Receive a Personalized Proposal",
+        "description": "Our team will design a bespoke itinerary with relevant options for you and a detailed quote—no obligation."
+      },
+      "03": {
+        "title": "We Fine-Tune Every Detail",
+        "description": "We review the proposal together and make any needed changes until it's exactly what you want, with no extra cost."
+      },
+      "04": {
+        "title": "Live the Experience!",
+        "description": "Enjoy Switzerland in a unique way, with the support of our local expert guides at all times."
+      }
+    },
+    "testimonialsTitle": "See What Our Travelers Say",
+    "viewMoreTestimonials": "See more testimonials",
+    "faqTitle": "Answers to the most common questions about our personalized tours",
+    "contactUs": "Can't find the answer to your question? Contact us directly and we'll get back to you as soon as possible.",
+    "targetAudienceTitle": "Our tailored tours are ideal for many types of travelers",
+    "targetAudience": {
+      "families": {
+        "title": "Families",
+        "description": "Activities for all ages, at a pace perfect for traveling with children."
+      },
+      "couples": {
+        "title": "Couples",
+        "description": "Romantic moments and intimate experiences in Switzerland's most spectacular spots."
+      },
+      "friends": {
+        "title": "Groups of Friends",
+        "description": "Shared experiences tailored to your group's shared interests."
+      },
+      "photography": {
+        "title": "Photography Lovers",
+        "description": "Routes designed to capture the best landscapes at the right moments."
+      },
+      "specialEvents": {
+        "title": "Special Events",
+        "description": "Anniversaries, marriage proposals, and other major occasions."
+      },
+      "business": {
+        "title": "Business Travelers",
+        "description": "Corporate travel extensions to make the most of your Swiss stay."
+      }
+    },
+    "subscribeTitle": "Subscribe to our news",
+    "subscribeDescription": "Get inspiration for your next Swiss adventure, tips from local experts, and exclusive offers.",
+    "subscribeButton": "Inspire Me",
+    "privacyPolicy": "By subscribing you accept our privacy policy. You can unsubscribe at any time.",
+    "designYourExperience": "Ready to design your ideal Switzerland experience?",
+    "designYourExperienceDescription": "Our local experts await to create an unforgettable trip perfectly tailored to you. Your dream journey is just a message away!",
+    "proposal": "Request proposal",
+    "scheduleCall": "Schedule a call"
   }
 }
