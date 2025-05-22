@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Play } from "lucide-react";
@@ -18,30 +17,8 @@ const ExperienceVideoSection: React.FC = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <section className="relative py-20 md:py-[90px] bg-gradient-to-b from-white via-[#fafbfd] to-[#f5f6fa] border-t border-gray-200/40 overflow-visible">
-      {/* Fondo geométrico suizo: visible solo en desktop */}
-      <div aria-hidden="true" className="hidden md:block absolute inset-0 pointer-events-none z-0">
-        <svg
-          width="100%"
-          height="100%"
-          className="opacity-10"
-          style={{ position: "absolute", top: 0, left: 0 }}
-        >
-          <defs>
-            <pattern
-              id="swissCrossPatternNew"
-              width="48"
-              height="48"
-              patternUnits="userSpaceOnUse"
-            >
-              <rect x="20" y="0" width="8" height="48" fill="#e30613" />
-              <rect x="0" y="20" width="48" height="8" fill="#e30613" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#swissCrossPatternNew)" />
-        </svg>
-      </div>
-
+    <section className="relative py-20 md:py-[90px] bg-white border-t border-gray-200/40 overflow-visible">
+      {/* Se eliminó fondo geométrico SVG para dejar fondo blanco puro */}
       <div className="relative z-10 container mx-auto px-3 flex flex-col items-center">
         {/* Titular y descripción */}
         <div className="w-full max-w-2xl text-center mb-12 px-2">
