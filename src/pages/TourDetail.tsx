@@ -94,7 +94,7 @@ const getTourData = (tourId: string, t: any): TourData => {
       maxPeople: 6,
       rating: 5.0,
       reviewsCount: 8,
-      languages: [t("tours.tabs.private"), t("tours.tabs.group"), t("tours.tabs.all")],
+      languages: [t("tours.tabs.private"), t("tours.tabs.group"), t("tours.tabs.all")], // Ejemplo, ajustar si necesitas
       activities: t("tour.pack.activities", { returnObjects: true }),
       mainImage: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
       images: [
@@ -125,7 +125,7 @@ const getTourData = (tourId: string, t: any): TourData => {
       stops: t("tour.pack.stops", { returnObjects: true }).map((stop: any, idx: number) => ({
         id: `pack-stop-${idx}`,
         title: stop.title,
-        duration: ["8 horas", "10 horas", "9 horas"][idx],
+        duration: ["8 horas", "10 horas", "9 horas"][idx], // puedes crear claves para cada duración si lo deseas
         description: stop.description,
         imageUrl: [
           "/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png",
@@ -143,27 +143,19 @@ const getTourData = (tourId: string, t: any): TourData => {
   if (tourId === 'zurich') {
     return {
       id: "zurich",
-      title: t("tour.zurich.title"),
-      subtitle: t("tour.zurich.subtitle"),
-      description: t("tour.zurich.description"),
+      title: "Tour de Zúrich",
+      subtitle: "Descubre la esencia de la ciudad más vibrante de Suiza",
+      description: "Descubre la belleza y el encanto de Zúrich con nuestro exclusivo tour. Iniciaremos el día visitando las impresionantes Cascadas del Rin, las cataratas más grandes de Europa, donde podrás admirar su majestuosidad y poder. A continuación, recorreremos a pie la vibrante ciudad de Zúrich, explorando sus calles adoquinadas y monumentos históricos, desde la Bahnhofstrasse hasta el casco antiguo, para que te sumerjas en su rica historia y ambiente único. \n\nDespués de una pausa para almorzar en un acogedor restaurante local, nos dirigiremos a la famosa fábrica de chocolate Lindt, donde aprenderás sobre el proceso de elaboración del chocolate y disfrutarás de una degustación exclusiva. Para finalizar, te llevaremos de regreso a tu hotel, asegurándonos de que vivas una jornada llena de recuerdos memorables. \n\nHablamos inglés y español para garantizar una comunicación fluida durante todo el recorrido. Además, personalizamos el itinerario según las preferencias de nuestros clientes; aunque tenemos un guion de viaje, nos adaptamos a tus gustos y necesidades. Nuestros tours se realizan en grupos pequeños (máximo 7 personas) para ofrecer una experiencia íntima y personalizada.",
       duration: "8 horas",
       location: "Zúrich, Suiza",
       maxPeople: 7,
       rating: 4.9,
       reviewsCount: 128,
       languages: ["Español", "Inglés", "Alemán"],
-      activities: t("tour.zurich.activities", { returnObjects: true }),
+      activities: ["Visita guiada", "Degustación", "Paseo fluvial"],
       mainImage: "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png",
-      images: [
-        "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png", 
-        "/lovable-uploads/fd794002-121c-439b-ade9-bda9c734a8b3.png", 
-        "/lovable-uploads/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png", 
-        "/lovable-uploads/db214420-a0c1-488d-b6a5-2cd59508991e.png", 
-        "/lovable-uploads/8b9e4e47-c0a9-4a8a-9f2f-38a3969ea18b.png", 
-        "/lovable-uploads/53133489-b160-4d46-a2b8-788d35bdf2f6.png", 
-        "/lovable-uploads/8af22347-7a90-405e-9a8b-790e7c592700.png"
-      ],
-      features: t("tour.zurich.features", { returnObjects: true }),
+      images: ["/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png", "/lovable-uploads/fd794002-121c-439b-ade9-bda9c734a8b3.png", "/lovable-uploads/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png", "/lovable-uploads/db214420-a0c1-488d-b6a5-2cd59508991e.png", "/lovable-uploads/8b9e4e47-c0a9-4a8a-9f2f-38a3969ea18b.png", "/lovable-uploads/53133489-b160-4d46-a2b8-788d35bdf2f6.png", "/lovable-uploads/8af22347-7a90-405e-9a8b-790e7c592700.png"],
+      features: ["Visita a las Cascadas del Rin", "Recorrido a pie por Zúrich", "Visita a la Fábrica de Chocolate Lindt", "Transporte privado con aire acondicionado", "Guía local experto multilingüe"],
       lat: 47.3769,
       lng: 8.5417,
       tourPlans: {
@@ -181,40 +173,94 @@ const getTourData = (tourId: string, t: any): TourData => {
         }
       },
       tripAdvisorUrl: "https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html",
-      faq: t("tour.zurich.faq", { returnObjects: true }),
-      stops: t("tour.zurich.stops", { returnObjects: true }).map((stop: any, idx: number) => ({
-        id: `zurich-stop-${idx}`,
-        title: stop.title,
-        duration: ["1 hora", "2 horas", "1 hora", "2 horas", "1 hora"][idx],
-        description: stop.description,
-        imageUrl: [
-          "/lovable-uploads/357fa058-ff2e-4ff4-a13c-d27b63b7903a.png",
-          "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png",
-          "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1170&auto=format&fit=crop",
-          "/lovable-uploads/b8ae24af-725e-47b9-bcf5-3e2f15767ff9.png",
-          "/lovable-uploads/57c8b800-6bb2-4812-ac1e-522e7a66951d.png"
-        ][idx],
-        rating: [4.8, 4.9, 4.6, 4.7, 4.9][idx],
-        reviewCount: [156, 187, 95, 134, 72][idx],
-        includesEntry: [true, false, false, true, false][idx]
-      })),
-      includedServices: t("tour.zurich.includedServices", { returnObjects: true }),
-      notIncludedServices: t("tour.zurich.notIncludedServices", { returnObjects: true })
+      faq: [{
+        question: "¿Está incluido el almuerzo?",
+        answer: "No, el almuerzo no está incluido, pero haremos una parada en un lugar con varias opciones gastronómicas donde podrás elegir según tus preferencias."
+      }, {
+        question: "¿Es adecuado para niños?",
+        answer: "Sí, este tour es apto para todas las edades. Los niños suelen disfrutar especialmente de la visita a la fábrica de chocolate Lindt."
+      }, {
+        question: "¿Qué debo llevar?",
+        answer: "Recomendamos ropa y calzado cómodo, protección solar, una botella de agua y, según la temporada, un paraguas o impermeable."
+      }, {
+        question: "¿El precio incluye las entradas?",
+        answer: "Sí, el precio incluye la entrada a la fábrica de chocolate Lindt y a las Cascadas del Rin."
+      }, {
+        question: "¿Cuál es el punto de encuentro?",
+        answer: "Te recogemos directamente en tu hotel en Zúrich o en cualquier punto acordado dentro de la ciudad."
+      }, {
+        question: "¿Qué ocurre en caso de mal tiempo?",
+        answer: "El tour se realiza con lluvia o sol. En caso de condiciones extremas, adaptamos el itinerario para incluir más actividades en interiores."
+      }, {
+        question: "¿Puedo personalizar el itinerario?",
+        answer: "Sí, especialmente en tours privados. Podemos adaptar el recorrido según tus intereses. Comunícanos tus preferencias al reservar."
+      }, {
+        question: "¿El tour es accesible para personas con movilidad reducida?",
+        answer: "Hacemos lo posible por adaptarnos, pero algunas partes del recorrido pueden presentar dificultades. Contacta con nosotros previamente para informarnos de tus necesidades específicas."
+      }],
+      stops: [{
+        id: "cascadas-rin",
+        title: "Cascadas del Rin",
+        duration: "1 hora",
+        description: "Comenzamos el día con una visita a las impresionantes Cascadas del Rin, donde podrás admirar la fuerza y la belleza de estas majestuosas cataratas.",
+        imageUrl: "/lovable-uploads/357fa058-ff2e-4ff4-a13c-d27b63b7903a.png",
+        rating: 4.8,
+        reviewCount: 156,
+        includesEntry: true
+      }, {
+        id: "zurich-centro",
+        title: "Recorrido por Zúrich",
+        duration: "2 horas",
+        description: "Continuamos con una visita a pie por la ciudad, recorriendo calles históricas y monumentos emblemáticos como la Bahnhofstrasse y el casco antiguo.",
+        imageUrl: "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png",
+        rating: 4.9,
+        reviewCount: 187,
+        includesEntry: false
+      }, {
+        id: "parada-almuerzo",
+        title: "Parada para Comer",
+        duration: "1 hora",
+        description: "Hacemos una pausa en un restaurante local para que disfrutes de la auténtica gastronomía suiza.",
+        imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1170&auto=format&fit=crop",
+        rating: 4.6,
+        reviewCount: 95,
+        includesEntry: false
+      }, {
+        id: "fabrica-lindt",
+        title: "Fábrica de Chocolate Lindt",
+        duration: "2 horas",
+        description: "Visitamos la famosa fábrica, donde conocerás el proceso de elaboración del chocolate y disfrutarás de degustaciones.",
+        imageUrl: "/lovable-uploads/b8ae24af-725e-47b9-bcf5-3e2f15767ff9.png",
+        rating: 4.7,
+        reviewCount: 134,
+        includesEntry: true
+      }, {
+        id: "regreso-hotel",
+        title: "Regreso al Hotel",
+        duration: "1 hora",
+        description: "Finalizamos el día llevando de regreso a los clientes a su hotel en Zúrich, asegurándonos de que hayan disfrutado de cada momento.",
+        imageUrl: "/lovable-uploads/57c8b800-6bb2-4812-ac1e-522e7a66951d.png",
+        rating: 4.9,
+        reviewCount: 72,
+        includesEntry: false
+      }],
+      includedServices: ["Conexión Wi-Fi a bordo", "Vehículo con aire acondicionado", "Guía conductor y atención personalizada", "Recogida en el hotel", "Entrada a la Fábrica de Chocolate Lindt", "Entrada a las Cascadas del Rin"],
+      notIncludedServices: ["Almuerzo", "Propina"]
     };
   }
   if (tourId === 'alpes') {
     return {
       id: "alpes",
-      title: t("tour.alpes.title"),
-      subtitle: t("tour.alpes.subtitle"),
-      description: t("tour.alpes.description"),
+      title: "Tour de los Alpes Suizos",
+      subtitle: "Una aventura por los paisajes más espectaculares de Suiza",
+      description: "Descubre los majestuosos Alpes suizos con un recorrido por paisajes impresionantes y los rincones más emblemáticos de la región. Visitaremos el cristalino Lago Lungern, las espectaculares Cataratas de Giessbach, el encantador pueblo alpino de Grindelwald y el impresionante Valle de Lauterbrunnen con sus 72 cascadas.",
       duration: "10 horas",
       location: "Región de los Alpes, Suiza",
       maxPeople: 8,
       rating: 4.8,
       reviewsCount: 22,
       languages: ["Español", "Inglés", "Francés", "Alemán"],
-      activities: t("tour.alpes.activities", { returnObjects: true }),
+      activities: ["Senderismo", "Fotografía paisajística", "Paseos en teleférico"],
       mainImage: "/lovable-uploads/4c9c0c5b-e11b-486c-8fe5-df285ce99659.png",
       images: [
         "/lovable-uploads/4c9c0c5b-e11b-486c-8fe5-df285ce99659.png",
@@ -227,7 +273,7 @@ const getTourData = (tourId: string, t: any): TourData => {
         "/lovable-uploads/15aae6ab-8fc7-4232-b4c6-c7b0fd9db706.png",
         "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png"
       ],
-      features: t("tour.alpes.features", { returnObjects: true }),
+      features: ["Visita al Lago Lungern", "Cataratas de Giessbach", "Recorrido por Grindelwald", "Valle de Lauterbrunnen", "Transporte cómodo con vistas panorámicas"],
       lat: 46.6546,
       lng: 8.1090,
       tourPlans: {
@@ -244,39 +290,73 @@ const getTourData = (tourId: string, t: any): TourData => {
           discount: 1250
         }
       },
-      faq: t("tour.alpes.faq", { returnObjects: true }),
-      stops: t("tour.alpes.stops", { returnObjects: true }).map((stop: any, idx: number) => ({
-        id: `alpes-stop-${idx}`,
-        title: stop.title,
-        duration: ["1.5 horas", "2 horas", "2.5 horas", "2 horas"][idx],
-        description: stop.description,
-        imageUrl: [
-          "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png",
-          "/lovable-uploads/d11a3339-359e-4f27-ba32-bf529db915b4.png",
-          "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png",
-          "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png"
-        ][idx],
-        rating: [4.7, 4.8, 4.9, 4.9][idx],
-        reviewCount: [89, 104, 132, 156][idx],
-        includesEntry: [false, true, false, false][idx]
-      })),
-      includedServices: t("tour.alpes.includedServices", { returnObjects: true }),
-      notIncludedServices: t("tour.alpes.notIncludedServices", { returnObjects: true })
+      faq: [{
+        question: "¿Cuál es el nivel de dificultad de las caminatas?",
+        answer: "Las caminatas son de nivel fácil a moderado, adaptadas para la mayoría de los visitantes. No se requiere experiencia previa en senderismo."
+      }, {
+        question: "¿Cómo es el clima en los Alpes?",
+        answer: "El clima en los Alpes puede cambiar rápidamente. Recomendamos llevar ropa abrigada incluso en verano, así como protección para la lluvia."
+      }, {
+        question: "¿Es posible ver nieve durante el tour?",
+        answer: "Sí, dependiendo de la temporada. En las zonas más elevadas suele haber nieve incluso en verano. En invierno, todo el paisaje estará cubierto de nieve."
+      }, {
+        question: "¿Qué tipo de calzado debo usar?",
+        answer: "Recomendamos calzado cómodo y cerrado, preferiblemente botas de montaña o zapatillas con buen agarre, ya que caminaremos por diversos terrenos."
+      }],
+      stops: [{
+        id: "lago-lungern",
+        title: "Lago Lungern",
+        duration: "1.5 horas",
+        description: "Comenzamos el recorrido en el espectacular Lago Lungern, conocido por sus aguas turquesas y rodeado de imponentes montañas. Tendremos tiempo para pasear por sus orillas, tomar fotografías y disfrutar de la tranquilidad del entorno.",
+        imageUrl: "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png",
+        rating: 4.7,
+        reviewCount: 89,
+        includesEntry: false
+      }, {
+        id: "cataratas-giessbach",
+        title: "Cataratas de Giessbach",
+        duration: "2 horas",
+        description: "Visitaremos las impresionantes Cataratas de Giessbach, que caen en 14 etapas hacia el Lago de Brienz. Realizaremos una caminata corta para admirar estas cascadas desde diferentes puntos y veremos el histórico Hotel Giessbach, una joya arquitectónica.",
+        imageUrl: "/lovable-uploads/d11a3339-359e-4f27-ba32-bf529db915b4.png",
+        rating: 4.8,
+        reviewCount: 104,
+        includesEntry: true
+      }, {
+        id: "grindelwald",
+        title: "Pueblo de Grindelwald",
+        duration: "2.5 horas",
+        description: "Exploraremos el encantador pueblo alpino de Grindelwald, situado al pie del impresionante Eiger. Tiempo libre para almorzar, comprar recuerdos o tomar el teleférico opcional para disfrutar de panorámicas inigualables de los Alpes.",
+        imageUrl: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png",
+        rating: 4.9,
+        reviewCount: 132,
+        includesEntry: false
+      }, {
+        id: "lauterbrunnen",
+        title: "Valle de Lauterbrunnen",
+        duration: "2 horas",
+        description: "Finalizamos el día en el espectacular Valle de Lauterbrunnen, conocido como el 'valle de las 72 cascadas'. Admiraremos la cascada de Staubbach y pasearemos por este valle glaciar que inspiró a Tolkien para crear la Tierra Media.",
+        imageUrl: "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png",
+        rating: 4.9,
+        reviewCount: 156,
+        includesEntry: false
+      }],
+      includedServices: ["Transporte en vehículo confortable", "Guía de montaña especializado", "Wi-Fi a bordo", "Botella de agua de cortesía", "Entrada a las Cataratas de Giessbach"],
+      notIncludedServices: ["Almuerzo", "Teleféricos opcionales", "Propina para el guía", "Equipo personal de senderismo"]
     };
   }
   if (tourId === 'appenzell') {
     return {
       id: "appenzell",
-      title: t("tour.appenzell.title"),
-      subtitle: t("tour.appenzell.subtitle"),
-      description: t("tour.appenzell.description"),
+      title: "Tour de Appenzell",
+      subtitle: "Tradición, naturaleza y autenticidad suiza",
+      description: "Disfruta de un día completo de aventura, cultura y gastronomía en la auténtica región suiza de Appenzell, uno de los destinos más pintorescos de Suiza. Experimenta el emocionante tobogán alpino Kronberg Schlitteln, visita el encantador pueblo de Appenzell, descubre la tradicional cervecería local Locher y finalmente con una dulce visita al museo del chocolate Chocolarium.",
       duration: "9 horas",
       location: "Appenzell, Suiza",
       maxPeople: 7,
       rating: 4.7,
       reviewsCount: 16,
       languages: ["Español", "Inglés", "Alemán"],
-      activities: t("tour.appenzell.activities", { returnObjects: true }),
+      activities: ["Aventura", "Gastronomía", "Cultura local"],
       mainImage: "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png",
       images: [
         "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png",
@@ -285,7 +365,7 @@ const getTourData = (tourId: string, t: any): TourData => {
         "/lovable-uploads/48825854-afed-4b9b-84c2-349da716daac.png",
         "/lovable-uploads/fe8995d3-1cfc-4c5d-9fc6-9c37c004a1dd.png"
       ],
-      features: t("tour.appenzell.features", { returnObjects: true }),
+      features: ["Tobogán alpino Kronberg Schlitteln", "Pueblo de Appenzell", "Cervecería Brauerei Locher", "Museo del Chocolate Chocolarium", "Gastronomía local"],
       lat: 47.3333,
       lng: 9.4000,
       tourPlans: {
@@ -302,24 +382,58 @@ const getTourData = (tourId: string, t: any): TourData => {
           discount: 1050
         }
       },
-      faq: t("tour.appenzell.faq", { returnObjects: true }),
-      stops: t("tour.appenzell.stops", { returnObjects: true }).map((stop: any, idx: number) => ({
-        id: `appenzell-stop-${idx}`,
-        title: stop.title,
-        duration: ["2 horas", "2.5 horas", "1.5 horas", "2 horas"][idx],
-        description: stop.description,
-        imageUrl: [
-          "/lovable-uploads/206648a2-3c73-4407-a679-47d7eb763a51.png",
-          "/lovable-uploads/e26957ee-4a8f-4c4b-9922-58f0406399f0.png",
-          "/lovable-uploads/fe8995d3-1cfc-4c5d-9fc6-9c37c004a1dd.png",
-          "/lovable-uploads/48825854-afed-4b9b-84c2-349da716daac.png"
-        ][idx],
-        rating: [4.8, 4.7, 4.6, 4.9][idx],
-        reviewCount: [67, 93, 71, 108][idx],
-        includesEntry: [true, false, true, true][idx]
-      })),
-      includedServices: t("tour.appenzell.includedServices", { returnObjects: true }),
-      notIncludedServices: t("tour.appenzell.notIncludedServices", { returnObjects: true })
+      faq: [{
+        question: "¿En qué épocas del año está disponible el tobogán alpino?",
+        answer: "El tobogán alpino Kronberg Schlitteln está generalmente disponible desde mayo hasta octubre, dependiendo de las condiciones climáticas. En caso de no estar operativo, se ofrecerá una actividad alternativa."
+      }, {
+        question: "¿Qué tipo de ropa se recomienda?",
+        answer: "Recomendamos ropa cómoda y abrigada, así como calzado adecuado para caminar. Incluso en verano, las temperaturas en la montaña pueden ser frescas."
+      }, {
+        question: "¿Hay opciones para vegetarianos o personas con restricciones dietéticas?",
+        answer: "Sí, hay opciones para diferentes preferencias alimenticias. Por favor, infórmanos con antelación sobre cualquier restricción dietética."
+      }, {
+        question: "¿Se puede comprar queso y chocolate para llevar?",
+        answer: "Sí, tanto en Appenzell como en el Chocolarium tendrás la oportunidad de comprar productos locales como queso y chocolate para llevar."
+      }],
+      stops: [{
+        id: "kronberg-schlitteln",
+        title: "Tobogán Alpino Kronberg Schlitteln",
+        duration: "2 horas",
+        description: "Comienza el día con una emocionante actividad en Kronberg Schlitteln en Jakobsbad. Este tobogán alpino ofrece diversión y adrenalina con vistas panorámicas impresionantes. Una experiencia única para todas las edades que te hará sentir la emoción de deslizarte por los Alpes suizos.",
+        imageUrl: "/lovable-uploads/206648a2-3c73-4407-a679-47d7eb763a51.png",
+        rating: 4.8,
+        reviewCount: 67,
+        includesEntry: true
+      }, {
+        id: "pueblo-appenzell",
+        title: "Pueblo de Appenzell",
+        duration: "2.5 horas",
+        description: "Explora las pintorescas calles del tradicional pueblo de Appenzell, famoso por sus casas coloridas y fachadas pintadas. Descubrirás tiendas de artesanía local, la plaza central con su ayuntamiento histórico y tendrás tiempo para disfrutar del ambiente auténtico de este rincón suizo.",
+        imageUrl: "/lovable-uploads/e26957ee-4a8f-4c4b-9922-58f0406399f0.png",
+        rating: 4.7,
+        reviewCount: 93,
+        includesEntry: false
+      }, {
+        id: "cerveceria-locher",
+        title: "Cervecería Brauerei Locher",
+        duration: "1.5 horas",
+        description: "Visita a la tradicional cervecería Brauerei Locher, donde se produce la famosa cerveza Appenzeller. Conocerás el proceso de elaboración artesanal que mantiene más de 130 años de tradición y podrás degustar algunas de sus variedades más emblemáticas.",
+        imageUrl: "/lovable-uploads/fe8995d3-1cfc-4c5d-9fc6-9c37c004a1dd.png",
+        rating: 4.6,
+        reviewCount: 71,
+        includesEntry: true
+      }, {
+        id: "chocolarium",
+        title: "Museo del Chocolate Chocolarium",
+        duration: "2 horas",
+        description: "Finaliza el día con una dulce visita al Chocolarium, un fascinante museo interactivo donde descubrirás todos los secretos del chocolate suizo. Podrás participar en talleres, conocer el proceso de elaboración y, por supuesto, disfrutar de deliciosas degustaciones.",
+        imageUrl: "/lovable-uploads/48825854-afed-4b9b-84c2-349da716daac.png",
+        rating: 4.9,
+        reviewCount: 108,
+        includesEntry: true
+      }],
+      includedServices: ["Transporte privado con aire acondicionado", "Guía local experto", "Entrada al tobogán alpino Kronberg", "Visita y degustación en la Cervecería Locher", "Entrada al Chocolarium con degustación", "Wi-Fi a bordo"],
+      notIncludedServices: ["Almuerzo", "Bebidas adicionales", "Artículos de compra personal", "Propina para el guía"]
     };
   }
   return {

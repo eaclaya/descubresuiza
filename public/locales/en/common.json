@@ -9,7 +9,7 @@
     "contact": "Contact",
     "recommended": "Recommended",
     "popular": "Popular",
-    "login": "Log In",
+    "login": "Login",
     "myAccount": "My Account",
     "book": "Book",
     "languageSelector": "Language Selector",
@@ -26,14 +26,14 @@
       "sort": {
         "label": "Sort by",
         "recommended": "Recommended",
-        "priceAsc": "Price: Low to High",
-        "priceDesc": "Price: High to Low",
-        "rating": "Best Rated",
+        "priceAsc": "Price: low to high",
+        "priceDesc": "Price: high to low",
+        "rating": "Best rated",
         "duration": "Duration"
       },
       "locations": "Locations",
       "duration": "Duration",
-      "priceRange": "Price Range",
+      "priceRange": "Price range",
       "reset": "Reset filters"
     },
     "tabs": {
@@ -42,26 +42,27 @@
       "private": "Private Tours",
       "description": "Description",
       "itinerary": "Itinerary",
-      "included": "Included/Not Included"
+      "included": "Included/Not included"
     },
     "featured": "Featured",
     "groupTour": "Group Tour",
     "privateTour": "Private Tour",
-    "tourism": "Tourism", 
+    "tourism": "Tourism",
     "favorite": "Add to favorites",
     "unfavorite": "Remove from favorites",
-    "requestBudget": "Request a quote",
+    "requestBudget": "Request budget",
     "viewItinerary": "View itinerary",
-    "customBudget": "Custom quote",
+    "customBudget": "Custom budget",
     "requestReceived": "Request received",
-    "redirectingToContact": "We will redirect you to our contact form",
+    "redirectingToContact": "You will be redirected to our contact form",
     "aboutThisTour": "About this tour",
     "showMore": "Show more",
     "showLess": "Show less",
+    "tourFeatures": "Tour features",
     "activities": "Activities",
     "location": "Location",
-    "faq": "Frequently Asked Questions",
-    "detailedItinerary": "Detailed Itinerary",
+    "faq": "Frequently asked questions",
+    "detailedItinerary": "Detailed itinerary",
     "noItineraryInfo": "No itinerary information available for this tour.",
     "tourIncludes": "What does this tour include?",
     "included": "Included",
@@ -73,28 +74,6 @@
     "notFound": "Tour not found",
     "tourNotExistsOrRemoved": "Sorry, the tour you are looking for does not exist or has been removed.",
     "viewAllTours": "View all tours",
-    "pricing": {
-      "selectOption": "Select an option:",
-      "groupTour": "Group tour",
-      "privateTour": "Private tour",
-      "photoTour": "Photo tour",
-      "smallGroup": "Small group",
-      "maxPeopleAlps": "Max. 12 people in the Alps",
-      "maxPeopleDefault": "Max. 16 people",
-      "multilingualGuide": "Multilingual guide in Spanish (other languages upon request)",
-      "noCustomization": "Fixed itinerary (no customization)",
-      "exclusiveForYou": "Exclusive for you and your companions",
-      "customizeItinerary": "Customize the itinerary",
-      "chooseLanguage": "Choose your preferred language",
-      "privateTourBenefits": "Private tour with all its advantages",
-      "professionalPhotographer": "Professional photographer included",
-      "editedPhotos": "Receive 50+ edited photos",
-      "planSelected": "Selected plan",
-      "youSelected": "You have selected",
-      "selectDateAndOptions": "Select a date and additional options below to continue with your booking.",
-      "unknownPlan": "Unknown plan",
-      "selectPlanMsg": "Please select a plan above before continuing with your quote request."
-    },
     "filters": {
       "reset": "Reset filters",
       "priceRange": "Price range",
@@ -104,13 +83,35 @@
       "allLocations": "All locations",
       "foundResults": "{{count}} results found",
       "noResultsTitle": "No tours found",
-      "noResultsText": "Try modifying your filters or your search.",
+      "noResultsText": "Try modifying your filters or search.",
       "filterLabel": "Filter tours by"
+    },
+    "pricing": {
+      "selectOption": "Select an option:",
+      "groupTour": "Group tour",
+      "privateTour": "Private Tour",
+      "photoTour": "Photo Tour",
+      "smallGroup": "Small group",
+      "maxPeopleAlps": "Max. 12 people in the Alps",
+      "maxPeopleDefault": "Max. 16 people",
+      "multilingualGuide": "Multilingual guide in Spanish (other languages on request)",
+      "noCustomization": "Fixed itinerary (no customization)",
+      "exclusiveForYou": "Exclusive for you and your companions",
+      "customizeItinerary": "Customize the itinerary",
+      "chooseLanguage": "Choose your preferred language",
+      "privateTourBenefits": "Private tour with all advantages",
+      "professionalPhotographer": "Professional photographer included",
+      "editedPhotos": "Receive 50+ edited photos",
+      "planSelected": "Plan selected",
+      "youSelected": "You have selected",
+      "selectDateAndOptions": "Select a date and additional options below to continue your booking.",
+      "unknownPlan": "Unknown plan",
+      "selectPlanMsg": "Please select a plan above before continuing with your quote request."
     }
   },
   "servicesMenu": {
     "transfers": "Transfers",
-    "guides": "Tour Guides",
+    "guides": "Tourist Guides",
     "photoSessions": "Photo Sessions",
     "travel": "Travel Consulting"
   },
@@ -124,25 +125,25 @@
     "profile": "My Profile",
     "bookings": "My Bookings",
     "dashboard": "Dashboard",
-    "logout": "Log Out"
+    "logout": "Logout"
   },
   "booking": {
     "date": "Approximate tour date",
     "selectDate": "Select a date",
     "peopleCount": "Approximate number of people",
     "requiredField": "* Required field to request a quote",
-    "approxDate": "This date is approximate and may change based on availability",
+    "approxDate": "This date is indicative and may be modified according to availability",
     "request": "Request a quote",
     "selectPlan": "Select a plan above to continue",
     "selectDateToContinue": "Select a date to continue",
     "contactDirectly": "You can also contact us directly through our form",
     "contactForm": "through our form",
-    "planSelected": "Selected plan:",
+    "planSelected": "Plan selected:",
     "selectPlanMsg": "Please select a plan above before continuing with your quote request."
   },
   "footer": {
     "title": "Discover Switzerland",
-    "description": "Personalized tours to discover the beauty and culture of Switzerland with expert guides in Spanish. Since 2019 creating unique experiences in the heart of Europe.",
+    "description": "Customized tours to discover the beauty and culture of Switzerland with expert Spanish-speaking guides. Creating unique experiences in the heart of Europe since 2019.",
     "address": "Wilenstrasse 36, 9532 Rickenbach (Thurgau), Switzerland",
     "schedule": "Mon-Fri: 9:00-18:00 | Sat: 10:00-14:00",
     "popularTours": "Popular Tours",
@@ -158,40 +159,40 @@
     "guides": "Guides",
     "experiences": "Experiences",
     "contact": "Contact",
-    "tripadvisorReviews": "Reviews on TripAdvisor",
+    "tripadvisorReviews": "TripAdvisor Reviews",
     "quickLinks": "Quick Links",
-    "aboutUs": "About us",
-    "team": "Our team",
+    "aboutUs": "About Us",
+    "team": "Our Team",
     "faq": "Frequently Asked Questions",
     "testimonials": "Testimonials",
     "termsAndConditions": "Terms and Conditions",
     "privacyPolicy": "Privacy Policy",
     "cookiePolicy": "Cookie Policy",
-    "securePayment": "Secure payment",
+    "securePayment": "Secure Payment",
     "paymentMethods": "Visa, Mastercard, PayPal",
-    "protectedTrip": "Protected trip",
+    "protectedTrip": "Protected Trip",
     "insurance": "Insurance included in all tours",
     "awards": "Awards",
     "partner": "Swiss Tourism Gold Partner",
     "rights": "All rights reserved.",
-    "images": "The images used are property of Switzerland Tourism and official partners. Prices are subject to availability."
+    "images": "The images used are the property of Switzerland Tourism and official partners. Prices subject to availability."
   },
   "seo": {
     "title": "Private Tours in Switzerland | Local Guides | Discover Switzerland",
-    "description": "Private tours in Switzerland ✓ Expert local guides ✓ Swiss Alps, Zurich, Interlaken, Grindelwald ✓ Custom tours ✓ Unique experiences ✓ 15+ years of experience"
+    "description": "Private tours in Switzerland ✓ Expert local guides ✓ Swiss Alps, Zurich, Interlaken, Grindelwald ✓ Customized tours ✓ Unique experiences ✓ 15+ years of experience"
   },
   "hero": {
-    "badge": "Over 5 years of experience",
+    "badge": "More than 5 years of experience",
     "cta": {
-      "book": "Book Your Tour",
-      "discover": "Discover More"
+      "book": "Book your Tour",
+      "discover": "Discover more"
     },
     "viewpoints": "Viewpoints in the Alps",
     "viewpointsSubtitle": "Unique experiences above the clouds",
     "zurich": "Discover Zurich",
-    "zurichSubtitle": "History, culture, and beauty along the Limmat River",
+    "zurichSubtitle": "History, culture and beauty along the Limmat River",
     "valleys": "Alpine valleys and waterfalls",
-    "valleysSubtitle": "Nature at its finest"
+    "valleysSubtitle": "Nature at its best"
   },
   "features": {
     "title": "Unique Experiences",
@@ -199,57 +200,57 @@
     "description": "Discover the best of Switzerland with our tours designed to show you the essence of this alpine country, from its natural landscapes to its rich culture and centuries-old traditions.",
     "landscapes": {
       "title": "Alpine Landscapes",
-      "description": "Majestic Swiss Alps with snow-capped peaks, stunning glaciers, and breathtaking panoramic views.",
-      "details": "Guided excursions at over 3,000 meters altitude with professional equipment and expert guides."
+      "description": "Majestic Swiss Alps with snow-capped peaks, impressive glaciers and panoramic views that will leave you breathless.",
+      "details": "Guided excursions to over 3,000 meters altitude with professional equipment and expert guides."
     },
     "lakes": {
-      "title": "Crystal Clear Lakes",
-      "description": "Explore the most beautiful lakes in Europe, perfect for photography, sailing, and moments of absolute relaxation.",
-      "details": "Traditional boat rides, kayaking, and water activities in protected natural settings."
+      "title": "Crystal Lakes",
+      "description": "Explore the most beautiful lakes in Europe, perfect for photography, boating and moments of absolute relaxation.",
+      "details": "Traditional boat trips, kayaking and water activities in protected natural environments."
     },
     "trains": {
-      "title": "Scenic Trains",
-      "description": "Travel on the famous Swiss trains that traverse spectacular routes between mountains, valleys, and waterfalls.",
-      "details": "Experiences on the Glacier Express, Bernina Express, and GoldenPass with panoramic windows and premium service."
+      "title": "Panoramic Trains",
+      "description": "Travel on the famous Swiss trains that run spectacular routes between mountains, valleys and waterfalls.",
+      "details": "Experiences on the Glacier Express, Bernina Express and GoldenPass with panoramic windows and premium service."
     },
     "gastronomy": {
       "title": "Local Gastronomy",
-      "description": "Delight in fondues, raclettes, artisanal chocolates, and other delicacies from exquisite Swiss cuisine.",
-      "details": "Guided tastings, cooking classes, and visits to local cheese and chocolate producers."
+      "description": "Delight in fondues, raclettes, artisanal chocolates and other delicacies of exquisite Swiss cuisine.",
+      "details": "Guided tastings, cooking classes and visits to local cheese and chocolate producers."
     },
     "winter": {
       "title": "Winter Sports",
-      "description": "Skiing, snowboarding, and sledding in some of the best ski resorts in the world with guaranteed snow.",
-      "details": "Access to over 200 ski resorts, including Zermatt, St. Moritz, and Verbier with Spanish instructors."
+      "description": "Skiing, snowboarding and sledding in some of the best ski resorts in the world with guaranteed snow.",
+      "details": "Access to over 200 ski resorts, including Zermatt, St. Moritz and Verbier with Spanish instructors."
     },
     "cities": {
       "title": "Historic Cities",
-      "description": "Visit cities like Zurich, Geneva, Bern, and Lucerne with their rich history, architecture, and culture.",
-      "details": "Guided tours of old towns, world-class museums, and unique historical monuments."
+      "description": "Visit cities like Zurich, Geneva, Bern and Lucerne with their rich history, architecture and culture.",
+      "details": "Guided tours of old towns, world-class museums and unique historical monuments."
     },
     "commitment": {
       "title": "Why choose us for your Swiss adventure",
-      "description": "With over 5 years of experience organizing trips to Switzerland, our team of local experts guarantees you an authentic, personalized, and worry-free experience.",
+      "description": "With over 5 years of experience organizing trips to Switzerland, our team of local experts guarantees you an authentic, personalized and worry-free experience.",
       "localGuides": "Local guides",
       "localGuidesDescription": "Experts who know every corner.",
       "smallGroups": "Small groups",
       "smallGroupsDescription": "Maximum 8 people plus the driver for a personalized and comfortable experience.",
       "modernVehicles": "Modern and comfortable vehicles",
       "modernVehiclesDescription": "Premium fleet of Mercedes-Benz vehicles with all amenities.",
-      "support": "24/7 assistance",
-      "supportDescription": "Support throughout your trip for any needs."
+      "support": "24/7 support",
+      "supportDescription": "Support throughout your trip for any need."
     }
   },
   "services": {
     "header": {
       "badge": "Since 2008",
       "title": "Exclusive Services in Switzerland",
-      "description": "At Discover Switzerland, we take pride in offering a wide variety of experiences designed to make your visit to Switzerland unforgettable. With over 15 years of experience, we focus on creating unique memories through personalized tours and quality services.",
-      "additionalInfo": "Our local guides will accompany you every step of the way, sharing privileged knowledge about the culture, history, and secrets of every corner you visit. We stand out for offering a completely personalized experience tailored to your interests and needs."
+      "description": "At Discover Switzerland we are proud to offer a wide variety of experiences designed to make your visit to Switzerland unforgettable. With over 15 years of experience, we focus on creating unique memories through personalized tours and quality services.",
+      "additionalInfo": "Our local guides will accompany you every step of the way, sharing privileged knowledge about the culture, history and secrets of every corner you visit. We distinguish ourselves by offering a completely personalized experience adapted to your interests and needs."
     },
     "features": {
       "title": "Why choose our services?",
-      "description": "At Discover Switzerland, we take pride in offering more than just tours; we create memorable experiences that connect our clients with the culture, nature, and history of Switzerland. With a 95% satisfaction rate among our clients, we work day by day to exceed expectations.",
+      "description": "At Discover Switzerland, we pride ourselves on offering more than just tours; we create memorable experiences that connect our clients with the culture, nature and history of Switzerland. With 95% satisfaction among our clients, we work every day to exceed expectations.",
       "experience": "5+ years of experience",
       "experienceDescription": "More than a decade creating unforgettable experiences.",
       "localKnowledge": "Local knowledge",
@@ -257,27 +258,27 @@
       "personalizedAttention": "Personalized attention",
       "personalizedAttentionDescription": "Service tailored to your preferences and needs.",
       "securePayment": "Secure payment",
-      "securePaymentDescription": "Safe transactions and flexible cancellation policy."
+      "securePaymentDescription": "Secure transactions and flexible cancellation policy."
     },
     "cta": {
       "title": "Ready to experience Switzerland in a unique way?",
       "description": "Contact us and start planning your personalized experience in Switzerland. Our team of local experts will be happy to help you create unforgettable memories.",
       "availability": "Availability",
-      "availabilityDescription": "Tours year-round",
+      "availabilityDescription": "Tours all year round",
       "smallGroups": "Small groups",
       "smallGroupsDescription": "Maximum 8 people",
       "flexibleDuration": "Flexible duration",
-      "flexibleDurationDescription": "From 4 hours to several days",
+      "flexibleDurationDescription": "From 4h to several days",
       "securePayment": "Secure payment",
-      "securePaymentDescription": "No hidden fees",
+      "securePaymentDescription": "No hidden charges",
       "contact": "Contact now",
       "viewTours": "View all tours",
       "taxIncluded": "All our tours include taxes and can be customized according to your preferences"
     }
   },
   "toursCTA": {
-    "title": "Experience the ultimate Swiss experience",
-    "description": "Enjoy tours designed by local experts who know every corner of Switzerland. Our experiences stand out for their personalization, attention to detail, and exclusive moments that you won't find anywhere else.",
+    "title": "Live the ultimate Swiss experience",
+    "description": "Enjoy tours designed by local experts who know every corner of Switzerland. Our experiences stand out for personalization, attention to detail and exclusive moments that you will not find anywhere else.",
     "benefits": {
       "flexibleTours": {
         "title": "Flexible tours",
@@ -293,7 +294,7 @@
       },
       "exclusiveDestinations": {
         "title": "Exclusive destinations",
-        "description": "Visit places off the beaten tourist path"
+        "description": "Visit places off the tourist routes"
       }
     },
     "contactUs": "Contact us now",
@@ -306,18 +307,18 @@
     "thankYou": "Thank you for subscribing!",
     "confirmationSent": "We have sent you a confirmation email.",
     "back": "Back",
-    "securePayment": "Secure payment",
-    "support": "24/7 support",
-    "freeCancellation": "Free cancellation"
+    "securePayment": "Secure Payment",
+    "support": "24/7 Support",
+    "freeCancellation": "Free Cancellation"
   },
   "contact": {
     "title": "Contact",
     "subtitle": "We are here to help you plan your perfect Swiss adventure",
     "description": "Do you have questions or are you ready to book? Fill out the form below and our team of Swiss travel experts will contact you within 24 hours.",
-    "metaDescription": "Contact our team of Swiss travel experts for information about custom tours, bookings, or any questions about our experiences in Switzerland.",
+    "metaDescription": "Contact our team of travel experts in Switzerland for information on personalized tours, reservations or any questions about our experiences in Switzerland.",
     "form": {
       "name": "Full name",
-      "email": "Email",
+      "email": "Email address",
       "phone": "Phone number (optional)",
       "subject": "Subject",
       "message": "Your message",
@@ -349,8 +350,8 @@
       "messageSent": "Message sent",
       "willContactSoon": "We will contact you as soon as possible.",
       "trackingId": "Tracking ID",
-      "redirectingToHome": "Redirecting to the homepage in 3 seconds...",
-      "fillRequiredFields": "Please fill in all required fields",
+      "redirectingToHome": "Redirecting to the home page in 3 seconds...",
+      "fillRequiredFields": "Please complete all required fields",
       "submitError": "Error sending the form",
       "errorOccurred": "An error occurred while sending the form",
       "couldNotSend": "Could not send the form. Please try again."
@@ -360,10 +361,10 @@
       "email": "Email",
       "phone": "Phone",
       "address": "Address",
-      "hours": "Business hours",
+      "hours": "Opening hours",
       "social": "Social Media",
       "weekdayHours": "Monday to Friday: 9:00 - 18:00",
-      "responseTime": "We respond within 24-48h",
+      "responseTime": "We respond in 24-48h",
       "headquarters": "Headquarters",
       "switzerland": "Switzerland",
       "mondayToFriday": "Monday to Friday: 9:00 - 18:00",
@@ -381,25 +382,25 @@
       "description": "Tours available every day of the year. Book up to 48 hours in advance."
     },
     "safety": {
-      "title": "Maximum safety",
-      "description": "Vehicles regularly sanitized and equipped with all required safety measures."
+      "title": "Maximum security",
+      "description": "Vehicles sanitized regularly and equipped with all required safety measures."
     },
     "payment": {
       "title": "Flexible payment",
-      "description": "Pay online with credit card or PayPal. We also accept bank transfers."
+      "description": "Pay online by credit card or PayPal. We also accept bank transfers."
     },
     "duration": {
       "title": "Adapted duration",
-      "description": "Tours of different durations tailored to your needs, from 4 hours to several days."
+      "description": "Tours of different durations adapted to your needs, from 4 hours to several days."
     },
     "features": {
       "multilingual": {
-        "title": "Expert multilingual guides",
-        "description": "We have multilingual tour guides who speak Spanish, English, French, Italian, and Arabic. Indicate your language preference when booking."
+        "title": "Multilingual expert guides",
+        "description": "We have multilingual tour guides who speak Spanish, English, French, Italian and Arabic. Indicate your language preference when booking."
       },
       "customized": {
         "title": "Customized tours",
-        "description": "We adapt our routes to your specific preferences and needs."
+        "description": "We adapt our tours to your specific preferences and needs."
       },
       "transport": {
         "title": "Premium transport",
@@ -414,22 +415,22 @@
   "destinations": {
     "badge": "Explore Switzerland",
     "title": "Explore the Best of Switzerland",
-    "description": "Discover the most stunning destinations Switzerland has to offer, from historic cities to natural wonders in the Alps.",
+    "description": "Discover the most impressive destinations Switzerland has to offer, from historic cities to natural wonders in the Alps.",
     "viewAll": "View all destinations",
     "prevButton": "Previous destinations",
     "nextButton": "Next destinations",
     "pageLabel": "Page",
     "zurich": {
       "name": "Zurich",
-      "description": "Switzerland's largest city, combining a vibrant urban environment with beautiful natural landscapes."
+      "description": "The largest city in Switzerland, combines a vibrant urban environment with beautiful natural landscapes."
     },
     "alps": {
       "name": "The Swiss Alps",
-      "description": "Majestic mountains with snow-capped peaks, glaciers, and stunning panoramic views."
+      "description": "Majestic mountains with snow-capped peaks, glaciers and impressive panoramic views."
     },
     "interlaken": {
       "name": "Interlaken",
-      "description": "Tourist city located between Lake Thun and Lake Brienz, gateway to the mountains."
+      "description": "Tourist city located between lakes Thun and Brienz, gateway to the mountains."
     },
     "lucerne": {
       "name": "Lucerne",
@@ -441,11 +442,11 @@
     },
     "bern": {
       "name": "Bern",
-      "description": "The capital of Switzerland with its beautiful old town, a UNESCO World Heritage site."
+      "description": "The capital of Switzerland with its beautiful old town, declared a World Heritage Site."
     },
     "lausanne": {
       "name": "Lausanne",
-      "description": "Olympic city on the shores of Lake Geneva, home to the International Olympic Committee."
+      "description": "Olympic city on the shores of Lake Geneva, home of the International Olympic Committee."
     },
     "zermatt": {
       "name": "Zermatt",
@@ -455,15 +456,15 @@
   "ctaSection": {
     "mainTitle": "Explore the Best of Switzerland",
     "title": "Looking for a unique experience in Switzerland?",
-    "description": "We design tailor-made tours that perfectly fit your interests, time, and budget. Our local guides will take you to discover the true essence of Switzerland.",
+    "description": "We design tailor-made tours that perfectly adapt to your interests, time and budget. Our local guides will take you to discover the true essence of Switzerland.",
     "features": {
       "dates": {
         "title": "Flexible Dates",
-        "description": "Travel when you want, we still have availability for {currentYear} and {nextYear}."
+        "description": "Travel whenever you want, we still have availability for {currentYear} and {nextYear}."
       },
       "safety": {
-        "title": "Safety Guarantee",
-        "description": "Cancellation up to 24 hours in advance."
+        "title": "Security Guarantee",
+        "description": "Cancellation up to 24 hours before."
       },
       "service": {
         "title": "Personalized Service",
@@ -471,12 +472,12 @@
       }
     },
     "form": {
-      "title": "Create your custom tour",
-      "description": "Tell us what you would like to see and do in Switzerland, and we will design the perfect trip together. Our local experts will advise you without obligation.",
+      "title": "Create your tailor-made tour",
+      "description": "Tell us what you would like to see and do in Switzerland, and together we will design the perfect trip. Our local experts will advise you without obligation.",
       "button": "Request a proposal without obligation",
       "response": "Response in less than 24 hours",
       "benefits": {
-        "itinerary": "Personalized itinerary based on your interests",
+        "itinerary": "Personalized itinerary according to your interests",
         "guide": "Private guide in your language throughout the trip",
         "duration": "Duration and dates adapted to your availability",
         "accommodation": "Accommodation proposals according to your budget"
@@ -486,29 +487,65 @@
   "fleet": {
     "badge": "Travel in Style and Comfort",
     "title": "Our Fleet of Vehicles",
-    "bannerSubtitle": "Discover Switzerland with comfort, safety, and elegance.",
+    "bannerSubtitle": "Discover Switzerland in comfort, safety and elegance.",
     "description": "Enjoy the best travel experience in our modern fleet of Mercedes-Benz vehicles, equipped with all the amenities for your trip through Switzerland.",
     "slogan": "Premium Experience · Mercedes-Benz Fleet · Expert Drivers",
-    "premiumTitle": "Premium Mercedes-Benz Fleet",
-    "premiumDescription": "At Discover Switzerland, quality and comfort are our priority. Our fleet of Mercedes-Benz vehicles combines elegance and functionality to ensure your experience in Switzerland is perfect from the very first moment.",
+    "premiumTitle": "Mercedes-Benz Premium Fleet",
+    "premiumDescription": "At Discover Switzerland, quality and comfort are our priority. Our fleet of Mercedes-Benz vehicles combines elegance and functionality to make your experience in Switzerland perfect from the first moment.",
     "viewAllFleet": "View Our Entire Fleet",
-    "qualityCertified": "Certified Quality Service",
+    "qualityCertified": "Quality Certified Service",
     "vehicleImageAlt": "Mercedes-Benz Vehicle {index}",
     "prevVehicle": "Previous vehicle",
     "nextVehicle": "Next vehicle",
     "goToVehicle": "Go to vehicle {index}",
     "tripAdvisorRating": "5.0/5 on TripAdvisor",
-    "tripAdvisorDescription": "Discover the authentic experiences of our clients on TripAdvisor. Over 400 verified reviews attest to the quality of our service and the exceptional nature of our experiences in Switzerland.",
+    "tripAdvisorDescription": "Discover authentic customer experiences on TripAdvisor. Over 400 verified reviews endorse the quality of our service and the uniqueness of our Swiss experiences.",
     "viewAllReviews": "View all reviews on TripAdvisor",
     "travelersChoice": "Travelers' Choice 2024",
-    "travelersChoiceDescription": "Among the top 10% of attractions worldwide",
+    "travelersChoiceDescription": "Among the 10% of the best attractions worldwide",
     "features": {
       "comfort": {
         "title": "Maximum Comfort",
-        "description": "Ergonomic seats, advanced climate control, and generous interior space to enjoy every kilometer."
+        "description": "Ergonomic seats, advanced climate control and generous interior space so you can enjoy every kilometer."
       },
       "safety": {
-        "title": "Guaranteed Safety",
+        "title": "Guaranteed Security",
+        "description": "Vehicles equipped with the most advanced safety systems and professional drivers."
+      },
+      "capacity": {
+        "title": "Adaptable Capacity",
+        "description": "Different models and configurations for groups of all sizes, from couples to groups of up to 7 people."
+      }
+    },
+    "testimonialAuthor": "Sophie Müller",
+    "testimonialTour": "Tour: Swiss Alps & Lucerne"
+  },
+  "flota": {
+    "badge": "Travel in Style and Comfort",
+    "title": "Our Fleet of Vehicles",
+    "bannerSubtitle": "Discover Switzerland in comfort, safety and elegance.",
+    "description": "Enjoy the best travel experience in our modern fleet of Mercedes-Benz vehicles, equipped with all the amenities for your trip through Switzerland.",
+    "slogan": "Premium Experience · Mercedes-Benz Fleet · Expert Drivers",
+    "premiumTitle": "Mercedes-Benz Premium Fleet",
+    "premiumDescription": "At Discover Switzerland, quality and comfort are our priority. Our fleet of Mercedes-Benz vehicles combines elegance and functionality to make your experience in Switzerland perfect from the first moment.",
+    "viewAllFleet": "View Our Entire Fleet",
+    "qualityCertified": "Quality Certified Service",
+    "vehicleImageAlt": "Mercedes-Benz Vehicle {index}",
+    "prevVehicle": "Previous vehicle",
+    "nextVehicle": "Next vehicle",
+    "goToVehicle": "Go to vehicle {index}",
+    "tripAdvisorRating": "5.0/5 on TripAdvisor",
+    "tripAdvisorDescription": "Discover authentic customer experiences on TripAdvisor. Over 400 verified reviews endorse the quality of our service and the uniqueness of our Swiss experiences.",
+    "viewAllReviews": "View all reviews on TripAdvisor",
+    "travelersChoice": "Travelers' Choice 2024",
+    "travelersChoiceDescription": "Among the 10% of the best attractions worldwide",
+    "features": {
+      "comfort": {
+        "title": "Maximum Comfort",
+        "description": "Ergonomic seats, advanced climate control and generous interior space so you can enjoy every kilometer."
+      },
+      "safety": {
+        "title": "Guaranteed Security",
         "description": "Vehicles equipped with the most advanced safety systems and professional drivers."
       },
       "capacity": {
@@ -522,7 +559,7 @@
   "reviews": {
     "badge": "Testimonials",
     "title": "What our travelers say",
-    "description": "Thousands of people have already discovered Switzerland with us. Visit our profile on TripAdvisor to see all the verified opinions of our clients.",
+    "description": "Thousands of people have already discovered Switzerland with us. Visit our profile on TripAdvisor to see all verified reviews from our customers.",
     "viewAllButton": "View all our reviews",
     "bookButton": "Book your experience",
     "tripadvisor": {
@@ -532,33 +569,33 @@
     "experience": {
       "badge": "The Swiss Experience",
       "title": "Figures that speak for themselves",
-      "description": "Over the years, we have established ourselves as specialists in travel to Switzerland, offering quality experiences and creating unforgettable moments for our clients."
+      "description": "Over the years, we have established ourselves as specialists in travel to Switzerland, offering quality experiences and generating unforgettable moments for our clients."
     },
     "stats": {
       "years": "Years of experience",
-      "tours": "Tours completed"
+      "tours": "Tours carried out"
     },
     "award": {
       "title": "TripAdvisor Travelers' Choice",
-      "description": "We are proud to have been recognized with the prestigious Travelers' Choice award from TripAdvisor, placing us among the top 10% of attractions in the world.",
+      "description": "We are proud to have been recognized with the prestigious TripAdvisor Travelers' Choice award, which positions us among the 10% of the best attractions in the world.",
       "button": "Read reviews"
     }
   },
   "dashboard": {
     "welcome": "Welcome,",
-    "manageRequests": "Manage your quote requests, favorites, and update your details from here.",
+    "manageRequests": "Manage your quote requests, favorites, and update your data here.",
     "adminAccess": "You have admin access.",
     "goToAdminPanel": "Go to admin panel",
     "quoteRequests": "Quote requests",
     "manageQuotes": "Manage your requests",
     "pendingResponses": "pending responses",
     "viewRequests": "View requests",
-    "quotesReceived": "Quotes received",
+    "quotesReceived": "Received quotes",
     "customQuotes": "Custom quotes",
     "newThisWeek": "new this week",
     "viewQuotes": "View quotes",
     "upcomingTours": "Upcoming tours",
-    "pendingTours": "Tours pending to be completed",
+    "pendingTours": "Pending tours",
     "viewDetails": "View details",
     "myRequests": "My requests",
     "favorites": "Favorites",
@@ -569,99 +606,23 @@
     "contactUs": "Contact us"
   },
   "notifications": {
-    "center": "Notification center",
+    "center": "Notifications Center",
     "markAsRead": "Mark as read",
     "noNotifications": "You have no notifications yet.",
     "allRead": "All notifications read"
   },
-  "experiences": {
-    "hero": {
-      "title": "Experiences in Switzerland",
-      "subtitle": "Discover a country where natural beauty merges with precision and refinement. From majestic Alps to exquisite gastronomy, Switzerland awaits you with experiences that will transform your way of traveling.",
-      "cta": "Design your experience"
-    },
-    "intro": {
-      "title": "A journey through the senses",
-      "paragraph": "At Discover Switzerland, we do not offer simple tours; we create memorable moments that awaken all your senses. We invite you to explore the multiple facets of this extraordinary country, where every corner tells a story and every experience deserves to be lived.",
-      "tradition": "Tradition",
-      "nature": "Nature",
-      "gastronomy": "Gastronomy",
-      "innovation": "Innovation"
-    },
-    "culture": {
-      "badge": "Historical Heritage",
-      "title": "Culture and Traditions",
-      "paragraph": "A journey to the heart of Swiss traditions, where the past and present coexist in perfect harmony.",
-      "watchTitle": "Watchmaking craftsmanship",
-      "watchText": "Discover the art and precision behind the legendary Swiss watches. Visit centuries-old workshops where master watchmakers keep a tradition recognized worldwide.",
-      "watchCta": "Organize your visit to a manufacturer",
-      "museumTitle": "Exceptional museums",
-      "museumText": "Explore world-class museums that house everything from contemporary art to unique historical collections, narrating the rich cultural history of this small but influential country.",
-      "museumCta": "Plan your cultural tour"
-    },
-    "gastronomy": {
-      "badge": "Alpine Flavors",
-      "title": "Exceptional Gastronomy",
-      "paragraph": "Swiss gastronomy reflects its cultural diversity, influenced by the culinary traditions of France, Germany, and Italy, but with a distinctly own character.",
-      "chocolateTitle": "Artisanal chocolate",
-      "chocolateText": "Visit chocolate shops where master chocolatiers transform cocoa into small works of art, following techniques perfected over generations.",
-      "fondueTitle": "Fondue and raclette",
-      "fondueText": "Experience these alpine traditions in authentic mountain chalets, where cheese becomes the star of a unique social experience.",
-      "beerTitle": "Craft beers",
-      "beerText": "Discover small breweries that are revolutionizing the scene with local ingredients and innovative techniques, keeping a centuries-old tradition alive.",
-      "cta": "Book a gastronomic experience"
-    },
-    "innovation": {
-      "badge": "Swiss Ingenuity",
-      "title": "Innovation and Design",
-      "paragraph": "Switzerland is not only nature and tradition; it is also synonymous with innovation, precision, and cutting-edge design in multiple sectors.",
-      "watchTitle": "Watch engineering",
-      "watchText": "Learn how Swiss precision has defined not only the watchmaking industry but also an approach to excellence in all areas.",
-      "carTitle": "Automotive design",
-      "carText": "From futuristic concepts to sustainable mobility solutions, Swiss design sets trends in the automotive industry.",
-      "rocketTitle": "Science and technology",
-      "rocketText": "Visit research centers and institutions that lead scientific and technological advances with global impact.",
-      "cta": "Discover Swiss genius"
-    },
-    "cta": {
-      "title": "Create your custom Swiss experience",
-      "paragraph": "Our team of local experts can design a personalized experience based on your interests, time, and budget. Let us create an itinerary that highlights the best Switzerland has to offer.",
-      "contact": "Contact us",
-      "explore": "Explore available tours"
-    },
-    "testimonials": {
-      "badge": "What our travelers say",
-      "title": "Unforgettable experiences",
-      "paragraph": "Discover how we have transformed trips into memories for a lifetime through the words of those who have trusted us.",
-      "maria": {
-        "text": "An extraordinary experience. Our guide showed us places we would never have discovered on our own. The combination of landscapes, gastronomy, and culture made this trip truly special.",
-        "name": "Maria López",
-        "location": "Madrid, Spain"
-      },
-      "carlos": {
-        "text": "The attention to detail was impressive. From charming boutique hotels to hidden local restaurants, every part of the trip was perfectly planned. A unique way to experience authentic Switzerland.",
-        "name": "Carlos Ramírez",
-        "location": "Mexico City"
-      },
-      "ana": {
-        "text": "We traveled with our family and Discover Switzerland created a perfect itinerary for all ages. The kids were fascinated by the mountains and the visit to the chocolate factory. An experience we will all remember forever.",
-        "name": "Ana Torres",
-        "location": "Santiago, Chile"
-      }
-    }
-  },
   "legal": {
     "privacy": {
       "title": "Privacy Policy",
-      "description": "Privacy policy of Discover Switzerland. Learn how we collect, use, and protect your personal information.",
+      "description": "Discover Switzerland Privacy Policy. Learn how we collect, use, and protect your personal information.",
       "lastUpdatedLabel": "Last updated:",
       "lastUpdatedDate": "April 6, 2025",
       "introTitle": "1. Introduction",
-      "introText": "Welcome to Discover Switzerland. We value and respect your privacy. This Privacy Policy explains how we collect, use, and protect the personal information you provide us when you use our website and services.",
+      "introText": "Welcome to Discover Switzerland. We value and respect your privacy. This Privacy Policy explains how we collect, use, and protect the personal information you provide when using our website and services.",
       "infoCollectedTitle": "2. Information we collect",
       "infoCollectedText": "We may collect the following types of information:",
-      "personalInfo": "Personally identifiable information such as name, email address, phone number when making a reservation or contacting us.",
-      "paymentInfo": "Payment information when making a transaction with us.",
+      "personalInfo": "Personal identification information such as name, email address, and phone number when you make a booking or contact us.",
+      "paymentInfo": "Payment information when you make a transaction with us.",
       "technicalInfo": "Technical information such as IP address, browser type, internet service provider, referring/exit pages, operating system, date/time, and clickstream data.",
       "cookiesInfo": "Information from cookies and similar technologies.",
       "useInfoTitle": "3. How we use your information",
@@ -673,7 +634,7 @@
       "improveService": "Improve our website and services.",
       "promotionalCommunications": "Send promotional communications if you have given your consent.",
       "shareInfoTitle": "4. Sharing information",
-      "shareInfoText": "We do not sell, trade, or transfer your personal information to third parties without your consent, except to those who help us operate our website, conduct our business, or provide you service, as long as those parties agree to keep this information confidential.",
+      "shareInfoText": "We do not sell, trade, or otherwise transfer your personal information to outside parties without your consent, except to trusted third parties who assist us in operating our website, conducting our business, or servicing you, as long as those parties agree to keep this information confidential.",
       "dataSecurityTitle": "5. Data security",
       "dataSecurityText": "We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.",
       "yourRightsTitle": "6. Your rights",
@@ -682,23 +643,145 @@
       "rightRectify": "Correct inaccurate information.",
       "rightDelete": "Request the deletion of your data.",
       "rightObject": "Object to the processing of your data.",
-      "rightRestrict": "Request the restriction of the processing of your data.",
-      "rightPortability": "Request the portability of your data.",
+      "rightRestrict": "Request restriction of processing your data.",
+      "rightPortability": "Request data portability.",
       "contactTitle": "7. Contact",
       "contactText": "If you have any questions about this Privacy Policy, please contact us at info@descubresuiza.com or through our contact form on the website."
     }
   },
+  "pages": {
+    "about": "About Us",
+    "contact": "Contact",
+    "faq": "Frequently Asked Questions",
+    "testimonials": "Testimonials",
+    "team": "Our Team",
+    "fleet": "Our Fleet",
+    "privacy": "Privacy Policy",
+    "terms": "Terms and Conditions",
+    "cookies": "Cookie Policy"
+  },
+  "cookies": {
+    "title": "Cookie Policy",
+    "description": "Discover Switzerland Cookie Policy. Information on how we use cookies on our website.",
+    "lastUpdateLabel": "Last updated:",
+    "lastUpdateDate": "April 6, 2025",
+    "whatAreCookiesTitle": "What are cookies?",
+    "whatAreCookiesDescription": "Cookies are small text files stored on your device (computer, tablet or mobile) when you visit a website. Cookies are widely used to make websites work more efficiently, as well as to provide information to the site owners.",
+    "howWeUseCookiesTitle": "How do we use cookies?",
+    "howWeUseCookiesDescription": "We use different types of cookies to improve your experience on our website:",
+    "table": {
+      "type": "Type of cookie",
+      "purpose": "Purpose",
+      "necessary": "Necessary",
+      "necessaryDesc": "These cookies are essential for you to use basic features of the website, such as maintaining your login.",
+      "preferences": "Preferences",
+      "preferencesDesc": "These cookies allow us to remember information that changes how the site behaves or looks, such as your preferred language.",
+      "statistics": "Statistics",
+      "statisticsDesc": "These cookies help us understand how visitors interact with the site by collecting and reporting information anonymously.",
+      "marketing": "Marketing",
+      "marketingDesc": "These cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user."
+    },
+    "controlTitle": "Cookie control",
+    "controlDescription": "You can control and/or delete cookies as you wish. You can delete all cookies that are already on your device and you can set most browsers not to accept them. However, if you do this, you may have to manually adjust some preferences every time you visit a site and some services and functionalities may not work.",
+    "button": {
+      "acceptAll": "Accept all cookies",
+      "onlyNecessary": "Only necessary cookies",
+      "customize": "Customize preferences"
+    },
+    "thirdPartyTitle": "Third-party cookies",
+    "thirdPartyDescription": "Our website also uses third-party cookies, mainly from analytics services like Google Analytics and social networks like Facebook and Twitter. These cookies help us understand how you use our website and improve your experience.",
+    "updateTitle": "Updating our cookie policy",
+    "updateDescription": "This cookie policy may be updated periodically to reflect, for example, changes to the cookies we use or for other operational, legal or regulatory reasons. Please review this page regularly to stay informed about our use of cookies and related technologies.",
+    "contactTitle": "Contact",
+    "contactDescription": "If you have any questions about our use of cookies, please contact us at info@descubresuiza.com or through our contact form on the website."
+  },
+  "experiences": {
+    "hero": {
+      "title": "Experiences in Switzerland",
+      "subtitle": "Discover a country where natural beauty merges with precision and refinement. From majestic Alps to exquisite gastronomy, Switzerland awaits you with experiences that will transform your way of traveling.",
+      "cta": "Design your experience"
+    },
+    "intro": {
+      "title": "A journey through the senses",
+      "paragraph": "At Discover Switzerland, we don't just offer tours; we create memorable moments that awaken all your senses. We invite you to explore the many facets of this extraordinary country, where every corner tells a story and every experience deserves to be lived.",
+      "tradition": "Tradition",
+      "nature": "Nature",
+      "gastronomy": "Gastronomy",
+      "innovation": "Innovation"
+    },
+    "culture": {
+      "badge": "Historical Heritage",
+      "title": "Culture and Traditions",
+      "paragraph": "A journey to the heart of Swiss traditions, where past and present coexist in perfect harmony.",
+      "watchTitle": "Watchmaking craftsmanship",
+      "watchText": "Discover the art and precision behind legendary Swiss watches. Visit centuries-old workshops where master watchmakers keep a world-renowned tradition alive.",
+      "watchCta": "Organize your visit to a manufacture",
+      "museumTitle": "Outstanding museums",
+      "museumText": "Explore world-class museums housing everything from contemporary art to unique historical collections, telling the rich cultural story of this small but influential country.",
+      "museumCta": "Plan your cultural tour"
+    },
+    "gastronomy": {
+      "badge": "Alpine flavors",
+      "title": "Exceptional gastronomy",
+      "paragraph": "Swiss gastronomy reflects its cultural diversity, influenced by the culinary traditions of France, Germany, and Italy, but with a distinctly Swiss character.",
+      "chocolateTitle": "Artisan chocolate",
+      "chocolateText": "Visit chocolateries where master chocolatiers turn cocoa into small works of art, following techniques perfected over generations.",
+      "fondueTitle": "Fondue and raclette",
+      "fondueText": "Experience these Alpine traditions in authentic mountain chalets, where cheese becomes the star of a unique social experience.",
+      "beerTitle": "Craft beers",
+      "beerText": "Discover small breweries revolutionizing the scene with local ingredients and innovative techniques, keeping a centuries-old tradition alive.",
+      "cta": "Book a gastronomic experience"
+    },
+    "innovation": {
+      "badge": "Swiss ingenuity",
+      "title": "Innovation and Design",
+      "paragraph": "Switzerland is not just about nature and tradition; it's also a byword for innovation, precision and avant-garde design across multiple sectors.",
+      "watchTitle": "Watchmaking engineering",
+      "watchText": "Discover how Swiss precision has defined not only the watch industry but also an approach to excellence in all areas.",
+      "carTitle": "Automotive design",
+      "carText": "From futuristic concepts to sustainable mobility solutions, Swiss design sets trends in the automotive industry.",
+      "rocketTitle": "Science and technology",
+      "rocketText": "Visit research centers and institutions leading scientific and technological advances with a global impact.",
+      "cta": "Discover Swiss genius"
+    },
+    "cta": {
+      "title": "Create your tailor-made Swiss experience",
+      "paragraph": "Our team of local experts can design a personalized experience based on your interests, time, and budget. Let us create an itinerary that highlights the best Switzerland has to offer.",
+      "contact": "Contact us",
+      "explore": "Explore available tours"
+    },
+    "testimonials": {
+      "badge": "What our travelers say",
+      "title": "Unforgettable experiences",
+      "paragraph": "Discover how we've transformed trips into lifelong memories through the words of those who trusted us.",
+      "maria": {
+        "text": "An extraordinary experience. Our guide showed us places we would never have discovered on our own. The combination of landscapes, gastronomy, and culture made this trip truly special.",
+        "name": "María López",
+        "location": "Madrid, Spain"
+      },
+      "carlos": {
+        "text": "The attention to detail was impressive. From charming boutique hotels to hidden local restaurants, every part of the trip was perfectly planned. A unique way to experience authentic Switzerland.",
+        "name": "Carlos Ramírez",
+        "location": "Mexico City"
+      },
+      "ana": {
+        "text": "We traveled with our family and Discover Switzerland created a perfect itinerary for all ages. The children were fascinated by the mountains and the visit to the chocolate factory. An experience we will all remember forever.",
+        "name": "Ana Torres",
+        "location": "Santiago, Chile"
+      }
+    }
+  },
   "tour": {
     "pack": {
-      "title": "3 Private Tours Promotional Pack",
-      "subtitle": "Zurich, Alps, and Appenzell - The Ultimate Swiss Experience",
-      "description": "Discover the best of Switzerland in just 3 days with our exclusive promotional package! This package is designed to offer you a complete and varied experience, combining the best of the city, the majesty of the Alps, and the authenticity of rural Switzerland in Appenzell.",
+      "title": "Promotional Pack: 3 Private Tours",
+      "subtitle": "Zurich, Alps and Appenzell – The Ultimate Swiss Experience",
+      "description": "Discover the best of Switzerland in just 3 days with our exclusive promotional pack! This package is designed to offer you a complete and varied experience, combining the best of the city, the majesty of the Alps, and the authenticity of rural Appenzell.",
       "features": [
         "Private tour of Zurich",
         "Explore the Swiss Alps",
         "Discover Appenzell",
-        "Activities and entrance tickets included",
-        "Private multilingual guide for all 3 days"
+        "Activities and admissions included",
+        "Exclusive multilingual guide for all 3 days"
       ],
       "activities": [
         "Cultural visits",
@@ -709,328 +792,41 @@
       "faq": [
         {
           "question": "Where do you stay during the 3 days?",
-          "answer": "Accommodation is not included, giving you the flexibility to choose your hotel according to your preferences and budget. We can pick you up each day at your hotel in Zurich and bring you back at the end of each day."
+          "answer": "The pack does not include accommodation, giving you the flexibility to choose your hotel according to your preferences and budget. We can pick you up each day at your hotel in Zurich and drop you off at the end of each day."
         },
         {
-          "question": "Is it possible to customize some aspects of the itinerary?",
-          "answer": "Yes, although we have a set itinerary, we can make small modifications to adapt to your specific interests. Please let us know your preferences in advance."
+          "question": "Is it possible to customize parts of the itinerary?",
+          "answer": "Yes, while we have an established itinerary, we can make small changes to suit your specific interests. Please tell us your preferences in advance."
         },
         {
-          "question": "What does the option with a photographer include?",
-          "answer": "The option with a photographer includes a professional who will accompany you for all 3 days to capture the best moments of your experience. You will receive all the edited photos digitally after the tour."
+          "question": "What does the photographer option include?",
+          "answer": "The photographer option includes a professional photographer who will accompany you during all 3 days, capturing the best moments of your experience. You will receive all edited photos digitally after the tour."
         },
         {
-          "question": "What is the best time of year to do this pack?",
-          "answer": "The pack is available year-round. Each season offers a different perspective of Switzerland: spring with alpine flowers, summer with long days, autumn with spectacular colors, and winter with snowy landscapes."
+          "question": "When is the best time of year for this pack?",
+          "answer": "The pack is available all year round. Each season offers a different perspective of Switzerland: spring with alpine flowers, summer with long days, autumn with spectacular colors, and winter with snowy landscapes."
         }
       ],
       "stops": [
-        { "title": "Day 1: Zurich Tour", "description": "We start our 3-day program with a complete visit to Zurich and its surroundings. We will visit the impressive Rhine Falls, tour the historic center of the city, and enjoy a delicious experience at the Lindt chocolate factory." },
-        { "title": "Day 2: Tour of the Swiss Alps", "description": "On the second day, we venture into the majestic Swiss Alps. We will visit the crystal-clear Lungern Lake, the Giessbach Falls, the charming village of Grindelwald, and the stunning Lauterbrunnen Valley with its 72 waterfalls." },
-        { "title": "Day 3: Tour of Appenzell", "description": "We conclude our 3-day program by discovering the authentic rural Switzerland in Appenzell. We will enjoy the thrilling Kronberg alpine slide, visit the picturesque village, learn about the local brewery, and finish with a sweet experience at the chocolate museum." }
+        { "title": "Day 1: Zurich Tour", "description": "We start the 3-day program with a complete visit of Zurich and surroundings. We’ll see the impressive Rhine Falls, walk through the Zurich old town, and enjoy a delicious experience at the Lindt chocolate factory." },
+        { "title": "Day 2: Swiss Alps Tour", "description": "The second day we adventure into the majestic Swiss Alps. We’ll visit crystal-clear Lake Lungern, Giessbach Falls, the charming village of Grindelwald and the breathtaking Lauterbrunnen Valley with its 72 waterfalls." },
+        { "title": "Day 3: Appenzell Tour", "description": "We finish the 3-day program discovering authentic rural Switzerland in Appenzell. Enjoy the thrilling Kronberg alpine slide, visit the picturesque town, tour the traditional local brewery and end with a sweet experience at the chocolate museum." }
       ],
       "includedServices": [
-        "Wi-Fi on board",
+        "Wi-Fi onboard",
         "Air-conditioned vehicle",
-        "Multilingual guide driver (English, Spanish, and German)",
-        "Pick-up and drop-off at the hotel in Zurich",
-        "All entrance tickets mentioned in the itinerary",
-        "Complimentary bottle of water"
+        "Multilingual driver-guide (English, Spanish, German)",
+        "Pick up and drop off at your hotel in Zurich",
+        "All admissions mentioned in the itinerary",
+        "Complimentary bottled water"
       ],
       "notIncludedServices": [
-        "Meals (lunch, dinner, and breakfast)",
+        "Meals (lunch, dinner, breakfast)",
         "Optional cable cars",
-        "Tip for the guide",
+        "Guide’s gratuity",
         "Accommodation",
         "Travel insurance"
       ]
-    },
-    "zurich": {
-      "title": "Zurich City Tour",
-      "subtitle": "Discover the essence of Switzerland's most vibrant city",
-      "description": "Discover the beauty and charm of Zurich with our exclusive tour. We will start the day by visiting the impressive Rhine Falls, the largest waterfalls in Europe, where you can admire their majesty and power. Next, we will walk through the vibrant city of Zurich, exploring its cobbled streets and historic monuments, from Bahnhofstrasse to the old town, so you can immerse yourself in its rich history and unique atmosphere. \n\nAfter a break for lunch at a cozy local restaurant, we will head to the famous Lindt chocolate factory, where you will learn about the chocolate-making process and enjoy an exclusive tasting. To finish, we will take you back to your hotel, ensuring you have a day full of memorable moments. \n\nWe speak English and Spanish to ensure smooth communication throughout the tour. Additionally, we customize the itinerary according to our clients' preferences; although we have a travel script, we adapt to your tastes and needs. Our tours are conducted in small groups (maximum 7 people) to offer an intimate and personalized experience.",
-      "duration": "8 hours",
-      "location": "Zurich, Switzerland",
-      "maxPeople": 7,
-      "rating": 4.9,
-      "reviewsCount": 128,
-      "languages": ["Spanish", "English", "German"],
-      "activities": ["Guided tour", "Tasting", "River walk"],
-      "mainImage": "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png",
-      "images": ["/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png", "/lovable-uploads/fd794002-121c-439b-ade9-bda9c734a8b3.png", "/lovable-uploads/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png", "/lovable-uploads/db214420-a0c1-488d-b6a5-2cd59508991e.png", "/lovable-uploads/8b9e4e47-c0a9-4a8a-9f2f-38a3969ea18b.png", "/lovable-uploads/53133489-b160-4d46-a2b8-788d35bdf2f6.png", "/lovable-uploads/8af22347-7a90-405e-9a8b-790e7c592700.png"],
-      "features": ["Visit to the Rhine Falls", "Walking tour of Zurich", "Visit to the Lindt Chocolate Factory", "Private air-conditioned transport", "Expert multilingual local guide"],
-      "lat": 47.3769,
-      "lng": 8.5417,
-      "tourPlans": {
-        group: {
-          regular: 195,
-          discount: 170
-        },
-        private: {
-          regular: 850,
-          discount: 750
-        },
-        photoSession: {
-          regular: 1200,
-          discount: 1050
-        }
-      },
-      tripAdvisorUrl: "https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html",
-      faq: [{
-        question: "Is lunch included?",
-        answer: "No, lunch is not included, but we will stop at a place with several dining options where you can choose according to your preferences."
-      }, {
-        question: "Is it suitable for children?",
-        answer: "Yes, this tour is suitable for all ages. Children usually especially enjoy the visit to the Lindt chocolate factory."
-      }, {
-        question: "What should I bring?",
-        answer: "We recommend comfortable clothing and footwear, sun protection, a water bottle, and depending on the season, an umbrella or raincoat."
-      }, {
-        question: "Does the price include entry fees?",
-        answer: "Yes, the price includes entry to the Lindt chocolate factory and the Rhine Falls."
-      }, {
-        question: "What is the meeting point?",
-        answer: "We pick you up directly at your hotel in Zurich or at any agreed point within the city."
-      }, {
-        question: "What happens in case of bad weather?",
-        answer: "The tour takes place in rain or shine. In case of extreme conditions, we adapt the itinerary to include more indoor activities."
-      }, {
-        question: "Can I customize the itinerary?",
-        answer: "Yes, especially on private tours. We can adapt the route according to your interests. Let us know your preferences when booking."
-      }, {
-        question: "Is the tour accessible for people with reduced mobility?",
-        answer: "We do our best to accommodate, but some parts of the route may present difficulties. Please contact us in advance to inform us of your specific needs."
-      }],
-      stops: [{
-        id: "rhine-falls",
-        title: "Rhine Falls",
-        duration: "1 hour",
-        description: "We start the day with a visit to the impressive Rhine Falls, where you can admire the strength and beauty of these majestic waterfalls.",
-        imageUrl: "/lovable-uploads/357fa058-ff2e-4ff4-a13c-d27b63b7903a.png",
-        rating: 4.8,
-        reviewCount: 156,
-        includesEntry: true
-      }, {
-        id: "zurich-center",
-        title: "Zurich Tour",
-        duration: "2 hours",
-        description: "We continue with a walking tour of the city, exploring historic streets and iconic monuments such as Bahnhofstrasse and the old town.",
-        imageUrl: "/lovable-uploads/f631900b-3286-4944-b4ad-ccb10ca790c9.png",
-        rating: 4.9,
-        reviewCount: 187,
-        includesEntry: false
-      }, {
-        id: "lunch-stop",
-        title: "Lunch Stop",
-        duration: "1 hour",
-        description: "We take a break at a local restaurant so you can enjoy authentic Swiss cuisine.",
-        imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1170&auto=format&fit=crop",
-        rating: 4.6,
-        reviewCount: 95,
-        includesEntry: false
-      }, {
-        id: "lindt-factory",
-        title: "Lindt Chocolate Factory",
-        duration: "2 hours",
-        description: "We visit the famous factory, where you will learn about the chocolate-making process and enjoy tastings.",
-        imageUrl: "/lovable-uploads/b8ae24af-725e-47b9-bcf5-3e2f15767ff9.png",
-        rating: 4.7,
-        reviewCount: 134,
-        includesEntry: true
-      }, {
-        id: "return-hotel",
-        title: "Return to Hotel",
-        duration: "1 hour",
-        description: "We finish the day by taking clients back to their hotel in Zurich, ensuring they have enjoyed every moment.",
-        imageUrl: "/lovable-uploads/57c8b800-6bb2-4812-ac1e-522e7a66951d.png",
-        rating: 4.9,
-        reviewCount: 72,
-        includesEntry: false
-      }],
-      includedServices: ["Wi-Fi on board", "Air-conditioned vehicle", "Guide driver and personalized attention", "Pick-up at the hotel", "Entry to the Lindt Chocolate Factory", "Entry to the Rhine Falls"],
-      notIncludedServices: ["Lunch", "Tip"]
-    },
-    "alpes": {
-      "title": "Swiss Alps Tour",
-      "subtitle": "An adventure through the most spectacular landscapes of Switzerland",
-      "description": "Discover the majestic Swiss Alps with a tour through stunning landscapes and the most emblematic corners of the region. We will visit the crystal-clear Lungern Lake, the spectacular Giessbach Falls, the charming alpine village of Grindelwald, and the impressive Lauterbrunnen Valley with its 72 waterfalls.",
-      "duration": "10 hours",
-      "location": "Alps Region, Switzerland",
-      "maxPeople": 8,
-      "rating": 4.8,
-      "reviewsCount": 22,
-      "languages": ["Spanish", "English", "French", "German"],
-      "activities": ["Hiking", "Landscape photography", "Cable car rides"],
-      "mainImage": "/lovable-uploads/4c9c0c5b-e11b-486c-8fe5-df285ce99659.png",
-      "images": [
-        "/lovable-uploads/4c9c0c5b-e11b-486c-8fe5-df285ce99659.png",
-        "/lovable-uploads/02566a08-17d5-4903-ae02-6ec11d45f518.png",
-        "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png",
-        "/lovable-uploads/98ba6cb1-00d6-4539-8cd0-9f5683146698.png",
-        "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png",
-        "/lovable-uploads/647cedaf-debd-4bbd-876b-f4a3983d8dc6.png",
-        "/lovable-uploads/497f7bfa-6ece-4620-8504-9302a4dd706b.png",
-        "/lovable-uploads/15aae6ab-8fc7-4232-b4c6-c7b0fd9db706.png",
-        "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png"
-      ],
-      "features": ["Visit to Lungern Lake", "Giessbach Falls", "Tour of Grindelwald", "Lauterbrunnen Valley", "Comfortable transport with panoramic views"],
-      "lat": 46.6546,
-      "lng": 8.1090,
-      "tourPlans": {
-        group: {
-          regular: 250,
-          discount: 200
-        },
-        private: {
-          regular: 1100,
-          discount: 950
-        },
-        photoSession: {
-          regular: 1400,
-          discount: 1250
-        }
-      },
-      faq: [{
-        question: "What is the difficulty level of the hikes?",
-        answer: "The hikes are easy to moderate level, adapted for most visitors. No prior hiking experience is required."
-      }, {
-        question: "What is the weather like in the Alps?",
-        answer: "The weather in the Alps can change rapidly. We recommend bringing warm clothing even in summer, as well as rain protection."
-      }, {
-        question: "Is it possible to see snow during the tour?",
-        answer: "Yes, depending on the season. In higher areas, there is usually snow even in summer. In winter, the entire landscape will be covered in snow."
-      }, {
-        question: "What type of footwear should I wear?",
-        answer: "We recommend comfortable, closed footwear, preferably hiking boots or shoes with good grip, as we will walk on various terrains."
-      }],
-      stops: [{
-        id: "lungern-lake",
-        title: "Lungern Lake",
-        duration: "1.5 hours",
-        description: "We start the tour at the spectacular Lungern Lake, known for its turquoise waters and surrounded by imposing mountains. We will have time to walk along its shores, take photos, and enjoy the tranquility of the surroundings.",
-        imageUrl: "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png",
-        rating: 4.7,
-        reviewCount: 89,
-        includesEntry: false
-      }, {
-        id: "giessbach-falls",
-        title: "Giessbach Falls",
-        duration: "2 hours",
-        description: "We will visit the impressive Giessbach Falls, which drop in 14 stages into Lake Brienz. We will take a short hike to admire these waterfalls from different points and see the historic Giessbach Hotel, an architectural gem.",
-        imageUrl: "/lovable-uploads/d11a3339-359e-4f27-ba32-bf529db915b4.png",
-        rating: 4.8,
-        reviewCount: 104,
-        includesEntry: true
-      }, {
-        id: "grindelwald",
-        title: "Grindelwald Village",
-        duration: "2.5 hours",
-        description: "We will explore the charming alpine village of Grindelwald, located at the foot of the impressive Eiger. Free time for lunch, shopping for souvenirs, or taking the optional cable car to enjoy unparalleled views of the Alps.",
-        imageUrl: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png",
-        rating: 4.9,
-        reviewCount: 132,
-        includesEntry: false
-      }, {
-        id: "lauterbrunnen",
-        title: "Lauterbrunnen Valley",
-        duration: "2 hours",
-        description: "We finish the day in the spectacular Lauterbrunnen Valley, known as the 'valley of 72 waterfalls'. We will admire the Staubbach waterfall and stroll through this glacial valley that inspired Tolkien to create Middle-earth.",
-        imageUrl: "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png",
-        rating: 4.9,
-        reviewCount: 156,
-        includesEntry: false
-      }],
-      includedServices: ["Transport in a comfortable vehicle", "Specialized mountain guide", "Wi-Fi on board", "Complimentary water bottle", "Entry to Giessbach Falls"],
-      notIncludedServices: ["Lunch", "Optional cable cars", "Tip for the guide", "Personal hiking equipment"]
-    },
-    "appenzell": {
-      "title": "Appenzell Tour",
-      "subtitle": "Tradition, nature, and Swiss authenticity",
-      "description": "Enjoy a full day of adventure, culture, and gastronomy in the authentic Swiss region of Appenzell, one of the most picturesque destinations in Switzerland. Experience the thrilling Kronberg alpine slide, visit the charming village of Appenzell, discover the local brewery Locher, and finally enjoy a sweet visit to the chocolate museum Chocolarium.",
-      "duration": "9 hours",
-      "location": "Appenzell, Switzerland",
-      "maxPeople": 7,
-      "rating": 4.7,
-      "reviewsCount": 16,
-      "languages": ["Spanish", "English", "German"],
-      "activities": ["Adventure", "Gastronomy", "Local culture"],
-      "mainImage": "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png",
-      "images": [
-        "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png",
-        "/lovable-uploads/e26957ee-4a8f-4c4b-9922-58f0406399f0.png",
-        "/lovable-uploads/206648a2-3c73-4407-a679-47d7eb763a51.png",
-        "/lovable-uploads/48825854-afed-4b9b-84c2-349da716daac.png",
-        "/lovable-uploads/fe8995d3-1cfc-4c5d-9fc6-9c37c004a1dd.png"
-      ],
-      "features": ["Kronberg alpine slide", "Appenzell village", "Brewery Brauerei Locher", "Chocolarium chocolate museum", "Local gastronomy"],
-      "lat": 47.3333,
-      "lng": 9.4000,
-      "tourPlans": {
-        group: {
-          regular: 205,
-          discount: 180
-        },
-        private: {
-          regular: 850,
-          discount: 750
-        },
-        photoSession: {
-          regular: 1200,
-          discount: 1050
-        }
-      },
-      faq: [{
-        question: "In which seasons is the alpine slide available?",
-        answer: "The Kronberg alpine slide is generally available from May to October, depending on weather conditions. If it is not operational, an alternative activity will be offered."
-      }, {
-        question: "What type of clothing is recommended?",
-        answer: "We recommend comfortable and warm clothing, as well as suitable footwear for walking. Even in summer, temperatures in the mountains can be cool."
-      }, {
-        question: "Are there options for vegetarians or people with dietary restrictions?",
-        answer: "Yes, there are options for different dietary preferences. Please inform us in advance of any dietary restrictions."
-      }, {
-        question: "Can I buy cheese and chocolate to take home?",
-        answer: "Yes, both in Appenzell and at the Chocolarium you will have the opportunity to buy local products such as cheese and chocolate to take home."
-      }],
-      stops: [{
-        id: "kronberg-schlitteln",
-        title: "Kronberg Alpine Slide",
-        duration: "2 hours",
-        description: "Start the day with an exciting activity at Kronberg Schlitteln in Jakobsbad. This alpine slide offers fun and adrenaline with stunning panoramic views. A unique experience for all ages that will make you feel the thrill of sliding through the Swiss Alps.",
-        imageUrl: "/lovable-uploads/206648a2-3c73-4407-a679-47d7eb763a51.png",
-        rating: 4.8,
-        reviewCount: 67,
-        includesEntry: true
-      }, {
-        id: "appenzell-village",
-        title: "Appenzell Village",
-        duration: "2.5 hours",
-        description: "Explore the picturesque streets of the traditional village of Appenzell, famous for its colorful houses and painted facades. You will discover local craft shops, the central square with its historic town hall, and have time to enjoy the authentic atmosphere of this Swiss corner.",
-        imageUrl: "/lovable-uploads/e26957ee-4a8f-4c4b-9922-58f0406399f0.png",
-        rating: 4.7,
-        reviewCount: 93,
-        includesEntry: false
-      }, {
-        id: "brewery-locher",
-        title: "Brauerei Locher Brewery",
-        duration: "1.5 hours",
-        description: "Visit the traditional Brauerei Locher brewery, where the famous Appenzeller beer is produced. You will learn about the artisanal brewing process that has maintained over 130 years of tradition and will be able to taste some of its most emblematic varieties.",
-        imageUrl: "/lovable-uploads/fe8995d3-1cfc-4c5d-9fc6-9c37c004a1dd.png",
-        rating: 4.6,
-        reviewCount: 71,
-        includesEntry: true
-      }, {
-        id: "chocolarium",
-        title: "Chocolarium Chocolate Museum",
-        duration: "2 hours",
-        description: "Finish the day with a sweet visit to the Chocolarium, a fascinating interactive museum where you will discover all the secrets of Swiss chocolate. You can participate in workshops, learn about the production process, and of course, enjoy delicious tastings.",
-        imageUrl: "/lovable-uploads/48825854-afed-4b9b-84c2-349da716daac.png",
-        rating: 4.9,
-        reviewCount: 108,
-        includesEntry: true
-      }],
-      includedServices: ["Private air-conditioned transport", "Expert local guide", "Entry to the Kronberg alpine slide", "Visit and tasting at Brauerei Locher", "Entry to the Chocolarium with tasting", "Wi-Fi on board"],
-      notIncludedServices: ["Lunch", "Additional drinks", "Personal shopping items", "Tip for the guide"]
     }
   }
 }
