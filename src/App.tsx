@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/components/AuthContext";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-import Index_Updated from "./pages/Index_Updated";
+import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Tours from "./pages/tours";
 import TourDetail from "./pages/TourDetail";
@@ -78,7 +78,7 @@ const AppRoutes = () => {
       <SwissProgressBar />
       <Header />
       <Routes>
-        <Route path="/" element={<Index_Updated />} />
+        <Route path="/" element={<Index />} />
         <Route path="/tours" element={<Tours />} />
         <Route path="/tour/:tourId" element={<TourDetail />} />
         
