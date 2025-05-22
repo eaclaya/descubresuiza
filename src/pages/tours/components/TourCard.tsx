@@ -42,7 +42,7 @@ interface TourCardProps {
 }
 
 export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isHovered, setIsHovered] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
 
@@ -73,6 +73,19 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
   // Verificamos si es el tour personalizado para darle un tratamiento especial
   const isCustomTour = tour.id === "personalizado";
 
+  // Helper: Traducción con fallback
+  const tWithFallback = (key: string, fallback?: string) => {
+    // Evita mostrar la clave si no existe traducción (devuelve fallback o string vacío)
+    const translation = t(key, { defaultValue: fallback || "" });
+    return translation && translation !== key ? translation : fallback || "";
+  };
+
+  // Helper: Para features individuales
+  const getFeature = (feature: string, index: number) => {
+    const key = `tours.${tour.id}.features.${index}`;
+    return tWithFallback(key, feature);
+  };
+
   return (
     <motion.div
       variants={variants}
@@ -84,7 +97,10 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
         <div className="relative">
           <img 
             src={getMainImage()}
-            alt={t("tours.altTourImage", { title: tour.title, defaultValue: `Tour of ${tour.title}` })}
+            alt={tWithFallback(
+              `tours.${tour.id}.altImage`,
+              t("tours.altTourImage", { title: tour.title, defaultValue: `Tour of ${tour.title}` })
+            )}
             className={`w-full h-full object-cover transition-all duration-700 rounded-t-md ${isHovered ? 'scale-110' : 'scale-100'}`}
             style={{ aspectRatio: '16/9' }}
           />
@@ -135,29 +151,28 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
         <CardContent className="pt-5 px-5 pb-5 flex flex-col flex-grow">
           <Link to={blogStyle ? `/blog/${tour.id}` : `/tours/${tour.id}`}>
             <h3 className="text-xl font-bold mb-2 text-gray-900 line-clamp-2 hover:text-red-600 transition-colors">
-              {t(`tours.${tour.id}` as any, tour.title)}
+              {tWithFallback(`tours.${tour.id}`, tour.title)}
             </h3>
           </Link>
           {!blogStyle && isTour(tour) && (
             <>
               <p className="text-gray-600 mb-3 text-sm line-clamp-2">
-                {isCustomTour ? 
-                  t('tours.customTourDescription', "Diseñamos experiencias únicas a medida de tus preferencias, tiempo y presupuesto. Nuestros guías especializados te llevan a explorar Suiza según tus intereses, creando un itinerario exclusivo para ti.")
-                :
-                  t(`tours.${tour.id}.description`, tour.description)
+                {isCustomTour
+                  ? t('tours.customTourDescription', "Diseñamos experiencias únicas a medida de tus preferencias, tiempo y presupuesto. Nuestros guías especializados te llevan a explorar Suiza según tus intereses, creando un itinerario exclusivo para ti.")
+                  : tWithFallback(`tours.${tour.id}.description`, tour.description)
                 }
               </p>
               <div className="mt-auto space-y-3">
                 {tour.location && (
                   <div className="flex items-center text-sm text-gray-700">
                     <MapPin className="h-4 w-4 mr-2 text-red-500" />
-                    <span>{t(`tours.${tour.id}.location`, tour.location)}</span>
+                    <span>{tWithFallback(`tours.${tour.id}.location`, tour.location)}</span>
                   </div>
                 )}
                 {tour.duration && (
                   <div className="flex items-center text-sm text-gray-700">
                     <Clock className="h-4 w-4 mr-2 text-red-500" />
-                    <span>{t(`tours.${tour.id}.duration`, tour.duration)}</span>
+                    <span>{tWithFallback(`tours.${tour.id}.duration`, tour.duration)}</span>
                   </div>
                 )}
                 {tour.max_people && (
@@ -169,6 +184,7 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
                   </div>
                 )}
                 <div className="pt-4 border-t border-gray-100">
+                  {/* Si tienes presupuestos custom, podrías hacer clave para esto también */}
                   <div className="mb-3">
                     <span className="text-green-600 font-medium">
                       {t('tours.customBudget', 'Presupuesto a medida')}
@@ -176,12 +192,23 @@ export const TourCard = ({ tour, pricing, variants, blogStyle }: TourCardProps) 
                   </div>
                 </div>
               </div>
+              {/* Features */}
+              {tour.features && tour.features.length > 0 && (
+                <div className="mt-2 space-y-1">
+                  {tour.features.map((feature, idx) => (
+                    <div className="flex items-center text-gray-700 text-sm" key={idx}>
+                      <span className="text-green-600 mr-2">✓</span>
+                      <span>{getFeature(feature, idx)}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </>
           )}
           {blogStyle && isBlogPost(tour) && (
             <div className="mt-2 flex-grow">
               <p className="text-sm text-gray-600 line-clamp-3">
-                {t(`blog.${tour.id}.excerpt`, tour.excerpt || tour.description)}
+                {tWithFallback(`blog.${tour.id}.excerpt`, tour.excerpt || tour.description)}
               </p>
             </div>
           )}
