@@ -15,12 +15,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { ArrowRight, CalendarClock, Clock, FileCheck, FileText, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useReservations } from "@/hooks/use-reservations";
 
 const Dashboard = () => {
   const { t } = useTranslation();
   const { user, loading } = useAuth();
   const navigate = useNavigate();
-  
+
+  // Hook para cargar reservas reales del usuario autenticado
+  const { reservations, loading: reservationsLoading, cancelReservation } = useReservations();
+
   useEffect(() => {
     // Si no está cargando y no hay usuario, redirigir a login
     if (!loading && !user) {
@@ -44,32 +48,6 @@ const Dashboard = () => {
   const isAdmin = user.user_metadata?.isAdmin;
   
   // Mock data updated only for demo, rest remains
-  const mockReservations = [
-    {
-      id: "1",
-      tourName: t("tours.zurich"),
-      tourId: "tour-1",
-      date: "2025-06-15",
-      time: "10:00",
-      status: "confirmada" as "confirmada" | "pendiente" | "completada" | "cancelada",
-      people: 2,
-      price: 0,
-      location: t("tours.location"),
-      requestDate: "2024-04-01"
-    },
-    {
-      id: "2",
-      tourName: t("tours.alps"),
-      tourId: "tour-2",
-      date: "2025-07-20",
-      time: "09:30",
-      status: "pendiente" as "confirmada" | "pendiente" | "completada" | "cancelada",
-      people: 4,
-      price: 0,
-      location: t("alps.location"),
-      requestDate: "2024-04-10"
-    }
-  ];
   const mockFavorites = [
     {
       id: "tour-1",
@@ -213,9 +191,9 @@ const Dashboard = () => {
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h2 className="text-2xl font-bold mb-6">{t('dashboard.myRequests')}</h2>
                 <ReservationsList 
-                  reservations={mockReservations}
-                  loading={false}
-                  onCancelReservation={() => {}}
+                  reservations={reservations}
+                  loading={reservationsLoading}
+                  onCancelReservation={cancelReservation}
                 />
               </div>
             </TabsContent>
