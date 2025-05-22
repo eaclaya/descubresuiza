@@ -499,7 +499,7 @@
     "nextVehicle": "Next vehicle",
     "goToVehicle": "Go to vehicle {index}",
     "tripAdvisorRating": "5.0/5 on TripAdvisor",
-    "tripAdvisorDescription": "Discover the authentic experiences of our customers on TripAdvisor. More than 400 verified reviews guarantee the quality of our service and the exceptionality of our experiences in Switzerland.",
+    "tripAdvisorDescription": "Discover authentic customer experiences on TripAdvisor. Over 400 verified reviews endorse the quality of our service and the uniqueness of our Swiss experiences.",
     "viewAllReviews": "View all reviews on TripAdvisor",
     "travelersChoice": "Travelers' Choice 2024",
     "travelersChoiceDescription": "Among the 10% of the best attractions worldwide",
@@ -518,9 +518,43 @@
       }
     },
     "testimonialAuthor": "Sophie Müller",
-    "testimonialTour": "Tour: Swiss Alps & Lucerne",
+    "testimonialTour": "Tour: Swiss Alps & Lucerne"
+  },
+  "flota": {
+    "badge": "Travel in Style and Comfort",
+    "title": "Our Fleet of Vehicles",
+    "bannerSubtitle": "Discover Switzerland in comfort, safety and elegance.",
+    "description": "Enjoy the best travel experience in our modern fleet of Mercedes-Benz vehicles, equipped with all the amenities for your trip through Switzerland.",
+    "slogan": "Premium Experience · Mercedes-Benz Fleet · Expert Drivers",
+    "premiumTitle": "Mercedes-Benz Premium Fleet",
+    "premiumDescription": "At Discover Switzerland, quality and comfort are our priority. Our fleet of Mercedes-Benz vehicles combines elegance and functionality to make your experience in Switzerland perfect from the first moment.",
+    "viewAllFleet": "View Our Entire Fleet",
+    "qualityCertified": "Quality Certified Service",
+    "vehicleImageAlt": "Mercedes-Benz Vehicle {index}",
+    "prevVehicle": "Previous vehicle",
+    "nextVehicle": "Next vehicle",
+    "goToVehicle": "Go to vehicle {index}",
     "tripAdvisorRating": "5.0/5 on TripAdvisor",
-    "tripAdvisorDescription": "Discover authentic customer experiences on TripAdvisor. Over 400 verified reviews endorse the quality of our service and the uniqueness of our Swiss experiences."
+    "tripAdvisorDescription": "Discover authentic customer experiences on TripAdvisor. Over 400 verified reviews endorse the quality of our service and the uniqueness of our Swiss experiences.",
+    "viewAllReviews": "View all reviews on TripAdvisor",
+    "travelersChoice": "Travelers' Choice 2024",
+    "travelersChoiceDescription": "Among the 10% of the best attractions worldwide",
+    "features": {
+      "comfort": {
+        "title": "Maximum Comfort",
+        "description": "Ergonomic seats, advanced climate control and generous interior space so you can enjoy every kilometer."
+      },
+      "safety": {
+        "title": "Guaranteed Security",
+        "description": "Vehicles equipped with the most advanced safety systems and professional drivers."
+      },
+      "capacity": {
+        "title": "Adaptable Capacity",
+        "description": "Different models and configurations for groups of all sizes, from couples to groups of up to 7 people."
+      }
+    },
+    "testimonialAuthor": "Sophie Müller",
+    "testimonialTour": "Tour: Swiss Alps & Lucerne"
   },
   "reviews": {
     "badge": "Testimonials",

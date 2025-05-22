@@ -519,6 +519,42 @@
     "testimonialAuthor": "Sophie Müller",
     "testimonialTour": "Tour: Alpes Suizos & Lucerna"
   },
+  "flota": {
+    "badge": "Viaja con Estilo y Confort",
+    "title": "Nuestra Flota de Vehículos",
+    "bannerSubtitle": "Descubre Suiza con confort, seguridad y elegancia.",
+    "description": "Disfruta de la mejor experiencia de viaje en nuestra moderna flota de vehículos Mercedes-Benz, equipados con todas las comodidades para tu viaje por Suiza.",
+    "slogan": "Experiencia Premium · Flota Mercedes-Benz · Conductores expertos",
+    "premiumTitle": "Flota Premium Mercedes-Benz",
+    "premiumDescription": "En Descubre Suiza, la calidad y el confort son nuestra prioridad. Nuestra flota de vehículos Mercedes-Benz combina elegancia y funcionalidad para que tu experiencia en Suiza sea perfecta desde el primer momento.",
+    "viewAllFleet": "Ver Toda Nuestra Flota",
+    "qualityCertified": "Servicio de Calidad Certificada",
+    "vehicleImageAlt": "Mercedes-Benz Vehículo {index}",
+    "prevVehicle": "Vehículo anterior",
+    "nextVehicle": "Siguiente vehículo",
+    "goToVehicle": "Ir al vehículo {index}",
+    "tripAdvisorRating": "5.0/5 en TripAdvisor",
+    "tripAdvisorDescription": "Descubre las experiencias auténticas de nuestros clientes en TripAdvisor. Más de 400 reseñas verificadas avalan la calidad de nuestro servicio y la excepcionalidad de nuestras experiencias en Suiza.",
+    "viewAllReviews": "Ver todas las reseñas en TripAdvisor",
+    "travelersChoice": "Travelers' Choice 2024",
+    "travelersChoiceDescription": "Entre el 10% de las mejores atracciones en todo el mundo",
+    "features": {
+      "comfort": {
+        "title": "Máximo Confort",
+        "description": "Asientos ergonómicos, climatización avanzada y generoso espacio interior para que disfrutes cada kilómetro."
+      },
+      "safety": {
+        "title": "Seguridad Garantizada",
+        "description": "Vehículos equipados con los más avanzados sistemas de seguridad y conductores profesionales."
+      },
+      "capacity": {
+        "title": "Capacidad Adaptable",
+        "description": "Diferentes modelos y configuraciones para grupos de todos los tamaños, desde parejas hasta grupos de hasta 7 personas."
+      }
+    },
+    "testimonialAuthor": "Sophie Müller",
+    "testimonialTour": "Tour: Alpes Suizos & Lucerna"
+  },
   "reviews": {
     "badge": "Testimonios",
     "title": "Lo que dicen nuestros viajeros",
