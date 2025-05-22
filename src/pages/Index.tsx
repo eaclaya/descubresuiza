@@ -144,7 +144,7 @@ const Index = () => {
               <div className="max-w-3xl mx-auto mb-0">
                 <div className="aspect-w-16 aspect-h-9 rounded-xl overflow-hidden shadow-lg border border-gray-200">
                   <iframe
-                    src="https://www.youtube.com/embed/7X2RDFb6n-M"
+                    src="https://www.youtube.com/embed/aZh_U6_Vf8g"
                     title="Experiencias en Suiza - Descubre Suiza"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
