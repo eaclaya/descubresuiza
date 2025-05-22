@@ -1,164 +1,135 @@
 {
-  "navigation": {
-    "home": "Inicio",
+  "seo": {
+    "title": "Descubre Suiza - Tours privados con guías expertos",
+    "description": "Tours privados en Suiza con guías expertos. Descubre los Alpes suizos, Zúrich, Lucerna y más. Tours en español, inglés, alemán y francés."
+  },
+  "header": {
     "tours": "Tours",
-    "customTour": "Tour Personalizado",
     "services": "Servicios",
     "experiences": "Experiencias",
-    "about": "Sobre Nosotros",
+    "aboutUs": "Sobre Nosotros",
     "contact": "Contacto",
-    "recommended": "Recomendado",
-    "popular": "Popular",
-    "login": "Iniciar Sesión",
-    "myAccount": "Mi Cuenta",
-    "book": "Reservar",
-    "languageSelector": "Selector de idioma",
-    "selectLanguage": "Seleccionar idioma",
-    "language": "Idioma"
+    "language": "Idioma",
+    "bookNow": "Reserva Ahora",
+    "search": "Buscar...",
+    "misReservas": "Mis Reservas",
+    "dashboard": "Panel",
+    "logout": "Cerrar Sesión",
+    "login": "Iniciar Sesión"
   },
-  "tours": {
+  "hero": {
+    "title": "Descubre la magia de Suiza con nuestros tours privados",
+    "subtitle": "Guías expertos, experiencias inolvidables.",
+    "button": "Explora nuestros tours"
+  },
+  "features": {
+    "title": "¿Por qué elegir Descubre Suiza?",
+    "description": "Nuestros tours privados están diseñados para ofrecerte una experiencia única e inolvidable. Con guías expertos y vehículos de lujo, te llevaremos a los lugares más emblemáticos de Suiza.",
+    "feature1Title": "Tours personalizados",
+    "feature1Description": "Diseñamos tours a medida para satisfacer tus necesidades e intereses.",
+    "feature2Title": "Guías expertos",
+    "feature2Description": "Nuestros guías son profesionales apasionados por Suiza y su cultura.",
+    "feature3Title": "Vehículos de lujo",
+    "feature3Description": "Viaja con comodidad y estilo en nuestros vehículos Mercedes-Benz.",
+    "feature4Title": "Atención al detalle",
+    "feature4Description": "Cuidamos cada detalle para que tu experiencia sea perfecta."
+  },
+  "destinations": {
+    "title": "Destinos populares en Suiza",
+    "description": "Descubre los lugares más emblemáticos de Suiza con nuestros tours privados.",
     "zurich": "Zúrich",
-    "alps": "Alpes Suizos",
-    "appenzell": "Appenzell",
-    "combined": "Tours Combinados",
-    "filter": {
-      "search": "Buscar tours...",
-      "sort": {
-        "label": "Ordenar por",
-        "recommended": "Recomendados",
-        "priceAsc": "Precio: menor a mayor",
-        "priceDesc": "Precio: mayor a menor",
-        "rating": "Mejor valorados",
-        "duration": "Duración"
+    "lucerne": "Lucerna",
+    "interlaken": "Interlaken",
+    "alps": "Alpes Suizos"
+  },
+  "experienceVideo": {
+    "title": "Vive la experiencia Descubre Suiza",
+    "description": "Mira nuestro video y descubre lo que te espera en nuestros tours privados.",
+    "watchVideo": "Ver video"
+  },
+  "cta": {
+    "title": "¿Listo para tu aventura en Suiza?",
+    "description": "Reserva tu tour privado hoy mismo y comienza a crear recuerdos inolvidables.",
+    "button": "Reserva ahora"
+  },
+  "fleet": {
+    "title": "Nuestra flota de vehículos de lujo",
+    "description": "Viaja con comodidad y estilo en nuestros vehículos Mercedes-Benz.",
+    "vehicleImageAlt": "Vehículo de nuestra flota, imagen {index}",
+    "prevVehicle": "Vehículo anterior",
+    "nextVehicle": "Vehículo siguiente",
+    "goToVehicle": "Ir al vehículo {index}",
+    "premiumTitle": "Viaja con estilo y confort",
+    "premiumDescription": "Nuestros vehículos Mercedes-Benz están equipados con todas las comodidades para que tu viaje sea perfecto.",
+    "features": {
+      "comfort": {
+        "title": "Máximo confort",
+        "description": "Asientos de cuero, climatización individual y amplio espacio para las piernas."
       },
-      "locations": "Ubicaciones",
-      "duration": "Duración",
-      "priceRange": "Rango de precios",
-      "reset": "Restablecer filtros"
+      "safety": {
+        "title": "Seguridad garantizada",
+        "description": "Vehículos con los más altos estándares de seguridad y mantenimiento regular."
+      },
+      "capacity": {
+        "title": "Amplia capacidad",
+        "description": "Disponemos de vehículos para grupos de hasta 7 personas."
+      }
     },
-    "tabs": {
-      "all": "Todos los Tours",
-      "group": "Tours Grupales",
-      "private": "Tours Privados",
-      "description": "Descripción",
-      "itinerary": "Itinerario",
-      "included": "Incluido/No incluido"
-    },
-    "featured": "Destacado",
-    "groupTour": "Tour Grupal",
-    "privateTour": "Tour Privado",
-    "tourism": "Turismo", 
-    "favorite": "Añadir a favoritos",
-    "unfavorite": "Quitar de favoritos",
-    "requestBudget": "Solicitar presupuesto",
-    "viewItinerary": "Ver itinerario",
-    "customBudget": "Presupuesto personalizado",
-    "requestReceived": "Solicitud recibida",
-    "redirectingToContact": "Te redirigiremos a nuestro formulario de contacto",
-    "aboutThisTour": "Sobre este tour",
-    "showMore": "Mostrar más",
-    "showLess": "Mostrar menos",
-    "activities": "Actividades",
-    "location": "Ubicación",
-    "faq": "Preguntas frecuentes",
-    "detailedItinerary": "Itinerario detallado",
-    "noItineraryInfo": "No hay información de itinerario disponible para este tour.",
-    "tourIncludes": "¿Qué incluye este tour?",
-    "included": "Incluido",
-    "notIncluded": "No incluido",
-    "noInfoAvailable": "No hay información disponible.",
-    "bookThisTour": "Reserva este tour",
-    "maxPeople": "Máx. {{count}} personas",
-    "viewOnTripadvisor": "Ver en TripAdvisor",
-    "notFound": "Tour no encontrado",
-    "tourNotExistsOrRemoved": "Lo sentimos, el tour que buscas no existe o ha sido eliminado.",
-    "viewAllTours": "Ver todos los tours",
-    "pricing": {
-      "selectOption": "Selecciona una opción:",
-      "groupTour": "Tour grupal",
-      "privateTour": "Tour privado",
-      "photoTour": "Tour con fotógrafo",
-      "smallGroup": "Grupo reducido",
-      "maxPeopleAlps": "Máx. 12 personas en los Alpes",
-      "maxPeopleDefault": "Máx. 16 personas",
-      "multilingualGuide": "Guía multilingüe en español (otros idiomas bajo petición)",
-      "noCustomization": "Itinerario fijo (sin personalización)",
-      "exclusiveForYou": "Exclusivo para ti y tus acompañantes",
-      "customizeItinerary": "Personaliza el itinerario",
-      "chooseLanguage": "Elige tu idioma preferido",
-      "privateTourBenefits": "Tour privado con todas sus ventajas",
-      "professionalPhotographer": "Fotógrafo profesional incluido",
-      "editedPhotos": "Recibe 50+ fotos editadas",
-      "planSelected": "Plan seleccionado",
-      "youSelected": "Has seleccionado",
-      "selectDateAndOptions": "Selecciona una fecha y opciones adicionales a continuación para continuar con tu reserva.",
-      "unknownPlan": "Plan desconocido",
-      "selectPlanMsg": "Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto."
-    },
-    "filters": {
-      "reset": "Restablecer filtros",
-      "priceRange": "Rango de precios",
-      "apply": "Aplicar",
-      "clear": "Limpiar",
-      "allDurations": "Todas las duraciones",
-      "allLocations": "Todas las ubicaciones",
-      "foundResults": "{{count}} resultados encontrados",
-      "noResultsTitle": "No se han encontrado tours",
-      "noResultsText": "Prueba a modificar tus filtros o tu búsqueda.",
-      "filterLabel": "Filtrar tours por"
-    }
+    "qualityCertified": "Calidad certificada por TripAdvisor",
+    "tripAdvisorRating": "5 estrellas en TripAdvisor",
+    "tripAdvisorDescription": "¡Increíble experiencia! Nuestro guía fue muy amable y conocedor. Los paisajes son impresionantes y el vehículo muy cómodo.",
+    "testimonialAuthor": "María Rodríguez",
+    "testimonialTour": "Tour por los Alpes Suizos",
+    "viewAllFleet": "Ver toda la flota",
+    "viewAllReviews": "Ver todas las opiniones",
+    "travelersChoice": "Travelers' Choice 2023",
+    "travelersChoiceDescription": "Descubre Suiza ha sido galardonado con el premio Travelers' Choice de TripAdvisor en 2023.",
+    "badge": "Flota Premium",
+    "premium": "En Descubre Suiza, la calidad y el confort son nuestra prioridad. Nuestra flota de vehículos Mercedes-Benz combina elegancia y funcionalidad para que tu experiencia en Suiza sea perfecta desde el primer momento."
   },
-  "servicesMenu": {
-    "transfers": "Traslados",
-    "guides": "Guías Turísticos",
-    "photoSessions": "Sesiones Fotográficas",
-    "travel": "Consultoría de Viaje"
+  "specs": {
+    "title": "Especificaciones de nuestros tours",
+    "description": "Conoce los detalles de nuestros tours privados.",
+    "spec1Title": "Guías bilingües",
+    "spec1Description": "Guías que hablan español, inglés, alemán y francés.",
+    "spec2Title": "Recogida en el hotel",
+    "spec2Description": "Te recogemos en tu hotel o en el aeropuerto.",
+    "spec3Title": "Tours a medida",
+    "spec3Description": "Diseñamos tours a medida para satisfacer tus necesidades e intereses.",
+    "spec4Title": "Flexibilidad horaria",
+    "spec4Description": "Adaptamos los horarios a tus preferencias."
   },
-  "aboutMenu": {
-    "team": "Conoce a nuestro equipo",
-    "testimonials": "Testimonios",
-    "faq": "FAQ",
-    "fleet": "Nuestra Flota"
-  },
-  "userMenu": {
-    "profile": "Mi Perfil",
-    "bookings": "Mis Reservas",
-    "dashboard": "Dashboard",
-    "logout": "Cerrar Sesión"
-  },
-  "booking": {
-    "date": "Fecha aproximada del tour",
-    "selectDate": "Selecciona una fecha",
-    "peopleCount": "Número aproximado de personas",
-    "requiredField": "* Campo requerido para solicitar presupuesto",
-    "approxDate": "Esta fecha es orientativa y podrá modificarse según disponibilidad",
-    "request": "Solicitar presupuesto",
-    "selectPlan": "Selecciona un plan arriba para continuar",
-    "selectDateToContinue": "Selecciona una fecha para continuar",
-    "contactDirectly": "También puedes contactarnos directamente a través de nuestro formulario",
-    "contactForm": "través de nuestro formulario",
-    "planSelected": "Plan seleccionado:",
-    "selectPlanMsg": "Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto."
+  "reviews": {
+    "title": "Lo que dicen nuestros clientes",
+    "description": "Lee las opiniones de nuestros clientes y descubre por qué somos la mejor opción para tus tours privados en Suiza.",
+    "review1Author": "Carlos Pérez",
+    "review1Tour": "Tour por Zúrich",
+    "review1Text": "¡Excelente tour! Nuestro guía fue muy amable y nos mostró los lugares más interesantes de Zúrich.",
+    "review2Author": "Ana García",
+    "review2Tour": "Tour por Lucerna",
+    "review2Text": "¡Una experiencia inolvidable! Lucerna es una ciudad preciosa y nuestro guía nos contó muchas historias interesantes.",
+    "viewAllReviews": "Ver todas las opiniones"
   },
   "footer": {
     "title": "Descubre Suiza",
-    "description": "Tours personalizados para descubrir la belleza y cultura de Suiza con guías expertos en español. Desde 2019 creando experiencias únicas en el corazón de Europa.",
-    "address": "Wilenstrasse 36, 9532 Rickenbach (Thurgau), Suiza",
-    "schedule": "Lun-Vie: 9:00-18:00 | Sáb: 10:00-14:00",
-    "popularTours": "Tours Populares",
-    "zurich": "Tour por Zúrich",
+    "description": "Tours privados con guías expertos.",
+    "email": "info@descubresuiza.com",
+    "address": "Bahnhofstrasse 1, 8001 Zúrich, Suiza",
+    "schedule": "Lunes a Viernes: 9:00 - 18:00",
+    "popularTours": "Tours populares",
+    "zurich": "Zúrich",
     "alps": "Alpes Suizos",
     "appenzell": "Appenzell",
-    "combined": "Pack Suizo",
-    "customTour": "Tour Personalizado",
-    "fleet": "Nuestra Flota",
+    "combined": "Combinado",
+    "customTour": "Tour personalizado",
+    "fleet": "Flota",
     "services": "Servicios",
     "transfers": "Traslados",
     "photographies": "Fotografías",
     "guides": "Guías",
     "experiences": "Experiencias",
     "contact": "Contacto",
-    "tripadvisorReviews": "Reseñas en TripAdvisor",
+    "tripadvisorReviews": "Opiniones en TripAdvisor",
     "quickLinks": "Enlaces rápidos",
     "aboutUs": "Sobre nosotros",
     "team": "Nuestro equipo",
@@ -168,618 +139,208 @@
     "privacyPolicy": "Política de privacidad",
     "cookiePolicy": "Política de cookies",
     "securePayment": "Pago seguro",
-    "paymentMethods": "Visa, Mastercard, PayPal",
+    "paymentMethods": "Aceptamos todas las tarjetas de crédito y PayPal.",
     "protectedTrip": "Viaje protegido",
-    "insurance": "Seguro incluido en todos los tours",
-    "awards": "Reconocimientos",
-    "partner": "Swiss Tourism Gold Partner",
+    "insurance": "Seguro de viaje incluido.",
+    "awards": "Premios y reconocimientos",
+    "partner": "Socio oficial de Switzerland Tourism.",
     "rights": "Todos los derechos reservados.",
-    "images": "Las imágenes utilizadas son propiedad de Suiza Turismo y socios oficiales. Precios sujetos a disponibilidad."
+    "images": "Créditos de imagen: Switzerland Tourism, Pixabay, Unsplash."
   },
-  "seo": {
-    "title": "Tours Privados en Suiza | Guías Locales | Descubre Suiza",
-    "description": "Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia"
+  "cookieConsent": {
+    "message": "Este sitio web utiliza cookies para mejorar tu experiencia. Al continuar navegando, aceptas nuestra política de cookies.",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "learnMore": "Más información"
   },
-  "hero": {
-    "badge": "Más de 5 años de experiencia",
-    "cta": {
-      "book": "Reserva tu Tour",
-      "discover": "Descubre más"
-    },
-    "viewpoints": "Miradores en los Alpes",
-    "viewpointsSubtitle": "Experiencias únicas sobre las nubes",
-    "zurich": "Descubre Zúrich",
-    "zurichSubtitle": "Historia, cultura y belleza junto al río Limmat",
-    "valleys": "Valles alpinos y cascadas",
-    "valleysSubtitle": "Naturaleza en su máximo esplendor"
+  "toursPage": {
+    "title": "Nuestros tours privados en Suiza",
+    "description": "Descubre los mejores tours privados en Suiza con guías expertos.",
+    "filter": "Filtrar por:",
+    "duration": "Duración",
+    "price": "Precio",
+    "all": "Todos",
+    "halfDay": "Medio día",
+    "fullDay": "Día completo",
+    "upTo": "Hasta",
+    "from": "Desde",
+    "sort": "Ordenar por:",
+    "relevance": "Relevancia",
+    "name": "Nombre",
+    "priceAsc": "Precio (ascendente)",
+    "priceDesc": "Precio (descendente)",
+    "noToursFound": "No se encontraron tours con los criterios de búsqueda seleccionados.",
+    "resetFilters": "Restablecer filtros"
   },
-  "features": {
-    "title": "Experiencias Únicas",
-    "subtitle": "Experiencias Inolvidables en Suiza",
-    "description": "Descubre lo mejor de Suiza con nuestros tours diseñados para mostrarte la esencia de este país alpino, desde sus paisajes naturales hasta su rica cultura y tradiciones centenarias.",
-    "landscapes": {
-      "title": "Paisajes Alpinos",
-      "description": "Majestuosos Alpes suizos con picos nevados, glaciares impresionantes y vistas panorámicas que te dejarán sin aliento.",
-      "details": "Excursiones guiadas a más de 3.000 metros de altitud con equipo profesional y guías expertos."
-    },
-    "lakes": {
-      "title": "Lagos Cristalinos",
-      "description": "Explora los lagos más hermosos de Europa, perfectos para fotografía, navegación y momentos de relajación absoluta.",
-      "details": "Paseos en barco tradicional, kayak y actividades acuáticas en entornos naturales protegidos."
-    },
-    "trains": {
-      "title": "Trenes Panorámicos",
-      "description": "Viaja en los famosos trenes suizos que recorren rutas espectaculares entre montañas, valles y cascadas.",
-      "details": "Experiencias en el Glacier Express, Bernina Express y GoldenPass con ventanas panorámicas y servicio premium."
-    },
-    "gastronomy": {
-      "title": "Gastronomía Local",
-      "description": "Deléitate con fondues, raclettes, chocolates artesanales y otros manjares de la exquisita cocina suiza.",
-      "details": "Degustaciones guiadas, clases de cocina y visitas a productores locales de queso y chocolate."
-    },
-    "winter": {
-      "title": "Deportes de Invierno",
-      "description": "Esquí, snowboard y trineos en algunas de las mejores estaciones de esquí del mundo con nieve garantizada.",
-      "details": "Acceso a más de 200 estaciones de esquí, incluyendo Zermatt, St. Moritz y Verbier con instructores españoles."
-    },
-    "cities": {
-      "title": "Ciudades Históricas",
-      "description": "Visita ciudades como Zúrich, Ginebra, Berna y Lucerna con su rica historia, arquitectura y cultura.",
-      "details": "Tours guiados por cascos antiguos, museos de clase mundial y monumentos históricos únicos."
-    },
-    "commitment": {
-      "title": "Por qué elegirnos para tu aventura suiza",
-      "description": "Con más de 5 años de experiencia organizando viajes a Suiza, nuestro equipo de expertos locales te garantiza una experiencia auténtica, personalizada y sin preocupaciones.",
-      "localGuides": "Guías locales",
-      "localGuidesDescription": "Expertos que conocen cada rincón.",
-      "smallGroups": "Grupos reducidos",
-      "smallGroupsDescription": "Máximo 8 personas más el conductor para una experiencia personalizada y cómoda.",
-      "modernVehicles": "Vehículos modernos y confortables",
-      "modernVehiclesDescription": "Flota premium de vehículos Mercedes-Benz con todas las comodidades.",
-      "support": "Asistencia 24/7",
-      "supportDescription": "Soporte durante todo tu viaje para cualquier necesidad."
-    }
+  "tourDetail": {
+    "overview": "Descripción general",
+    "itinerary": "Itinerario",
+    "included": "Incluido",
+    "notIncluded": "No incluido",
+    "reviews": "Opiniones",
+    "bookNow": "Reserva ahora",
+    "duration": "Duración:",
+    "price": "Precio:",
+    "availability": "Disponibilidad:",
+    "language": "Idioma:",
+    "meetingPoint": "Punto de encuentro:",
+    "cancellationPolicy": "Política de cancelación:",
+    "freeCancellation": "Cancelación gratuita hasta 24 horas antes del tour.",
+    "contactUs": "Contáctanos para más información.",
+    "relatedTours": "Tours relacionados"
   },
-  "services": {
-    "header": {
-      "badge": "Desde 2008",
-      "title": "Servicios Exclusivos en Suiza",
-      "description": "En Descubre Suiza nos enorgullece ofrecer una amplia variedad de experiencias diseñadas para que tu visita a Suiza sea inolvidable. Con más de 15 años de experiencia, nos enfocamos en crear recuerdos únicos a través de tours personalizados y servicios de calidad.",
-      "additionalInfo": "Nuestros guías locales te acompañarán en cada paso del camino, compartiendo conocimientos privilegiados sobre la cultura, historia y secretos de cada rincón que visites. Nos distinguimos por ofrecer una experiencia completamente personalizada y adaptada a tus intereses y necesidades."
-    },
-    "features": {
-      "title": "¿Por qué elegir nuestros servicios?",
-      "description": "En Descubre Suiza, nos enorgullece ofrecer más que simples tours; creamos experiencias memorables que conectan a nuestros clientes con la cultura, la naturaleza y la historia de Suiza. Con un 95% de satisfacción entre nuestros clientes, trabajamos día a día para superar las expectativas.",
-      "experience": "5+ años de experiencia",
-      "experienceDescription": "Más de una década creando experiencias inolvidables.",
-      "localKnowledge": "Conocimiento local",
-      "localKnowledgeDescription": "Guías expertos con profundo conocimiento de Suiza.",
-      "personalizedAttention": "Atención personalizada",
-      "personalizedAttentionDescription": "Servicio adaptado a tus preferencias y necesidades.",
-      "securePayment": "Pago seguro",
-      "securePaymentDescription": "Transacciones seguras y política de cancelación flexible."
-    },
-    "cta": {
-      "title": "¿Listo para vivir Suiza de una manera única?",
-      "description": "Contacta con nosotros y empieza a planificar tu experiencia personalizada en Suiza. Nuestro equipo de expertos locales estará encantado de ayudarte a crear recuerdos inolvidables.",
-      "availability": "Disponibilidad",
-      "availabilityDescription": "Tours todo el año",
-      "smallGroups": "Grupos reducidos",
-      "smallGroupsDescription": "Máximo 8 personas",
-      "flexibleDuration": "Duración flexible",
-      "flexibleDurationDescription": "De 4h a varios días",
-      "securePayment": "Pago seguro",
-      "securePaymentDescription": "Sin cargos ocultos",
-      "contact": "Contactar ahora",
-      "viewTours": "Ver todos los tours",
-      "taxIncluded": "Todos nuestros tours incluyen impuestos y pueden personalizarse según tus preferencias"
-    }
-  },
-  "toursCTA": {
-    "title": "Vive la experiencia suiza definitiva",
-    "description": "Disfruta de tours diseñados por expertos locales que conocen cada rincón de Suiza. Nuestras experiencias destacan por la personalización, atención al detalle y momentos exclusivos que no encontrarás en ningún otro lugar.",
-    "benefits": {
-      "flexibleTours": {
-        "title": "Tours flexibles",
-        "description": "Fechas adaptables a tu itinerario de viaje"
-      },
-      "uniqueExperience": {
-        "title": "Experiencia única",
-        "description": "Recorridos personalizados según tus intereses"
-      },
-      "optimizedTime": {
-        "title": "Tiempo optimizado",
-        "description": "Aprovecha al máximo cada minuto en Suiza"
-      },
-      "exclusiveDestinations": {
-        "title": "Destinos exclusivos",
-        "description": "Visita lugares fuera de las rutas turísticas"
-      }
-    },
-    "contactUs": "Contáctanos ahora",
-    "aboutUs": "Conoce más sobre nosotros",
-    "discount": "Obtén un 10% de descuento",
-    "subscribe": "Suscríbete a nuestra newsletter y recibe ofertas exclusivas para tu próximo viaje a Suiza.",
-    "email": "Email",
-    "subscribeButton": "Suscribirme y recibir descuentos",
-    "privacyNote": "Al suscribirte, aceptas recibir correos con ofertas y noticias de Descubre Suiza.",
-    "thankYou": "¡Gracias por suscribirte!",
-    "confirmationSent": "Te hemos enviado un correo de confirmación.",
-    "back": "Volver",
-    "securePayment": "Pago seguro",
-    "support": "Soporte 24/7",
-    "freeCancellation": "Cancelación gratuita"
-  },
-  "contact": {
+  "contactPage": {
     "title": "Contacto",
-    "subtitle": "Estamos aquí para ayudarte a planificar tu aventura suiza perfecta",
-    "description": "¿Tienes preguntas o estás listo para reservar? Completa el formulario a continuación y nuestro equipo de expertos en viajes suizos se pondrá en contacto contigo en 24 horas.",
-    "metaDescription": "Contacta con nuestro equipo de expertos en viajes a Suiza para información sobre tours personalizados, reservas o cualquier pregunta sobre nuestras experiencias en Suiza.",
-    "form": {
-      "name": "Nombre completo",
-      "email": "Correo electrónico",
-      "phone": "Número de teléfono (opcional)",
-      "subject": "Asunto",
-      "message": "Tu mensaje",
-      "submit": "Enviar Mensaje",
-      "success": "¡Tu mensaje ha sido enviado con éxito!",
-      "error": "Ha ocurrido un error al enviar tu mensaje. Por favor intenta de nuevo.",
-      "required": "Este campo es obligatorio",
-      "validEmail": "Por favor introduce un correo electrónico válido",
-      "selectSubject": "Selecciona un asunto",
-      "subjects": {
-        "information": "Solicitar información",
-        "booking": "Nueva reserva",
-        "modification": "Modificar una reserva existente",
-        "cancellation": "Cancelar una reserva",
-        "complaint": "Presentar una queja",
-        "other": "Otro"
-      },
-      "sendMessage": "Enviar un Mensaje",
-      "namePlaceholder": "Tu nombre",
-      "emailPlaceholder": "tu@email.com",
-      "phonePlaceholder": "+41 783091813",
-      "travelDate": "Fecha aproximada de viaje",
-      "monthYear": "Mes / Año",
-      "tourInterest": "Tour de interés",
-      "selectTour": "Selecciona un tour",
-      "messagePlaceholder": "¿Cómo podemos ayudarte?",
-      "acceptPrivacyPolicy": "Acepto la {privacyLink} y el procesamiento de mis datos",
-      "sending": "Enviando...",
-      "messageSent": "Mensaje enviado",
-      "willContactSoon": "Nos pondremos en contacto contigo lo antes posible.",
-      "trackingId": "ID de seguimiento",
-      "redirectingToHome": "Redirigiendo a la página de inicio en 3 segundos...",
-      "fillRequiredFields": "Por favor completa todos los campos obligatorios",
-      "submitError": "Error al enviar el formulario",
-      "errorOccurred": "Ha ocurrido un error al enviar el formulario",
-      "couldNotSend": "No se pudo enviar el formulario. Por favor inténtalo de nuevo."
-    },
-    "contactInfo": {
-      "title": "Información de Contacto",
-      "email": "Email",
-      "phone": "Teléfono",
-      "address": "Dirección",
-      "hours": "Horario de atención",
-      "social": "Redes Sociales",
-      "weekdayHours": "Lunes a Viernes: 9:00 - 18:00",
-      "responseTime": "Respondemos en 24-48h",
-      "headquarters": "Oficina central",
-      "switzerland": "Suiza",
-      "mondayToFriday": "Lunes a Viernes: 9:00 - 18:00",
-      "saturday": "Sábado: 10:00 - 14:00 (CET)"
-    },
-    "map": {
-      "title": "Encuéntranos"
-    }
+    "description": "Ponte en contacto con nosotros para reservar tu tour privado o para cualquier consulta.",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "successMessage": "¡Gracias! Tu mensaje ha sido enviado correctamente.",
+    "errorMessage": "Ha ocurrido un error al enviar el mensaje. Por favor, inténtalo de nuevo más tarde."
   },
-  "specs": {
-    "title": "Experimenta Suiza como nunca antes",
-    "description": "Nuestros tours están diseñados para ofrecerte la mejor experiencia con todas las garantías y facilidades",
-    "dates": {
-      "title": "Fechas disponibles",
-      "description": "Tours disponibles todos los días del año. Reserva con hasta 48h de anticipación."
-    },
-    "safety": {
-      "title": "Máxima seguridad",
-      "description": "Vehículos sanitizados regularmente y equipados con todas las medidas de seguridad requeridas."
-    },
-    "payment": {
-      "title": "Pago flexible",
-      "description": "Paga en línea con tarjeta de crédito o PayPal. También aceptamos transferencias bancarias."
-    },
-    "duration": {
-      "title": "Duración adaptada",
-      "description": "Tours de diferentes duraciones adaptados a tus necesidades, desde 4 horas hasta varios días."
-    },
-    "features": {
-      "multilingual": {
-        "title": "Guías expertos multilingües",
-        "description": "Contamos con guías turísticos multilingües que hablan español, inglés, francés, italiano y árabe. Indica tu preferencia de idioma al reservar."
-      },
-      "customized": {
-        "title": "Tours personalizados",
-        "description": "Adaptamos nuestros recorridos a tus preferencias y necesidades específicas."
-      },
-      "transport": {
-        "title": "Transporte premium",
-        "description": "Vehículos Mercedes-Benz cómodos y espaciosos con WiFi y bebidas incluidas."
-      },
-      "authentic": {
-        "title": "Experiencias auténticas",
-        "description": "Descubre la verdadera cultura suiza lejos de las rutas turísticas masificadas."
-      }
-    }
+  "aboutUsPage": {
+    "title": "Sobre nosotros",
+    "description": "Conoce nuestra historia y nuestro equipo de guías expertos.",
+    "ourMission": "Nuestra misión",
+    "ourMissionDescription": "Ofrecer experiencias inolvidables a nuestros clientes, mostrándoles la belleza y la cultura de Suiza de una manera única y personalizada.",
+    "ourTeam": "Nuestro equipo",
+    "ourTeamDescription": "Contamos con un equipo de guías expertos y apasionados por Suiza, que te harán sentir como en casa.",
+    "ourValues": "Nuestros valores",
+    "value1Title": "Excelencia",
+    "value1Description": "Nos esforzamos por ofrecer un servicio de la más alta calidad.",
+    "value2Title": "Pasión",
+    "value2Description": "Amamos Suiza y queremos compartir su belleza con nuestros clientes.",
+    "value3Title": "Personalización",
+    "value3Description": "Adaptamos nuestros tours a tus necesidades e intereses.",
+    "value4Title": "Compromiso",
+    "value4Description": "Estamos comprometidos con la satisfacción de nuestros clientes."
   },
-  "destinations": {
-    "badge": "Explora Suiza",
-    "title": "Explora lo Mejor de Suiza",
-    "description": "Descubre los destinos más impresionantes que Suiza tiene para ofrecer, desde ciudades históricas hasta maravillas naturales en los Alpes.",
-    "viewAll": "Ver todos los destinos",
-    "prevButton": "Destinos anteriores",
-    "nextButton": "Siguientes destinos",
-    "pageLabel": "Página",
-    "zurich": {
-      "name": "Zúrich",
-      "description": "La mayor ciudad de Suiza, combina un vibrante entorno urbano con hermosos paisajes naturales."
-    },
-    "alps": {
-      "name": "Los Alpes Suizos",
-      "description": "Majestuosas montañas con picos nevados, glaciares y vistas panorámicas impresionantes."
-    },
-    "interlaken": {
-      "name": "Interlaken",
-      "description": "Ciudad turística ubicada entre los lagos Thun y Brienz, puerta de entrada a las montañas."
-    },
-    "lucerne": {
-      "name": "Lucerna",
-      "description": "Pintoresca ciudad con el famoso Puente de la Capilla y rodeada por el lago de los Cuatro Cantones."
-    },
-    "grindelwald": {
-      "name": "Grindelwald",
-      "description": "Aldea alpina con vistas impresionantes al glaciar y la cara norte del Eiger."
-    },
-    "bern": {
-      "name": "Berna",
-      "description": "La capital de Suiza con su hermoso casco antiguo, declarado Patrimonio de la Humanidad."
-    },
-    "lausanne": {
-      "name": "Lausana",
-      "description": "Ciudad olímpica a orillas del Lago Lemán, sede del Comité Olímpico Internacional."
-    },
-    "zermatt": {
-      "name": "Zermatt",
-      "description": "Famoso pueblo alpino al pie del Matterhorn, conocido por sus estaciones de esquí."
-    }
+  "teamPage": {
+    "title": "Nuestro equipo",
+    "description": "Conoce a los guías expertos que te acompañarán en tus tours privados.",
+    "name": "Nombre",
+    "position": "Cargo",
+    "experience": "Experiencia",
+    "languages": "Idiomas",
+    "contact": "Contacto"
   },
-  "ctaSection": {
-    "mainTitle": "Explora lo Mejor de Suiza",
-    "title": "¿Buscas una experiencia única en Suiza?",
-    "description": "Diseñamos tours a medida que se adaptan perfectamente a tus intereses, tiempo y presupuesto. Nuestros guías locales te llevarán a descubrir la verdadera esencia de Suiza.",
-    "features": {
-      "dates": {
-        "title": "Fechas Flexibles",
-        "description": "Viaja cuando quieras, aún tenemos disponibilidad para {currentYear} y {nextYear}."
-      },
-      "safety": {
-        "title": "Garantía de Seguridad",
-        "description": "Cancelación hasta 24 horas antes."
-      },
-      "service": {
-        "title": "Servicio Personalizado",
-        "description": "Atención individual para crear la experiencia perfecta para ti."
-      }
-    },
-    "form": {
-      "title": "Crea tu tour a medida",
-      "description": "Cuéntanos qué te gustaría ver y hacer en Suiza, y diseñaremos juntos el viaje perfecto. Nuestros expertos locales te asesorarán sin compromiso.",
-      "button": "Solicitar propuesta sin compromiso",
-      "response": "Respuesta en menos de 24 horas",
-      "benefits": {
-        "itinerary": "Itinerario personalizado según tus intereses",
-        "guide": "Guía privado en tu idioma durante todo el viaje",
-        "duration": "Duración y fechas adaptadas a tu disponibilidad",
-        "accommodation": "Propuestas de alojamiento según tu presupuesto"
-      }
-    }
+  "faqPage": {
+    "title": "Preguntas frecuentes",
+    "description": "Encuentra las respuestas a las preguntas más comunes sobre nuestros tours privados.",
+    "question": "Pregunta",
+    "answer": "Respuesta"
   },
-  "fleet": {
-    "badge": "Viaja con Estilo y Confort",
-    "title": "Nuestra Flota de Vehículos",
-    "bannerSubtitle": "Descubre Suiza con confort, seguridad y elegancia.",
-    "description": "Disfruta de la mejor experiencia de viaje en nuestra moderna flota de vehículos Mercedes-Benz, equipados con todas las comodidades para tu viaje por Suiza.",
-    "slogan": "Experiencia Premium · Flota Mercedes-Benz · Conductores expertos",
-    "premiumTitle": "Flota Premium Mercedes-Benz",
-    "premiumDescription": "En Descubre Suiza, la calidad y el confort son nuestra prioridad. Nuestra flota de vehículos Mercedes-Benz combina elegancia y funcionalidad para que tu experiencia en Suiza sea perfecta desde el primer momento.",
-    "viewAllFleet": "Ver Toda Nuestra Flota",
-    "qualityCertified": "Servicio de Calidad Certificada",
-    "vehicleImageAlt": "Mercedes-Benz Vehículo {index}",
-    "prevVehicle": "Vehículo anterior",
-    "nextVehicle": "Siguiente vehículo",
-    "goToVehicle": "Ir al vehículo {index}",
-    "tripAdvisorRating": "5.0/5 en TripAdvisor",
-    "tripAdvisorDescription": "Descubre las experiencias auténticas de nuestros clientes en TripAdvisor. Más de 400 reseñas verificadas avalan la calidad de nuestro servicio y la excepcionalidad de nuestras experiencias en Suiza.",
-    "viewAllReviews": "Ver todas las reseñas en TripAdvisor",
-    "travelersChoice": "Travelers' Choice 2024",
-    "travelersChoiceDescription": "Entre el 10% de las mejores atracciones en todo el mundo",
-    "features": {
-      "comfort": {
-        "title": "Máximo Confort",
-        "description": "Asientos ergonómicos, climatización avanzada y generoso espacio interior para que disfrutes cada kilómetro."
-      },
-      "safety": {
-        "title": "Seguridad Garantizada",
-        "description": "Vehículos equipados con los más avanzados sistemas de seguridad y conductores profesionales."
-      },
-      "capacity": {
-        "title": "Capacidad Adaptable",
-        "description": "Diferentes modelos y configuraciones para grupos de todos los tamaños, desde parejas hasta grupos de hasta 7 personas."
-      }
-    },
-    "testimonialAuthor": "Sophie Müller",
-    "testimonialTour": "Tour: Alpes Suizos & Lucerna"
+  "testimonialsPage": {
+    "title": "Testimonios",
+    "description": "Lee las opiniones de nuestros clientes y descubre por qué somos la mejor opción para tus tours privados en Suiza.",
+    "author": "Autor",
+    "tour": "Tour",
+    "text": "Texto"
+  },
+  "notFoundPage": {
+    "title": "Página no encontrada",
+    "description": "La página que estás buscando no existe.",
+    "goHome": "Volver a la página principal"
+  },
+  "loginPage": {
+    "title": "Iniciar sesión",
+    "description": "Inicia sesión para acceder a tu cuenta.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "login": "Iniciar sesión",
+    "register": "Registrarse",
+    "forgotPassword": "¿Olvidaste tu contraseña?"
+  },
+  "dashboardPage": {
+    "title": "Panel de control",
+    "description": "Gestiona tu cuenta y tus reservas.",
+    "myProfile": "Mi perfil",
+    "myBookings": "Mis reservas",
+    "editProfile": "Editar perfil",
+    "logout": "Cerrar sesión"
+  },
+  "profileEditPage": {
+    "title": "Editar perfil",
+    "description": "Modifica tus datos personales.",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "save": "Guardar cambios",
+    "cancel": "Cancelar"
+  },
+  "adminBlogPage": {
+    "title": "Administrar blog",
+    "description": "Crea, edita y elimina entradas del blog.",
+    "createPost": "Crear entrada",
+    "editPost": "Editar entrada",
+    "deletePost": "Eliminar entrada",
+    "titleColumn": "Título",
+    "dateColumn": "Fecha",
+    "actionsColumn": "Acciones"
+  },
+  "adminConfiguracionPage": {
+    "title": "Administrar configuración",
+    "description": "Modifica la configuración del sitio web.",
+    "siteName": "Nombre del sitio",
+    "defaultLanguage": "Idioma predeterminado",
+    "save": "Guardar cambios",
+    "cancel": "Cancelar"
+  },
+   "adminGaleriaPage": {
+    "title": "Administrar galería",
+    "description": "Carga, edita y elimina imágenes de la galería.",
+    "uploadImage": "Cargar imagen",
+    "editImage": "Editar imagen",
+    "deleteImage": "Eliminar imagen",
+    "titleColumn": "Título",
+    "dateColumn": "Fecha",
+    "actionsColumn": "Acciones"
+  },
+  "politicaPrivacidadPage": {
+    "title": "Política de privacidad",
+    "description": "Lee nuestra política de privacidad para conocer cómo protegemos tus datos personales."
+  },
+  "terminosCondicionesPage": {
+    "title": "Términos y condiciones",
+    "description": "Lee nuestros términos y condiciones de uso del sitio web."
+  },
+  "politicaCookiesPage": {
+    "title": "Política de cookies",
+    "description": "Lee nuestra política de cookies para conocer cómo utilizamos las cookies en este sitio web."
   },
   "flota": {
-    "badge": "Viaja con Estilo y Confort",
-    "title": "Nuestra Flota de Vehículos",
-    "bannerSubtitle": "Descubre Suiza con confort, seguridad y elegancia.",
-    "description": "Disfruta de la mejor experiencia de viaje en nuestra moderna flota de vehículos Mercedes-Benz, equipados con todas las comodidades para tu viaje por Suiza.",
-    "slogan": "Experiencia Premium · Flota Mercedes-Benz · Conductores expertos",
-    "premiumTitle": "Flota Premium Mercedes-Benz",
-    "premiumDescription": "En Descubre Suiza, la calidad y el confort son nuestra prioridad. Nuestra flota de vehículos Mercedes-Benz combina elegancia y funcionalidad para que tu experiencia en Suiza sea perfecta desde el primer momento.",
-    "viewAllFleet": "Ver Toda Nuestra Flota",
-    "qualityCertified": "Servicio de Calidad Certificada",
-    "vehicleImageAlt": "Mercedes-Benz Vehículo {index}",
-    "prevVehicle": "Vehículo anterior",
-    "nextVehicle": "Siguiente vehículo",
+    "title": "Nuestra Flota",
+    "description": "Descubre nuestra exclusiva flota de vehículos de lujo para tus traslados y tours en Suiza. Viaja con comodidad y estilo.",
+    "bannerSubtitle": "Traslados privados y tours personalizados con vehículos de alta gama.",
+    "vehicleImageAlt": "Imagen del vehículo {index} de nuestra flota",
+    "prevVehicle": "Ver vehículo anterior",
+    "nextVehicle": "Ver vehículo siguiente",
     "goToVehicle": "Ir al vehículo {index}",
-    "tripAdvisorRating": "5.0/5 en TripAdvisor",
-    "tripAdvisorDescription": "Descubre las experiencias auténticas de nuestros clientes en TripAdvisor. Más de 400 reseñas verificadas avalan la calidad de nuestro servicio y la excepcionalidad de nuestras experiencias en Suiza.",
-    "viewAllReviews": "Ver todas las reseñas en TripAdvisor",
-    "travelersChoice": "Travelers' Choice 2024",
-    "travelersChoiceDescription": "Entre el 10% de las mejores atracciones en todo el mundo",
+    "premiumTitle": "Experimenta el lujo en cada viaje",
+    "premiumDescription": "Nuestros vehículos están equipados con todas las comodidades para garantizar un viaje placentero y seguro. Disfruta de la elegancia y el confort en cada traslado.",
     "features": {
       "comfort": {
-        "title": "Máximo Confort",
-        "description": "Asientos ergonómicos, climatización avanzada y generoso espacio interior para que disfrutes cada kilómetro."
+        "title": "Máximo confort",
+        "description": "Asientos de cuero, climatización individual y amplio espacio para las piernas."
       },
       "safety": {
-        "title": "Seguridad Garantizada",
-        "description": "Vehículos equipados con los más avanzados sistemas de seguridad y conductores profesionales."
+        "title": "Seguridad garantizada",
+        "description": "Vehículos con los más altos estándares de seguridad y mantenimiento regular."
       },
       "capacity": {
-        "title": "Capacidad Adaptable",
-        "description": "Diferentes modelos y configuraciones para grupos de todos los tamaños, desde parejas hasta grupos de hasta 7 personas."
+        "title": "Amplia capacidad",
+        "description": "Disponemos de vehículos para grupos de hasta 7 personas."
       }
     },
-    "testimonialAuthor": "Sophie Müller",
-    "testimonialTour": "Tour: Alpes Suizos & Lucerna"
-  },
-  "reviews": {
-    "badge": "Testimonios",
-    "title": "Lo que dicen nuestros viajeros",
-    "description": "Miles de personas ya han descubierto Suiza con nosotros. Visita nuestro perfil en TripAdvisor para ver todas las opiniones verificadas de nuestros clientes.",
-    "viewAllButton": "Ver todas nuestras reseñas",
-    "bookButton": "Reserva tu experiencia",
-    "tripadvisor": {
-      "viewAll": "Ver todas las reseñas en TripAdvisor",
-      "rating": "5.0 (432 reseñas)"
-    },
-    "experience": {
-      "badge": "La Experiencia Suiza",
-      "title": "Cifras que hablan por sí solas",
-      "description": "A lo largo de los años, nos hemos consolidado como especialistas en viajes a Suiza, ofreciendo experiencias de calidad y generando momentos inolvidables para nuestros clientes."
-    },
-    "stats": {
-      "years": "Años de experiencia",
-      "tours": "Tours realizados"
-    },
-    "award": {
-      "title": "TripAdvisor Travelers' Choice",
-      "description": "Nos enorgullece haber sido reconocidos con el prestigioso galardón Travelers' Choice de TripAdvisor, que nos posiciona entre el 10% de las mejores atracciones del mundo.",
-      "button": "Leer opiniones"
-    }
-  },
-  "dashboard": {
-    "welcome": "¡Bienvenido,",
-    "manageRequests": "Gestiona tus solicitudes de presupuesto, favoritos y actualiza tus datos desde aquí.",
-    "adminAccess": "Tienes acceso de administrador.",
-    "goToAdminPanel": "Ir al panel de admin",
-    "quoteRequests": "Solicitudes de presupuesto",
-    "manageQuotes": "Gestiona tus solicitudes",
-    "pendingResponses": "respuestas pendientes",
-    "viewRequests": "Ver solicitudes",
-    "quotesReceived": "Presupuestos recibidos",
-    "customQuotes": "Presupuestos personalizados",
-    "newThisWeek": "nuevo esta semana",
-    "viewQuotes": "Ver presupuestos",
-    "upcomingTours": "Próximos tours",
-    "pendingTours": "Tours pendientes de realizar",
-    "viewDetails": "Ver detalles",
-    "myRequests": "Mis solicitudes",
-    "favorites": "Favoritos",
-    "notifications": "Notificaciones",
-    "profile": "Perfil",
-    "helpWithBookings": "¿Necesitas ayuda con tus reservas?",
-    "teamAvailable": "Nuestro equipo está disponible para resolver cualquier duda sobre tus tours o presupuestos.",
-    "contactUs": "Contáctanos"
-  },
-  "notifications": {
-    "center": "Centro de notificaciones",
-    "markAsRead": "Marcar como leída",
-    "noNotifications": "Aún no tienes notificaciones.",
-    "allRead": "Todas las notificaciones leídas"
-  },
-  "experiences": {
-    "hero": {
-      "title": "Experiencias en Suiza",
-      "subtitle": "Descubre un país donde la belleza natural se fusiona con la precisión y el refinamiento. De los Alpes majestuosos a la exquisita gastronomía, Suiza te espera con experiencias que transformarán tu manera de viajar.",
-      "cta": "Diseña tu experiencia"
-    },
-    "intro": {
-      "title": "Un viaje a través de los sentidos",
-      "paragraph": "En Descubre Suiza no ofrecemos simples tours; creamos momentos memorables que despiertan todos tus sentidos. Te invitamos a explorar las múltiples facetas de este país extraordinario, donde cada rincón cuenta una historia y cada experiencia merece ser vivida.",
-      "tradition": "Tradición",
-      "nature": "Naturaleza",
-      "gastronomy": "Gastronomía",
-      "innovation": "Innovación"
-    },
-    "culture": {
-      "badge": "Herencia Histórica",
-      "title": "Cultura y Tradiciones",
-      "paragraph": "Un viaje al corazón de las tradiciones suizas, donde el pasado y el presente conviven en perfecta armonía.",
-      "watchTitle": "La artesanía relojera",
-      "watchText": "Descubre el arte y la precisión detrás de los legendarios relojes suizos. Visita talleres centenarios donde maestros relojeros mantienen viva una tradición reconocida mundialmente.",
-      "watchCta": "Organiza tu visita a una manufactura",
-      "museumTitle": "Museos excepcionales",
-      "museumText": "Explora museos de clase mundial que albergan desde arte contemporáneo hasta colecciones históricas únicas, narran la rica historia cultural de este pequeño pero influyente país.",
-      "museumCta": "Planifica tu recorrido cultural"
-    },
-    "gastronomy": {
-      "badge": "Sabores Alpinos",
-      "title": "Gastronomía Excepcional",
-      "paragraph": "La gastronomía suiza es un reflejo de su diversidad cultural, influenciada por las tradiciones culinarias de Francia, Alemania e Italia, pero con un carácter distintivamente propio.",
-      "chocolateTitle": "Chocolate artesanal",
-      "chocolateText": "Visita chocolaterías donde maestros chocolateros transforman el cacao en pequeñas obras de arte, siguiendo técnicas perfeccionadas durante generaciones.",
-      "fondueTitle": "Fondue y raclette",
-      "fondueText": "Experimenta estas tradiciones alpinas en auténticos chalets de montaña, donde el queso se convierte en el protagonista de una experiencia social única.",
-      "beerTitle": "Cervezas artesanales",
-      "beerText": "Descubre pequeñas cervecerías que están revolucionando la escena con ingredientes locales y técnicas innovadoras, manteniendo viva una tradición centenaria.",
-      "cta": "Reserva una experiencia gastronómica"
-    },
-    "innovation": {
-      "badge": "Ingenio Suizo",
-      "title": "Innovación y Diseño",
-      "paragraph": "Suiza no es solo naturaleza y tradición, es también sinónimo de innovación, precisión y diseño de vanguardia en múltiples sectores.",
-      "watchTitle": "Ingeniería relojera",
-      "watchText": "Conoce cómo la precisión suiza ha definido no solo la industria relojera, sino también un enfoque hacia la excelencia en todos los ámbitos.",
-      "carTitle": "Diseño automotriz",
-      "carText": "Desde conceptos futuristas hasta soluciones de movilidad sostenible, el diseño suizo marca tendencias en la industria automotriz.",
-      "rocketTitle": "Ciencia y tecnología",
-      "rocketText": "Visita centros de investigación e instituciones que lideran avances científicos y tecnológicos con impacto global.",
-      "cta": "Descubre el genio suizo"
-    },
-    "cta": {
-      "title": "Crea tu experiencia suiza a medida",
-      "paragraph": "Nuestro equipo de expertos locales puede diseñar una experiencia personalizada basada en tus intereses, tiempo y presupuesto. Déjanos crear un itinerario que destaque lo mejor que Suiza tiene para ofrecer.",
-      "contact": "Contáctanos",
-      "explore": "Explorar tours disponibles"
-    },
-    "testimonials": {
-      "badge": "Lo que dicen nuestros viajeros",
-      "title": "Experiencias inolvidables",
-      "paragraph": "Descubre cómo hemos transformado viajes en recuerdos para toda la vida a través de las palabras de quienes han confiado en nosotros.",
-      "maria": {
-        "text": "Una experiencia extraordinaria. Nuestro guía nos mostró lugares que jamás habríamos descubierto por nuestra cuenta. La combinación de paisajes, gastronomía y cultura hizo de este viaje algo realmente especial.",
-        "name": "María López",
-        "location": "Madrid, España"
-      },
-      "carlos": {
-        "text": "La atención al detalle fue impresionante. Desde hoteles boutique con encanto hasta restaurantes locales escondidos, cada parte del viaje estaba perfectamente planeada. Una forma única de experimentar la auténtica Suiza.",
-        "name": "Carlos Ramírez",
-        "location": "Ciudad de México"
-      },
-      "ana": {
-        "text": "Viajamos con nuestra familia y Descubre Suiza creó un itinerario perfecto para todas las edades. Los niños quedaron fascinados con las montañas y la visita a la fábrica de chocolate. Una experiencia que todos recordaremos siempre.",
-        "name": "Ana Torres",
-        "location": "Santiago, Chile"
-      }
-    }
-  },
-  "legal": {
-    "privacy": {
-      "title": "Política de Privacidad",
-      "description": "Política de privacidad de Descubre Suiza. Conozca cómo recopilamos, utilizamos y protegemos su información personal.",
-      "lastUpdatedLabel": "Última actualización:",
-      "lastUpdatedDate": "6 de abril de 2025",
-      "introTitle": "1. Introducción",
-      "introText": "Bienvenido a Descubre Suiza. Valoramos y respetamos su privacidad. Esta Política de Privacidad explica cómo recopilamos, utilizamos y protegemos la información personal que usted nos proporciona cuando utiliza nuestro sitio web y servicios.",
-      "infoCollectedTitle": "2. Información que recopilamos",
-      "infoCollectedText": "Podemos recopilar los siguientes tipos de información:",
-      "personalInfo": "Información de identificación personal como nombre, dirección de correo electrónico, número de teléfono cuando realiza una reserva o nos contacta.",
-      "paymentInfo": "Información de pago cuando realiza una transacción con nosotros.",
-      "technicalInfo": "Información técnica como dirección IP, tipo de navegador, proveedor de servicios de internet, páginas de referencia/salida, sistema operativo, fecha/hora y datos de clickstream.",
-      "cookiesInfo": "Información de cookies y tecnologías similares.",
-      "useInfoTitle": "3. Cómo utilizamos su información",
-      "useInfoText": "Utilizamos la información recopilada para:",
-      "processRequests": "Procesar y gestionar sus reservas y solicitudes.",
-      "provideService": "Proporcionar y mantener nuestros servicios.",
-      "notifyChanges": "Notificarle sobre cambios en nuestros servicios.",
-      "customerService": "Proporcionar atención al cliente.",
-      "improveService": "Mejorar nuestro sitio web y servicios.",
-      "promotionalCommunications": "Enviar comunicaciones promocionales si ha dado su consentimiento.",
-      "shareInfoTitle": "4. Compartir información",
-      "shareInfoText": "No vendemos, comerciamos ni transferimos su información personal a terceros sin su consentimiento, excepto a aquellos que nos ayudan a operar nuestro sitio web, realizar nuestro negocio o brindarle servicio, siempre que esas partes acuerden mantener esta información confidencial.",
-      "dataSecurityTitle": "5. Seguridad de los datos",
-      "dataSecurityText": "Implementamos medidas de seguridad adecuadas para proteger su información personal contra acceso no autorizado, alteración, divulgación o destrucción.",
-      "yourRightsTitle": "6. Sus derechos",
-      "yourRightsText": "Usted tiene derecho a:",
-      "rightAccess": "Acceder a sus datos personales.",
-      "rightRectify": "Corregir información inexacta.",
-      "rightDelete": "Solicitar la eliminación de sus datos.",
-      "rightObject": "Oponerse al procesamiento de sus datos.",
-      "rightRestrict": "Solicitar la restricción del procesamiento de sus datos.",
-      "rightPortability": "Solicitar la portabilidad de sus datos.",
-      "contactTitle": "7. Contacto",
-      "contactText": "Si tiene alguna pregunta sobre esta Política de Privacidad, por favor contáctenos en info@descubresuiza.com o a través de nuestro formulario de contacto en el sitio web."
-    }
-  },
-  "tour": {
-    "pack": {
-      "title": "Pack Promocional 3 Tours Privados",
-      "subtitle": "Zúrich, Alpes y Appenzell - La experiencia suiza definitiva",
-      "description": "¡Descubre lo mejor de Suiza en tan solo 3 días con nuestro exclusivo pack promocional! Este paquete está diseñado para ofrecerte una experiencia completa y variada, combinando lo mejor de la ciudad, la majestuosidad de los Alpes y la autenticidad de la Suiza rural en Appenzell.",
-      "features": [
-        "Tour privado por Zúrich",
-        "Exploración de los Alpes Suizos",
-        "Descubrimiento de Appenzell",
-        "Actividades y entradas incluidas",
-        "Guía exclusivo multilingüe los 3 días"
-      ],
-      "activities": [
-        "Visitas culturales",
-        "Aventura en montaña",
-        "Gastronomía",
-        "Fotografía"
-      ],
-      "faq": [
-        {
-          "question": "¿Dónde se aloja durante los 3 días?",
-          "answer": "El pack no incluye alojamiento, lo que te da la flexibilidad de elegir tu hotel según tus preferencias y presupuesto. Podemos recogerte cada día en tu hotel en Zúrich y te traeremos de vuelta al finalizar cada jornada."
-        },
-        {
-          "question": "¿Es posible personalizar algunos aspectos del itinerario?",
-          "answer": "Sí, aunque tenemos un itinerario establecido, podemos hacer pequeñas modificaciones para adaptarnos a tus intereses específicos. Por favor, comunícanos tus preferencias con antelación."
-        },
-        {
-          "question": "¿Qué incluye la opción con fotógrafo?",
-          "answer": "La opción con fotógrafo incluye un profesional que te acompañará durante los 3 días para capturar los mejores momentos de tu experiencia. Recibirás todas las fotos editadas digitalmente después del tour."
-        },
-        {
-          "question": "¿Cuál es la mejor época del año para realizar este pack?",
-          "answer": "El pack está disponible durante todo el año. Cada temporada ofrece una perspectiva diferente de Suiza: primavera con flores alpinas, verano con días largos, otoño con colores espectaculares e invierno con paisajes nevados."
-        }
-      ],
-      "stops": [
-        { "title": "Día 1: Tour por Zúrich", "description": "Comenzamos nuestro programa de 3 días con una completa visita a Zúrich y sus alrededores. Visitaremos las impresionantes Cataratas del Rin, recorreremos el centro histórico de la ciudad y disfrutaremos de una deliciosa experiencia en la fábrica de chocolate Lindt." },
-        { "title": "Día 2: Tour por los Alpes Suizos", "description": "El segundo día nos aventuramos hacia los majestuosos Alpes suizos. Visitaremos el cristalino Lago Lungern, las Cataratas de Giessbach, el encantador pueblo de Grindelwald y el impresionante Valle de Lauterbrunnen con sus 72 cascadas." },
-        { "title": "Día 3: Tour por Appenzell", "description": "Finalizamos nuestro programa de 3 días descubriendo la auténtica Suiza rural en Appenzell. Disfrutaremos del emocionante tobogán alpino Kronberg, visitaremos el pintoresco pueblo, conoceremos la tradicional cervecería local y culminaremos con una dulce experiencia en el museo del chocolate." }
-      ],
-      "includedServices": [
-        "Conexión Wi-Fi a bordo",
-        "Vehículo con aire acondicionado",
-        "Guía conductor multilingüe (inglés, español y alemán)",
-        "Recogida y regreso al hotel en Zúrich",
-        "Todas las entradas mencionadas en el itinerario",
-        "Botella de agua de cortesía"
-      ],
-      "notIncludedServices": [
-        "Comidas (almuerzo, cena y desayuno)",
-        "Teleféricos opcionales",
-        "Propina para el guía",
-        "Alojamiento",
-        "Seguro de viaje"
-      ]
-    }
+    "qualityCertified": "Calidad certificada por TripAdvisor",
+    "tripAdvisorRating": "5 estrellas en TripAdvisor",
+    "tripAdvisorDescription": "¡Un servicio excepcional! Los vehículos son impecables y los conductores muy profesionales. Recomiendo Descubre Suiza para traslados de lujo.",
+    "testimonialAuthor": "Javier Gómez",
+    "testimonialTour": "Traslado desde el aeropuerto de Zúrich",
+    "slogan": "Viaja con estilo",
+    "nextVehicle": "Siguiente vehículo",
+    "prevVehicle": "Vehículo anterior"
   }
+  
 }
