@@ -80,11 +80,11 @@ const Index = () => {
         <Header />
         <main className="flex-grow">
           <HeroSection />
-          <ExperienceVideoSection />
           <div id="features">
             <FeaturesSection />
           </div>
           <DestinationsSection />
+          <ExperienceVideoSection />
           <CTASection />
           <FleetSection />
           <SpecsSection />
