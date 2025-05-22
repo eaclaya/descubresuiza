@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Check, Users, Calendar, ArrowRight } from "lucide-react";
@@ -8,10 +9,10 @@ import SwissProgressBar from "@/components/SwissProgressBar";
 const SobreNosotros = () => {
   return <div className="min-h-screen bg-gray-50 px-0 py-[80px]">
       <Helmet>
-        <title>Sobre Nosotros | Descubre Suiza | Tours y Experiencias</title>
-        <meta name="description" content="Conoce más sobre Descubre Suiza ✓ 15+ años de experiencia en tours por Suiza ✓ Guías locales expertos ✓ Empresa comprometida con la excelencia y la sostenibilidad" />
-        <meta property="og:title" content="Sobre Nosotros | Descubre Suiza | Tours y Experiencias" />
-        <meta property="og:description" content="Conoce más sobre Descubre Suiza ✓ 15+ años de experiencia en tours por Suiza ✓ Guías locales expertos ✓ Empresa comprometida con la excelencia y la sostenibilidad" />
+        <title>About Us | Discover Switzerland | Tours and Experiences</title>
+        <meta name="description" content="Learn more about Discover Switzerland ✓ 15+ years of experience in Swiss tours ✓ Expert local guides ✓ Company committed to excellence and sustainability" />
+        <meta property="og:title" content="About Us | Discover Switzerland | Tours and Experiences" />
+        <meta property="og:description" content="Learn more about Discover Switzerland ✓ 15+ years of experience in Swiss tours ✓ Expert local guides ✓ Company committed to excellence and sustainability" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/sobre-nosotros" />
         <meta property="og:image" content="/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png" />
@@ -20,135 +21,135 @@ const SobreNosotros = () => {
       
       <Header />
       
-      {/* Barra de progreso */}
+      {/* Progress Bar */}
       <div className="fixed top-16 md:top-[6.25rem] left-0 right-0 z-40">
         <SwissProgressBar />
       </div>
       
-      {/* Hero Section - Nueva imagen espectacular */}
+      {/* Hero Section - New impressive image */}
       <section className="relative bg-red-600 text-white py-20 overflow-hidden mx-0 px-0 md:py-[222px]">
         <div className="absolute inset-0 overflow-hidden my-0 py-0 px-0 mx-0">
           <div className="absolute inset-0 bg-black opacity-40 mx-0 py-[19px] px-[7px]"></div>
-          <img src="/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png" alt="Puente ferroviario en paisaje invernal suizo" className="w-full h-full object-cover" />
+          <img src="/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png" alt="Railway bridge in Swiss winter landscape" className="w-full h-full object-cover" />
         </div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 drop-shadow-lg">Sobre Nosotros</h1>
-            <p className="text-lg md:text-xl mb-8 drop-shadow-lg">Más de 5 años creando experiencias únicas e inolvidables en los Alpes Suizos</p>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 drop-shadow-lg">About Us</h1>
+            <p className="text-lg md:text-xl mb-8 drop-shadow-lg">Over 5 years creating unique and unforgettable experiences in the Swiss Alps</p>
           </div>
         </div>
       </section>
       
-      {/* Nuestra Historia */}
+      {/* Our Story */}
       <section className="py-12 md:py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div>
-              <h2 className="text-3xl font-bold mb-6">Nuestra Historia</h2>
-              <p className="text-gray-600 mb-4">Nacimos en 2019 con la pasión de mostrar la belleza de Suiza a viajeros de habla hispana. Desde entonces, hemos guiado a miles de personas a través de los paisajes más impresionantes de los Alpes Suizos.</p>
-              <p className="text-gray-600 mb-4">Lo que comenzó como un pequeño equipo de guías locales apasionados por su país, ha crecido hasta convertirse en la empresa de referencia para viajeros de todo el mundo que buscan descubrir la magia de Suiza.</p>
+              <h2 className="text-3xl font-bold mb-6">Our Story</h2>
+              <p className="text-gray-600 mb-4">We were born in 2019 from the passion to show the beauty of Switzerland to Spanish-speaking travelers. Since then, we have guided thousands of people through the most stunning landscapes of the Swiss Alps.</p>
+              <p className="text-gray-600 mb-4">What started as a small team of local guides passionate about their country has grown to become the go-to company for travelers worldwide seeking to discover the magic of Switzerland.</p>
               <p className="text-gray-600 mb-4">
-                Nuestra sede está en Zürich, pero operamos en toda Suiza, ofreciendo tours y experiencias 
-                que combinan los destinos más emblemáticos con esos rincones secretos que solo los locales conocen.
+                Our headquarters are in Zürich, but we operate throughout Switzerland, offering tours and experiences
+                that combine the most iconic destinations with those hidden gems that only locals know.
               </p>
               <div className="flex items-center mt-8 space-x-4">
                 <div className="bg-red-100 rounded-lg px-4 py-3 text-center">
                   <div className="text-3xl font-bold text-red-600">5</div>
-                  <div className="text-sm text-gray-600">Años de experiencia</div>
+                  <div className="text-sm text-gray-600">Years of experience</div>
                 </div>
                 <div className="bg-red-100 rounded-lg px-4 py-3 text-center">
                   <div className="text-3xl font-bold text-red-600">2,550+</div>
-                  <div className="text-sm text-gray-600">Tours realizados</div>
+                  <div className="text-sm text-gray-600">Tours delivered</div>
                 </div>
               </div>
             </div>
             
             <div className="relative">
-              <img alt="Paisaje de montañas en Suiza" className="rounded-lg shadow-lg" src="/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg" />
+              <img alt="Swiss mountain landscape" className="rounded-lg shadow-lg" src="/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg" />
               <div className="absolute -bottom-10 -right-10 bg-red-600 text-white p-8 rounded-lg shadow-xl hidden md:block">
                 <div className="text-4xl font-bold">2019</div>
-                <div className="text-lg">Año de fundación</div>
+                <div className="text-lg">Year founded</div>
               </div>
             </div>
           </div>
         </div>
       </section>
       
-      {/* Nuestros Valores */}
+      {/* Our Values */}
       <section className="py-12 md:py-16 bg-gray-100">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Nuestros Valores</h2>
+            <h2 className="text-3xl font-bold mb-4">Our Values</h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Estos son los principios que guían nuestro trabajo día a día y que nos comprometen a ofrecer experiencias excepcionales.
+              These are the principles that guide our work every day and commit us to delivering exceptional experiences.
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-red-600">
-              <h3 className="text-xl font-bold mb-4">Excelencia en el servicio</h3>
+              <h3 className="text-xl font-bold mb-4">Excellence in service</h3>
               <p className="text-gray-600 mb-4">
-                Nos esforzamos por superar las expectativas en cada detalle, con atención personalizada y un compromiso constante con la calidad.
+                We strive to exceed expectations in every detail, with personalized attention and an ongoing commitment to quality.
               </p>
               <ul className="space-y-2">
                 <li className="flex items-start">
                   <Check className="w-5 h-5 text-red-600 mr-2 mt-1" />
-                  <span className="text-gray-600">Atención meticulosa a cada detalle</span>
+                  <span className="text-gray-600">Meticulous attention to every detail</span>
                 </li>
                 <li className="flex items-start">
                   <Check className="w-5 h-5 text-red-600 mr-2 mt-1" />
-                  <span className="text-gray-600">Servicios adaptados a necesidades específicas</span>
+                  <span className="text-gray-600">Services tailored to specific needs</span>
                 </li>
               </ul>
             </div>
             
             <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-red-600">
-              <h3 className="text-xl font-bold mb-4">Respeto por la naturaleza</h3>
+              <h3 className="text-xl font-bold mb-4">Respect for nature</h3>
               <p className="text-gray-600 mb-4">
-                Promovemos el turismo sostenible, respetando y preservando los impresionantes paisajes naturales de Suiza para las generaciones futuras.
+                We promote sustainable tourism, respecting and preserving Switzerland&apos;s breathtaking natural scenery for future generations.
               </p>
               <ul className="space-y-2">
                 <li className="flex items-start">
                   <Check className="w-5 h-5 text-red-600 mr-2 mt-1" />
-                  <span className="text-gray-600">Prácticas de turismo sostenible</span>
+                  <span className="text-gray-600">Sustainable tourism practices</span>
                 </li>
                 <li className="flex items-start">
                   <Check className="w-5 h-5 text-red-600 mr-2 mt-1" />
-                  <span className="text-gray-600">Colaboración con iniciativas de conservación</span>
+                  <span className="text-gray-600">Collaboration with conservation initiatives</span>
                 </li>
               </ul>
             </div>
             
             <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-red-600">
-              <h3 className="text-xl font-bold mb-4">Pasión por compartir la cultura</h3>
+              <h3 className="text-xl font-bold mb-4">Passion for sharing culture</h3>
               <p className="text-gray-600 mb-4">
-                Nos apasiona transmitir las tradiciones, la historia y la forma de vida suiza de manera auténtica y cercana.
+                We are passionate about sharing Swiss traditions, history, and way of life in an authentic and approachable way.
               </p>
               <ul className="space-y-2">
                 <li className="flex items-start">
                   <Check className="w-5 h-5 text-red-600 mr-2 mt-1" />
-                  <span className="text-gray-600">Experiencias culturales auténticas</span>
+                  <span className="text-gray-600">Authentic cultural experiences</span>
                 </li>
                 <li className="flex items-start">
                   <Check className="w-5 h-5 text-red-600 mr-2 mt-1" />
-                  <span className="text-gray-600">Guías con profundo conocimiento local</span>
+                  <span className="text-gray-600">Guides with deep local knowledge</span>
                 </li>
               </ul>
             </div>
             
             <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-red-600">
-              <h3 className="text-xl font-bold mb-4">Innovación constante</h3>
+              <h3 className="text-xl font-bold mb-4">Constant innovation</h3>
               <p className="text-gray-600 mb-4">
-                Buscamos continuamente nuevas formas de mejorar y enriquecer nuestras experiencias de viaje, incorporando nuevas tecnologías y tendencias.
+                We continuously seek new ways to enhance and enrich our travel experiences, incorporating new technologies and trends.
               </p>
               <ul className="space-y-2">
                 <li className="flex items-start">
                   <Check className="w-5 h-5 text-red-600 mr-2 mt-1" />
-                  <span className="text-gray-600">Actualización constante de rutas y experiencias</span>
+                  <span className="text-gray-600">Constantly updating routes and experiences</span>
                 </li>
                 <li className="flex items-start">
                   <Check className="w-5 h-5 text-red-600 mr-2 mt-1" />
-                  <span className="text-gray-600">Integración de tecnologías para mejorar la experiencia</span>
+                  <span className="text-gray-600">Integration of technologies to improve the experience</span>
                 </li>
               </ul>
             </div>
@@ -156,13 +157,13 @@ const SobreNosotros = () => {
         </div>
       </section>
       
-      {/* Nuestro Equipo - Ajustada la posición de la foto de Roger */}
+      {/* Our Team - Adjusted Roger's photo position */}
       <section className="py-12 md:py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Nuestro Equipo</h2>
+            <h2 className="text-3xl font-bold mb-4">Our Team</h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Un grupo de profesionales apasionados por Suiza, con amplia experiencia y dedicación por ofrecer experiencias inolvidables.
+              A group of professionals passionate about Switzerland, with ample experience and dedication to offering unforgettable experiences.
             </p>
           </div>
           
@@ -172,7 +173,7 @@ const SobreNosotros = () => {
                 <img src="/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png" alt="Roger - CEO" className="w-full h-full object-cover object-center object-top" />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                   <h3 className="text-xl font-bold text-white">Roger</h3>
-                  <p className="text-white/80">CEO & Fundador</p>
+                  <p className="text-white/80">CEO & Founder</p>
                 </div>
               </div>
               
@@ -197,16 +198,16 @@ const SobreNosotros = () => {
               <div className="flex items-center justify-center mb-6 space-x-4">
                 <div className="flex items-center text-gray-600">
                   <Users className="h-5 w-5 mr-2 text-red-600" />
-                  <span>Equipo de profesionales</span>
+                  <span>Professional team</span>
                 </div>
                 <div className="flex items-center text-gray-600">
                   <Calendar className="h-5 w-5 mr-2 text-red-600" />
-                  <span>5+ años de experiencia combinada</span>
+                  <span>5+ years combined experience</span>
                 </div>
               </div>
               <Link to="/nuestro-equipo">
                 <Button className="bg-red-600 hover:bg-red-700">
-                  <span>Conoce a todo el equipo</span>
+                  <span>Meet the whole team</span>
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
@@ -215,13 +216,13 @@ const SobreNosotros = () => {
         </div>
       </section>
       
-      {/* Testimonios */}
+      {/* Testimonials */}
       <section className="py-12 md:py-16 bg-gray-100">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Lo que dicen nuestros clientes</h2>
+            <h2 className="text-3xl font-bold mb-4">What our clients say</h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              La satisfacción de nuestros clientes es nuestro mejor aval. Estas son algunas de sus experiencias.
+              Our clients&apos; satisfaction is our best endorsement. These are some of their experiences.
             </p>
           </div>
           
@@ -235,10 +236,10 @@ const SobreNosotros = () => {
                 </div>
               </div>
               <p className="text-gray-600 italic mb-4">
-                "Una experiencia maravillosa. Nuestro guía Jorge conocía cada rincón y nos mostró lugares que nunca hubiéramos encontrado por nuestra cuenta. Volveremos seguro."
+                "A wonderful experience. Our guide Jorge knew every corner and showed us places we would never have found on our own. We will definitely come back."
               </p>
-              <div className="font-medium">Laura y Pedro</div>
-              <div className="text-sm text-gray-500">Madrid, España</div>
+              <div className="font-medium">Laura & Pedro</div>
+              <div className="text-sm text-gray-500">Madrid, Spain</div>
             </blockquote>
             
             <blockquote className="bg-white p-6 rounded-lg shadow-md">
@@ -250,9 +251,9 @@ const SobreNosotros = () => {
                 </div>
               </div>
               <p className="text-gray-600 italic mb-4">
-                "El viaje superó todas nuestras expectativas. La organización fue impecable y la atención personalizada. Sandra capturó momentos inolvidables que ahora son recuerdos preciados."
+                "The trip exceeded all our expectations. The organization was impeccable and the personalized attention. Sandra captured unforgettable moments that are now treasured memories."
               </p>
-              <div className="font-medium">Familia Rodríguez</div>
+              <div className="font-medium">Rodríguez Family</div>
               <div className="text-sm text-gray-500">Buenos Aires, Argentina</div>
             </blockquote>
             
@@ -265,29 +266,29 @@ const SobreNosotros = () => {
                 </div>
               </div>
               <p className="text-gray-600 italic mb-4">
-                "He viajado mucho, pero pocas veces he encontrado un servicio tan profesional y cercano a la vez. Álvaro conoce cada sendero de los Alpes y hace que te sientas seguro en todo momento."
+                "I&apos;ve traveled a lot, but rarely have I found such a professional and friendly service. Álvaro knows every path in the Alps and makes you feel safe at all times."
               </p>
               <div className="font-medium">Carlos Méndez</div>
-              <div className="text-sm text-gray-500">Ciudad de México, México</div>
+              <div className="text-sm text-gray-500">Mexico City, Mexico</div>
             </blockquote>
           </div>
         </div>
       </section>
       
-      {/* CTA - Arreglado el botón "Contactar ahora" con nuevo estilo */}
+      {/* CTA - Improved "Contact Now" button style */}
       <section className="py-12 md:py-16 bg-red-600 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-6">¿Listo para descubrir Suiza con nosotros?</h2>
+            <h2 className="text-3xl font-bold mb-6">Ready to discover Switzerland with us?</h2>
             <p className="text-lg mb-8">
-              Déjanos mostrarte la verdadera Suiza, con experiencias personalizadas que se adaptan a tus intereses y necesidades.
+              Let us show you the real Switzerland, with personalized experiences adapted to your interests and needs.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Button className="bg-white text-red-600 hover:bg-gray-100">
-                Ver nuestros tours
+                See our tours
               </Button>
               <Button variant="outline" className="bg-white text-red-600 border-white hover:bg-white hover:text-red-700 hover:-translate-y-1 transition-transform border-2">
-                Contactar ahora
+                Contact now
               </Button>
             </div>
           </div>
