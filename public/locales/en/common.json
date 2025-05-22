@@ -487,8 +487,10 @@
   "fleet": {
     "badge": "Travel in Style and Comfort",
     "title": "Our Fleet of Vehicles",
+    "bannerSubtitle": "Discover Switzerland in comfort, safety and elegance.",
     "description": "Enjoy the best travel experience in our modern fleet of Mercedes-Benz vehicles, equipped with all the amenities for your trip through Switzerland.",
-    "premium": "Mercedes-Benz Premium Fleet",
+    "slogan": "Premium Experience · Mercedes-Benz Fleet · Expert Drivers",
+    "premiumTitle": "Mercedes-Benz Premium Fleet",
     "premiumDescription": "At Discover Switzerland, quality and comfort are our priority. Our fleet of Mercedes-Benz vehicles combines elegance and functionality to make your experience in Switzerland perfect from the first moment.",
     "viewAllFleet": "View Our Entire Fleet",
     "qualityCertified": "Quality Certified Service",
@@ -514,7 +516,11 @@
         "title": "Adaptable Capacity",
         "description": "Different models and configurations for groups of all sizes, from couples to groups of up to 7 people."
       }
-    }
+    },
+    "testimonialAuthor": "Sophie Müller",
+    "testimonialTour": "Tour: Swiss Alps & Lucerne",
+    "tripAdvisorRating": "5.0/5 on TripAdvisor",
+    "tripAdvisorDescription": "Discover authentic customer experiences on TripAdvisor. Over 400 verified reviews endorse the quality of our service and the uniqueness of our Swiss experiences."
   },
   "reviews": {
     "badge": "Testimonials",

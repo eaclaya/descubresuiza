@@ -486,8 +486,10 @@
   "fleet": {
     "badge": "Viaja con Estilo y Confort",
     "title": "Nuestra Flota de Vehículos",
+    "bannerSubtitle": "Descubre Suiza con confort, seguridad y elegancia.",
     "description": "Disfruta de la mejor experiencia de viaje en nuestra moderna flota de vehículos Mercedes-Benz, equipados con todas las comodidades para tu viaje por Suiza.",
-    "premium": "Flota Premium Mercedes-Benz",
+    "slogan": "Experiencia Premium · Flota Mercedes-Benz · Conductores expertos",
+    "premiumTitle": "Flota Premium Mercedes-Benz",
     "premiumDescription": "En Descubre Suiza, la calidad y el confort son nuestra prioridad. Nuestra flota de vehículos Mercedes-Benz combina elegancia y funcionalidad para que tu experiencia en Suiza sea perfecta desde el primer momento.",
     "viewAllFleet": "Ver Toda Nuestra Flota",
     "qualityCertified": "Servicio de Calidad Certificada",
@@ -513,7 +515,9 @@
         "title": "Capacidad Adaptable",
         "description": "Diferentes modelos y configuraciones para grupos de todos los tamaños, desde parejas hasta grupos de hasta 7 personas."
       }
-    }
+    },
+    "testimonialAuthor": "Sophie Müller",
+    "testimonialTour": "Tour: Alpes Suizos & Lucerna"
   },
   "reviews": {
     "badge": "Testimonios",
