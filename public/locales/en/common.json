@@ -18,8 +18,17 @@
   },
   "tours": {
     "zurich": "Zurich",
-    "alps": "Swiss Alps",
+    "zurich.description": "Discover Zurich: Switzerland's most cosmopolitan city with a perfect mix of history, culture, and modernity. Stroll through its picturesque old town, enjoy its lakeside, and visit fascinating museums and boutiques.",
+    "zurich.location": "Zurich",
+    "zurich.duration": "1 day (8 hours)",
+    "alpes": "Swiss Alps",
+    "alpes.description": "An unforgettable experience in the heart of the Swiss Alps. Admire breathtaking landscapes, crystal-clear lakes, spectacular waterfalls and picturesque mountain villages. Enjoy the fresh air and the majesty of Swiss nature.",
+    "alpes.location": "Swiss Alps",
+    "alpes.duration": "1 day (10 hours)",
     "appenzell": "Appenzell",
+    "appenzell.description": "Discover the most traditional region of Switzerland on a tour through Appenzell. Admire its colorful houses with hand-painted facades, taste its famous local cheese, visit a traditional brewery, and enjoy the alpine slide with breathtaking panoramic views.",
+    "appenzell.location": "Appenzell",
+    "appenzell.duration": "1 day (9 hours)",
     "combined": "Combined Tours",
     "filter": {
       "search": "Search tours...",
