@@ -44,7 +44,7 @@ const FAQ = () => {
     },
     {
       question: "How can I contact you if I have a question?",
-      answer: "You can contact us through our online contact form, by email at info@descubresuiza.com, or by phone at +41 123 456 789. We’re here to help you!"
+      answer: "You can contact us through our online contact form, by email at info@descubresuiza.com, or by phone at +41766242662. We’re here to help you!"
     }
   ];
   return (
