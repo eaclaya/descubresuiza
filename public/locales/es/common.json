@@ -685,5 +685,43 @@
         "location": "Santiago, Chile"
       }
     }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Política de Privacidad",
+      "description": "Política de privacidad de Descubre Suiza. Conozca cómo recopilamos, utilizamos y protegemos su información personal.",
+      "lastUpdatedLabel": "Última actualización:",
+      "lastUpdatedDate": "6 de abril de 2025",
+      "introTitle": "1. Introducción",
+      "introText": "Bienvenido a Descubre Suiza. Valoramos y respetamos su privacidad. Esta Política de Privacidad explica cómo recopilamos, utilizamos y protegemos la información personal que usted nos proporciona cuando utiliza nuestro sitio web y servicios.",
+      "infoCollectedTitle": "2. Información que recopilamos",
+      "infoCollectedText": "Podemos recopilar los siguientes tipos de información:",
+      "personalInfo": "Información de identificación personal como nombre, dirección de correo electrónico, número de teléfono cuando realiza una reserva o nos contacta.",
+      "paymentInfo": "Información de pago cuando realiza una transacción con nosotros.",
+      "technicalInfo": "Información técnica como dirección IP, tipo de navegador, proveedor de servicios de internet, páginas de referencia/salida, sistema operativo, fecha/hora y datos de clickstream.",
+      "cookiesInfo": "Información de cookies y tecnologías similares.",
+      "useInfoTitle": "3. Cómo utilizamos su información",
+      "useInfoText": "Utilizamos la información recopilada para:",
+      "processRequests": "Procesar y gestionar sus reservas y solicitudes.",
+      "provideService": "Proporcionar y mantener nuestros servicios.",
+      "notifyChanges": "Notificarle sobre cambios en nuestros servicios.",
+      "customerService": "Proporcionar atención al cliente.",
+      "improveService": "Mejorar nuestro sitio web y servicios.",
+      "promotionalCommunications": "Enviar comunicaciones promocionales si ha dado su consentimiento.",
+      "shareInfoTitle": "4. Compartir información",
+      "shareInfoText": "No vendemos, comerciamos ni transferimos su información personal a terceros sin su consentimiento, excepto a aquellos que nos ayudan a operar nuestro sitio web, realizar nuestro negocio o brindarle servicio, siempre que esas partes acuerden mantener esta información confidencial.",
+      "dataSecurityTitle": "5. Seguridad de los datos",
+      "dataSecurityText": "Implementamos medidas de seguridad adecuadas para proteger su información personal contra acceso no autorizado, alteración, divulgación o destrucción.",
+      "yourRightsTitle": "6. Sus derechos",
+      "yourRightsText": "Usted tiene derecho a:",
+      "rightAccess": "Acceder a sus datos personales.",
+      "rightRectify": "Corregir información inexacta.",
+      "rightDelete": "Solicitar la eliminación de sus datos.",
+      "rightObject": "Oponerse al procesamiento de sus datos.",
+      "rightRestrict": "Solicitar la restricción del procesamiento de sus datos.",
+      "rightPortability": "Solicitar la portabilidad de sus datos.",
+      "contactTitle": "7. Contacto",
+      "contactText": "Si tiene alguna pregunta sobre esta Política de Privacidad, por favor contáctenos en privacy@descubresuiza.com o a través de nuestro formulario de contacto en el sitio web."
+    }
   }
 }
