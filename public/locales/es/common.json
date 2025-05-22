@@ -723,5 +723,63 @@
       "contactTitle": "7. Contacto",
       "contactText": "Si tiene alguna pregunta sobre esta Política de Privacidad, por favor contáctenos en info@descubresuiza.com o a través de nuestro formulario de contacto en el sitio web."
     }
+  },
+  "tour": {
+    "pack": {
+      "title": "Pack Promocional 3 Tours Privados",
+      "subtitle": "Zúrich, Alpes y Appenzell - La experiencia suiza definitiva",
+      "description": "¡Descubre lo mejor de Suiza en tan solo 3 días con nuestro exclusivo pack promocional! Este paquete está diseñado para ofrecerte una experiencia completa y variada, combinando lo mejor de la ciudad, la majestuosidad de los Alpes y la autenticidad de la Suiza rural en Appenzell.",
+      "features": [
+        "Tour privado por Zúrich",
+        "Exploración de los Alpes Suizos",
+        "Descubrimiento de Appenzell",
+        "Actividades y entradas incluidas",
+        "Guía exclusivo multilingüe los 3 días"
+      ],
+      "activities": [
+        "Visitas culturales",
+        "Aventura en montaña",
+        "Gastronomía",
+        "Fotografía"
+      ],
+      "faq": [
+        {
+          "question": "¿Dónde se aloja durante los 3 días?",
+          "answer": "El pack no incluye alojamiento, lo que te da la flexibilidad de elegir tu hotel según tus preferencias y presupuesto. Podemos recogerte cada día en tu hotel en Zúrich y te traeremos de vuelta al finalizar cada jornada."
+        },
+        {
+          "question": "¿Es posible personalizar algunos aspectos del itinerario?",
+          "answer": "Sí, aunque tenemos un itinerario establecido, podemos hacer pequeñas modificaciones para adaptarnos a tus intereses específicos. Por favor, comunícanos tus preferencias con antelación."
+        },
+        {
+          "question": "¿Qué incluye la opción con fotógrafo?",
+          "answer": "La opción con fotógrafo incluye un profesional que te acompañará durante los 3 días para capturar los mejores momentos de tu experiencia. Recibirás todas las fotos editadas digitalmente después del tour."
+        },
+        {
+          "question": "¿Cuál es la mejor época del año para realizar este pack?",
+          "answer": "El pack está disponible durante todo el año. Cada temporada ofrece una perspectiva diferente de Suiza: primavera con flores alpinas, verano con días largos, otoño con colores espectaculares e invierno con paisajes nevados."
+        }
+      ],
+      "stops": [
+        { "title": "Día 1: Tour por Zúrich", "description": "Comenzamos nuestro programa de 3 días con una completa visita a Zúrich y sus alrededores. Visitaremos las impresionantes Cataratas del Rin, recorreremos el centro histórico de la ciudad y disfrutaremos de una deliciosa experiencia en la fábrica de chocolate Lindt." },
+        { "title": "Día 2: Tour por los Alpes Suizos", "description": "El segundo día nos aventuramos hacia los majestuosos Alpes suizos. Visitaremos el cristalino Lago Lungern, las Cataratas de Giessbach, el encantador pueblo de Grindelwald y el impresionante Valle de Lauterbrunnen con sus 72 cascadas." },
+        { "title": "Día 3: Tour por Appenzell", "description": "Finalizamos nuestro programa de 3 días descubriendo la auténtica Suiza rural en Appenzell. Disfrutaremos del emocionante tobogán alpino Kronberg, visitaremos el pintoresco pueblo, conoceremos la tradicional cervecería local y culminaremos con una dulce experiencia en el museo del chocolate." }
+      ],
+      "includedServices": [
+        "Conexión Wi-Fi a bordo",
+        "Vehículo con aire acondicionado",
+        "Guía conductor multilingüe (inglés, español y alemán)",
+        "Recogida y regreso al hotel en Zúrich",
+        "Todas las entradas mencionadas en el itinerario",
+        "Botella de agua de cortesía"
+      ],
+      "notIncludedServices": [
+        "Comidas (almuerzo, cena y desayuno)",
+        "Teleféricos opcionales",
+        "Propina para el guía",
+        "Alojamiento",
+        "Seguro de viaje"
+      ]
+    }
   }
 }

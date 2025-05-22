@@ -770,5 +770,63 @@
         "location": "Santiago, Chile"
       }
     }
+  },
+  "tour": {
+    "pack": {
+      "title": "Promotional Pack: 3 Private Tours",
+      "subtitle": "Zurich, Alps and Appenzell – The Ultimate Swiss Experience",
+      "description": "Discover the best of Switzerland in just 3 days with our exclusive promotional pack! This package is designed to offer you a complete and varied experience, combining the best of the city, the majesty of the Alps, and the authenticity of rural Appenzell.",
+      "features": [
+        "Private tour of Zurich",
+        "Explore the Swiss Alps",
+        "Discover Appenzell",
+        "Activities and admissions included",
+        "Exclusive multilingual guide for all 3 days"
+      ],
+      "activities": [
+        "Cultural visits",
+        "Mountain adventure",
+        "Gastronomy",
+        "Photography"
+      ],
+      "faq": [
+        {
+          "question": "Where do you stay during the 3 days?",
+          "answer": "The pack does not include accommodation, giving you the flexibility to choose your hotel according to your preferences and budget. We can pick you up each day at your hotel in Zurich and drop you off at the end of each day."
+        },
+        {
+          "question": "Is it possible to customize parts of the itinerary?",
+          "answer": "Yes, while we have an established itinerary, we can make small changes to suit your specific interests. Please tell us your preferences in advance."
+        },
+        {
+          "question": "What does the photographer option include?",
+          "answer": "The photographer option includes a professional photographer who will accompany you during all 3 days, capturing the best moments of your experience. You will receive all edited photos digitally after the tour."
+        },
+        {
+          "question": "When is the best time of year for this pack?",
+          "answer": "The pack is available all year round. Each season offers a different perspective of Switzerland: spring with alpine flowers, summer with long days, autumn with spectacular colors, and winter with snowy landscapes."
+        }
+      ],
+      "stops": [
+        { "title": "Day 1: Zurich Tour", "description": "We start the 3-day program with a complete visit of Zurich and surroundings. We’ll see the impressive Rhine Falls, walk through the Zurich old town, and enjoy a delicious experience at the Lindt chocolate factory." },
+        { "title": "Day 2: Swiss Alps Tour", "description": "The second day we adventure into the majestic Swiss Alps. We’ll visit crystal-clear Lake Lungern, Giessbach Falls, the charming village of Grindelwald and the breathtaking Lauterbrunnen Valley with its 72 waterfalls." },
+        { "title": "Day 3: Appenzell Tour", "description": "We finish the 3-day program discovering authentic rural Switzerland in Appenzell. Enjoy the thrilling Kronberg alpine slide, visit the picturesque town, tour the traditional local brewery and end with a sweet experience at the chocolate museum." }
+      ],
+      "includedServices": [
+        "Wi-Fi onboard",
+        "Air-conditioned vehicle",
+        "Multilingual driver-guide (English, Spanish, German)",
+        "Pick up and drop off at your hotel in Zurich",
+        "All admissions mentioned in the itinerary",
+        "Complimentary bottled water"
+      ],
+      "notIncludedServices": [
+        "Meals (lunch, dinner, breakfast)",
+        "Optional cable cars",
+        "Guide’s gratuity",
+        "Accommodation",
+        "Travel insurance"
+      ]
+    }
   }
 }

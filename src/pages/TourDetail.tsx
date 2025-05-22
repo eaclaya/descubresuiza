@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -83,7 +82,64 @@ interface TourData {
   tripAdvisorUrl?: string;
 }
 
-const getTourData = (tourId: string): TourData => {
+const getTourData = (tourId: string, t: any): TourData => {
+  if (tourId === "pack") {
+    return {
+      id: "pack",
+      title: t("tour.pack.title"),
+      subtitle: t("tour.pack.subtitle"),
+      description: t("tour.pack.description"),
+      duration: "3 días",
+      location: "Zúrich, Alpes y Appenzell, Suiza",
+      maxPeople: 6,
+      rating: 5.0,
+      reviewsCount: 8,
+      languages: [t("tours.tabs.private"), t("tours.tabs.group"), t("tours.tabs.all")], // Ejemplo, ajustar si necesitas
+      activities: t("tour.pack.activities", { returnObjects: true }),
+      mainImage: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
+      images: [
+        "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png", 
+        "/lovable-uploads/9709428b-4943-440c-9352-eeb092e6e4cc.png", 
+        "/lovable-uploads/e239a4bd-5a81-4c2f-9048-3b64749b5617.png", 
+        "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
+        "/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png",
+        "/lovable-uploads/e239379e-0245-4899-a67f-1dca34c1250d.png",
+        "/lovable-uploads/387710b6-a3af-4e9a-b1f8-446b7c48d2b2.png",
+        "/lovable-uploads/3d24eb01-d79d-4282-b393-25ad958bccf1.png",
+        "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
+      ],
+      features: t("tour.pack.features", { returnObjects: true }),
+      lat: 47.3769,
+      lng: 8.5417,
+      tourPlans: {
+        private: {
+          regular: 2550,
+          discount: 1850
+        },
+        photoSession: {
+          regular: 3200,
+          discount: 2450
+        }
+      },
+      faq: t("tour.pack.faq", { returnObjects: true }),
+      stops: t("tour.pack.stops", { returnObjects: true }).map((stop: any, idx: number) => ({
+        id: `pack-stop-${idx}`,
+        title: stop.title,
+        duration: ["8 horas", "10 horas", "9 horas"][idx], // puedes crear claves para cada duración si lo deseas
+        description: stop.description,
+        imageUrl: [
+          "/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png",
+          "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
+          "/lovable-uploads/9709428b-4943-440c-9352-eeb092e6e4cc.png"
+        ][idx],
+        rating: [4.9, 4.8, 4.7][idx],
+        reviewCount: [28, 22, 16][idx],
+        includesEntry: true
+      })),
+      includedServices: t("tour.pack.includedServices", { returnObjects: true }),
+      notIncludedServices: t("tour.pack.notIncludedServices", { returnObjects: true })
+    };
+  }
   if (tourId === 'zurich') {
     return {
       id: "zurich",
@@ -380,89 +436,6 @@ const getTourData = (tourId: string): TourData => {
       notIncludedServices: ["Almuerzo", "Bebidas adicionales", "Artículos de compra personal", "Propina para el guía"]
     };
   }
-  if (tourId === 'pack') {
-    return {
-      id: "pack",
-      title: "Pack Promocional 3 Tours Privados",
-      subtitle: "Zúrich, Alpes y Appenzell - La experiencia suiza definitiva",
-      description: "¡Descubre lo mejor de Suiza en tan solo 3 días con nuestro exclusivo pack promocional! Este paquete está diseñado para ofrecerte una experiencia completa y variada, combinando lo mejor de la ciudad, la majestuosidad de los Alpes y la autenticidad de la Suiza rural en Appenzell.",
-      duration: "3 días",
-      location: "Zúrich, Alpes y Appenzell, Suiza",
-      maxPeople: 6,
-      rating: 5.0,
-      reviewsCount: 8,
-      languages: ["Español", "Inglés", "Alemán", "Francés"],
-      activities: ["Visitas culturales", "Aventura en montaña", "Gastronomía", "Fotografía"],
-      mainImage: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
-      images: [
-        "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png", 
-        "/lovable-uploads/9709428b-4943-440c-9352-eeb092e6e4cc.png", 
-        "/lovable-uploads/e239a4bd-5a81-4c2f-9048-3b64749b5617.png", 
-        "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
-        "/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png",
-        "/lovable-uploads/e239379e-0245-4899-a67f-1dca34c1250d.png",
-        "/lovable-uploads/387710b6-a3af-4e9a-b1f8-446b7c48d2b2.png",
-        "/lovable-uploads/3d24eb01-d79d-4282-b393-25ad958bccf1.png",
-        "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
-      ],
-      features: ["Tour privado por Zúrich", "Exploración de los Alpes Suizos", "Descubrimiento de Appenzell", "Actividades y entradas incluidas", "Guía exclusivo multilingüe los 3 días"],
-      lat: 47.3769,
-      lng: 8.5417,
-      tourPlans: {
-        private: {
-          regular: 2550,
-          discount: 1850
-        },
-        photoSession: {
-          regular: 3200,
-          discount: 2450
-        }
-      },
-      faq: [{
-        question: "¿Dónde se aloja durante los 3 días?",
-        answer: "El pack no incluye alojamiento, lo que te da la flexibilidad de elegir tu hotel según tus preferencias y presupuesto. Podemos recogerte cada día en tu hotel en Zúrich y te traeremos de vuelta al finalizar cada jornada."
-      }, {
-        question: "¿Es posible personalizar algunos aspectos del itinerario?",
-        answer: "Sí, aunque tenemos un itinerario establecido, podemos hacer pequeñas modificaciones para adaptarnos a tus intereses específicos. Por favor, comunícanos tus preferencias con antelación."
-      }, {
-        question: "¿Qué incluye la opción con fotógrafo?",
-        answer: "La opción con fotógrafo incluye un profesional que te acompañará durante los 3 días para capturar los mejores momentos de tu experiencia. Recibirás todas las fotos editadas digitalmente después del tour."
-      }, {
-        question: "¿Cuál es la mejor época del año para realizar este pack?",
-        answer: "El pack está disponible durante todo el año. Cada temporada ofrece una perspectiva diferente de Suiza: primavera con flores alpinas, verano con días largos, otoño con colores espectaculares e invierno con paisajes nevados."
-      }],
-      stops: [{
-        id: "dia-1-zurich",
-        title: "Día 1: Tour por Zúrich",
-        duration: "8 horas",
-        description: "Comenzamos nuestro programa de 3 días con una completa visita a Zúrich y sus alrededores. Visitaremos las impresionantes Cataratas del Rin, recorreremos el centro histórico de la ciudad y disfrutaremos de una deliciosa experiencia en la fábrica de chocolate Lindt.",
-        imageUrl: "/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png",
-        rating: 4.9,
-        reviewCount: 28,
-        includesEntry: true
-      }, {
-        id: "dia-2-alpes",
-        title: "Día 2: Tour por los Alpes Suizos",
-        duration: "10 horas",
-        description: "El segundo día nos aventuramos hacia los majestuosos Alpes suizos. Visitaremos el cristalino Lago Lungern, las Cataratas de Giessbach, el encantador pueblo de Grindelwald y el impresionante Valle de Lauterbrunnen con sus 72 cascadas.",
-        imageUrl: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
-        rating: 4.8,
-        reviewCount: 22,
-        includesEntry: true
-      }, {
-        id: "dia-3-appenzell",
-        title: "Día 3: Tour por Appenzell",
-        duration: "9 horas",
-        description: "Finalizamos nuestro programa de 3 días descubriendo la auténtica Suiza rural en Appenzell. Disfrutaremos del emocionante tobogán alpino Kronberg, visitaremos el pintoresco pueblo, conoceremos la tradicional cervecería local y culminaremos con una dulce experiencia en el museo del chocolate.",
-        imageUrl: "/lovable-uploads/9709428b-4943-440c-9352-eeb092e6e4cc.png",
-        rating: 4.7,
-        reviewCount: 16,
-        includesEntry: true
-      }],
-      includedServices: ["Conexión Wi-Fi a bordo", "Vehículo con aire acondicionado", "Guía conductor multilingüe (inglés, español y alemán)", "Recogida y regreso al hotel en Zúrich", "Todas las entradas mencionadas en el itinerario", "Botella de agua de cortesía"],
-      notIncludedServices: ["Comidas (almuerzo, cena y desayuno)", "Teleféricos opcionales", "Propina para el guía", "Alojamiento", "Seguro de viaje"]
-    };
-  }
   return {
     id: "default",
     title: "Tour no encontrado",
@@ -494,7 +467,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
   useEffect(() => {
     window.scrollTo(0, 0);
     try {
-      const tourData = getTourData(tourId);
+      const tourData = getTourData(tourId, t);
       
       if (tourImage && tourData) {
         tourData.mainImage = tourImage;
