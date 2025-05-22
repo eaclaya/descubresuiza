@@ -22,14 +22,12 @@ import { Separator } from "@/components/ui/separator";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useTranslation } from "react-i18next";
 import { useLanguage } from "@/hooks/useLanguage";
-
 export interface TourDetailProps {
   tourId?: string;
   makeStickyBookingForm?: boolean;
   moveBookingFormUp?: boolean;
   tourImage?: string;
 }
-
 interface TourData {
   id: string;
   title: string;
@@ -81,7 +79,6 @@ interface TourData {
   notIncludedServices?: string[];
   tripAdvisorUrl?: string;
 }
-
 const getTourData = (tourId: string, t: any): TourData => {
   if (tourId === "pack") {
     return {
@@ -94,21 +91,16 @@ const getTourData = (tourId: string, t: any): TourData => {
       maxPeople: 6,
       rating: 5.0,
       reviewsCount: 8,
-      languages: [t("tours.tabs.private"), t("tours.tabs.group"), t("tours.tabs.all")], // Ejemplo, ajustar si necesitas
-      activities: t("tour.pack.activities", { returnObjects: true }),
+      languages: [t("tours.tabs.private"), t("tours.tabs.group"), t("tours.tabs.all")],
+      // Ejemplo, ajustar si necesitas
+      activities: t("tour.pack.activities", {
+        returnObjects: true
+      }),
       mainImage: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
-      images: [
-        "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png", 
-        "/lovable-uploads/9709428b-4943-440c-9352-eeb092e6e4cc.png", 
-        "/lovable-uploads/e239a4bd-5a81-4c2f-9048-3b64749b5617.png", 
-        "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
-        "/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png",
-        "/lovable-uploads/e239379e-0245-4899-a67f-1dca34c1250d.png",
-        "/lovable-uploads/387710b6-a3af-4e9a-b1f8-446b7c48d2b2.png",
-        "/lovable-uploads/3d24eb01-d79d-4282-b393-25ad958bccf1.png",
-        "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
-      ],
-      features: t("tour.pack.features", { returnObjects: true }),
+      images: ["/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png", "/lovable-uploads/9709428b-4943-440c-9352-eeb092e6e4cc.png", "/lovable-uploads/e239a4bd-5a81-4c2f-9048-3b64749b5617.png", "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png", "/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png", "/lovable-uploads/e239379e-0245-4899-a67f-1dca34c1250d.png", "/lovable-uploads/387710b6-a3af-4e9a-b1f8-446b7c48d2b2.png", "/lovable-uploads/3d24eb01-d79d-4282-b393-25ad958bccf1.png", "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"],
+      features: t("tour.pack.features", {
+        returnObjects: true
+      }),
       lat: 47.3769,
       lng: 8.5417,
       tourPlans: {
@@ -121,23 +113,28 @@ const getTourData = (tourId: string, t: any): TourData => {
           discount: 2450
         }
       },
-      faq: t("tour.pack.faq", { returnObjects: true }),
-      stops: t("tour.pack.stops", { returnObjects: true }).map((stop: any, idx: number) => ({
+      faq: t("tour.pack.faq", {
+        returnObjects: true
+      }),
+      stops: t("tour.pack.stops", {
+        returnObjects: true
+      }).map((stop: any, idx: number) => ({
         id: `pack-stop-${idx}`,
         title: stop.title,
-        duration: ["8 horas", "10 horas", "9 horas"][idx], // puedes crear claves para cada duración si lo deseas
+        duration: ["8 horas", "10 horas", "9 horas"][idx],
+        // puedes crear claves para cada duración si lo deseas
         description: stop.description,
-        imageUrl: [
-          "/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png",
-          "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
-          "/lovable-uploads/9709428b-4943-440c-9352-eeb092e6e4cc.png"
-        ][idx],
+        imageUrl: ["/lovable-uploads/30b2a5ed-dff6-4442-8dc1-76b7b8596e7d.png", "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png", "/lovable-uploads/9709428b-4943-440c-9352-eeb092e6e4cc.png"][idx],
         rating: [4.9, 4.8, 4.7][idx],
         reviewCount: [28, 22, 16][idx],
         includesEntry: true
       })),
-      includedServices: t("tour.pack.includedServices", { returnObjects: true }),
-      notIncludedServices: t("tour.pack.notIncludedServices", { returnObjects: true })
+      includedServices: t("tour.pack.includedServices", {
+        returnObjects: true
+      }),
+      notIncludedServices: t("tour.pack.notIncludedServices", {
+        returnObjects: true
+      })
     };
   }
   if (tourId === 'zurich') {
@@ -262,17 +259,7 @@ const getTourData = (tourId: string, t: any): TourData => {
       languages: ["Español", "Inglés", "Francés", "Alemán"],
       activities: ["Senderismo", "Fotografía paisajística", "Paseos en teleférico"],
       mainImage: "/lovable-uploads/4c9c0c5b-e11b-486c-8fe5-df285ce99659.png",
-      images: [
-        "/lovable-uploads/4c9c0c5b-e11b-486c-8fe5-df285ce99659.png",
-        "/lovable-uploads/02566a08-17d5-4903-ae02-6ec11d45f518.png",
-        "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png",
-        "/lovable-uploads/98ba6cb1-00d6-4539-8cd0-9f5683146698.png",
-        "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png",
-        "/lovable-uploads/647cedaf-debd-4bbd-876b-f4a3983d8dc6.png",
-        "/lovable-uploads/497f7bfa-6ece-4620-8504-9302a4dd706b.png",
-        "/lovable-uploads/15aae6ab-8fc7-4232-b4c6-c7b0fd9db706.png",
-        "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png"
-      ],
+      images: ["/lovable-uploads/4c9c0c5b-e11b-486c-8fe5-df285ce99659.png", "/lovable-uploads/02566a08-17d5-4903-ae02-6ec11d45f518.png", "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png", "/lovable-uploads/98ba6cb1-00d6-4539-8cd0-9f5683146698.png", "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png", "/lovable-uploads/647cedaf-debd-4bbd-876b-f4a3983d8dc6.png", "/lovable-uploads/497f7bfa-6ece-4620-8504-9302a4dd706b.png", "/lovable-uploads/15aae6ab-8fc7-4232-b4c6-c7b0fd9db706.png", "/lovable-uploads/0f0edc74-0995-4a49-8cd0-245b2f5945fd.png"],
       features: ["Visita al Lago Lungern", "Cataratas de Giessbach", "Recorrido por Grindelwald", "Valle de Lauterbrunnen", "Transporte cómodo con vistas panorámicas"],
       lat: 46.6546,
       lng: 8.1090,
@@ -358,13 +345,7 @@ const getTourData = (tourId: string, t: any): TourData => {
       languages: ["Español", "Inglés", "Alemán"],
       activities: ["Aventura", "Gastronomía", "Cultura local"],
       mainImage: "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png",
-      images: [
-        "/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png",
-        "/lovable-uploads/e26957ee-4a8f-4c4b-9922-58f0406399f0.png",
-        "/lovable-uploads/206648a2-3c73-4407-a679-47d7eb763a51.png",
-        "/lovable-uploads/48825854-afed-4b9b-84c2-349da716daac.png",
-        "/lovable-uploads/fe8995d3-1cfc-4c5d-9fc6-9c37c004a1dd.png"
-      ],
+      images: ["/lovable-uploads/1522bdba-5058-4cda-871f-7bec860d21fa.png", "/lovable-uploads/e26957ee-4a8f-4c4b-9922-58f0406399f0.png", "/lovable-uploads/206648a2-3c73-4407-a679-47d7eb763a51.png", "/lovable-uploads/48825854-afed-4b9b-84c2-349da716daac.png", "/lovable-uploads/fe8995d3-1cfc-4c5d-9fc6-9c37c004a1dd.png"],
       features: ["Tobogán alpino Kronberg Schlitteln", "Pueblo de Appenzell", "Cervecería Brauerei Locher", "Museo del Chocolate Chocolarium", "Gastronomía local"],
       lat: 47.3333,
       lng: 9.4000,
@@ -444,15 +425,18 @@ const getTourData = (tourId: string, t: any): TourData => {
     features: []
   };
 };
-
 const TourDetail: React.FC<TourDetailProps> = ({
   tourId: propsTourId,
   makeStickyBookingForm = false,
   moveBookingFormUp = false,
   tourImage
 }) => {
-  const { t } = useTranslation();
-  const { currentLanguage } = useLanguage();
+  const {
+    t
+  } = useTranslation();
+  const {
+    currentLanguage
+  } = useLanguage();
   const params = useParams();
   const {
     toast
@@ -463,16 +447,13 @@ const TourDetail: React.FC<TourDetailProps> = ({
   const [showFullDescription, setShowFullDescription] = useState(false);
   const [activeTab, setActiveTab] = useState("descripcion");
   const [showScrollTop, setShowScrollTop] = useState(false);
-
   useEffect(() => {
     window.scrollTo(0, 0);
     try {
       const tourData = getTourData(tourId, t);
-      
       if (tourImage && tourData) {
         tourData.mainImage = tourImage;
       }
-      
       setTour(tourData);
     } catch (error) {
       console.error("Error al cargar los datos del tour:", error);
@@ -480,7 +461,6 @@ const TourDetail: React.FC<TourDetailProps> = ({
       setLoading(false);
     }
   }, [tourId, tourImage]);
-
   if (loading) {
     return <div className="min-h-screen flex flex-col">
         <Header />
@@ -496,7 +476,6 @@ const TourDetail: React.FC<TourDetailProps> = ({
         <Footer />
       </div>;
   }
-
   if (!tour) {
     return <div className="min-h-screen flex flex-col">
         <Header />
@@ -515,7 +494,6 @@ const TourDetail: React.FC<TourDetailProps> = ({
 
   // Build canonical URL based on the current language
   const canonicalUrl = `https://descubresuiza.com${currentLanguage.code !== 'es' ? '/' + currentLanguage.code : ''}/tours/${tourId}`;
-
   return <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>{tour.title} | {currentLanguage.code === 'es' ? 'Descubre Suiza' : 'Discover Switzerland'}</title>
@@ -545,7 +523,9 @@ const TourDetail: React.FC<TourDetailProps> = ({
               
               {tour.maxPeople && <div className="flex items-center text-gray-600">
                   <Users className="w-5 h-5 mr-1" />
-                  <span>{t('tours.maxPeople', {count: tour.maxPeople})}</span>
+                  <span>{t('tours.maxPeople', {
+                  count: tour.maxPeople
+                })}</span>
                 </div>}
               
               {tour.languages && tour.languages.length > 0 && <div className="flex items-center text-gray-600">
@@ -562,12 +542,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
                   </span>
                 </div>}
                 
-              <a 
-                href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="flex items-center text-green-600 hover:text-green-800 transition-colors"
-              >
+              <a href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" target="_blank" rel="noopener noreferrer" className="flex items-center text-green-600 hover:text-green-800 transition-colors">
                 <span>{t('tours.viewOnTripadvisor')}</span>
                 <ExternalLink className="w-4 h-4 ml-1" />
               </a>
@@ -596,10 +571,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
                           <p>{tour.description}</p>
                         </div>
                         {tour.description.length > 300 && <button onClick={() => setShowFullDescription(!showFullDescription)} className="flex items-center mt-2 text-red-600 hover:text-red-800 font-medium">
-                            {showFullDescription ? 
-                              <>{t('tours.showLess')} <ChevronUp className="ml-1 w-4 h-4" /></> : 
-                              <>{t('tours.showMore')} <ChevronDown className="ml-1 w-4 h-4" /></>
-                            }
+                            {showFullDescription ? <>{t('tours.showLess')} <ChevronUp className="ml-1 w-4 h-4" /></> : <>{t('tours.showMore')} <ChevronDown className="ml-1 w-4 h-4" /></>}
                           </button>}
                       </div>
                       
@@ -628,14 +600,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
                       </CardContent>
                     </Card>}
                   
-                  {tour.location && <Card>
-                      <CardHeader>
-                        <CardTitle>{t('tours.location')}</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        {tour.lat && tour.lng && <TourMap lat={tour.lat} lng={tour.lng} zoom={10} />}
-                      </CardContent>
-                    </Card>}
+                  {tour.location}
                   
                   {tour.faq && tour.faq.length > 0 && <Card>
                       <CardHeader>
@@ -663,10 +628,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
                       <CardTitle>{t('tours.detailedItinerary')}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      {tour.stops && tour.stops.length > 0 ? 
-                        <TourItinerary stops={tour.stops} /> : 
-                        <p className="text-gray-600 italic">{t('tours.noItineraryInfo')}</p>
-                      }
+                      {tour.stops && tour.stops.length > 0 ? <TourItinerary stops={tour.stops} /> : <p className="text-gray-600 italic">{t('tours.noItineraryInfo')}</p>}
                     </CardContent>
                   </Card>
                 </TabsContent>
@@ -683,17 +645,12 @@ const TourDetail: React.FC<TourDetailProps> = ({
                             <CheckCircle2 className="w-5 h-5 mr-2" />
                             {t('tours.included')}
                           </h3>
-                          {tour.includedServices && tour.includedServices.length > 0 ? 
-                            <ul className="space-y-2">
-                              {tour.includedServices.map((service, index) => 
-                                <li key={index} className="flex items-start">
+                          {tour.includedServices && tour.includedServices.length > 0 ? <ul className="space-y-2">
+                              {tour.includedServices.map((service, index) => <li key={index} className="flex items-start">
                                   <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
                                   <span>{service}</span>
-                                </li>
-                              )}
-                            </ul> : 
-                            <p className="text-gray-500 italic">{t('tours.noInfoAvailable')}</p>
-                          }
+                                </li>)}
+                            </ul> : <p className="text-gray-500 italic">{t('tours.noInfoAvailable')}</p>}
                         </div>
                         
                         <div>
@@ -701,17 +658,12 @@ const TourDetail: React.FC<TourDetailProps> = ({
                             <ChevronDown className="w-5 h-5 mr-2" />
                             {t('tours.notIncluded')}
                           </h3>
-                          {tour.notIncludedServices && tour.notIncludedServices.length > 0 ? 
-                            <ul className="space-y-2">
-                              {tour.notIncludedServices.map((service, index) => 
-                                <li key={index} className="flex items-start text-gray-600">
+                          {tour.notIncludedServices && tour.notIncludedServices.length > 0 ? <ul className="space-y-2">
+                              {tour.notIncludedServices.map((service, index) => <li key={index} className="flex items-start text-gray-600">
                                   <span className="w-5 h-5 mr-2 flex-shrink-0 mt-0.5">-</span>
                                   <span>{service}</span>
-                                </li>
-                              )}
-                            </ul> : 
-                            <p className="text-gray-500 italic">{t('tours.noInfoAvailable')}</p>
-                          }
+                                </li>)}
+                            </ul> : <p className="text-gray-500 italic">{t('tours.noInfoAvailable')}</p>}
                         </div>
                       </div>
                     </CardContent>
@@ -726,20 +678,9 @@ const TourDetail: React.FC<TourDetailProps> = ({
                   <CardTitle>{t('tours.bookThisTour')}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  {tour.tourPlans && (
-                    <TourPricing 
-                      tourPlans={tour.tourPlans} 
-                      tourId={tour.id} 
-                      tourTitle={tour.title} 
-                      tourImage={tour.mainImage || tourImage}
-                    />
-                  )}
+                  {tour.tourPlans && <TourPricing tourPlans={tour.tourPlans} tourId={tour.id} tourTitle={tour.title} tourImage={tour.mainImage || tourImage} />}
                   
-                  <TourBookingForm 
-                    tourId={tour.id} 
-                    tourTitle={tour.title}
-                    tourImage={tour.mainImage || tourImage}
-                  />
+                  <TourBookingForm tourId={tour.id} tourTitle={tour.title} tourImage={tour.mainImage || tourImage} />
                 </CardContent>
               </Card>
             </div>
@@ -750,5 +691,4 @@ const TourDetail: React.FC<TourDetailProps> = ({
       <Footer />
     </div>;
 };
-
 export default TourDetail;
