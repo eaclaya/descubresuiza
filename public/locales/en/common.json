@@ -17,19 +17,50 @@
     "language": "Language"
   },
   "tours": {
-    "zurich": "Zurich",
-    "zurich.description": "Discover Zurich: Switzerland's most cosmopolitan city with a perfect mix of history, culture, and modernity. Stroll through its picturesque old town, enjoy its lakeside, and visit fascinating museums and boutiques.",
+    "zurich": "Zurich City Tour",
+    "zurich.description": "Explore the most cosmopolitan city in Switzerland, where history, culture, and modernity blend perfectly. Stroll through the charming old town, relax by the lake, and visit museums and exclusive boutiques.",
     "zurich.location": "Zurich",
     "zurich.duration": "1 day (8 hours)",
-    "alpes": "Swiss Alps",
-    "alpes.description": "An unforgettable experience in the heart of the Swiss Alps. Admire breathtaking landscapes, crystal-clear lakes, spectacular waterfalls and picturesque mountain villages. Enjoy the fresh air and the majesty of Swiss nature.",
+    "zurich.features": {
+      "0": "Guided tour by expert Swiss guide",
+      "1": "Visit to Zurich’s historic old town",
+      "2": "Stop at the picturesque Lake of Zurich",
+      "3": "Free time for shopping and leisure",
+      "4": "Optional chocolate experience at Lindt Home of Chocolate"
+    },
+    "alpes": "Swiss Alps Adventure",
+    "alpes.description": "Live an unforgettable day in the heart of the Swiss Alps. Marvel at pristine alpine landscapes, lakes, waterfalls, and picturesque villages. Feel the pure mountain air and the majesty of the Swiss nature.",
     "alpes.location": "Swiss Alps",
     "alpes.duration": "1 day (10 hours)",
-    "appenzell": "Appenzell",
-    "appenzell.description": "Discover the most traditional region of Switzerland on a tour through Appenzell. Admire its colorful houses with hand-painted facades, taste its famous local cheese, visit a traditional brewery, and enjoy the alpine slide with breathtaking panoramic views.",
+    "alpes.features": {
+      "0": "Stops at scenic lookout points",
+      "1": "Lake and waterfall tours",
+      "2": "Visit to the charming village of Grindelwald",
+      "3": "Flexible itinerary depending on the season",
+      "4": "Hiking or cable car (optional)"
+    },
+    "appenzell": "Appenzell Tradition Experience",
+    "appenzell.description": "Discover the most traditional side of Switzerland in Appenzell. Admire brightly painted houses, sample famous local cheese, try craft beers, and experience an authentic alpine slide with panoramic views.",
     "appenzell.location": "Appenzell",
     "appenzell.duration": "1 day (9 hours)",
-    "combined": "Combined Tours",
+    "appenzell.features": {
+      "0": "Visit to Appenzell village and its painted houses",
+      "1": "Cheese tasting at a local dairy",
+      "2": "Visit to a traditional Swiss brewery",
+      "3": "Panoramic ride on the alpine slide (included)",
+      "4": "Chocolate museum experience (optional)"
+    },
+    "combined": "Swiss Classic Pack",
+    "combined.description": "Experience the ultimate Swiss tour pack: Zurich, Alps, and Appenzell all in one! Three days full of unforgettable experiences designed to show you the best of Switzerland.",
+    "combined.location": "Zurich, Alps & Appenzell",
+    "combined.duration": "3 days (recommended)",
+    "combined.features": {
+      "0": "Private tours for your group",
+      "1": "Multilingual expert guide throughout the journey",
+      "2": "All admissions included in the itinerary",
+      "3": "Pick-up and drop-off at your Zurich hotel",
+      "4": "Professional photographer available"
+    },
     "filter": {
       "search": "Search tours...",
       "sort": {
