@@ -21,84 +21,45 @@ import QuotesList from "@/components/dashboard/QuotesList";
 import { useFavoriteTours } from "@/hooks/use-favorite-tours";
 
 const Dashboard = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user, loading } = useAuth();
   const navigate = useNavigate();
 
-  // Hook para cargar reservas reales del usuario autenticado
-  const { reservations, loading: reservationsLoading, cancelReservation } = useReservations();
+  // Hooks para traer datos reales de usuario autenticado
+  const { reservations, loading: reservationsLoading, cancelReservation, error: reservationsError } = useReservations();
+  const { quotes, isLoading: quotesLoading, error: quotesError } = useQuotes();
+  const { favoriteTours, loading: favoritesLoading, error: favoritesError } = useFavoriteTours();
 
-  // Hook para cargar presupuestos reales del usuario autenticado
-  const { quotes, isLoading: quotesLoading } = useQuotes();
-
-  // Hook para cargar favoritos reales del usuario autenticado
-  const { favoriteTours, loading: favoritesLoading } = useFavoriteTours();
-
-  // Presupuestos reales
+  // Estadísticas dinámicas (siempre en base a datos reales, sin mocks)
   const ownQuoteRequests = quotes?.length || 0;
   const ownQuotesReceived = quotes?.filter(q => !!q.response).length || 0;
   const ownUpcomingReservations =
     reservations?.filter(r => ["pendiente", "confirmada"].includes(r.status)).length || 0;
 
+  const handleScrollTo = (anchor: string) => {
+    const el = document.getElementById(anchor);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // Redirige a login si el usuario no está autenticado
   useEffect(() => {
-    // Si no está cargando y no hay usuario, redirigir a login
-    if (!loading && !user) {
-      navigate("/login", { replace: true });
-    }
+    if (!loading && !user) navigate("/login", { replace: true });
   }, [user, loading, navigate]);
 
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+        <span className="sr-only">{t("dashboard.loading")}</span>
       </div>
     );
   }
-
-  // Si no hay usuario y ya no está cargando, no renderizamos el dashboard
-  if (!user) {
-    return null;
-  }
+  if (!user) return null;
 
   const isAdmin = user.user_metadata?.isAdmin;
   
-  // Mock data updated only for demo, rest remains
-  const mockFavorites = [
-    {
-      id: "tour-1",
-      title: t("tours.zurich"),
-      description: t("zurich.teaser"),
-      image: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
-      duration: "1 day",
-      price: 0,
-      addedAt: "2024-04-01",
-      location: t("zurich.location")
-    },
-    {
-      id: "tour-2",
-      title: t("tours.alps"),
-      description: t("alps.teaser"),
-      image: "/lovable-uploads/87538494-5446-4c38-bf20-f2f8c9ffd9c6.jpg",
-      duration: "2 days",
-      price: 0,
-      addedAt: "2024-04-05",
-      location: t("alps.location")
-    }
-  ];
-  const mockStats = {
-    completedTours: 3,
-    upcomingTours: 1,
-    favoriteDestinations: [
-      {name: "Zúrich", count: 2},
-      {name: "Alpes", count: 1},
-      {name: "Appenzell", count: 1}
-    ],
-    totalSpent: 0,
-    averageRating: 4.8
-  };
-
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-gray-50">
       <Helmet>
         <title>{t('userMenu.dashboard')} | Descubre Suiza</title>
         <meta name="description" content={t('dashboard.manageRequests')} />
@@ -106,20 +67,19 @@ const Dashboard = () => {
       </Helmet>
       
       <Header />
-      
-      {/* Swiss Progress Bar below header */}
+
+      {/* Swiss Progress Bar */}
       <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
         <SwissProgressBar />
       </div>
       
-      <main className="flex-grow pt-32 pb-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <main className="flex-grow pt-28 md:pt-32 pb-10">
+        <div className="container mx-auto px-2 sm:px-4 lg:px-8 max-w-4xl md:max-w-7xl">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold mb-2">{t('dashboard.welcome')} {user.user_metadata?.name || t('userMenu.profile')}</h1>
-            <p className="text-gray-600">
-              {t('dashboard.manageRequests')}
-            </p>
-            
+            <h1 className="text-2xl md:text-3xl font-bold mb-2 text-gray-900">
+              {t('dashboard.welcome')} {user.user_metadata?.name || t('userMenu.profile')}
+            </h1>
+            <p className="text-gray-600">{t('dashboard.manageRequests')}</p>
             {isAdmin && (
               <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
                 <p className="text-amber-800 font-medium">
@@ -132,7 +92,9 @@ const Dashboard = () => {
             )}
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          {/* Estadísticas rápidas */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 mb-10">
+            {/* Tarjeta: Solicitudes de presupuesto */}
             <Card>
               <CardHeader className="pb-3">
                 <CardTitle className="text-lg font-medium flex items-center">
@@ -142,16 +104,17 @@ const Dashboard = () => {
                 <CardDescription>{t('dashboard.manageQuotes')}</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-3xl font-bold">{ownQuoteRequests}</p>
+                <p className="text-3xl font-bold">{quotesLoading ? "…" : ownQuoteRequests}</p>
                 <p className="text-sm text-gray-500 mt-1">
-                  {ownQuoteRequests - ownQuotesReceived} {t('dashboard.pendingResponses')}
+                  {(quotesLoading ? "…" : (ownQuoteRequests - ownQuotesReceived))} {t('dashboard.pendingResponses')}
                 </p>
-                <Button variant="link" className="p-0 h-auto mt-2 text-red-600" asChild>
-                  <a href="#quotes">{t('dashboard.viewRequests')} <ArrowRight className="ml-1 h-4 w-4" /></a>
+                <Button variant="link" className="p-0 h-auto mt-2 text-red-600" onClick={() => handleScrollTo("quotes")}>
+                  {t('dashboard.viewRequests')} <ArrowRight className="ml-1 h-4 w-4" />
                 </Button>
               </CardContent>
             </Card>
             
+            {/* Tarjeta: Presupuestos recibidos */}
             <Card>
               <CardHeader className="pb-3">
                 <CardTitle className="text-lg font-medium flex items-center">
@@ -161,16 +124,17 @@ const Dashboard = () => {
                 <CardDescription>{t('dashboard.customQuotes')}</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-3xl font-bold">{ownQuotesReceived}</p>
+                <p className="text-3xl font-bold">{quotesLoading ? "…" : ownQuotesReceived}</p>
                 <p className="text-sm text-gray-500 mt-1">
-                  {quotes?.filter(q => q.response)?.length || 0} {t('dashboard.newThisWeek')}
+                  {(quotesLoading ? "…" : quotes?.filter(q => q.response)?.length || 0)} {t('dashboard.newThisWeek')}
                 </p>
-                <Button variant="link" className="p-0 h-auto mt-2 text-red-600" asChild>
-                  <a href="#quotes">{t('dashboard.viewQuotes')} <ArrowRight className="ml-1 h-4 w-4" /></a>
+                <Button variant="link" className="p-0 h-auto mt-2 text-red-600" onClick={() => handleScrollTo("quotes")}>
+                  {t('dashboard.viewQuotes')} <ArrowRight className="ml-1 h-4 w-4" />
                 </Button>
               </CardContent>
             </Card>
             
+            {/* Tarjeta: Próximos tours */}
             <Card>
               <CardHeader className="pb-3">
                 <CardTitle className="text-lg font-medium flex items-center">
@@ -180,18 +144,17 @@ const Dashboard = () => {
                 <CardDescription>{t('dashboard.pendingTours')}</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-3xl font-bold">{ownUpcomingReservations}</p>
-                <p className="text-sm text-gray-500 mt-1"></p>
-                <Button variant="link" className="p-0 h-auto mt-2 text-red-600" asChild>
-                  <a href="#reservations">{t('dashboard.viewDetails')} <ArrowRight className="ml-1 h-4 w-4" /></a>
+                <p className="text-3xl font-bold">{reservationsLoading ? "…" : ownUpcomingReservations}</p>
+                <Button variant="link" className="p-0 h-auto mt-2 text-red-600" onClick={() => handleScrollTo("reservations")}>
+                  {t('dashboard.viewDetails')} <ArrowRight className="ml-1 h-4 w-4" />
                 </Button>
               </CardContent>
             </Card>
           </div>
-          
-          {/* Tabs */}
+
+          {/* Tabs principales */}
           <Tabs defaultValue="reservations" className="space-y-6">
-            <TabsList className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <TabsList className="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-4 w-full whitespace-nowrap overflow-x-auto">
               <TabsTrigger value="reservations" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
                 {t('dashboard.myRequests')}
               </TabsTrigger>
@@ -208,70 +171,78 @@ const Dashboard = () => {
                 {t('dashboard.profile')}
               </TabsTrigger>
             </TabsList>
-            
+
             {/* Reservas */}
             <TabsContent value="reservations" className="mt-6" id="reservations">
-              <div className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-6">{t('dashboard.myRequests')}</h2>
+              <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
+                <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.myRequests')}</h2>
                 <ReservationsList 
                   reservations={reservations}
                   loading={reservationsLoading}
                   onCancelReservation={cancelReservation}
                 />
+                {reservationsError && (
+                  <p className="text-red-500 mt-4">{t('reservations.couldNotLoad')}</p>
+                )}
               </div>
             </TabsContent>
 
             {/* Presupuestos */}
             <TabsContent value="quotes" className="mt-6" id="quotes">
-              <div className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-6">{t('dashboard.budgets')}</h2>
+              <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
+                <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.budgets')}</h2>
                 <QuotesList />
+                {quotesError && (
+                  <p className="text-red-500 mt-4">{t('dashboard.couldNotLoadQuotes') || 'No se pudieron cargar los presupuestos.'}</p>
+                )}
               </div>
             </TabsContent>
             
             {/* Favoritos */}
             <TabsContent value="favorites" className="mt-6">
-              <div className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-6">{t('dashboard.favorites')}</h2>
+              <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
+                <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.favorites')}</h2>
                 <FavoritesList
                   favorites={favoriteTours}
                   loading={favoritesLoading}
                 />
+                {favoritesError && (
+                  <p className="text-red-500 mt-4">{t('dashboard.couldNotLoadFavorites') || 'Error cargando favoritos.'}</p>
+                )}
               </div>
             </TabsContent>
             
-            {/* Notifications */}
+            {/* Notificaciones */}
             <TabsContent value="notifications" className="mt-6">
-              <div className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-6">{t('dashboard.notifications')}</h2>
+              <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
+                <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.notifications')}</h2>
                 <NotificationsCenter />
               </div>
             </TabsContent>
             
-            {/* Profile */}
+            {/* Perfil */}
             <TabsContent value="profile" className="mt-6">
-              <div className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-6">{t('dashboard.profile')}</h2>
+              <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
+                <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.profile')}</h2>
                 <ProfileEditor />
               </div>
             </TabsContent>
           </Tabs>
-          
-          <div className="mt-12 bg-gradient-to-r from-red-50 to-gray-50 rounded-xl p-6 border border-red-100">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between">
+
+          {/* Bloque ayuda/contacto */}
+          <div className="mt-10 bg-gradient-to-r from-red-50 to-gray-50 rounded-xl p-4 sm:p-6 border border-red-100">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-bold text-red-800 mb-2">{t('dashboard.helpWithBookings')}</h2>
-                <p className="text-gray-600 mb-4 md:mb-0">
-                  {t('dashboard.teamAvailable')}
-                </p>
+                <h2 className="text-lg md:text-xl font-bold text-red-800 mb-2">{t('dashboard.helpWithBookings')}</h2>
+                <p className="text-gray-600">{t('dashboard.teamAvailable')}</p>
               </div>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button className="bg-red-600 hover:bg-red-700" asChild>
+              <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 w-full sm:w-auto">
+                <Button className="bg-red-600 hover:bg-red-700 w-full sm:w-auto" asChild>
                   <Link to="/contacto" className="flex items-center">
                     <Mail className="mr-2 h-4 w-4" /> {t('dashboard.contactUs')}
                   </Link>
                 </Button>
-                <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50">
+                <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50 w-full sm:w-auto">
                   <Clock className="mr-2 h-4 w-4" /> 
                   +41 783091813
                 </Button>
@@ -280,7 +251,6 @@ const Dashboard = () => {
           </div>
         </div>
       </main>
-      
       <Footer />
     </div>
   );
