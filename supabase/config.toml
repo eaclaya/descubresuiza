@@ -22,6 +22,9 @@ site_url = "http://127.0.0.1:5173"
 [functions.submit-contact-form]
 verify_jwt = false
 
+[functions.send-admin-notification]
+verify_jwt = false
+
 [realtime]
 enabled = true
 
@@ -30,3 +33,4 @@ enabled = true
 
 [edge_functions]
 serve_port = 8787
+

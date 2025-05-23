@@ -9,7 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { useTranslation } from "react-i18next";
+import { useTranslation, Trans } from "react-i18next";
 
 interface FormState {
   nombre: string;
@@ -367,9 +367,12 @@ const Contacto = () => {
                         </div>
                         <div className="ml-3 text-sm">
                           <label htmlFor="terminos" className="text-gray-600">
-                            {t('contact.form.acceptPrivacyPolicy', { 
-                              privacyLink: <a href="/politica-privacidad" className="text-red-600 hover:underline">{t('legal.privacyTitle')}</a> 
-                            })}
+                            <Trans
+                              i18nKey="contact.form.acceptPrivacyPolicy"
+                              components={{
+                                privacyLink: <a href="/politica-privacidad" className="text-red-600 hover:underline" target="_blank" rel="noopener" />,
+                              }}
+                            />
                           </label>
                         </div>
                       </div>
