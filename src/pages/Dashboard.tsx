@@ -56,6 +56,15 @@ const Dashboard = () => {
   }
   if (!user) return null;
 
+  // Nuevo: calcular el nombre amigable para el saludo
+  let displayName =
+    user.user_metadata?.name?.trim() ||
+    user.user_metadata?.first_name?.trim() ||
+    user.user_metadata?.last_name?.trim()
+      ? [user.user_metadata?.first_name, user.user_metadata?.last_name].filter(Boolean).join(" ").trim()
+      : "";
+  if (!displayName) displayName = "Aventurero";
+
   const isAdmin = user.user_metadata?.isAdmin;
   
   return (
@@ -77,7 +86,7 @@ const Dashboard = () => {
         <div className="container mx-auto px-2 sm:px-4 lg:px-8 max-w-4xl md:max-w-7xl">
           <div className="mb-8">
             <h1 className="text-2xl md:text-3xl font-bold mb-2 text-gray-900">
-              {t('dashboard.welcome')} {user.user_metadata?.name || t('userMenu.profile')}
+              {t('dashboard.welcome')} {displayName}
             </h1>
             <p className="text-gray-600">{t('dashboard.manageRequests')}</p>
             {isAdmin && (
