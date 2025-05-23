@@ -144,10 +144,9 @@ const Header = () => {
     });
   };
 
-  // Corregimos la lógica de color:
-  // Si está en home y NO está scrolleado, usar texto blanco/icons blancos.
-  const textColorClass = isHomePage && !scrolled ? "text-white" : "text-black";
-  const iconColorClass = isHomePage && !scrolled ? "text-white" : "text-black";
+  // Colores SIEMPRE negros para los iconos y textos del header, sin importar el scroll ni la página
+  const textColorClass = "text-black";
+  const iconColorClass = "text-black";
   const headerBgClass = scrolled ? "bg-white shadow-md" : isHomePage ? "bg-transparent" : "bg-white bg-opacity-95 backdrop-blur-sm";
 
   return (
@@ -188,8 +187,8 @@ const Header = () => {
                 <Search className={cn("h-5 w-5", iconColorClass)} />
               </button>
               <LanguageSelector 
-                isScrolled={scrolled} 
-                isHomePage={isHomePage} 
+                isScrolled={true} // SIEMPRE negro
+                isHomePage={false} // SIEMPRE negro
               />
               
               <UserMenu 
@@ -210,11 +209,11 @@ const Header = () => {
               </Button>
             </div>
             
-            {/* Botones para pantallas medianas - Mostrar de manera más completa */}
+            {/* Iconos para pantallas md-lg */}
             <div className={cn("hidden md:flex lg:flex xl:hidden items-center space-x-2")}>
               <LanguageSelector 
-                isScrolled={scrolled} 
-                isHomePage={isHomePage}
+                isScrolled={true} // SIEMPRE negro
+                isHomePage={false} // SIEMPRE negro
               />
               
               <button 
