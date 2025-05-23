@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef, FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Search, X, Loader2 } from "lucide-react";
@@ -92,11 +91,13 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
       const updatedSearches = [query, ...recentSearches.filter(item => item !== query)].slice(0, 3);
       setRecentSearches(updatedSearches);
       localStorage.setItem('recentSearches', JSON.stringify(updatedSearches));
-      
+
+      // NAVEGAR SIEMPRE a /busqueda?q=...
       navigate(`/busqueda?q=${encodeURIComponent(query)}`);
-      setQuery("");
-      setSuggestions([]);
-      if (onClose) onClose();
+
+      setQuery("");              // limpiar la búsqueda tras enviar
+      setSuggestions([]);        // limpiar sugerencias
+      if (onClose) onClose();    // cerrar SearchBar si aplica
     }
   };
 
