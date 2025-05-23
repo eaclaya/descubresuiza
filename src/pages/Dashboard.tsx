@@ -32,7 +32,7 @@ const Dashboard = () => {
   const { quotes, isLoading: quotesLoading } = useQuotes();
 
   // Hook para cargar favoritos reales del usuario autenticado
-  const { favorites, loading: favoritesLoading } = useFavoriteTours();
+  const { favoriteTours, loading: favoritesLoading } = useFavoriteTours();
 
   // Presupuestos reales
   const ownQuoteRequests = quotes?.length || 0;
@@ -234,7 +234,7 @@ const Dashboard = () => {
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h2 className="text-2xl font-bold mb-6">{t('dashboard.favorites')}</h2>
                 <FavoritesList
-                  favorites={favorites}
+                  favorites={favoriteTours}
                   loading={favoritesLoading}
                 />
               </div>
