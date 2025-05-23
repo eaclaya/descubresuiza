@@ -229,6 +229,7 @@ export type Database = {
           meeting_point: string | null
           people: number
           preparation_email_sent: boolean | null
+          quote_id: string | null
           reminder_email_sent: boolean | null
           status: string | null
           stripe_session_id: string | null
@@ -249,6 +250,7 @@ export type Database = {
           meeting_point?: string | null
           people?: number
           preparation_email_sent?: boolean | null
+          quote_id?: string | null
           reminder_email_sent?: boolean | null
           status?: string | null
           stripe_session_id?: string | null
@@ -269,6 +271,7 @@ export type Database = {
           meeting_point?: string | null
           people?: number
           preparation_email_sent?: boolean | null
+          quote_id?: string | null
           reminder_email_sent?: boolean | null
           status?: string | null
           stripe_session_id?: string | null
@@ -279,6 +282,13 @@ export type Database = {
           user_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "orders_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "orders_tour_id_fkey"
             columns: ["tour_id"]
@@ -332,6 +342,72 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      quotes: {
+        Row: {
+          created_at: string | null
+          id: string
+          order_id: string | null
+          paid: boolean | null
+          payment_url: string | null
+          price: number | null
+          requested_at: string | null
+          response: string | null
+          status: string | null
+          stripe_session_id: string | null
+          tour_id: string | null
+          updated_at: string | null
+          user_id: string | null
+          valid_until: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          order_id?: string | null
+          paid?: boolean | null
+          payment_url?: string | null
+          price?: number | null
+          requested_at?: string | null
+          response?: string | null
+          status?: string | null
+          stripe_session_id?: string | null
+          tour_id?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          order_id?: string | null
+          paid?: boolean | null
+          payment_url?: string | null
+          price?: number | null
+          requested_at?: string | null
+          response?: string | null
+          status?: string | null
+          stripe_session_id?: string | null
+          tour_id?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quotes_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quotes_tour_id_fkey"
+            columns: ["tour_id"]
+            isOneToOne: false
+            referencedRelation: "tours"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       reviews: {
         Row: {

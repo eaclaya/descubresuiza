@@ -16,6 +16,9 @@ import SwissProgressBar from "@/components/SwissProgressBar";
 import { ArrowRight, CalendarClock, Clock, FileCheck, FileText, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useReservations } from "@/hooks/use-reservations";
+import { useQuotes } from "@/hooks/use-quotes";
+import QuotesList from "@/components/dashboard/QuotesList";
+import { useFavoriteTours } from "@/hooks/use-favorite-tours";
 
 const Dashboard = () => {
   const { t } = useTranslation();
@@ -24,6 +27,18 @@ const Dashboard = () => {
 
   // Hook para cargar reservas reales del usuario autenticado
   const { reservations, loading: reservationsLoading, cancelReservation } = useReservations();
+
+  // Hook para cargar presupuestos reales del usuario autenticado
+  const { quotes, isLoading: quotesLoading } = useQuotes();
+
+  // Hook para cargar favoritos reales del usuario autenticado
+  const { favorites, loading: favoritesLoading } = useFavoriteTours();
+
+  // Presupuestos reales
+  const ownQuoteRequests = quotes?.length || 0;
+  const ownQuotesReceived = quotes?.filter(q => !!q.response).length || 0;
+  const ownUpcomingReservations =
+    reservations?.filter(r => ["pendiente", "confirmada"].includes(r.status)).length || 0;
 
   useEffect(() => {
     // Si no está cargando y no hay usuario, redirigir a login
@@ -127,10 +142,12 @@ const Dashboard = () => {
                 <CardDescription>{t('dashboard.manageQuotes')}</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-3xl font-bold">3</p>
-                <p className="text-sm text-gray-500 mt-1">2 {t('dashboard.pendingResponses')}</p>
+                <p className="text-3xl font-bold">{ownQuoteRequests}</p>
+                <p className="text-sm text-gray-500 mt-1">
+                  {ownQuoteRequests - ownQuotesReceived} {t('dashboard.pendingResponses')}
+                </p>
                 <Button variant="link" className="p-0 h-auto mt-2 text-red-600" asChild>
-                  <Link to="#requests">{t('dashboard.viewRequests')} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                  <a href="#quotes">{t('dashboard.viewRequests')} <ArrowRight className="ml-1 h-4 w-4" /></a>
                 </Button>
               </CardContent>
             </Card>
@@ -144,10 +161,12 @@ const Dashboard = () => {
                 <CardDescription>{t('dashboard.customQuotes')}</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-3xl font-bold">2</p>
-                <p className="text-sm text-gray-500 mt-1">1 {t('dashboard.newThisWeek')}</p>
+                <p className="text-3xl font-bold">{ownQuotesReceived}</p>
+                <p className="text-sm text-gray-500 mt-1">
+                  {quotes?.filter(q => q.response)?.length || 0} {t('dashboard.newThisWeek')}
+                </p>
                 <Button variant="link" className="p-0 h-auto mt-2 text-red-600" asChild>
-                  <Link to="#quotes">{t('dashboard.viewQuotes')} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                  <a href="#quotes">{t('dashboard.viewQuotes')} <ArrowRight className="ml-1 h-4 w-4" /></a>
                 </Button>
               </CardContent>
             </Card>
@@ -161,20 +180,23 @@ const Dashboard = () => {
                 <CardDescription>{t('dashboard.pendingTours')}</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-3xl font-bold">1</p>
-                <p className="text-sm text-gray-500 mt-1">Tour Zúrich - 15/06/2025</p>
+                <p className="text-3xl font-bold">{ownUpcomingReservations}</p>
+                <p className="text-sm text-gray-500 mt-1"></p>
                 <Button variant="link" className="p-0 h-auto mt-2 text-red-600" asChild>
-                  <Link to="#upcoming">{t('dashboard.viewDetails')} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                  <a href="#reservations">{t('dashboard.viewDetails')} <ArrowRight className="ml-1 h-4 w-4" /></a>
                 </Button>
               </CardContent>
             </Card>
           </div>
           
-          {/* Corrigiendo TabsTriggers: todas usan t('dashboard.xxx') */}
+          {/* Tabs */}
           <Tabs defaultValue="reservations" className="space-y-6">
-            <TabsList className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <TabsList className="grid grid-cols-2 md:grid-cols-5 gap-4">
               <TabsTrigger value="reservations" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
                 {t('dashboard.myRequests')}
+              </TabsTrigger>
+              <TabsTrigger value="quotes" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
+                {t('dashboard.budgets')}
               </TabsTrigger>
               <TabsTrigger value="favorites" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
                 {t('dashboard.favorites')}
@@ -187,7 +209,8 @@ const Dashboard = () => {
               </TabsTrigger>
             </TabsList>
             
-            <TabsContent value="reservations" className="mt-6">
+            {/* Reservas */}
+            <TabsContent value="reservations" className="mt-6" id="reservations">
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h2 className="text-2xl font-bold mb-6">{t('dashboard.myRequests')}</h2>
                 <ReservationsList 
@@ -197,17 +220,27 @@ const Dashboard = () => {
                 />
               </div>
             </TabsContent>
+
+            {/* Presupuestos */}
+            <TabsContent value="quotes" className="mt-6" id="quotes">
+              <div className="bg-white rounded-xl shadow-sm p-6">
+                <h2 className="text-2xl font-bold mb-6">{t('dashboard.budgets')}</h2>
+                <QuotesList />
+              </div>
+            </TabsContent>
             
+            {/* Favoritos */}
             <TabsContent value="favorites" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h2 className="text-2xl font-bold mb-6">{t('dashboard.favorites')}</h2>
-                <FavoritesList 
-                  favorites={mockFavorites}
-                  loading={false}
+                <FavoritesList
+                  favorites={favorites}
+                  loading={favoritesLoading}
                 />
               </div>
             </TabsContent>
             
+            {/* Notifications */}
             <TabsContent value="notifications" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h2 className="text-2xl font-bold mb-6">{t('dashboard.notifications')}</h2>
@@ -215,6 +248,7 @@ const Dashboard = () => {
               </div>
             </TabsContent>
             
+            {/* Profile */}
             <TabsContent value="profile" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h2 className="text-2xl font-bold mb-6">{t('dashboard.profile')}</h2>
