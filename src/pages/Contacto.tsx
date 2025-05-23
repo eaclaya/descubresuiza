@@ -120,6 +120,24 @@ const Contacto = () => {
         throw new Error(result.error || t('contact.form.submitError'));
       }
 
+      // Enviar email de confirmación al cliente (detectando idioma actual)
+      try {
+        await fetch("https://dgssbglaskcvwwatnwtd.functions.supabase.co/send-contact-confirmation", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: formData.email,
+            nombre: formData.nombre,
+            idioma: i18n.language || "es",
+            tour_interes: formData.tour_interes,
+            mensaje: formData.mensaje
+          })
+        });
+      } catch (emailErr) {
+        // No bloqueante
+        console.warn("No se pudo enviar email de confirmación al cliente:", emailErr);
+      }
+
       // Enviar email al admin notificando el nuevo contacto
       try {
         await fetch("https://dgssbglaskcvwwatnwtd.functions.supabase.co/send-admin-notification", {
