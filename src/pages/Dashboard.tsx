@@ -28,7 +28,7 @@ const Dashboard = () => {
   // Hooks para traer datos reales de usuario autenticado
   const { reservations, loading: reservationsLoading, cancelReservation, error: reservationsError } = useReservations();
   const { quotes, isLoading: quotesLoading, error: quotesError } = useQuotes();
-  const { favoriteTours, loading: favoritesLoading, error: favoritesError } = useFavoriteTours();
+  const { favoriteTours, loading: favoritesLoading } = useFavoriteTours();
 
   // Estadísticas dinámicas (siempre en base a datos reales, sin mocks)
   const ownQuoteRequests = quotes?.length || 0;
@@ -206,9 +206,6 @@ const Dashboard = () => {
                   favorites={favoriteTours}
                   loading={favoritesLoading}
                 />
-                {favoritesError && (
-                  <p className="text-red-500 mt-4">{t('dashboard.couldNotLoadFavorites') || 'Error cargando favoritos.'}</p>
-                )}
               </div>
             </TabsContent>
             
