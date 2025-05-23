@@ -1,4 +1,3 @@
-
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
@@ -13,7 +12,7 @@ i18n
   .use(initReactI18next)
   // Inicializa i18n
   .init({
-    // Idiomas soportados (removed German and French)
+    // SOLO idiomas soportados (removido de y fr)
     supportedLngs: ['es', 'en'],
     // Idioma por defecto
     fallbackLng: 'es',

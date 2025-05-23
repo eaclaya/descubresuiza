@@ -26,9 +26,9 @@ const Dashboard = () => {
   const navigate = useNavigate();
 
   // Hooks para traer datos reales de usuario autenticado
-  const { reservations, loading: reservationsLoading, cancelReservation, error: reservationsError } = useReservations();
-  const { quotes, isLoading: quotesLoading, error: quotesError } = useQuotes();
-  const { favoriteTours, loading: favoritesLoading } = useFavoriteTours();
+  const { reservations = [], loading: reservationsLoading, cancelReservation, error: reservationsError } = useReservations();
+  const { quotes = [], isLoading: quotesLoading, error: quotesError } = useQuotes();
+  const { favoriteTours = [], loading: favoritesLoading } = useFavoriteTours();
 
   // Estadísticas dinámicas (siempre en base a datos reales, sin mocks)
   const ownQuoteRequests = quotes?.length || 0;

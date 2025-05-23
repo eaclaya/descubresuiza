@@ -17,10 +17,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 
 const languages = [
   { code: 'es', name: 'Español' }, 
-  { code: 'en', name: 'English' }, 
-  { code: 'de', name: 'Deutsch' }, 
-  { code: 'fr', name: 'Français' }, 
-  { code: 'it', name: 'Italiano' }
+  { code: 'en', name: 'English' }
 ];
 
 type Language = {
@@ -147,8 +144,10 @@ const Header = () => {
     });
   };
 
-  const textColorClass = isHomePage && !scrolled ? "text-black" : "text-black";
-  const iconColorClass = isHomePage && !scrolled ? "text-black" : "text-black";
+  // Corregimos la lógica de color:
+  // Si está en home y NO está scrolleado, usar texto blanco/icons blancos.
+  const textColorClass = isHomePage && !scrolled ? "text-white" : "text-black";
+  const iconColorClass = isHomePage && !scrolled ? "text-white" : "text-black";
   const headerBgClass = scrolled ? "bg-white shadow-md" : isHomePage ? "bg-transparent" : "bg-white bg-opacity-95 backdrop-blur-sm";
 
   return (
@@ -188,12 +187,11 @@ const Header = () => {
               >
                 <Search className={cn("h-5 w-5", iconColorClass)} />
               </button>
-
               <LanguageSelector 
                 isScrolled={scrolled} 
                 isHomePage={isHomePage} 
               />
-
+              
               <UserMenu 
                 user={user} 
                 onSignOut={handleSignOut} 

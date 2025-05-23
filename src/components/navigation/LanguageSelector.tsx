@@ -27,18 +27,19 @@ const LanguageSelector = ({
   onLanguageChange: propOnLanguageChange
 }: LanguageSelectorProps) => {
   const { t } = useTranslation();
+  // SOLO idiomas soportados
   const { currentLanguage: hookCurrentLanguage, languages: hookLanguages, changeLanguage } = useLanguage();
+  const supportedLanguages = hookLanguages.filter(lang => lang.code === 'es' || lang.code === 'en');
   const [open, setOpen] = useState(false);
-  
-  // Use props if provided, otherwise use values from the hook
+
   const currentLanguage = propCurrentLanguage || hookCurrentLanguage;
-  const languages = propLanguages || hookLanguages;
+  const languages = propLanguages?.filter(lang => lang.code === 'es' || lang.code === 'en') || supportedLanguages;
   const handleLanguageChange = (lang: { code: string; name: string }) => {
     const changeFn = propOnLanguageChange || changeLanguage;
     changeFn(lang);
     setOpen(false);
   };
-  
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -48,7 +49,7 @@ const LanguageSelector = ({
             "flex items-center gap-1 transition-colors p-2 rounded-md",
             isScrolled || !isHomePage
               ? "text-black hover:text-red-600 hover:bg-gray-100" 
-              : "text-black hover:text-red-600 hover:bg-gray-100"
+              : "text-white hover:text-red-600 hover:bg-gray-800"
           )} 
           aria-label={t('navigation.languageSelector')}
           title={t('navigation.languageSelector')}
@@ -57,8 +58,8 @@ const LanguageSelector = ({
           <span className="text-sm font-medium">{currentLanguage.code.toUpperCase()}</span>
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-48 p-0" align="end">
-        <div className="bg-gradient-to-r from-red-500 to-red-600 py-2 px-4">
+      <PopoverContent className="w-48 p-0 z-[1000] bg-white rounded-lg shadow-lg border" align="end">
+        <div className="bg-gradient-to-r from-red-500 to-red-600 py-2 px-4 rounded-t-lg">
           <h3 className="text-white text-sm font-medium">{t('navigation.selectLanguage')}</h3>
         </div>
         <div className="py-1">
