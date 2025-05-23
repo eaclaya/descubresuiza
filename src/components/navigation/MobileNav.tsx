@@ -1,4 +1,3 @@
-
 import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -45,54 +44,62 @@ const MobileNav = ({
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
   const { t } = useTranslation();
   const { currentLanguage: langFromHook } = useLanguage();
-  
+
+  // Fallbacks en caso de que la clave no esté en los archivos de traducción  
+  const fallbackT = (key: string, fallback: string) => {
+    const result = t(key);
+    // Si la traducción existe, úsala, si no, usa fallback  
+    if (!result || result === key) return fallback;
+    return result;
+  };
+
   const toggleSubmenu = (path: string) => {
     setOpenSubmenu(openSubmenu === path ? null : path);
   };
 
   // Define navigation items with translations
   const navLinks: NavLinkItem[] = [
-    { path: "/", text: t('navigation.home') },
+    { path: "/", text: fallbackT('navigation.home', 'Inicio') },
     { 
       path: "/tours", 
-      text: t('navigation.tours'),
+      text: fallbackT('navigation.tours', 'Tours'),
       highlight: true,
       submenu: [
-        { path: "/tours/zurich", text: t('tours.zurich') },
-        { path: "/tours/alpes", text: t('tours.alps') },
-        { path: "/tours/appenzell", text: t('tours.appenzell') },
-        { path: "/tours/pack", text: t('tours.combined') }
+        { path: "/tours/zurich", text: fallbackT('tours.zurich', 'Zurich') },
+        { path: "/tours/alpes", text: fallbackT('tours.alps', 'Alpes Suizos') },
+        { path: "/tours/appenzell", text: fallbackT('tours.appenzell', 'Appenzell') },
+        { path: "/tours/pack", text: fallbackT('tours.combined', 'Tour combinado') }
       ]
     },
     { 
       path: "/tours/personalizado", 
-      text: t('navigation.customTour'), 
+      text: fallbackT('navigation.customTour', 'Tour personalizado'), 
       icon: Wand2,
       special: true 
     },
     { 
       path: "/servicios", 
-      text: t('navigation.services'),
+      text: fallbackT('navigation.services', 'Servicios'),
       submenu: [
-        { path: "/servicios/traslados", text: t('servicesMenu.transfers') },
-        { path: "/servicios/guias", text: t('servicesMenu.guides') },
-        { path: "/servicios/fotografias", text: t('servicesMenu.photoSessions'), icon: Camera },
-        { path: "/servicios/consultoria", text: t('servicesMenu.travel') }
+        { path: "/servicios/traslados", text: fallbackT('servicesMenu.transfers', 'Traslados') },
+        { path: "/servicios/guias", text: fallbackT('servicesMenu.guides', 'Guías turísticos') },
+        { path: "/servicios/fotografias", text: fallbackT('servicesMenu.photoSessions', 'Fotografías'), icon: Camera },
+        { path: "/servicios/consultoria", text: fallbackT('servicesMenu.travel', 'Consultoría') }
       ] 
     },
     { 
       path: "/sobre-nosotros", 
-      text: t('navigation.about'),
+      text: fallbackT('navigation.about', 'Sobre nosotros'),
       icon: Info,
       submenu: [
-        { path: "/nuestro-equipo", text: t('aboutMenu.team'), icon: Users },
-        { path: "/testimonios", text: t('aboutMenu.testimonials'), icon: MessageSquareQuote },
-        { path: "/faq", text: t('aboutMenu.faq'), icon: HelpCircle },
-        { path: "/flota", text: t('aboutMenu.fleet'), icon: Car }
+        { path: "/nuestro-equipo", text: fallbackT('aboutMenu.team', 'Nuestro equipo'), icon: Users },
+        { path: "/testimonios", text: fallbackT('aboutMenu.testimonials', 'Testimonios'), icon: MessageSquareQuote },
+        { path: "/faq", text: fallbackT('aboutMenu.faq', 'Preguntas frecuentes'), icon: HelpCircle },
+        { path: "/flota", text: fallbackT('aboutMenu.fleet', 'Flota de vehículos'), icon: Car }
       ]
     },
-    { path: "/experiencias", text: t('navigation.experiences') },
-    { path: "/contacto", text: t('navigation.contact') }
+    { path: "/experiencias", text: fallbackT('navigation.experiences', 'Experiencias') },
+    { path: "/contacto", text: fallbackT('navigation.contact', 'Contacto') }
   ];
 
   const getPathWithLangPrefix = (path: string) => {
@@ -119,13 +126,15 @@ const MobileNav = ({
       >
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between p-4 border-b border-gray-100">
-            <h5 className="text-xl font-semibold text-black">{t('navigation.menu')}</h5>
+            <h5 className="text-xl font-semibold text-black">
+              {fallbackT('navigation.menu', 'Menú')}
+            </h5>
             <button 
               onClick={onClose} 
               className="p-2 rounded-full hover:bg-gray-100 text-gray-700" 
-              aria-label={t('navigation.closeMenu')}
+              aria-label={fallbackT('navigation.closeMenu', 'Cerrar menú')}
             >
-              <span className="sr-only">{t('navigation.closeMenu')}</span>
+              <span className="sr-only">{fallbackT('navigation.closeMenu', 'Cerrar menú')}</span>
               <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -150,7 +159,7 @@ const MobileNav = ({
                             {link.highlight && (
                               <span className="ml-2 inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-600">
                                 <Flame className="h-3 w-3 mr-0.5" />
-                                {t('navigation.popular')}
+                                {fallbackT('navigation.popular', 'Popular')}
                               </span>
                             )}
                           </div>
@@ -159,7 +168,7 @@ const MobileNav = ({
                           className="p-2 mr-2 rounded-full hover:bg-gray-100 transition-colors duration-150"
                           onClick={() => toggleSubmenu(link.path)}
                           aria-expanded={openSubmenu === link.path}
-                          aria-label={openSubmenu === link.path ? t('navigation.closeSubmenu', { name: link.text }) : t('navigation.openSubmenu', { name: link.text })}
+                          aria-label={openSubmenu === link.path ? fallbackT('navigation.closeSubmenu', `Cerrar ${link.text}`) : fallbackT('navigation.openSubmenu', `Abrir ${link.text}`)}
                         >
                           <ChevronDown 
                             className={cn(
@@ -222,7 +231,7 @@ const MobileNav = ({
             <div className="mb-4">
               <div className="flex items-center mb-2">
                 <Globe className="h-5 w-5 text-gray-600 mr-3" />
-                <span className="text-base font-medium text-black">{t('navigation.language')}</span>
+                <span className="text-base font-medium text-black">{fallbackT('navigation.language', 'Idioma')}</span>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {languages.map((lang) => (
@@ -250,7 +259,7 @@ const MobileNav = ({
               >
                 <div className="flex items-center">
                   <ShoppingCart className="h-5 w-5 text-gray-600 mr-3" />
-                  <span className="text-base font-medium text-black">{t('navigation.cart')}</span>
+                  <span className="text-base font-medium text-black">{fallbackT('navigation.cart', 'Carrito')}</span>
                 </div>
                 {cartItemCount > 0 && (
                   <span className="bg-red-600 text-white rounded-full text-xs w-6 h-6 flex items-center justify-center font-medium">
@@ -271,7 +280,7 @@ const MobileNav = ({
                     }}
                   >
                     <User className="h-5 w-5 mr-3 text-gray-600" />
-                    <span className="text-base font-medium text-black">{t('userMenu.profile')}</span>
+                    <span className="text-base font-medium text-black">{fallbackT('userMenu.profile', 'Mi perfil')}</span>
                   </a>
                   <button 
                     className="w-full flex items-center justify-center p-3 bg-red-50 rounded-lg hover:bg-red-100 transition-colors text-red-600 text-base font-medium"
@@ -280,7 +289,7 @@ const MobileNav = ({
                       onClose();
                     }}
                   >
-                    {t('userMenu.logout')}
+                    {fallbackT('userMenu.logout', 'Cerrar sesión')}
                   </button>
                 </>
               ) : (
@@ -292,7 +301,7 @@ const MobileNav = ({
                   className="w-full bg-red-600 hover:bg-red-700 text-white p-3 h-auto text-base font-medium rounded-lg flex items-center justify-center"
                 >
                   <User className="h-5 w-5 mr-2" />
-                  {t('navigation.login')}
+                  {fallbackT('navigation.login', 'Iniciar sesión')}
                 </Button>
               )}
             </div>
