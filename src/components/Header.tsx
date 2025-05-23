@@ -174,22 +174,56 @@ const Header = () => {
             </div>
             
             {/* Nav para pantalla mediana (md a lg) - Elementos principales */}
+            <div className={cn("hidden md:flex lg:flex xl:hidden flex-grow justify-center")}>
+              <TopNav />
+            </div>
+            
+            <div className={cn("hidden xl:flex items-center space-x-2 lg:space-x-4")}>
+              <button 
+                onClick={() => setSearchOpen(!searchOpen)} 
+                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
+                aria-expanded={searchOpen}
+              >
+                <Search className={cn("h-5 w-5", iconColorClass)} />
+              </button>
+              <LanguageSelector 
+                isScrolled={scrolled} 
+                isHomePage={isHomePage} 
+              />
+              
+              <UserMenu 
+                user={user} 
+                onSignOut={handleSignOut} 
+                onLoginClick={handleLoginClick} 
+                isScrolled={scrolled} 
+                isHomePage={isHomePage} 
+                cartItemCount={cartItemCount} 
+              />
+              
+              <Button 
+                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
+                onClick={() => navigate('/tours')} 
+                size="sm"
+              >
+                Reservar
+              </Button>
+            </div>
+            
+            {/* Botones para pantallas medianas - Mostrar de manera más completa */}
             <div className={cn("hidden md:flex lg:flex xl:hidden items-center space-x-2")}>
               <LanguageSelector 
                 isScrolled={scrolled} 
                 isHomePage={isHomePage}
               />
-
+              
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn(
-                  "p-0.5 rounded-full transition-colors hover:bg-gray-100",
-                  isHomePage && !scrolled ? "text-white hover:text-red-200" : "text-black hover:text-red-600"
-                )}
+                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
-                <Search className={cn("h-5 w-5", isHomePage && !scrolled ? "text-white" : "text-black")} />
+                <Search className={cn("h-5 w-5", iconColorClass)} />
               </button>
               
               <UserMenu 
@@ -212,18 +246,18 @@ const Header = () => {
               
               <button 
                 type="button" 
-                className={cn("md:hidden lg:flex p-0.5 rounded-full transition-colors hover:bg-gray-100/20", isHomePage && !scrolled ? "text-white" : "text-black", "hover:text-red-600")} 
+                className={cn("md:hidden lg:flex p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
                 aria-label="Menú principal"
               >
                 <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
                 {isMenuOpen ? (
-                  <svg className={cn("h-5 w-5", isHomePage && !scrolled ? "text-white" : "text-black")} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 ) : (
-                  <svg className={cn("h-5 w-5", isHomePage && !scrolled ? "text-white" : "text-black")} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                   </svg>
                 )}
@@ -234,30 +268,27 @@ const Header = () => {
             <div className={cn("flex items-center space-x-3 md:hidden")}>
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn(
-                  "p-0.5 rounded-full transition-colors hover:bg-gray-100/20",
-                  isHomePage && !scrolled ? "text-white hover:text-red-200" : "text-black hover:text-red-600"
-                )} 
+                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
-                <Search className={cn("h-5 w-5", isHomePage && !scrolled ? "text-white" : "text-black")} />
+                <Search className={cn("h-5 w-5", iconColorClass)} />
               </button>
               
               <button 
                 type="button" 
-                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", isHomePage && !scrolled ? "text-white" : "text-black", "hover:text-red-600")} 
+                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
                 aria-label="Menú principal"
               >
                 <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
                 {isMenuOpen ? (
-                  <svg className={cn("h-5 w-5", isHomePage && !scrolled ? "text-white" : "text-black")} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 ) : (
-                  <svg className={cn("h-5 w-5", isHomePage && !scrolled ? "text-white" : "text-black")} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                   </svg>
                 )}
