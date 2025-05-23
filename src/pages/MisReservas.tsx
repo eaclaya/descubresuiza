@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Calendar, MapPin, Clock, User, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/components/AuthContext";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
+import { useReservations } from "@/hooks/use-reservations";
 
 interface Reservation {
   id: string;
@@ -21,6 +22,7 @@ interface Reservation {
   people: number;
   price: number;
   image: string;
+  tourId: string;
 }
 
 // Datos de ejemplo para mostrar en la interfaz (INTERNACIONALIZADO)
@@ -34,7 +36,8 @@ const dummyReservations: Reservation[] = [
     time: "09:00",
     people: 2,
     price: 149,
-    image: "/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png"
+    image: "/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png",
+    tourId: "tour-001"
   },
   {
     id: "res-002",
@@ -45,43 +48,39 @@ const dummyReservations: Reservation[] = [
     time: "08:30",
     people: 3,
     price: 249,
-    image: "/lovable-uploads/17365199-0b9f-41a2-a12d-f1f8e9e96e2a.png"
+    image: "/lovable-uploads/17365199-0b9f-41a2-a12d-f1f8e9e96e2a.png",
+    tourId: "tour-002"
   }
 ];
 
 export default function MisReservas() {
   const { t, i18n } = useTranslation();
-  const [reservations, setReservations] = useState<Reservation[]>([]);
-  const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("all");
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  useEffect(() => {
-    // En una implementación real, aquí cargaríamos las reservas del usuario desde la API
-    const fetchReservations = async () => {
-      try {
-        // Simulamos una carga de datos
-        setTimeout(() => {
-          setReservations(dummyReservations);
-          setLoading(false);
-        }, 1000);
-      } catch (error) {
-        console.error("Error al cargar reservas:", error);
-        setLoading(false);
-      }
-    };
+  // Hook para traer reservas reales
+  const { reservations, loading, error } = useReservations();
 
-    if (user) {
-      fetchReservations();
-    } else {
+  // Redirigir si no hay usuario autenticado (seguridad)
+  useEffect(() => {
+    if (!user) {
       navigate("/login");
     }
   }, [user, navigate]);
 
-  const filteredReservations = activeTab === "all" 
-    ? reservations
-    : reservations.filter(res => res.status === activeTab);
+  const statusTabs: Array<{value: string, label: string}> = [
+    { value: "all", label: t('reservations.all') },
+    { value: "confirmada", label: t('reservations.confirmed') },
+    { value: "pendiente", label: t('reservations.pending') },
+    { value: "completada", label: t('reservations.completed') },
+    { value: "cancelada", label: t('reservations.canceled') },
+  ];
+
+  const filteredReservations =
+    activeTab === "all"
+      ? reservations
+      : reservations.filter(res => res.status === activeTab);
 
   const getStatusColor = (status: string) => {
     switch(status) {
@@ -92,7 +91,7 @@ export default function MisReservas() {
       default: return "bg-gray-100 text-gray-800";
     }
   };
-  
+
   const getTranslatedStatus = (status: string) => {
     switch(status) {
       case "confirmada": return t('reservations.statusConfirmed');
@@ -109,7 +108,7 @@ export default function MisReservas() {
         <title>{t('reservations.title')} | Descubre Suiza</title>
         <meta 
           name="description" 
-          content="Gestiona tus reservas y tours con Descubre Suiza" 
+          content={t('reservations.metaDescription', { defaultValue: "Gestiona tus reservas y tours con Descubre Suiza" })}
         />
       </Helmet>
 
@@ -124,11 +123,9 @@ export default function MisReservas() {
 
         <Tabs defaultValue="all" className="w-full" onValueChange={setActiveTab}>
           <TabsList className="mb-8">
-            <TabsTrigger value="all">{t('reservations.all')}</TabsTrigger>
-            <TabsTrigger value="confirmada">{t('reservations.confirmed')}</TabsTrigger>
-            <TabsTrigger value="pendiente">{t('reservations.pending')}</TabsTrigger>
-            <TabsTrigger value="completada">{t('reservations.completed')}</TabsTrigger>
-            <TabsTrigger value="cancelada">{t('reservations.canceled')}</TabsTrigger>
+            {statusTabs.map(tab => (
+              <TabsTrigger key={tab.value} value={tab.value}>{tab.label}</TabsTrigger>
+            ))}
           </TabsList>
 
           <TabsContent value={activeTab}>
@@ -153,6 +150,22 @@ export default function MisReservas() {
                   </Card>
                 ))}
               </div>
+            ) : error ? (
+              <Card className="text-center py-12">
+                <CardContent className="flex flex-col items-center">
+                  <AlertCircle className="h-16 w-16 text-gray-400 mb-4" />
+                  <h2 className="text-2xl font-semibold mb-2">
+                    {t('reservations.couldNotLoad')}
+                  </h2>
+                  <p className="text-gray-500 mb-6">{error}</p>
+                  <Button 
+                    className="bg-red-600 hover:bg-red-700 text-white"
+                    onClick={() => window.location.reload()}
+                  >
+                    {t('reservations.tryAgain')}
+                  </Button>
+                </CardContent>
+              </Card>
             ) : filteredReservations.length > 0 ? (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {filteredReservations.map((reservation) => (
@@ -160,8 +173,7 @@ export default function MisReservas() {
                     <CardHeader>
                       <div className="flex justify-between items-center">
                         <div>
-                          {/* Usamos t() para traducir title y location */}
-                          <CardTitle>{t(reservation.title)}</CardTitle>
+                          <CardTitle>{reservation.title || t("reservations.unknownTour")}</CardTitle>
                           <CardDescription>{t('reservations.bookingNumber')}{reservation.id}</CardDescription>
                         </div>
                         <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(reservation.status)}`}>
@@ -172,8 +184,8 @@ export default function MisReservas() {
                     <CardContent>
                       <div className="flex space-x-4">
                         <img 
-                          src={reservation.image} 
-                          alt={t(reservation.title)}
+                          src={reservation.image || "/placeholder.svg"} 
+                          alt={reservation.title || t("reservations.unknownTour")}
                           className="h-24 w-24 object-cover rounded"
                           onError={(e) => {
                             (e.target as HTMLImageElement).src = "/placeholder.svg";
@@ -191,7 +203,7 @@ export default function MisReservas() {
                           
                           <div className="flex items-center text-sm text-gray-500">
                             <MapPin className="mr-2 h-4 w-4" />
-                            <span>{t(reservation.location)}</span>
+                            <span>{reservation.location || t("reservations.unknownLocation")}</span>
                           </div>
                           
                           <div className="flex items-center text-sm text-gray-500">
@@ -207,25 +219,27 @@ export default function MisReservas() {
                       </div>
                       
                       <Separator className="my-4" />
-                      
+
                       <div className="flex justify-between items-center">
                         <span className="font-medium">{t('reservations.totalPaid')}:</span>
-                        <span className="text-lg font-bold">CHF {reservation.price.toFixed(2)}</span>
+                        <span className="text-lg font-bold">
+                          CHF {reservation.price ? reservation.price.toLocaleString('es-CH', { minimumFractionDigits: 2 }) : "0.00"}
+                        </span>
                       </div>
                     </CardContent>
                     <CardFooter className="flex justify-between">
-                      <Button variant="outline" size="sm" onClick={() => navigate(`/tour/${reservation.id}`)}>
+                      <Button variant="outline" size="sm" onClick={() => navigate(`/tours/${reservation.tourId}`)}>
                         {t('reservations.viewDetails')}
                       </Button>
                       
                       {(reservation.status === "confirmada" || reservation.status === "pendiente") && (
-                        <Button variant="destructive" size="sm">
+                        <Button variant="destructive" size="sm" disabled>
                           {t('reservations.cancelReservation')}
                         </Button>
                       )}
                       
                       {reservation.status === "completada" && (
-                        <Button variant="outline" size="sm">
+                        <Button variant="outline" size="sm" disabled>
                           {t('reservations.rateExperience')}
                         </Button>
                       )}
