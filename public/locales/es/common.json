@@ -605,9 +605,27 @@
   },
   "notifications": {
     "center": "Centro de notificaciones",
+    "manage": "Administra tus notificaciones y preferencias.",
+    "news": "nuevas",
+    "preferences": "Preferencias de notificaciones",
+    "emailNotifications": "Notificaciones por email",
+    "emailNotificationsDesc": "Recibe notificaciones importantes relacionadas con tus reservas y actividades.",
+    "smsNotifications": "Notificaciones SMS",
+    "smsNotificationsDesc": "Recibe notificaciones en tu móvil mediante mensajes SMS.",
+    "browserNotifications": "Notificaciones en el navegador",
+    "browserNotificationsDesc": "Recibe alertas directamente en tu navegador cuando haya novedades.",
+    "savePreferences": "Guardar preferencias",
+    "recent": "Recientes",
+    "markAllAsRead": "Marcar todas como leídas",
     "markAsRead": "Marcar como leída",
     "noNotifications": "Aún no tienes notificaciones.",
-    "allRead": "Todas las notificaciones leídas"
+    "allRead": "Todas las notificaciones leídas",
+    "preferencesUpdated": "¡Preferencias actualizadas!",
+    "preferencesUpdatedDesc": "Tus preferencias de notificaciones se han guardado correctamente.",
+    "errorUpdatingPreferences": "Error al actualizar preferencias",
+    "errorUpdatingPreferencesDesc": "Ocurrió un error al guardar tus preferencias. Intenta nuevamente.",
+    "errorLoadingNotifications": "No se pudieron cargar las notificaciones.",
+    "errorDeletingNotification": "No se pudo eliminar la notificación."
   },
   "experiences": {
     "hero": {
