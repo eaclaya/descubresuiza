@@ -780,5 +780,16 @@
         "Seguro de viaje"
       ]
     }
+  },
+  "reservations": {
+    "title": "Mis Reservas",
+    "all": "Todas",
+    "confirmed": "Confirmadas",
+    "pending": "Pendientes",
+    "completed": "Completadas",
+    "canceled": "Canceladas",
+    "noReservations": "No tienes reservas registradas aún.",
+    "exploreTours": "¿No encuentras ninguna reserva? Explora todos nuestros tours para descubrir nuevas experiencias.",
+    "viewAvailableTours": "Ver tours disponibles"
   }
 }
