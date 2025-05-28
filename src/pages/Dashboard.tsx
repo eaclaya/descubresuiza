@@ -1,3 +1,4 @@
+
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useNavigate, Link } from "react-router-dom";
@@ -10,15 +11,19 @@ import FavoritesList from "@/components/dashboard/FavoritesList";
 import ProfileEditor from "@/components/dashboard/ProfileEditor";
 import NotificationsCenter from "@/components/dashboard/NotificationsCenter";
 import DashboardStats from "@/components/dashboard/DashboardStats";
+import { AdminQuotesList } from "@/components/dashboard/AdminQuotesList";
+import { CustomerBenefits } from "@/components/dashboard/CustomerBenefits";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import SwissProgressBar from "@/components/SwissProgressBar";
-import { ArrowRight, CalendarClock, Clock, FileCheck, FileText, Mail } from "lucide-react";
+import { ArrowRight, CalendarClock, Clock, FileCheck, FileText, Mail, Gift } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useReservations } from "@/hooks/use-reservations";
 import { useQuotes } from "@/hooks/use-quotes";
 import QuotesList from "@/components/dashboard/QuotesList";
 import { useFavoriteTours } from "@/hooks/use-favorite-tours";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 
 const Dashboard = () => {
   const { t, i18n } = useTranslation();
@@ -30,11 +35,29 @@ const Dashboard = () => {
   const { quotes = [], isLoading: quotesLoading, error: quotesError } = useQuotes();
   const { favoriteTours = [], loading: favoritesLoading } = useFavoriteTours();
 
+  // Nuevo: obtener ofertas personalizadas
+  const { data: adminQuotes = [] } = useQuery({
+    queryKey: ['user-admin-quotes', user?.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('admin_quotes')
+        .select('*')
+        .eq('user_id', user?.id)
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      return data || [];
+    },
+    enabled: !!user,
+  });
+
   // Estadísticas dinámicas (siempre en base a datos reales, sin mocks)
   const ownQuoteRequests = quotes?.length || 0;
   const ownQuotesReceived = quotes?.filter(q => !!q.response).length || 0;
   const ownUpcomingReservations =
     reservations?.filter(r => ["pendiente", "confirmada"].includes(r.status)).length || 0;
+  const ownAdminQuotes = adminQuotes?.length || 0;
+  const ownPendingAdminQuotes = adminQuotes?.filter(q => q.status === 'sent').length || 0;
 
   const handleScrollTo = (anchor: string) => {
     const el = document.getElementById(anchor);
@@ -93,6 +116,10 @@ const Dashboard = () => {
               <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
                 <p className="text-amber-800 font-medium">
                   {t('dashboard.adminAccess')}{" "}
+                  <Link to="/admin/quotes" className="text-red-600 hover:underline">
+                    Panel de Ofertas
+                  </Link>
+                  {" | "}
                   <Link to="/admin" className="text-red-600 hover:underline">
                     {t('dashboard.goToAdminPanel')}
                   </Link>
@@ -102,7 +129,27 @@ const Dashboard = () => {
           </div>
           
           {/* Estadísticas rápidas */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 mb-10">
+            {/* Tarjeta: Ofertas personalizadas */}
+            <Card>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg font-medium flex items-center">
+                  <Gift className="mr-2 h-4 w-4 text-red-600" />
+                  Ofertas Personalizadas
+                </CardTitle>
+                <CardDescription>Ofertas exclusivas para ti</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-3xl font-bold">{ownAdminQuotes}</p>
+                <p className="text-sm text-gray-500 mt-1">
+                  {ownPendingAdminQuotes} pendientes de pago
+                </p>
+                <Button variant="link" className="p-0 h-auto mt-2 text-red-600" onClick={() => handleScrollTo("admin-quotes")}>
+                  Ver Ofertas <ArrowRight className="ml-1 h-4 w-4" />
+                </Button>
+              </CardContent>
+            </Card>
+
             {/* Tarjeta: Solicitudes de presupuesto */}
             <Card>
               <CardHeader className="pb-3">
@@ -162,24 +209,35 @@ const Dashboard = () => {
           </div>
 
           {/* Tabs principales */}
-          <Tabs defaultValue="reservations" className="space-y-6">
-            <TabsList className="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-4 w-full whitespace-nowrap overflow-x-auto">
+          <Tabs defaultValue="admin-quotes" className="space-y-6">
+            <TabsList className="grid grid-cols-2 md:grid-cols-6 gap-2 md:gap-4 w-full whitespace-nowrap overflow-x-auto">
+              <TabsTrigger value="admin-quotes" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
+                Ofertas Personalizadas
+              </TabsTrigger>
               <TabsTrigger value="reservations" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
                 {t('dashboard.myRequests')}
               </TabsTrigger>
               <TabsTrigger value="quotes" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
                 {t('dashboard.budgets')}
               </TabsTrigger>
+              <TabsTrigger value="benefits" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
+                Mis Ventajas
+              </TabsTrigger>
               <TabsTrigger value="favorites" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
                 {t('dashboard.favorites')}
-              </TabsTrigger>
-              <TabsTrigger value="notifications" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
-                {t('dashboard.notifications')}
               </TabsTrigger>
               <TabsTrigger value="profile" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
                 {t('dashboard.profile')}
               </TabsTrigger>
             </TabsList>
+
+            {/* Ofertas Personalizadas */}
+            <TabsContent value="admin-quotes" className="mt-6" id="admin-quotes">
+              <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
+                <h2 className="text-xl md:text-2xl font-bold mb-4">Ofertas Personalizadas</h2>
+                <AdminQuotesList />
+              </div>
+            </TabsContent>
 
             {/* Reservas */}
             <TabsContent value="reservations" className="mt-6" id="reservations">
@@ -206,6 +264,14 @@ const Dashboard = () => {
                 )}
               </div>
             </TabsContent>
+
+            {/* Beneficios del Cliente */}
+            <TabsContent value="benefits" className="mt-6">
+              <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
+                <h2 className="text-xl md:text-2xl font-bold mb-4">Mis Ventajas</h2>
+                <CustomerBenefits />
+              </div>
+            </TabsContent>
             
             {/* Favoritos */}
             <TabsContent value="favorites" className="mt-6">
@@ -215,14 +281,6 @@ const Dashboard = () => {
                   favorites={favoriteTours}
                   loading={favoritesLoading}
                 />
-              </div>
-            </TabsContent>
-            
-            {/* Notificaciones */}
-            <TabsContent value="notifications" className="mt-6">
-              <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
-                <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.notifications')}</h2>
-                <NotificationsCenter />
               </div>
             </TabsContent>
             

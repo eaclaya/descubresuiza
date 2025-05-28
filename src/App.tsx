@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -27,6 +28,7 @@ import ProfileEditPage from "./pages/profile/edit";
 import AdminBlog from "./pages/admin/AdminBlog";
 import AdminGaleria from "./pages/admin/AdminConfiguracion";
 import AdminConfiguracion from "./pages/admin/AdminGaleria";
+import AdminQuotes from "./pages/admin/AdminQuotes";
 import ScrollToTop from "@/components/ScrollToTop";
 import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
 import TerminosCondiciones from "./pages/TerminosCondiciones";
