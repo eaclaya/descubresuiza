@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
@@ -19,23 +18,21 @@ import {
   Server,
   Bug,
   FileText,
-  Settings
+  Settings,
+  RefreshCw
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import RealAdminStats from "@/components/admin/RealAdminStats";
+import { useRealAdminData } from "@/hooks/useRealAdminData";
 
 const SecretDashboard = () => {
   const { user, loading } = useAuth();
+  const { analytics, loading: analyticsLoading, error: analyticsError, refresh } = useRealAdminData();
   const [activeSection, setActiveSection] = useState("overview");
   const [systemStatus, setSystemStatus] = useState("SECURE");
-  const [realTimeData, setRealTimeData] = useState({
-    activeUsers: 42,
-    threats: 0,
-    serverLoad: 23,
-    requests: 1337
-  });
   const [isStealthMode, setIsStealthMode] = useState(false);
   const [lastActivity, setLastActivity] = useState(Date.now());
 
@@ -72,20 +69,6 @@ const SecretDashboard = () => {
       clearInterval(checkInactivity);
     };
   }, [lastActivity]);
-
-  // Simulación de datos en tiempo real
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRealTimeData(prev => ({
-        activeUsers: prev.activeUsers + Math.floor(Math.random() * 5) - 2,
-        threats: Math.max(0, prev.threats + Math.floor(Math.random() * 3) - 1),
-        serverLoad: Math.max(0, Math.min(100, prev.serverLoad + Math.floor(Math.random() * 10) - 5)),
-        requests: prev.requests + Math.floor(Math.random() * 20)
-      }));
-    }, 2000);
-
-    return () => clearInterval(interval);
-  }, []);
 
   const emergencyShutdown = () => {
     if (confirm("¿ACTIVAR PROTOCOLO DE EMERGENCIA? Esta acción no se puede deshacer.")) {
@@ -140,6 +123,15 @@ const SecretDashboard = () => {
                 </Badge>
                 
                 <Button 
+                  onClick={refresh}
+                  className="bg-gray-800 hover:bg-gray-700 text-green-400 border border-green-600"
+                  size="sm"
+                  disabled={analyticsLoading}
+                >
+                  <RefreshCw className={`h-4 w-4 ${analyticsLoading ? 'animate-spin' : ''}`} />
+                </Button>
+                
+                <Button 
                   onClick={() => setIsStealthMode(!isStealthMode)}
                   className="bg-gray-800 hover:bg-gray-700 text-green-400 border border-green-600"
                   size="sm"
@@ -156,26 +148,41 @@ const SecretDashboard = () => {
           </div>
         </div>
 
-        {/* Quick Stats Bar */}
+        {/* Quick Stats Bar - DATOS REALES */}
         <div className="bg-gray-900/50 border-b border-green-900 p-4">
-          <div className="grid grid-cols-4 gap-4">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-green-400">{realTimeData.activeUsers}</div>
-              <div className="text-xs text-gray-400">ACTIVE USERS</div>
+          {analyticsLoading ? (
+            <div className="grid grid-cols-4 gap-4 animate-pulse">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="text-center">
+                  <div className="h-6 bg-gray-700 rounded mb-2"></div>
+                  <div className="h-4 bg-gray-700 rounded"></div>
+                </div>
+              ))}
             </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-red-400">{realTimeData.threats}</div>
-              <div className="text-xs text-gray-400">THREATS</div>
+          ) : analyticsError ? (
+            <div className="text-center text-red-400">
+              <p>Error cargando datos: {analyticsError}</p>
             </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-yellow-400">{realTimeData.serverLoad}%</div>
-              <div className="text-xs text-gray-400">SERVER LOAD</div>
+          ) : analytics ? (
+            <div className="grid grid-cols-4 gap-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-green-400">{analytics.users.total}</div>
+                <div className="text-xs text-gray-400">TOTAL USERS</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-yellow-400">{analytics.orders.pending}</div>
+                <div className="text-xs text-gray-400">PENDING ORDERS</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-400">{analytics.activity.pendingContacts}</div>
+                <div className="text-xs text-gray-400">CONTACTS</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-green-400">CHF {analytics.orders.revenue.toLocaleString()}</div>
+                <div className="text-xs text-gray-400">REVENUE</div>
+              </div>
             </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-blue-400">{realTimeData.requests}</div>
-              <div className="text-xs text-gray-400">REQUESTS</div>
-            </div>
-          </div>
+          ) : null}
         </div>
 
         <div className="p-6">
@@ -225,62 +232,8 @@ const SecretDashboard = () => {
                 </CardContent>
               </Card>
 
-              {/* System Status */}
-              <div className="grid grid-cols-2 gap-6">
-                <Card className="bg-gray-900 border-green-600">
-                  <CardHeader>
-                    <CardTitle className="text-green-400 flex items-center">
-                      <Server className="h-5 w-5 mr-2" />
-                      SYSTEM STATUS
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      <div className="flex justify-between">
-                        <span>Core Systems</span>
-                        <Badge className="bg-green-900 text-green-400">ONLINE</Badge>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Security Layer</span>
-                        <Badge className="bg-green-900 text-green-400">ACTIVE</Badge>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Database</span>
-                        <Badge className="bg-green-900 text-green-400">SECURE</Badge>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Backup Systems</span>
-                        <Badge className="bg-yellow-900 text-yellow-400">STANDBY</Badge>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-gray-900 border-green-600">
-                  <CardHeader>
-                    <CardTitle className="text-green-400 flex items-center">
-                      <AlertTriangle className="h-5 w-5 mr-2" />
-                      RECENT ALERTS
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex items-center justify-between">
-                        <span className="text-yellow-400">Failed login attempt</span>
-                        <span className="text-xs text-gray-400">2 min ago</span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-green-400">System backup completed</span>
-                        <span className="text-xs text-gray-400">15 min ago</span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-blue-400">New user registration</span>
-                        <span className="text-xs text-gray-400">1 hour ago</span>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
+              {/* Stats con datos reales */}
+              <RealAdminStats />
             </TabsContent>
 
             <TabsContent value="users">
@@ -289,7 +242,26 @@ const SecretDashboard = () => {
                   <CardTitle className="text-green-400">USER CONTROL CENTER</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-green-400">Advanced user management panel loading...</p>
+                  {analytics ? (
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-3 gap-4">
+                        <div className="bg-gray-800 p-4 rounded">
+                          <h3 className="text-green-400 font-mono">Total Users</h3>
+                          <p className="text-2xl text-white">{analytics.users.total}</p>
+                        </div>
+                        <div className="bg-gray-800 p-4 rounded">
+                          <h3 className="text-green-400 font-mono">New Users (24h)</h3>
+                          <p className="text-2xl text-white">{analytics.users.new}</p>
+                        </div>
+                        <div className="bg-gray-800 p-4 rounded">
+                          <h3 className="text-green-400 font-mono">Active Users</h3>
+                          <p className="text-2xl text-white">{analytics.users.active}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-green-400">Loading user data...</p>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>
@@ -342,6 +314,15 @@ const SecretDashboard = () => {
                       <div className="text-red-400 text-sm mt-2">
                         WARNING: Direct system access. Unauthorized use is prohibited.
                       </div>
+                      {analytics && (
+                        <div className="mt-4 text-green-400">
+                          <div># System Status:</div>
+                          <div>- Users: {analytics.users.total}</div>
+                          <div>- Orders: {analytics.orders.total}</div>
+                          <div>- Revenue: CHF {analytics.orders.revenue}</div>
+                          <div>- System: OPERATIONAL</div>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </CardContent>
