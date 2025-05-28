@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -51,6 +52,7 @@ import SecretDashboard from "./pages/admin/SecretDashboard";
 import SuperDashboard from "./pages/admin/SuperDashboard";
 import EmergencyDashboard from "./pages/admin/EmergencyDashboard";
 import StealthDashboard from "./pages/admin/StealthDashboard";
+import SecretAdminProvider from "./components/SecretAdminProvider";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -64,7 +66,7 @@ const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   }
   
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/" replace />;
   }
   
   return children;
@@ -107,10 +109,30 @@ const AppRoutes = () => {
         {/* Ruta para configuración de administrador */}
         <Route path="/admin-setup" element={<AdminSetup />} />
         
-        {/* Nueva ruta para el dashboard secreto de admin */}
+        {/* Rutas ultra-secretas de admin - SOLO accesibles con login correcto */}
         <Route path="/admin/dashboard" element={
           <ProtectedRoute>
             <AdminDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/secret-dashboard" element={
+          <ProtectedRoute>
+            <SecretDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/super-dashboard" element={
+          <ProtectedRoute>
+            <SuperDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/emergency-dashboard" element={
+          <ProtectedRoute>
+            <EmergencyDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/stealth-dashboard" element={
+          <ProtectedRoute>
+            <StealthDashboard />
           </ProtectedRoute>
         } />
         
@@ -186,30 +208,6 @@ const AppRoutes = () => {
         <Route path="/servicios/fotografias" element={<FotografiasPage />} />
         <Route path="/servicios/guias" element={<GuiasPage />} />
         
-        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-        
-        {/* Nuevas rutas ultra-secretas de admin */}
-        <Route path="/admin/secret-dashboard" element={
-          <ProtectedRoute>
-            <SecretDashboard />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/super-dashboard" element={
-          <ProtectedRoute>
-            <SuperDashboard />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/emergency-dashboard" element={
-          <ProtectedRoute>
-            <EmergencyDashboard />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/stealth-dashboard" element={
-          <ProtectedRoute>
-            <StealthDashboard />
-          </ProtectedRoute>
-        } />
-        
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
@@ -222,11 +220,13 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <TooltipProvider>
-            <ScrollToTop />
-            <Toaster />
-            <Sonner />
-            <AppRoutes />
-            <CookieConsent />
+            <SecretAdminProvider>
+              <ScrollToTop />
+              <Toaster />
+              <Sonner />
+              <AppRoutes />
+              <CookieConsent />
+            </SecretAdminProvider>
           </TooltipProvider>
         </AuthProvider>
       </BrowserRouter>

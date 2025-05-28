@@ -1,7 +1,6 @@
 
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '@/components/AuthContext';
 
 interface SecretSequence {
   keys: string[];
@@ -11,8 +10,8 @@ interface SecretSequence {
 
 export const useSecretAdminAccess = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
   const [isActivated, setIsActivated] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState<string | null>(null);
   const [konamiSequence, setKonamiSequence] = useState<SecretSequence>({
     keys: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'],
     currentIndex: 0,
@@ -22,27 +21,17 @@ export const useSecretAdminAccess = () => {
   const [lastCornerClick, setLastCornerClick] = useState<number>(0);
 
   useEffect(() => {
-    let pressedKeys = new Set<string>();
-
     const handleKeyDown = (event: KeyboardEvent) => {
-      pressedKeys.add(event.code);
-      
       // Atajo principal: Ctrl + Alt + A
       if (event.ctrlKey && event.altKey && event.key.toLowerCase() === 'a') {
         event.preventDefault();
-        if (user) {
-          setIsActivated(true);
-          navigate('/admin/secret-dashboard');
-        }
+        setShowLoginModal('secret');
       }
 
       // Super Admin: Ctrl + Shift + Alt + S
       if (event.ctrlKey && event.shiftKey && event.altKey && event.key.toLowerCase() === 's') {
         event.preventDefault();
-        if (user) {
-          setIsActivated(true);
-          navigate('/admin/super-dashboard');
-        }
+        setShowLoginModal('super');
       }
 
       // Konami Code
@@ -51,10 +40,7 @@ export const useSecretAdminAccess = () => {
         
         if (newIndex === konamiSequence.keys.length) {
           // Secuencia completa
-          if (user) {
-            setIsActivated(true);
-            navigate('/admin/emergency-dashboard');
-          }
+          setShowLoginModal('emergency');
           setKonamiSequence(prev => ({ ...prev, currentIndex: 0 }));
         } else {
           setKonamiSequence(prev => ({ ...prev, currentIndex: newIndex }));
@@ -70,10 +56,6 @@ export const useSecretAdminAccess = () => {
         // Reset si tecla incorrecta
         setKonamiSequence(prev => ({ ...prev, currentIndex: 0 }));
       }
-    };
-
-    const handleKeyUp = (event: KeyboardEvent) => {
-      pressedKeys.delete(event.code);
     };
 
     const handleCornerClick = (event: MouseEvent) => {
@@ -99,10 +81,7 @@ export const useSecretAdminAccess = () => {
           );
           
           if (newSequence.length === 4 && isCorrect) {
-            if (user) {
-              setIsActivated(true);
-              navigate('/admin/stealth-dashboard');
-            }
+            setShowLoginModal('stealth');
             setCornerClickSequence([]);
           } else if (newSequence.length >= 4 || !isCorrect) {
             setCornerClickSequence([]);
@@ -117,16 +96,19 @@ export const useSecretAdminAccess = () => {
     };
 
     document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('keyup', handleKeyUp);
     document.addEventListener('click', handleCornerClick);
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('keyup', handleKeyUp);
       document.removeEventListener('click', handleCornerClick);
       if (konamiSequence.timeout) clearTimeout(konamiSequence.timeout);
     };
-  }, [navigate, user, konamiSequence.currentIndex, cornerClickSequence, lastCornerClick]);
+  }, [navigate, konamiSequence.currentIndex, cornerClickSequence, lastCornerClick]);
 
-  return { isActivated };
+  return { 
+    isActivated, 
+    showLoginModal, 
+    setShowLoginModal,
+    setIsActivated 
+  };
 };
