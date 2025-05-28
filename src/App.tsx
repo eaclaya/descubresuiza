@@ -1,125 +1,192 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { HelmetProvider } from "react-helmet-async";
-import { I18nextProvider } from "react-i18next";
-import i18n from "./i18n/config";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "@/components/AuthContext";
+import { Helmet, HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
-import Tours from "./pages/Tours";
+import NotFound from "./pages/NotFound";
+import Tours from "./pages/tours";
 import TourDetail from "./pages/TourDetail";
-import Contacto from "./pages/Contacto";
-import SobreNosotros from "./pages/SobreNosotros";
-import Servicios from "./pages/Servicios";
-import Flota from "./pages/Flota";
+import TourZurichDetail from "./pages/tours/zurich/ZurichTourPage";
+import TourAlpesDetail from "./pages/tours/alpes";
+import TourAppenzellDetail from "./pages/tours/appenzell";
+import TourPackDetail from "./pages/tours/pack";
+import TourPersonalizado from "./pages/tours/personalizado";
+import PersonalizadoPage from "./pages/tours/personalizado";
+import Testimonios from "./pages/Testimonios";
+import Contacto from "./pages/contacto";
+import Servicios from "./pages/servicios";
+import ExperienciasEnSuiza from "./pages/experiencias";
+import SobreNosotros from "./pages/sobre-nosotros";
+import NuestroEquipo from "./pages/NuestroEquipo";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
-import Carrito from "./pages/Carrito";
-import MisReservas from "./pages/MisReservas";
-import PaymentSuccess from "./pages/PaymentSuccess";
-import PaymentCanceled from "./pages/PaymentCanceled";
-import BusquedaPage from "./pages/busqueda";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import Testimonios from "./pages/Testimonios";
-import FAQ from "./pages/FAQ";
-import NuestroEquipo from "./pages/NuestroEquipo";
-import TourPersonalizado from "./pages/TourPersonalizado";
+import ProfileEditPage from "./pages/profile/edit";
+import AdminBlog from "./pages/admin/AdminBlog";
+import AdminGaleria from "./pages/admin/AdminConfiguracion";
+import AdminConfiguracion from "./pages/admin/AdminGaleria";
+import ScrollToTop from "@/components/ScrollToTop";
 import PoliticaPrivacidad from "./pages/PoliticaPrivacidad";
 import TerminosCondiciones from "./pages/TerminosCondiciones";
 import PoliticaCookies from "./pages/PoliticaCookies";
-import ProfileEditPage from "./pages/profile/edit";
-import PlaceholderPage from "./pages/PlaceholderPage";
-import AdminBlog from "./pages/admin/AdminBlog";
-import AdminGaleria from "./pages/admin/AdminGaleria";
-import AdminConfiguracion from "./pages/admin/AdminConfiguracion";
-import AdminQuotes from "./pages/admin/AdminQuotes";
-import NotFound from "./pages/NotFound";
-import { AuthProvider } from "./components/AuthContext";
-import { Toaster } from "./components/ui/toaster";
+import FAQ from "./pages/FAQ";
 import CookieConsent from "./components/CookieConsent";
-import "./App.css";
+import { useAuth } from "./components/AuthContext";
+import MisReservas from "./pages/MisReservas";
+import Carrito from "./pages/Carrito";
+import PlaceholderPage from "./pages/PlaceholderPage";
+import Flota from "./pages/flota";
+import TransladosPage from "./pages/traslados/TransladosPage";
+import FotografiasPage from "./pages/servicios/fotografias/FotografiasPage";
+import GuiasPage from "./pages/servicios/guias/GuiasPage";
+import Header from "./components/Header";
+import SwissProgressBar from "./components/SwissProgressBar";
+import SearchPage from "./pages/busqueda";
 
-// Nested route imports
-import IndexUpdated from "./pages/home/Index";
-import ContactoIndex from "./pages/contacto";
-import ExperienciasIndex from "./pages/experiencias";
-import SobreNosotrosIndex from "./pages/sobre-nosotros";
-import ServiciosIndex from "./pages/servicios";
-import FlotaIndex from "./pages/flota";
-import ToursIndex from "./pages/tours";
-import TransladosIndex from "./pages/traslados";
+const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
+  const { user, loading } = useAuth();
+  
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+      </div>
+    );
+  }
+  
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  
+  return children;
+};
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 1000 * 60 * 5, // 5 minutes
       retry: 1,
+      refetchOnWindowFocus: false,
     },
   },
 });
 
-function App() {
+const AppRoutes = () => {
   return (
-    <QueryClientProvider client={queryClient}>
-      <HelmetProvider>
-        <I18nextProvider i18n={i18n}>
-          <Router>
-            <AuthProvider>
-              <Routes>
-                {/* Existing routes */}
-                <Route path="/" element={<Index />} />
-                <Route path="/tours" element={<Tours />} />
-                <Route path="/tours/:tourId" element={<TourDetail />} />
-                <Route path="/contacto" element={<Contacto />} />
-                <Route path="/sobre-nosotros" element={<SobreNosotros />} />
-                <Route path="/servicios" element={<Servicios />} />
-                <Route path="/flota" element={<Flota />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/carrito" element={<Carrito />} />
-                <Route path="/mis-reservas" element={<MisReservas />} />
-                <Route path="/payment-success" element={<PaymentSuccess />} />
-                <Route path="/payment-canceled" element={<PaymentCanceled />} />
-                <Route path="/busqueda" element={<BusquedaPage />} />
-                <Route path="/blog" element={<Blog />} />
-                <Route path="/blog/:slug" element={<BlogPost />} />
-                <Route path="/testimonios" element={<Testimonios />} />
-                <Route path="/faq" element={<FAQ />} />
-                <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
-                <Route path="/tour-personalizado" element={<TourPersonalizado />} />
-                <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
-                <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
-                <Route path="/politica-cookies" element={<PoliticaCookies />} />
-                <Route path="/profile/edit" element={<ProfileEditPage />} />
-                
-                {/* Admin routes */}
-                <Route path="/admin" element={<PlaceholderPage />} />
-                <Route path="/admin/blog" element={<AdminBlog />} />
-                <Route path="/admin/galeria" element={<AdminGaleria />} />
-                <Route path="/admin/configuracion" element={<AdminConfiguracion />} />
-                <Route path="/admin/quotes" element={<AdminQuotes />} />
-                
-                {/* Nested routes */}
-                <Route path="/home/*" element={<IndexUpdated />} />
-                <Route path="/contacto/*" element={<ContactoIndex />} />
-                <Route path="/experiencias/*" element={<ExperienciasIndex />} />
-                <Route path="/sobre-nosotros/*" element={<SobreNosotrosIndex />} />
-                <Route path="/servicios/*" element={<ServiciosIndex />} />
-                <Route path="/flota/*" element={<FlotaIndex />} />
-                <Route path="/tours/*" element={<ToursIndex />} />
-                <Route path="/traslados/*" element={<TransladosIndex />} />
-                
-                {/* 404 */}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-              <Toaster />
-              <CookieConsent />
-            </AuthProvider>
-          </Router>
-        </I18nextProvider>
-      </HelmetProvider>
-    </QueryClientProvider>
+    <>
+      <SwissProgressBar />
+      <Header />
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/tours" element={<Tours />} />
+        <Route path="/tour/:tourId" element={<TourDetail />} />
+        
+        {/* Página de búsqueda */}
+        <Route path="/busqueda" element={<SearchPage />} />
+        
+        {/* Nueva sección Experiencias en Suiza en lugar de Blog */}
+        <Route path="/experiencias" element={<ExperienciasEnSuiza />} />
+        <Route path="/testimonios" element={<Testimonios />} />
+        
+        <Route path="/servicios" element={<Servicios />} />
+        <Route path="/sobre-nosotros" element={<SobreNosotros />} />
+        <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
+        <Route path="/contacto" element={<Contacto />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/carrito" element={<Carrito />} />
+        <Route path="/flota" element={<Flota />} />
+        
+        {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/testimonios" element={<Testimonios />} />
+        
+        {/* Rutas específicas de tours */}
+        <Route path="/tours/zurich" element={<TourZurichDetail />} /> 
+        <Route path="/tours/alpes" element={<TourAlpesDetail />} />
+        <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
+        <Route path="/tours/pack" element={<TourPackDetail />} />
+        <Route path="/tours/personalizado" element={<PersonalizadoPage />} />
+        
+        {/* Redireccionamiento de la ruta antigua a la nueva */}
+        <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
+        <Route path="/tour/zurich" element={<Navigate to="/tours/zurich" replace />} />
+        <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
+        <Route path="/tour/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
+        <Route path="/tour/pack" element={<Navigate to="/tours/pack" replace />} />
+        <Route path="/tour/personalizado" element={<Navigate to="/tours/personalizado" replace />} />
+        
+        {/* Redireccionamiento de la ruta de blog a experiencias */}
+        <Route path="/blog" element={<Navigate to="/experiencias" replace />} />
+        <Route path="/blog/*" element={<Navigate to="/experiencias" replace />} />
+        
+        {/* Rutas de perfil y dashboard */}
+        <Route path="/dashboard" element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/profile/edit" element={
+          <ProtectedRoute>
+            <ProfileEditPage />
+          </ProtectedRoute>
+        } />
+        <Route path="/perfil" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/mis-reservas" element={
+          <ProtectedRoute>
+            <MisReservas />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/blog" element={
+          <ProtectedRoute>
+            <AdminBlog />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/galeria" element={
+          <ProtectedRoute>
+            <AdminGaleria />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/configuracion" element={
+          <ProtectedRoute>
+            <AdminConfiguracion />
+          </ProtectedRoute>
+        } />
+        
+        {/* Páginas de políticas y legales */}
+        <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
+        <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
+        <Route path="/politica-cookies" element={<PoliticaCookies />} />
+        <Route path="/faq" element={<FAQ />} />
+
+        {/* Rutas de submenu para servicios con páginas específicas */}
+        <Route path="/servicios/traslados" element={<TransladosPage />} />
+        <Route path="/servicios/fotografias" element={<FotografiasPage />} />
+        <Route path="/servicios/guias" element={<GuiasPage />} />
+        
+        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
-}
+};
+
+const App = () => (
+  <HelmetProvider>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <AuthProvider>
+          <TooltipProvider>
+            <ScrollToTop />
+            <Toaster />
+            <Sonner />
+            <AppRoutes />
+            <CookieConsent />
+          </TooltipProvider>
+        </AuthProvider>
+      </BrowserRouter>
+    </QueryClientProvider>
+  </HelmetProvider>
+);
 
 export default App;

@@ -45,65 +45,6 @@ export type Database = {
         }
         Relationships: []
       }
-      admin_quotes: {
-        Row: {
-          contact_form_id: string | null
-          created_at: string | null
-          created_by: string | null
-          currency: string | null
-          description: string
-          id: string
-          payment_url: string | null
-          price: number
-          status: string | null
-          stripe_session_id: string | null
-          title: string
-          updated_at: string | null
-          user_id: string
-          valid_until: string | null
-        }
-        Insert: {
-          contact_form_id?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          currency?: string | null
-          description: string
-          id?: string
-          payment_url?: string | null
-          price: number
-          status?: string | null
-          stripe_session_id?: string | null
-          title: string
-          updated_at?: string | null
-          user_id: string
-          valid_until?: string | null
-        }
-        Update: {
-          contact_form_id?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          currency?: string | null
-          description?: string
-          id?: string
-          payment_url?: string | null
-          price?: number
-          status?: string | null
-          stripe_session_id?: string | null
-          title?: string
-          updated_at?: string | null
-          user_id?: string
-          valid_until?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "admin_quotes_contact_form_id_fkey"
-            columns: ["contact_form_id"]
-            isOneToOne: false
-            referencedRelation: "contact_forms"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       bookings: {
         Row: {
           booking_date: string
@@ -203,42 +144,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
-      }
-      customer_benefits: {
-        Row: {
-          active: boolean | null
-          benefit_type: string
-          created_at: string | null
-          description: string | null
-          expires_at: string | null
-          id: string
-          title: string
-          user_id: string
-          value: string | null
-        }
-        Insert: {
-          active?: boolean | null
-          benefit_type: string
-          created_at?: string | null
-          description?: string | null
-          expires_at?: string | null
-          id?: string
-          title: string
-          user_id: string
-          value?: string | null
-        }
-        Update: {
-          active?: boolean | null
-          benefit_type?: string
-          created_at?: string | null
-          description?: string | null
-          expires_at?: string | null
-          id?: string
-          title?: string
-          user_id?: string
-          value?: string | null
-        }
-        Relationships: []
       }
       notifications: {
         Row: {

@@ -25,12 +25,6 @@ verify_jwt = false
 [functions.send-admin-notification]
 verify_jwt = false
 
-[functions.create-admin-quote-payment]
-verify_jwt = false
-
-[functions.send-quote-notification]
-verify_jwt = false
-
 [realtime]
 enabled = true
 
@@ -39,3 +33,4 @@ enabled = true
 
 [edge_functions]
 serve_port = 8787
+
