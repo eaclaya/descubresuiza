@@ -5,6 +5,7 @@ import { Search, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "./AuthContext";
 import { useAdminShortcut } from "@/hooks/useAdminShortcut";
+import { useSecretAdminAccess } from "@/hooks/useSecretAdminAccess";
 import { motion, AnimatePresence } from "framer-motion";
 import ImageWithFallback from "./ImageWithFallback";
 import { DesktopNav } from "./navigation/DesktopNav";
@@ -44,6 +45,9 @@ const Header = () => {
 
   // Agregar el hook del atajo de admin
   useAdminShortcut();
+
+  // Reemplazar el hook anterior por el nuevo
+  useSecretAdminAccess();
 
   // Evitar scroll cuando el menú está abierto y aplicar a body
   useEffect(() => {

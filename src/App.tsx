@@ -47,6 +47,10 @@ import SwissProgressBar from "./components/SwissProgressBar";
 import SearchPage from "./pages/busqueda";
 import AdminSetup from "./pages/admin/AdminSetup";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import SecretDashboard from "./pages/admin/SecretDashboard";
+import SuperDashboard from "./pages/admin/SuperDashboard";
+import EmergencyDashboard from "./pages/admin/EmergencyDashboard";
+import StealthDashboard from "./pages/admin/StealthDashboard";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -183,6 +187,29 @@ const AppRoutes = () => {
         <Route path="/servicios/guias" element={<GuiasPage />} />
         
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+        
+        {/* Nuevas rutas ultra-secretas de admin */}
+        <Route path="/admin/secret-dashboard" element={
+          <ProtectedRoute>
+            <SecretDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/super-dashboard" element={
+          <ProtectedRoute>
+            <SuperDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/emergency-dashboard" element={
+          <ProtectedRoute>
+            <EmergencyDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/stealth-dashboard" element={
+          <ProtectedRoute>
+            <StealthDashboard />
+          </ProtectedRoute>
+        } />
+        
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
