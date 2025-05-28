@@ -46,6 +46,7 @@ import Header from "./components/Header";
 import SwissProgressBar from "./components/SwissProgressBar";
 import SearchPage from "./pages/busqueda";
 import AdminSetup from "./pages/admin/AdminSetup";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -101,6 +102,13 @@ const AppRoutes = () => {
         
         {/* Ruta para configuración de administrador */}
         <Route path="/admin-setup" element={<AdminSetup />} />
+        
+        {/* Nueva ruta para el dashboard secreto de admin */}
+        <Route path="/admin/dashboard" element={
+          <ProtectedRoute>
+            <AdminDashboard />
+          </ProtectedRoute>
+        } />
         
         {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
         <Route path="/faq" element={<FAQ />} />

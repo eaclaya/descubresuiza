@@ -3,7 +3,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Search, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/components/AuthContext";
+import { useAuth } from "./AuthContext";
+import { useAdminShortcut } from "@/hooks/useAdminShortcut";
 import { motion, AnimatePresence } from "framer-motion";
 import ImageWithFallback from "./ImageWithFallback";
 import { DesktopNav } from "./navigation/DesktopNav";
@@ -40,6 +41,9 @@ const Header = () => {
   const isSmallScreen = window.innerWidth < 768; // Para determinar pantallas pequeñas
   const isMediumScreen = !isMobile && window.innerWidth < 1280; // Para determinar pantallas medianas
   const { currentLanguage, languages, changeLanguage } = useLanguage();
+
+  // Agregar el hook del atajo de admin
+  useAdminShortcut();
 
   // Evitar scroll cuando el menú está abierto y aplicar a body
   useEffect(() => {
