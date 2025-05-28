@@ -2,7 +2,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Session, User } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useToast } from '@/components/ui/use-toast';
 
 type AuthContextType = {
@@ -35,6 +35,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -85,7 +86,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             description: "Has cerrado sesión correctamente",
             duration: 3000,
           });
-          navigate('/');
+          
+          // Only navigate if not already on the home page
+          if (location.pathname !== '/') {
+            navigate('/');
+          }
         }
       }
     );
@@ -93,7 +98,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return () => {
       subscription?.unsubscribe();
     };
-  }, [navigate, toast]);
+  }, [navigate, toast, location.pathname]);
 
   const refreshUser = async () => {
     try {
@@ -105,8 +110,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (data.user) {
         checkAdminStatus(data.user);
       }
-      
-      // No return value needed as Promise<void> is expected
     } catch (error) {
       console.error('Error refreshing user:', error);
     }

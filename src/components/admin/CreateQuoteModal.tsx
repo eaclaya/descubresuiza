@@ -10,10 +10,19 @@ import { useAdminQuotes } from "@/hooks/use-admin-quotes";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 
+interface ContactForm {
+  id: string;
+  email: string;
+  nombre: string;
+  telefono?: string;
+  mensaje: string;
+  created_at: string;
+}
+
 interface CreateQuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
-  contactForms: any[];
+  contactForms: ContactForm[];
 }
 
 export function CreateQuoteModal({ isOpen, onClose, contactForms }: CreateQuoteModalProps) {
@@ -76,7 +85,7 @@ export function CreateQuoteModal({ isOpen, onClose, contactForms }: CreateQuoteM
       });
 
       // Enviar notificación por email
-      await supabase.functions.invoke('send-admin-notification', {
+      await supabase.functions.invoke('send-quote-notification', {
         body: {
           type: 'admin_quote',
           data: {
