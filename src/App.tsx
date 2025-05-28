@@ -62,9 +62,9 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <HelmetProvider>
-        <I18nextProvider i18n={i18n}>
-          <Router>
-            <AuthProvider>
+        <AuthProvider>
+          <I18nextProvider i18n={i18n}>
+            <Router>
               <Routes>
                 {/* Existing routes */}
                 <Route path="/" element={<Index />} />
@@ -112,11 +112,11 @@ function App() {
                 {/* 404 */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
-              <Toaster />
-              <CookieConsent />
-            </AuthProvider>
-          </Router>
-        </I18nextProvider>
+            </Router>
+            <Toaster />
+            <CookieConsent />
+          </I18nextProvider>
+        </AuthProvider>
       </HelmetProvider>
     </QueryClientProvider>
   );
