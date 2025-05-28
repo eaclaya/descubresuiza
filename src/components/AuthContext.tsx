@@ -1,4 +1,3 @@
-
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Session, User } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
@@ -9,7 +8,7 @@ type AuthContextType = {
   user: User | null;
   session: Session | null;
   loading: boolean;
-  signIn: (email: string, password: string) => Promise<void>;
+  signIn: (email: string, password: string) => Promise<{ error?: string }>;
   signUp: (email: string, password: string, name?: string) => Promise<void>;
   signOut: () => Promise<void>;
   isAdmin: boolean;
@@ -121,7 +120,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setIsAdmin(isAdminUser);
   };
 
-  const signIn = async (email: string, password: string) => {
+  const signIn = async (email: string, password: string): Promise<{ error?: string }> => {
     try {
       setLoading(true);
       const { data, error } = await supabase.auth.signInWithPassword({
@@ -129,7 +128,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         password,
       });
 
-      if (error) throw error;
+      if (error) {
+        return { error: error.message };
+      }
 
       setUser(data.user);
       setSession(data.session);
@@ -138,15 +139,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         checkAdminStatus(data.user);
       }
       
-      navigate('/dashboard');
+      // Don't navigate here for secret login
+      if (!window.location.pathname.includes('/admin/')) {
+        navigate('/dashboard');
+      }
+      
+      return {};
     } catch (error: any) {
+      const errorMessage = error.message || 'Error al iniciar sesión';
       toast({
         variant: "destructive",
         title: "Error al iniciar sesión",
-        description: error.message,
+        description: errorMessage,
         duration: 5000,
       });
       console.error('Error signing in:', error);
+      return { error: errorMessage };
     } finally {
       setLoading(false);
     }

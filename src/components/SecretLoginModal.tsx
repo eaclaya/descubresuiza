@@ -71,9 +71,9 @@ const SecretLoginModal = ({ isOpen, onClose, type }: SecretLoginModalProps) => {
     setError('');
 
     try {
-      const { error } = await signIn(data.email, data.password);
+      const { error: signInError } = await signIn(data.email, data.password);
       
-      if (error) {
+      if (signInError) {
         setError('Acceso denegado. Credenciales incorrectas.');
         return;
       }
