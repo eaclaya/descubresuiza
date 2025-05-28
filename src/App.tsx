@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -46,6 +45,7 @@ import GuiasPage from "./pages/servicios/guias/GuiasPage";
 import Header from "./components/Header";
 import SwissProgressBar from "./components/SwissProgressBar";
 import SearchPage from "./pages/busqueda";
+import AdminSetup from "./pages/admin/AdminSetup";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -98,6 +98,9 @@ const AppRoutes = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/carrito" element={<Carrito />} />
         <Route path="/flota" element={<Flota />} />
+        
+        {/* Ruta para configuración de administrador */}
+        <Route path="/admin-setup" element={<AdminSetup />} />
         
         {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
         <Route path="/faq" element={<FAQ />} />
@@ -152,6 +155,11 @@ const AppRoutes = () => {
         <Route path="/admin/configuracion" element={
           <ProtectedRoute>
             <AdminConfiguracion />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/quotes" element={
+          <ProtectedRoute>
+            <AdminQuotes />
           </ProtectedRoute>
         } />
         
