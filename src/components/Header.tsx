@@ -148,7 +148,13 @@ const Header = () => {
   // Colores SIEMPRE negros para los iconos y textos del header, sin importar el scroll ni la página
   const textColorClass = "text-black";
   const iconColorClass = "text-black";
-  const headerBgClass = scrolled ? "bg-white shadow-md" : isHomePage ? "bg-transparent" : "bg-white bg-opacity-95 backdrop-blur-sm";
+  
+  // Header background: completamente transparente cuando no hay scroll y es homepage, blanco con sombra cuando hay scroll
+  const headerBgClass = scrolled 
+    ? "bg-white shadow-md" 
+    : isHomePage 
+      ? "bg-transparent" 
+      : "bg-white bg-opacity-95 backdrop-blur-sm";
 
   return (
     <>
