@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useNavigate, Link } from "react-router-dom";
@@ -27,7 +26,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 const Dashboard = () => {
   const { t, i18n } = useTranslation();
-  const { user, loading } = useAuth();
+  const { user, loading, isAdmin } = useAuth();
   const navigate = useNavigate();
 
   // Hooks para traer datos reales de usuario autenticado
@@ -87,8 +86,6 @@ const Dashboard = () => {
       ? [user.user_metadata?.first_name, user.user_metadata?.last_name].filter(Boolean).join(" ").trim()
       : "";
   if (!displayName) displayName = "Aventurero";
-
-  const isAdmin = user.user_metadata?.isAdmin;
   
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">

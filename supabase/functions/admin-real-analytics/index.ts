@@ -13,13 +13,23 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const supabaseClient = createClient(
-      Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
-    );
+    // Validate environment variables
+    const supabaseUrl = Deno.env.get('SUPABASE_URL');
+    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    
+    if (!supabaseUrl || !supabaseServiceKey) {
+      console.error('Missing required environment variables');
+      return new Response(JSON.stringify({ error: 'Server configuration error' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const supabaseClient = createClient(supabaseUrl, supabaseServiceKey);
 
     const authHeader = req.headers.get('Authorization');
-    if (!authHeader) {
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      console.error('No valid authorization header');
       return new Response(JSON.stringify({ error: 'No authorization header' }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -32,6 +42,16 @@ const handler = async (req: Request): Promise<Response> => {
     
     if (authError || !user?.user) {
       console.error('Auth error:', authError);
+      await supabaseClient
+        .from('security_logs')
+        .insert({
+          action: 'ADMIN_ACCESS_DENIED',
+          details: { function: 'admin-real-analytics', error: 'Invalid token' },
+          ip_address: req.headers.get('x-forwarded-for') || 'unknown',
+          user_agent: req.headers.get('user-agent') || 'unknown',
+          severity: 'warning'
+        });
+      
       return new Response(JSON.stringify({ error: 'Unauthorized' }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -48,6 +68,17 @@ const handler = async (req: Request): Promise<Response> => {
 
     if (adminError && adminError.code !== 'PGRST116') {
       console.error('Admin check failed:', adminError);
+      await supabaseClient
+        .from('security_logs')
+        .insert({
+          user_id: user.user.id,
+          action: 'ADMIN_CHECK_ERROR',
+          details: { function: 'admin-real-analytics', error: adminError.message },
+          ip_address: req.headers.get('x-forwarded-for') || 'unknown',
+          user_agent: req.headers.get('user-agent') || 'unknown',
+          severity: 'error'
+        });
+      
       return new Response(JSON.stringify({ error: 'Admin access required' }), {
         status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -55,13 +86,24 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     if (!adminCheck) {
+      await supabaseClient
+        .from('security_logs')
+        .insert({
+          user_id: user.user.id,
+          action: 'UNAUTHORIZED_ADMIN_ACCESS',
+          details: { function: 'admin-real-analytics' },
+          ip_address: req.headers.get('x-forwarded-for') || 'unknown',
+          user_agent: req.headers.get('user-agent') || 'unknown',
+          severity: 'warning'
+        });
+      
       return new Response(JSON.stringify({ error: 'Admin access required' }), {
         status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
-    // Log security event
+    // Log successful admin access
     await supabaseClient
       .from('security_logs')
       .insert({
@@ -69,7 +111,8 @@ const handler = async (req: Request): Promise<Response> => {
         action: 'ADMIN_ANALYTICS_ACCESS',
         details: { function: 'admin-real-analytics' },
         ip_address: req.headers.get('x-forwarded-for') || 'unknown',
-        user_agent: req.headers.get('user-agent') || 'unknown'
+        user_agent: req.headers.get('user-agent') || 'unknown',
+        severity: 'info'
       });
 
     console.log('Fetching real analytics for admin:', user.user?.email);

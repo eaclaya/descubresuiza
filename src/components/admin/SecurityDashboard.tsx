@@ -14,6 +14,7 @@ interface SecurityLog {
   ip_address: string | null;
   user_agent: string | null;
   timestamp: string;
+  severity: string;
 }
 
 const SecurityDashboard = () => {
@@ -21,8 +22,7 @@ const SecurityDashboard = () => {
     queryKey: ['security-logs'],
     queryFn: async () => {
       try {
-        // Use any to bypass TypeScript type checking for now
-        const { data, error } = await (supabase as any)
+        const { data, error } = await supabase
           .from('security_logs')
           .select('*')
           .order('timestamp', { ascending: false })
@@ -41,14 +41,17 @@ const SecurityDashboard = () => {
     },
   });
 
-  const getActionBadgeColor = (action: string) => {
-    if (action.includes('FAILED') || action.includes('UNAUTHORIZED')) {
+  const getActionBadgeColor = (action: string, severity: string = 'info') => {
+    if (severity === 'critical' || severity === 'error' || action.includes('FAILED') || action.includes('ERROR')) {
       return 'bg-red-100 text-red-800 border-red-200';
     }
-    if (action.includes('LOGIN') || action.includes('ACCESS')) {
-      return 'bg-blue-100 text-blue-800 border-blue-200';
+    if (severity === 'warning' || action.includes('UNAUTHORIZED')) {
+      return 'bg-yellow-100 text-yellow-800 border-yellow-200';
     }
-    return 'bg-gray-100 text-gray-800 border-gray-200';
+    if (action.includes('LOGIN') || action.includes('SUCCESS')) {
+      return 'bg-green-100 text-green-800 border-green-200';
+    }
+    return 'bg-blue-100 text-blue-800 border-blue-200';
   };
 
   if (isLoading) {
@@ -61,25 +64,34 @@ const SecurityDashboard = () => {
   }
 
   const recentFailures = securityLogs?.filter(log => 
-    log.action.includes('FAILED') || log.action.includes('UNAUTHORIZED')
+    log.severity === 'error' || log.severity === 'critical' || 
+    log.action.includes('FAILED') || log.action.includes('ERROR')
   ).length || 0;
 
   const recentLogins = securityLogs?.filter(log => 
     log.action.includes('LOGIN_SUCCESS')
   ).length || 0;
 
+  const criticalEvents = securityLogs?.filter(log => 
+    log.severity === 'critical'
+  ).length || 0;
+
   return (
     <div className="space-y-6">
       {/* Security Overview */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="bg-green-50 border-green-200">
+        <Card className={`${criticalEvents > 0 ? 'bg-red-50 border-red-200' : 'bg-green-50 border-green-200'}`}>
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-green-600">Sistema Seguro</p>
-                <p className="text-2xl font-bold text-green-800">Activo</p>
+                <p className={`text-sm ${criticalEvents > 0 ? 'text-red-600' : 'text-green-600'}`}>
+                  Estado de Seguridad
+                </p>
+                <p className={`text-2xl font-bold ${criticalEvents > 0 ? 'text-red-800' : 'text-green-800'}`}>
+                  {criticalEvents > 0 ? 'Alerta' : 'Seguro'}
+                </p>
               </div>
-              <Shield className="h-8 w-8 text-green-600" />
+              <Shield className={`h-8 w-8 ${criticalEvents > 0 ? 'text-red-600' : 'text-green-600'}`} />
             </div>
           </CardContent>
         </Card>
@@ -101,7 +113,7 @@ const SecurityDashboard = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className={`text-sm ${recentFailures > 0 ? 'text-red-600' : 'text-green-600'}`}>
-                  Intentos Fallidos
+                  Eventos de Seguridad
                 </p>
                 <p className={`text-2xl font-bold ${recentFailures > 0 ? 'text-red-800' : 'text-green-800'}`}>
                   {recentFailures}
@@ -128,15 +140,20 @@ const SecurityDashboard = () => {
                 <div key={log.id} className="flex items-center justify-between p-3 bg-gray-50 rounded">
                   <div className="flex-1">
                     <div className="flex items-center space-x-2">
-                      <Badge className={getActionBadgeColor(log.action)}>
+                      <Badge className={getActionBadgeColor(log.action, log.severity)}>
                         {log.action}
                       </Badge>
                       <span className="text-sm text-gray-600">
                         {new Date(log.timestamp).toLocaleString()}
                       </span>
+                      {log.severity && log.severity !== 'info' && (
+                        <Badge variant="outline" className="text-xs">
+                          {log.severity.toUpperCase()}
+                        </Badge>
+                      )}
                     </div>
                     <div className="text-xs text-gray-500 mt-1">
-                      IP: {log.ip_address || 'unknown'} | User: {log.user_id || 'Anonymous'}
+                      IP: {log.ip_address || 'unknown'} | User: {log.user_id || 'System'}
                     </div>
                   </div>
                 </div>
