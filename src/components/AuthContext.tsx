@@ -48,7 +48,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setSession(data.session);
       setUser(data.session?.user || null);
       
-      // Check if user is an admin
+      // Check if user is an admin using new role system
       if (data.session?.user) {
         checkAdminStatus(data.session.user);
       }
@@ -105,49 +105,91 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (data.user) {
         checkAdminStatus(data.user);
       }
-      
-      // No return value needed as Promise<void> is expected
     } catch (error) {
       console.error('Error refreshing user:', error);
     }
   };
 
-  const checkAdminStatus = (user: User) => {
-    // Check if user has admin role - this is simplified for demo
-    // In a real app, you'd check a specific claim, role or fetch from a roles table
-    const isAdminUser = user?.email?.endsWith('@admin.descubresuiza.com') || 
-                        user?.email === 'admin@descubresuiza.com' ||
-                        user?.email === 'info@descubresuiza.com';
-    setIsAdmin(isAdminUser);
+  const checkAdminStatus = async (user: User) => {
+    try {
+      // Use the new database function to check admin role securely
+      const { data, error } = await supabase.rpc('is_admin', {
+        _user_id: user.id
+      });
+
+      if (error) {
+        console.error('Error checking admin status:', error);
+        setIsAdmin(false);
+      } else {
+        setIsAdmin(data || false);
+      }
+    } catch (error) {
+      console.error('Error checking admin status:', error);
+      setIsAdmin(false);
+    }
   };
 
   const signIn = async (email: string, password: string): Promise<{ error?: string }> => {
     try {
       setLoading(true);
+      
+      // Input validation and sanitization
+      if (!email || !email.includes('@') || email.length > 254) {
+        return { error: 'Email inválido' };
+      }
+      
+      if (!password || password.length < 6) {
+        return { error: 'La contraseña debe tener al menos 6 caracteres' };
+      }
+
       const { data, error } = await supabase.auth.signInWithPassword({
-        email,
+        email: email.trim().toLowerCase(),
         password,
       });
 
       if (error) {
-        return { error: error.message };
+        // Don't expose internal error details
+        if (error.message.includes('Invalid login credentials')) {
+          return { error: 'Credenciales incorrectas' };
+        }
+        return { error: 'Error al iniciar sesión' };
       }
 
       setUser(data.user);
       setSession(data.session);
       
       if (data.user) {
-        checkAdminStatus(data.user);
+        await checkAdminStatus(data.user);
       }
       
-      // Don't navigate here for secret login
+      // Log security event
+      try {
+        await supabase.from('security_logs').insert({
+          user_id: data.user?.id,
+          action: 'LOGIN_SUCCESS',
+          details: { email: email.trim().toLowerCase() }
+        });
+      } catch (logError) {
+        console.error('Failed to log security event:', logError);
+      }
+      
       if (!window.location.pathname.includes('/admin/')) {
         navigate('/dashboard');
       }
       
       return {};
     } catch (error: any) {
-      const errorMessage = error.message || 'Error al iniciar sesión';
+      // Log failed login attempt
+      try {
+        await supabase.from('security_logs').insert({
+          action: 'LOGIN_FAILED',
+          details: { email: email.trim().toLowerCase(), error: 'Authentication failed' }
+        });
+      } catch (logError) {
+        console.error('Failed to log security event:', logError);
+      }
+
+      const errorMessage = 'Error al iniciar sesión';
       toast({
         variant: "destructive",
         title: "Error al iniciar sesión",
@@ -164,12 +206,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signUp = async (email: string, password: string, name?: string) => {
     try {
       setLoading(true);
+      
+      // Input validation and sanitization
+      if (!email || !email.includes('@') || email.length > 254) {
+        throw new Error('Email inválido');
+      }
+      
+      if (!password || password.length < 8) {
+        throw new Error('La contraseña debe tener al menos 8 caracteres');
+      }
+
       const { data, error } = await supabase.auth.signUp({
-        email,
+        email: email.trim().toLowerCase(),
         password,
         options: {
           data: {
-            name: name || '',
+            name: name ? name.trim() : '',
           },
         },
       });
@@ -199,6 +251,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signOut = async () => {
     try {
       setLoading(true);
+      
+      // Log security event
+      if (user) {
+        try {
+          await supabase.from('security_logs').insert({
+            user_id: user.id,
+            action: 'LOGOUT',
+            details: {}
+          });
+        } catch (logError) {
+          console.error('Failed to log security event:', logError);
+        }
+      }
+      
       await supabase.auth.signOut();
       setUser(null);
       setSession(null);

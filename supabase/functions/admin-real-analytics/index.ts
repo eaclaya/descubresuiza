@@ -1,4 +1,3 @@
-
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -26,30 +25,41 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    // Verificar autenticación
+    // Verify JWT token and get user
     const token = authHeader.replace('Bearer ', '');
     const { data: user, error: authError } = await supabaseClient.auth.getUser(token);
     
-    if (authError || !user) {
+    if (authError || !user?.user) {
+      console.error('Auth error:', authError);
       return new Response(JSON.stringify({ error: 'Unauthorized' }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
-    // Verificar si es admin
-    const isAdmin = user.user?.email?.endsWith('@admin.descubresuiza.com') || 
-                   user.user?.email === 'admin@descubresuiza.com' ||
-                   user.user?.email === 'info@descubresuiza.com';
+    // Check if user is admin using the new role system
+    const { data: isAdminResult, error: adminError } = await supabaseClient
+      .rpc('is_admin', { _user_id: user.user.id });
 
-    if (!isAdmin) {
+    if (adminError || !isAdminResult) {
+      console.error('Admin check failed:', adminError);
       return new Response(JSON.stringify({ error: 'Admin access required' }), {
         status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
-    // Obtener analíticas reales
+    // Log security event
+    await supabaseClient
+      .from('security_logs')
+      .insert({
+        user_id: user.user.id,
+        action: 'ADMIN_ANALYTICS_ACCESS',
+        details: { function: 'admin-real-analytics' },
+        ip_address: req.headers.get('x-forwarded-for') || 'unknown',
+        user_agent: req.headers.get('user-agent') || 'unknown'
+      });
+
     console.log('Fetching real analytics for admin:', user.user?.email);
 
     // Total de usuarios registrados
