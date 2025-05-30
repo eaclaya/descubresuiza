@@ -1,10 +1,9 @@
-
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageLayout from "@/components/PageLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -505,7 +504,7 @@ const Tours = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <PageLayout>
       <Helmet>
         <title>Tours en Suiza | Descubre Suiza</title>
         <meta 
@@ -517,8 +516,6 @@ const Tours = () => {
           content="tours suiza, excursiones suiza, visitar zurich, cataratas del rin, chocolate lindt, alpes suizos, tours privados, tours grupales" 
         />
       </Helmet>
-      
-      <Header />
       
       <main className="flex-grow">
         <section className="relative h-[60vh] bg-gradient-to-r from-red-600 to-red-700 text-white overflow-hidden">
@@ -858,7 +855,7 @@ const Tours = () => {
       </main>
       
       <Footer />
-    </div>
+    </PageLayout>
   );
 };
 

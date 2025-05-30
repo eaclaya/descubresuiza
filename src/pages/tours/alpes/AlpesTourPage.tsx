@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import TourDetail from "@/pages/TourDetail";
 import { useTranslation } from "react-i18next";
 import { alpesTourSchema } from "@/utils/schemaData";
+import PageLayout from "@/components/PageLayout";
 
 const TourAlpesDetail = () => {
   const { t, i18n } = useTranslation();
@@ -14,7 +15,7 @@ const TourAlpesDetail = () => {
   }, []);
   
   return (
-    <>
+    <PageLayout>
       <Helmet>
         <title>{t('seo.alpsTitle')}</title>
         <meta 
@@ -52,7 +53,7 @@ const TourAlpesDetail = () => {
         makeStickyBookingForm={true}
         tourImage="/lovable-uploads/2eca5d62-53c7-47ea-a14a-04cca3059383.png"
       />
-    </>
+    </PageLayout>
   );
 };
 

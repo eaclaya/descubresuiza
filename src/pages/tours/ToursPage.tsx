@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageLayout from "@/components/PageLayout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToursList } from "./components/ToursList";
 import { TourFilters } from "./components/TourFilters";
@@ -81,7 +81,7 @@ const Tours = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <PageLayout>
       <Helmet>
         <title>Tours en Suiza | Descubre Suiza</title>
         <meta 
@@ -93,8 +93,6 @@ const Tours = () => {
           content="tours suiza, excursiones suiza, visitar zurich, alpes suizos, tours privados, tours grupales, tours personalizados" 
         />
       </Helmet>
-      
-      <Header />
       
       <main className="flex-grow">
         {/* Hero section */}
@@ -218,7 +216,7 @@ const Tours = () => {
       </main>
       
       <Footer />
-    </div>
+    </PageLayout>
   );
 };
 
