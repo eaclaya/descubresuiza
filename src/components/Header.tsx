@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "./AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
 import ImageWithFallback from "./ImageWithFallback";
-import { MainNavigation } from "./navigation/MainNavigation";
+import { DesktopNav } from "./navigation/DesktopNav";
 import MobileNav from "./navigation/MobileNav";
 import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
@@ -27,7 +27,7 @@ const Header = () => {
   const { scrolled, showScrollTop, scrollProgress, scrollToTop } = useScrollState();
   const { cartItemCount } = useCartState();
   
-  // Fix: More precise homepage detection
+  // Improved homepage detection
   const isHomePage = location.pathname === "/" || 
                      location.pathname === `/${currentLanguage.code}` ||
                      location.pathname === "/es" ||
@@ -65,19 +65,27 @@ const Header = () => {
     setIsMenuOpen(false);
   };
 
-  // Fix: Improved transparency logic
+  // Fixed transparency logic - true transparency on homepage when not scrolled
   const isTransparent = isHomePage && !scrolled;
   
+  // Dynamic header classes with improved glassmorphism
   const headerClasses = cn(
     "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out h-20",
     isTransparent 
-      ? "bg-transparent backdrop-blur-none border-transparent" 
-      : "bg-white/95 backdrop-blur-lg shadow-lg border-b border-gray-200/50"
+      ? "bg-transparent backdrop-blur-none shadow-none border-transparent" 
+      : "bg-white/90 backdrop-blur-xl shadow-lg border-b border-gray-200/30"
   );
 
-  // Fix: Better color logic for transparent state
-  const textColorClass = isTransparent ? "text-white" : "text-gray-900";
-  const iconColorClass = isTransparent ? "text-white" : "text-gray-700";
+  // Improved color logic for better contrast
+  const getTextColor = () => {
+    if (isTransparent) return "text-white drop-shadow-lg";
+    return "text-gray-900";
+  };
+
+  const getIconColor = () => {
+    if (isTransparent) return "text-white drop-shadow-lg";
+    return "text-gray-700";
+  };
 
   return (
     <>
@@ -89,9 +97,12 @@ const Header = () => {
       >
         {/* Progress bar - only show when scrolled */}
         {scrolled && (
-          <div 
+          <motion.div 
             className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-red-500 via-red-600 to-red-700 transition-all duration-300 shadow-sm"
             style={{ width: `${scrollProgress}%` }}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.3 }}
           />
         )}
         
@@ -107,13 +118,16 @@ const Header = () => {
                 <ImageWithFallback 
                   src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
                   alt="Logo Descubre Suiza" 
-                  className="h-12 w-auto transition-all duration-500 group-hover:brightness-110 group-hover:drop-shadow-lg" 
+                  className={cn(
+                    "h-12 w-auto transition-all duration-500 group-hover:brightness-110",
+                    isTransparent ? "filter drop-shadow-lg" : ""
+                  )}
                   fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
                 />
               </Link>
             </motion.div>
             
-            {/* Desktop Navigation */}
+            {/* Desktop Navigation - Now using DesktopNav with subcategories */}
             <div className="hidden xl:flex-grow xl:flex xl:justify-center xl:mx-8">
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
@@ -121,15 +135,15 @@ const Header = () => {
                 transition={{ delay: 0.3, duration: 0.6 }}
                 className="relative"
               >
-                {/* Subtle glassmorphism background only when transparent */}
+                {/* Enhanced glassmorphism background only when transparent */}
                 {isTransparent && (
-                  <div className="absolute inset-0 bg-black/10 backdrop-blur-sm rounded-2xl border border-white/10" />
+                  <div className="absolute inset-0 bg-black/5 backdrop-blur-sm rounded-2xl border border-white/10 shadow-lg" />
                 )}
-                <MainNavigation 
-                  textColor={textColorClass}
+                <DesktopNav 
+                  className="relative z-10 px-4 py-2"
                   isScrolled={scrolled}
                   isHomePage={isHomePage}
-                  className="relative z-10"
+                  navTextColor={getTextColor()}
                 />
               </motion.div>
             </div>
@@ -146,9 +160,9 @@ const Header = () => {
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
                   "p-3 rounded-full transition-all duration-300 group relative overflow-hidden", 
-                  iconColorClass,
+                  getIconColor(),
                   isTransparent 
-                    ? "hover:bg-white/20 hover:backdrop-blur-md" 
+                    ? "hover:bg-white/20 hover:backdrop-blur-md hover:shadow-lg" 
                     : "hover:bg-gray-100 hover:text-red-600"
                 )} 
                 whileHover={{ scale: 1.1 }}
@@ -159,7 +173,7 @@ const Header = () => {
               
               {/* Language Selector */}
               <LanguageSelector 
-                isScrolled={!isTransparent} 
+                isScrolled={scrolled} 
                 isHomePage={isHomePage} 
               />
               
@@ -173,7 +187,7 @@ const Header = () => {
                 cartItemCount={cartItemCount} 
               />
               
-              {/* CTA Button */}
+              {/* Enhanced CTA Button */}
               <motion.div 
                 whileHover={{ scale: 1.05, y: -2 }} 
                 whileTap={{ scale: 0.98 }}
@@ -181,7 +195,8 @@ const Header = () => {
                 <Button 
                   className={cn(
                     "bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-semibold px-8 py-3 text-sm shadow-xl hover:shadow-2xl transition-all duration-500 rounded-full",
-                    "border border-red-500/20 backdrop-blur-sm relative overflow-hidden group"
+                    "border border-red-500/20 backdrop-blur-sm relative overflow-hidden group",
+                    isTransparent && "shadow-2xl drop-shadow-lg"
                   )}
                   onClick={() => navigate('/tours')} 
                   size="sm"
@@ -204,8 +219,10 @@ const Header = () => {
                 onClick={() => setSearchOpen(!searchOpen)} 
                 className={cn(
                   "p-2.5 rounded-full transition-all duration-300", 
-                  iconColorClass,
-                  isTransparent ? "hover:bg-white/20" : "hover:bg-gray-100"
+                  getIconColor(),
+                  isTransparent 
+                    ? "hover:bg-white/20 hover:backdrop-blur-md" 
+                    : "hover:bg-gray-100"
                 )} 
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
@@ -218,8 +235,10 @@ const Header = () => {
                 type="button" 
                 className={cn(
                   "p-2.5 rounded-full transition-all duration-300 relative overflow-hidden", 
-                  iconColorClass,
-                  isTransparent ? "hover:bg-white/20" : "hover:bg-gray-100"
+                  getIconColor(),
+                  isTransparent 
+                    ? "hover:bg-white/20 hover:backdrop-blur-md" 
+                    : "hover:bg-gray-100"
                 )} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 whileHover={{ scale: 1.1 }}
@@ -248,14 +267,15 @@ const Header = () => {
           </div>
         </div>
         
-        {/* Search Bar */}
+        {/* Enhanced Search Bar */}
         <AnimatePresence>
           {searchOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
+              initial={{ opacity: 0, y: -20, height: 0 }}
+              animate={{ opacity: 1, y: 0, height: "auto" }}
+              exit={{ opacity: 0, y: -20, height: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="border-t border-gray-200/30"
             >
               <SearchBar isOpen={searchOpen} />
             </motion.div>
