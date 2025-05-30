@@ -16,16 +16,6 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { TopNav } from "./navigation/TopNav";
 import { useLanguage } from "@/hooks/useLanguage";
 
-const languages = [
-  { code: 'es', name: 'Español' }, 
-  { code: 'en', name: 'English' }
-];
-
-type Language = {
-  code: string;
-  name: string;
-};
-
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -38,11 +28,9 @@ const Header = () => {
   const [cartItemCount, setCartItemCount] = useState(0);
   const isMobile = useIsMobile();
   const isHomePage = location.pathname === "/";
-  const isSmallScreen = window.innerWidth < 768; // Para determinar pantallas pequeñas
-  const isMediumScreen = !isMobile && window.innerWidth < 1280; // Para determinar pantallas medianas
   const { currentLanguage, languages, changeLanguage } = useLanguage();
 
-  // Evitar scroll cuando el menú está abierto y aplicar a body
+  // Evitar scroll cuando el menú está abierto
   useEffect(() => {
     if (isMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -63,6 +51,7 @@ const Header = () => {
     };
   }, [isMenuOpen]);
 
+  // Actualizar contador del carrito
   useEffect(() => {
     const updateCartCount = () => {
       try {
@@ -83,6 +72,7 @@ const Header = () => {
     };
   }, []);
 
+  // Control de scroll mejorado
   useEffect(() => {
     const handleScroll = () => {
       const offset = window.scrollY;
@@ -91,8 +81,8 @@ const Header = () => {
       
       setScrollProgress(progress * 100);
       
-      // Reducir el umbral de scroll para detectar mejor cuando estamos en la parte superior
-      if (offset > 10) {
+      // Scroll más sensible para mejor detección
+      if (offset > 5) {
         setScrolled(true);
       } else {
         setScrolled(false);
@@ -105,14 +95,14 @@ const Header = () => {
       }
     };
     
-    window.addEventListener('scroll', handleScroll);
-    // Ejecutar inmediatamente para establecer el estado inicial
-    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // Ejecutar inmediatamente
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
+  // Cerrar menús al cambiar de página
   useEffect(() => {
     setIsMenuOpen(false);
     setSearchOpen(false);
@@ -148,57 +138,108 @@ const Header = () => {
     });
   };
 
-  // Colores SIEMPRE negros para los iconos y textos del header, sin importar el scroll ni la página
-  const textColorClass = "text-black";
-  const iconColorClass = "text-black";
+  // Configuración de colores y estilos mejorados
+  const isTransparent = !scrolled && isHomePage;
   
-  // Header background: COMPLETAMENTE transparente cuando no hay scroll y es homepage
-  const headerBgClass = !scrolled && isHomePage 
-    ? "" // Completamente transparente, sin ninguna clase de fondo
+  // Colores dinámicos basados en el estado
+  const textColorClass = isTransparent ? "text-white" : "text-gray-900";
+  const iconColorClass = isTransparent ? "text-white" : "text-gray-700";
+  
+  // Header background mejorado con glassmorphism
+  const headerBgClass = isTransparent 
+    ? "bg-transparent" 
     : scrolled 
-      ? "bg-white shadow-md" 
-      : "bg-white bg-opacity-95 backdrop-blur-sm";
+      ? "bg-white/95 backdrop-blur-md shadow-lg shadow-black/5 border-b border-white/20" 
+      : "bg-white/90 backdrop-blur-sm";
 
   return (
     <>
-      <header className={cn("fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full py-2", headerBgClass)} style={{height: "80px"}}>
+      <motion.header 
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out w-full",
+          headerBgClass
+        )} 
+        style={{ height: "80px" }}
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
+        {/* Barra de progreso de scroll sutil */}
+        <div 
+          className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-red-500 to-red-600 transition-all duration-300"
+          style={{ width: `${scrollProgress}%` }}
+        />
+        
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full">
           <div className="flex justify-between items-center h-full">
-            <div className="flex-shrink-0">
-              <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
-                <motion.div whileHover={{ scale: 1.05 }} transition={{ type: 'spring', stiffness: 400, damping: 10 }}>
-                  <ImageWithFallback 
-                    src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
-                    alt="Logo Descubre Suiza" 
-                    className="h-10 w-auto" 
-                    fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
-                  />
-                </motion.div>
+            {/* Logo mejorado */}
+            <motion.div 
+              className="flex-shrink-0"
+              whileHover={{ scale: 1.05 }} 
+              transition={{ type: 'spring', stiffness: 400, damping: 10 }}
+            >
+              <Link to="/" className="flex items-center group" aria-label="Descubre Suiza - Página principal">
+                <ImageWithFallback 
+                  src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
+                  alt="Logo Descubre Suiza" 
+                  className="h-10 w-auto transition-all duration-300 group-hover:brightness-110" 
+                  fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
+                />
               </Link>
-            </div>
+            </motion.div>
             
-            {/* Nav para pantalla grande (xl) */}
-            <div className={cn("hidden xl:flex-grow xl:flex xl:justify-center", isMobile ? "hidden" : "xl:mx-4")}>
-              <DesktopNav isScrolled={scrolled} isHomePage={isHomePage} navTextColor={textColorClass} />
-            </div>
-            
-            {/* Nav para pantalla mediana (md a lg) - Elementos principales */}
-            <div className={cn("hidden md:flex lg:flex xl:hidden flex-grow justify-center")}>
-              <TopNav />
-            </div>
-            
-            <div className={cn("hidden xl:flex items-center space-x-2 lg:space-x-4")}>
-              <button 
-                onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
-                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
-                aria-expanded={searchOpen}
+            {/* Navegación desktop mejorada */}
+            <div className={cn("hidden xl:flex-grow xl:flex xl:justify-center xl:mx-4")}>
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.4 }}
               >
-                <Search className={cn("h-5 w-5", iconColorClass)} />
-              </button>
+                <DesktopNav 
+                  isScrolled={scrolled} 
+                  isHomePage={isHomePage} 
+                  navTextColor={textColorClass} 
+                />
+              </motion.div>
+            </div>
+            
+            {/* Navegación mediana */}
+            <div className={cn("hidden md:flex lg:flex xl:hidden flex-grow justify-center")}>
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.4 }}
+              >
+                <TopNav />
+              </motion.div>
+            </div>
+            
+            {/* Controles desktop mejorados */}
+            <motion.div 
+              className={cn("hidden xl:flex items-center space-x-3")}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.4, duration: 0.4 }}
+            >
+              <motion.button 
+                onClick={() => setSearchOpen(!searchOpen)} 
+                className={cn(
+                  "p-2 rounded-full transition-all duration-300 hover:scale-110", 
+                  iconColorClass,
+                  isTransparent 
+                    ? "hover:bg-white/10 hover:text-white" 
+                    : "hover:bg-gray-100 hover:text-red-600"
+                )} 
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Search className="h-5 w-5" />
+              </motion.button>
+              
               <LanguageSelector 
-                isScrolled={true} // SIEMPRE negro
-                isHomePage={false} // SIEMPRE negro
+                isScrolled={!isTransparent} 
+                isHomePage={isHomePage} 
               />
               
               <UserMenu 
@@ -210,30 +251,43 @@ const Header = () => {
                 cartItemCount={cartItemCount} 
               />
               
-              <Button 
-                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
-                onClick={() => navigate('/tours')} 
-                size="sm"
-              >
-                Reservar
-              </Button>
-            </div>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Button 
+                  className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-medium px-6 py-2 text-sm shadow-lg hover:shadow-xl transition-all duration-300" 
+                  onClick={() => navigate('/tours')} 
+                  size="sm"
+                >
+                  Reservar
+                </Button>
+              </motion.div>
+            </motion.div>
             
-            {/* Iconos para pantallas md-lg */}
-            <div className={cn("hidden md:flex lg:flex xl:hidden items-center space-x-2")}>
+            {/* Controles para pantallas medianas */}
+            <motion.div 
+              className={cn("hidden md:flex lg:flex xl:hidden items-center space-x-2")}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.4, duration: 0.4 }}
+            >
               <LanguageSelector 
-                isScrolled={true} // SIEMPRE negro
-                isHomePage={false} // SIEMPRE negro
+                isScrolled={!isTransparent} 
+                isHomePage={isHomePage} 
               />
               
-              <button 
+              <motion.button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
-                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
-                aria-expanded={searchOpen}
+                className={cn(
+                  "p-2 rounded-full transition-all duration-300", 
+                  iconColorClass,
+                  isTransparent 
+                    ? "hover:bg-white/10 hover:text-white" 
+                    : "hover:bg-gray-100 hover:text-red-600"
+                )} 
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
               >
-                <Search className={cn("h-5 w-5", iconColorClass)} />
-              </button>
+                <Search className="h-5 w-5" />
+              </motion.button>
               
               <UserMenu 
                 user={user} 
@@ -245,74 +299,85 @@ const Header = () => {
                 minimal={true}
               />
               
-              <Button 
-                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
-                onClick={() => navigate('/tours')} 
-                size="sm"
-              >
-                Reservar
-              </Button>
-              
-              <button 
-                type="button" 
-                className={cn("md:hidden lg:flex p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
-                onClick={() => setIsMenuOpen(!isMenuOpen)} 
-                aria-expanded={isMenuOpen} 
-                aria-label="Menú principal"
-              >
-                <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
-                {isMenuOpen ? (
-                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                ) : (
-                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>
-                )}
-              </button>
-            </div>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Button 
+                  className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-medium px-4 py-2 text-sm shadow-lg" 
+                  onClick={() => navigate('/tours')} 
+                  size="sm"
+                >
+                  Reservar
+                </Button>
+              </motion.div>
+            </motion.div>
             
-            {/* Botones para móvil */}
-            <div className={cn("flex items-center space-x-3 md:hidden")}>
-              <button 
+            {/* Controles móviles mejorados */}
+            <motion.div 
+              className={cn("flex items-center space-x-3 md:hidden")}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.4, duration: 0.4 }}
+            >
+              <motion.button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
-                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
-                aria-expanded={searchOpen}
+                className={cn(
+                  "p-2 rounded-full transition-all duration-300", 
+                  iconColorClass,
+                  isTransparent 
+                    ? "hover:bg-white/10 hover:text-white" 
+                    : "hover:bg-gray-100 hover:text-red-600"
+                )} 
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
               >
-                <Search className={cn("h-5 w-5", iconColorClass)} />
-              </button>
+                <Search className="h-5 w-5" />
+              </motion.button>
               
-              <button 
+              <motion.button 
                 type="button" 
-                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
+                className={cn(
+                  "p-2 rounded-full transition-all duration-300", 
+                  iconColorClass,
+                  isTransparent 
+                    ? "hover:bg-white/10 hover:text-white" 
+                    : "hover:bg-gray-100 hover:text-red-600"
+                )} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
-                aria-expanded={isMenuOpen} 
-                aria-label="Menú principal"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
-                {isMenuOpen ? (
-                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                ) : (
-                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>
-                )}
-              </button>
-            </div>
+                <motion.div
+                  animate={isMenuOpen ? "open" : "closed"}
+                  variants={{
+                    open: { rotate: 180 },
+                    closed: { rotate: 0 }
+                  }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {isMenuOpen ? (
+                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  ) : (
+                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                  )}
+                </motion.div>
+              </motion.button>
+            </motion.div>
           </div>
         </div>
         
+        {/* Barra de búsqueda mejorada */}
         <div className="absolute w-full">
           <AnimatePresence>
             {searchOpen && <SearchBar isOpen={searchOpen} />}
           </AnimatePresence>
         </div>
-      </header>
+      </motion.header>
       
+      {/* Menú móvil mejorado */}
       <AnimatePresence>
         {isMenuOpen && (
           <MobileNav 
@@ -330,48 +395,49 @@ const Header = () => {
         )}
       </AnimatePresence>
       
+      {/* Botón scroll to top mejorado */}
       <AnimatePresence>
         {showScrollTop && (
           <motion.div 
-            initial={{ opacity: 0, y: 20 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            exit={{ opacity: 0, y: 20 }} 
+            initial={{ opacity: 0, y: 20, scale: 0.8 }} 
+            animate={{ opacity: 1, y: 0, scale: 1 }} 
+            exit={{ opacity: 0, y: 20, scale: 0.8 }} 
             transition={{ duration: 0.3 }} 
             className="fixed bottom-6 right-6 z-30 flex flex-col items-center"
           >
             <div className="relative w-12 h-12">
               <svg 
-                className="w-12 h-12 absolute" 
+                className="w-12 h-12 absolute transform -rotate-90" 
                 viewBox="0 0 36 36"
               >
                 <circle 
                   className="stroke-current text-gray-300" 
-                  strokeWidth="3" 
+                  strokeWidth="2" 
                   fill="transparent" 
                   r="16" 
                   cx="18" 
                   cy="18"
                 />
                 <circle 
-                  className="stroke-current text-sky-500" 
-                  strokeWidth="3" 
+                  className="stroke-current text-red-500" 
+                  strokeWidth="2" 
                   strokeLinecap="round" 
                   strokeDasharray={`${scrollProgress}, 100`} 
                   fill="transparent" 
                   r="16" 
                   cx="18" 
-                  cy="18" 
-                  transform="rotate(-90 18 18)"
+                  cy="18"
                 />
               </svg>
-              <button
-                className="absolute top-0 left-0 right-0 bottom-0 bg-red-600 text-white rounded-full shadow-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-sky-500 flex items-center justify-center"
+              <motion.button
+                className="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-full shadow-xl hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center transition-all duration-300"
                 onClick={scrollToTop} 
-                aria-label="Volver arriba"
-                style={{ width: "calc(100% - 6px)", height: "calc(100% - 6px)", margin: "3px" }}
+                style={{ width: "calc(100% - 4px)", height: "calc(100% - 4px)", margin: "2px" }}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <ChevronUp size={20} />
-              </button>
+              </motion.button>
             </div>
           </motion.div>
         )}
