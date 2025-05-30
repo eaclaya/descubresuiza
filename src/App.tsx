@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -66,7 +67,6 @@ const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   return children;
 };
 
-// Import the new AdminProtectedRoute
 import { AdminProtectedRoute } from "./components/security/AdminProtectedRoute";
 
 const queryClient = new QueryClient({
@@ -80,7 +80,7 @@ const queryClient = new QueryClient({
 
 const AppRoutes = () => {
   return (
-    <>
+    <div className="min-h-screen w-full">
       <SwissProgressBar />
       <Header />
       <Routes>
@@ -187,7 +187,7 @@ const AppRoutes = () => {
         
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </>
+    </div>
   );
 };
 
