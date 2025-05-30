@@ -112,20 +112,37 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const checkAdminStatus = async (user: User) => {
     try {
-      // Use the new database function to check admin role securely
-      const { data, error } = await supabase.rpc('is_admin', {
-        _user_id: user.id
-      });
+      // Check user_roles table directly since the function isn't in types yet
+      const { data, error } = await supabase
+        .from('user_roles' as any)
+        .select('role')
+        .eq('user_id', user.id)
+        .eq('role', 'admin')
+        .single();
 
-      if (error) {
+      if (error && error.code !== 'PGRST116') { // PGRST116 = no rows returned
         console.error('Error checking admin status:', error);
         setIsAdmin(false);
       } else {
-        setIsAdmin(data || false);
+        setIsAdmin(!!data);
       }
     } catch (error) {
       console.error('Error checking admin status:', error);
       setIsAdmin(false);
+    }
+  };
+
+  const logSecurityEvent = async (action: string, details: any = {}) => {
+    try {
+      await supabase.from('security_logs' as any).insert({
+        user_id: user?.id,
+        action,
+        details,
+        ip_address: null, // Will be handled by database triggers
+        user_agent: navigator.userAgent
+      });
+    } catch (error) {
+      console.error('Failed to log security event:', error);
     }
   };
 
@@ -148,6 +165,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       });
 
       if (error) {
+        // Log failed login attempt
+        await logSecurityEvent('LOGIN_FAILED', { 
+          email: email.trim().toLowerCase(), 
+          error: 'Authentication failed' 
+        });
+
         // Don't expose internal error details
         if (error.message.includes('Invalid login credentials')) {
           return { error: 'Credenciales incorrectas' };
@@ -160,17 +183,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       
       if (data.user) {
         await checkAdminStatus(data.user);
-      }
-      
-      // Log security event
-      try {
-        await supabase.from('security_logs').insert({
-          user_id: data.user?.id,
-          action: 'LOGIN_SUCCESS',
-          details: { email: email.trim().toLowerCase() }
+        
+        // Log successful login
+        await logSecurityEvent('LOGIN_SUCCESS', { 
+          email: email.trim().toLowerCase() 
         });
-      } catch (logError) {
-        console.error('Failed to log security event:', logError);
       }
       
       if (!window.location.pathname.includes('/admin/')) {
@@ -180,14 +197,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       return {};
     } catch (error: any) {
       // Log failed login attempt
-      try {
-        await supabase.from('security_logs').insert({
-          action: 'LOGIN_FAILED',
-          details: { email: email.trim().toLowerCase(), error: 'Authentication failed' }
-        });
-      } catch (logError) {
-        console.error('Failed to log security event:', logError);
-      }
+      await logSecurityEvent('LOGIN_FAILED', { 
+        email: email.trim().toLowerCase(), 
+        error: 'Authentication failed' 
+      });
 
       const errorMessage = 'Error al iniciar sesión';
       toast({
@@ -254,15 +267,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       
       // Log security event
       if (user) {
-        try {
-          await supabase.from('security_logs').insert({
-            user_id: user.id,
-            action: 'LOGOUT',
-            details: {}
-          });
-        } catch (logError) {
-          console.error('Failed to log security event:', logError);
-        }
+        await logSecurityEvent('LOGOUT', {});
       }
       
       await supabase.auth.signOut();

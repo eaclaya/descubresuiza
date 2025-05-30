@@ -1,3 +1,4 @@
+
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -38,11 +39,22 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     // Check if user is admin using the new role system
-    const { data: isAdminResult, error: adminError } = await supabaseClient
-      .rpc('is_admin', { _user_id: user.user.id });
+    const { data: adminCheck, error: adminError } = await supabaseClient
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', user.user.id)
+      .eq('role', 'admin')
+      .single();
 
-    if (adminError || !isAdminResult) {
+    if (adminError && adminError.code !== 'PGRST116') {
       console.error('Admin check failed:', adminError);
+      return new Response(JSON.stringify({ error: 'Admin access required' }), {
+        status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (!adminCheck) {
       return new Response(JSON.stringify({ error: 'Admin access required' }), {
         status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },

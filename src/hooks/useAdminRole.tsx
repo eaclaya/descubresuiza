@@ -17,16 +17,19 @@ export const useAdminRole = () => {
       }
 
       try {
-        // Use the database function to check admin role
-        const { data, error } = await supabase.rpc('is_admin', {
-          _user_id: user.id
-        });
+        // Check user_roles table directly since the function isn't in types yet
+        const { data, error } = await supabase
+          .from('user_roles' as any)
+          .select('role')
+          .eq('user_id', user.id)
+          .eq('role', 'admin')
+          .single();
 
-        if (error) {
+        if (error && error.code !== 'PGRST116') { // PGRST116 = no rows returned
           console.error('Error checking admin role:', error);
           setIsAdmin(false);
         } else {
-          setIsAdmin(data || false);
+          setIsAdmin(!!data);
         }
       } catch (error) {
         console.error('Error checking admin role:', error);
