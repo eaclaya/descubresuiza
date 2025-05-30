@@ -27,7 +27,11 @@ const Header = () => {
   const { scrolled, showScrollTop, scrollProgress, scrollToTop } = useScrollState();
   const { cartItemCount } = useCartState();
   
-  const isHomePage = location.pathname === "/" || location.pathname === `/${currentLanguage.code}`;
+  // Fix: More precise homepage detection
+  const isHomePage = location.pathname === "/" || 
+                     location.pathname === `/${currentLanguage.code}` ||
+                     location.pathname === "/es" ||
+                     location.pathname === "/en";
 
   // Prevent body scroll when mobile menu is open
   useEffect(() => {
@@ -61,16 +65,17 @@ const Header = () => {
     setIsMenuOpen(false);
   };
 
-  // Improved dynamic styling
-  const isTransparent = !scrolled && isHomePage;
+  // Fix: Improved transparency logic
+  const isTransparent = isHomePage && !scrolled;
   
   const headerClasses = cn(
-    "fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-out h-20",
+    "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out h-20",
     isTransparent 
-      ? "bg-transparent" 
-      : "bg-white/90 backdrop-blur-xl shadow-xl border-b border-white/10"
+      ? "bg-transparent backdrop-blur-none border-transparent" 
+      : "bg-white/95 backdrop-blur-lg shadow-lg border-b border-gray-200/50"
   );
 
+  // Fix: Better color logic for transparent state
   const textColorClass = isTransparent ? "text-white" : "text-gray-900";
   const iconColorClass = isTransparent ? "text-white" : "text-gray-700";
 
@@ -82,15 +87,17 @@ const Header = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
-        {/* Elegant progress bar */}
-        <div 
-          className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-red-500 via-red-600 to-red-700 transition-all duration-500 shadow-lg"
-          style={{ width: `${scrollProgress}%` }}
-        />
+        {/* Progress bar - only show when scrolled */}
+        {scrolled && (
+          <div 
+            className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-red-500 via-red-600 to-red-700 transition-all duration-300 shadow-sm"
+            style={{ width: `${scrollProgress}%` }}
+          />
+        )}
         
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full">
           <div className="flex justify-between items-center h-full">
-            {/* Enhanced Logo */}
+            {/* Logo */}
             <motion.div 
               className="flex-shrink-0 z-10"
               whileHover={{ scale: 1.05 }} 
@@ -106,7 +113,7 @@ const Header = () => {
               </Link>
             </motion.div>
             
-            {/* Desktop Navigation - Enhanced */}
+            {/* Desktop Navigation */}
             <div className="hidden xl:flex-grow xl:flex xl:justify-center xl:mx-8">
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
@@ -114,9 +121,9 @@ const Header = () => {
                 transition={{ delay: 0.3, duration: 0.6 }}
                 className="relative"
               >
-                {/* Glassmorphism background for navigation */}
+                {/* Subtle glassmorphism background only when transparent */}
                 {isTransparent && (
-                  <div className="absolute inset-0 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 shadow-2xl" />
+                  <div className="absolute inset-0 bg-black/10 backdrop-blur-sm rounded-2xl border border-white/10" />
                 )}
                 <MainNavigation 
                   textColor={textColorClass}
@@ -127,7 +134,7 @@ const Header = () => {
               </motion.div>
             </div>
             
-            {/* Enhanced Desktop Controls */}
+            {/* Desktop Controls */}
             <motion.div 
               className="hidden xl:flex items-center space-x-4"
               initial={{ opacity: 0, x: 30 }}
@@ -144,11 +151,10 @@ const Header = () => {
                     ? "hover:bg-white/20 hover:backdrop-blur-md" 
                     : "hover:bg-gray-100 hover:text-red-600"
                 )} 
-                whileHover={{ scale: 1.1, rotateZ: 5 }}
+                whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
               >
                 <Search className="h-5 w-5 transition-transform group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-r from-red-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-full" />
               </motion.button>
               
               {/* Language Selector */}
@@ -167,7 +173,7 @@ const Header = () => {
                 cartItemCount={cartItemCount} 
               />
               
-              {/* Enhanced CTA Button */}
+              {/* CTA Button */}
               <motion.div 
                 whileHover={{ scale: 1.05, y: -2 }} 
                 whileTap={{ scale: 0.98 }}
@@ -186,7 +192,7 @@ const Header = () => {
               </motion.div>
             </motion.div>
             
-            {/* Enhanced Mobile Controls */}
+            {/* Mobile Controls */}
             <motion.div 
               className="flex items-center space-x-3 xl:hidden"
               initial={{ opacity: 0, x: 30 }}
@@ -207,7 +213,7 @@ const Header = () => {
                 <Search className="h-5 w-5" />
               </motion.button>
               
-              {/* Enhanced Mobile Menu Button */}
+              {/* Mobile Menu Button */}
               <motion.button 
                 type="button" 
                 className={cn(
@@ -242,7 +248,7 @@ const Header = () => {
           </div>
         </div>
         
-        {/* Enhanced Search Bar */}
+        {/* Search Bar */}
         <AnimatePresence>
           {searchOpen && (
             <motion.div
@@ -257,7 +263,7 @@ const Header = () => {
         </AnimatePresence>
       </motion.header>
       
-      {/* Enhanced Mobile Menu */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {isMenuOpen && (
           <MobileNav 
@@ -275,7 +281,7 @@ const Header = () => {
         )}
       </AnimatePresence>
       
-      {/* Enhanced Scroll to Top Button */}
+      {/* Scroll to Top Button */}
       <ScrollToTopButton 
         show={showScrollTop}
         scrollProgress={scrollProgress}
