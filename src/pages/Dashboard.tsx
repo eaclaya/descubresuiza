@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet-async";
 import { useNavigate, Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/components/AuthContext";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ReservationsList from "@/components/dashboard/ReservationsList";
 import FavoritesList from "@/components/dashboard/FavoritesList";
@@ -23,6 +22,7 @@ import QuotesList from "@/components/dashboard/QuotesList";
 import { useFavoriteTours } from "@/hooks/use-favorite-tours";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import PageLayout from "@/components/PageLayout";
 
 const Dashboard = () => {
   const { t, i18n } = useTranslation();
@@ -88,21 +88,19 @@ const Dashboard = () => {
   if (!displayName) displayName = "Aventurero";
   
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
+    <PageLayout className="min-h-screen flex flex-col bg-gray-50 pt-28 md:pt-32">
       <Helmet>
         <title>{t('userMenu.dashboard')} | Descubre Suiza</title>
         <meta name="description" content={t('dashboard.manageRequests')} />
         <meta name="robots" content="noindex" />
       </Helmet>
       
-      <Header />
-
       {/* Swiss Progress Bar */}
       <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
         <SwissProgressBar />
       </div>
       
-      <main className="flex-grow pt-28 md:pt-32 pb-10">
+      <main className="flex-grow pb-10">
         <div className="container mx-auto px-2 sm:px-4 lg:px-8 max-w-4xl md:max-w-7xl">
           <div className="mb-8">
             <h1 className="text-2xl md:text-3xl font-bold mb-2 text-gray-900">
@@ -255,9 +253,12 @@ const Dashboard = () => {
             <TabsContent value="quotes" className="mt-6" id="quotes">
               <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
                 <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.budgets')}</h2>
-                <QuotesList />
+                <QuotesList 
+                  quotes={quotes}
+                  loading={quotesLoading}
+                />
                 {quotesError && (
-                  <p className="text-red-500 mt-4">{t('dashboard.couldNotLoadQuotes') || 'No se pudieron cargar los presupuestos.'}</p>
+                  <p className="text-red-500 mt-4">{t('quotes.couldNotLoad')}</p>
                 )}
               </div>
             </TabsContent>
@@ -265,7 +266,7 @@ const Dashboard = () => {
             {/* Beneficios del Cliente */}
             <TabsContent value="benefits" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
-                <h2 className="text-xl md:text-2xl font-bold mb-4">Mis Ventajas</h2>
+                <h2 className="text-xl md:text-2xl font-bold mb-4">Mis Ventajas VIP</h2>
                 <CustomerBenefits />
               </div>
             </TabsContent>
@@ -275,7 +276,7 @@ const Dashboard = () => {
               <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
                 <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.favorites')}</h2>
                 <FavoritesList
-                  favorites={favoriteTours}
+                  favoriteTours={favoriteTours}
                   loading={favoritesLoading}
                 />
               </div>
@@ -285,7 +286,7 @@ const Dashboard = () => {
             <TabsContent value="profile" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
                 <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.profile')}</h2>
-                <ProfileEditor />
+                <ProfileEditor user={user} />
               </div>
             </TabsContent>
           </Tabs>
@@ -313,7 +314,7 @@ const Dashboard = () => {
         </div>
       </main>
       <Footer />
-    </div>
+    </PageLayout>
   );
 };
 

@@ -1,13 +1,12 @@
-
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star, CheckCircle2, Award } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useTranslation } from "react-i18next";
+import PageLayout from "@/components/PageLayout";
 
 const Flota = () => {
   const { t } = useTranslation();
@@ -23,15 +22,13 @@ const Flota = () => {
     setCurrentSlide(prev => prev === 0 ? vehicleImages.length - 1 : prev - 1);
   };
   return (
-    <>
+    <PageLayout className="pt-20">
       <Helmet>
         <title>{t("flota.title") + " | Descubre Suiza"}</title>
         <meta name="description" content={t("flota.description")} />
       </Helmet>
 
-      <Header />
-
-      <main className="pt-10 py-0">
+      <main className="py-0">
         {/* Banner principal */}
         <section className="bg-gradient-to-r from-red-700 to-red-900 py-16 md:py-24">
           <div className="container mx-auto px-4">
@@ -187,10 +184,11 @@ const Flota = () => {
             </div>
           </div>
         </section>
-        {/* Sección de información adicional */}
       </main>
+      
       <Footer />
-    </>
+    </PageLayout>
   );
 };
+
 export default Flota;
