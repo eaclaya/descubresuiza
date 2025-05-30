@@ -4,17 +4,15 @@ import { motion } from 'framer-motion';
 import { XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import PageLayout from '@/components/PageLayout';
 
 export default function PaymentCanceled() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      
-      <main className="flex-grow container mx-auto px-4 py-8 mt-8">
+    <PageLayout className="min-h-screen flex flex-col">
+      <main className="flex-grow container mx-auto px-4 py-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -48,6 +46,6 @@ export default function PaymentCanceled() {
       </main>
 
       <Footer />
-    </div>
+    </PageLayout>
   );
 }

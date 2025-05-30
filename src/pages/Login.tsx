@@ -66,7 +66,8 @@ const Login = () => {
     setError("");
 
     try {
-      await signUp(email, password, `${firstName} ${lastName}`.trim());
+      const fullName = `${firstName} ${lastName}`.trim();
+      await signUp(email, password, fullName);
       toast({
         title: t("auth.registerSuccess"),
         description: t("auth.checkEmail"),
@@ -80,7 +81,7 @@ const Login = () => {
   };
 
   return (
-    <PageLayout className="min-h-screen bg-gradient-to-br from-red-50 to-red-100 pt-20">
+    <PageLayout className="min-h-screen bg-gradient-to-br from-red-50 to-red-100">
       <Helmet>
         <title>{t("auth.login")} | Descubre Suiza</title>
         <meta name="description" content={t("auth.loginDescription")} />

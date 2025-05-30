@@ -1,3 +1,4 @@
+
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useNavigate, Link } from "react-router-dom";
@@ -88,7 +89,7 @@ const Dashboard = () => {
   if (!displayName) displayName = "Aventurero";
   
   return (
-    <PageLayout className="min-h-screen flex flex-col bg-gray-50 pt-28 md:pt-32">
+    <PageLayout className="min-h-screen flex flex-col bg-gray-50">
       <Helmet>
         <title>{t('userMenu.dashboard')} | Descubre Suiza</title>
         <meta name="description" content={t('dashboard.manageRequests')} />
@@ -96,7 +97,7 @@ const Dashboard = () => {
       </Helmet>
       
       {/* Swiss Progress Bar */}
-      <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
+      <div className="fixed top-20 left-0 right-0 z-40">
         <SwissProgressBar />
       </div>
       

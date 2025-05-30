@@ -1,3 +1,4 @@
+
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star, CheckCircle2, Award } from "lucide-react";
@@ -22,7 +23,7 @@ const Flota = () => {
     setCurrentSlide(prev => prev === 0 ? vehicleImages.length - 1 : prev - 1);
   };
   return (
-    <PageLayout className="pt-20">
+    <PageLayout>
       <Helmet>
         <title>{t("flota.title") + " | Descubre Suiza"}</title>
         <meta name="description" content={t("flota.description")} />
