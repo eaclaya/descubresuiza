@@ -91,7 +91,8 @@ const Header = () => {
       
       setScrollProgress(progress * 100);
       
-      if (offset > 50) {
+      // Reducir el umbral de scroll para detectar mejor cuando estamos en la parte superior
+      if (offset > 10) {
         setScrolled(true);
       } else {
         setScrolled(false);
@@ -105,6 +106,8 @@ const Header = () => {
     };
     
     window.addEventListener('scroll', handleScroll);
+    // Ejecutar inmediatamente para establecer el estado inicial
+    handleScroll();
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
@@ -149,11 +152,11 @@ const Header = () => {
   const textColorClass = "text-black";
   const iconColorClass = "text-black";
   
-  // Header background: completamente transparente cuando no hay scroll y es homepage, blanco con sombra cuando hay scroll
-  const headerBgClass = scrolled 
-    ? "bg-white shadow-md" 
-    : isHomePage 
-      ? "bg-transparent" 
+  // Header background: COMPLETAMENTE transparente cuando no hay scroll y es homepage
+  const headerBgClass = !scrolled && isHomePage 
+    ? "" // Completamente transparente, sin ninguna clase de fondo
+    : scrolled 
+      ? "bg-white shadow-md" 
       : "bg-white bg-opacity-95 backdrop-blur-sm";
 
   return (
