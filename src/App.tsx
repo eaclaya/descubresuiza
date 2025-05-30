@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -84,45 +83,50 @@ const AppRoutes = () => {
       <SwissProgressBar />
       <Header />
       <Routes>
+        {/* Homepage sin offset */}
         <Route path="/" element={<Index />} />
-        <Route path="/tours" element={<Tours />} />
-        <Route path="/tour/:tourId" element={<TourDetail />} />
+        
+        {/* Otras páginas con offset del header */}
+        <Route path="/tours" element={<div className="page-with-header-offset"><Tours /></div>} />
+        <Route path="/tour/:tourId" element={<div className="page-with-header-offset"><TourDetail /></div>} />
         
         {/* Página de búsqueda */}
-        <Route path="/busqueda" element={<SearchPage />} />
+        <Route path="/busqueda" element={<div className="page-with-header-offset"><SearchPage /></div>} />
         
         {/* Nueva sección Experiencias en Suiza en lugar de Blog */}
-        <Route path="/experiencias" element={<ExperienciasEnSuiza />} />
-        <Route path="/testimonios" element={<Testimonios />} />
+        <Route path="/experiencias" element={<div className="page-with-header-offset"><ExperienciasEnSuiza /></div>} />
+        <Route path="/testimonios" element={<div className="page-with-header-offset"><Testimonios /></div>} />
         
-        <Route path="/servicios" element={<Servicios />} />
-        <Route path="/sobre-nosotros" element={<SobreNosotros />} />
-        <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
-        <Route path="/contacto" element={<Contacto />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/carrito" element={<Carrito />} />
-        <Route path="/flota" element={<Flota />} />
+        <Route path="/servicios" element={<div className="page-with-header-offset"><Servicios /></div>} />
+        <Route path="/sobre-nosotros" element={<div className="page-with-header-offset"><SobreNosotros /></div>} />
+        <Route path="/nuestro-equipo" element={<div className="page-with-header-offset"><NuestroEquipo /></div>} />
+        <Route path="/contacto" element={<div className="page-with-header-offset"><Contacto /></div>} />
+        <Route path="/login" element={<div className="page-with-header-offset"><Login /></div>} />
+        <Route path="/carrito" element={<div className="page-with-header-offset"><Carrito /></div>} />
+        <Route path="/flota" element={<div className="page-with-header-offset"><Flota /></div>} />
         
         {/* Ruta para configuración de administrador */}
-        <Route path="/admin-setup" element={<AdminSetup />} />
+        <Route path="/admin-setup" element={<div className="page-with-header-offset"><AdminSetup /></div>} />
         
         {/* Ruta segura de admin */}
         <Route path="/admin/dashboard" element={
-          <AdminProtectedRoute>
-            <AdminDashboard />
-          </AdminProtectedRoute>
+          <div className="page-with-header-offset">
+            <AdminProtectedRoute>
+              <AdminDashboard />
+            </AdminProtectedRoute>
+          </div>
         } />
         
         {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
-        <Route path="/faq" element={<FAQ />} />
-        <Route path="/testimonios" element={<Testimonios />} />
+        <Route path="/faq" element={<div className="page-with-header-offset"><FAQ /></div>} />
+        <Route path="/testimonios" element={<div className="page-with-header-offset"><Testimonios /></div>} />
         
         {/* Rutas específicas de tours */}
-        <Route path="/tours/zurich" element={<TourZurichDetail />} /> 
-        <Route path="/tours/alpes" element={<TourAlpesDetail />} />
-        <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
-        <Route path="/tours/pack" element={<TourPackDetail />} />
-        <Route path="/tours/personalizado" element={<PersonalizadoPage />} />
+        <Route path="/tours/zurich" element={<div className="page-with-header-offset"><TourZurichDetail /></div>} /> 
+        <Route path="/tours/alpes" element={<div className="page-with-header-offset"><TourAlpesDetail /></div>} />
+        <Route path="/tours/appenzell" element={<div className="page-with-header-offset"><TourAppenzellDetail /></div>} />
+        <Route path="/tours/pack" element={<div className="page-with-header-offset"><TourPackDetail /></div>} />
+        <Route path="/tours/personalizado" element={<div className="page-with-header-offset"><PersonalizadoPage /></div>} />
         
         {/* Redireccionamiento de la ruta antigua a la nueva */}
         <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
@@ -138,54 +142,68 @@ const AppRoutes = () => {
         
         {/* Rutas de perfil y dashboard */}
         <Route path="/dashboard" element={
-          <ProtectedRoute>
-            <Dashboard />
-          </ProtectedRoute>
+          <div className="page-with-header-offset">
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          </div>
         } />
         <Route path="/profile/edit" element={
-          <ProtectedRoute>
-            <ProfileEditPage />
-          </ProtectedRoute>
+          <div className="page-with-header-offset">
+            <ProtectedRoute>
+              <ProfileEditPage />
+            </ProtectedRoute>
+          </div>
         } />
         <Route path="/perfil" element={<Navigate to="/dashboard" replace />} />
         <Route path="/mis-reservas" element={
-          <ProtectedRoute>
-            <MisReservas />
-          </ProtectedRoute>
+          <div className="page-with-header-offset">
+            <ProtectedRoute>
+              <MisReservas />
+            </ProtectedRoute>
+          </div>
         } />
         <Route path="/admin/blog" element={
-          <AdminProtectedRoute>
-            <AdminBlog />
-          </AdminProtectedRoute>
+          <div className="page-with-header-offset">
+            <AdminProtectedRoute>
+              <AdminBlog />
+            </AdminProtectedRoute>
+          </div>
         } />
         <Route path="/admin/galeria" element={
-          <AdminProtectedRoute>
-            <AdminGaleria />
-          </AdminProtectedRoute>
+          <div className="page-with-header-offset">
+            <AdminProtectedRoute>
+              <AdminGaleria />
+            </AdminProtectedRoute>
+          </div>
         } />
         <Route path="/admin/configuracion" element={
-          <AdminProtectedRoute>
-            <AdminConfiguracion />
-          </AdminProtectedRoute>
+          <div className="page-with-header-offset">
+            <AdminProtectedRoute>
+              <AdminConfiguracion />
+            </AdminProtectedRoute>
+          </div>
         } />
         <Route path="/admin/quotes" element={
-          <AdminProtectedRoute>
-            <AdminQuotes />
-          </AdminProtectedRoute>
+          <div className="page-with-header-offset">
+            <AdminProtectedRoute>
+              <AdminQuotes />
+            </AdminProtectedRoute>
+          </div>
         } />
         
         {/* Páginas de políticas y legales */}
-        <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
-        <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
-        <Route path="/politica-cookies" element={<PoliticaCookies />} />
-        <Route path="/faq" element={<FAQ />} />
+        <Route path="/politica-privacidad" element={<div className="page-with-header-offset"><PoliticaPrivacidad /></div>} />
+        <Route path="/terminos-condiciones" element={<div className="page-with-header-offset"><TerminosCondiciones /></div>} />
+        <Route path="/politica-cookies" element={<div className="page-with-header-offset"><PoliticaCookies /></div>} />
+        <Route path="/faq" element={<div className="page-with-header-offset"><FAQ /></div>} />
 
         {/* Rutas de submenu para servicios con páginas específicas */}
-        <Route path="/servicios/traslados" element={<TransladosPage />} />
-        <Route path="/servicios/fotografias" element={<FotografiasPage />} />
-        <Route path="/servicios/guias" element={<GuiasPage />} />
+        <Route path="/servicios/traslados" element={<div className="page-with-header-offset"><TransladosPage /></div>} />
+        <Route path="/servicios/fotografias" element={<div className="page-with-header-offset"><FotografiasPage /></div>} />
+        <Route path="/servicios/guias" element={<div className="page-with-header-offset"><GuiasPage /></div>} />
         
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<div className="page-with-header-offset"><NotFound /></div>} />
       </Routes>
     </div>
   );

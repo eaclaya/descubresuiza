@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -90,8 +91,9 @@
     height: 100%;
   }
   
+  /* CORREGIDO: No aplicar padding automáticamente en main */
   main {
-    padding-top: var(--header-height);
+    /* Eliminado: padding-top: var(--header-height); */
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -377,58 +379,25 @@ body.mobile-menu-open .mobile-nav-content {
   }
 }
 
-/* Custom para arreglar el espacio entre header y contenido */
-.page-content {
+/* CORREGIDO: Clases específicas para páginas que necesitan offset del header */
+.page-with-header-offset {
   padding-top: var(--header-height);
 }
 
-.section-after-header {
-  padding-top: var(--header-height);
-}
-
-@media (min-width: 768px) {
-  .section-after-header {
-    padding-top: var(--header-height);
-  }
-}
-
-/* Para secciones que necesitan estar más cerca del header */
-.tight-header-section {
-  padding-top: calc(var(--header-height) - 15px);
-}
-
-/* Nuevas utilidades para espaciado de páginas */
-.header-offset {
-  margin-top: var(--header-height);
-}
-
-.no-header-gap {
+/* NUEVO: Clase específica para homepage sin offset */
+.homepage-no-offset {
+  padding-top: 0;
   margin-top: 0;
+}
+
+/* CORREGIDO: Solo aplicar offset cuando sea necesario */
+.content-with-header {
   padding-top: var(--header-height);
 }
 
-.content-wrapper {
-  padding-top: var(--header-height);
-}
-
-/* Utilities para ajustar el espaciado después del header */
-.pt-header {
-  padding-top: var(--header-height);
-}
-
-.mt-header {
-  margin-top: var(--header-height);
-}
-
-/* Ajustes para espacios de página después del header */
+/* Ajustes para el espaciado después del header SOLO cuando se necesite */
 .page-after-header {
   padding-top: var(--header-height);
-}
-
-@media (min-width: 768px) {
-  .page-after-header {
-    padding-top: var(--header-height);
-  }
 }
 
 @media (max-width: 767px) {
@@ -436,10 +405,9 @@ body.mobile-menu-open .mobile-nav-content {
     --header-height: var(--header-height-mobile);
   }
   
-  .page-after-header,
-  .section-after-header,
-  .pt-header,
-  .content-wrapper {
+  .page-with-header-offset,
+  .content-with-header,
+  .page-after-header {
     padding-top: var(--header-height-mobile);
   }
 }
@@ -510,17 +478,6 @@ body.mobile-menu-open .mobile-nav-content {
 
 /* Ajustes para el menú móvil */
 @media (max-width: 767px) {
-  :root {
-    --header-height: var(--header-height-mobile);
-  }
-  
-  .page-after-header,
-  .section-after-header,
-  .pt-header,
-  .content-wrapper {
-    padding-top: var(--header-height-mobile);
-  }
-  
   .mobile-menu-container {
     position: fixed;
     top: 0;

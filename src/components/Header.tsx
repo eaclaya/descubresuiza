@@ -27,7 +27,7 @@ const Header = () => {
   const { scrolled, showScrollTop, scrollProgress, scrollToTop } = useScrollState();
   const { cartItemCount } = useCartState();
   
-  // Improved homepage detection
+  // Mejorada detección de homepage
   const isHomePage = location.pathname === "/" || 
                      location.pathname === `/${currentLanguage.code}` ||
                      location.pathname === "/es" ||
@@ -65,18 +65,18 @@ const Header = () => {
     setIsMenuOpen(false);
   };
 
-  // Fixed transparency logic - true transparency on homepage when not scrolled
+  // CORREGIDA: Lógica de transparencia más estricta
   const isTransparent = isHomePage && !scrolled;
   
-  // Dynamic header classes with improved glassmorphism
+  // CORREGIDAS: Clases del header sin elementos que generen fondos blancos
   const headerClasses = cn(
-    "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out h-20",
+    "fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-out h-20",
     isTransparent 
-      ? "bg-transparent backdrop-blur-none shadow-none border-transparent" 
-      : "bg-white/90 backdrop-blur-xl shadow-lg border-b border-gray-200/30"
+      ? "bg-transparent backdrop-blur-none shadow-none border-none" 
+      : "bg-white/95 backdrop-blur-xl shadow-lg border-b border-gray-200/30"
   );
 
-  // Improved color logic for better contrast
+  // Mejorada lógica de colores para mejor contraste
   const getTextColor = () => {
     if (isTransparent) return "text-white drop-shadow-lg";
     return "text-gray-900";
@@ -95,10 +95,10 @@ const Header = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
-        {/* Progress bar - only show when scrolled */}
+        {/* CORREGIDA: Barra de progreso solo cuando hay scroll, sin fondo blanco */}
         {scrolled && (
           <motion.div 
-            className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-red-500 via-red-600 to-red-700 transition-all duration-300 shadow-sm"
+            className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-red-500 via-red-600 to-red-700 transition-all duration-300"
             style={{ width: `${scrollProgress}%` }}
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
@@ -127,7 +127,7 @@ const Header = () => {
               </Link>
             </motion.div>
             
-            {/* Desktop Navigation - Now using DesktopNav with subcategories */}
+            {/* Desktop Navigation - CORREGIDA sin glassmorphism que cause fondos blancos */}
             <div className="hidden xl:flex-grow xl:flex xl:justify-center xl:mx-8">
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
@@ -135,10 +135,7 @@ const Header = () => {
                 transition={{ delay: 0.3, duration: 0.6 }}
                 className="relative"
               >
-                {/* Enhanced glassmorphism background only when transparent */}
-                {isTransparent && (
-                  <div className="absolute inset-0 bg-black/5 backdrop-blur-sm rounded-2xl border border-white/10 shadow-lg" />
-                )}
+                {/* ELIMINADO: div con glassmorphism que causaba fondo blanco */}
                 <DesktopNav 
                   className="relative z-10 px-4 py-2"
                   isScrolled={scrolled}
@@ -187,7 +184,7 @@ const Header = () => {
                 cartItemCount={cartItemCount} 
               />
               
-              {/* Enhanced CTA Button */}
+              {/* CORREGIDO: CTA Button sin fondos conflictivos */}
               <motion.div 
                 whileHover={{ scale: 1.05, y: -2 }} 
                 whileTap={{ scale: 0.98 }}
@@ -195,7 +192,7 @@ const Header = () => {
                 <Button 
                   className={cn(
                     "bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-semibold px-8 py-3 text-sm shadow-xl hover:shadow-2xl transition-all duration-500 rounded-full",
-                    "border border-red-500/20 backdrop-blur-sm relative overflow-hidden group",
+                    "border border-red-500/20 relative overflow-hidden group",
                     isTransparent && "shadow-2xl drop-shadow-lg"
                   )}
                   onClick={() => navigate('/tours')} 
@@ -267,7 +264,7 @@ const Header = () => {
           </div>
         </div>
         
-        {/* Enhanced Search Bar */}
+        {/* CORREGIDA: Search Bar sin bordes que generen líneas blancas */}
         <AnimatePresence>
           {searchOpen && (
             <motion.div
@@ -275,7 +272,7 @@ const Header = () => {
               animate={{ opacity: 1, y: 0, height: "auto" }}
               exit={{ opacity: 0, y: -20, height: 0 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="border-t border-gray-200/30"
+              className={isTransparent ? "" : "border-t border-gray-200/30"}
             >
               <SearchBar isOpen={searchOpen} />
             </motion.div>
