@@ -1,9 +1,10 @@
 
 import React from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
+import PageLayout from "@/components/PageLayout";
+
 const FAQ = () => {
   const faqs = [
     {
@@ -16,7 +17,7 @@ const FAQ = () => {
     },
     {
       question: "What does the tour price include?",
-      answer: "Prices typically include transportation, accommodation (for multi-day tours), entry tickets to attractions, and a tour guide. See each tour’s description for specific details."
+      answer: "Prices typically include transportation, accommodation (for multi-day tours), entry tickets to attractions, and a tour guide. See each tour's description for specific details."
     },
     {
       question: "How can I book a tour?",
@@ -28,7 +29,7 @@ const FAQ = () => {
     },
     {
       question: "What should I bring to a tour?",
-      answer: "We recommend bringing comfortable clothing suitable for the weather, appropriate footwear for walking, sunscreen, a hat, sunglasses, and a water bottle. Don’t forget your camera to capture the best moments."
+      answer: "We recommend bringing comfortable clothing suitable for the weather, appropriate footwear for walking, sunscreen, a hat, sunglasses, and a water bottle. Don't forget your camera to capture the best moments."
     },
     {
       question: "Do you offer private tours?",
@@ -44,11 +45,12 @@ const FAQ = () => {
     },
     {
       question: "How can I contact you if I have a question?",
-      answer: "You can contact us through our online contact form, by email at info@descubresuiza.com, or by phone at +41766242662. We’re here to help you!"
+      answer: "You can contact us through our online contact form, by email at info@descubresuiza.com, or by phone at +41766242662. We're here to help you!"
     }
   ];
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <PageLayout>
       <Helmet>
         <title>Frequently Asked Questions | Discover Switzerland</title>
         <meta
@@ -57,33 +59,34 @@ const FAQ = () => {
         />
       </Helmet>
 
-      <Header />
+      <div className="min-h-screen bg-white">
+        <main className="py-16">
+          <div className="container mx-auto px-4">
+            <div className="max-w-3xl mx-auto">
+              <h1 className="text-4xl font-bold text-gray-900 mb-8 text-center">
+                Frequently Asked Questions
+              </h1>
 
-      <main className="flex-grow bg-white py-16">
-        <div className="container mx-auto px-4 py-[20px]">
-          <div className="max-w-3xl mx-auto">
-            <h1 className="text-4xl font-bold text-gray-900 mb-8 text-center">
-              Frequently Asked Questions
-            </h1>
-
-            <Accordion type="single" collapsible className="w-full">
-              {faqs.map((faq, index) => (
-                <AccordionItem key={index} value={`item-${index}`}>
-                  <AccordionTrigger className="text-left">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-gray-600 whitespace-pre-wrap">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+              <Accordion type="single" collapsible className="w-full">
+                {faqs.map((faq, index) => (
+                  <AccordionItem key={index} value={`item-${index}`}>
+                    <AccordionTrigger className="text-left">
+                      {faq.question}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-600 whitespace-pre-wrap">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
           </div>
-        </div>
-      </main>
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </PageLayout>
   );
 };
+
 export default FAQ;

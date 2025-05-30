@@ -12,7 +12,7 @@ const PageLayout = ({ children, className, isHomePage = false }: PageLayoutProps
   return (
     <div 
       className={cn(
-        "min-h-screen",
+        "min-h-screen w-full",
         isHomePage ? "homepage-layout" : "page-layout",
         className
       )}
