@@ -48,11 +48,6 @@ import SwissProgressBar from "./components/SwissProgressBar";
 import SearchPage from "./pages/busqueda";
 import AdminSetup from "./pages/admin/AdminSetup";
 import AdminDashboard from "./pages/admin/AdminDashboard";
-import SecretDashboard from "./pages/admin/SecretDashboard";
-import SuperDashboard from "./pages/admin/SuperDashboard";
-import EmergencyDashboard from "./pages/admin/EmergencyDashboard";
-import StealthDashboard from "./pages/admin/StealthDashboard";
-import SecretAdminProvider from "./components/SecretAdminProvider";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -109,30 +104,10 @@ const AppRoutes = () => {
         {/* Ruta para configuración de administrador */}
         <Route path="/admin-setup" element={<AdminSetup />} />
         
-        {/* Rutas ultra-secretas de admin - SOLO accesibles con login correcto */}
+        {/* Ruta segura de admin */}
         <Route path="/admin/dashboard" element={
           <ProtectedRoute>
             <AdminDashboard />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/secret-dashboard" element={
-          <ProtectedRoute>
-            <SecretDashboard />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/super-dashboard" element={
-          <ProtectedRoute>
-            <SuperDashboard />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/emergency-dashboard" element={
-          <ProtectedRoute>
-            <EmergencyDashboard />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/stealth-dashboard" element={
-          <ProtectedRoute>
-            <StealthDashboard />
           </ProtectedRoute>
         } />
         
@@ -220,13 +195,11 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <TooltipProvider>
-            <SecretAdminProvider>
-              <ScrollToTop />
-              <Toaster />
-              <Sonner />
-              <AppRoutes />
-              <CookieConsent />
-            </SecretAdminProvider>
+            <ScrollToTop />
+            <Toaster />
+            <Sonner />
+            <AppRoutes />
+            <CookieConsent />
           </TooltipProvider>
         </AuthProvider>
       </BrowserRouter>
