@@ -76,20 +76,18 @@ const Index = () => {
         <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com" />
       </Helmet>
       
-      {/* CORREGIDO: Aplicar clase específica para homepage sin offset del header */}
-      <div className="min-h-screen flex flex-col homepage-no-offset">
-        <main className="flex-grow">
-          <HeroSection />
-          <div id="features">
-            <FeaturesSection />
-          </div>
-          <DestinationsSection />
-          <ExperienceVideoSection />
-          <CTASection />
-          <FleetSection />
-          <SpecsSection />
-          <ReviewsSection />
-        </main>
+      {/* CORREGIDO: Homepage con clase específica sin offset del header */}
+      <div className="min-h-screen flex flex-col homepage-layout">
+        <HeroSection />
+        <div id="features">
+          <FeaturesSection />
+        </div>
+        <DestinationsSection />
+        <ExperienceVideoSection />
+        <CTASection />
+        <FleetSection />
+        <SpecsSection />
+        <ReviewsSection />
         <Footer />
       </div>
     </>

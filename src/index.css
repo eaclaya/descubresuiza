@@ -91,9 +91,9 @@
     height: 100%;
   }
   
-  /* CORREGIDO: No aplicar padding automáticamente en main */
+  /* CORREGIDO: Solo aplicar padding en páginas que NO sean home */
   main {
-    /* Eliminado: padding-top: var(--header-height); */
+    /* No hay padding por defecto - se aplicará según la página */
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -132,31 +132,7 @@
   }
 }
 
-/* Mobile Menu Fixes */
-.mobile-menu-open {
-  overflow: hidden;
-  position: fixed;
-  width: 100%;
-  height: 100%;
-}
-
-/* Fix for iOS height issues */
-@supports (-webkit-touch-callout: none) {
-  .mobile-nav-overlay,
-  .mobile-nav-content {
-    height: -webkit-fill-available;
-  }
-  
-  .mobile-nav-content {
-    max-height: -webkit-fill-available;
-  }
-}
-
-/* Arreglo para la navegación móvil */
-body.mobile-menu-open .mobile-nav-content {
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
+/* ELIMINADO: Clases que causaban duplicación visual */
 
 /* Hero Section Animations */
 .hero-animation {
@@ -379,25 +355,18 @@ body.mobile-menu-open .mobile-nav-content {
   }
 }
 
-/* CORREGIDO: Clases específicas para páginas que necesitan offset del header */
-.page-with-header-offset {
-  padding-top: var(--header-height);
+/* CORREGIDO: Sistema simplificado de espaciado para evitar duplicación */
+
+/* Homepage sin padding superior */
+.homepage-layout {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
 }
 
-/* NUEVO: Clase específica para homepage sin offset */
-.homepage-no-offset {
-  padding-top: 0;
-  margin-top: 0;
-}
-
-/* CORREGIDO: Solo aplicar offset cuando sea necesario */
-.content-with-header {
+/* Páginas normales con padding para el header */
+.page-layout {
   padding-top: var(--header-height);
-}
-
-/* Ajustes para el espaciado después del header SOLO cuando se necesite */
-.page-after-header {
-  padding-top: var(--header-height);
+  min-height: 100vh;
 }
 
 @media (max-width: 767px) {
@@ -405,9 +374,7 @@ body.mobile-menu-open .mobile-nav-content {
     --header-height: var(--header-height-mobile);
   }
   
-  .page-with-header-offset,
-  .content-with-header,
-  .page-after-header {
+  .page-layout {
     padding-top: var(--header-height-mobile);
   }
 }
