@@ -1,25 +1,19 @@
-
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Footer from "@/components/Footer";
-import Header from "@/components/Header";
 import { Calendar, Camera, Check, CreditCard, Clock } from "lucide-react";
-import SwissProgressBar from "@/components/SwissProgressBar";
+import PageLayout from "@/components/PageLayout";
+
 const FotografiasPage: React.FC = () => {
-  return <>
+  return (
+    <PageLayout>
       <Helmet>
         <title>Photography Services | Discover Switzerland</title>
         <meta name="description" content="Capture the most special moments of your trip to Switzerland with our professional photography sessions." />
       </Helmet>
-      
-      <Header />
-      
-      <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
-        <SwissProgressBar />
-      </div>
       
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-red-50 to-white py-16 md:py-24">
@@ -331,6 +325,8 @@ const FotografiasPage: React.FC = () => {
       </section>
       
       <Footer />
-    </>;
+    </PageLayout>
+  );
 };
+
 export default FotografiasPage;
