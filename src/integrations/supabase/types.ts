@@ -735,11 +735,19 @@ export type Database = {
         Returns: Database["public"]["Enums"]["app_role"]
       }
       has_role: {
-        Args: {
-          _user_id: string
-          _role: Database["public"]["Enums"]["app_role"]
-        }
+        Args:
+          | { _user_id: string; _role: Database["public"]["Enums"]["app_role"] }
+          | { user_id: number; role_name: string }
         Returns: boolean
+      }
+      log_security_event: {
+        Args: {
+          event_user_id: string
+          event_action: string
+          event_details?: Json
+          event_severity?: string
+        }
+        Returns: undefined
       }
       search_tours: {
         Args: { search_term: string }
@@ -757,6 +765,10 @@ export type Database = {
           max_people: number
           relevance: number
         }[]
+      }
+      validate_admin_role: {
+        Args: { user_id: string }
+        Returns: boolean
       }
     }
     Enums: {
