@@ -253,9 +253,7 @@ const Dashboard = () => {
             <TabsContent value="quotes" className="mt-6" id="quotes">
               <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
                 <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.budgets')}</h2>
-                <QuotesList 
-                  loading={quotesLoading}
-                />
+                <QuotesList />
                 {quotesError && (
                   <p className="text-red-500 mt-4">{t('quotes.couldNotLoad')}</p>
                 )}
