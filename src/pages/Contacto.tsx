@@ -10,6 +10,9 @@ import { useSearchParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useTranslation, Trans } from "react-i18next";
+import { SecureForm } from "@/components/security/SecureForm";
+import { validateEmail, validateName, validateMessage, validatePhoneNumber, sanitizeInput } from "@/utils/inputValidation";
+import { useSecurityLogger } from "@/hooks/useSecurityLogger";
 
 interface FormState {
   nombre: string;
@@ -72,27 +75,64 @@ const Contacto = () => {
     });
   };
 
+  const validateForm = (data: FormState): string | null => {
+    if (!validateName(data.nombre)) {
+      return 'El nombre debe contener solo letras y tener entre 1 y 50 caracteres';
+    }
+    
+    if (!validateEmail(data.email)) {
+      return 'Por favor, introduce un email válido';
+    }
+    
+    if (data.telefono && !validatePhoneNumber(data.telefono)) {
+      return 'El número de teléfono no es válido';
+    }
+    
+    if (!validateMessage(data.mensaje)) {
+      return 'El mensaje debe tener entre 10 y 2000 caracteres';
+    }
+    
+    return null;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setFormError(null); // Limpiar errores previos
+    setFormError(null);
     
     try {
-      const tourId = searchParams.get("tourId") || null;
-      const planName = searchParams.get("planName") || null;
-      
-      // Validar el formulario
-      if (!formData.nombre.trim() || !formData.email.trim() || !formData.mensaje.trim()) {
-        toast({
-          title: t('common.error'),
-          description: t('contact.form.fillRequiredFields'),
-          variant: "destructive"
-        });
+      // Validate form data
+      const validationError = validateForm(formData);
+      if (validationError) {
+        setFormError(validationError);
+        await logSecurityEvent('FORM_VALIDATION_FAILED', { error: validationError }, 'warning');
         setIsSubmitting(false);
         return;
       }
       
-      // Enviar datos a la función de borde de Supabase (guardar en DB)
+      const tourId = searchParams.get("tourId") || null;
+      const planName = searchParams.get("planName") || null;
+      
+      // Sanitize form data
+      const sanitizedData = {
+        nombre: sanitizeInput(formData.nombre),
+        email: sanitizeInput(formData.email),
+        telefono: formData.telefono ? sanitizeInput(formData.telefono) : null,
+        fecha_viaje: formData.fecha_viaje ? sanitizeInput(formData.fecha_viaje) : null,
+        tour_interes: formData.tour_interes ? sanitizeInput(formData.tour_interes) : null,
+        mensaje: sanitizeInput(formData.mensaje),
+        num_personas: parseInt(formData.num_personas) || 1,
+        tour_id: tourId,
+        tour_plan: planName,
+      };
+      
+      // Log submission attempt
+      await logSecurityEvent('CONTACT_FORM_SUBMISSION_ATTEMPT', {
+        email: sanitizedData.email,
+        tour_id: tourId
+      });
+      
+      // Send data to edge function
       const response = await fetch(
         "https://dgssbglaskcvwwatnwtd.functions.supabase.co/submit-contact-form",
         {
@@ -100,17 +140,7 @@ const Contacto = () => {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            nombre: formData.nombre,
-            email: formData.email,
-            telefono: formData.telefono || null,
-            fecha_viaje: formData.fecha_viaje || null,
-            tour_interes: formData.tour_interes || null,
-            mensaje: formData.mensaje,
-            num_personas: parseInt(formData.num_personas) || 1,
-            tour_id: tourId,
-            tour_plan: planName,
-          }),
+          body: JSON.stringify(sanitizedData),
         }
       );
 
@@ -205,6 +235,8 @@ const Contacto = () => {
     }
   };
   
+  const { logSecurityEvent } = useSecurityLogger();
+
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
@@ -255,7 +287,7 @@ const Contacto = () => {
                       </div>
                     </div>
                   ) : (
-                    <form onSubmit={handleSubmit}>
+                    <SecureForm onSubmit={handleSubmit} formType="contact">
                       {formError && (
                         <Alert variant="destructive" className="mb-4">
                           <AlertDescription>{formError}</AlertDescription>
@@ -412,7 +444,7 @@ const Contacto = () => {
                           </>
                         )}
                       </Button>
-                    </form>
+                    </SecureForm>
                   )}
                 </div>
               </div>

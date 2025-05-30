@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -67,6 +66,9 @@ const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   return children;
 };
 
+// Import the new AdminProtectedRoute
+import { AdminProtectedRoute } from "./components/security/AdminProtectedRoute";
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -106,9 +108,9 @@ const AppRoutes = () => {
         
         {/* Ruta segura de admin */}
         <Route path="/admin/dashboard" element={
-          <ProtectedRoute>
+          <AdminProtectedRoute>
             <AdminDashboard />
-          </ProtectedRoute>
+          </AdminProtectedRoute>
         } />
         
         {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
@@ -152,24 +154,24 @@ const AppRoutes = () => {
           </ProtectedRoute>
         } />
         <Route path="/admin/blog" element={
-          <ProtectedRoute>
+          <AdminProtectedRoute>
             <AdminBlog />
-          </ProtectedRoute>
+          </AdminProtectedRoute>
         } />
         <Route path="/admin/galeria" element={
-          <ProtectedRoute>
+          <AdminProtectedRoute>
             <AdminGaleria />
-          </ProtectedRoute>
+          </AdminProtectedRoute>
         } />
         <Route path="/admin/configuracion" element={
-          <ProtectedRoute>
+          <AdminProtectedRoute>
             <AdminConfiguracion />
-          </ProtectedRoute>
+          </AdminProtectedRoute>
         } />
         <Route path="/admin/quotes" element={
-          <ProtectedRoute>
+          <AdminProtectedRoute>
             <AdminQuotes />
-          </ProtectedRoute>
+          </AdminProtectedRoute>
         } />
         
         {/* Páginas de políticas y legales */}
