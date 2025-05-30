@@ -254,7 +254,6 @@ const Dashboard = () => {
               <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
                 <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.budgets')}</h2>
                 <QuotesList 
-                  quotes={quotes}
                   loading={quotesLoading}
                 />
                 {quotesError && (
@@ -276,7 +275,7 @@ const Dashboard = () => {
               <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
                 <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.favorites')}</h2>
                 <FavoritesList
-                  favoriteTours={favoriteTours}
+                  favorites={favoriteTours}
                   loading={favoritesLoading}
                 />
               </div>
@@ -286,7 +285,7 @@ const Dashboard = () => {
             <TabsContent value="profile" className="mt-6">
               <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
                 <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.profile')}</h2>
-                <ProfileEditor user={user} />
+                <ProfileEditor />
               </div>
             </TabsContent>
           </Tabs>

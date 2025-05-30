@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -65,11 +66,7 @@ const Login = () => {
     setError("");
 
     try {
-      await signUp(email, password, { 
-        first_name: firstName, 
-        last_name: lastName,
-        name: `${firstName} ${lastName}`.trim()
-      });
+      await signUp(email, password, `${firstName} ${lastName}`.trim());
       toast({
         title: t("auth.registerSuccess"),
         description: t("auth.checkEmail"),
