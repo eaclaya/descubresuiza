@@ -1,24 +1,18 @@
-
 import React from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
-
 const TerminosCondiciones = () => {
-  return (
-    <div className="min-h-screen flex flex-col">
+  return <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Términos y Condiciones | Descubre Suiza</title>
-        <meta 
-          name="description" 
-          content="Términos y condiciones de uso de los servicios de Descubre Suiza. Conozca nuestras políticas y acuerdos contractuales." 
-        />
+        <meta name="description" content="Términos y condiciones de uso de los servicios de Descubre Suiza. Conozca nuestras políticas y acuerdos contractuales." />
       </Helmet>
       
       <Header />
       
       <main className="flex-grow bg-white">
-        <div className="container mx-auto px-4 py-12">
+        <div className="container mx-auto px-4 py-[100px]">
           <div className="max-w-3xl mx-auto">
             <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
               Términos y Condiciones
@@ -113,8 +107,6 @@ const TerminosCondiciones = () => {
       </main>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default TerminosCondiciones;
