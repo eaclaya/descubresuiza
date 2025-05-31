@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import Footer from "@/components/Footer";
@@ -365,4 +366,65 @@ const AdminQuotes = () => {
                     <Calendar
                       mode="single"
                       selected={datePickerDate}
-                      onSelect={setDatePicke
+                      onSelect={setDatePickerDate}
+                      locale={i18n.language === 'es' ? es : enGB}
+                    />
+                  </PopoverContent>
+                </Popover>
+              </div>
+
+              <div>
+                <Label htmlFor="response">{t("admin.quotes.response")}</Label>
+                <Textarea
+                  id="response"
+                  value={response}
+                  onChange={(e) => setResponse(e.target.value)}
+                  placeholder={t("admin.quotes.responsePlaceholder")}
+                />
+              </div>
+
+              <div>
+                <Label>{t("admin.quotes.status")}</Label>
+                <Select onValueChange={(value) => setAccepted(value === "true" ? true : value === "false" ? false : null)}>
+                  <SelectTrigger>
+                    <SelectValue placeholder={t("admin.quotes.selectStatus")} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="pending">{t("admin.quotes.pending")}</SelectItem>
+                    <SelectItem value="true">{t("admin.quotes.accepted")}</SelectItem>
+                    <SelectItem value="false">{t("admin.quotes.declined")}</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {accepted === false && (
+                <div>
+                  <Label htmlFor="declined_reason">{t("admin.quotes.declinedReason")}</Label>
+                  <Textarea
+                    id="declined_reason"
+                    value={declinedReason}
+                    onChange={(e) => setDeclinedReason(e.target.value)}
+                    placeholder={t("admin.quotes.declinedReasonPlaceholder")}
+                  />
+                </div>
+              )}
+
+              <div className="flex justify-end gap-2">
+                <Button variant="outline" onClick={handleCancelEdit}>
+                  {t("admin.quotes.cancel")}
+                </Button>
+                <Button onClick={handleSave} disabled={isUpdating}>
+                  {t("admin.quotes.save")}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+      
+      <Footer />
+    </PageLayout>
+  );
+};
+
+export default AdminQuotes;
