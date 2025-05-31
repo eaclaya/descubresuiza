@@ -11,6 +11,7 @@ import { useAuth } from "@/components/AuthContext";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
 import { useReservations } from "@/hooks/use-reservations";
+import PageLayout from "@/components/PageLayout";
 
 interface Reservation {
   id: string;
@@ -103,7 +104,7 @@ export default function MisReservas() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 mt-16">
+    <PageLayout className="container mx-auto px-4 py-8 mt-16">
       <Helmet>
         <title>{t('reservations.title')} | Descubre Suiza</title>
         <meta 
@@ -269,6 +270,6 @@ export default function MisReservas() {
           </TabsContent>
         </Tabs>
       </motion.div>
-    </div>
+    </PageLayout>
   );
 }

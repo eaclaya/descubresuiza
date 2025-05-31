@@ -1,15 +1,15 @@
 
 import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ServicesHeader from "@/components/servicios/ServicesHeader";
 import ServicesCardGrid from "@/components/servicios/ServicesCardGrid";
 import ServicesFeatures from "@/components/servicios/ServicesFeatures";
 import ServicesCTA from "@/components/servicios/ServicesCTA";
+import PageLayout from "@/components/PageLayout";
 
 const Servicios = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <PageLayout className="min-h-screen flex flex-col">
       <Helmet>
         <title>Exclusive Services in Switzerland | Discover Switzerland</title>
         <meta name="description" content="Customized tour services, private transfers, local guides, and professional photography in Switzerland. Experience Switzerland at its best with certified experts and exclusive attention." />
@@ -32,7 +32,7 @@ const Servicios = () => {
         <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com/en/services" />
       </Helmet>
 
-      <main className="flex-grow pt-20">
+      <main className="flex-grow">
         <section className="py-8 bg-gradient-to-b from-gray-50 to-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
@@ -77,9 +77,8 @@ const Servicios = () => {
       </main>
 
       <Footer />
-    </div>
+    </PageLayout>
   );
 };
 
 export default Servicios;
-

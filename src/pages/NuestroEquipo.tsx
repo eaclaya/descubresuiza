@@ -1,11 +1,11 @@
-
 import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
+import PageLayout from "@/components/PageLayout";
+
 const NuestroEquipo = () => {
   // Updated team member list
   const teamMembers = [{
@@ -51,14 +51,13 @@ const NuestroEquipo = () => {
     image: "/lovable-uploads/5382c96d-34e4-46cb-bf9d-1c8dc243a4cc.png",
     specialties: ["Professional photography", "Social media management", "Visual creativity"]
   }];
-  return <div className="min-h-screen bg-white">
+  return (
+    <PageLayout className="pt-20">
       <Helmet>
         <title>Our Team | Discover Switzerland | Guides and Experts</title>
         <meta name="description" content="Meet our team of guides and professionals at Discover Switzerland. Local experts passionate about showing the true essence of Switzerland." />
         <link rel="canonical" href="https://descubresuiza.com/nuestro-equipo" />
       </Helmet>
-      
-      <Header />
       
       {/* Hero Section with improved parallax effect */}
       <section className="relative py-20 md:py-32 overflow-hidden">
@@ -220,7 +219,8 @@ const NuestroEquipo = () => {
       </section>
       
       <Footer />
-    </div>;
+    </PageLayout>
+  );
 };
-export default NuestroEquipo;
 
+export default NuestroEquipo;
