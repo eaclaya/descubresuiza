@@ -4,7 +4,6 @@ import { Helmet } from "react-helmet-async";
 import TourDetail from "@/pages/TourDetail";
 import { useTranslation } from "react-i18next";
 import { zurichTourSchema } from "@/utils/schemaData";
-import PageLayout from "@/components/PageLayout";
 
 const TourZurichDetail = () => {
   const { t, i18n } = useTranslation();
@@ -15,7 +14,7 @@ const TourZurichDetail = () => {
   }, []);
   
   return (
-    <PageLayout>
+    <>
       <Helmet>
         <title>{t('seo.zurichTitle')}</title>
         <meta 
@@ -53,7 +52,7 @@ const TourZurichDetail = () => {
         makeStickyBookingForm={true} 
         tourImage="/lovable-uploads/ed41a584-8320-48ad-a714-1af1ce53d80a.png"
       />
-    </PageLayout>
+    </>
   );
 };
 

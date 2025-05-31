@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -91,9 +90,8 @@
     height: 100%;
   }
   
-  /* CORREGIDO: Solo aplicar padding en páginas que NO sean home */
   main {
-    /* No hay padding por defecto - se aplicará según la página */
+    padding-top: var(--header-height);
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -132,7 +130,31 @@
   }
 }
 
-/* ELIMINADO: Clases que causaban duplicación visual */
+/* Mobile Menu Fixes */
+.mobile-menu-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+/* Fix for iOS height issues */
+@supports (-webkit-touch-callout: none) {
+  .mobile-nav-overlay,
+  .mobile-nav-content {
+    height: -webkit-fill-available;
+  }
+  
+  .mobile-nav-content {
+    max-height: -webkit-fill-available;
+  }
+}
+
+/* Arreglo para la navegación móvil */
+body.mobile-menu-open .mobile-nav-content {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
 
 /* Hero Section Animations */
 .hero-animation {
@@ -355,18 +377,58 @@
   }
 }
 
-/* CORREGIDO: Sistema simplificado de espaciado para evitar duplicación */
-
-/* Homepage sin padding superior */
-.homepage-layout {
-  padding-top: 0 !important;
-  margin-top: 0 !important;
+/* Custom para arreglar el espacio entre header y contenido */
+.page-content {
+  padding-top: var(--header-height);
 }
 
-/* Páginas normales con padding para el header */
-.page-layout {
+.section-after-header {
   padding-top: var(--header-height);
-  min-height: 100vh;
+}
+
+@media (min-width: 768px) {
+  .section-after-header {
+    padding-top: var(--header-height);
+  }
+}
+
+/* Para secciones que necesitan estar más cerca del header */
+.tight-header-section {
+  padding-top: calc(var(--header-height) - 15px);
+}
+
+/* Nuevas utilidades para espaciado de páginas */
+.header-offset {
+  margin-top: var(--header-height);
+}
+
+.no-header-gap {
+  margin-top: 0;
+  padding-top: var(--header-height);
+}
+
+.content-wrapper {
+  padding-top: var(--header-height);
+}
+
+/* Utilities para ajustar el espaciado después del header */
+.pt-header {
+  padding-top: var(--header-height);
+}
+
+.mt-header {
+  margin-top: var(--header-height);
+}
+
+/* Ajustes para espacios de página después del header */
+.page-after-header {
+  padding-top: var(--header-height);
+}
+
+@media (min-width: 768px) {
+  .page-after-header {
+    padding-top: var(--header-height);
+  }
 }
 
 @media (max-width: 767px) {
@@ -374,7 +436,10 @@
     --header-height: var(--header-height-mobile);
   }
   
-  .page-layout {
+  .page-after-header,
+  .section-after-header,
+  .pt-header,
+  .content-wrapper {
     padding-top: var(--header-height-mobile);
   }
 }
@@ -445,6 +510,17 @@
 
 /* Ajustes para el menú móvil */
 @media (max-width: 767px) {
+  :root {
+    --header-height: var(--header-height-mobile);
+  }
+  
+  .page-after-header,
+  .section-after-header,
+  .pt-header,
+  .content-wrapper {
+    padding-top: var(--header-height-mobile);
+  }
+  
   .mobile-menu-container {
     position: fixed;
     top: 0;

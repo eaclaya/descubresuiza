@@ -1,6 +1,6 @@
-
 import React from "react";
 import { Helmet } from "react-helmet-async";
+import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import SpecsSection from "@/components/SpecsSection";
@@ -76,18 +76,20 @@ const Index = () => {
         <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com" />
       </Helmet>
       
-      {/* CORREGIDO: Homepage con clase específica sin offset del header */}
-      <div className="min-h-screen flex flex-col homepage-layout">
-        <HeroSection />
-        <div id="features">
-          <FeaturesSection />
-        </div>
-        <DestinationsSection />
-        <ExperienceVideoSection />
-        <CTASection />
-        <FleetSection />
-        <SpecsSection />
-        <ReviewsSection />
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-grow">
+          <HeroSection />
+          <div id="features">
+            <FeaturesSection />
+          </div>
+          <DestinationsSection />
+          <ExperienceVideoSection />
+          <CTASection />
+          <FleetSection />
+          <SpecsSection />
+          <ReviewsSection />
+        </main>
         <Footer />
       </div>
     </>

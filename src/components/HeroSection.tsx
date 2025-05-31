@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useRef } from "react";
 import { ChevronRight, ChevronDown, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -76,77 +77,72 @@ const HeroSection = () => {
     setIsVideoPlaying(false);
   };
   
-  return (
-    <section className="relative h-screen w-full overflow-hidden" style={{ marginTop: 0, paddingTop: 0 }}>
-      {backgrounds.map((bg, index) => (
-        <div 
-          key={index} 
-          className={`absolute inset-0 transition-opacity duration-2000 ${
-            backgroundIndex === index ? "opacity-100" : "opacity-0"
-          }`}
-        >
+  return <section className="relative h-screen w-full overflow-hidden">
+      {backgrounds.map((bg, index) => <div key={index} className={`absolute inset-0 transition-opacity duration-2000 ${backgroundIndex === index ? "opacity-100" : "opacity-0"}`}>
           <div className="absolute inset-0 bg-black/30 z-10"></div>
-          <img 
-            src={bg.image} 
-            alt={bg.title} 
-            className="absolute inset-0 w-full h-full object-cover" 
-          />
-        </div>
-      ))}
+          <img src={bg.image} alt={bg.title} className="absolute inset-0 w-full h-full object-cover" />
+        </div>)}
 
       <div className="relative z-20 h-full flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 text-white">
         <AnimatePresence mode="wait">
-          <motion.div 
-            key={backgroundIndex} 
-            initial={{ opacity: 0, y: 20 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            exit={{ opacity: 0, y: -20 }} 
-            transition={{ duration: 0.7 }} 
-            className="max-w-4xl mx-auto"
-          >
-            <motion.span 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              transition={{ delay: 0.2 }} 
-              className="bg-red-600 text-white px-4 py-1 rounded-full text-sm font-semibold inline-block mb-4"
-            >
+          <motion.div key={backgroundIndex} initial={{
+          opacity: 0,
+          y: 20
+        }} animate={{
+          opacity: 1,
+          y: 0
+        }} exit={{
+          opacity: 0,
+          y: -20
+        }} transition={{
+          duration: 0.7
+        }} className="max-w-4xl mx-auto">
+            <motion.span initial={{
+            opacity: 0
+          }} animate={{
+            opacity: 1
+          }} transition={{
+            delay: 0.2
+          }} className="bg-red-600 text-white px-4 py-1 rounded-full text-sm font-semibold inline-block mb-4">
               {t('hero.badge')}
             </motion.span>
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }} 
-              animate={{ opacity: 1, y: 0 }} 
-              transition={{ delay: 0.3 }} 
-              className="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg"
-            >
+            <motion.h1 initial={{
+            opacity: 0,
+            y: 20
+          }} animate={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            delay: 0.3
+          }} className="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">
               {backgrounds[backgroundIndex].title}
             </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }} 
-              animate={{ opacity: 1, y: 0 }} 
-              transition={{ delay: 0.4 }} 
-              className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto drop-shadow-md"
-            >
+            <motion.p initial={{
+            opacity: 0,
+            y: 20
+          }} animate={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            delay: 0.4
+          }} className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto drop-shadow-md">
               {backgrounds[backgroundIndex].subtitle}
             </motion.p>
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }} 
-              animate={{ opacity: 1, y: 0 }} 
-              transition={{ delay: 0.5 }} 
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            >
-              <Button 
-                asChild 
-                className="bg-red-600 hover:bg-red-700 text-white rounded-full px-8 py-6 text-lg font-semibold"
-              >
+            <motion.div initial={{
+            opacity: 0,
+            y: 20
+          }} animate={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            delay: 0.5
+          }} className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Button asChild className="bg-red-600 hover:bg-red-700 text-white rounded-full px-8 py-6 text-lg font-semibold">
                 <Link to="/tours">
                   {t('hero.cta.book')} <ChevronRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
-              <Button 
-                variant="outline" 
-                onClick={handleLearnMore} 
-                className="bg-transparent hover:bg-white/10 text-white border-white rounded-full px-8 py-6 text-lg font-semibold"
-              >
+              <Button variant="outline" onClick={handleLearnMore} className="bg-transparent hover:bg-white/10 text-white border-white rounded-full px-8 py-6 text-lg font-semibold">
                 {t('hero.cta.discover')} <ChevronDown className="ml-2 h-5 w-5" />
               </Button>
             </motion.div>
@@ -155,94 +151,62 @@ const HeroSection = () => {
       </div>
 
       <div className="absolute z-20 bottom-24 left-0 right-0 flex justify-center items-center gap-4">
-        <button 
-          onClick={handlePrevSlide} 
-          className="p-2 rounded-full bg-white/20 hover:bg-white/40 text-white transition-colors" 
-          aria-label="Imagen anterior"
-        >
+        <button onClick={handlePrevSlide} className="p-2 rounded-full bg-white/20 hover:bg-white/40 text-white transition-colors" aria-label="Imagen anterior">
           <ChevronLeft className="h-5 w-5" />
         </button>
         
         <div className="flex gap-2">
-          {backgrounds.map((_, index) => (
-            <button 
-              key={index} 
-              onClick={() => {
-                setBackgroundIndex(index);
-                startAutoplay();
-              }} 
-              className={`w-3 h-3 rounded-full transition-colors ${
-                backgroundIndex === index ? "bg-white" : "bg-white/40 hover:bg-white/60"
-              }`} 
-              aria-label={`Ir a la diapositiva ${index + 1}`} 
-            />
-          ))}
+          {backgrounds.map((_, index) => <button key={index} onClick={() => {
+          setBackgroundIndex(index);
+          startAutoplay();
+        }} className={`w-3 h-3 rounded-full transition-colors ${backgroundIndex === index ? "bg-white" : "bg-white/40 hover:bg-white/60"}`} aria-label={`Ir a la diapositiva ${index + 1}`} />)}
         </div>
         
-        <button 
-          onClick={handleNextSlide} 
-          className="p-2 rounded-full bg-white/20 hover:bg-white/40 text-white transition-colors" 
-          aria-label="Imagen siguiente"
-        >
+        <button onClick={handleNextSlide} className="p-2 rounded-full bg-white/20 hover:bg-white/40 text-white transition-colors" aria-label="Imagen siguiente">
           <ChevronRight className="h-5 w-5" />
         </button>
       </div>
 
       <AnimatePresence>
-        {isVideoPlaying && (
-          <motion.div 
-            initial={{ opacity: 0 }} 
-            animate={{ opacity: 1 }} 
-            exit={{ opacity: 0 }} 
-            className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
-          >
-            <motion.div 
-              initial={{ scale: 0.9 }} 
-              animate={{ scale: 1 }} 
-              exit={{ scale: 0.9 }} 
-              className="relative w-full max-w-5xl aspect-video bg-black"
-            >
-              <button 
-                onClick={handleCloseVideo} 
-                className="absolute -top-12 right-0 text-white hover:text-red-500"
-              >
+        {isVideoPlaying && <motion.div initial={{
+        opacity: 0
+      }} animate={{
+        opacity: 1
+      }} exit={{
+        opacity: 0
+      }} className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
+            <motion.div initial={{
+          scale: 0.9
+        }} animate={{
+          scale: 1
+        }} exit={{
+          scale: 0.9
+        }} className="relative w-full max-w-5xl aspect-video bg-black">
+              <button onClick={handleCloseVideo} className="absolute -top-12 right-0 text-white hover:text-red-500">
                 {t('toursCTA.back')}
               </button>
-              <iframe 
-                width="100%" 
-                height="100%" 
-                src="https://www.youtube.com/embed/linYDTyIPnI?autoplay=1" 
-                title="Suiza Video" 
-                frameBorder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowFullScreen
-              ></iframe>
+              <iframe width="100%" height="100%" src="https://www.youtube.com/embed/linYDTyIPnI?autoplay=1" title="Suiza Video" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
             </motion.div>
-          </motion.div>
-        )}
+          </motion.div>}
       </AnimatePresence>
 
       <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20">
-        <motion.div 
-          animate={{ y: [0, 10, 0] }} 
-          transition={{ duration: 1.5, repeat: Infinity }} 
-          className="flex flex-col items-center"
-        >
-          <a 
-            href="#features" 
-            onClick={(e) => {
-              e.preventDefault();
-              handleLearnMore();
-            }} 
-            className="flex flex-col items-center text-white hover:text-white/80 transition-colors"
-          >
+        <motion.div animate={{
+        y: [0, 10, 0]
+      }} transition={{
+        duration: 1.5,
+        repeat: Infinity
+      }} className="flex flex-col items-center">
+          <a href="#features" onClick={e => {
+          e.preventDefault();
+          handleLearnMore();
+        }} className="flex flex-col items-center text-white hover:text-white/80 transition-colors">
             <span className="text-sm mb-2 font-medium">{t('hero.cta.discover')}</span>
             <ChevronDown className="h-6 w-6" />
           </a>
         </motion.div>
       </div>
-    </section>
-  );
+    </section>;
 };
 
 export default HeroSection;

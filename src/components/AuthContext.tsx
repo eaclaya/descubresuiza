@@ -39,26 +39,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const fetchSession = async () => {
-      try {
-        const { data, error } = await supabase.auth.getSession();
-        
-        if (error) {
-          console.error('Error fetching session:', error);
-          await logSecurityEvent('SESSION_ERROR', { error: error.message });
-        }
-        
-        setSession(data.session);
-        setUser(data.session?.user || null);
-        
-        if (data.session?.user) {
-          await checkAdminStatus(data.session.user);
-        }
-        
-        setLoading(false);
-      } catch (error) {
-        console.error('Session fetch failed:', error);
-        setLoading(false);
+      const { data, error } = await supabase.auth.getSession();
+      
+      if (error) {
+        console.error('Error fetching session:', error);
       }
+      
+      setSession(data.session);
+      setUser(data.session?.user || null);
+      
+      // Check if user is an admin
+      if (data.session?.user) {
+        checkAdminStatus(data.session.user);
+      }
+      
+      setLoading(false);
     };
 
     fetchSession();
@@ -70,17 +65,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setUser(session?.user || null);
         
         if (session?.user) {
-          await checkAdminStatus(session.user);
-          await logSecurityEvent(`AUTH_${event.toUpperCase()}`, { 
-            userId: session.user.id,
-            email: session.user.email 
-          });
+          checkAdminStatus(session.user);
         } else {
           setIsAdmin(false);
         }
         
         setLoading(false);
         
+        // Handle auth events
         if (event === 'SIGNED_IN') {
           toast({
             title: "¡Bienvenido!",
@@ -111,126 +103,51 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setUser(data.user);
       
       if (data.user) {
-        await checkAdminStatus(data.user);
+        checkAdminStatus(data.user);
       }
+      
+      // No return value needed as Promise<void> is expected
     } catch (error) {
       console.error('Error refreshing user:', error);
     }
   };
 
-  const checkAdminStatus = async (user: User) => {
-    try {
-      const { data, error } = await supabase
-        .from('user_roles')
-        .select('role')
-        .eq('user_id', user.id)
-        .eq('role', 'admin')
-        .single();
-
-      if (error && error.code !== 'PGRST116') {
-        console.error('Error checking admin status:', error);
-        setIsAdmin(false);
-      } else {
-        setIsAdmin(!!data);
-      }
-    } catch (error) {
-      console.error('Error checking admin status:', error);
-      setIsAdmin(false);
-    }
-  };
-
-  const logSecurityEvent = async (action: string, details: any = {}) => {
-    try {
-      // Sanitize user agent to prevent XSS
-      const sanitizedUserAgent = navigator.userAgent.replace(/[<>'"]/g, '');
-      
-      await supabase.from('security_logs').insert({
-        user_id: user?.id || null,
-        action: action.replace(/[<>'"]/g, ''), // Sanitize action
-        details: details,
-        user_agent: sanitizedUserAgent
-      });
-    } catch (error) {
-      console.error('Failed to log security event:', error);
-    }
-  };
-
-  const validateEmail = (email: string): boolean => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email) && email.length <= 254;
-  };
-
-  const validatePassword = (password: string): string | null => {
-    if (!password || password.length < 8) {
-      return 'La contraseña debe tener al menos 8 caracteres';
-    }
-    if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(password)) {
-      return 'La contraseña debe contener al menos una mayúscula, una minúscula y un número';
-    }
-    return null;
+  const checkAdminStatus = (user: User) => {
+    // Check if user has admin role - this is simplified for demo
+    // In a real app, you'd check a specific claim, role or fetch from a roles table
+    const isAdminUser = user?.email?.endsWith('@admin.descubresuiza.com') || 
+                        user?.email === 'admin@descubresuiza.com' ||
+                        user?.email === 'info@descubresuiza.com';
+    setIsAdmin(isAdminUser);
   };
 
   const signIn = async (email: string, password: string): Promise<{ error?: string }> => {
     try {
       setLoading(true);
-      
-      // Enhanced input validation
-      const cleanEmail = email.trim().toLowerCase();
-      if (!validateEmail(cleanEmail)) {
-        await logSecurityEvent('LOGIN_INVALID_EMAIL', { email: cleanEmail });
-        return { error: 'Email inválido' };
-      }
-      
-      if (!password || password.length < 6) {
-        await logSecurityEvent('LOGIN_WEAK_PASSWORD', { email: cleanEmail });
-        return { error: 'La contraseña debe tener al menos 6 caracteres' };
-      }
-
       const { data, error } = await supabase.auth.signInWithPassword({
-        email: cleanEmail,
+        email,
         password,
       });
 
       if (error) {
-        await logSecurityEvent('LOGIN_FAILED', { 
-          email: cleanEmail, 
-          error: 'Authentication failed',
-          severity: 'warning'
-        });
-
-        if (error.message.includes('Invalid login credentials')) {
-          return { error: 'Credenciales incorrectas' };
-        }
-        return { error: 'Error al iniciar sesión' };
+        return { error: error.message };
       }
 
       setUser(data.user);
       setSession(data.session);
       
       if (data.user) {
-        await checkAdminStatus(data.user);
-        await logSecurityEvent('LOGIN_SUCCESS', { 
-          email: cleanEmail,
-          severity: 'info'
-        });
+        checkAdminStatus(data.user);
       }
       
-      // Only redirect to admin if user is actually an admin
-      if (window.location.pathname.includes('/admin/') && !isAdmin) {
-        navigate('/dashboard');
-      } else if (!window.location.pathname.includes('/admin/')) {
+      // Don't navigate here for secret login
+      if (!window.location.pathname.includes('/admin/')) {
         navigate('/dashboard');
       }
       
       return {};
     } catch (error: any) {
-      await logSecurityEvent('LOGIN_ERROR', { 
-        email: email.trim().toLowerCase(), 
-        error: 'System error',
-        severity: 'error'
-      });
-
-      const errorMessage = 'Error al iniciar sesión';
+      const errorMessage = error.message || 'Error al iniciar sesión';
       toast({
         variant: "destructive",
         title: "Error al iniciar sesión",
@@ -247,28 +164,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signUp = async (email: string, password: string, name?: string) => {
     try {
       setLoading(true);
-      
-      // Enhanced input validation
-      const cleanEmail = email.trim().toLowerCase();
-      if (!validateEmail(cleanEmail)) {
-        throw new Error('Email inválido');
-      }
-      
-      const passwordError = validatePassword(password);
-      if (passwordError) {
-        throw new Error(passwordError);
-      }
-
-      // Sanitize name input
-      const cleanName = name ? name.trim().replace(/[<>'"]/g, '') : '';
-
       const { data, error } = await supabase.auth.signUp({
-        email: cleanEmail,
+        email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/`,
           data: {
-            name: cleanName,
+            name: name || '',
           },
         },
       });
@@ -276,12 +177,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (error) throw error;
 
       if (data.user) {
-        await logSecurityEvent('USER_SIGNUP', { 
-          email: cleanEmail,
-          hasName: !!cleanName,
-          severity: 'info'
-        });
-        
         toast({
           title: "Registro exitoso",
           description: "Tu cuenta ha sido creada correctamente. Verifica tu correo electrónico para confirmarla.",
@@ -289,12 +184,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         });
       }
     } catch (error: any) {
-      await logSecurityEvent('SIGNUP_ERROR', { 
-        email: email.trim().toLowerCase(), 
-        error: error.message,
-        severity: 'warning'
-      });
-      
       toast({
         variant: "destructive",
         title: "Error al registrarse",
@@ -310,11 +199,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signOut = async () => {
     try {
       setLoading(true);
-      
-      if (user) {
-        await logSecurityEvent('LOGOUT', { severity: 'info' });
-      }
-      
       await supabase.auth.signOut();
       setUser(null);
       setSession(null);

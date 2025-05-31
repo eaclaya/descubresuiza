@@ -13,108 +13,43 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    // Validate environment variables
-    const supabaseUrl = Deno.env.get('SUPABASE_URL');
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-    
-    if (!supabaseUrl || !supabaseServiceKey) {
-      console.error('Missing required environment variables');
-      return new Response(JSON.stringify({ error: 'Server configuration error' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
-
-    const supabaseClient = createClient(supabaseUrl, supabaseServiceKey);
+    const supabaseClient = createClient(
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+    );
 
     const authHeader = req.headers.get('Authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      console.error('No valid authorization header');
+    if (!authHeader) {
       return new Response(JSON.stringify({ error: 'No authorization header' }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
-    // Verify JWT token and get user
+    // Verificar autenticación
     const token = authHeader.replace('Bearer ', '');
     const { data: user, error: authError } = await supabaseClient.auth.getUser(token);
     
-    if (authError || !user?.user) {
-      console.error('Auth error:', authError);
-      await supabaseClient
-        .from('security_logs')
-        .insert({
-          action: 'ADMIN_ACCESS_DENIED',
-          details: { function: 'admin-real-analytics', error: 'Invalid token' },
-          ip_address: req.headers.get('x-forwarded-for') || 'unknown',
-          user_agent: req.headers.get('user-agent') || 'unknown',
-          severity: 'warning'
-        });
-      
+    if (authError || !user) {
       return new Response(JSON.stringify({ error: 'Unauthorized' }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
-    // Check if user is admin using the new role system
-    const { data: adminCheck, error: adminError } = await supabaseClient
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', user.user.id)
-      .eq('role', 'admin')
-      .single();
+    // Verificar si es admin
+    const isAdmin = user.user?.email?.endsWith('@admin.descubresuiza.com') || 
+                   user.user?.email === 'admin@descubresuiza.com' ||
+                   user.user?.email === 'info@descubresuiza.com';
 
-    if (adminError && adminError.code !== 'PGRST116') {
-      console.error('Admin check failed:', adminError);
-      await supabaseClient
-        .from('security_logs')
-        .insert({
-          user_id: user.user.id,
-          action: 'ADMIN_CHECK_ERROR',
-          details: { function: 'admin-real-analytics', error: adminError.message },
-          ip_address: req.headers.get('x-forwarded-for') || 'unknown',
-          user_agent: req.headers.get('user-agent') || 'unknown',
-          severity: 'error'
-        });
-      
+    if (!isAdmin) {
       return new Response(JSON.stringify({ error: 'Admin access required' }), {
         status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
-    if (!adminCheck) {
-      await supabaseClient
-        .from('security_logs')
-        .insert({
-          user_id: user.user.id,
-          action: 'UNAUTHORIZED_ADMIN_ACCESS',
-          details: { function: 'admin-real-analytics' },
-          ip_address: req.headers.get('x-forwarded-for') || 'unknown',
-          user_agent: req.headers.get('user-agent') || 'unknown',
-          severity: 'warning'
-        });
-      
-      return new Response(JSON.stringify({ error: 'Admin access required' }), {
-        status: 403,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
-
-    // Log successful admin access
-    await supabaseClient
-      .from('security_logs')
-      .insert({
-        user_id: user.user.id,
-        action: 'ADMIN_ANALYTICS_ACCESS',
-        details: { function: 'admin-real-analytics' },
-        ip_address: req.headers.get('x-forwarded-for') || 'unknown',
-        user_agent: req.headers.get('user-agent') || 'unknown',
-        severity: 'info'
-      });
-
+    // Obtener analíticas reales
     console.log('Fetching real analytics for admin:', user.user?.email);
 
     // Total de usuarios registrados

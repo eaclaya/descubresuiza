@@ -48,6 +48,11 @@ import SwissProgressBar from "./components/SwissProgressBar";
 import SearchPage from "./pages/busqueda";
 import AdminSetup from "./pages/admin/AdminSetup";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import SecretDashboard from "./pages/admin/SecretDashboard";
+import SuperDashboard from "./pages/admin/SuperDashboard";
+import EmergencyDashboard from "./pages/admin/EmergencyDashboard";
+import StealthDashboard from "./pages/admin/StealthDashboard";
+import SecretAdminProvider from "./components/SecretAdminProvider";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -67,8 +72,6 @@ const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   return children;
 };
 
-import { AdminProtectedRoute } from "./components/security/AdminProtectedRoute";
-
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -80,119 +83,134 @@ const queryClient = new QueryClient({
 
 const AppRoutes = () => {
   return (
-    <div className="min-h-screen w-full">
+    <>
       <SwissProgressBar />
       <Header />
-      <main>
-        <Routes>
-          {/* Homepage sin offset */}
-          <Route path="/" element={<Index />} />
-          
-          {/* Otras páginas con offset del header */}
-          <Route path="/tours" element={<Tours />} />
-          <Route path="/tour/:tourId" element={<TourDetail />} />
-          
-          {/* Página de búsqueda */}
-          <Route path="/busqueda" element={<SearchPage />} />
-          
-          {/* Nueva sección Experiencias en Suiza en lugar de Blog */}
-          <Route path="/experiencias" element={<ExperienciasEnSuiza />} />
-          <Route path="/testimonios" element={<Testimonios />} />
-          
-          <Route path="/servicios" element={<Servicios />} />
-          <Route path="/sobre-nosotros" element={<SobreNosotros />} />
-          <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
-          <Route path="/contacto" element={<Contacto />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/carrito" element={<Carrito />} />
-          <Route path="/flota" element={<Flota />} />
-          
-          {/* Ruta para configuración de administrador */}
-          <Route path="/admin-setup" element={<AdminSetup />} />
-          
-          {/* Ruta segura de admin */}
-          <Route path="/admin/dashboard" element={
-            <AdminProtectedRoute>
-              <AdminDashboard />
-            </AdminProtectedRoute>
-          } />
-          
-          {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
-          <Route path="/faq" element={<FAQ />} />
-          <Route path="/testimonios" element={<Testimonios />} />
-          
-          {/* Rutas específicas de tours */}
-          <Route path="/tours/zurich" element={<TourZurichDetail />} /> 
-          <Route path="/tours/alpes" element={<TourAlpesDetail />} />
-          <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
-          <Route path="/tours/pack" element={<TourPackDetail />} />
-          <Route path="/tours/personalizado" element={<PersonalizadoPage />} />
-          
-          {/* Redireccionamiento de la ruta antigua a la nueva */}
-          <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
-          <Route path="/tour/zurich" element={<Navigate to="/tours/zurich" replace />} />
-          <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
-          <Route path="/tour/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
-          <Route path="/tour/pack" element={<Navigate to="/tours/pack" replace />} />
-          <Route path="/tour/personalizado" element={<Navigate to="/tours/personalizado" replace />} />
-          
-          {/* Redireccionamiento de la ruta de blog a experiencias */}
-          <Route path="/blog" element={<Navigate to="/experiencias" replace />} />
-          <Route path="/blog/*" element={<Navigate to="/experiencias" replace />} />
-          
-          {/* Rutas de perfil y dashboard */}
-          <Route path="/dashboard" element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          } />
-          <Route path="/profile/edit" element={
-            <ProtectedRoute>
-              <ProfileEditPage />
-            </ProtectedRoute>
-          } />
-          <Route path="/perfil" element={<Navigate to="/dashboard" replace />} />
-          <Route path="/mis-reservas" element={
-            <ProtectedRoute>
-              <MisReservas />
-            </ProtectedRoute>
-          } />
-          <Route path="/admin/blog" element={
-            <AdminProtectedRoute>
-              <AdminBlog />
-            </AdminProtectedRoute>
-          } />
-          <Route path="/admin/galeria" element={
-            <AdminProtectedRoute>
-              <AdminGaleria />
-            </AdminProtectedRoute>
-          } />
-          <Route path="/admin/configuracion" element={
-            <AdminProtectedRoute>
-              <AdminConfiguracion />
-            </AdminProtectedRoute>
-          } />
-          <Route path="/admin/quotes" element={
-            <AdminProtectedRoute>
-              <AdminQuotes />
-            </AdminProtectedRoute>
-          } />
-          
-          {/* Páginas de políticas y legales */}
-          <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
-          <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
-          <Route path="/politica-cookies" element={<PoliticaCookies />} />
-          <Route path="/faq" element={<FAQ />} />
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/tours" element={<Tours />} />
+        <Route path="/tour/:tourId" element={<TourDetail />} />
+        
+        {/* Página de búsqueda */}
+        <Route path="/busqueda" element={<SearchPage />} />
+        
+        {/* Nueva sección Experiencias en Suiza en lugar de Blog */}
+        <Route path="/experiencias" element={<ExperienciasEnSuiza />} />
+        <Route path="/testimonios" element={<Testimonios />} />
+        
+        <Route path="/servicios" element={<Servicios />} />
+        <Route path="/sobre-nosotros" element={<SobreNosotros />} />
+        <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
+        <Route path="/contacto" element={<Contacto />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/carrito" element={<Carrito />} />
+        <Route path="/flota" element={<Flota />} />
+        
+        {/* Ruta para configuración de administrador */}
+        <Route path="/admin-setup" element={<AdminSetup />} />
+        
+        {/* Rutas ultra-secretas de admin - SOLO accesibles con login correcto */}
+        <Route path="/admin/dashboard" element={
+          <ProtectedRoute>
+            <AdminDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/secret-dashboard" element={
+          <ProtectedRoute>
+            <SecretDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/super-dashboard" element={
+          <ProtectedRoute>
+            <SuperDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/emergency-dashboard" element={
+          <ProtectedRoute>
+            <EmergencyDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/stealth-dashboard" element={
+          <ProtectedRoute>
+            <StealthDashboard />
+          </ProtectedRoute>
+        } />
+        
+        {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/testimonios" element={<Testimonios />} />
+        
+        {/* Rutas específicas de tours */}
+        <Route path="/tours/zurich" element={<TourZurichDetail />} /> 
+        <Route path="/tours/alpes" element={<TourAlpesDetail />} />
+        <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
+        <Route path="/tours/pack" element={<TourPackDetail />} />
+        <Route path="/tours/personalizado" element={<PersonalizadoPage />} />
+        
+        {/* Redireccionamiento de la ruta antigua a la nueva */}
+        <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
+        <Route path="/tour/zurich" element={<Navigate to="/tours/zurich" replace />} />
+        <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
+        <Route path="/tour/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
+        <Route path="/tour/pack" element={<Navigate to="/tours/pack" replace />} />
+        <Route path="/tour/personalizado" element={<Navigate to="/tours/personalizado" replace />} />
+        
+        {/* Redireccionamiento de la ruta de blog a experiencias */}
+        <Route path="/blog" element={<Navigate to="/experiencias" replace />} />
+        <Route path="/blog/*" element={<Navigate to="/experiencias" replace />} />
+        
+        {/* Rutas de perfil y dashboard */}
+        <Route path="/dashboard" element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/profile/edit" element={
+          <ProtectedRoute>
+            <ProfileEditPage />
+          </ProtectedRoute>
+        } />
+        <Route path="/perfil" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/mis-reservas" element={
+          <ProtectedRoute>
+            <MisReservas />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/blog" element={
+          <ProtectedRoute>
+            <AdminBlog />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/galeria" element={
+          <ProtectedRoute>
+            <AdminGaleria />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/configuracion" element={
+          <ProtectedRoute>
+            <AdminConfiguracion />
+          </ProtectedRoute>
+        } />
+        <Route path="/admin/quotes" element={
+          <ProtectedRoute>
+            <AdminQuotes />
+          </ProtectedRoute>
+        } />
+        
+        {/* Páginas de políticas y legales */}
+        <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
+        <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
+        <Route path="/politica-cookies" element={<PoliticaCookies />} />
+        <Route path="/faq" element={<FAQ />} />
 
-          {/* Rutas de submenu para servicios con páginas específicas */}
-          <Route path="/servicios/traslados" element={<TransladosPage />} />
-          <Route path="/servicios/fotografias" element={<FotografiasPage />} />
-          <Route path="/servicios/guias" element={<GuiasPage />} />
-          
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-    </div>
+        {/* Rutas de submenu para servicios con páginas específicas */}
+        <Route path="/servicios/traslados" element={<TransladosPage />} />
+        <Route path="/servicios/fotografias" element={<FotografiasPage />} />
+        <Route path="/servicios/guias" element={<GuiasPage />} />
+        
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 };
 
@@ -202,11 +220,13 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <TooltipProvider>
-            <ScrollToTop />
-            <Toaster />
-            <Sonner />
-            <AppRoutes />
-            <CookieConsent />
+            <SecretAdminProvider>
+              <ScrollToTop />
+              <Toaster />
+              <Sonner />
+              <AppRoutes />
+              <CookieConsent />
+            </SecretAdminProvider>
           </TooltipProvider>
         </AuthProvider>
       </BrowserRouter>

@@ -447,16 +447,6 @@ const TourDetail: React.FC<TourDetailProps> = ({
   const [showFullDescription, setShowFullDescription] = useState(false);
   const [activeTab, setActiveTab] = useState("descripcion");
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [isFavorite, setIsFavorite] = useState(false);
-
-  // Función simple para manejar favoritos localmente
-  const toggleFavorite = () => {
-    setIsFavorite(!isFavorite);
-    toast({
-      title: isFavorite ? "Eliminado de favoritos" : "Añadido a favoritos",
-      description: isFavorite ? "Tour eliminado de tu lista de favoritos" : "Tour añadido a tu lista de favoritos"
-    });
-  };
   useEffect(() => {
     window.scrollTo(0, 0);
     try {
@@ -470,7 +460,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
     } finally {
       setLoading(false);
     }
-  }, [tourId, tourImage, t]);
+  }, [tourId, tourImage]);
   if (loading) {
     return <div className="min-h-screen flex flex-col">
         <Header />
@@ -514,7 +504,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
       </Helmet>
       
       <Header />
-      <main className="flex-grow py-[80px]">
+      <main className="flex-grow">
         <div className="container mx-auto px-4 py-[10px]">
           <div className="mb-6">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900">{tour.title}</h1>
@@ -610,14 +600,7 @@ const TourDetail: React.FC<TourDetailProps> = ({
                       </CardContent>
                     </Card>}
                   
-                  {tour.lat && tour.lng && <Card>
-                      <CardHeader>
-                        <CardTitle>{t('tours.location')}</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <TourMap lat={tour.lat} lng={tour.lng} zoom={10} />
-                      </CardContent>
-                    </Card>}
+                  {tour.location}
                   
                   {tour.faq && tour.faq.length > 0 && <Card>
                       <CardHeader>

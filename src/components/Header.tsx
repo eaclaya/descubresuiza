@@ -1,10 +1,11 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Search } from "lucide-react";
+import { Search, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "./AuthContext";
+import { useAdminShortcut } from "@/hooks/useAdminShortcut";
+import { useSecretAdminAccess } from "@/hooks/useSecretAdminAccess";
 import { motion, AnimatePresence } from "framer-motion";
 import ImageWithFallback from "./ImageWithFallback";
 import { DesktopNav } from "./navigation/DesktopNav";
@@ -12,40 +13,110 @@ import MobileNav from "./navigation/MobileNav";
 import LanguageSelector from "./navigation/LanguageSelector";
 import UserMenu from "./navigation/UserMenu";
 import SearchBar from "./navigation/SearchBar";
-import { ScrollToTopButton } from "./navigation/ScrollToTopButton";
-import { useScrollState } from "@/hooks/useScrollState";
-import { useCartState } from "@/hooks/useCartState";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { TopNav } from "./navigation/TopNav";
 import { useLanguage } from "@/hooks/useLanguage";
+
+const languages = [
+  { code: 'es', name: 'Español' }, 
+  { code: 'en', name: 'English' }
+];
+
+type Language = {
+  code: string;
+  name: string;
+};
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
+  const [cartItemCount, setCartItemCount] = useState(0);
+  const isMobile = useIsMobile();
+  const isHomePage = location.pathname === "/";
+  const isSmallScreen = window.innerWidth < 768; // Para determinar pantallas pequeñas
+  const isMediumScreen = !isMobile && window.innerWidth < 1280; // Para determinar pantallas medianas
   const { currentLanguage, languages, changeLanguage } = useLanguage();
-  const { scrolled, showScrollTop, scrollProgress, scrollToTop } = useScrollState();
-  const { cartItemCount } = useCartState();
-  
-  // Mejorada detección de homepage
-  const isHomePage = location.pathname === "/" || 
-                     location.pathname === `/${currentLanguage.code}` ||
-                     location.pathname === "/es" ||
-                     location.pathname === "/en";
 
-  // Prevent body scroll when mobile menu is open
+  // Agregar el hook del atajo de admin
+  useAdminShortcut();
+
+  // Reemplazar el hook anterior por el nuevo
+  useSecretAdminAccess();
+
+  // Evitar scroll cuando el menú está abierto y aplicar a body
   useEffect(() => {
     if (isMenuOpen) {
       document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.width = '100%';
+      document.body.style.height = '100%';
     } else {
       document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+      document.body.style.height = '';
     }
     return () => {
       document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+      document.body.style.height = '';
     };
   }, [isMenuOpen]);
 
-  // Close menus on route change
+  useEffect(() => {
+    const updateCartCount = () => {
+      try {
+        const cartItems = JSON.parse(localStorage.getItem('cart') || '[]');
+        setCartItemCount(cartItems.length);
+      } catch (error) {
+        console.error("Error al leer el carrito:", error);
+        setCartItemCount(0);
+      }
+    };
+
+    updateCartCount();
+    window.addEventListener('storage', updateCartCount);
+    window.addEventListener('cartUpdated', updateCartCount);
+    return () => {
+      window.removeEventListener('storage', updateCartCount);
+      window.removeEventListener('cartUpdated', updateCartCount);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const offset = window.scrollY;
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = Math.min(offset / totalHeight, 1);
+      
+      setScrollProgress(progress * 100);
+      
+      if (offset > 50) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+
+      if (offset > 300) {
+        setShowScrollTop(true);
+      } else {
+        setShowScrollTop(false);
+      }
+    };
+    
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   useEffect(() => {
     setIsMenuOpen(false);
     setSearchOpen(false);
@@ -62,119 +133,72 @@ const Header = () => {
 
   const handleLoginClick = () => {
     navigate('/login');
-    setIsMenuOpen(false);
+    if (isMenuOpen) {
+      setIsMenuOpen(false);
+    }
   };
 
-  // CORREGIDA: Lógica de transparencia más estricta
-  const isTransparent = isHomePage && !scrolled;
-  
-  // CORREGIDAS: Clases del header sin elementos que generen fondos blancos
-  const headerClasses = cn(
-    "fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-out h-20",
-    isTransparent 
-      ? "bg-transparent backdrop-blur-none shadow-none border-none" 
-      : "bg-white/95 backdrop-blur-xl shadow-lg border-b border-gray-200/30"
-  );
-
-  // Mejorada lógica de colores para mejor contraste
-  const getTextColor = () => {
-    if (isTransparent) return "text-white drop-shadow-lg";
-    return "text-gray-900";
+  const handleDashboardClick = () => {
+    navigate('/dashboard');
+    if (isMenuOpen) {
+      setIsMenuOpen(false);
+    }
   };
 
-  const getIconColor = () => {
-    if (isTransparent) return "text-white drop-shadow-lg";
-    return "text-gray-700";
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
   };
+
+  // Colores SIEMPRE negros para los iconos y textos del header, sin importar el scroll ni la página
+  const textColorClass = "text-black";
+  const iconColorClass = "text-black";
+  const headerBgClass = scrolled ? "bg-white shadow-md" : isHomePage ? "bg-transparent" : "bg-white bg-opacity-95 backdrop-blur-sm";
 
   return (
     <>
-      <motion.header 
-        className={headerClasses}
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-      >
-        {/* CORREGIDA: Barra de progreso solo cuando hay scroll, sin fondo blanco */}
-        {scrolled && (
-          <motion.div 
-            className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-red-500 via-red-600 to-red-700 transition-all duration-300"
-            style={{ width: `${scrollProgress}%` }}
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.3 }}
-          />
-        )}
-        
+      <header className={cn("fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full py-2", headerBgClass)} style={{height: "80px"}}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full">
           <div className="flex justify-between items-center h-full">
-            {/* Logo */}
-            <motion.div 
-              className="flex-shrink-0 z-10"
-              whileHover={{ scale: 1.05 }} 
-              transition={{ type: 'spring', stiffness: 400, damping: 10 }}
-            >
-              <Link to="/" className="flex items-center group">
-                <ImageWithFallback 
-                  src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
-                  alt="Logo Descubre Suiza" 
-                  className={cn(
-                    "h-12 w-auto transition-all duration-500 group-hover:brightness-110",
-                    isTransparent ? "filter drop-shadow-lg" : ""
-                  )}
-                  fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
-                />
+            <div className="flex-shrink-0">
+              <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
+                <motion.div whileHover={{ scale: 1.05 }} transition={{ type: 'spring', stiffness: 400, damping: 10 }}>
+                  <ImageWithFallback 
+                    src="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png" 
+                    alt="Logo Descubre Suiza" 
+                    className="h-10 w-auto" 
+                    fallbackSrc="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
+                  />
+                </motion.div>
               </Link>
-            </motion.div>
-            
-            {/* Desktop Navigation - CORREGIDA sin glassmorphism que cause fondos blancos */}
-            <div className="hidden xl:flex-grow xl:flex xl:justify-center xl:mx-8">
-              <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.6 }}
-                className="relative"
-              >
-                {/* ELIMINADO: div con glassmorphism que causaba fondo blanco */}
-                <DesktopNav 
-                  className="relative z-10 px-4 py-2"
-                  isScrolled={scrolled}
-                  isHomePage={isHomePage}
-                  navTextColor={getTextColor()}
-                />
-              </motion.div>
             </div>
             
-            {/* Desktop Controls */}
-            <motion.div 
-              className="hidden xl:flex items-center space-x-4"
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
-            >
-              {/* Search Button */}
-              <motion.button 
+            {/* Nav para pantalla grande (xl) */}
+            <div className={cn("hidden xl:flex-grow xl:flex xl:justify-center", isMobile ? "hidden" : "xl:mx-4")}>
+              <DesktopNav isScrolled={scrolled} isHomePage={isHomePage} navTextColor={textColorClass} />
+            </div>
+            
+            {/* Nav para pantalla mediana (md a lg) - Elementos principales */}
+            <div className={cn("hidden md:flex lg:flex xl:hidden flex-grow justify-center")}>
+              <TopNav />
+            </div>
+            
+            <div className={cn("hidden xl:flex items-center space-x-2 lg:space-x-4")}>
+              <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn(
-                  "p-3 rounded-full transition-all duration-300 group relative overflow-hidden", 
-                  getIconColor(),
-                  isTransparent 
-                    ? "hover:bg-white/20 hover:backdrop-blur-md hover:shadow-lg" 
-                    : "hover:bg-gray-100 hover:text-red-600"
-                )} 
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
+                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
+                aria-expanded={searchOpen}
               >
-                <Search className="h-5 w-5 transition-transform group-hover:scale-110" />
-              </motion.button>
-              
-              {/* Language Selector */}
+                <Search className={cn("h-5 w-5", iconColorClass)} />
+              </button>
               <LanguageSelector 
-                isScrolled={scrolled} 
-                isHomePage={isHomePage} 
+                isScrolled={true} // SIEMPRE negro
+                isHomePage={false} // SIEMPRE negro
               />
               
-              {/* User Menu */}
               <UserMenu 
                 user={user} 
                 onSignOut={handleSignOut} 
@@ -184,110 +208,116 @@ const Header = () => {
                 cartItemCount={cartItemCount} 
               />
               
-              {/* CORREGIDO: CTA Button sin fondos conflictivos */}
-              <motion.div 
-                whileHover={{ scale: 1.05, y: -2 }} 
-                whileTap={{ scale: 0.98 }}
+              <Button 
+                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
+                onClick={() => navigate('/tours')} 
+                size="sm"
               >
-                <Button 
-                  className={cn(
-                    "bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-semibold px-8 py-3 text-sm shadow-xl hover:shadow-2xl transition-all duration-500 rounded-full",
-                    "border border-red-500/20 relative overflow-hidden group",
-                    isTransparent && "shadow-2xl drop-shadow-lg"
-                  )}
-                  onClick={() => navigate('/tours')} 
-                  size="sm"
-                >
-                  <span className="relative z-10">Reservar Ahora</span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-red-500 to-red-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </Button>
-              </motion.div>
-            </motion.div>
+                Reservar
+              </Button>
+            </div>
             
-            {/* Mobile Controls */}
-            <motion.div 
-              className="flex items-center space-x-3 xl:hidden"
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
-            >
-              {/* Mobile Search */}
-              <motion.button 
-                onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn(
-                  "p-2.5 rounded-full transition-all duration-300", 
-                  getIconColor(),
-                  isTransparent 
-                    ? "hover:bg-white/20 hover:backdrop-blur-md" 
-                    : "hover:bg-gray-100"
-                )} 
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Search className="h-5 w-5" />
-              </motion.button>
+            {/* Iconos para pantallas md-lg */}
+            <div className={cn("hidden md:flex lg:flex xl:hidden items-center space-x-2")}>
+              <LanguageSelector 
+                isScrolled={true} // SIEMPRE negro
+                isHomePage={false} // SIEMPRE negro
+              />
               
-              {/* Mobile Menu Button */}
-              <motion.button 
-                type="button" 
-                className={cn(
-                  "p-2.5 rounded-full transition-all duration-300 relative overflow-hidden", 
-                  getIconColor(),
-                  isTransparent 
-                    ? "hover:bg-white/20 hover:backdrop-blur-md" 
-                    : "hover:bg-gray-100"
-                )} 
-                onClick={() => setIsMenuOpen(!isMenuOpen)} 
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
+              <button 
+                onClick={() => setSearchOpen(!searchOpen)} 
+                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
+                aria-expanded={searchOpen}
               >
-                <motion.div
-                  animate={isMenuOpen ? "open" : "closed"}
-                  variants={{
-                    open: { rotate: 180 },
-                    closed: { rotate: 0 }
-                  }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
-                >
-                  {isMenuOpen ? (
-                    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  ) : (
-                    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                  )}
-                </motion.div>
-              </motion.button>
-            </motion.div>
+                <Search className={cn("h-5 w-5", iconColorClass)} />
+              </button>
+              
+              <UserMenu 
+                user={user} 
+                onSignOut={handleSignOut} 
+                onLoginClick={handleLoginClick} 
+                isScrolled={scrolled} 
+                isHomePage={isHomePage} 
+                cartItemCount={cartItemCount} 
+                minimal={true}
+              />
+              
+              <Button 
+                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
+                onClick={() => navigate('/tours')} 
+                size="sm"
+              >
+                Reservar
+              </Button>
+              
+              <button 
+                type="button" 
+                className={cn("md:hidden lg:flex p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
+                onClick={() => setIsMenuOpen(!isMenuOpen)} 
+                aria-expanded={isMenuOpen} 
+                aria-label="Menú principal"
+              >
+                <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
+                {isMenuOpen ? (
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                ) : (
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                )}
+              </button>
+            </div>
+            
+            {/* Botones para móvil */}
+            <div className={cn("flex items-center space-x-3 md:hidden")}>
+              <button 
+                onClick={() => setSearchOpen(!searchOpen)} 
+                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
+                aria-expanded={searchOpen}
+              >
+                <Search className={cn("h-5 w-5", iconColorClass)} />
+              </button>
+              
+              <button 
+                type="button" 
+                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
+                onClick={() => setIsMenuOpen(!isMenuOpen)} 
+                aria-expanded={isMenuOpen} 
+                aria-label="Menú principal"
+              >
+                <span className="sr-only">{isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}</span>
+                {isMenuOpen ? (
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                ) : (
+                  <svg className={cn("h-5 w-5", iconColorClass)} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                )}
+              </button>
+            </div>
           </div>
         </div>
         
-        {/* CORREGIDA: Search Bar sin bordes que generen líneas blancas */}
-        <AnimatePresence>
-          {searchOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -20, height: 0 }}
-              animate={{ opacity: 1, y: 0, height: "auto" }}
-              exit={{ opacity: 0, y: -20, height: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className={isTransparent ? "" : "border-t border-gray-200/30"}
-            >
-              <SearchBar isOpen={searchOpen} />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.header>
+        <div className="absolute w-full">
+          <AnimatePresence>
+            {searchOpen && <SearchBar isOpen={searchOpen} />}
+          </AnimatePresence>
+        </div>
+      </header>
       
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isMenuOpen && (
           <MobileNav 
             isOpen={isMenuOpen} 
             onClose={() => setIsMenuOpen(false)} 
             onLoginClick={handleLoginClick} 
-            onDashboardClick={() => navigate('/dashboard')} 
+            onDashboardClick={handleDashboardClick} 
             onSignOutClick={handleSignOut} 
             user={user} 
             currentLanguage={currentLanguage} 
@@ -298,12 +328,52 @@ const Header = () => {
         )}
       </AnimatePresence>
       
-      {/* Scroll to Top Button */}
-      <ScrollToTopButton 
-        show={showScrollTop}
-        scrollProgress={scrollProgress}
-        onClick={scrollToTop}
-      />
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            exit={{ opacity: 0, y: 20 }} 
+            transition={{ duration: 0.3 }} 
+            className="fixed bottom-6 right-6 z-30 flex flex-col items-center"
+          >
+            <div className="relative w-12 h-12">
+              <svg 
+                className="w-12 h-12 absolute" 
+                viewBox="0 0 36 36"
+              >
+                <circle 
+                  className="stroke-current text-gray-300" 
+                  strokeWidth="3" 
+                  fill="transparent" 
+                  r="16" 
+                  cx="18" 
+                  cy="18"
+                />
+                <circle 
+                  className="stroke-current text-sky-500" 
+                  strokeWidth="3" 
+                  strokeLinecap="round" 
+                  strokeDasharray={`${scrollProgress}, 100`} 
+                  fill="transparent" 
+                  r="16" 
+                  cx="18" 
+                  cy="18" 
+                  transform="rotate(-90 18 18)"
+                />
+              </svg>
+              <button
+                className="absolute top-0 left-0 right-0 bottom-0 bg-red-600 text-white rounded-full shadow-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-sky-500 flex items-center justify-center"
+                onClick={scrollToTop} 
+                aria-label="Volver arriba"
+                style={{ width: "calc(100% - 6px)", height: "calc(100% - 6px)", margin: "3px" }}
+              >
+                <ChevronUp size={20} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };
