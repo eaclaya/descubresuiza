@@ -13,6 +13,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ToursCTA } from "../components/ToursCTA";
 import { useToast } from "@/components/ui/use-toast";
 import { useTranslation, Trans } from "react-i18next";
+import Header from "@/components/Header";
 
 const PersonalizadoPage = () => {
   useEffect(() => {
@@ -24,8 +25,8 @@ const PersonalizadoPage = () => {
   const handleSubscribe = e => {
     e.preventDefault();
     toast({
-      title: t("tours.personalized.thankYou", "Thank you for your interest!"),
-      description: t("tours.personalized.notifications", "We will send you updates about personalized tours."),
+      title: "¡Gracias por tu interés!",
+      description: "Te enviaremos actualizaciones sobre tours personalizados.",
       variant: "default"
     });
   };
@@ -56,16 +57,18 @@ const PersonalizadoPage = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>{t("tours.personalized.metaTitle", "Customized Tour in Switzerland | Tailored for You | Discover Switzerland")}</title>
-        <meta name="description" content={t("tours.personalized.metaDesc", "Design your own tour in Switzerland with local experts. Fully personalized tours to your interests, time, and budget. Exclusive, tailor-made experience.")} />
+        <title>Tour Personalizado en Suiza | A Tu Medida | Descubre Suiza</title>
+        <meta name="description" content="Diseña tu propio tour en Suiza con expertos locales. Tours completamente personalizados según tus intereses, tiempo y presupuesto. Experiencia exclusiva y a medida." />
         <link rel="canonical" href="https://descubresuiza.com/tours/personalizado" />
         {/* Open Graph Tags */}
-        <meta property="og:title" content="Customized Tour in Switzerland | Tailored for You | Discover Switzerland" />
-        <meta property="og:description" content="Design your own tour in Switzerland with local experts. Fully personalized tours to your interests, time, and budget." />
+        <meta property="og:title" content="Tour Personalizado en Suiza | A Tu Medida | Descubre Suiza" />
+        <meta property="og:description" content="Diseña tu propio tour en Suiza con expertos locales. Tours completamente personalizados según tus intereses, tiempo y presupuesto." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/tours/personalizado" />
         <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/518e23a1-0e57-48c5-86b5-75da53e07e13.png" />
       </Helmet>
+      
+      <Header />
       
       <main className="flex-grow">
         <section className="bg-gradient-to-b from-white via-blue-50 to-sky-100 pt-16 pb-20 relative overflow-hidden">
@@ -84,33 +87,31 @@ const PersonalizadoPage = () => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="flex flex-col justify-center items-center text-center mb-12">
               <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="inline-block px-4 py-1.5 bg-gradient-to-r from-red-600 to-red-500 text-white text-sm font-semibold rounded-full mb-3 shadow-md">
-                {t("tours.personalized.badge", "Premium Experience")}
+                Experiencia Premium
               </motion.div>
               <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }} className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-                <Trans i18nKey="tours.personalized.heroTitle" defaults="Your Switzerland, <1>Your Way</1>">
-                  Your Switzerland, <span className="text-red-600 italic">Your Way</span>
-                </Trans>
+                Tu Suiza, <span className="text-red-600 italic">A Tu Manera</span>
               </motion.h1>
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }} className="text-lg md:text-xl text-gray-700 max-w-3xl mb-8">
-                {t("tours.personalized.heroSubtitle", "We design unforgettable experiences completely adapted to your interests, time and budget. Your Swiss adventure, exactly as you imagine.")}
+                Diseñamos experiencias inolvidables completamente adaptadas a tus intereses, tiempo y presupuesto. Tu aventura suiza, exactamente como la imaginas.
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.4 }} className="flex flex-wrap justify-center gap-6 mb-10">
                 <div className="flex items-center space-x-2 text-sm font-medium bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
                   <Clock className="h-5 w-5 text-red-500" aria-hidden="true" />
-                  <span>{t("tours.personalized.flexibleDuration", "Flexible Duration")}</span>
+                  <span>Duración Flexible</span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm font-medium bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
                   <Users className="h-5 w-5 text-red-500" aria-hidden="true" />
-                  <span>{t("tours.personalized.groups", "Custom Groups")}</span>
+                  <span>Grupos Personalizados</span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm font-medium bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
                   <Settings className="h-5 w-5 text-red-500" aria-hidden="true" />
-                  <span>{t("tours.personalized.configurable", "Fully Configurable")}</span>
+                  <span>Totalmente Configurable</span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm font-medium bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
                   <Star className="h-5 w-5 text-yellow-500" aria-hidden="true" />
-                  <span className="font-semibold">{t("tours.personalized.rating", "5.0/5")}</span>
-                  <span className="text-gray-600">{t("tours.personalized.reviewsCount", "(146 reviews)")}</span>
+                  <span className="font-semibold">5.0/5</span>
+                  <span className="text-gray-600">(146 reseñas)</span>
                 </div>
               </motion.div>
               <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }} className="w-full max-w-4xl relative">
@@ -120,7 +121,7 @@ const PersonalizadoPage = () => {
                 <div className="w-full h-auto rounded-xl shadow-xl overflow-hidden aspect-video relative">
                   <iframe
                     src="https://www.youtube.com/embed/aZh_U6_Vf8g"
-                    title="Customized Tour in Switzerland - video"
+                    title="Tour Personalizado en Suiza - video"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                     className="w-full h-full absolute inset-0 rounded-xl"
@@ -136,7 +137,7 @@ const PersonalizadoPage = () => {
                     <div className="bg-red-600 rounded-full p-2 flex items-center justify-center">
                       <PlayCircle className="h-4 w-4 text-white" />
                     </div>
-                    <p className="text-sm font-medium">{t("tours.personalized.howWeCreate", "See how we create unique experiences")}</p>
+                    <p className="text-sm font-medium">Mira cómo creamos experiencias únicas</p>
                   </div>
                 </motion.div>
               </motion.div>
@@ -144,13 +145,13 @@ const PersonalizadoPage = () => {
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.8 }} className="mt-8 flex flex-col sm:flex-row gap-4">
                 <Button size="lg" variant="swiss" className="text-base shadow-lg group focus:ring-2 focus:ring-red-400 focus:ring-offset-2">
                   <Link to="/contacto" className="flex items-center">
-                    {t("tours.personalized.designNow", "Design my tour now")}
+                    Diseñar mi tour ahora
                     <ChevronRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button size="lg" variant="swissOutline" className="text-base hover:bg-red-50">
                   <Link to="#como-funciona" className="flex items-center">
-                    {t("tours.personalized.seeHow", "See how it works")}
+                    Ver cómo funciona
                     <ChevronRight className="ml-2 h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Button>
@@ -163,45 +164,45 @@ const PersonalizadoPage = () => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                {t("tours.personalized.uniqueExperienceTitle", "An Unparalleled Experience")}
+                Una Experiencia Sin Igual
               </h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                {t("tours.personalized.uniqueExperienceDescription", "Discover why our personalized tours offer a unique experience you won't find at any conventional agency.")}
+                Descubre por qué nuestros tours personalizados ofrecen una experiencia única que no encontrarás en ninguna agencia convencional.
               </p>
             </motion.div>
             
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[{
                 icon: <Clock className="h-10 w-10" />,
-                title: t("tours.personalized.features.yourPace.title", "At Your Own Pace"),
-                description: t("tours.personalized.features.yourPace.description", "No rush or imposed schedules. Dedicate as much time as you want to each place and fully enjoy.")
+                title: "A Tu Ritmo",
+                description: "Sin prisas ni horarios impuestos. Dedica todo el tiempo que quieras a cada lugar y disfruta plenamente."
               }, {
                 icon: <Heart className="h-10 w-10" />,
-                title: t("tours.personalized.features.byPassion.title", "By Your Passions"),
-                description: t("tours.personalized.features.byPassion.description", "Do you love photography, gastronomy or history? We design the tour around your interests.")
+                title: "Según Tus Pasiones",
+                description: "¿Te encanta la fotografía, gastronomía o historia? Diseñamos el tour en torno a tus intereses."
               }, {
                 icon: <Users className="h-10 w-10" />,
-                title: t("tours.personalized.features.forYourGroup.title", "For Your Group"),
-                description: t("tours.personalized.features.forYourGroup.description", "Whether you're a family with kids, a couple or a group of friends, we adapt the experience.")
+                title: "Para Tu Grupo",
+                description: "Ya sea familia con niños, pareja o grupo de amigos, adaptamos la experiencia."
               }, {
                 icon: <MapPin className="h-10 w-10" />,
-                title: t("tours.personalized.features.secretSpots.title", "Secret Spots"),
-                description: t("tours.personalized.features.secretSpots.description", "You'll discover magical places off the beaten path that only locals know.")
+                title: "Lugares Secretos",
+                description: "Descubrirás rincones mágicos fuera de las rutas turísticas que solo conocen los locales."
               }, {
                 icon: <CalendarClock className="h-10 w-10" />,
-                title: t("tours.personalized.features.flexDates.title", "Flexible Dates"),
-                description: t("tours.personalized.features.flexDates.description", "Choose the perfect time for your trip, even on short notice subject to availability.")
+                title: "Fechas Flexibles",
+                description: "Elige el momento perfecto para tu viaje, incluso con poca anticipación según disponibilidad."
               }, {
                 icon: <Compass className="h-10 w-10" />,
-                title: t("tours.personalized.features.exclusiveExperiences.title", "Exclusive Experiences"),
-                description: t("tours.personalized.features.exclusiveExperiences.description", "Access to activities and places not usually included in conventional tours.")
+                title: "Experiencias Exclusivas",
+                description: "Acceso a actividades y lugares que no se incluyen habitualmente en tours convencionales."
               }].map((feature, index) => <motion.div key={index} variants={fadeInUp} className="group">
                 <Card className="border-none shadow-md hover:shadow-xl transition-all h-full">
                   <CardContent className="pt-6 flex flex-col h-full">
-                    <div className="rounded-full bg-gradient-to-br from-swiss-red-500 to-swiss-red-600 p-4 w-16 h-16 mb-4 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform" aria-hidden="true">
+                    <div className="rounded-full bg-gradient-to-br from-red-500 to-red-600 p-4 w-16 h-16 mb-4 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform" aria-hidden="true">
                       {feature.icon}
                     </div>
-                    <h3 className="text-xl font-semibold mb-2 group-hover:text-swiss-red-600 transition-colors">{feature.title}</h3>
+                    <h3 className="text-xl font-semibold mb-2 group-hover:text-red-600 transition-colors">{feature.title}</h3>
                     <p className="text-gray-600">{feature.description}</p>
                   </CardContent>
                 </Card>
@@ -214,35 +215,35 @@ const PersonalizadoPage = () => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-                <Badge className="bg-red-100 text-red-600 hover:bg-red-100 mb-4">{t("tours.personalized.howItWorksTitle", "Four Steps to Your Perfect Adventure")}</Badge>
+                <Badge className="bg-red-100 text-red-600 hover:bg-red-100 mb-4">Proceso Sencillo</Badge>
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
-                  {t("tours.personalized.howItWorksTitle", "Four Steps to Your Perfect Adventure")}
+                  Cuatro Pasos Hacia Tu Aventura Perfecta
                 </h2>
                 
                 <div className="space-y-12">
                   {[{
                     number: "01",
                     icon: <MessageSquare className="h-6 w-6 text-white" />,
-                    title: t("tours.personalized.howItWorksSteps.01.title", "Share Your Dreams"),
-                    description: t("tours.personalized.howItWorksSteps.01.description", "Tell us your interests, your available time, travel dates, and any special preferences you have for your Swiss adventure.")
+                    title: "Comparte Tus Sueños",
+                    description: "Cuéntanos tus intereses, el tiempo disponible, fechas de viaje y cualquier preferencia especial que tengas para tu aventura suiza."
                   }, {
                     number: "02",
                     icon: <Map className="h-6 w-6 text-white" />,
-                    title: t("tours.personalized.howItWorksSteps.02.title", "Receive a Personalized Proposal"),
-                    description: t("tours.personalized.howItWorksSteps.02.description", "Our team will design a bespoke itinerary with relevant options for you and a detailed quote—no obligation.")
+                    title: "Recibe una Propuesta Personalizada",
+                    description: "Nuestro equipo diseñará un itinerario a medida con opciones relevantes para ti y un presupuesto detallado, sin compromiso."
                   }, {
                     number: "03",
                     icon: <Settings className="h-6 w-6 text-white" />,
-                    title: t("tours.personalized.howItWorksSteps.03.title", "We Fine-Tune Every Detail"),
-                    description: t("tours.personalized.howItWorksSteps.03.description", "We review the proposal together and make any needed changes until it's exactly what you want, with no extra cost.")
+                    title: "Ajustamos Cada Detalle",
+                    description: "Revisamos juntos la propuesta y hacemos todos los cambios necesarios hasta que sea exactamente lo que buscas, sin costo extra."
                   }, {
                     number: "04",
                     icon: <Sparkles className="h-6 w-6 text-white" />,
-                    title: t("tours.personalized.howItWorksSteps.04.title", "Live the Experience!"),
-                    description: t("tours.personalized.howItWorksSteps.04.description", "Enjoy Switzerland in a unique way, with the support of our local expert guides at all times.")
+                    title: "¡Vive la Experiencia!",
+                    description: "Disfruta Suiza de una forma única, con el respaldo de nuestros guías locales expertos en todo momento."
                   }].map((step, index) => <motion.div key={index} className="flex gap-4" initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.2 }} viewport={{ once: true }}>
                       <div className="relative">
-                        <div className="bg-gradient-to-br from-swiss-red-500 to-swiss-red-600 rounded-full w-14 h-14 flex items-center justify-center shadow-lg">
+                        <div className="bg-gradient-to-br from-red-500 to-red-600 rounded-full w-14 h-14 flex items-center justify-center shadow-lg">
                           {step.icon}
                         </div>
                         {index < 3 && <div className="absolute top-14 left-1/2 w-px h-14 bg-gray-200 transform -translate-x-1/2"></div>}
@@ -258,10 +259,10 @@ const PersonalizadoPage = () => {
                 </div>
                 
                 <div className="mt-10">
-                  <Button size="xl" variant="swiss" className="shadow-lg font-medium" aria-label="Request personalized tour">
+                  <Button size="xl" variant="swiss" className="shadow-lg font-medium" aria-label="Solicitar tour personalizado">
                     <Link to="/contacto" className="flex items-center">
                       <Send className="mr-2 h-5 w-5" aria-hidden="true" />
-                      {t("tours.personalized.subscribeButton", "Request my personalized tour")}
+                      Solicitar mi tour personalizado
                     </Link>
                   </Button>
                 </div>
@@ -269,12 +270,12 @@ const PersonalizadoPage = () => {
               
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="grid grid-cols-2 gap-4">
                 <div className="space-y-4">
-                  <motion.img whileHover={{ scale: 1.03, transition: { duration: 0.3 } }} src="/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" alt="Family enjoying a walk in Zurich's old town" title="Enjoy unforgettable family moments in Switzerland" className="rounded-lg shadow-md h-40 w-full object-cover sm:h-48 lg:h-64" />
-                  <motion.img whileHover={{ scale: 1.03, transition: { duration: 0.3 } }} src="/lovable-uploads/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png" alt="Chillon Castle by Lake Geneva in Switzerland" title="Discover Switzerland's historic castles" className="rounded-lg shadow-md h-48 w-full object-cover lg:h-60" />
+                  <motion.img whileHover={{ scale: 1.03, transition: { duration: 0.3 } }} src="/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" alt="Familia disfrutando de un paseo por Zúrich" title="Disfruta de momentos familiares inolvidables en Suiza" className="rounded-lg shadow-md h-40 w-full object-cover sm:h-48 lg:h-64" />
+                  <motion.img whileHover={{ scale: 1.03, transition: { duration: 0.3 } }} src="/lovable-uploads/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png" alt="Castillo de Chillon junto al lago Lemán" title="Descubre los castillos históricos de Suiza" className="rounded-lg shadow-md h-48 w-full object-cover lg:h-60" />
                 </div>
                 <div className="space-y-4 mt-6">
-                  <motion.img whileHover={{ scale: 1.03, transition: { duration: 0.3 } }} src="/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png" alt="Stunning alpine mountains during a personalized tour in Switzerland" title="Exclusive tours through the Swiss Alps" className="rounded-lg shadow-md h-48 w-full object-cover lg:h-60" />
-                  <motion.img whileHover={{ scale: 1.03, transition: { duration: 0.3 } }} src="/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png" alt="Alpine valley with waterfall and traditional Swiss villages" title="Unique experiences in Swiss valleys" className="rounded-lg shadow-md h-40 w-full object-cover sm:h-48 lg:h-64" />
+                  <motion.img whileHover={{ scale: 1.03, transition: { duration: 0.3 } }} src="/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png" alt="Montañas alpinas durante un tour personalizado" title="Tours exclusivos por los Alpes Suizos" className="rounded-lg shadow-md h-48 w-full object-cover lg:h-60" />
+                  <motion.img whileHover={{ scale: 1.03, transition: { duration: 0.3 } }} src="/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png" alt="Valle alpino con cascada y pueblos suizos" title="Experiencias únicas en los valles suizos" className="rounded-lg shadow-md h-40 w-full object-cover sm:h-48 lg:h-64" />
                 </div>
               </motion.div>
             </div>
@@ -284,33 +285,33 @@ const PersonalizadoPage = () => {
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-12">
-              <Badge className="bg-red-100 text-red-600 hover:bg-red-100 mb-4">{t("tours.personalized.testimonialsTitle", "Experiences from Travelers Like You")}</Badge>
+              <Badge className="bg-red-100 text-red-600 hover:bg-red-100 mb-4">Testimonios Reales</Badge>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                {t("tours.personalized.testimonialsTitle", "Experiences from Travelers Like You")}
+                Experiencias de Viajeros Como Tú
               </h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                {t("tours.personalized.testimonialsTitle", "Discover what our customers say about their personalized tours")}
+                Descubre qué dicen nuestros clientes sobre sus tours personalizados
               </p>
             </motion.div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[{
-                name: "Maria and Pedro",
+                name: "María y Pedro",
                 image: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png",
-                tour: "Romantic Tour in Switzerland",
-                quote: t("tours.personalized.testimonials.mariaQuote", "Our guide designed the perfect trip to celebrate our anniversary. Every detail was magical, from the private picnic with views of the Matterhorn to the romantic dinner in a castle. An unforgettable experience!"),
+                tour: "Tour Romántico en Suiza",
+                quote: "Nuestro guía diseñó el viaje perfecto para celebrar nuestro aniversario. Cada detalle fue mágico, desde el picnic privado con vistas al Matterhorn hasta la cena romántica en un castillo. ¡Una experiencia inolvidable!",
                 rating: 5
               }, {
-                name: "Gonzalez Family",
+                name: "Familia González",
                 image: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png",
-                tour: "Family Adventure in the Alps",
-                quote: t("tours.personalized.testimonials.gonzalezQuote", "Traveling with three small children seemed complicated, but the guides adapted perfectly to our pace and needs. The kids enjoyed as much as we did with activities designed for all ages."),
+                tour: "Aventura Familiar en los Alpes",
+                quote: "Viajar con tres niños pequeños parecía complicado, pero los guías se adaptaron perfectamente a nuestro ritmo y necesidades. Los niños disfrutaron tanto como nosotros con actividades diseñadas para todas las edades.",
                 rating: 5
               }, {
-                name: "Group of Friends",
+                name: "Grupo de Amigos",
                 image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png",
-                tour: "Adventures in Switzerland",
-                quote: t("tours.personalized.testimonials.friendsQuote", "We wanted to combine adrenaline with culture and gastronomy, and they managed to create a perfect itinerary. Paragliding over the lakes, followed by chocolate tasting was spectacular. We'll definitely do it again!"),
+                tour: "Aventuras en Suiza",
+                quote: "Queríamos combinar adrenalina con cultura y gastronomía, y lograron crear un itinerario perfecto. Parapente sobre los lagos, seguido de degustación de chocolates fue espectacular. ¡Definitivamente lo repetiremos!",
                 rating: 5
               }].map((testimonial, index) => <motion.div key={index} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.2 }} className="bg-gradient-to-br from-white to-gray-50 rounded-xl shadow-lg p-6 h-full">
                   <div className="flex items-center mb-4">
@@ -328,7 +329,7 @@ const PersonalizadoPage = () => {
             
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mt-12">
               <Link to="/testimonios" className="text-red-600 hover:text-red-700 font-medium inline-flex items-center">
-                {t("tours.personalized.viewMoreTestimonials", "See more testimonials")}
+                Ver más testimonios
                 <ChevronRight className="ml-1 h-4 w-4" />
               </Link>
             </motion.div>
@@ -338,35 +339,35 @@ const PersonalizadoPage = () => {
         <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-12">
-              <Badge className="bg-red-100 text-red-600 hover:bg-red-100 mb-4">{t("tours.personalized.faqTitle", "Frequently Asked Questions")}</Badge>
+              <Badge className="bg-red-100 text-red-600 hover:bg-red-100 mb-4">Preguntas Frecuentes</Badge>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                {t("tours.personalized.faqTitle", "Everything You Need to Know")}
+                Todo Lo Que Necesitas Saber
               </h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                {t("tours.personalized.faqTitle", "Answers to the most common questions about our personalized tours")}
+                Respuestas a las preguntas más comunes sobre nuestros tours personalizados
               </p>
             </motion.div>
             
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
               <Accordion type="single" collapsible className="w-full">
                 {[{
-                  question: t("tours.personalized.faq.1.question", "How much does a personalized tour cost?"),
-                  answer: t("tours.personalized.faq.1.answer", "The cost varies based on factors such as duration, number of participants, type of experiences included, and season. Each tour is unique and designed specifically for you, so we will provide a detailed quote based on your preferences and needs without any obligation.")
+                  question: "¿Cuánto cuesta un tour personalizado?",
+                  answer: "El costo varía según factores como duración, número de participantes, tipo de experiencias incluidas y temporada. Cada tour es único y diseñado específicamente para ti, por lo que te proporcionaremos un presupuesto detallado basado en tus preferencias y necesidades sin compromiso alguno."
                 }, {
-                  question: t("tours.personalized.faq.2.question", "How far in advance should I book?"),
-                  answer: t("tours.personalized.faq.2.answer", "We recommend booking at least 4-6 weeks in advance to ensure availability, especially during peak season. However, we can also arrange tours on shorter notice when possible. Contact us and we will do our best to accommodate!")
+                  question: "¿Con cuánta anticipación debo reservar?",
+                  answer: "Recomendamos reservar con al menos 4-6 semanas de anticipación para garantizar disponibilidad, especialmente durante temporada alta. Sin embargo, también podemos organizar tours con menor tiempo de anticipación cuando sea posible. ¡Contáctanos y haremos todo lo posible por acomodarte!"
                 }, {
-                  question: t("tours.personalized.faq.3.question", "Do the tours include transportation and accommodation?"),
-                  answer: t("tours.personalized.faq.3.answer", "Yes, we can include all transportation within Switzerland and manage accommodation bookings according to your preferences. We also offer the option to organize just the guide and activities if you already have transportation and accommodation.")
+                  question: "¿Los tours incluyen transporte y alojamiento?",
+                  answer: "Sí, podemos incluir todo el transporte dentro de Suiza y gestionar las reservas de alojamiento según tus preferencias. También ofrecemos la opción de organizar solo el guía y actividades si ya tienes transporte y alojamiento."
                 }, {
-                  question: t("tours.personalized.faq.4.question", "Do you have guides who speak Spanish?"),
-                  answer: t("tours.personalized.faq.4.answer", "We have multilingual tour guides who speak Spanish, English, French, Italian, and Arabic.")
+                  question: "¿Tienen guías que hablen español?",
+                  answer: "Contamos con guías turísticos multilingües que hablan español, inglés, francés, italiano y árabe."
                 }, {
-                  question: t("tours.personalized.faq.5.question", "Is it possible to modify the itinerary during the tour?"),
-                  answer: t("tours.personalized.faq.5.answer", "Yes, we maintain some flexibility during the tours. If something unexpected comes up or you want to spend more time at a particular place, we will make the necessary adjustments to accommodate your wishes, always considering prior reservations and availability.")
+                  question: "¿Es posible modificar el itinerario durante el tour?",
+                  answer: "Sí, mantenemos cierta flexibilidad durante los tours. Si surge algo inesperado o quieres pasar más tiempo en un lugar particular, haremos los ajustes necesarios para acomodar tus deseos, siempre considerando las reservas previas y disponibilidad."
                 }, {
-                  question: t("tours.personalized.faq.6.question", "Can I combine several countries in the same personalized tour?"),
-                  answer: t("tours.personalized.faq.6.answer", "Absolutely. We can design itineraries that include neighboring countries such as France, Italy, Germany, or Austria. Our specialty is Switzerland, but we also have extensive knowledge and contacts in the bordering countries.")
+                  question: "¿Puedo combinar varios países en el mismo tour personalizado?",
+                  answer: "Absolutamente. Podemos diseñar itinerarios que incluyan países vecinos como Francia, Italia, Alemania o Austria. Nuestra especialidad es Suiza, pero también tenemos amplio conocimiento y contactos en los países limítrofes."
                 }].map((item, index) => <AccordionItem key={index} value={`item-${index}`}>
                     <AccordionTrigger className="text-left font-semibold">
                       {item.question}
@@ -380,51 +381,51 @@ const PersonalizadoPage = () => {
             
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="bg-red-50 border border-red-100 rounded-lg p-6 mt-10 text-center">
               <p className="text-gray-700 mb-4">
-                {t("tours.personalized.contactUs", "Can't find the answer to your question? Contact us directly and we'll get back to you as soon as possible.")}
+                ¿No encuentras la respuesta a tu pregunta? Contáctanos directamente y te responderemos lo antes posible.
               </p>
               <Button className="bg-red-600 hover:bg-red-700 text-white shadow-sm">
-                <Link to="/contacto">{t("tours.personalized.contactUs", "Make an inquiry")}</Link>
+                <Link to="/contacto">Hacer una consulta</Link>
               </Button>
             </motion.div>
           </div>
         </section>
         
-        <section className="py-16 bg-gradient-to-br from-swiss-red-600 via-swiss-red-500 to-swiss-red-700 text-white">
+        <section className="py-16 bg-gradient-to-br from-red-600 via-red-500 to-red-700 text-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                {t("tours.personalized.targetAudienceTitle", "Perfect for...")}
+                Perfecto Para...
               </h2>
               <p className="text-lg opacity-90 max-w-3xl mx-auto">
-                {t("tours.personalized.targetAudienceTitle", "Our tailored tours are ideal for many types of travelers")}
+                Nuestros tours a medida son ideales para muchos tipos de viajeros
               </p>
             </motion.div>
             
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[{
                 icon: <Users className="h-10 w-10" />,
-                title: t("tours.personalized.targetAudience.families.title", "Families"),
-                description: t("tours.personalized.targetAudience.families.description", "Activities adapted for all ages and a pace suitable for traveling with children.")
+                title: "Familias",
+                description: "Actividades adaptadas para todas las edades y ritmo adecuado para viajar con niños."
               }, {
                 icon: <Heart className="h-10 w-10" />,
-                title: t("tours.personalized.targetAudience.couples.title", "Couples"),
-                description: t("tours.personalized.targetAudience.couples.description", "Romantic moments and intimate experiences in the most spectacular places.")
+                title: "Parejas",
+                description: "Momentos románticos y experiencias íntimas en los lugares más espectaculares."
               }, {
                 icon: <Coffee className="h-10 w-10" />,
-                title: t("tours.personalized.targetAudience.friends.title", "Groups of Friends"),
-                description: t("tours.personalized.targetAudience.friends.description", "Shared experiences designed according to the group's common interests.")
+                title: "Grupos de Amigos",
+                description: "Experiencias compartidas diseñadas según los intereses comunes del grupo."
               }, {
                 icon: <Camera className="h-10 w-10" />,
-                title: t("tours.personalized.targetAudience.photography.title", "Photography Lovers"),
-                description: t("tours.personalized.targetAudience.photography.description", "Routes designed to capture the most stunning landscapes at the best moments.")
+                title: "Amantes de la Fotografía",
+                description: "Rutas diseñadas para capturar los paisajes más impresionantes en los mejores momentos."
               }, {
                 icon: <Award className="h-10 w-10" />,
-                title: t("tours.personalized.targetAudience.specialEvents.title", "Special Events"),
-                description: t("tours.personalized.targetAudience.specialEvents.description", "Anniversaries, marriage proposals, and other important occasions.")
+                title: "Eventos Especiales",
+                description: "Aniversarios, pedidas de mano y otras ocasiones importantes."
               }, {
                 icon: <Ticket className="h-10 w-10" />,
-                title: t("tours.personalized.targetAudience.business.title", "Business Travelers"),
-                description: t("tours.personalized.targetAudience.business.description", "Corporate travel extensions to make the most of your Swiss stay.")
+                title: "Viajeros de Negocios",
+                description: "Extensiones de viajes corporativos para aprovechar al máximo tu estancia en Suiza."
               }].map((item, index) => <motion.div key={index} variants={fadeInUp} className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-colors">
                   <div className="flex flex-col items-center text-center">
                     <div className="bg-white rounded-full p-4 text-red-600 mb-4">
@@ -442,24 +443,24 @@ const PersonalizadoPage = () => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="bg-gray-50 rounded-2xl shadow-md p-8 md:p-12">
               <div className="text-center mb-8">
-                <Badge className="bg-red-100 text-red-600 hover:bg-red-100 mb-4">{t("tours.personalized.subscribeTitle", "Subscribe to our news")}</Badge>
+                <Badge className="bg-red-100 text-red-600 hover:bg-red-100 mb-4">Mantente Informado</Badge>
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                  {t("tours.personalized.subscribeTitle", "Subscribe to our news")}
+                  Suscríbete a Nuestras Noticias
                 </h2>
                 <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                  {t("tours.personalized.subscribeDescription", "Get inspiration for your next Swiss adventure, tips from local experts, and exclusive offers.")}
+                  Recibe inspiración para tu próxima aventura suiza, consejos de expertos locales y ofertas exclusivas.
                 </p>
               </div>
               
               <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-4">
-                <input type="email" placeholder="Your email address" className="flex-1 p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent" required aria-label="Email" />
-                <Button type="submit" variant="swiss" className="sm:whitespace-nowrap" aria-label="Subscribe">
-                  {t("tours.personalized.subscribeButton", "Inspire Me")}
+                <input type="email" placeholder="Tu dirección de email" className="flex-1 p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent" required aria-label="Email" />
+                <Button type="submit" variant="swiss" className="sm:whitespace-nowrap" aria-label="Suscribirse">
+                  Inspírame
                 </Button>
               </form>
               
               <p className="text-xs text-gray-500 mt-4 text-center">
-                {t("tours.personalized.privacyPolicy", "By subscribing you accept our privacy policy. You can unsubscribe at any time.")}
+                Al suscribirte aceptas nuestra política de privacidad. Puedes darte de baja en cualquier momento.
               </p>
             </motion.div>
           </div>
@@ -471,28 +472,28 @@ const PersonalizadoPage = () => {
               <div className="grid grid-cols-1 lg:grid-cols-2">
                 <div className="p-8 md:p-12 lg:p-16 flex flex-col justify-center">
                   <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                    {t("tours.personalized.designYourExperience", "Ready to design your ideal Switzerland experience?")}
+                    ¿Listo para diseñar tu experiencia ideal en Suiza?
                   </h2>
                   <p className="text-lg text-blue-100 mb-8">
-                    {t("tours.personalized.designYourExperienceDescription", "Our local experts are waiting to create an unforgettable trip perfectly tailored to you. Your dream journey is just a message away!")}
+                    Nuestros expertos locales están esperando para crear un viaje inolvidable perfectamente adaptado a ti. ¡Tu viaje soñado está a solo un mensaje de distancia!
                   </p>
                   <div className="space-y-4 sm:space-y-0 sm:flex sm:gap-4">
                     <Button size="lg" className="w-full sm:w-auto bg-white text-blue-900 hover:bg-blue-50 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-800">
                       <Link to="/contacto" className="flex items-center">
                         <Send className="mr-2 h-5 w-5" aria-hidden="true" />
-                        {t("tours.personalized.proposal", "Request proposal")}
+                        Solicitar propuesta
                       </Link>
                     </Button>
                     <Button size="lg" variant="outline" className="w-full sm:w-auto border-white focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-800 bg-slate-50 text-gray-700">
                       <Link to="/contacto" className="flex items-center">
                         <Clock8 className="mr-2 h-5 w-5" aria-hidden="true" />
-                        {t("tours.personalized.scheduleCall", "Schedule a call")}
+                        Programar llamada
                       </Link>
                     </Button>
                   </div>
                 </div>
                 <div className="relative hidden lg:block">
-                  <img src="/lovable-uploads/518e23a1-0e57-48c5-86b5-75da53e07e13.png" alt="Alpine landscape in Switzerland" className="w-full h-full object-cover" />
+                  <img src="/lovable-uploads/518e23a1-0e57-48c5-86b5-75da53e07e13.png" alt="Paisaje alpino en Suiza" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-transparent"></div>
                   <div className="absolute bottom-12 left-12 bg-white/90 backdrop-blur-sm p-4 rounded-lg shadow-lg max-w-sm">
                     <div className="flex items-center space-x-2 mb-2">
@@ -502,11 +503,11 @@ const PersonalizadoPage = () => {
                       <span className="font-medium text-sm">5.0/5</span>
                     </div>
                     <p className="text-sm text-gray-700 italic">
-                      "{t("tours.personalized.testimonials.sampleQuote", "The best tour we've ever done. Totally personalized and with attention to detail.")}"
+                      "El mejor tour que hemos hecho nunca. Totalmente personalizado y con atención al detalle."
                     </p>
                     <div className="flex items-center mt-2">
                       <Smile className="h-4 w-4 text-blue-600 mr-1" />
-                      <span className="text-xs text-gray-600">Laura G. - March 2023</span>
+                      <span className="text-xs text-gray-600">Laura G. - Marzo 2023</span>
                     </div>
                   </div>
                 </div>
