@@ -11,8 +11,8 @@ const FotografiasPage: React.FC = () => {
   return (
     <PageLayout>
       <Helmet>
-        <title>Photography Services | Discover Switzerland</title>
-        <meta name="description" content="Capture the most special moments of your trip to Switzerland with our professional photography sessions." />
+        <title>Servicios de Fotografía | Descubre Suiza</title>
+        <meta name="description" content="Servicios profesionales de fotografía para capturar tus mejores momentos en Suiza" />
       </Helmet>
       
       {/* Hero Section */}
