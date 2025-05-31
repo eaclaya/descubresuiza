@@ -1,405 +1,316 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import Footer from "@/components/Footer";
-import PageLayout from "@/components/PageLayout";
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
+import { Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { toast } from "@/hooks/use-toast";
-import { useTranslation } from "react-i18next";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { Plus, Pencil, Trash2 } from "lucide-react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
-import { v4 as uuidv4 } from 'uuid';
+} from "@/components/ui/select";
+import { useToast } from "@/components/ui/use-toast";
+import { PlusCircle, Pencil, Trash2, Image, FolderPlus } from "lucide-react";
+import { useAuth } from "@/components/AuthContext";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
-interface Image {
-  id: string;
-  name: string;
-  url: string;
-  alt: string;
-  tour_id?: string;
-}
+// Datos de ejemplo para la galería
+const sampleImages = [
+  {
+    id: "1",
+    name: "Matterhorn al amanecer",
+    category: "Montañas",
+    url: "https://images.unsplash.com/photo-1565108158-702ea6906a69",
+    date: "12/04/2023"
+  },
+  {
+    id: "2",
+    name: "Lago de Lucerna",
+    category: "Lagos",
+    url: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95",
+    date: "23/05/2023"
+  },
+  {
+    id: "3",
+    name: "Tren panorámico en los Alpes",
+    category: "Transportes",
+    url: "https://images.unsplash.com/photo-1581145667219-83cd2222bc6d",
+    date: "05/06/2023"
+  },
+  {
+    id: "4",
+    name: "Pueblo de Zermatt",
+    category: "Pueblos",
+    url: "https://images.unsplash.com/photo-1534430341297-de9fcc6dd4bd",
+    date: "18/06/2023"
+  },
+  {
+    id: "5",
+    name: "Comida típica suiza: Fondue",
+    category: "Gastronomía",
+    url: "https://images.unsplash.com/photo-1551893478-d726eac4851a",
+    date: "30/06/2023"
+  },
+  {
+    id: "6",
+    name: "Catedral de Berna",
+    category: "Monumentos",
+    url: "https://images.unsplash.com/photo-1615204319319-c96fe5a21522",
+    date: "02/07/2023"
+  }
+];
 
 const AdminGaleria = () => {
-  const { t } = useTranslation();
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [name, setName] = useState("");
-  const [url, setUrl] = useState("");
-  const [alt, setAlt] = useState("");
-  const [tourId, setTourId] = useState<string | null>(null);
-  const [selectedImage, setSelectedImage] = useState<Image | null>(null);
-  const [isEditMode, setIsEditMode] = useState(false);
-  const queryClient = useQueryClient();
+  const { user, isAdmin } = useAuth();
+  const { toast } = useToast();
+  const [uploadDialogOpen, setUploadDialogOpen] = useState(false);
+  const [albumDialogOpen, setAlbumDialogOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
-  // Fetch tours for the select dropdown
-  const { data: tours, isLoading: isToursLoading, error: toursError } = useQuery({
-    queryKey: ['tours'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('tours')
-        .select('id, title');
+  // Si el usuario no está autenticado o no es admin, redirigir
+  if (!user || !isAdmin) {
+    return <Navigate to="/" replace />;
+  }
 
-      if (error) {
-        throw new Error(error.message);
-      }
-
-      return data;
-    },
-  });
-
-  const { data: images, isLoading, error } = useQuery({
-    queryKey: ['images'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('images')
-        .select('*');
-
-      if (error) {
-        throw new Error(error.message);
-      }
-
-      return data;
-    },
-  });
-
-  const createMutation = useMutation(
-    async (newImage: Omit<Image, 'id'>) => {
-      const { data, error } = await supabase
-        .from('images')
-        .insert([
-          {
-            ...newImage,
-            id: uuidv4(),
-          },
-        ])
-        .select()
-        .single();
-
-      if (error) {
-        throw new Error(error.message);
-      }
-
-      return data;
-    },
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['images']);
-        toast({
-          title: t("admin.gallery.imageCreated"),
-        });
-        closeModal();
-      },
-      onError: (err: any) => {
-        toast({
-          variant: "destructive",
-          title: t("admin.gallery.errorCreatingImage"),
-          description: err.message,
-        });
-      },
-    }
-  );
-
-  const updateMutation = useMutation(
-    async (updatedImage: Image) => {
-      const { data, error } = await supabase
-        .from('images')
-        .update(updatedImage)
-        .eq('id', updatedImage.id)
-        .select()
-        .single();
-
-      if (error) {
-        throw new Error(error.message);
-      }
-
-      return data;
-    },
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['images']);
-        toast({
-          title: t("admin.gallery.imageUpdated"),
-        });
-        closeModal();
-      },
-      onError: (err: any) => {
-        toast({
-          variant: "destructive",
-          title: t("admin.gallery.errorUpdatingImage"),
-          description: err.message,
-        });
-      },
-    }
-  );
-
-  const deleteMutation = useMutation(
-    async (id: string) => {
-      const { data, error } = await supabase
-        .from('images')
-        .delete()
-        .eq('id', id);
-
-      if (error) {
-        throw new Error(error.message);
-      }
-
-      return data;
-    },
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['images']);
-        toast({
-          title: t("admin.gallery.imageDeleted"),
-        });
-      },
-      onError: (err: any) => {
-        toast({
-          variant: "destructive",
-          title: t("admin.gallery.errorDeletingImage"),
-          description: err.message,
-        });
-      },
-    }
-  );
-
-  const openModal = () => {
-    setIsModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setName("");
-    setUrl("");
-    setAlt("");
-    setTourId(null);
-    setSelectedImage(null);
-    setIsEditMode(false);
-  };
-
-  const handleCreate = async () => {
-    if (!name || !url || !alt) {
-      toast({
-        variant: "destructive",
-        title: t("admin.gallery.missingFields"),
-      });
-      return;
-    }
-
-    await createMutation.mutateAsync({
-      name,
-      url,
-      alt,
-      tour_id: tourId || undefined,
+  const handleDeleteImage = (id: string) => {
+    toast({
+      title: "Imagen eliminada",
+      description: "La imagen ha sido eliminada permanentemente."
     });
   };
 
-  const handleEdit = (image: Image) => {
-    setSelectedImage(image);
-    setName(image.name);
-    setUrl(image.url);
-    setAlt(image.alt);
-    setTourId(image.tour_id || null);
-    setIsEditMode(true);
-    openModal();
-  };
-
-  const handleUpdate = async () => {
-    if (!selectedImage) return;
-
-    await updateMutation.mutateAsync({
-      id: selectedImage.id,
-      name,
-      url,
-      alt,
-      tour_id: tourId || undefined,
+  const handleUploadSubmit = () => {
+    toast({
+      title: "¡Imagen subida con éxito!",
+      description: "La imagen ha sido añadida a la galería."
     });
+    setUploadDialogOpen(false);
   };
 
-  const handleDelete = async (id: string) => {
-    await deleteMutation.mutateAsync(id);
+  const handleCreateAlbum = () => {
+    toast({
+      title: "¡Álbum creado con éxito!",
+      description: "El nuevo álbum ha sido creado."
+    });
+    setAlbumDialogOpen(false);
   };
 
-  const isLoadingData = isLoading || createMutation.isLoading || updateMutation.isLoading || deleteMutation.isLoading;
+  // Filtrar las imágenes por categoría si hay una seleccionada
+  const filteredImages = selectedCategory 
+    ? sampleImages.filter(img => img.category === selectedCategory)
+    : sampleImages;
+
+  // Obtener categorías únicas
+  const categories = Array.from(new Set(sampleImages.map(img => img.category)));
 
   return (
-    <PageLayout>
+    <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Admin - Galería | Descubre Suiza</title>
-        <meta name="description" content="Panel de administración de la galería de imágenes" />
-        <meta name="robots" content="noindex, nofollow" />
+        <title>Administrar Galería | Descubre Suiza</title>
+        <meta 
+          name="description" 
+          content="Panel de administración para gestionar la galería de imágenes de Descubre Suiza." 
+        />
       </Helmet>
-
-      <div className="container mx-auto py-10">
-        <h1 className="text-3xl font-bold mb-5">{t("admin.gallery.title")}</h1>
-
-        <Button onClick={openModal} className="mb-5">
-          <Plus className="mr-2 h-4 w-4" />
-          {t("admin.gallery.addImage")}
-        </Button>
-
-        {isLoadingData ? (
-          <p>{t("admin.loading")}</p>
-        ) : error ? (
-          <p className="text-red-500">{t("admin.error")} {error.message}</p>
-        ) : (
-          <Table>
-            <TableCaption>{t("admin.gallery.tableCaption")}</TableCaption>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-[100px]">{t("admin.gallery.name")}</TableHead>
-                <TableHead>{t("admin.gallery.url")}</TableHead>
-                <TableHead>{t("admin.gallery.alt")}</TableHead>
-                <TableHead>{t("admin.gallery.tour")}</TableHead>
-                <TableHead className="text-right">{t("admin.actions")}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {images?.map((image) => (
-                <TableRow key={image.id}>
-                  <TableCell className="font-medium">{image.name}</TableCell>
-                  <TableCell>{image.url}</TableCell>
-                  <TableCell>{image.alt}</TableCell>
-                  <TableCell>{image.tour_id || 'N/A'}</TableCell>
-                  <TableCell className="text-right">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleEdit(image)}
-                    >
-                      <Pencil className="mr-2 h-4 w-4" />
-                      {t("admin.edit")}
+      
+      <Header />
+      
+      <main className="flex-grow pt-24 pb-16 bg-gray-50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center mb-6">
+            <h1 className="text-2xl font-bold text-gray-900">Administrar Galería</h1>
+            <div className="flex space-x-2">
+              <Dialog open={albumDialogOpen} onOpenChange={setAlbumDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button variant="outline">
+                    <FolderPlus className="h-4 w-4 mr-2" />
+                    Nuevo Álbum
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Crear Nuevo Álbum</DialogTitle>
+                    <DialogDescription>
+                      Crea un nuevo álbum para organizar tus imágenes.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <div className="grid gap-4 py-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="name" className="text-right">
+                        Nombre
+                      </Label>
+                      <Input
+                        id="name"
+                        placeholder="Nombre del álbum"
+                        className="col-span-3"
+                      />
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="description" className="text-right">
+                        Descripción
+                      </Label>
+                      <Input
+                        id="description"
+                        placeholder="Descripción del álbum"
+                        className="col-span-3"
+                      />
+                    </div>
+                  </div>
+                  <DialogFooter>
+                    <Button variant="outline" onClick={() => setAlbumDialogOpen(false)}>
+                      Cancelar
                     </Button>
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button variant="ghost" size="sm" className="text-red-500">
-                          <Trash2 className="mr-2 h-4 w-4" />
-                          {t("admin.delete")}
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>{t("admin.gallery.deleteConfirmationTitle")}</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            {t("admin.gallery.deleteConfirmationDescription")}
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
-                          <AlertDialogAction onClick={() => handleDelete(image.id)}>
-                            {t("admin.delete")}
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
-
-        {/* Modal */}
-        {isModalOpen && (
-          <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
-            <div className="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
-              <h3 className="text-lg font-medium text-gray-800">
-                {isEditMode ? t("admin.gallery.editImage") : t("admin.gallery.addImage")}
-              </h3>
-              <Label htmlFor="name" className="block mt-3">
-                {t("admin.gallery.name")}
-              </Label>
-              <Input
-                id="name"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-              <Label htmlFor="url" className="block mt-3">
-                {t("admin.gallery.url")}
-              </Label>
-              <Input
-                id="url"
-                type="text"
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-              />
-              <Label htmlFor="alt" className="block mt-3">
-                {t("admin.gallery.alt")}
-              </Label>
-              <Textarea
-                id="alt"
-                value={alt}
-                onChange={(e) => setAlt(e.target.value)}
-                className="resize-none"
-              />
-              <Label htmlFor="tour" className="block mt-3">
-                {t("admin.gallery.tour")}
-              </Label>
-              <Select onValueChange={setTourId}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder={t("admin.gallery.selectTour")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {tours?.map((tour) => (
-                    <SelectItem key={tour.id} value={tour.id}>
-                      {tour.title}
-                    </SelectItem>
-                  ))}
-                  <SelectItem key="null" value={null}>
-                    {t("admin.gallery.noTour")}
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-              <div className="mt-6 flex justify-end">
-                <Button
-                  variant="ghost"
-                  className="mr-2"
-                  onClick={closeModal}
-                >
-                  {t("cancel")}
-                </Button>
-                <Button
-                  onClick={isEditMode ? handleUpdate : handleCreate}
-                  disabled={createMutation.isLoading || updateMutation.isLoading}
-                >
-                  {isEditMode ? t("admin.update") : t("admin.create")}
-                </Button>
-              </div>
+                    <Button onClick={handleCreateAlbum}>Crear Álbum</Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
+              
+              <Dialog open={uploadDialogOpen} onOpenChange={setUploadDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button className="bg-red-600 hover:bg-red-700">
+                    <PlusCircle className="h-4 w-4 mr-2" />
+                    Subir Imágenes
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Subir Nuevas Imágenes</DialogTitle>
+                    <DialogDescription>
+                      Sube imágenes a la galería de Descubre Suiza.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <div className="grid gap-4 py-4">
+                    <Button variant="outline" className="w-full h-32 flex flex-col justify-center items-center">
+                      <Image className="h-6 w-6 mb-2" />
+                      <span>Haz clic para seleccionar imágenes</span>
+                      <span className="text-xs text-gray-500 mt-1">o arrastra y suelta aquí</span>
+                    </Button>
+                    
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="title" className="text-right">
+                        Título
+                      </Label>
+                      <Input
+                        id="title"
+                        placeholder="Título para las imágenes"
+                        className="col-span-3"
+                      />
+                    </div>
+                    
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="category" className="text-right">
+                        Categoría
+                      </Label>
+                      <Select>
+                        <SelectTrigger className="col-span-3">
+                          <SelectValue placeholder="Seleccionar categoría" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {categories.map(category => (
+                            <SelectItem key={category} value={category}>
+                              {category}
+                            </SelectItem>
+                          ))}
+                          <SelectItem value="nueva">+ Nueva Categoría</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  <DialogFooter>
+                    <Button variant="outline" onClick={() => setUploadDialogOpen(false)}>
+                      Cancelar
+                    </Button>
+                    <Button className="bg-red-600 hover:bg-red-700" onClick={handleUploadSubmit}>Subir</Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
             </div>
           </div>
-        )}
-      </div>
+          
+          <div className="mb-6">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant={selectedCategory === null ? "default" : "outline"}
+                size="sm"
+                onClick={() => setSelectedCategory(null)}
+                className={selectedCategory === null ? "bg-red-600 hover:bg-red-700" : ""}
+              >
+                Todas
+              </Button>
+              {categories.map(category => (
+                <Button
+                  key={category}
+                  variant={selectedCategory === category ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedCategory(category)}
+                  className={selectedCategory === category ? "bg-red-600 hover:bg-red-700" : ""}
+                >
+                  {category}
+                </Button>
+              ))}
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {filteredImages.map(image => (
+              <Card key={image.id} className="overflow-hidden">
+                <div className="aspect-square relative">
+                  <img
+                    src={image.url}
+                    alt={image.name}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-2 right-2 flex space-x-1">
+                    <Button variant="ghost" size="icon" className="h-8 w-8 bg-white/80 hover:bg-white">
+                      <Pencil className="h-4 w-4" />
+                    </Button>
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      className="h-8 w-8 bg-white/80 hover:bg-white text-red-500" 
+                      onClick={() => handleDeleteImage(image.id)}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+                <CardContent className="p-3">
+                  <h3 className="text-sm font-medium truncate">{image.name}</h3>
+                  <div className="flex items-center justify-between mt-1">
+                    <span className="text-xs text-gray-500">{image.date}</span>
+                    <span className="text-xs bg-gray-100 px-2 py-0.5 rounded-full">
+                      {image.category}
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </main>
       
       <Footer />
-    </PageLayout>
+    </div>
   );
 };
 

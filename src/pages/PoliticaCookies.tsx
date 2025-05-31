@@ -1,65 +1,107 @@
-import { Helmet } from "react-helmet-async";
+
+import React from "react";
+import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import PageLayout from "@/components/PageLayout";
+import { Helmet } from "react-helmet-async";
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useTranslation } from "react-i18next";
 
 const PoliticaCookies = () => {
   const { t } = useTranslation();
 
   return (
-    <PageLayout>
+    <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>{t('cookiesPolicy.title')} | Descubre Suiza</title>
-        <meta name="description" content={t('cookiesPolicy.description')} />
-        <meta name="robots" content="noindex, follow" />
+        <title>{t('cookies.title')}</title>
+        <meta name="description" content={t('cookies.description')} />
       </Helmet>
-
-      <div className="container mx-auto py-16 px-4">
-        <h1 className="text-3xl font-bold mb-8">{t('cookiesPolicy.title')}</h1>
-
-        <section className="mb-8">
-          <h2 className="text-2xl font-semibold mb-4">{t('cookiesPolicy.whatAreCookiesTitle')}</h2>
-          <p>{t('cookiesPolicy.whatAreCookiesDescription')}</p>
-        </section>
-
-        <section className="mb-8">
-          <h2 className="text-2xl font-semibold mb-4">{t('cookiesPolicy.howWeUseCookiesTitle')}</h2>
-          <p>{t('cookiesPolicy.howWeUseCookiesDescription')}</p>
-          <ul>
-            <li>{t('cookiesPolicy.essentialCookies')}</li>
-            <li>{t('cookiesPolicy.analyticsCookies')}</li>
-            <li>{t('cookiesPolicy.marketingCookies')}</li>
-          </ul>
-        </section>
-
-        <section className="mb-8">
-          <h2 className="text-2xl font-semibold mb-4">{t('cookiesPolicy.thirdPartyCookiesTitle')}</h2>
-          <p>{t('cookiesPolicy.thirdPartyCookiesDescription')}</p>
-        </section>
-
-        <section className="mb-8">
-          <h2 className="text-2xl font-semibold mb-4">{t('cookiesPolicy.controlCookiesTitle')}</h2>
-          <p>{t('cookiesPolicy.controlCookiesDescription')}</p>
-          <ul>
-            <li>{t('cookiesPolicy.browserSettings')}</li>
-            <li>{t('cookiesPolicy.cookieConsentTool')}</li>
-          </ul>
-        </section>
-
-        <section className="mb-8">
-          <h2 className="text-2xl font-semibold mb-4">{t('cookiesPolicy.changesToPolicyTitle')}</h2>
-          <p>{t('cookiesPolicy.changesToPolicyDescription')}</p>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-semibold mb-4">{t('cookiesPolicy.contactUsTitle')}</h2>
-          <p>{t('cookiesPolicy.contactUsDescription')}</p>
-        </section>
-      </div>
-      
+      <Header />
+      <main className="flex-grow bg-white">
+        <div className="container mx-auto px-4 py-12">
+          <div className="max-w-3xl mx-auto">
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              {t('cookies.title')}
+            </h1>
+            <div className="prose prose-lg max-w-none">
+              <p className="mb-4">
+                <strong>{t('cookies.lastUpdateLabel')}</strong> {t('cookies.lastUpdateDate')}
+              </p>
+              <section className="mb-8">
+                <h2 className="text-xl font-bold mb-4">{t('cookies.whatAreCookiesTitle')}</h2>
+                <p>{t('cookies.whatAreCookiesDescription')}</p>
+              </section>
+              <section className="mb-8">
+                <h2 className="text-xl font-bold mb-4">{t('cookies.howWeUseCookiesTitle')}</h2>
+                <p className="mb-4">{t('cookies.howWeUseCookiesDescription')}</p>
+                <div className="table-responsive">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>{t('cookies.table.type')}</TableHead>
+                        <TableHead>{t('cookies.table.purpose')}</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      <TableRow>
+                        <TableCell className="font-medium">{t('cookies.table.necessary')}</TableCell>
+                        <TableCell>{t('cookies.table.necessaryDesc')}</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="font-medium">{t('cookies.table.preferences')}</TableCell>
+                        <TableCell>{t('cookies.table.preferencesDesc')}</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="font-medium">{t('cookies.table.statistics')}</TableCell>
+                        <TableCell>{t('cookies.table.statisticsDesc')}</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="font-medium">{t('cookies.table.marketing')}</TableCell>
+                        <TableCell>{t('cookies.table.marketingDesc')}</TableCell>
+                      </TableRow>
+                    </TableBody>
+                  </Table>
+                </div>
+              </section>
+              <section className="mb-8">
+                <h2 className="text-xl font-bold mb-4">{t('cookies.controlTitle')}</h2>
+                <p className="mb-4">{t('cookies.controlDescription')}</p>
+                <div className="mt-8 space-y-2">
+                  <Button className="w-full md:w-auto bg-red-600 hover:bg-red-700">
+                    {t('cookies.button.acceptAll')}
+                  </Button>
+                  <Button className="w-full md:w-auto" variant="outline">
+                    {t('cookies.button.onlyNecessary')}
+                  </Button>
+                  <Button className="w-full md:w-auto" variant="outline">
+                    {t('cookies.button.customize')}
+                  </Button>
+                </div>
+              </section>
+              <section className="mb-8">
+                <h2 className="text-xl font-bold mb-4">{t('cookies.thirdPartyTitle')}</h2>
+                <p>
+                  {t('cookies.thirdPartyDescription')}
+                </p>
+              </section>
+              <section className="mb-8">
+                <h2 className="text-xl font-bold mb-4">{t('cookies.updateTitle')}</h2>
+                <p>
+                  {t('cookies.updateDescription')}
+                </p>
+              </section>
+              <section className="mb-8">
+                <h2 className="text-xl font-bold mb-4">{t('cookies.contactTitle')}</h2>
+                <p>{t('cookies.contactDescription')}</p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
       <Footer />
-    </PageLayout>
+    </div>
   );
 };
 
 export default PoliticaCookies;
+
