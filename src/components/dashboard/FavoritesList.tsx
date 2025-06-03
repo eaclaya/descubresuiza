@@ -50,6 +50,16 @@ export function FavoritesList({ favorites, loading, compact = false, onRemoveFav
     );
   }
 
+  const handleRemoveFavorite = async (id: string) => {
+    if (!onRemoveFavorite) return;
+    
+    try {
+      await onRemoveFavorite(id);
+    } catch (error) {
+      console.error('Error removing favorite:', error);
+    }
+  };
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {favorites.map((favorite) => (
@@ -68,7 +78,7 @@ export function FavoritesList({ favorites, loading, compact = false, onRemoveFav
                 variant="destructive" 
                 size="icon" 
                 className="absolute top-2 right-2 w-8 h-8 bg-white/80 hover:bg-red-100 text-red-600"
-                onClick={() => onRemoveFavorite(favorite.id)}
+                onClick={() => handleRemoveFavorite(favorite.id)}
               >
                 <Trash2 className="h-4 w-4" />
               </Button>
@@ -81,7 +91,6 @@ export function FavoritesList({ favorites, loading, compact = false, onRemoveFav
                 <Clock className="mr-1 h-4 w-4" />
                 <span>{favorite.tour.duration}</span>
               </div>
-              {/* Only display location if available */}
               {favorite.tour.location && (
                 <div className="flex items-center">
                   <MapPin className="mr-1 h-4 w-4" />

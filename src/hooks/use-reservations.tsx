@@ -39,10 +39,10 @@ export const useReservations = () => {
       const { data: orders, error: ordersError } = await supabase
         .from('orders')
         .select('*')
-        .eq('user_id', user.id)
         .order('created_at', { ascending: false });
 
       if (ordersError) {
+        console.error('Error fetching orders:', ordersError);
         throw ordersError;
       }
 
@@ -73,14 +73,20 @@ export const useReservations = () => {
   };
 
   const cancelReservation = async (reservationId: string) => {
+    if (!user) {
+      throw new Error('Usuario no autenticado');
+    }
+
     try {
       const { error } = await supabase
         .from('orders')
-        .update({ status: 'cancelada' })
-        .eq('id', reservationId)
-        .eq('user_id', user?.id); // Seguridad adicional
+        .update({ status: 'canceled' })
+        .eq('id', reservationId);
 
-      if (error) throw error;
+      if (error) {
+        console.error('Error canceling reservation:', error);
+        throw error;
+      }
 
       toast({
         title: "Reserva cancelada",
@@ -102,6 +108,7 @@ export const useReservations = () => {
         title: "Error",
         description: "No se pudo cancelar la reserva. Inténtalo de nuevo.",
       });
+      throw err;
     }
   };
 

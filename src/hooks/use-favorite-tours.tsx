@@ -36,14 +36,14 @@ export const useFavoriteTours = () => {
       setLoading(true);
       setError(null);
 
-      // Obtener favoritos del usuario con información del tour
+      // Obtener favoritos del usuario con información del tour usando las nuevas políticas RLS
       const { data: favorites, error: favoritesError } = await supabase
         .from('user_favorites')
         .select(`
           id,
           tour_id,
           created_at,
-          tours (
+          tours:tour_id (
             id,
             title,
             description,
@@ -54,10 +54,10 @@ export const useFavoriteTours = () => {
             rating
           )
         `)
-        .eq('user_id', user.id)
         .order('created_at', { ascending: false });
 
       if (favoritesError) {
+        console.error('Error fetching favorites:', favoritesError);
         throw favoritesError;
       }
 
@@ -93,7 +93,9 @@ export const useFavoriteTours = () => {
   };
 
   const addToFavorites = async (tourId: string) => {
-    if (!user) return;
+    if (!user) {
+      throw new Error('Usuario no autenticado');
+    }
 
     try {
       const { error } = await supabase
@@ -103,7 +105,10 @@ export const useFavoriteTours = () => {
           tour_id: tourId,
         });
 
-      if (error) throw error;
+      if (error) {
+        console.error('Error adding to favorites:', error);
+        throw error;
+      }
 
       // Recargar favoritos
       await fetchFavorites();
@@ -114,18 +119,22 @@ export const useFavoriteTours = () => {
   };
 
   const removeFromFavorites = async (favoriteId: string) => {
-    if (!user) return;
+    if (!user) {
+      throw new Error('Usuario no autenticado');
+    }
 
     try {
       const { error } = await supabase
         .from('user_favorites')
         .delete()
-        .eq('id', favoriteId)
-        .eq('user_id', user.id); // Seguridad adicional
+        .eq('id', favoriteId);
 
-      if (error) throw error;
+      if (error) {
+        console.error('Error removing from favorites:', error);
+        throw error;
+      }
 
-      // Actualizar estado local
+      // Actualizar estado local inmediatamente
       setFavoriteTours(prev => prev.filter(fav => fav.id !== favoriteId));
     } catch (err: any) {
       console.error('Error removing from favorites:', err);

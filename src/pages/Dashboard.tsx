@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useNavigate, Link } from "react-router-dom";
@@ -33,20 +32,36 @@ const Dashboard = () => {
   // Hooks para traer datos reales de usuario autenticado
   const { reservations = [], loading: reservationsLoading, cancelReservation, error: reservationsError } = useReservations();
   const { quotes = [], isLoading: quotesLoading, error: quotesError } = useQuotes();
-  const { favoriteTours = [], loading: favoritesLoading } = useFavoriteTours();
+  const { 
+    favoriteTours = [], 
+    loading: favoritesLoading, 
+    addToFavorites, 
+    removeFromFavorites, 
+    error: favoritesError 
+  } = useFavoriteTours();
 
   // Nuevo: obtener ofertas personalizadas
   const { data: adminQuotes = [] } = useQuery({
     queryKey: ['user-admin-quotes', user?.id],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('admin_quotes')
-        .select('*')
-        .eq('user_id', user?.id)
-        .order('created_at', { ascending: false });
+      if (!user) return [];
 
-      if (error) throw error;
-      return data || [];
+      try {
+        const { data, error } = await supabase
+          .from('admin_quotes')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          console.error('Error fetching admin quotes:', error);
+          throw error;
+        }
+        
+        return data || [];
+      } catch (err) {
+        console.error('Error in admin quotes query:', err);
+        throw err;
+      }
     },
     enabled: !!user,
   });
@@ -127,6 +142,18 @@ const Dashboard = () => {
               </div>
             )}
           </div>
+          
+          {/* Mostrar errores si existen */}
+          {(reservationsError || quotesError || favoritesError) && (
+            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+              <h3 className="text-red-800 font-medium mb-2">Problemas de conexión detectados:</h3>
+              <ul className="text-red-700 text-sm space-y-1">
+                {reservationsError && <li>• Error cargando reservas: {reservationsError}</li>}
+                {quotesError && <li>• Error cargando presupuestos: {quotesError}</li>}
+                {favoritesError && <li>• Error cargando favoritos: {favoritesError}</li>}
+              </ul>
+            </div>
+          )}
           
           {/* Estadísticas rápidas */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 mb-10">
@@ -248,9 +275,6 @@ const Dashboard = () => {
                   loading={reservationsLoading}
                   onCancelReservation={cancelReservation}
                 />
-                {reservationsError && (
-                  <p className="text-red-500 mt-4">{t('reservations.couldNotLoad')}</p>
-                )}
               </div>
             </TabsContent>
 
@@ -259,9 +283,6 @@ const Dashboard = () => {
               <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
                 <h2 className="text-xl md:text-2xl font-bold mb-4">{t('dashboard.budgets')}</h2>
                 <QuotesList />
-                {quotesError && (
-                  <p className="text-red-500 mt-4">{t('dashboard.couldNotLoadQuotes') || 'No se pudieron cargar los presupuestos.'}</p>
-                )}
               </div>
             </TabsContent>
 
@@ -280,6 +301,7 @@ const Dashboard = () => {
                 <FavoritesList
                   favorites={favoriteTours}
                   loading={favoritesLoading}
+                  onRemoveFavorite={removeFromFavorites}
                 />
               </div>
             </TabsContent>

@@ -36,27 +36,31 @@ export const useQuotes = () => {
     queryFn: async () => {
       if (!user) return [];
 
-      const { data, error } = await supabase
-        .from('quotes')
-        .select(`
-          *,
-          tours (
-            id,
-            title,
-            image_url,
-            location,
-            duration
-          )
-        `)
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: false });
+      try {
+        const { data, error } = await supabase
+          .from('quotes')
+          .select(`
+            *,
+            tours:tour_id (
+              id,
+              title,
+              image_url,
+              location,
+              duration
+            )
+          `)
+          .order('created_at', { ascending: false });
 
-      if (error) {
-        console.error('Error fetching quotes:', error);
-        throw error;
+        if (error) {
+          console.error('Error fetching quotes:', error);
+          throw error;
+        }
+
+        return data || [];
+      } catch (err) {
+        console.error('Error in quotes query:', err);
+        throw err;
       }
-
-      return data || [];
     },
     enabled: !!user,
   });

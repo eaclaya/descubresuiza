@@ -61,6 +61,16 @@ export function ReservationsList({ reservations, loading, onCancelReservation }:
     );
   }
 
+  const handleCancelReservation = async (id: string) => {
+    if (!onCancelReservation) return;
+    
+    try {
+      await onCancelReservation(id);
+    } catch (error) {
+      console.error('Error canceling reservation:', error);
+    }
+  };
+
   return (
     <div className="space-y-4">
       {reservations.map((reservation) => (
@@ -117,7 +127,7 @@ export function ReservationsList({ reservations, loading, onCancelReservation }:
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => onCancelReservation(reservation.id)}
+                      onClick={() => handleCancelReservation(reservation.id)}
                     >
                       Cancelar
                     </Button>
