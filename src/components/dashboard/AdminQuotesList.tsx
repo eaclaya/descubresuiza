@@ -53,13 +53,18 @@ export const AdminQuotesList = () => {
   const { data: quotes = [], isLoading } = useQuery({
     queryKey: ['user-admin-quotes', user?.id],
     queryFn: async () => {
+      if (!user) return [];
+
       const { data, error } = await supabase
         .from('admin_quotes')
         .select('*')
-        .eq('user_id', user?.id)
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
+      if (error) {
+        console.error('Error fetching admin quotes:', error);
+        throw error;
+      }
+      
       return data as AdminQuote[];
     },
     enabled: !!user,

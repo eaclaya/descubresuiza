@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
 import { useToast } from '@/components/ui/use-toast';
@@ -18,32 +18,24 @@ interface DashboardReservation {
 }
 
 export const useReservations = () => {
-  const [reservations, setReservations] = useState<DashboardReservation[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const { user } = useAuth();
   const { toast } = useToast();
+  const queryClient = useQueryClient();
 
-  const fetchReservations = async () => {
-    if (!user) {
-      setReservations([]);
-      setLoading(false);
-      return;
-    }
+  // Obtener reservaciones del usuario
+  const { data: reservations = [], isLoading, error } = useQuery({
+    queryKey: ['user-reservations', user?.id],
+    queryFn: async () => {
+      if (!user) return [];
 
-    try {
-      setLoading(true);
-      setError(null);
-
-      // Obtener órdenes del usuario usando las nuevas políticas RLS
-      const { data: orders, error: ordersError } = await supabase
+      const { data: orders, error } = await supabase
         .from('orders')
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (ordersError) {
-        console.error('Error fetching orders:', ordersError);
-        throw ordersError;
+      if (error) {
+        console.error('Error fetching orders:', error);
+        throw error;
       }
 
       // Convertir órdenes a formato de reservaciones
@@ -63,54 +55,38 @@ export const useReservations = () => {
         tourId: order.tour_id || order.id,
       }));
 
-      setReservations(formattedReservations);
-    } catch (err: any) {
-      console.error('Error fetching reservations:', err);
-      setError(err.message || 'Error al cargar las reservaciones');
-    } finally {
-      setLoading(false);
-    }
-  };
+      return formattedReservations;
+    },
+    enabled: !!user,
+  });
 
-  const cancelReservation = async (reservationId: string) => {
-    if (!user) {
-      throw new Error('Usuario no autenticado');
-    }
-
-    try {
+  // Cancelar reservación
+  const cancelReservationMutation = useMutation({
+    mutationFn: async (reservationId: string) => {
       const { error } = await supabase
         .from('orders')
         .update({ status: 'canceled' })
         .eq('id', reservationId);
 
-      if (error) {
-        console.error('Error canceling reservation:', error);
-        throw error;
-      }
-
+      if (error) throw error;
+      return reservationId;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['user-reservations'] });
       toast({
         title: "Reserva cancelada",
         description: "Tu reserva ha sido cancelada exitosamente.",
       });
-
-      // Actualizar el estado local
-      setReservations(prev => 
-        prev.map(res => 
-          res.id === reservationId 
-            ? { ...res, status: 'cancelada' as const }
-            : res
-        )
-      );
-    } catch (err: any) {
-      console.error('Error canceling reservation:', err);
+    },
+    onError: (error) => {
+      console.error('Error canceling reservation:', error);
       toast({
         variant: "destructive",
         title: "Error",
         description: "No se pudo cancelar la reserva. Inténtalo de nuevo.",
       });
-      throw err;
-    }
-  };
+    },
+  });
 
   // Función helper para mapear estados
   const mapOrderStatusToReservationStatus = (orderStatus: string): DashboardReservation['status'] => {
@@ -128,15 +104,12 @@ export const useReservations = () => {
     }
   };
 
-  useEffect(() => {
-    fetchReservations();
-  }, [user]);
-
   return {
     reservations,
-    loading,
-    error,
-    cancelReservation,
-    refetch: fetchReservations,
+    loading: isLoading,
+    error: error?.message || null,
+    cancelReservation: cancelReservationMutation.mutate,
+    isCanceling: cancelReservationMutation.isPending,
+    refetch: () => queryClient.invalidateQueries({ queryKey: ['user-reservations'] }),
   };
 };
