@@ -1,98 +1,128 @@
 
-import { useState, useEffect } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/components/AuthContext";
-import { toast } from "sonner";
+import { useState, useEffect } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/components/AuthContext';
 
-export interface FavoriteTour {
+interface FavoriteTour {
   id: string;
-  title: string;
-  duration: string;
-  price: number;
-  image: string;
-  location?: string; // Add optional location property
+  tour_id: string;
+  created_at: string;
+  tour: {
+    id: string;
+    title: string;
+    description: string;
+    price: number;
+    image_url: string;
+    location: string;
+    duration: string;
+    rating: number;
+  };
 }
 
-export function useFavoriteTours() {
+export const useFavoriteTours = () => {
   const [favoriteTours, setFavoriteTours] = useState<FavoriteTour[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const { user } = useAuth();
 
-  useEffect(() => {
-    async function fetchFavoriteTours() {
-      if (!user) {
-        setFavoriteTours([]);
-        setLoading(false);
-        return;
-      }
-
-      try {
-        setLoading(true);
-        
-        // Get user favorite tour IDs first
-        const { data: favorites, error: favoritesError } = await supabase
-          .from("user_favorites")
-          .select("tour_id")
-          .eq('user_id', user.id);
-
-        if (favoritesError) throw favoritesError;
-
-        if (!favorites || favorites.length === 0) {
-          setFavoriteTours([]);
-          setLoading(false);
-          return;
-        }
-
-        // Get tour details for each favorite
-        const tourIds = favorites.map(fav => fav.tour_id);
-        const { data: tours, error: toursError } = await supabase
-          .from("tours")
-          .select("id, title, duration, price, image_url")
-          .in('id', tourIds);
-
-        if (toursError) throw toursError;
-
-        const formattedTours: FavoriteTour[] = tours.map(tour => ({
-          id: tour.id,
-          title: tour.title,
-          duration: tour.duration || "1 día",
-          price: tour.price,
-          image: tour.image_url || "/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png"
-        }));
-
-        setFavoriteTours(formattedTours);
-      } catch (err) {
-        console.error("Error al cargar tours favoritos:", err);
-        toast.error("No pudimos cargar tus tours favoritos");
-      } finally {
-        setLoading(false);
-      }
+  const fetchFavorites = async () => {
+    if (!user) {
+      setFavoriteTours([]);
+      setLoading(false);
+      return;
     }
 
-    fetchFavoriteTours();
-  }, [user]);
-
-  // Función para eliminar un favorito
-  const removeFavorite = async (tourId: string) => {
     try {
-      if (!user) return;
+      setLoading(true);
+      setError(null);
 
-      const { error } = await supabase
+      // Obtener favoritos del usuario con información del tour
+      const { data: favorites, error: favoritesError } = await supabase
         .from('user_favorites')
-        .delete()
+        .select(`
+          id,
+          tour_id,
+          created_at,
+          tours:tour_id (
+            id,
+            title,
+            description,
+            price,
+            image_url,
+            location,
+            duration,
+            rating
+          )
+        `)
         .eq('user_id', user.id)
-        .eq('tour_id', tourId);
-      
-      if (error) throw error;
-      
-      setFavoriteTours(prev => prev.filter(tour => tour.id !== tourId));
-      toast.success("Tour eliminado de favoritos");
-      
-    } catch (err) {
-      console.error("Error al eliminar favorito:", err);
-      toast.error("No pudimos eliminar el tour de favoritos");
+        .order('created_at', { ascending: false });
+
+      if (favoritesError) {
+        throw favoritesError;
+      }
+
+      // Filtrar favoritos que tengan información del tour válida
+      const validFavorites = (favorites || []).filter(fav => fav.tours) as FavoriteTour[];
+      setFavoriteTours(validFavorites);
+    } catch (err: any) {
+      console.error('Error fetching favorite tours:', err);
+      setError(err.message || 'Error al cargar tours favoritos');
+    } finally {
+      setLoading(false);
     }
   };
 
-  return { favoriteTours, loading, removeFavorite };
-}
+  const addToFavorites = async (tourId: string) => {
+    if (!user) return;
+
+    try {
+      const { error } = await supabase
+        .from('user_favorites')
+        .insert({
+          user_id: user.id,
+          tour_id: tourId,
+        });
+
+      if (error) throw error;
+
+      // Recargar favoritos
+      await fetchFavorites();
+    } catch (err: any) {
+      console.error('Error adding to favorites:', err);
+      throw err;
+    }
+  };
+
+  const removeFromFavorites = async (favoriteId: string) => {
+    if (!user) return;
+
+    try {
+      const { error } = await supabase
+        .from('user_favorites')
+        .delete()
+        .eq('id', favoriteId)
+        .eq('user_id', user.id); // Seguridad adicional
+
+      if (error) throw error;
+
+      // Actualizar estado local
+      setFavoriteTours(prev => prev.filter(fav => fav.id !== favoriteId));
+    } catch (err: any) {
+      console.error('Error removing from favorites:', err);
+      throw err;
+    }
+  };
+
+  useEffect(() => {
+    fetchFavorites();
+  }, [user]);
+
+  return {
+    favoriteTours,
+    loading,
+    error,
+    addToFavorites,
+    removeFromFavorites,
+    refetch: fetchFavorites,
+  };
+};

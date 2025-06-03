@@ -37,23 +37,50 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  useEffect(() => {
-    const fetchSession = async () => {
-      const { data, error } = await supabase.auth.getSession();
+  // Función para verificar si el usuario es admin usando la nueva función de BD
+  const checkAdminStatus = async (currentUser: User) => {
+    try {
+      const { data, error } = await supabase.rpc('is_current_user_admin');
       
       if (error) {
-        console.error('Error fetching session:', error);
+        console.error('Error checking admin status:', error);
+        setIsAdmin(false);
+        return;
       }
       
-      setSession(data.session);
-      setUser(data.session?.user || null);
-      
-      // Check if user is an admin
-      if (data.session?.user) {
-        checkAdminStatus(data.session.user);
+      setIsAdmin(data || false);
+    } catch (error) {
+      console.error('Error in checkAdminStatus:', error);
+      setIsAdmin(false);
+    }
+  };
+
+  useEffect(() => {
+    const fetchSession = async () => {
+      try {
+        const { data, error } = await supabase.auth.getSession();
+        
+        if (error) {
+          console.error('Error fetching session:', error);
+          setLoading(false);
+          return;
+        }
+        
+        setSession(data.session);
+        setUser(data.session?.user || null);
+        
+        // Verificar estado de admin si hay usuario
+        if (data.session?.user) {
+          await checkAdminStatus(data.session.user);
+        } else {
+          setIsAdmin(false);
+        }
+        
+      } catch (error) {
+        console.error('Error in fetchSession:', error);
+      } finally {
+        setLoading(false);
       }
-      
-      setLoading(false);
     };
 
     fetchSession();
@@ -65,14 +92,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setUser(session?.user || null);
         
         if (session?.user) {
-          checkAdminStatus(session.user);
+          await checkAdminStatus(session.user);
         } else {
           setIsAdmin(false);
         }
         
         setLoading(false);
         
-        // Handle auth events
+        // Manejar eventos de autenticación
         if (event === 'SIGNED_IN') {
           toast({
             title: "¡Bienvenido!",
@@ -103,22 +130,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setUser(data.user);
       
       if (data.user) {
-        checkAdminStatus(data.user);
+        await checkAdminStatus(data.user);
+      } else {
+        setIsAdmin(false);
       }
       
-      // No return value needed as Promise<void> is expected
     } catch (error) {
       console.error('Error refreshing user:', error);
     }
-  };
-
-  const checkAdminStatus = (user: User) => {
-    // Check if user has admin role - this is simplified for demo
-    // In a real app, you'd check a specific claim, role or fetch from a roles table
-    const isAdminUser = user?.email?.endsWith('@admin.descubresuiza.com') || 
-                        user?.email === 'admin@descubresuiza.com' ||
-                        user?.email === 'info@descubresuiza.com';
-    setIsAdmin(isAdminUser);
   };
 
   const signIn = async (email: string, password: string): Promise<{ error?: string }> => {
@@ -137,10 +156,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setSession(data.session);
       
       if (data.user) {
-        checkAdminStatus(data.user);
+        await checkAdminStatus(data.user);
       }
       
-      // Don't navigate here for secret login
+      // No navegar aquí para login secreto
       if (!window.location.pathname.includes('/admin/')) {
         navigate('/dashboard');
       }
@@ -170,6 +189,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         options: {
           data: {
             name: name || '',
+            first_name: name?.split(' ')[0] || '',
+            last_name: name?.split(' ').slice(1).join(' ') || '',
           },
         },
       });

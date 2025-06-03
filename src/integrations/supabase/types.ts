@@ -730,6 +730,23 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_current_user_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          address: string | null
+          avatar_url: string | null
+          city: string | null
+          country: string | null
+          created_at: string
+          first_name: string | null
+          id: string
+          last_name: string | null
+          name: string | null
+          phone: string | null
+          preferred_language: string | null
+          updated_at: string
+        }
+      }
       get_current_user_role: {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["app_role"]
@@ -738,6 +755,10 @@ export type Database = {
         Args:
           | { _user_id: string; _role: Database["public"]["Enums"]["app_role"] }
           | { user_id: number; role_name: string }
+        Returns: boolean
+      }
+      is_current_user_admin: {
+        Args: Record<PropertyKey, never>
         Returns: boolean
       }
       log_security_event: {
@@ -765,6 +786,13 @@ export type Database = {
           max_people: number
           relevance: number
         }[]
+      }
+      user_has_role: {
+        Args: {
+          user_id: string
+          role_name: Database["public"]["Enums"]["app_role"]
+        }
+        Returns: boolean
       }
       validate_admin_role: {
         Args: { user_id: string }

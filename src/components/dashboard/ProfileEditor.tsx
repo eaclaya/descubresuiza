@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { useAuth } from "@/components/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -41,21 +40,17 @@ const ProfileEditor = () => {
     const loadUserProfile = async () => {
       if (!user) return;
 
-      // Obtener metadatos del usuario desde auth
-      const metadata = user.user_metadata || {};
-      setFirstName(metadata.first_name || "");
-      setLastName(metadata.last_name || "");
-      setPhone(metadata.phone || "");
-      setBio(metadata.bio || "");
-      setAvatarUrl(metadata.avatar_url || "");
-      
       try {
-        // Obtener datos adicionales del perfil desde profiles
-        const { data: profileData, error } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', user.id)
-          .single();
+        // Obtener metadatos del usuario desde auth
+        const metadata = user.user_metadata || {};
+        setFirstName(metadata.first_name || "");
+        setLastName(metadata.last_name || "");
+        setPhone(metadata.phone || "");
+        setBio(metadata.bio || "");
+        setAvatarUrl(metadata.avatar_url || "");
+        
+        // Obtener datos adicionales del perfil usando la nueva función RLS
+        const { data: profileData, error } = await supabase.rpc('get_current_user_profile');
           
         if (error) {
           console.error("Error al cargar perfil:", error);
@@ -99,7 +94,7 @@ const ProfileEditor = () => {
 
       if (error) throw error;
       
-      // Actualizar datos adicionales en la tabla profiles
+      // Actualizar datos adicionales en la tabla profiles usando las nuevas políticas
       const { error: profileError } = await supabase
         .from('profiles')
         .update({
@@ -108,7 +103,8 @@ const ProfileEditor = () => {
           address: address,
           city: city,
           country: country,
-          preferred_language: preferredLanguage
+          preferred_language: preferredLanguage,
+          updated_at: new Date().toISOString(),
         })
         .eq('id', user.id);
         
@@ -120,12 +116,12 @@ const ProfileEditor = () => {
         title: "Perfil actualizado",
         description: "Tu información ha sido actualizada correctamente.",
       });
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error al actualizar perfil:", error);
       toast({
         variant: "destructive",
         title: "Error",
-        description: "No se pudo actualizar tu perfil. Inténtalo de nuevo.",
+        description: error.message || "No se pudo actualizar tu perfil. Inténtalo de nuevo.",
       });
     } finally {
       setLoading(false);
@@ -191,12 +187,12 @@ const ProfileEditor = () => {
         title: "Imagen actualizada",
         description: "Tu foto de perfil ha sido actualizada.",
       });
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error al subir avatar:", error);
       toast({
         variant: "destructive",
         title: "Error",
-        description: "No se pudo subir la imagen. Inténtalo de nuevo.",
+        description: error.message || "No se pudo subir la imagen. Inténtalo de nuevo.",
       });
     } finally {
       setUploadingAvatar(false);

@@ -1,102 +1,105 @@
 
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "npm:resend@2.0.0";
-
-const resend = new Resend(Deno.env.get("RESEND_API_KEY") || "");
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-interface ContactFormEmailData {
-  email: string;
-  nombre: string;
-  idioma: string; // "es" o "en"
-  tour_interes?: string | null;
-  mensaje?: string;
-}
-
-function getEmailSubject(idioma: string): string {
-  switch (idioma) {
-    case "en":
-      return "We have received your inquiry – Descubre Suiza";
-    default:
-      return "Hemos recibido tu mensaje – Descubre Suiza";
-  }
-}
-
-function getEmailHtml({nombre, idioma, tour_interes, mensaje}: ContactFormEmailData): string {
-  if (idioma === "en") {
-    return `
-      <div style="font-family: Arial,sans-serif;background-color:#f7f9fa;padding:24px">
-        <div style="max-width:500px;margin:auto;background:white;border-radius:10px;box-shadow:0 0 12px #eee;padding:32px">
-          <img src="https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" alt="Descubre Suiza" style="width:90px;display:block;margin:0 auto 28px auto" />
-          <h2 style="text-align:center;color:#d6001c;margin-top:0">Thank you, ${nombre}!</h2>
-          <p>We have received your inquiry. Our team will get in touch with you as soon as possible to offer you the best experience in Switzerland.</p>
-          ${ tour_interes ? `<p><b>Interested Tour:</b> ${tour_interes}</p>` : "" }
-          ${ mensaje ? `<p style="border-left:3px solid #d6001c;margin:18px 0 10px 0;padding-left:12px;">${mensaje}</p>` : ""}
-          <p style="margin-top:30px;font-size:17px;">Best regards,<br>Descubre Suiza Team</p>
-          <hr style="margin:32px 0 16px 0;border:none;border-top:1.5px solid #eee"/>
-          <p style="color:#aaa;text-align:center;font-size:13px">
-            <b>Contact:</b> info@descubresuiza.com &middot; <b>WhatsApp:</b> +41 783091813
-          </p>
-        </div>
-      </div>
-    `;
-  }
-  // Español por defecto
-  return `
-    <div style="font-family: Arial,sans-serif;background-color:#f7f9fa;padding:24px">
-      <div style="max-width:500px;margin:auto;background:white;border-radius:10px;box-shadow:0 0 12px #eee;padding:32px">
-        <img src="https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" alt="Descubre Suiza" style="width:90px;display:block;margin:0 auto 28px auto" />
-        <h2 style="text-align:center;color:#d6001c;margin-top:0">¡Gracias, ${nombre}!</h2>
-        <p>Hemos recibido tu consulta. Nuestro equipo se pondrá en contacto contigo lo antes posible para ofrecerte la mejor experiencia en Suiza.</p>
-        ${ tour_interes ? `<p><b>Tour de interés:</b> ${tour_interes}</p>` : "" }
-        ${ mensaje ? `<p style="border-left:3px solid #d6001c;margin:18px 0 10px 0;padding-left:12px;">${mensaje}</p>` : ""}
-        <p style="margin-top:30px;font-size:17px;">Un saludo,<br>Equipo Descubre Suiza</p>
-        <hr style="margin:32px 0 16px 0;border:none;border-top:1.5px solid #eee"/>
-        <p style="color:#aaa;text-align:center;font-size:13px">
-          <b>Contacto:</b> info@descubresuiza.com &middot; <b>WhatsApp:</b> +41 783091813
-        </p>
-      </div>
-    </div>
-  `;
-}
-
 serve(async (req) => {
+  // CORS preflight
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
-  try {
-    const data: ContactFormEmailData = await req.json();
 
-    // Validación básica de datos requeridos
-    if (!data.email || !data.nombre || !data.idioma) {
-      return new Response(JSON.stringify({error: "Missing fields"}), {
-        status: 400,
-        headers: { "Content-Type": "application/json", ...corsHeaders },
-      });
+  try {
+    const resend = new Resend(Deno.env.get("RESEND_API_KEY") ?? "");
+    const payload = await req.json();
+
+    console.log("Payload recibido en send-contact-confirmation:", JSON.stringify(payload, null, 2));
+
+    const { email, nombre } = payload;
+
+    if (!email || !nombre) {
+      return new Response(
+        JSON.stringify({ error: "Email y nombre son requeridos" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
     }
 
-    const subject = getEmailSubject(data.idioma);
-    const html = getEmailHtml(data);
-
-    const response = await resend.emails.send({
+    // Enviar email de confirmación al cliente
+    const emailRes = await resend.emails.send({
       from: "Descubre Suiza <info@descubresuiza.com>",
-      to: [data.email],
-      subject,
-      html
+      to: [email],
+      subject: "Hemos recibido tu consulta – Descubre Suiza",
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); padding: 30px; text-align: center;">
+            <h1 style="color: white; margin: 0; font-size: 28px;">Descubre Suiza</h1>
+          </div>
+          
+          <div style="padding: 30px; background: white;">
+            <h2 style="color: #333; margin-bottom: 20px;">¡Hola ${nombre}!</h2>
+            
+            <p style="font-size: 16px; line-height: 1.6; color: #555;">
+              Gracias por contactarnos. Hemos recibido tu consulta y nos pondremos en contacto contigo en las próximas 24 horas.
+            </p>
+            
+            <div style="background: #f8f9fa; padding: 25px; border-radius: 8px; border-left: 4px solid #dc2626; margin: 25px 0;">
+              <h3 style="color: #dc2626; margin: 0 0 15px 0;">¿Qué sigue ahora?</h3>
+              <ul style="margin: 0; padding-left: 20px; color: #555;">
+                <li>Revisaremos tu consulta personalmente</li>
+                <li>Te contactaremos para entender mejor tus necesidades</li>
+                <li>Te enviaremos una propuesta personalizada</li>
+                <li>Coordinaremos todos los detalles de tu experiencia</li>
+              </ul>
+            </div>
+            
+            <p style="font-size: 16px; line-height: 1.6; color: #555;">
+              Mientras tanto, puedes explorar nuestros tours más populares en nuestra página web o seguirnos en redes sociales para inspirarte con las maravillas de Suiza.
+            </p>
+            
+            <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
+            
+            <p style="font-size: 14px; color: #888; line-height: 1.5;">
+              Si tienes alguna pregunta urgente, no dudes en contactarnos:<br>
+              📧 Email: info@descubresuiza.com<br>
+              📱 WhatsApp: +41 783091813<br>
+              🌐 Web: www.descubresuiza.com
+            </p>
+          </div>
+          
+          <div style="background: #f8f9fa; padding: 20px; text-align: center; border-top: 1px solid #eee;">
+            <p style="margin: 0; font-size: 12px; color: #888;">
+              © 2024 Descubre Suiza. Todos los derechos reservados.
+            </p>
+            <div style="margin: 10px 0;">
+              <a href="https://facebook.com/descubresuiza" style="color: #6b7280; margin: 0 10px; text-decoration: none;">Facebook</a>
+              <a href="https://instagram.com/descubresuiza" style="color: #6b7280; margin: 0 10px; text-decoration: none;">Instagram</a>
+            </div>
+          </div>
+        </div>
+      `,
     });
 
-    return new Response(JSON.stringify({success: true, response}), {
-      status: 200,
-      headers: { "Content-Type": "application/json", ...corsHeaders },
-    });
+    if (emailRes.error) {
+      console.error("Error enviando email de confirmación:", emailRes.error);
+      return new Response(
+        JSON.stringify({ error: emailRes.error }),
+        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    return new Response(
+      JSON.stringify({ success: true, emailId: emailRes.data?.id }),
+      { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
+    );
   } catch (err) {
-    return new Response(JSON.stringify({error: "Internal error", details: err instanceof Error ? err.message : String(err)}), {
-      status: 500,
-      headers: { "Content-Type": "application/json", ...corsHeaders },
-    });
+    console.error("Error en send-contact-confirmation:", err);
+    return new Response(
+      JSON.stringify({ error: err instanceof Error ? err.message : String(err) }),
+      { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+    );
   }
 });
