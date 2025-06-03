@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
 import { useToast } from '@/components/ui/use-toast';
 
-interface Quote {
+export interface Quote {
   id: string;
   tour_id?: string;
   status: string;
@@ -17,6 +17,13 @@ interface Quote {
   stripe_session_id?: string;
   paid: boolean;
   order_id?: string;
+  tour?: {
+    id: string;
+    title: string;
+    image_url?: string;
+    location?: string;
+    duration?: string;
+  };
 }
 
 export const useQuotes = () => {
@@ -31,7 +38,16 @@ export const useQuotes = () => {
 
       const { data, error } = await supabase
         .from('quotes')
-        .select('*')
+        .select(`
+          *,
+          tours (
+            id,
+            title,
+            image_url,
+            location,
+            duration
+          )
+        `)
         .eq('user_id', user.id)
         .order('created_at', { ascending: false });
 

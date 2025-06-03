@@ -52,12 +52,12 @@ export function FavoritesList({ favorites, loading, compact = false, onRemoveFav
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {favorites.map((tour) => (
-        <div key={tour.id} className="border rounded-lg overflow-hidden bg-white">
+      {favorites.map((favorite) => (
+        <div key={favorite.id} className="border rounded-lg overflow-hidden bg-white">
           <div className="h-32 bg-gray-200 relative">
             <img 
-              src={tour.image.startsWith('http') ? tour.image : `${SITE_DOMAIN}${tour.image}`}
-              alt={tour.title} 
+              src={favorite.tour.image_url.startsWith('http') ? favorite.tour.image_url : `${SITE_DOMAIN}${favorite.tour.image_url}`}
+              alt={favorite.tour.title} 
               className="w-full h-full object-cover"
               onError={(e) => {
                 (e.target as HTMLImageElement).src = "/placeholder.svg";
@@ -68,32 +68,32 @@ export function FavoritesList({ favorites, loading, compact = false, onRemoveFav
                 variant="destructive" 
                 size="icon" 
                 className="absolute top-2 right-2 w-8 h-8 bg-white/80 hover:bg-red-100 text-red-600"
-                onClick={() => onRemoveFavorite(tour.id)}
+                onClick={() => onRemoveFavorite(favorite.id)}
               >
                 <Trash2 className="h-4 w-4" />
               </Button>
             )}
           </div>
           <div className="p-4">
-            <h3 className="font-semibold line-clamp-1">{tour.title}</h3>
+            <h3 className="font-semibold line-clamp-1">{favorite.tour.title}</h3>
             <div className="flex flex-wrap gap-2 mt-1 text-sm text-gray-500">
               <div className="flex items-center">
                 <Clock className="mr-1 h-4 w-4" />
-                <span>{tour.duration}</span>
+                <span>{favorite.tour.duration}</span>
               </div>
               {/* Only display location if available */}
-              {tour.location && (
+              {favorite.tour.location && (
                 <div className="flex items-center">
                   <MapPin className="mr-1 h-4 w-4" />
-                  <span>{tour.location}</span>
+                  <span>{favorite.tour.location}</span>
                 </div>
               )}
             </div>
             <div className="flex justify-between items-center mt-3">
-              <span className="font-semibold">CHF {tour.price.toFixed(2)}</span>
+              <span className="font-semibold">CHF {favorite.tour.price.toFixed(2)}</span>
               <Button 
                 size="sm" 
-                onClick={() => navigate(`/tours/${tour.id}`)}
+                onClick={() => navigate(`/tours/${favorite.tour.id}`)}
               >
                 Ver Tour
               </Button>

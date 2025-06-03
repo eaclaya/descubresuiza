@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
 
-interface FavoriteTour {
+export interface FavoriteTour {
   id: string;
   tour_id: string;
   created_at: string;
@@ -43,7 +43,7 @@ export const useFavoriteTours = () => {
           id,
           tour_id,
           created_at,
-          tours:tour_id (
+          tours!inner (
             id,
             title,
             description,
@@ -61,9 +61,26 @@ export const useFavoriteTours = () => {
         throw favoritesError;
       }
 
-      // Filtrar favoritos que tengan información del tour válida
-      const validFavorites = (favorites || []).filter(fav => fav.tours) as FavoriteTour[];
-      setFavoriteTours(validFavorites);
+      // Mapear los datos a la estructura esperada
+      const mappedFavorites: FavoriteTour[] = (favorites || [])
+        .filter(fav => fav.tours) // Filtrar solo los que tienen tours válidos
+        .map(fav => ({
+          id: fav.id,
+          tour_id: fav.tour_id,
+          created_at: fav.created_at,
+          tour: {
+            id: fav.tours.id,
+            title: fav.tours.title,
+            description: fav.tours.description || '',
+            price: fav.tours.price || 0,
+            image_url: fav.tours.image_url || '/placeholder.svg',
+            location: fav.tours.location || '',
+            duration: fav.tours.duration || '',
+            rating: fav.tours.rating || 0,
+          }
+        }));
+
+      setFavoriteTours(mappedFavorites);
     } catch (err: any) {
       console.error('Error fetching favorite tours:', err);
       setError(err.message || 'Error al cargar tours favoritos');
