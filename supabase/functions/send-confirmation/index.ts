@@ -85,7 +85,7 @@ serve(async (req) => {
 
     // Send confirmation email
     const { data, error } = await resend.emails.send({
-      from: 'Descubre Suiza <onboarding@resend.dev>',
+      from: 'Descubre Suiza <info@descubresuiza.com>',
       to: [order.customer_name],
       subject: `✅ Tu reserva para ${order.tour_name} está confirmada`,
       html: `

@@ -45,7 +45,7 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     const emailResponse = await resend.emails.send({
-      from: "Descubre Suiza <noreply@descubresuiza.com>",
+      from: "Descubre Suiza <info@descubresuiza.com>",
       to: [userEmail],
       subject: `Nueva oferta personalizada: ${quoteTitle}`,
       html: `

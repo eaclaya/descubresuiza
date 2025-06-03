@@ -1,3 +1,4 @@
+
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "npm:resend@2.0.0";
 
@@ -66,7 +67,7 @@ serve(async (req) => {
     let emailRes;
     try {
       emailRes = await resend.emails.send({
-        from: "Descubre Suiza <onboarding@resend.dev>",
+        from: "Descubre Suiza <info@descubresuiza.com>",
         to: [ADMIN_EMAIL],
         subject,
         html,
