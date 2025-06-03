@@ -1,4 +1,3 @@
-
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
@@ -7,6 +6,7 @@ interface AdminAnalytics {
   users: {
     total: number;
     new: number;
+    active: number;
   };
   orders: {
     total: number;
@@ -65,6 +65,14 @@ export const useRealAdminData = () => {
         new Date(user.created_at) >= today
       ).length || 0;
 
+      // Calculate active users (users created in the last 30 days)
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+      
+      const activeUsers = usersData?.filter(user => 
+        new Date(user.created_at) >= thirtyDaysAgo
+      ).length || 0;
+
       // Fetch orders data
       const { data: ordersData, error: ordersError } = await supabase
         .from('orders')
@@ -112,6 +120,7 @@ export const useRealAdminData = () => {
         users: {
           total: usersData?.length || 0,
           new: newUsersToday,
+          active: activeUsers,
         },
         orders: {
           total: ordersData?.length || 0,
