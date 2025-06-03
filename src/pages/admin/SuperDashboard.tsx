@@ -18,6 +18,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import SecureAdminGuard from "@/components/SecureAdminGuard";
 
 const SuperDashboard = () => {
   const { user, loading } = useAuth();
@@ -39,14 +40,13 @@ const SuperDashboard = () => {
   }
 
   return (
-    <>
+    <SecureAdminGuard requiredLevel="super">
       <Helmet>
         <title>SUPER ADMIN - LEVEL OMEGA</title>
         <meta name="robots" content="noindex,nofollow,nosnippet,noarchive" />
       </Helmet>
       
       <div className="min-h-screen bg-gradient-to-br from-purple-900 via-indigo-900 to-black text-purple-100">
-        {/* Header Super Admin */}
         <div className="border-b border-purple-500 bg-black/50 backdrop-blur-sm">
           <div className="px-6 py-4">
             <div className="flex items-center justify-between">
@@ -54,12 +54,12 @@ const SuperDashboard = () => {
                 <Crown className="h-10 w-10 text-purple-400 animate-pulse" />
                 <div>
                   <h1 className="text-3xl font-bold text-purple-400">SUPER ADMIN CONSOLE</h1>
-                  <p className="text-purple-300">UNLIMITED ACCESS - LEVEL OMEGA</p>
+                  <p className="text-purple-300">SECURE ACCESS - LEVEL OMEGA</p>
                 </div>
               </div>
               
               <div className="flex items-center space-x-4">
-                <Badge variant="outline" className="border-purple-400 text-purple-300 animate-pulse">
+                <Badge variant="outline" className="border-purple-400 text-purple-300">
                   <Shield className="h-3 w-3 mr-1" />
                   {systemAccess}
                 </Badge>
@@ -74,7 +74,6 @@ const SuperDashboard = () => {
 
         <div className="p-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Control Total del Sistema */}
             <Card className="bg-purple-900/30 border-purple-500">
               <CardHeader>
                 <CardTitle className="text-purple-300 flex items-center">
@@ -98,7 +97,6 @@ const SuperDashboard = () => {
               </CardContent>
             </Card>
 
-            {/* Gestión Avanzada */}
             <Card className="bg-purple-900/30 border-purple-500">
               <CardHeader>
                 <CardTitle className="text-purple-300 flex items-center">
@@ -122,7 +120,6 @@ const SuperDashboard = () => {
               </CardContent>
             </Card>
 
-            {/* Panel de Información */}
             <Card className="bg-purple-900/30 border-purple-500">
               <CardHeader>
                 <CardTitle className="text-purple-300">SYSTEM INFO</CardTitle>
@@ -135,7 +132,7 @@ const SuperDashboard = () => {
                   </div>
                   <div className="flex justify-between">
                     <span>Permissions</span>
-                    <Badge className="bg-green-700 text-green-100">UNLIMITED</Badge>
+                    <Badge className="bg-green-700 text-green-100">SECURED</Badge>
                   </div>
                   <div className="flex justify-between">
                     <span>Security</span>
@@ -146,22 +143,20 @@ const SuperDashboard = () => {
             </Card>
           </div>
 
-          {/* Panel Principal */}
           <Card className="mt-6 bg-purple-900/30 border-purple-500">
             <CardHeader>
-              <CardTitle className="text-purple-300 text-xl">SUPER ADMIN CONTROL PANEL</CardTitle>
+              <CardTitle className="text-purple-300 text-xl">SECURE ADMIN CONTROL PANEL</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-center py-12">
                 <Crown className="h-16 w-16 mx-auto text-purple-400 mb-4" />
-                <h3 className="text-2xl font-bold text-purple-300 mb-2">UNLIMITED ACCESS GRANTED</h3>
-                <p className="text-purple-400">You have complete control over all system functions</p>
+                <h3 className="text-2xl font-bold text-purple-300 mb-2">SECURED ACCESS GRANTED</h3>
+                <p className="text-purple-400">Access is protected with enhanced security measures</p>
               </div>
             </CardContent>
           </Card>
         </div>
 
-        {/* Exit Button */}
         <div className="fixed bottom-6 right-6">
           <Button 
             onClick={() => window.location.href = '/'}
@@ -171,7 +166,7 @@ const SuperDashboard = () => {
           </Button>
         </div>
       </div>
-    </>
+    </SecureAdminGuard>
   );
 };
 

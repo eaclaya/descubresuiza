@@ -7,32 +7,49 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/use-toast";
-import { Lock, Mail, User, Shield } from "lucide-react";
+import { Lock, Mail, User, Shield, AlertTriangle } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ImageWithFallback from "@/components/ImageWithFallback";
+import { useSecureAdminAccess } from "@/hooks/useSecureAdminAccess";
 
 const AdminSetup = () => {
-  const [email, setEmail] = useState("admin@descubresuiza.com");
-  const [password, setPassword] = useState("admin123456");
-  const [firstName, setFirstName] = useState("Admin");
-  const [lastName, setLastName] = useState("Descubre Suiza");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const { toast } = useToast();
+  const { validatePasswordStrength } = useSecureAdminAccess();
 
   const handleCreateAdmin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     
+    // Validate password strength
+    const passwordValidation = validatePasswordStrength(password);
+    if (!passwordValidation.isValid) {
+      toast({
+        variant: "destructive",
+        title: "Contraseña no segura",
+        description: passwordValidation.errors.join(', '),
+        duration: 5000,
+      });
+      setIsLoading(false);
+      return;
+    }
+    
     try {
+      // Create user account
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
           data: {
             name: `${firstName} ${lastName}`,
-            isAdmin: true,
+            first_name: firstName,
+            last_name: lastName,
           },
         },
       });
@@ -40,10 +57,23 @@ const AdminSetup = () => {
       if (error) throw error;
 
       if (data.user) {
+        // Assign admin role through user_roles table
+        const { error: roleError } = await supabase
+          .from('user_roles')
+          .insert({
+            user_id: data.user.id,
+            role: 'admin'
+          });
+
+        if (roleError) {
+          console.error('Error assigning admin role:', roleError);
+          // Continue anyway as the user is created
+        }
+
         setSuccess(true);
         toast({
           title: "Cuenta de administrador creada",
-          description: "La cuenta de administrador se ha creado exitosamente. Ahora puedes iniciar sesión.",
+          description: "La cuenta de administrador se ha creado exitosamente con medidas de seguridad mejoradas.",
           duration: 5000,
         });
       }
@@ -75,13 +105,19 @@ const AdminSetup = () => {
               <Shield className="w-16 h-16 text-green-600 mx-auto mb-4" />
               <h1 className="text-2xl font-bold text-gray-900 mb-4">¡Cuenta Creada!</h1>
               <p className="text-gray-600 mb-6">
-                La cuenta de administrador se ha creado exitosamente.
+                La cuenta de administrador se ha creado exitosamente con medidas de seguridad mejoradas.
               </p>
-              <div className="bg-gray-50 p-4 rounded-md mb-6">
-                <p className="text-sm text-gray-700">
-                  <strong>Email:</strong> {email}<br />
-                  <strong>Contraseña:</strong> {password}
-                </p>
+              <div className="bg-green-50 border border-green-200 p-4 rounded-md mb-6">
+                <div className="flex items-center mb-2">
+                  <Shield className="h-4 w-4 text-green-600 mr-2" />
+                  <p className="text-sm font-medium text-green-800">Medidas de Seguridad Activas:</p>
+                </div>
+                <ul className="text-xs text-green-700 text-left space-y-1">
+                  <li>• Contraseña segura requerida</li>
+                  <li>• Verificación de roles por base de datos</li>
+                  <li>• Sesiones con tiempo límite</li>
+                  <li>• Registro de eventos de seguridad</li>
+                </ul>
               </div>
               <Button 
                 onClick={() => window.location.href = '/login'} 
@@ -127,6 +163,15 @@ const AdminSetup = () => {
                 <h1 className="text-2xl font-bold text-gray-900">Configurar Administrador</h1>
                 <p className="text-gray-600 mt-1">Crear cuenta de administrador del sistema</p>
               </div>
+
+              <div className="bg-yellow-50 border border-yellow-200 rounded-md p-3 mb-6">
+                <div className="flex items-center">
+                  <AlertTriangle className="h-4 w-4 text-yellow-600 mr-2" />
+                  <p className="text-sm text-yellow-800">
+                    <strong>Seguridad Mejorada:</strong> Se requiere contraseña segura con mayúsculas, minúsculas, números y símbolos.
+                  </p>
+                </div>
+              </div>
               
               <form onSubmit={handleCreateAdmin} className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
@@ -170,24 +215,19 @@ const AdminSetup = () => {
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="admin-password">Contraseña</Label>
+                  <Label htmlFor="admin-password">Contraseña Segura</Label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
                     <Input
                       id="admin-password"
-                      type="text"
+                      type="password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       className="pl-10"
+                      placeholder="Mín. 8 caracteres con mayús, minus, números y símbolos"
                       required
                     />
                   </div>
-                </div>
-                
-                <div className="bg-yellow-50 border border-yellow-200 rounded-md p-3">
-                  <p className="text-sm text-yellow-800">
-                    <strong>Nota:</strong> Esta cuenta tendrá permisos de administrador completos.
-                  </p>
                 </div>
                 
                 <Button 

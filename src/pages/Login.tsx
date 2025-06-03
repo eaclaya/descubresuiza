@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { TabsContent, Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Eye, EyeOff, Lock, Mail, UserPlus, User, AlertCircle } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail, UserPlus, User, AlertCircle, Shield } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -16,6 +16,8 @@ import SwissProgressBar from "@/components/SwissProgressBar";
 import ImageWithFallback from "@/components/ImageWithFallback";
 import { supabase } from "@/integrations/supabase/client";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { useRateLimiter } from "@/hooks/useRateLimiter";
+import { useSecureAdminAccess } from "@/hooks/useSecureAdminAccess";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -31,11 +33,17 @@ const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { toast } = useToast();
+  const { validatePasswordStrength } = useSecureAdminAccess();
 
-  // Verificar si hay un parámetro de redirección en la URL
+  // Rate limiting for login attempts
+  const rateLimiter = useRateLimiter({
+    maxAttempts: 5,
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    blockDurationMs: 30 * 60 * 1000, // 30 minutes
+  });
+
   const from = location.state?.from?.pathname || "/dashboard";
 
-  // Al cargar la página, comprobar si hay un mensaje de registro exitoso
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const registered = params.get("registered");
@@ -45,26 +53,69 @@ const Login = () => {
     }
   }, [location]);
 
-  // Redirigir si ya está autenticado
   if (user) {
     return <Navigate to={from} replace />;
   }
+
+  const getClientIdentifier = () => {
+    return email || 'anonymous';
+  };
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError("");
     setSuccess("");
+
+    const identifier = getClientIdentifier();
+
+    // Check rate limiting
+    if (rateLimiter.isBlocked(identifier)) {
+      const timeRemaining = rateLimiter.getBlockTimeRemaining(identifier);
+      const minutesRemaining = Math.ceil(timeRemaining / 60000);
+      setError(`Demasiados intentos fallidos. Inténtalo de nuevo en ${minutesRemaining} minutos.`);
+      setIsLoading(false);
+      return;
+    }
     
     try {
       if (!email || !password) {
         throw new Error("Por favor, ingresa tu correo electrónico y contraseña.");
       }
       
-      await signIn(email, password);
-      // No es necesario manejar el error aquí, ya que signIn ya lo maneja internamente
+      const signInResult = await signIn(email, password);
       
-      // Crear notificación de bienvenida
+      if (signInResult.error) {
+        // Record failed attempt
+        const { remainingAttempts } = rateLimiter.recordAttempt(identifier);
+        
+        if (remainingAttempts > 0) {
+          setError(`${signInResult.error}. Intentos restantes: ${remainingAttempts}`);
+        } else {
+          setError("Cuenta bloqueada temporalmente por seguridad.");
+        }
+        
+        // Log security event
+        await supabase.rpc('log_security_event', {
+          event_user_id: null,
+          event_action: 'FAILED_LOGIN_ATTEMPT',
+          event_details: {
+            email: email,
+            timestamp: new Date().toISOString(),
+            user_agent: navigator.userAgent,
+            ip_attempt: true
+          },
+          event_severity: 'warning'
+        });
+        
+        setIsLoading(false);
+        return;
+      }
+
+      // Success - reset rate limiter
+      rateLimiter.reset(identifier);
+      
+      // Create welcome notification
       const { data: userData } = await supabase.auth.getUser();
       if (userData?.user) {
         await supabase.from('notifications').insert([
@@ -75,9 +126,19 @@ const Login = () => {
             type: "success",
           }
         ]);
+
+        // Log successful login
+        await supabase.rpc('log_security_event', {
+          event_user_id: userData.user.id,
+          event_action: 'SUCCESSFUL_LOGIN',
+          event_details: {
+            timestamp: new Date().toISOString(),
+            user_agent: navigator.userAgent
+          },
+          event_severity: 'info'
+        });
       }
       
-      // Redireccionar al dashboard o a la página de donde vino
       navigate(from, { replace: true });
       
     } catch (err: any) {
@@ -106,18 +167,23 @@ const Login = () => {
         setIsLoading(false);
         return;
       }
+
+      // Validate password strength
+      const passwordValidation = validatePasswordStrength(password);
+      if (!passwordValidation.isValid) {
+        setError(`Contraseña no segura: ${passwordValidation.errors.join(', ')}`);
+        setIsLoading(false);
+        return;
+      }
       
       await signUp(email, password, `${firstName} ${lastName}`);
       
-      // Mostrar mensaje de éxito y redireccionar a la página de inicio de sesión
       setSuccess("Cuenta creada con éxito. Por favor verifica tu email y luego inicia sesión.");
       setActiveTab("login");
       
-      // Limpiar el formulario de registro
       setFirstName("");
       setLastName("");
       
-      // Redireccionar con parámetro de registro exitoso
       navigate("/login?registered=true");
       
     } catch (err: any) {
@@ -141,7 +207,6 @@ const Login = () => {
       <div className="min-h-screen flex flex-col">
         <Header />
         
-        {/* Swiss Progress Bar below header */}
         <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
           <SwissProgressBar />
         </div>
@@ -163,6 +228,10 @@ const Login = () => {
                 />
                 <h1 className="text-2xl font-bold text-gray-900">Bienvenido a Descubre Suiza</h1>
                 <p className="text-gray-600 mt-1">Accede a tu cuenta o crea una nueva</p>
+                <div className="flex items-center justify-center mt-2">
+                  <Shield className="h-4 w-4 text-green-600 mr-1" />
+                  <span className="text-xs text-green-600">Conexión segura</span>
+                </div>
               </div>
               
               <AnimatePresence mode="wait">
@@ -299,13 +368,13 @@ const Login = () => {
                     </div>
                     
                     <div className="space-y-2">
-                      <Label htmlFor="register-password">Contraseña</Label>
+                      <Label htmlFor="register-password">Contraseña Segura</Label>
                       <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
                         <Input
                           id="register-password"
                           type={showPassword ? "text" : "password"}
-                          placeholder="••••••••"
+                          placeholder="Mín. 8 caracteres, mayús, minus, números, símbolos"
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           className="pl-10"
@@ -322,6 +391,9 @@ const Login = () => {
                             <Eye className="h-4 w-4" />
                           )}
                         </button>
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        La contraseña debe contener mayúsculas, minúsculas, números y símbolos
                       </div>
                     </div>
                     
@@ -367,7 +439,6 @@ const Login = () => {
   );
 };
 
-// Componente de icono para mensajes de éxito
 const CheckCircleIcon = ({ className = "" }: { className?: string }) => (
   <svg 
     xmlns="http://www.w3.org/2000/svg" 
