@@ -43,7 +43,7 @@ export const useFavoriteTours = () => {
           id,
           tour_id,
           created_at,
-          tours!inner (
+          tours (
             id,
             title,
             description,
@@ -63,22 +63,25 @@ export const useFavoriteTours = () => {
 
       // Mapear los datos a la estructura esperada
       const mappedFavorites: FavoriteTour[] = (favorites || [])
-        .filter(fav => fav.tours) // Filtrar solo los que tienen tours válidos
-        .map(fav => ({
-          id: fav.id,
-          tour_id: fav.tour_id,
-          created_at: fav.created_at,
-          tour: {
-            id: fav.tours.id,
-            title: fav.tours.title,
-            description: fav.tours.description || '',
-            price: fav.tours.price || 0,
-            image_url: fav.tours.image_url || '/placeholder.svg',
-            location: fav.tours.location || '',
-            duration: fav.tours.duration || '',
-            rating: fav.tours.rating || 0,
-          }
-        }));
+        .filter(fav => fav.tours && typeof fav.tours === 'object' && !Array.isArray(fav.tours))
+        .map(fav => {
+          const tour = fav.tours as any;
+          return {
+            id: fav.id,
+            tour_id: fav.tour_id,
+            created_at: fav.created_at,
+            tour: {
+              id: tour.id || fav.tour_id,
+              title: tour.title || 'Tour sin título',
+              description: tour.description || '',
+              price: tour.price || 0,
+              image_url: tour.image_url || '/placeholder.svg',
+              location: tour.location || '',
+              duration: tour.duration || '',
+              rating: tour.rating || 0,
+            }
+          };
+        });
 
       setFavoriteTours(mappedFavorites);
     } catch (err: any) {

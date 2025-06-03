@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
 import { useToast } from '@/components/ui/use-toast';
 
-interface Reservation {
+interface DashboardReservation {
   id: string;
   title: string;
   date: string;
@@ -18,7 +18,7 @@ interface Reservation {
 }
 
 export const useReservations = () => {
-  const [reservations, setReservations] = useState<Reservation[]>([]);
+  const [reservations, setReservations] = useState<DashboardReservation[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { user } = useAuth();
@@ -47,7 +47,7 @@ export const useReservations = () => {
       }
 
       // Convertir órdenes a formato de reservaciones
-      const formattedReservations: Reservation[] = (orders || []).map(order => ({
+      const formattedReservations: DashboardReservation[] = (orders || []).map(order => ({
         id: order.id,
         title: order.tour_name || 'Tour desconocido',
         date: order.tour_date || order.created_at,
@@ -106,7 +106,7 @@ export const useReservations = () => {
   };
 
   // Función helper para mapear estados
-  const mapOrderStatusToReservationStatus = (orderStatus: string): Reservation['status'] => {
+  const mapOrderStatusToReservationStatus = (orderStatus: string): DashboardReservation['status'] => {
     switch (orderStatus) {
       case 'completed':
         return 'completada';
