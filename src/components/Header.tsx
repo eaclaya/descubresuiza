@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -37,6 +38,8 @@ const Header = () => {
   const [cartItemCount, setCartItemCount] = useState(0);
   const isMobile = useIsMobile();
   const isHomePage = location.pathname === "/";
+  const isSmallScreen = window.innerWidth < 768; // Para determinar pantallas pequeñas
+  const isMediumScreen = !isMobile && window.innerWidth < 1280; // Para determinar pantallas medianas
   const { currentLanguage, languages, changeLanguage } = useLanguage();
 
   // Evitar scroll cuando el menú está abierto y aplicar a body
@@ -142,14 +145,10 @@ const Header = () => {
     });
   };
 
-  // Determinamos los colores del texto e iconos basado en estado
-  const textColorClass = isHomePage && !scrolled ? "text-white" : "text-black";
-  const iconColorClass = isHomePage && !scrolled ? "text-white" : "text-black";
-  
-  // Fondo del header: transparente en home sin scroll, blanco con scroll o en otras páginas
-  const headerBgClass = scrolled || !isHomePage 
-    ? "bg-white shadow-md" 
-    : "bg-transparent";
+  // Colores SIEMPRE negros para los iconos y textos del header, sin importar el scroll ni la página
+  const textColorClass = "text-black";
+  const iconColorClass = "text-black";
+  const headerBgClass = scrolled ? "bg-white shadow-md" : isHomePage ? "bg-transparent" : "bg-white bg-opacity-95 backdrop-blur-sm";
 
   return (
     <>
@@ -182,15 +181,15 @@ const Header = () => {
             <div className={cn("hidden xl:flex items-center space-x-2 lg:space-x-4")}>
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
+                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
                 <Search className={cn("h-5 w-5", iconColorClass)} />
               </button>
               <LanguageSelector 
-                isScrolled={scrolled} 
-                isHomePage={isHomePage} 
+                isScrolled={true} // SIEMPRE negro
+                isHomePage={false} // SIEMPRE negro
               />
               
               <UserMenu 
@@ -214,13 +213,13 @@ const Header = () => {
             {/* Iconos para pantallas md-lg */}
             <div className={cn("hidden md:flex lg:flex xl:hidden items-center space-x-2")}>
               <LanguageSelector 
-                isScrolled={scrolled} 
-                isHomePage={isHomePage} 
+                isScrolled={true} // SIEMPRE negro
+                isHomePage={false} // SIEMPRE negro
               />
               
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100/20", iconColorClass, "hover:text-red-600")} 
+                className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", iconColorClass, "hover:text-red-600")} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
