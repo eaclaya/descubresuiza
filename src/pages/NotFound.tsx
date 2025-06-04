@@ -2,12 +2,11 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Home } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
+import PageLayout from "@/components/PageLayout";
 
 const NotFound = () => {
   const location = useLocation();
@@ -21,7 +20,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <PageLayout>
       <Helmet>
         <title>Page Not Found | Error 404 | Discover Switzerland</title>
         <meta name="description" content="Sorry, the page you're looking for doesn't exist or has been moved. Explore our private tours in Switzerland with expert local guides." />
@@ -32,9 +31,7 @@ const NotFound = () => {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Helmet>
       
-      <Header />
-      
-      <main className="flex-grow bg-white">
+      <main className="bg-white">
         <div className="container mx-auto px-4 py-20">
           <div className="max-w-2xl mx-auto text-center">
             <img 
@@ -96,9 +93,7 @@ const NotFound = () => {
           </div>
         </div>
       </main>
-      
-      <Footer />
-    </div>
+    </PageLayout>
   );
 };
 
