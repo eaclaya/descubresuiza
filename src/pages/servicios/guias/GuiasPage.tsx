@@ -11,6 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import ImageWithFallback from "@/components/ImageWithFallback";
+import { useTranslation } from "react-i18next";
 
 // Guide interface
 interface GuideProfile {
@@ -34,7 +35,11 @@ interface Testimonial {
   date: string;
   avatar?: string;
 }
+
 const GuiasPage = () => {
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.language;
+
   // Sample guides data
   const guides: GuideProfile[] = [{
     id: 1,
@@ -128,28 +133,28 @@ const GuiasPage = () => {
   };
   return <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Professional Guides in Switzerland | Discover Switzerland</title>
-        <meta name="description" content="Professional local bilingual guides for tourism in Switzerland ✓ Expert knowledge ✓ Personalized tours ✓ Exclusive experiences ✓ Certified guides" />
-        <meta name="keywords" content="swiss tour guides, local guides switzerland, professional guides switzerland, bilingual guides, spanish guides switzerland" />
-        <link rel="canonical" href="https://descubresuiza.com/en/services/guides" />
+        <title>{t('guides.meta.title')}</title>
+        <meta name="description" content={t('guides.meta.description')} />
+        <meta name="keywords" content={t('guides.meta.keywords')} />
+        <link rel="canonical" href={`https://descubresuiza.com${currentLang !== 'es' ? '/' + currentLang : ''}/servicios/guias`} />
 
         {/* Open Graph Tags */}
-        <meta property="og:title" content="Professional Guides in Switzerland | Discover Switzerland" />
-        <meta property="og:description" content="Hire professional bilingual tour guides to discover Switzerland with local experts who will offer you a unique and personalized experience." />
+        <meta property="og:title" content={t('guides.meta.title')} />
+        <meta property="og:description" content={t('guides.meta.description')} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://descubresuiza.com/en/services/guides" />
+        <meta property="og:url" content={`https://descubresuiza.com${currentLang !== 'es' ? '/' + currentLang : ''}/servicios/guias`} />
         <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
 
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Professional Guides in Switzerland | Discover Switzerland" />
-        <meta name="twitter:description" content="Hire professional bilingual tour guides to discover Switzerland with local experts who will offer you a unique and personalized experience." />
+        <meta name="twitter:title" content={t('guides.meta.title')} />
+        <meta name="twitter:description" content={t('guides.meta.description')} />
         <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
 
         {/* Alternate languages */}
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/services/guides" />
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/servicios/guias" />
-        <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com/en/services/guides" />
+        <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com/servicios/guias" />
       </Helmet>
 
       <Header />
@@ -165,10 +170,10 @@ const GuiasPage = () => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <div className="inline-block bg-red-100 text-red-800 text-sm font-medium px-3 py-1 rounded-full mb-3">
-                Professional Guides
+                {t('guides.hero.badge')}
               </div>
-              <h1 className="text-4xl font-bold text-red-600 mb-4">Discover Switzerland with Expert Local Guides</h1>
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto">Our team of professional guides will accompany you every step of the way, sharing privileged knowledge about the culture, history, and secrets of each place you visit.</p>
+              <h1 className="text-4xl font-bold text-red-600 mb-4">{t('guides.hero.title')}</h1>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">{t('guides.hero.description')}</p>
             </div>
 
             {/* Features Grid */}
@@ -186,8 +191,8 @@ const GuiasPage = () => {
                 <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4 text-red-600">
                   <Languages className="h-8 w-8" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Multilingual</h3>
-                <p className="text-gray-600">Our guides speak Spanish, English, Arabic, French, and Italian to ensure smooth communication.</p>
+                <h3 className="text-xl font-semibold mb-2">{t('guides.features.multilingual.title')}</h3>
+                <p className="text-gray-600">{t('guides.features.multilingual.description')}</p>
               </motion.div>
 
               <motion.div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center" initial={{
@@ -203,10 +208,8 @@ const GuiasPage = () => {
                 <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4 text-red-600">
                   <Award className="h-8 w-8" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Certified</h3>
-                <p className="text-gray-600">
-                  All our guides are certified and have extensive experience in Swiss tourism.
-                </p>
+                <h3 className="text-xl font-semibold mb-2">{t('guides.features.certified.title')}</h3>
+                <p className="text-gray-600">{t('guides.features.certified.description')}</p>
               </motion.div>
 
               <motion.div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center" initial={{
@@ -222,10 +225,8 @@ const GuiasPage = () => {
                 <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4 text-red-600">
                   <UserCheck className="h-8 w-8" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Locals</h3>
-                <p className="text-gray-600">
-                  Deep local knowledge that will allow you to discover places and experiences off the beaten tourist path.
-                </p>
+                <h3 className="text-xl font-semibold mb-2">{t('guides.features.locals.title')}</h3>
+                <p className="text-gray-600">{t('guides.features.locals.description')}</p>
               </motion.div>
             </div>
           </div>
@@ -236,10 +237,8 @@ const GuiasPage = () => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto">
               <div className="text-center mb-12">
-                <h2 className="text-3xl font-bold mb-4">Why choose our guides?</h2>
-                <p className="text-lg text-gray-600">
-                  Beyond conventional tourist knowledge, our guides offer added value that transforms your visit into a memorable experience.
-                </p>
+                <h2 className="text-3xl font-bold mb-4">{t('guides.benefits.title')}</h2>
+                <p className="text-lg text-gray-600">{t('guides.benefits.description')}</p>
               </div>
 
               <div className="space-y-6">
@@ -250,10 +249,8 @@ const GuiasPage = () => {
                         <BookOpen className="h-6 w-6" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-semibold mb-2">Expert Knowledge</h3>
-                        <p className="text-gray-600">
-                          History, culture, architecture, gastronomy, and local curiosities explained in an engaging and didactic way tailored to your interests.
-                        </p>
+                        <h3 className="text-xl font-semibold mb-2">{t('guides.benefits.expertKnowledge.title')}</h3>
+                        <p className="text-gray-600">{t('guides.benefits.expertKnowledge.description')}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -266,10 +263,8 @@ const GuiasPage = () => {
                         <ScreenShare className="h-6 w-6" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-semibold mb-2">Exclusive Experiences</h3>
-                        <p className="text-gray-600">
-                          Access to places outside the conventional tourist circuit, contact with locals, and authentic experiences you wouldn't find on your own.
-                        </p>
+                        <h3 className="text-xl font-semibold mb-2">{t('guides.benefits.exclusiveExperiences.title')}</h3>
+                        <p className="text-gray-600">{t('guides.benefits.exclusiveExperiences.description')}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -282,10 +277,8 @@ const GuiasPage = () => {
                         <ShieldCheck className="h-6 w-6" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-semibold mb-2">Safety and Peace of Mind</h3>
-                        <p className="text-gray-600">
-                          Travel with confidence knowing that you have a local expert who perfectly knows the environment, customs, and how to get around safely.
-                        </p>
+                        <h3 className="text-xl font-semibold mb-2">{t('guides.benefits.safety.title')}</h3>
+                        <p className="text-gray-600">{t('guides.benefits.safety.description')}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -298,10 +291,8 @@ const GuiasPage = () => {
                         <MessageSquareHeart className="h-6 w-6" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-semibold mb-2">Personalized Attention</h3>
-                        <p className="text-gray-600">
-                          Tours adapted to your pace, preferences, and interests. Close and personalized attention to answer all your questions and needs during your visit.
-                        </p>
+                        <h3 className="text-xl font-semibold mb-2">{t('guides.benefits.personalizedAttention.title')}</h3>
+                        <p className="text-gray-600">{t('guides.benefits.personalizedAttention.description')}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -315,23 +306,19 @@ const GuiasPage = () => {
         <section className="py-16 bg-red-600 text-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-4xl mx-auto">
-              <h2 className="text-3xl font-bold mb-6">Ready to experience Switzerland with a professional guide?</h2>
-              <p className="mb-8 text-lg">
-                Contact us and we will assign you the perfect guide for your visit. Personalize your experience and make the most of your time in Switzerland.
-              </p>
+              <h2 className="text-3xl font-bold mb-6">{t('guides.cta.title')}</h2>
+              <p className="mb-8 text-lg">{t('guides.cta.description')}</p>
 
               <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center">
                 <Button className="bg-white text-red-600 hover:bg-gray-100 text-lg py-6">
-                  <Link to="/contacto" className="w-full">Request a guide</Link>
+                  <Link to="/contacto" className="w-full">{t('guides.cta.requestGuide')}</Link>
                 </Button>
                 <Button variant="outline" className="border-white text-lg py-6 text-neutral-950 bg-slate-50">
-                  <Link to="/tours" className="w-full">See all tours</Link>
+                  <Link to="/tours" className="w-full">{t('guides.cta.viewTours')}</Link>
                 </Button>
               </div>
 
-              <p className="mt-6 text-sm opacity-80">
-                All our guided experiences include transport, entrance fees to attractions, and personalized attention.
-              </p>
+              <p className="mt-6 text-sm opacity-80">{t('guides.cta.includes')}</p>
             </div>
           </div>
         </section>

@@ -1,3 +1,4 @@
+
 {
   "navigation": {
     "home": "Inicio",
@@ -184,6 +185,59 @@
       "description": "Explora la belleza de Suiza con nuestros tours privados exclusivos. Guías locales expertos, vehículos de lujo y experiencias personalizadas en Zúrich, Alpes suizos y destinos únicos.",
       "keywords": "descubre suiza, tours suiza, excursiones suiza, guía turístico suiza, alpes suizos, tours zúrich, tours privados suiza, tours en español suiza, visitar suiza, qué ver en suiza",
       "imageAlt": "Descubre Suiza - Tours privados con guías expertos"
+    }
+  },
+  "guides": {
+    "meta": {
+      "title": "Guías Turísticos Profesionales en Suiza | Descubre Suiza",
+      "description": "Guías locales bilingües profesionales para turismo en Suiza ✓ Conocimiento experto ✓ Tours personalizados ✓ Experiencias exclusivas ✓ Guías certificados",
+      "keywords": "guías turísticos suiza, guías locales suiza, guías profesionales suiza, guías bilingües, guías español suiza"
+    },
+    "hero": {
+      "badge": "Guías Profesionales",
+      "title": "Descubre Suiza con Guías Locales Expertos",
+      "description": "Nuestro equipo de guías profesionales te acompañará en cada paso del camino, compartiendo conocimientos privilegiados sobre la cultura, historia y secretos de cada lugar que visites."
+    },
+    "features": {
+      "multilingual": {
+        "title": "Multilingües",
+        "description": "Nuestros guías hablan español, inglés, árabe, francés e italiano para garantizar una comunicación fluida."
+      },
+      "certified": {
+        "title": "Certificados",
+        "description": "Todos nuestros guías están certificados y tienen amplia experiencia en turismo suizo."
+      },
+      "locals": {
+        "title": "Locales",
+        "description": "Conocimiento local profundo que te permitirá descubrir lugares y experiencias fuera del circuito turístico convencional."
+      }
+    },
+    "benefits": {
+      "title": "¿Por qué elegir nuestros guías?",
+      "description": "Más allá del conocimiento turístico convencional, nuestros guías ofrecen un valor agregado que transforma tu visita en una experiencia memorable.",
+      "expertKnowledge": {
+        "title": "Conocimiento Experto",
+        "description": "Historia, cultura, arquitectura, gastronomía y curiosidades locales explicadas de forma amena y didáctica adaptada a tus intereses."
+      },
+      "exclusiveExperiences": {
+        "title": "Experiencias Exclusivas",
+        "description": "Acceso a lugares fuera del circuito turístico convencional, contacto con locales y experiencias auténticas que no encontrarías por tu cuenta."
+      },
+      "safety": {
+        "title": "Seguridad y Tranquilidad",
+        "description": "Viaja con confianza sabiendo que tienes un experto local que conoce perfectamente el entorno, las costumbres y cómo desenvolverte de forma segura."
+      },
+      "personalizedAttention": {
+        "title": "Atención Personalizada",
+        "description": "Tours adaptados a tu ritmo, preferencias e intereses. Atención cercana y personalizada para resolver todas tus dudas y necesidades durante tu visita."
+      }
+    },
+    "cta": {
+      "title": "¿Listo para vivir Suiza con un guía profesional?",
+      "description": "Contáctanos y te asignaremos el guía perfecto para tu visita. Personaliza tu experiencia y aprovecha al máximo tu tiempo en Suiza.",
+      "requestGuide": "Solicitar un guía",
+      "viewTours": "Ver todos los tours",
+      "includes": "Todas nuestras experiencias guiadas incluyen transporte, entradas a atracciones y atención personalizada."
     }
   },
   "hero": {
