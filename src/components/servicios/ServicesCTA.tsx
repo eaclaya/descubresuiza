@@ -1,18 +1,15 @@
-
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Calendar, CreditCard, Users, Clock } from "lucide-react";
 import { useTranslation } from "react-i18next";
-
 const ServicesCTA: React.FC = () => {
-  const { t } = useTranslation();
-  
+  const {
+    t
+  } = useTranslation();
   return <div className="text-center max-w-4xl mx-auto">
-      <h2 className="text-3xl font-bold mb-6">{t('services.cta.title')}</h2>
-      <p className="mb-6 text-lg">
-        {t('services.cta.description')}
-      </p>
+      
+      
       
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
         <div className="flex flex-col items-center">
@@ -59,5 +56,4 @@ const ServicesCTA: React.FC = () => {
       </p>
     </div>;
 };
-
 export default ServicesCTA;
