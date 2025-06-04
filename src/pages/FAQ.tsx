@@ -1,6 +1,6 @@
-
 import React from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
 import PageLayout from "@/components/PageLayout";
 
@@ -58,28 +58,32 @@ const FAQ = () => {
         />
       </Helmet>
 
-      <main className="bg-white py-16">
-        <div className="container mx-auto px-4 py-[20px]">
-          <div className="max-w-3xl mx-auto">
-            <h1 className="text-4xl font-bold text-gray-900 mb-8 text-center">
-              Frequently Asked Questions
-            </h1>
+      <div className="min-h-screen bg-white">
+        <main className="py-16">
+          <div className="container mx-auto px-4">
+            <div className="max-w-3xl mx-auto">
+              <h1 className="text-4xl font-bold text-gray-900 mb-8 text-center">
+                Frequently Asked Questions
+              </h1>
 
-            <Accordion type="single" collapsible className="w-full">
-              {faqs.map((faq, index) => (
-                <AccordionItem key={index} value={`item-${index}`}>
-                  <AccordionTrigger className="text-left">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-gray-600 whitespace-pre-wrap">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+              <Accordion type="single" collapsible className="w-full">
+                {faqs.map((faq, index) => (
+                  <AccordionItem key={index} value={`item-${index}`}>
+                    <AccordionTrigger className="text-left">
+                      {faq.question}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-gray-600 whitespace-pre-wrap">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
           </div>
-        </div>
-      </main>
+        </main>
+
+        <Footer />
+      </div>
     </PageLayout>
   );
 };
