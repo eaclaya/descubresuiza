@@ -8,11 +8,16 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { Calendar, Camera, Check, CreditCard, Clock } from "lucide-react";
 import SwissProgressBar from "@/components/SwissProgressBar";
+import { useTranslation } from "react-i18next";
+
 const FotografiasPage: React.FC = () => {
-  return <>
+  const { t } = useTranslation();
+
+  return (
+    <>
       <Helmet>
-        <title>Photography Services | Discover Switzerland</title>
-        <meta name="description" content="Capture the most special moments of your trip to Switzerland with our professional photography sessions." />
+        <title>{t('photography.meta.title')}</title>
+        <meta name="description" content={t('photography.meta.description')} />
       </Helmet>
       
       <Header />
@@ -27,44 +32,44 @@ const FotografiasPage: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
               <div className="inline-block bg-red-100 text-red-800 text-sm font-medium px-3 py-1 rounded-full mb-3">
-                Premium Service
+                {t('photography.hero.badge')}
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-red-600 mb-4">Photography Services in Switzerland</h1>
+              <h1 className="text-4xl md:text-5xl font-bold text-red-600 mb-4">{t('photography.hero.title')}</h1>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                Capture the most special moments of your trip with our professional photography sessions in Switzerland's most stunning settings.
+                {t('photography.hero.description')}
               </p>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
               <div className="rounded-2xl overflow-hidden shadow-lg">
-                <img alt="Photo session in the Swiss Alps" className="w-full h-[400px] object-cover" src="/lovable-uploads/f4bdb2a3-3109-430d-bb06-da8c2b1bf2c5.jpg" />
+                <img alt={t('photography.hero.imageAlt')} className="w-full h-[400px] object-cover" src="/lovable-uploads/f4bdb2a3-3109-430d-bb06-da8c2b1bf2c5.jpg" />
               </div>
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-2xl font-bold mb-3">Professional photos in breathtaking locations</h2>
+                  <h2 className="text-2xl font-bold mb-3">{t('photography.hero.subtitle')}</h2>
                   <p className="text-gray-600">
-                    Our team of professional photographers will join you to capture the most special moments of your trip in Switzerland. Whether it's a session in the majestic Alps, charming lakes, or historic Swiss cities, we'll ensure you have unforgettable memories.
+                    {t('photography.hero.detailedDescription')}
                   </p>
                 </div>
                 
                 <div className="flex items-center gap-4 flex-wrap">
                   <div className="bg-red-50 px-3 py-2 rounded-lg flex items-center gap-2">
                     <Clock className="h-5 w-5 text-red-600" />
-                    <span className="text-sm">2-4 hours per session</span>
+                    <span className="text-sm">{t('photography.hero.duration')}</span>
                   </div>
                   <div className="bg-red-50 px-3 py-2 rounded-lg flex items-center gap-2">
                     <Camera className="h-5 w-5 text-red-600" />
-                    <span className="text-sm">Professional equipment</span>
+                    <span className="text-sm">{t('photography.hero.equipment')}</span>
                   </div>
                   <div className="bg-red-50 px-3 py-2 rounded-lg flex items-center gap-2">
                     <CreditCard className="h-5 w-5 text-red-600" />
-                    <span className="text-sm">From 250 CHF</span>
+                    <span className="text-sm">{t('photography.hero.price')}</span>
                   </div>
                 </div>
                 
                 <div className="pt-4">
                   <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg">
-                    <Link to="/contacto" className="w-full">Book photo session</Link>
+                    <Link to="/contacto" className="w-full">{t('photography.hero.bookButton')}</Link>
                   </Button>
                 </div>
               </div>
@@ -78,9 +83,9 @@ const FotografiasPage: React.FC = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-4">Our Photography Packages</h2>
+              <h2 className="text-3xl font-bold mb-4">{t('photography.packages.title')}</h2>
               <p className="text-gray-600 max-w-3xl mx-auto">
-                We offer different options so you can choose the one that best suits your needs. All packages include professional editing and high-quality digital delivery.
+                {t('photography.packages.description')}
               </p>
             </div>
             
@@ -89,32 +94,32 @@ const FotografiasPage: React.FC = () => {
               <Card className="border border-gray-200 hover:shadow-md transition-all">
                 <CardContent className="pt-6">
                   <div className="text-center mb-6">
-                    <h3 className="text-xl font-bold">Basic Package</h3>
-                    <div className="text-3xl font-bold mt-2">250 CHF</div>
-                    <p className="text-gray-500 mt-1">2-hour session</p>
+                    <h3 className="text-xl font-bold">{t('photography.packages.basic.title')}</h3>
+                    <div className="text-3xl font-bold mt-2">{t('photography.packages.basic.price')}</div>
+                    <p className="text-gray-500 mt-1">{t('photography.packages.basic.duration')}</p>
                   </div>
                   
                   <ul className="space-y-3 mb-6">
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">1 location of your choice</span>
+                      <span className="text-gray-700">{t('photography.packages.basic.feature1')}</span>
                     </li>
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">30 professionally edited photos</span>
+                      <span className="text-gray-700">{t('photography.packages.basic.feature2')}</span>
                     </li>
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">Digital delivery within 7 days</span>
+                      <span className="text-gray-700">{t('photography.packages.basic.feature3')}</span>
                     </li>
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">Pick-up from your hotel</span>
+                      <span className="text-gray-700">{t('photography.packages.basic.feature4')}</span>
                     </li>
                   </ul>
                   
                   <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
-                    <Link to="/contacto" className="w-full">Book now</Link>
+                    <Link to="/contacto" className="w-full">{t('photography.packages.bookNow')}</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -123,41 +128,41 @@ const FotografiasPage: React.FC = () => {
               <Card className="border-2 border-red-600 relative hover:shadow-md transition-all">
                 <div className="absolute top-0 left-0 right-0 transform -translate-y-1/2 flex justify-center">
                   <span className="bg-red-600 text-white px-4 py-1 rounded-full text-sm font-medium">
-                    Most popular
+                    {t('photography.packages.mostPopular')}
                   </span>
                 </div>
                 <CardContent className="pt-6">
                   <div className="text-center mb-6">
-                    <h3 className="text-xl font-bold">Premium Package</h3>
-                    <div className="text-3xl font-bold mt-2">450 CHF</div>
-                    <p className="text-gray-500 mt-1">4-hour session</p>
+                    <h3 className="text-xl font-bold">{t('photography.packages.premium.title')}</h3>
+                    <div className="text-3xl font-bold mt-2">{t('photography.packages.premium.price')}</div>
+                    <p className="text-gray-500 mt-1">{t('photography.packages.premium.duration')}</p>
                   </div>
                   
                   <ul className="space-y-3 mb-6">
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">2 locations of your choice</span>
+                      <span className="text-gray-700">{t('photography.packages.premium.feature1')}</span>
                     </li>
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">60 professionally edited photos</span>
+                      <span className="text-gray-700">{t('photography.packages.premium.feature2')}</span>
                     </li>
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">Digital delivery within 5 days</span>
+                      <span className="text-gray-700">{t('photography.packages.premium.feature3')}</span>
                     </li>
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">Pick-up from your hotel</span>
+                      <span className="text-gray-700">{t('photography.packages.premium.feature4')}</span>
                     </li>
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">5 high-quality prints</span>
+                      <span className="text-gray-700">{t('photography.packages.premium.feature5')}</span>
                     </li>
                   </ul>
                   
                   <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
-                    <Link to="/contacto" className="w-full">Book now</Link>
+                    <Link to="/contacto" className="w-full">{t('photography.packages.bookNow')}</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -166,40 +171,40 @@ const FotografiasPage: React.FC = () => {
               <Card className="border border-gray-200 hover:shadow-md transition-all">
                 <CardContent className="pt-6">
                   <div className="text-center mb-6">
-                    <h3 className="text-xl font-bold">Exclusive Package</h3>
-                    <div className="text-3xl font-bold mt-2">750 CHF</div>
-                    <p className="text-gray-500 mt-1">Full day</p>
+                    <h3 className="text-xl font-bold">{t('photography.packages.exclusive.title')}</h3>
+                    <div className="text-3xl font-bold mt-2">{t('photography.packages.exclusive.price')}</div>
+                    <p className="text-gray-500 mt-1">{t('photography.packages.exclusive.duration')}</p>
                   </div>
                   
                   <ul className="space-y-3 mb-6">
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">Multiple locations</span>
+                      <span className="text-gray-700">{t('photography.packages.exclusive.feature1')}</span>
                     </li>
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">100+ professionally edited photos</span>
+                      <span className="text-gray-700">{t('photography.packages.exclusive.feature2')}</span>
                     </li>
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">Digital delivery within 3 days</span>
+                      <span className="text-gray-700">{t('photography.packages.exclusive.feature3')}</span>
                     </li>
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">Private transport for the whole day</span>
+                      <span className="text-gray-700">{t('photography.packages.exclusive.feature4')}</span>
                     </li>
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">Printed photo album</span>
+                      <span className="text-gray-700">{t('photography.packages.exclusive.feature5')}</span>
                     </li>
                     <li className="flex items-start">
                       <Check className="h-5 w-5 text-red-600 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">Highlight short video</span>
+                      <span className="text-gray-700">{t('photography.packages.exclusive.feature6')}</span>
                     </li>
                   </ul>
                   
                   <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
-                    <Link to="/contacto" className="w-full">Book now</Link>
+                    <Link to="/contacto" className="w-full">{t('photography.packages.bookNow')}</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -213,9 +218,9 @@ const FotografiasPage: React.FC = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-4">Our Process</h2>
+              <h2 className="text-3xl font-bold mb-4">{t('photography.process.title')}</h2>
               <p className="text-gray-600 max-w-3xl mx-auto">
-                We work professionally to ensure your photo session is perfect and hassle-free.
+                {t('photography.process.description')}
               </p>
             </div>
             
@@ -224,9 +229,9 @@ const FotografiasPage: React.FC = () => {
                 <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 text-red-600">
                   <Calendar className="h-8 w-8" />
                 </div>
-                <h3 className="text-xl font-bold mb-3">1. Booking</h3>
+                <h3 className="text-xl font-bold mb-3">{t('photography.process.step1.title')}</h3>
                 <p className="text-gray-600">
-                  Contact us to coordinate the date, time, and location of your photo session. We will confirm availability and guide you through the process.
+                  {t('photography.process.step1.description')}
                 </p>
               </div>
               
@@ -234,9 +239,9 @@ const FotografiasPage: React.FC = () => {
                 <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 text-red-600">
                   <Camera className="h-8 w-8" />
                 </div>
-                <h3 className="text-xl font-bold mb-3">2. Session</h3>
+                <h3 className="text-xl font-bold mb-3">{t('photography.process.step2.title')}</h3>
                 <p className="text-gray-600">
-                  On the day of the session, our photographer will pick you up at your hotel and guide you throughout the experience to capture the best moments in the chosen locations.
+                  {t('photography.process.step2.description')}
                 </p>
               </div>
               
@@ -244,9 +249,9 @@ const FotografiasPage: React.FC = () => {
                 <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 text-red-600">
                   <Clock className="h-8 w-8" />
                 </div>
-                <h3 className="text-xl font-bold mb-3">3. Delivery</h3>
+                <h3 className="text-xl font-bold mb-3">{t('photography.process.step3.title')}</h3>
                 <p className="text-gray-600">
-                  After the session, our professional editing team will work on your photos and deliver them to you in high-resolution digital format within the agreed timeframe.
+                  {t('photography.process.step3.description')}
                 </p>
               </div>
             </div>
@@ -258,16 +263,16 @@ const FotografiasPage: React.FC = () => {
       <section className="py-16 bg-red-600 text-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-6">Ready to capture unforgettable memories?</h2>
+            <h2 className="text-3xl font-bold mb-6">{t('photography.cta.title')}</h2>
             <p className="mb-8 text-lg opacity-90">
-              Don't miss the opportunity to take home the best memories of your trip to Switzerland. Our professional photographers are ready to help you create memorable moments.
+              {t('photography.cta.description')}
             </p>
             <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center">
               <Button className="bg-white text-red-600 hover:bg-gray-100 text-lg py-6">
-                <Link to="/contacto" className="w-full">Book session now</Link>
+                <Link to="/contacto" className="w-full">{t('photography.cta.bookNow')}</Link>
               </Button>
               <Button variant="outline" className="border-white text-lg py-6 bg-slate-50 text-zinc-950">
-                <Link to="/servicios" className="w-full">View all services</Link>
+                <Link to="/servicios" className="w-full">{t('photography.cta.viewServices')}</Link>
               </Button>
             </div>
           </div>
@@ -279,50 +284,50 @@ const FotografiasPage: React.FC = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
+              <h2 className="text-3xl font-bold mb-4">{t('photography.faq.title')}</h2>
               <p className="text-gray-600 max-w-3xl mx-auto">
-                Here we answer some of the most common questions about our photography services.
+                {t('photography.faq.description')}
               </p>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="bg-white p-6 rounded-xl shadow-sm">
-                <h3 className="font-bold text-lg mb-3">What happens if it rains on my session day?</h3>
+                <h3 className="font-bold text-lg mb-3">{t('photography.faq.weather.question')}</h3>
                 <p className="text-gray-600">
-                  If the weather is not favorable, we can reschedule the session at no additional cost or adapt it to interesting indoor locations according to your package.
+                  {t('photography.faq.weather.answer')}
                 </p>
               </div>
               
               <div className="bg-white p-6 rounded-xl shadow-sm">
-                <h3 className="font-bold text-lg mb-3">In which languages is the service available?</h3>
-                <p className="text-gray-600">Our photographers speak Spanish, English, French, Arabic, and Italian, so communication won't be a problem during your session.</p>
+                <h3 className="font-bold text-lg mb-3">{t('photography.faq.languages.question')}</h3>
+                <p className="text-gray-600">{t('photography.faq.languages.answer')}</p>
               </div>
               
               <div className="bg-white p-6 rounded-xl shadow-sm">
-                <h3 className="font-bold text-lg mb-3">When will I receive my photos?</h3>
+                <h3 className="font-bold text-lg mb-3">{t('photography.faq.delivery.question')}</h3>
                 <p className="text-gray-600">
-                  Depending on the package, your photos will be ready between 3 and 7 days after the session. You will receive them through a private download link.
+                  {t('photography.faq.delivery.answer')}
                 </p>
               </div>
               
               <div className="bg-white p-6 rounded-xl shadow-sm">
-                <h3 className="font-bold text-lg mb-3">Can I request specific locations?</h3>
+                <h3 className="font-bold text-lg mb-3">{t('photography.faq.locations.question')}</h3>
                 <p className="text-gray-600">
-                  Absolutely! If you have a specific place in mind, let us know and we'll evaluate if it's possible to include it in your session based on time and distance.
+                  {t('photography.faq.locations.answer')}
                 </p>
               </div>
               
               <div className="bg-white p-6 rounded-xl shadow-sm">
-                <h3 className="font-bold text-lg mb-3">What should I bring for my photo session?</h3>
+                <h3 className="font-bold text-lg mb-3">{t('photography.faq.whatToBring.question')}</h3>
                 <p className="text-gray-600">
-                  We recommend bringing 2-3 outfits and accessories that complement your style. The day before your session, we will send you specific recommendations.
+                  {t('photography.faq.whatToBring.answer')}
                 </p>
               </div>
               
               <div className="bg-white p-6 rounded-xl shadow-sm">
-                <h3 className="font-bold text-lg mb-3">Can I buy additional photos?</h3>
+                <h3 className="font-bold text-lg mb-3">{t('photography.faq.additionalPhotos.question')}</h3>
                 <p className="text-gray-600">
-                  Yes, if you would like more photos than those included in your package, you can select and purchase them for an additional cost after receiving your preliminary gallery.
+                  {t('photography.faq.additionalPhotos.answer')}
                 </p>
               </div>
             </div>
@@ -331,6 +336,8 @@ const FotografiasPage: React.FC = () => {
       </section>
       
       <Footer />
-    </>;
+    </>
+  );
 };
+
 export default FotografiasPage;

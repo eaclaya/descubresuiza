@@ -443,6 +443,110 @@
       "bookTransfer": "Reservar Traslado"
     }
   },
+  "photography": {
+    "meta": {
+      "title": "Servicios de Fotografía | Descubre Suiza",
+      "description": "Captura los momentos más especiales de tu viaje a Suiza con nuestras sesiones de fotografía profesional."
+    },
+    "hero": {
+      "badge": "Servicio Premium",
+      "title": "Servicios de Fotografía en Suiza",
+      "description": "Captura los momentos más especiales de tu viaje con nuestras sesiones de fotografía profesional en los entornos más impresionantes de Suiza.",
+      "imageAlt": "Sesión de fotos en los Alpes Suizos",
+      "subtitle": "Fotos profesionales en locaciones impresionantes",
+      "detailedDescription": "Nuestro equipo de fotógrafos profesionales te acompañará para capturar los momentos más especiales de tu viaje en Suiza. Ya sea una sesión en los majestuosos Alpes, lagos encantadores o ciudades históricas suizas, nos aseguraremos de que tengas recuerdos inolvidables.",
+      "duration": "2-4 horas por sesión",
+      "equipment": "Equipo profesional",
+      "price": "Desde 250 CHF",
+      "bookButton": "Reservar sesión de fotos"
+    },
+    "packages": {
+      "title": "Nuestros Paquetes de Fotografía",
+      "description": "Ofrecemos diferentes opciones para que puedas elegir la que mejor se adapte a tus necesidades. Todos los paquetes incluyen edición profesional y entrega digital de alta calidad.",
+      "mostPopular": "Más popular",
+      "bookNow": "Reservar ahora",
+      "basic": {
+        "title": "Paquete Básico",
+        "price": "250 CHF",
+        "duration": "Sesión de 2 horas",
+        "feature1": "1 locación de tu elección",
+        "feature2": "30 fotos editadas profesionalmente",
+        "feature3": "Entrega digital en 7 días",
+        "feature4": "Recogida en tu hotel"
+      },
+      "premium": {
+        "title": "Paquete Premium",
+        "price": "450 CHF",
+        "duration": "Sesión de 4 horas",
+        "feature1": "2 locaciones de tu elección",
+        "feature2": "60 fotos editadas profesionalmente",
+        "feature3": "Entrega digital en 5 días",
+        "feature4": "Recogida en tu hotel",
+        "feature5": "5 impresiones de alta calidad"
+      },
+      "exclusive": {
+        "title": "Paquete Exclusivo",
+        "price": "750 CHF",
+        "duration": "Día completo",
+        "feature1": "Múltiples locaciones",
+        "feature2": "100+ fotos editadas profesionalmente",
+        "feature3": "Entrega digital en 3 días",
+        "feature4": "Transporte privado todo el día",
+        "feature5": "Álbum de fotos impreso",
+        "feature6": "Video resumen destacado"
+      }
+    },
+    "process": {
+      "title": "Nuestro Proceso",
+      "description": "Trabajamos profesionalmente para asegurar que tu sesión de fotos sea perfecta y sin complicaciones.",
+      "step1": {
+        "title": "1. Reserva",
+        "description": "Contáctanos para coordinar la fecha, hora y locación de tu sesión de fotos. Confirmaremos disponibilidad y te guiaremos en el proceso."
+      },
+      "step2": {
+        "title": "2. Sesión",
+        "description": "El día de la sesión, nuestro fotógrafo te recogerá en tu hotel y te guiará durante toda la experiencia para capturar los mejores momentos en las locaciones elegidas."
+      },
+      "step3": {
+        "title": "3. Entrega",
+        "description": "Después de la sesión, nuestro equipo de edición profesional trabajará en tus fotos y te las entregará en formato digital de alta resolución dentro del plazo acordado."
+      }
+    },
+    "cta": {
+      "title": "¿Listo para capturar recuerdos inolvidables?",
+      "description": "No pierdas la oportunidad de llevarte a casa los mejores recuerdos de tu viaje a Suiza. Nuestros fotógrafos profesionales están listos para ayudarte a crear momentos memorables.",
+      "bookNow": "Reservar sesión ahora",
+      "viewServices": "Ver todos los servicios"
+    },
+    "faq": {
+      "title": "Preguntas Frecuentes",
+      "description": "Aquí respondemos algunas de las preguntas más comunes sobre nuestros servicios de fotografía.",
+      "weather": {
+        "question": "¿Qué pasa si llueve el día de mi sesión?",
+        "answer": "Si el clima no es favorable, podemos reprogramar la sesión sin costo adicional o adaptarla a locaciones interiores interesantes según tu paquete."
+      },
+      "languages": {
+        "question": "¿En qué idiomas está disponible el servicio?",
+        "answer": "Nuestros fotógrafos hablan español, inglés, francés, árabe e italiano, así que la comunicación no será un problema durante tu sesión."
+      },
+      "delivery": {
+        "question": "¿Cuándo recibiré mis fotos?",
+        "answer": "Dependiendo del paquete, tus fotos estarán listas entre 3 y 7 días después de la sesión. Las recibirás a través de un enlace privado de descarga."
+      },
+      "locations": {
+        "question": "¿Puedo solicitar locaciones específicas?",
+        "answer": "¡Por supuesto! Si tienes un lugar específico en mente, háznoslo saber y evaluaremos si es posible incluirlo en tu sesión según el tiempo y la distancia."
+      },
+      "whatToBring": {
+        "question": "¿Qué debo traer para mi sesión de fotos?",
+        "answer": "Recomendamos traer 2-3 cambios de ropa y accesorios que complementen tu estilo. El día antes de tu sesión, te enviaremos recomendaciones específicas."
+      },
+      "additionalPhotos": {
+        "question": "¿Puedo comprar fotos adicionales?",
+        "answer": "Sí, si te gustaría más fotos de las incluidas en tu paquete, puedes seleccionar y comprarlas por un costo adicional después de recibir tu galería preliminar."
+      }
+    }
+  },
   "toursCTA": {
     "title": "Vive la experiencia suiza definitiva",
     "description": "Disfruta de tours diseñados por expertos locales que conocen cada rincón de Suiza. Nuestras experiencias destacan por la personalización, atención al detalle y momentos exclusivos que no encontrarás en ningún otro lugar.",
