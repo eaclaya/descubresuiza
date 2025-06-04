@@ -1,3 +1,4 @@
+
 {
   "navigation": {
     "home": "Inicio",
@@ -241,11 +242,73 @@
     }
   },
   "services": {
+    "meta": {
+      "title": "Servicios Exclusivos en Suiza - Tours Personalizados | Descubre Suiza",
+      "description": "Servicios premium en Suiza: tours personalizados, traslados, fotografías profesionales y experiencias únicas. Más de 15 años creando recuerdos inolvidables.",
+      "keywords": "servicios suiza, tours personalizados, traslados suiza, fotografías profesionales, experiencias únicas"
+    },
     "header": {
       "badge": "Desde 2008",
       "title": "Servicios Exclusivos en Suiza",
       "description": "En Descubre Suiza nos enorgullece ofrecer una amplia variedad de experiencias diseñadas para que tu visita a Suiza sea inolvidable. Con más de 15 años de experiencia, nos enfocamos en crear recuerdos únicos a través de tours personalizados y servicios de calidad.",
       "additionalInfo": "Nuestros guías locales te acompañarán en cada paso del camino, compartiendo conocimientos privilegiados sobre la cultura, historia y secretos de cada rincón que visites. Nos distinguimos por ofrecer una experiencia completamente personalizada y adaptada a tus intereses y necesidades."
+    },
+    "cards": {
+      "mostRequested": "Más Solicitado",
+      "alpes": {
+        "title": "Tour Alpes Suizos",
+        "description": "Explora las majestuosas montañas suizas, lagos cristalinos y pueblos alpinos en una experiencia inolvidable.",
+        "feature1": "Visita a Grindelwald y Valle de Lauterbrunnen",
+        "feature2": "Teleférico opcional a más de 3.000m de altitud",
+        "feature3": "Lagos Lungern y Brienz con aguas turquesas",
+        "feature4": "Guía experto con conocimiento local",
+        "linkText": "Explorar los Alpes"
+      },
+      "appenzell": {
+        "title": "Tour Appenzell",
+        "description": "Descubre la Suiza más auténtica en Appenzell, con tradiciones centenarias y paisajes bucólicos únicos.",
+        "feature1": "Pueblo tradicional de Appenzell",
+        "feature2": "Tobogán alpino Kronberg (verano)",
+        "feature3": "Cervecería local y degustaciones",
+        "feature4": "Museo del chocolate y dulces suizos",
+        "linkText": "Descubrir Appenzell"
+      },
+      "photography": {
+        "title": "Sesiones Fotográficas",
+        "description": "Captura los momentos más especiales de tu viaje con nuestro servicio de fotografía profesional.",
+        "feature1": "Fotógrafo profesional especializado",
+        "feature2": "50+ fotos editadas de alta calidad",
+        "feature3": "Locaciones icónicas y secretas",
+        "feature4": "Entrega digital en 48-72 horas",
+        "linkText": "Reservar Sesión"
+      },
+      "transfers": {
+        "title": "Traslados Premium",
+        "description": "Servicios de transporte cómodo y seguro para tus desplazamientos por Suiza con conductores profesionales.",
+        "feature1": "Vehículos Mercedes-Benz premium",
+        "feature2": "Conductores profesionales multilingües",
+        "feature3": "Servicio puerta a puerta",
+        "feature4": "WiFi gratuito y agua incluida",
+        "linkText": "Solicitar Traslado"
+      },
+      "custom": {
+        "title": "Tours Personalizados",
+        "description": "Diseñamos experiencias únicas adaptadas completamente a tus intereses, tiempo y presupuesto.",
+        "feature1": "Itinerario 100% personalizado",
+        "feature2": "Guía privado en tu idioma",
+        "feature3": "Flexibilidad total de horarios",
+        "feature4": "Actividades según tus intereses",
+        "linkText": "Crear Mi Tour"
+      },
+      "mountain": {
+        "title": "Experiencias de Montaña",
+        "description": "Aventuras alpinas únicas: senderismo, teleféricos panorámicos y actividades de montaña para todos los niveles.",
+        "feature1": "Rutas de senderismo guiadas",
+        "feature2": "Teleféricos y funiculares panorámicos",
+        "feature3": "Actividades según temporada",
+        "feature4": "Equipo y seguridad incluidos",
+        "linkText": "Vivir la Aventura"
+      }
     },
     "features": {
       "title": "¿Por qué elegir nuestros servicios?",
