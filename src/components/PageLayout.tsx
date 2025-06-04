@@ -16,6 +16,10 @@ const PageLayout = ({ children, className, isHomePage = false }: PageLayoutProps
         isHomePage ? "homepage-layout" : "page-layout",
         className
       )}
+      style={{
+        paddingTop: isHomePage ? '0' : undefined,
+        marginTop: isHomePage ? '0' : undefined
+      }}
     >
       {children}
     </div>

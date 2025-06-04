@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -90,7 +91,8 @@
     height: 100%;
   }
   
-  main {
+  /* Solo aplicar padding-top en páginas que NO sean la home */
+  main:not(.homepage-layout main) {
     padding-top: var(--header-height);
   }
   
@@ -128,6 +130,17 @@
   [aria-disabled="true"] {
     cursor: not-allowed;
   }
+}
+
+/* Homepage specific styles - NO padding for home page */
+.homepage-layout {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.homepage-layout main {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
 }
 
 /* Mobile Menu Fixes */
@@ -377,8 +390,8 @@ body.mobile-menu-open .mobile-nav-content {
   }
 }
 
-/* Custom para arreglar el espacio entre header y contenido */
-.page-content {
+/* Regular pages - NOT homepage */
+.page-layout main {
   padding-top: var(--header-height);
 }
 
@@ -420,13 +433,13 @@ body.mobile-menu-open .mobile-nav-content {
   margin-top: var(--header-height);
 }
 
-/* Ajustes para espacios de página después del header */
-.page-after-header {
+/* Ajustes para espacios de página después del header - SOLO para pages que NO sean home */
+.page-after-header:not(.homepage-layout *) {
   padding-top: var(--header-height);
 }
 
 @media (min-width: 768px) {
-  .page-after-header {
+  .page-after-header:not(.homepage-layout *) {
     padding-top: var(--header-height);
   }
 }
@@ -436,10 +449,10 @@ body.mobile-menu-open .mobile-nav-content {
     --header-height: var(--header-height-mobile);
   }
   
-  .page-after-header,
-  .section-after-header,
-  .pt-header,
-  .content-wrapper {
+  .page-after-header:not(.homepage-layout *),
+  .section-after-header:not(.homepage-layout *),
+  .pt-header:not(.homepage-layout *),
+  .content-wrapper:not(.homepage-layout *) {
     padding-top: var(--header-height-mobile);
   }
 }
@@ -512,13 +525,6 @@ body.mobile-menu-open .mobile-nav-content {
 @media (max-width: 767px) {
   :root {
     --header-height: var(--header-height-mobile);
-  }
-  
-  .page-after-header,
-  .section-after-header,
-  .pt-header,
-  .content-wrapper {
-    padding-top: var(--header-height-mobile);
   }
   
   .mobile-menu-container {
