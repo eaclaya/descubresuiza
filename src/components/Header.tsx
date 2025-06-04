@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -135,30 +136,40 @@ const Header = () => {
     });
   };
 
-  // Lógica de transparencia corregida - transparencia completa en home cuando no hay scroll
+  // Lógica de transparencia - transparencia completa en home cuando no hay scroll
   const isTransparent = isHomePage && !scrolled;
   const textColorClass = isTransparent ? "text-white" : "text-black";
   const iconColorClass = isTransparent ? "text-white" : "text-black";
-  
-  // Header completamente transparente cuando está arriba en home
-  const headerBgClass = isTransparent 
-    ? "" // Sin clase de fondo para transparencia completa
-    : "bg-white/95 backdrop-blur-sm shadow-md";
 
   return (
     <>
       <header 
         className={cn(
           "fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full py-2", 
-          headerBgClass
+          isTransparent 
+            ? "" 
+            : "bg-white/95 backdrop-blur-sm shadow-md"
         )} 
         style={{
           height: "80px",
-          backgroundColor: isTransparent ? 'transparent' : undefined
+          backgroundColor: isTransparent ? 'transparent !important' : undefined,
+          background: isTransparent ? 'transparent !important' : undefined
         }}
       >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full">
-          <div className="flex justify-between items-center h-full">
+        <div 
+          className="container mx-auto px-4 sm:px-6 lg:px-8 h-full"
+          style={{
+            backgroundColor: isTransparent ? 'transparent !important' : undefined,
+            background: isTransparent ? 'transparent !important' : undefined
+          }}
+        >
+          <div 
+            className="flex justify-between items-center h-full"
+            style={{
+              backgroundColor: isTransparent ? 'transparent !important' : undefined,
+              background: isTransparent ? 'transparent !important' : undefined
+            }}
+          >
             <div className="flex-shrink-0">
               <Link to="/" className="flex items-center" aria-label="Descubre Suiza - Página principal">
                 <motion.div whileHover={{ scale: 1.05 }} transition={{ type: 'spring', stiffness: 400, damping: 10 }}>
