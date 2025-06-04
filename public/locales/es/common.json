@@ -338,6 +338,111 @@
       "taxIncluded": "Todos nuestros tours incluyen impuestos y pueden personalizarse según tus preferencias"
     }
   },
+  "transfers": {
+    "meta": {
+      "title": "Servicio de Traslados Privados en Suiza | Transporte Premium | Descubre Suiza",
+      "description": "Servicios exclusivos de traslados en Suiza ✓ Aeropuerto-hotel ✓ Ciudad a ciudad ✓ Conductores profesionales bilingües ✓ Vehículos Mercedes-Benz de lujo ✓ Precio fijo sin sorpresas",
+      "keywords": "traslados suiza, traslado aeropuerto zurich, transporte privado suiza, taxi aeropuerto suiza, traslado vip suiza"
+    },
+    "hero": {
+      "badge": "TRANSPORTE PREMIUM",
+      "title": "Servicio de Traslados Privados en Suiza",
+      "description": "La forma más cómoda y elegante de moverse por Suiza. Vehículos de lujo con conductores profesionales que conocen cada rincón del país.",
+      "bookNow": "Reservar Ahora"
+    },
+    "booking": {
+      "badge": "Reserva en Minutos",
+      "title": "Planifica tu Traslado",
+      "description": "Completa el formulario a continuación para recibir un presupuesto personalizado para tu traslado en Suiza. Confirmamos todas las solicitudes en 24 horas."
+    },
+    "form": {
+      "origin": "Origen",
+      "originPlaceholder": "Aeropuerto de Zúrich, hotel, etc.",
+      "destination": "Destino",
+      "destinationPlaceholder": "Nombre del hotel, dirección, etc.",
+      "dateTime": "Fecha y Hora",
+      "passengers": "Pasajeros",
+      "requestQuote": "Solicitar Presupuesto",
+      "responseTime": "Te enviaremos un presupuesto en 24 horas"
+    },
+    "vehicles": {
+      "badge": "Flota Premium",
+      "title": "Nuestros Vehículos de Traslado",
+      "description": "Viaja con estilo y comodidad en nuestra moderna flota Mercedes-Benz, equipada con todas las comodidades para tu traslado en Suiza.",
+      "viewFleet": "Ver Nuestra Flota Completa",
+      "sedan": {
+        "feature1": "WiFi gratuito",
+        "feature2": "Agua embotellada",
+        "feature3": "Maletero espacioso",
+        "feature4": "Conductor profesional"
+      },
+      "van": {
+        "feature1": "WiFi gratuito",
+        "feature2": "Agua embotellada",
+        "feature3": "Espacio para equipaje",
+        "feature4": "Asientos reclinables",
+        "feature5": "Conductor profesional"
+      }
+    },
+    "whyChoose": {
+      "badge": "Por qué Elegirnos",
+      "title": "Ventajas de Nuestro Servicio de Traslados",
+      "description": "Ofrecemos un servicio de primera clase con atención al detalle, para que tu experiencia de traslado sea tan especial como el resto de tu viaje."
+    },
+    "features": {
+      "punctuality": {
+        "title": "Puntualidad Garantizada",
+        "description": "Nuestros conductores son rigurosamente puntuales. En caso de retrasos de vuelos, monitoreamos tu llegada y ajustamos el horario sin costo adicional."
+      },
+      "professional": {
+        "title": "Conductores Profesionales",
+        "description": "Contamos con guías turísticos multilingües que hablan inglés, español, francés, italiano y árabe."
+      },
+      "doorToDoor": {
+        "title": "Servicio Puerta a Puerta",
+        "description": "Te recogemos donde necesites y te llevamos directamente a tu destino, sin paradas intermedias ni esperas."
+      },
+      "pricing": {
+        "title": "Precios Transparentes",
+        "description": "Nuestras tarifas son todo incluido, sin sorpresas ni cargos ocultos. El precio que ves es el precio final."
+      },
+      "safety": {
+        "title": "Seguridad Garantizada",
+        "description": "Vehículos de alta gama con los más altos estándares de seguridad y mantenimiento regular."
+      }
+    },
+    "destinations": {
+      "zurichAirport": "Aeropuerto de Zúrich",
+      "zurichCity": "Centro de Zúrich",
+      "lucerne": "Lucerna",
+      "interlaken": "Interlaken",
+      "zurich": "Zúrich",
+      "bern": "Berna"
+    },
+    "faq": {
+      "badge": "Preguntas Frecuentes",
+      "title": "Todo lo que Necesitas Saber",
+      "description": "Respondemos tus preguntas sobre nuestro servicio de traslados en Suiza",
+      "seeMore": "Ver Más Preguntas Frecuentes",
+      "airportPickup": {
+        "question": "¿Cómo funciona el servicio de recogida en el aeropuerto?",
+        "answer": "Nuestro conductor te esperará en la zona de llegadas con un cartel con tu nombre. Monitoreamos el estado de tu vuelo para ajustar el horario sin costo adicional en caso de retrasos. El conductor te ayudará con el equipaje y te acompañará hasta tu vehículo."
+      },
+      "flightDelay": {
+        "question": "¿Qué pasa si mi vuelo se retrasa?",
+        "answer": "No te preocupes, monitoreamos todos los estados de vuelos. Nuestro conductor ajustará el horario según tu nueva hora de llegada sin costo adicional. El tiempo de espera está incluido en el precio."
+      },
+      "languages": {
+        "question": "¿Los conductores hablan inglés?",
+        "answer": "Contamos con guías turísticos multilingües que hablan inglés, español, francés, italiano y árabe."
+      }
+    },
+    "cta": {
+      "title": "¿Listo para viajar con comodidad y estilo?",
+      "description": "Reserva tu traslado privado ahora y disfruta de un servicio exclusivo y personalizado durante tu estancia en Suiza. Viaja sin preocupaciones.",
+      "bookTransfer": "Reservar Traslado"
+    }
+  },
   "toursCTA": {
     "title": "Vive la experiencia suiza definitiva",
     "description": "Disfruta de tours diseñados por expertos locales que conocen cada rincón de Suiza. Nuestras experiencias destacan por la personalización, atención al detalle y momentos exclusivos que no encontrarás en ningún otro lugar.",
