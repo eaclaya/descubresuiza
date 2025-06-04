@@ -1,4 +1,3 @@
-
 {
   "navigation": {
     "home": "Inicio",
@@ -178,8 +177,14 @@
     "images": "Las imágenes utilizadas son propiedad de Suiza Turismo y socios oficiales. Precios sujetos a disponibilidad."
   },
   "seo": {
-    "title": "Tours Privados en Suiza | Guías Locales | Descubre Suiza",
-    "description": "Tours privados en Suiza ✓ Guías locales expertos ✓ Alpes Suizos, Zúrich, Interlaken, Grindelwald ✓ Tours personalizados ✓ Experiencias únicas ✓ 15+ años de experiencia"
+    "title": "Descubre Suiza - Tours Privados y Experiencias Únicas",
+    "description": "Explora Suiza con tours privados personalizados. Guías expertos, vehículos premium y experiencias únicas en los Alpes suizos. Reserva tu aventura suiza hoy.",
+    "home": {
+      "title": "Descubre Suiza - Tours Privados y Experiencias Únicas en los Alpes",
+      "description": "Explora la belleza de Suiza con nuestros tours privados exclusivos. Guías locales expertos, vehículos de lujo y experiencias personalizadas en Zúrich, Alpes suizos y destinos únicos.",
+      "keywords": "descubre suiza, tours suiza, excursiones suiza, guía turístico suiza, alpes suizos, tours zúrich, tours privados suiza, tours en español suiza, visitar suiza, qué ver en suiza",
+      "imageAlt": "Descubre Suiza - Tours privados con guías expertos"
+    }
   },
   "hero": {
     "badge": "Más de 5 años de experiencia",
