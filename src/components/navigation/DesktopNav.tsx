@@ -29,11 +29,13 @@ export function DesktopNav({
   isScrolled,
   isHomePage,
   navTextColor = "text-black",
+  isTransparent = false,
   ...props
 }: React.HTMLAttributes<HTMLElement> & {
   isScrolled?: boolean;
   isHomePage?: boolean;
   navTextColor?: string;
+  isTransparent?: boolean;
 }) {
   const { t } = useTranslation();
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
@@ -46,7 +48,7 @@ export function DesktopNav({
     setActiveSubmenu(null);
   };
 
-  const textColorClass = isHomePage && !isScrolled ? "text-black" : navTextColor;
+  const textColorClass = isTransparent ? "text-white" : navTextColor;
   
   // Define navigation items with translation keys
   const navItems: NavItem[] = [
@@ -99,6 +101,10 @@ export function DesktopNav({
   return (
     <nav
       className={cn("flex items-center gap-x-1 xl:gap-x-2 2xl:gap-x-4 flex-nowrap justify-center", className)}
+      style={{
+        backgroundColor: isTransparent ? 'transparent' : undefined,
+        background: isTransparent ? 'none' : undefined
+      }}
       {...props}
     >
       {navItems.map((item) => (
@@ -107,6 +113,10 @@ export function DesktopNav({
           className="relative py-1"
           onMouseEnter={() => handleMouseEnter(item.path)}
           onMouseLeave={handleMouseLeave}
+          style={{
+            backgroundColor: isTransparent ? 'transparent' : undefined,
+            background: isTransparent ? 'none' : undefined
+          }}
         >
           {item.special ? (
             <Link

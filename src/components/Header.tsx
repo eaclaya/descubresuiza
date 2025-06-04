@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -145,29 +144,27 @@ const Header = () => {
     <>
       <header 
         className={cn(
-          "fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full py-2", 
-          isTransparent 
-            ? "" 
-            : "bg-white/95 backdrop-blur-sm shadow-md"
+          "fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full py-2",
+          !isTransparent && "bg-white/95 backdrop-blur-sm shadow-md"
         )} 
         style={{
           height: "80px",
-          backgroundColor: isTransparent ? 'transparent !important' : undefined,
-          background: isTransparent ? 'transparent !important' : undefined
+          backgroundColor: isTransparent ? 'transparent' : undefined,
+          background: isTransparent ? 'none' : undefined
         }}
       >
         <div 
           className="container mx-auto px-4 sm:px-6 lg:px-8 h-full"
           style={{
-            backgroundColor: isTransparent ? 'transparent !important' : undefined,
-            background: isTransparent ? 'transparent !important' : undefined
+            backgroundColor: isTransparent ? 'transparent' : undefined,
+            background: isTransparent ? 'none' : undefined
           }}
         >
           <div 
             className="flex justify-between items-center h-full"
             style={{
-              backgroundColor: isTransparent ? 'transparent !important' : undefined,
-              background: isTransparent ? 'transparent !important' : undefined
+              backgroundColor: isTransparent ? 'transparent' : undefined,
+              background: isTransparent ? 'none' : undefined
             }}
           >
             <div className="flex-shrink-0">
@@ -185,12 +182,12 @@ const Header = () => {
             
             {/* Nav para pantalla grande (xl) */}
             <div className={cn("hidden xl:flex-grow xl:flex xl:justify-center", isMobile ? "hidden" : "xl:mx-4")}>
-              <DesktopNav isScrolled={scrolled} isHomePage={isHomePage} navTextColor={textColorClass} />
+              <DesktopNav isScrolled={scrolled} isHomePage={isHomePage} navTextColor={textColorClass} isTransparent={isTransparent} />
             </div>
             
             {/* Nav para pantalla mediana (md a lg) - Elementos principales */}
             <div className={cn("hidden md:flex lg:flex xl:hidden flex-grow justify-center")}>
-              <TopNav />
+              <TopNav isTransparent={isTransparent} />
             </div>
             
             <div className={cn("hidden xl:flex items-center space-x-2 lg:space-x-4")}>
@@ -211,6 +208,7 @@ const Header = () => {
               <LanguageSelector 
                 isScrolled={scrolled} 
                 isHomePage={isHomePage} 
+                isTransparent={isTransparent}
               />
               
               <UserMenu 
@@ -220,6 +218,7 @@ const Header = () => {
                 isScrolled={scrolled} 
                 isHomePage={isHomePage} 
                 cartItemCount={cartItemCount} 
+                isTransparent={isTransparent}
               />
               
               <Button 
@@ -241,6 +240,7 @@ const Header = () => {
               <LanguageSelector 
                 isScrolled={scrolled} 
                 isHomePage={isHomePage} 
+                isTransparent={isTransparent}
               />
               
               <button 
@@ -266,6 +266,7 @@ const Header = () => {
                 isHomePage={isHomePage} 
                 cartItemCount={cartItemCount} 
                 minimal={true}
+                isTransparent={isTransparent}
               />
               
               <Button 

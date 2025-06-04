@@ -14,6 +14,7 @@ type UserMenuProps = {
   isHomePage?: boolean;
   cartItemCount: number;
   minimal?: boolean;
+  isTransparent?: boolean;
 };
 
 export default function UserMenu({
@@ -23,11 +24,13 @@ export default function UserMenu({
   isScrolled = false,
   isHomePage = false,
   cartItemCount = 0,
-  minimal = false
+  minimal = false,
+  isTransparent = false
 }: UserMenuProps) {
   const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const textColorClass = isHomePage && !isScrolled ? "text-black" : "text-black";
+  const textColorClass = isTransparent ? "text-white" : "text-black";
+  const hoverColorClass = isTransparent ? "hover:bg-white/20" : "hover:bg-gray-100";
   
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -35,11 +38,17 @@ export default function UserMenu({
   
   if (minimal) {
     return (
-      <div className="flex items-center space-x-2">
+      <div 
+        className="flex items-center space-x-2"
+        style={{
+          backgroundColor: isTransparent ? 'transparent' : undefined,
+          background: isTransparent ? 'none' : undefined
+        }}
+      >
         {cartItemCount > 0 && (
           <Link 
             to="/carrito" 
-            className="relative p-0.5 rounded-full transition-colors hover:bg-gray-100"
+            className={cn("relative p-0.5 rounded-full transition-colors", hoverColorClass)}
             aria-label="Carrito de compras"
           >
             <ShoppingCart className={cn("h-5 w-5", textColorClass)} />
@@ -53,9 +62,13 @@ export default function UserMenu({
           <Button 
             variant="ghost" 
             size="icon"
-            className={cn("p-0.5 rounded-full transition-colors hover:bg-gray-100", textColorClass)} 
+            className={cn("p-0.5 rounded-full transition-colors", textColorClass, hoverColorClass)} 
             onClick={onSignOut}
             aria-label="Usuario"
+            style={{
+              backgroundColor: isTransparent ? 'transparent' : undefined,
+              background: isTransparent ? 'none' : undefined
+            }}
           >
             <User className="h-5 w-5" />
           </Button>
@@ -65,11 +78,14 @@ export default function UserMenu({
   }
 
   return (
-    <>
+    <div style={{
+      backgroundColor: isTransparent ? 'transparent' : undefined,
+      background: isTransparent ? 'none' : undefined
+    }}>
       {cartItemCount > 0 && (
         <Link 
           to="/carrito" 
-          className="relative p-0.5 rounded-full transition-colors hover:bg-gray-100"
+          className={cn("relative p-0.5 rounded-full transition-colors", hoverColorClass)}
           aria-label="Carrito de compras"
         >
           <ShoppingCart className={cn("h-5 w-5", textColorClass)} />
@@ -84,11 +100,15 @@ export default function UserMenu({
           <button 
             className={cn(
               "flex items-center gap-1 rounded-md px-2 py-1.5 transition-colors",
-              "hover:bg-gray-100"
+              hoverColorClass
             )}
             onClick={toggleMenu}
             aria-expanded={isMenuOpen} 
             aria-haspopup="menu"
+            style={{
+              backgroundColor: isTransparent ? 'transparent' : undefined,
+              background: isTransparent ? 'none' : undefined
+            }}
           >
             <User className={cn("h-5 w-5", textColorClass)} />
             <span className={cn("hidden 2xl:inline text-sm font-medium", textColorClass)}>{t('navigation.myAccount')}</span>
@@ -138,11 +158,15 @@ export default function UserMenu({
           size="sm"
           className={cn("flex items-center gap-1 rounded-md px-2 py-1.5 transition-colors", textColorClass)} 
           onClick={onLoginClick}
+          style={{
+            backgroundColor: isTransparent ? 'transparent' : undefined,
+            background: isTransparent ? 'none' : undefined
+          }}
         >
           <User className="h-5 w-5" />
           <span className="hidden 2xl:inline">{t('navigation.login')}</span>
         </Button>
       )}
-    </>
+    </div>
   );
 }

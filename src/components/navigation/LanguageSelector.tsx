@@ -13,6 +13,7 @@ import { useState } from "react";
 interface LanguageSelectorProps {
   isScrolled: boolean;
   isHomePage: boolean;
+  isTransparent?: boolean;
   // The following props are optional since we can use useLanguage inside the component
   currentLanguage?: { code: string; name: string };
   languages?: { code: string; name: string }[];
@@ -22,6 +23,7 @@ interface LanguageSelectorProps {
 const LanguageSelector = ({ 
   isScrolled,
   isHomePage,
+  isTransparent = false,
   currentLanguage: propCurrentLanguage,
   languages: propLanguages,
   onLanguageChange: propOnLanguageChange
@@ -40,6 +42,9 @@ const LanguageSelector = ({
     setOpen(false);
   };
 
+  const textColorClass = isTransparent ? "text-white" : "text-black";
+  const hoverColorClass = isTransparent ? "hover:text-red-600 hover:bg-white/20" : "hover:text-red-600 hover:bg-gray-100";
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -47,12 +52,15 @@ const LanguageSelector = ({
           type="button" 
           className={cn(
             "flex items-center gap-1 transition-colors p-2 rounded-md",
-            isScrolled || !isHomePage
-              ? "text-black hover:text-red-600 hover:bg-gray-100" 
-              : "text-white hover:text-red-600 hover:bg-gray-800"
+            textColorClass,
+            hoverColorClass
           )} 
           aria-label={t('navigation.languageSelector')}
           title={t('navigation.languageSelector')}
+          style={{
+            backgroundColor: isTransparent ? 'transparent' : undefined,
+            background: isTransparent ? 'none' : undefined
+          }}
         >
           <Globe className="h-5 w-5" />
           <span className="text-sm font-medium">{currentLanguage.code.toUpperCase()}</span>

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 import { useLanguage } from "@/hooks/useLanguage";
 
-export function TopNav({ className }: { className?: string }) {
+export function TopNav({ className, isTransparent = false }: { className?: string; isTransparent?: boolean }) {
   const { t } = useTranslation();
   const { currentLanguage } = useLanguage();
   
@@ -18,19 +18,27 @@ export function TopNav({ className }: { className?: string }) {
   const experiencesPath = `${langPrefix}/experiencias`;
   const aboutPath = `${langPrefix}/sobre-nosotros`;
   const contactPath = `${langPrefix}/contacto`;
+
+  const textColorClass = isTransparent ? "text-white" : "text-black";
   
   return (
-    <nav className={cn("flex items-center gap-x-3 lg:gap-x-4", className)}>
+    <nav 
+      className={cn("flex items-center gap-x-3 lg:gap-x-4", className)}
+      style={{
+        backgroundColor: isTransparent ? 'transparent' : undefined,
+        background: isTransparent ? 'none' : undefined
+      }}
+    >
       <Link
         to={homePath}
-        className="text-sm font-medium transition-colors hover:text-red-600"
+        className={cn("text-sm font-medium transition-colors hover:text-red-600", textColorClass)}
         title={t('navigation.home')}
       >
         {t('navigation.home')}
       </Link>
       <Link
         to={toursPath}
-        className="text-sm font-medium transition-colors hover:text-red-600 flex items-center"
+        className={cn("text-sm font-medium transition-colors hover:text-red-600 flex items-center", textColorClass)}
         title={t('navigation.tours')}
       >
         {t('navigation.tours')}
@@ -41,7 +49,7 @@ export function TopNav({ className }: { className?: string }) {
       </Link>
       <Link
         to={customTourPath}
-        className="text-sm font-medium transition-colors hover:text-red-600 flex items-center bg-red-50 px-2 py-1 rounded-full"
+        className={cn("text-sm font-medium transition-colors hover:text-red-600 flex items-center bg-red-50 px-2 py-1 rounded-full", textColorClass)}
         title={t('navigation.customTour')}
       >
         <Wand2 className="h-4 w-4 mr-1" />
@@ -49,28 +57,28 @@ export function TopNav({ className }: { className?: string }) {
       </Link>
       <Link
         to={servicesPath}
-        className="text-sm font-medium transition-colors hover:text-red-600 hidden sm:block"
+        className={cn("text-sm font-medium transition-colors hover:text-red-600 hidden sm:block", textColorClass)}
         title={t('navigation.services')}
       >
         {t('navigation.services')}
       </Link>
       <Link
         to={experiencesPath}
-        className="text-sm font-medium transition-colors hover:text-red-600 hidden sm:block"
+        className={cn("text-sm font-medium transition-colors hover:text-red-600 hidden sm:block", textColorClass)}
         title={t('navigation.experiences')}
       >
         {t('navigation.experiences')}
       </Link>
       <Link
         to={aboutPath}
-        className="hidden md:block text-sm font-medium transition-colors hover:text-red-600"
+        className={cn("hidden md:block text-sm font-medium transition-colors hover:text-red-600", textColorClass)}
         title={t('navigation.about')}
       >
         {t('navigation.about')}
       </Link>
       <Link
         to={contactPath}
-        className="hidden md:block text-sm font-medium transition-colors hover:text-red-600"
+        className={cn("hidden md:block text-sm font-medium transition-colors hover:text-red-600", textColorClass)}
         title={t('navigation.contact')}
       >
         {t('navigation.contact')}
