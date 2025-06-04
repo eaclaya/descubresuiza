@@ -135,17 +135,28 @@ const Header = () => {
     });
   };
 
-  // Lógica de colores corregida para transparencia completa en home cuando no hay scroll
+  // Lógica de transparencia corregida - transparencia completa en home cuando no hay scroll
   const isTransparent = isHomePage && !scrolled;
   const textColorClass = isTransparent ? "text-white" : "text-black";
   const iconColorClass = isTransparent ? "text-white" : "text-black";
+  
+  // Header completamente transparente cuando está arriba en home
   const headerBgClass = isTransparent 
-    ? "bg-transparent" 
-    : "bg-white bg-opacity-95 backdrop-blur-sm shadow-md";
+    ? "" // Sin clase de fondo para transparencia completa
+    : "bg-white/95 backdrop-blur-sm shadow-md";
 
   return (
     <>
-      <header className={cn("fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full py-2", headerBgClass)} style={{height: "80px"}}>
+      <header 
+        className={cn(
+          "fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full py-2", 
+          headerBgClass
+        )} 
+        style={{
+          height: "80px",
+          backgroundColor: isTransparent ? 'transparent' : undefined
+        }}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full">
           <div className="flex justify-between items-center h-full">
             <div className="flex-shrink-0">
@@ -174,7 +185,13 @@ const Header = () => {
             <div className={cn("hidden xl:flex items-center space-x-2 lg:space-x-4")}>
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("p-0.5 rounded-full transition-colors", iconColorClass, isTransparent ? "hover:bg-white/20 hover:text-white" : "hover:bg-gray-100 hover:text-red-600")} 
+                className={cn(
+                  "p-0.5 rounded-full transition-colors", 
+                  iconColorClass, 
+                  isTransparent 
+                    ? "hover:bg-white/20 hover:text-white" 
+                    : "hover:bg-gray-100 hover:text-red-600"
+                )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
@@ -195,7 +212,12 @@ const Header = () => {
               />
               
               <Button 
-                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
+                className={cn(
+                  "font-medium px-4 py-2 text-sm transition-all duration-300",
+                  isTransparent
+                    ? "bg-transparent border-2 border-white text-white hover:bg-white hover:text-red-600"
+                    : "bg-red-600 hover:bg-red-700 text-white"
+                )}
                 onClick={() => navigate('/tours')} 
                 size="sm"
               >
@@ -212,7 +234,13 @@ const Header = () => {
               
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("p-0.5 rounded-full transition-colors", iconColorClass, isTransparent ? "hover:bg-white/20 hover:text-white" : "hover:bg-gray-100 hover:text-red-600")} 
+                className={cn(
+                  "p-0.5 rounded-full transition-colors", 
+                  iconColorClass, 
+                  isTransparent 
+                    ? "hover:bg-white/20 hover:text-white" 
+                    : "hover:bg-gray-100 hover:text-red-600"
+                )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
@@ -230,7 +258,12 @@ const Header = () => {
               />
               
               <Button 
-                className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 text-sm" 
+                className={cn(
+                  "font-medium px-4 py-2 text-sm transition-all duration-300",
+                  isTransparent
+                    ? "bg-transparent border-2 border-white text-white hover:bg-white hover:text-red-600"
+                    : "bg-red-600 hover:bg-red-700 text-white"
+                )}
                 onClick={() => navigate('/tours')} 
                 size="sm"
               >
@@ -239,7 +272,13 @@ const Header = () => {
               
               <button 
                 type="button" 
-                className={cn("md:hidden lg:flex p-0.5 rounded-full transition-colors", iconColorClass, isTransparent ? "hover:bg-white/20 hover:text-white" : "hover:bg-gray-100 hover:text-red-600")} 
+                className={cn(
+                  "md:hidden lg:flex p-0.5 rounded-full transition-colors", 
+                  iconColorClass, 
+                  isTransparent 
+                    ? "hover:bg-white/20 hover:text-white" 
+                    : "hover:bg-gray-100 hover:text-red-600"
+                )} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
                 aria-label="Menú principal"
@@ -261,7 +300,13 @@ const Header = () => {
             <div className={cn("flex items-center space-x-3 md:hidden")}>
               <button 
                 onClick={() => setSearchOpen(!searchOpen)} 
-                className={cn("p-0.5 rounded-full transition-colors", iconColorClass, isTransparent ? "hover:bg-white/20 hover:text-white" : "hover:bg-gray-100 hover:text-red-600")} 
+                className={cn(
+                  "p-0.5 rounded-full transition-colors", 
+                  iconColorClass, 
+                  isTransparent 
+                    ? "hover:bg-white/20 hover:text-white" 
+                    : "hover:bg-gray-100 hover:text-red-600"
+                )} 
                 aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
                 aria-expanded={searchOpen}
               >
@@ -270,7 +315,13 @@ const Header = () => {
               
               <button 
                 type="button" 
-                className={cn("p-0.5 rounded-full transition-colors", iconColorClass, isTransparent ? "hover:bg-white/20 hover:text-white" : "hover:bg-gray-100 hover:text-red-600")} 
+                className={cn(
+                  "p-0.5 rounded-full transition-colors", 
+                  iconColorClass, 
+                  isTransparent 
+                    ? "hover:bg-white/20 hover:text-white" 
+                    : "hover:bg-gray-100 hover:text-red-600"
+                )} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
                 aria-expanded={isMenuOpen} 
                 aria-label="Menú principal"
