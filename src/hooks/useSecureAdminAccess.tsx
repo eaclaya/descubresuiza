@@ -4,15 +4,15 @@ import { useAuth } from '@/components/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 
 interface SecurityConfig {
-  maxLoginAttempts: number;
   sessionTimeout: number;
   passwordMinLength: number;
+  maxLoginAttempts: number;
 }
 
 const SECURITY_CONFIG: SecurityConfig = {
-  maxLoginAttempts: 5,
   sessionTimeout: 30 * 60 * 1000, // 30 minutes
   passwordMinLength: 8,
+  maxLoginAttempts: 5,
 };
 
 export const useSecureAdminAccess = () => {
@@ -22,31 +22,17 @@ export const useSecureAdminAccess = () => {
 
   useEffect(() => {
     if (user && isAdmin) {
-      // Set session expiry
       const expiry = Date.now() + SECURITY_CONFIG.sessionTimeout;
       setSessionExpiry(expiry);
       setIsSecure(true);
 
-      // Auto logout on session expiry
-      const timeout = setTimeout(() => {
-        handleSecureLogout();
-      }, SECURITY_CONFIG.sessionTimeout);
-
-      return () => clearTimeout(timeout);
+      // Log admin access
+      logSecurityEvent('ADMIN_ACCESS_GRANTED', 'info');
     } else {
       setIsSecure(false);
       setSessionExpiry(null);
     }
   }, [user, isAdmin]);
-
-  const handleSecureLogout = async () => {
-    await supabase.auth.signOut();
-    setIsSecure(false);
-    setSessionExpiry(null);
-    
-    // Log security event
-    await logSecurityEvent('ADMIN_SESSION_EXPIRED', 'warning');
-  };
 
   const logSecurityEvent = async (action: string, severity: 'info' | 'warning' | 'error') => {
     if (user) {
@@ -95,7 +81,6 @@ export const useSecureAdminAccess = () => {
   return {
     isSecure,
     sessionExpiry,
-    handleSecureLogout,
     logSecurityEvent,
     validatePasswordStrength,
     securityConfig: SECURITY_CONFIG

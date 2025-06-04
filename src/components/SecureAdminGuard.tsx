@@ -3,17 +3,16 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/components/AuthContext';
 import { useSecureAdminAccess } from '@/hooks/useSecureAdminAccess';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Shield, AlertTriangle, Clock } from 'lucide-react';
+import { Shield, AlertTriangle, Clock, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface SecureAdminGuardProps {
   children: React.ReactNode;
-  requiredLevel?: 'admin' | 'super';
 }
 
-const SecureAdminGuard = ({ children, requiredLevel = 'admin' }: SecureAdminGuardProps) => {
-  const { user, isAdmin } = useAuth();
-  const { isSecure, sessionExpiry, handleSecureLogout } = useSecureAdminAccess();
+const SecureAdminGuard = ({ children }: SecureAdminGuardProps) => {
+  const { user, isAdmin, signOut } = useAuth();
+  const { isSecure, sessionExpiry } = useSecureAdminAccess();
   const [timeRemaining, setTimeRemaining] = useState<number>(0);
 
   useEffect(() => {
@@ -24,6 +23,7 @@ const SecureAdminGuard = ({ children, requiredLevel = 'admin' }: SecureAdminGuar
         
         if (remaining <= 0) {
           clearInterval(interval);
+          handleSecureLogout();
         }
       }, 1000);
 
@@ -31,7 +31,11 @@ const SecureAdminGuard = ({ children, requiredLevel = 'admin' }: SecureAdminGuar
     }
   }, [sessionExpiry]);
 
-  // Block access if not properly authenticated
+  const handleSecureLogout = async () => {
+    await signOut();
+    window.location.href = '/';
+  };
+
   if (!user || !isAdmin || !isSecure) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-100">
@@ -56,7 +60,6 @@ const SecureAdminGuard = ({ children, requiredLevel = 'admin' }: SecureAdminGuar
     );
   }
 
-  // Show session warning when time is running low
   const showWarning = timeRemaining > 0 && timeRemaining < 300000; // 5 minutes
 
   return (
@@ -76,6 +79,7 @@ const SecureAdminGuard = ({ children, requiredLevel = 'admin' }: SecureAdminGuar
                   onClick={handleSecureLogout}
                   className="text-xs"
                 >
+                  <LogOut className="h-3 w-3 mr-1" />
                   Cerrar Sesión
                 </Button>
               </div>

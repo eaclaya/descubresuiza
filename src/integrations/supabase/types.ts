@@ -594,6 +594,7 @@ export type Database = {
           title: string
           type: string | null
           updated_at: string
+          user_id: string | null
         }
         Insert: {
           available_dates?: string[] | null
@@ -613,6 +614,7 @@ export type Database = {
           title: string
           type?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
           available_dates?: string[] | null
@@ -632,6 +634,7 @@ export type Database = {
           title?: string
           type?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: []
       }

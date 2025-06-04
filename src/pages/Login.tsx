@@ -18,6 +18,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useRateLimiter } from "@/hooks/useRateLimiter";
 import { useSecureAdminAccess } from "@/hooks/useSecureAdminAccess";
+import { useInputSanitization } from "@/hooks/useInputSanitization";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -33,13 +34,13 @@ const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { toast } = useToast();
-  const { validatePasswordStrength } = useSecureAdminAccess();
+  const { validatePasswordStrength, logSecurityEvent } = useSecureAdminAccess();
+  const { sanitizeInput } = useInputSanitization();
 
-  // Rate limiting for login attempts
   const rateLimiter = useRateLimiter({
     maxAttempts: 5,
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    blockDurationMs: 30 * 60 * 1000, // 30 minutes
+    windowMs: 15 * 60 * 1000,
+    blockDurationMs: 30 * 60 * 1000,
   });
 
   const from = location.state?.from?.pathname || "/dashboard";
@@ -68,8 +69,8 @@ const Login = () => {
     setSuccess("");
 
     const identifier = getClientIdentifier();
+    const sanitizedEmail = sanitizeInput(email, { maxLength: 255 });
 
-    // Check rate limiting
     if (rateLimiter.isBlocked(identifier)) {
       const timeRemaining = rateLimiter.getBlockTimeRemaining(identifier);
       const minutesRemaining = Math.ceil(timeRemaining / 60000);
@@ -79,14 +80,13 @@ const Login = () => {
     }
     
     try {
-      if (!email || !password) {
+      if (!sanitizedEmail || !password) {
         throw new Error("Por favor, ingresa tu correo electrónico y contraseña.");
       }
       
-      const signInResult = await signIn(email, password);
+      const signInResult = await signIn(sanitizedEmail, password);
       
       if (signInResult.error) {
-        // Record failed attempt
         const { remainingAttempts } = rateLimiter.recordAttempt(identifier);
         
         if (remainingAttempts > 0) {
@@ -95,12 +95,11 @@ const Login = () => {
           setError("Cuenta bloqueada temporalmente por seguridad.");
         }
         
-        // Log security event
         await supabase.rpc('log_security_event', {
           event_user_id: null,
           event_action: 'FAILED_LOGIN_ATTEMPT',
           event_details: {
-            email: email,
+            email: sanitizedEmail,
             timestamp: new Date().toISOString(),
             user_agent: navigator.userAgent,
             ip_attempt: true
@@ -112,10 +111,8 @@ const Login = () => {
         return;
       }
 
-      // Success - reset rate limiter
       rateLimiter.reset(identifier);
       
-      // Create welcome notification
       const { data: userData } = await supabase.auth.getUser();
       if (userData?.user) {
         await supabase.from('notifications').insert([
@@ -127,7 +124,6 @@ const Login = () => {
           }
         ]);
 
-        // Log successful login
         await supabase.rpc('log_security_event', {
           event_user_id: userData.user.id,
           event_action: 'SUCCESSFUL_LOGIN',
@@ -156,19 +152,22 @@ const Login = () => {
     setSuccess("");
     
     try {
-      if (!email || !password) {
+      const sanitizedEmail = sanitizeInput(email, { maxLength: 255 });
+      const sanitizedFirstName = sanitizeInput(firstName, { maxLength: 100 });
+      const sanitizedLastName = sanitizeInput(lastName, { maxLength: 100 });
+      
+      if (!sanitizedEmail || !password) {
         setError("Por favor, ingresa tu correo electrónico y contraseña.");
         setIsLoading(false);
         return;
       }
       
-      if (!firstName || !lastName) {
+      if (!sanitizedFirstName || !sanitizedLastName) {
         setError("Por favor, ingresa tu nombre y apellido.");
         setIsLoading(false);
         return;
       }
 
-      // Validate password strength
       const passwordValidation = validatePasswordStrength(password);
       if (!passwordValidation.isValid) {
         setError(`Contraseña no segura: ${passwordValidation.errors.join(', ')}`);
@@ -176,7 +175,7 @@ const Login = () => {
         return;
       }
       
-      await signUp(email, password, `${firstName} ${lastName}`);
+      await signUp(sanitizedEmail, password, `${sanitizedFirstName} ${sanitizedLastName}`);
       
       setSuccess("Cuenta creada con éxito. Por favor verifica tu email y luego inicia sesión.");
       setActiveTab("login");
@@ -270,7 +269,7 @@ const Login = () => {
                           type="email"
                           placeholder="tu@email.com"
                           value={email}
-                          onChange={(e) => setEmail(e.target.value)}
+                          onChange={(e) => setEmail(sanitizeInput(e.target.value, { maxLength: 255 }))}
                           className="pl-10"
                           required
                         />
@@ -333,7 +332,7 @@ const Login = () => {
                             id="first-name"
                             placeholder="Juan"
                             value={firstName}
-                            onChange={(e) => setFirstName(e.target.value)}
+                            onChange={(e) => setFirstName(sanitizeInput(e.target.value, { maxLength: 100 }))}
                             className="pl-10"
                             required
                           />
@@ -345,7 +344,7 @@ const Login = () => {
                           id="last-name"
                           placeholder="Pérez"
                           value={lastName}
-                          onChange={(e) => setLastName(e.target.value)}
+                          onChange={(e) => setLastName(sanitizeInput(e.target.value, { maxLength: 100 }))}
                           required
                         />
                       </div>
@@ -360,7 +359,7 @@ const Login = () => {
                           type="email"
                           placeholder="tu@email.com"
                           value={email}
-                          onChange={(e) => setEmail(e.target.value)}
+                          onChange={(e) => setEmail(sanitizeInput(e.target.value, { maxLength: 255 }))}
                           className="pl-10"
                           required
                         />

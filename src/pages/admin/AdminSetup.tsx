@@ -12,6 +12,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ImageWithFallback from "@/components/ImageWithFallback";
 import { useSecureAdminAccess } from "@/hooks/useSecureAdminAccess";
+import { useInputSanitization } from "@/hooks/useInputSanitization";
 
 const AdminSetup = () => {
   const [email, setEmail] = useState("");
@@ -21,13 +22,18 @@ const AdminSetup = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const { toast } = useToast();
-  const { validatePasswordStrength } = useSecureAdminAccess();
+  const { validatePasswordStrength, logSecurityEvent } = useSecureAdminAccess();
+  const { sanitizeInput } = useInputSanitization();
 
   const handleCreateAdmin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     
-    // Validate password strength
+    // Sanitize inputs
+    const sanitizedEmail = sanitizeInput(email, { maxLength: 255 });
+    const sanitizedFirstName = sanitizeInput(firstName, { maxLength: 100 });
+    const sanitizedLastName = sanitizeInput(lastName, { maxLength: 100 });
+    
     const passwordValidation = validatePasswordStrength(password);
     if (!passwordValidation.isValid) {
       toast({
@@ -41,15 +47,14 @@ const AdminSetup = () => {
     }
     
     try {
-      // Create user account
       const { data, error } = await supabase.auth.signUp({
-        email,
+        email: sanitizedEmail,
         password,
         options: {
           data: {
-            name: `${firstName} ${lastName}`,
-            first_name: firstName,
-            last_name: lastName,
+            name: `${sanitizedFirstName} ${sanitizedLastName}`,
+            first_name: sanitizedFirstName,
+            last_name: sanitizedLastName,
           },
         },
       });
@@ -57,7 +62,6 @@ const AdminSetup = () => {
       if (error) throw error;
 
       if (data.user) {
-        // Assign admin role through user_roles table
         const { error: roleError } = await supabase
           .from('user_roles')
           .insert({
@@ -67,8 +71,18 @@ const AdminSetup = () => {
 
         if (roleError) {
           console.error('Error assigning admin role:', roleError);
-          // Continue anyway as the user is created
         }
+
+        // Log admin account creation
+        await supabase.rpc('log_security_event', {
+          event_user_id: data.user.id,
+          event_action: 'ADMIN_ACCOUNT_CREATED',
+          event_details: {
+            timestamp: new Date().toISOString(),
+            created_email: sanitizedEmail
+          },
+          event_severity: 'info'
+        });
 
         setSuccess(true);
         toast({
@@ -114,9 +128,11 @@ const AdminSetup = () => {
                 </div>
                 <ul className="text-xs text-green-700 text-left space-y-1">
                   <li>• Contraseña segura requerida</li>
-                  <li>• Verificación de roles por base de datos</li>
-                  <li>• Sesiones con tiempo límite</li>
+                  <li>• Verificación por roles de base de datos</li>
+                  <li>• Sesiones con tiempo límite (30 min)</li>
                   <li>• Registro de eventos de seguridad</li>
+                  <li>• Validación de entrada sanitizada</li>
+                  <li>• Rate limiting en login</li>
                 </ul>
               </div>
               <Button 
@@ -164,11 +180,11 @@ const AdminSetup = () => {
                 <p className="text-gray-600 mt-1">Crear cuenta de administrador del sistema</p>
               </div>
 
-              <div className="bg-yellow-50 border border-yellow-200 rounded-md p-3 mb-6">
+              <div className="bg-green-50 border border-green-200 rounded-md p-3 mb-6">
                 <div className="flex items-center">
-                  <AlertTriangle className="h-4 w-4 text-yellow-600 mr-2" />
-                  <p className="text-sm text-yellow-800">
-                    <strong>Seguridad Mejorada:</strong> Se requiere contraseña segura con mayúsculas, minúsculas, números y símbolos.
+                  <Shield className="h-4 w-4 text-green-600 mr-2" />
+                  <p className="text-sm text-green-800">
+                    <strong>Seguridad Mejorada:</strong> Sistema con validación sanitizada, timeout de sesión, y logging de seguridad.
                   </p>
                 </div>
               </div>
@@ -182,7 +198,7 @@ const AdminSetup = () => {
                       <Input
                         id="first-name"
                         value={firstName}
-                        onChange={(e) => setFirstName(e.target.value)}
+                        onChange={(e) => setFirstName(sanitizeInput(e.target.value, { maxLength: 100 }))}
                         className="pl-10"
                         required
                       />
@@ -193,7 +209,7 @@ const AdminSetup = () => {
                     <Input
                       id="last-name"
                       value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
+                      onChange={(e) => setLastName(sanitizeInput(e.target.value, { maxLength: 100 }))}
                       required
                     />
                   </div>
@@ -207,7 +223,7 @@ const AdminSetup = () => {
                       id="admin-email"
                       type="email"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => setEmail(sanitizeInput(e.target.value, { maxLength: 255 }))}
                       className="pl-10"
                       required
                     />
