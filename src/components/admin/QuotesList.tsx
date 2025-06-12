@@ -6,9 +6,11 @@ import { Badge } from "@/components/ui/badge";
 import { useAdminQuotes, AdminQuote } from "@/hooks/use-admin-quotes";
 import { CreateQuoteModal } from "./CreateQuoteModal";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Calendar, Mail, Phone, User, DollarSign, Clock } from "lucide-react";
+import { Calendar, Mail, Phone, User, DollarSign, Clock, Copy, Send, CheckCircle } from "lucide-react";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 const getStatusColor = (status: string) => {
   switch (status) {
@@ -37,14 +39,66 @@ const getStatusText = (status: string) => {
 export const QuotesList = () => {
   const { quotes, isLoading, updateQuote } = useAdminQuotes();
   const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [generatingPayment, setGeneratingPayment] = useState<string | null>(null);
 
   const handleGeneratePayment = async (quote: AdminQuote) => {
     try {
-      // Llamar al edge function para generar el enlace de pago
-      // Esto se implementará en la siguiente fase
-      console.log("Generating payment for quote:", quote.id);
+      setGeneratingPayment(quote.id);
+      
+      const { data, error } = await supabase.functions.invoke('create-admin-quote-payment', {
+        body: { quoteId: quote.id }
+      });
+
+      if (error) throw error;
+
+      if (data.url) {
+        toast.success('Enlace de pago generado exitosamente');
+        // La función actualiza automáticamente el estado en la base de datos
+        // Refrescar la lista para mostrar los cambios
+        window.location.reload();
+      }
     } catch (error) {
       console.error("Error generating payment:", error);
+      toast.error('Error al generar el enlace de pago');
+    } finally {
+      setGeneratingPayment(null);
+    }
+  };
+
+  const handleCopyPaymentLink = async (paymentUrl: string) => {
+    try {
+      await navigator.clipboard.writeText(paymentUrl);
+      toast.success('Enlace copiado al portapapeles');
+    } catch (error) {
+      toast.error('Error al copiar el enlace');
+    }
+  };
+
+  const handleSendNotification = async (quote: AdminQuote) => {
+    try {
+      if (!quote.contact_forms?.email || !quote.contact_forms?.nombre) {
+        toast.error('Faltan datos del cliente para enviar la notificación');
+        return;
+      }
+
+      const { error } = await supabase.functions.invoke('send-quote-notification', {
+        body: {
+          quoteId: quote.id,
+          userEmail: quote.contact_forms.email,
+          userName: quote.contact_forms.nombre,
+          quoteTitle: quote.title,
+          quotePrice: quote.price,
+          quoteCurrency: quote.currency,
+          paymentUrl: quote.payment_url
+        }
+      });
+
+      if (error) throw error;
+
+      toast.success('Notificación enviada al cliente');
+    } catch (error) {
+      console.error("Error sending notification:", error);
+      toast.error('Error al enviar la notificación');
     }
   };
 
@@ -129,26 +183,47 @@ export const QuotesList = () => {
                   )}
                 </div>
                 
-                <div className="flex gap-2">
+                <div className="flex gap-2 flex-wrap">
                   {quote.status === 'pending' && (
                     <>
                       <Button
                         size="sm"
-                        onClick={() => handleUpdateStatus(quote.id, 'sent')}
+                        onClick={() => handleGeneratePayment(quote)}
+                        disabled={generatingPayment === quote.id}
                       >
-                        Marcar como Enviada
+                        {generatingPayment === quote.id ? 'Generando...' : 'Generar Pago'}
                       </Button>
                       <Button
                         size="sm"
                         variant="outline"
-                        onClick={() => handleGeneratePayment(quote)}
+                        onClick={() => handleUpdateStatus(quote.id, 'sent')}
                       >
-                        Generar Pago
+                        Marcar como Enviada
                       </Button>
                     </>
                   )}
                   
-                  {quote.status === 'sent' && (
+                  {quote.status === 'sent' && quote.payment_url && (
+                    <>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => handleCopyPaymentLink(quote.payment_url!)}
+                      >
+                        <Copy className="h-4 w-4 mr-1" />
+                        Copiar Enlace
+                      </Button>
+                      <Button
+                        size="sm"
+                        onClick={() => handleSendNotification(quote)}
+                      >
+                        <Send className="h-4 w-4 mr-1" />
+                        Enviar por Email
+                      </Button>
+                    </>
+                  )}
+                  
+                  {quote.status === 'sent' && !quote.payment_url && (
                     <div className="flex gap-2">
                       <Button
                         size="sm"
@@ -166,8 +241,33 @@ export const QuotesList = () => {
                       </Button>
                     </div>
                   )}
+
+                  {quote.status === 'paid' && (
+                    <div className="flex items-center text-green-600">
+                      <CheckCircle className="h-4 w-4 mr-1" />
+                      Pagado
+                    </div>
+                  )}
                 </div>
               </div>
+
+              {quote.payment_url && (
+                <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                  <p className="text-sm text-blue-800 mb-2">Enlace de pago generado:</p>
+                  <div className="flex items-center gap-2">
+                    <code className="text-xs bg-white px-2 py-1 rounded border flex-1 truncate">
+                      {quote.payment_url}
+                    </code>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => handleCopyPaymentLink(quote.payment_url!)}
+                    >
+                      <Copy className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
               
               <div className="text-xs text-gray-500">
                 Creada: {format(new Date(quote.created_at), "PPP 'a las' HH:mm", { locale: es })}

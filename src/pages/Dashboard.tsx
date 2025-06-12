@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/components/AuthContext";
 import Header from "@/components/Header";
@@ -12,6 +12,7 @@ import NotificationsCenter from "@/components/dashboard/NotificationsCenter";
 import DashboardStats from "@/components/dashboard/DashboardStats";
 import { AdminQuotesList } from "@/components/dashboard/AdminQuotesList";
 import { CustomerBenefits } from "@/components/dashboard/CustomerBenefits";
+import { PaymentVerification } from "@/components/dashboard/PaymentVerification";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import SwissProgressBar from "@/components/SwissProgressBar";
@@ -19,19 +20,28 @@ import { ArrowRight, CalendarClock, Clock, FileCheck, FileText, Mail, Gift } fro
 import { useTranslation } from "react-i18next";
 import { useReservations } from "@/hooks/use-reservations";
 import { useQuotes } from "@/hooks/use-quotes";
+import { useAdminQuotesForUser } from "@/hooks/useAdminQuotesForUser";
 import QuotesList from "@/components/dashboard/QuotesList";
 import { useFavoriteTours } from "@/hooks/use-favorite-tours";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 const Dashboard = () => {
   const { t, i18n } = useTranslation();
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  // Check for payment return parameters
+  const paymentStatus = searchParams.get('payment');
+  const sessionId = searchParams.get('session_id');
+  const quoteId = searchParams.get('quote_id');
 
   // Hooks para traer datos reales de usuario autenticado
   const { reservations = [], loading: reservationsLoading, cancelReservation, error: reservationsError } = useReservations();
   const { quotes = [], isLoading: quotesLoading, error: quotesError } = useQuotes();
+  const { adminQuotes } = useAdminQuotesForUser();
   const { 
     favoriteTours = [], 
     loading: favoritesLoading, 
@@ -40,31 +50,14 @@ const Dashboard = () => {
     error: favoritesError 
   } = useFavoriteTours();
 
-  // Nuevo: obtener ofertas personalizadas
-  const { data: adminQuotes = [] } = useQuery({
-    queryKey: ['user-admin-quotes', user?.id],
-    queryFn: async () => {
-      if (!user) return [];
-
-      try {
-        const { data, error } = await supabase
-          .from('admin_quotes')
-          .select('*')
-          .order('created_at', { ascending: false });
-
-        if (error) {
-          console.error('Error fetching admin quotes:', error);
-          throw error;
-        }
-        
-        return data || [];
-      } catch (err) {
-        console.error('Error in admin quotes query:', err);
-        throw err;
-      }
-    },
-    enabled: !!user,
-  });
+  // Handle payment return
+  useEffect(() => {
+    if (paymentStatus === 'success' && sessionId && quoteId) {
+      toast.success('¡Pago realizado! Verificando estado...');
+    } else if (paymentStatus === 'canceled') {
+      toast.info('Pago cancelado. Puedes intentarlo nuevamente cuando lo desees.');
+    }
+  }, [paymentStatus, sessionId, quoteId]);
 
   // Estadísticas dinámicas (siempre en base a datos reales, sin mocks)
   const ownQuoteRequests = quotes?.length || 0;
@@ -142,6 +135,23 @@ const Dashboard = () => {
               </div>
             )}
           </div>
+
+          {/* Payment Verification Component */}
+          {paymentStatus === 'success' && sessionId && quoteId && (
+            <div className="mb-6">
+              <PaymentVerification 
+                quoteId={quoteId}
+                sessionId={sessionId}
+                onPaymentVerified={() => {
+                  // Clear URL parameters after verification
+                  const newUrl = window.location.pathname + '?tab=admin-quotes';
+                  window.history.replaceState({}, '', newUrl);
+                  // Refresh quotes data
+                  window.location.reload();
+                }}
+              />
+            </div>
+          )}
           
           {/* Mostrar errores si existen */}
           {(reservationsError || quotesError || favoritesError) && (
@@ -236,7 +246,8 @@ const Dashboard = () => {
           </div>
 
           {/* Tabs principales */}
-          <Tabs defaultValue="admin-quotes" className="space-y-6">
+          <Tabs defaultValue={searchParams.get('tab') || "admin-quotes"} className="space-y-6">
+            {/* ... keep existing code (tabs list) */}
             <TabsList className="grid grid-cols-2 md:grid-cols-6 gap-2 md:gap-4 w-full whitespace-nowrap overflow-x-auto">
               <TabsTrigger value="admin-quotes" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-800">
                 Ofertas Personalizadas
