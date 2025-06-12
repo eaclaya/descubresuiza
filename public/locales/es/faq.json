@@ -1,0 +1,50 @@
+
+{
+  "faq": {
+    "meta": {
+      "title": "Preguntas Frecuentes | Descubre Suiza",
+      "description": "Encuentra respuestas a las preguntas más comunes sobre nuestros tours y servicios en Suiza. Información sobre reservas, cancelaciones, idiomas y más."
+    },
+    "title": "Preguntas Frecuentes",
+    "cancellation": {
+      "question": "¿Cuál es su política de cancelación?",
+      "answer": "Ofrecemos una política de cancelación flexible:\n\n- Cancelar hasta 24 horas antes: reembolso completo\n- Menos de 24 horas: sin reembolso\n\nPara casos especiales (enfermedad, etc.), por favor contáctanos para que podamos evaluar tu situación."
+    },
+    "languages": {
+      "question": "¿En qué idiomas se ofrecen los tours?",
+      "answer": "Tenemos guías multilingües que hablan español, inglés, francés, italiano y árabe. Déjanos saber tu preferencia de idioma al hacer la reserva."
+    },
+    "pricing": {
+      "question": "¿Qué incluye el precio del tour?",
+      "answer": "Los precios típicamente incluyen transporte, alojamiento (para tours de varios días), entradas a atracciones y guía turístico. Ve la descripción de cada tour para detalles específicos."
+    },
+    "booking": {
+      "question": "¿Cómo puedo reservar un tour?",
+      "answer": "Puedes reservar directamente a través de nuestro sitio web. Selecciona tu tour deseado, elige la fecha y número de participantes, y sigue los pasos para completar tu reserva."
+    },
+    "safety": {
+      "question": "¿Es seguro viajar en Suiza?",
+      "answer": "Suiza es uno de los países más seguros del mundo. Sin embargo, recomendamos tomar precauciones básicas, como cuidar tus pertenencias y seguir las indicaciones de seguridad."
+    },
+    "preparation": {
+      "question": "¿Qué debo traer a un tour?",
+      "answer": "Recomendamos traer ropa cómoda apropiada para el clima, calzado adecuado para caminar, protector solar, sombrero, gafas de sol y una botella de agua. No olvides tu cámara para capturar los mejores momentos."
+    },
+    "private": {
+      "question": "¿Ofrecen tours privados?",
+      "answer": "Sí, ofrecemos tours privados adaptados a tus necesidades y preferencias. Contáctanos para más información y para solicitar una cotización personalizada."
+    },
+    "covid": {
+      "question": "¿Qué medidas de seguridad implementan debido al COVID-19?",
+      "answer": "Hemos implementado protocolos de seguridad adicionales para proteger a nuestros clientes y guías, incluyendo el uso de mascarillas, desinfección regular de vehículos y cumplimiento de las pautas de distanciamiento social."
+    },
+    "custom": {
+      "question": "¿Puedo solicitar un tour personalizado?",
+      "answer": "¡Absolutamente! Nos especializamos en crear experiencias únicas y personalizadas. Solo contáctanos con tus ideas y nosotros nos encargamos del resto."
+    },
+    "contact": {
+      "question": "¿Cómo puedo contactarlos si tengo una pregunta?",
+      "answer": "Puedes contactarnos a través de nuestro formulario de contacto en línea, por email a info@descubresuiza.com, o por teléfono al +41766242662. ¡Estamos aquí para ayudarte!"
+    }
+  }
+}

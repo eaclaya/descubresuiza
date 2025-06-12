@@ -1,3 +1,4 @@
+
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
@@ -28,8 +29,9 @@ i18n
     backend: {
       loadPath: '/locales/{{lng}}/{{ns}}.json',
     },
-    // Espacios de nombres por defecto
+    // Espacios de nombres por defecto y disponibles
     defaultNS: 'common',
+    ns: ['common', 'faq'],
     // Opciones de interpolación
     interpolation: {
       escapeValue: false, // No es necesario con React
