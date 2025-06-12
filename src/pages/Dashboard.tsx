@@ -1,3 +1,4 @@
+
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
@@ -10,7 +11,7 @@ import FavoritesList from "@/components/dashboard/FavoritesList";
 import ProfileEditor from "@/components/dashboard/ProfileEditor";
 import { AdminQuotesList } from "@/components/dashboard/AdminQuotesList";
 import { CustomerBenefits } from "@/components/dashboard/CustomerBenefits";
-import { PaymentVerification } from "@/components/dashboard/PaymentVerification";
+import PaymentVerification from "@/components/dashboard/PaymentVerification";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import SwissProgressBar from "@/components/SwissProgressBar";
