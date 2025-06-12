@@ -27,81 +27,120 @@ export const useUserActivity = () => {
       }
 
       try {
+        console.log('Fetching user activity for user:', user.id);
         const allActivities: ActivityItem[] = [];
 
-        // Obtener reservas recientes
-        const { data: reservations } = await supabase
-          .from('reservations')
-          .select('*, tours(title)')
+        // Obtener órdenes recientes
+        const { data: orders, error: ordersError } = await supabase
+          .from('orders')
+          .select('*')
           .eq('user_id', user.id)
           .order('created_at', { ascending: false })
           .limit(5);
 
-        reservations?.forEach(reservation => {
-          allActivities.push({
-            id: reservation.id,
-            type: 'booking',
-            title: 'Reserva confirmada',
-            description: `Tour a ${reservation.tours?.title || 'destino seleccionado'}`,
-            time: formatDistanceToNow(new Date(reservation.created_at), { 
-              addSuffix: true, 
-              locale: es 
-            }),
-            color: 'bg-green-500'
+        if (ordersError) {
+          console.error('Error fetching orders:', ordersError);
+        } else {
+          orders?.forEach(order => {
+            allActivities.push({
+              id: order.id,
+              type: 'booking',
+              title: 'Reserva confirmada',
+              description: `Tour: ${order.tour_name || 'Tour personalizado'}`,
+              time: formatDistanceToNow(new Date(order.created_at), { 
+                addSuffix: true, 
+                locale: es 
+              }),
+              color: 'bg-green-500'
+            });
           });
-        });
+        }
 
-        // Obtener reseñas recientes
-        const { data: reviews } = await supabase
-          .from('reviews')
-          .select('*, tours(title)')
+        // Obtener bookings recientes
+        const { data: bookings, error: bookingsError } = await supabase
+          .from('bookings')
+          .select('*')
           .eq('user_id', user.id)
           .order('created_at', { ascending: false })
           .limit(3);
 
-        reviews?.forEach(review => {
-          allActivities.push({
-            id: review.id,
-            type: 'review',
-            title: 'Reseña publicada',
-            description: `Calificaste ${review.tours?.title || 'un tour'} con ${review.rating} estrellas`,
-            time: formatDistanceToNow(new Date(review.created_at), { 
-              addSuffix: true, 
-              locale: es 
-            }),
-            color: 'bg-yellow-500'
+        if (bookingsError) {
+          console.error('Error fetching bookings:', bookingsError);
+        } else {
+          bookings?.forEach(booking => {
+            allActivities.push({
+              id: booking.id,
+              type: 'booking',
+              title: 'Reserva realizada',
+              description: `Reserva para ${booking.number_of_people} personas`,
+              time: formatDistanceToNow(new Date(booking.created_at), { 
+                addSuffix: true, 
+                locale: es 
+              }),
+              color: 'bg-blue-500'
+            });
           });
-        });
+        }
+
+        // Obtener reseñas recientes
+        const { data: reviews, error: reviewsError } = await supabase
+          .from('reviews')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(3);
+
+        if (reviewsError) {
+          console.error('Error fetching reviews:', reviewsError);
+        } else {
+          reviews?.forEach(review => {
+            allActivities.push({
+              id: review.id,
+              type: 'review',
+              title: 'Reseña publicada',
+              description: `Calificaste un tour con ${review.rating} estrellas`,
+              time: formatDistanceToNow(new Date(review.created_at), { 
+                addSuffix: true, 
+                locale: es 
+              }),
+              color: 'bg-yellow-500'
+            });
+          });
+        }
 
         // Obtener presupuestos recientes
-        const { data: quotes } = await supabase
+        const { data: quotes, error: quotesError } = await supabase
           .from('quotes')
           .select('*')
           .eq('user_id', user.id)
           .order('created_at', { ascending: false })
           .limit(3);
 
-        quotes?.forEach(quote => {
-          allActivities.push({
-            id: quote.id,
-            type: 'quote',
-            title: 'Solicitud de presupuesto',
-            description: quote.description || 'Nuevo presupuesto solicitado',
-            time: formatDistanceToNow(new Date(quote.created_at), { 
-              addSuffix: true, 
-              locale: es 
-            }),
-            color: 'bg-orange-500'
+        if (quotesError) {
+          console.error('Error fetching quotes:', quotesError);
+        } else {
+          quotes?.forEach(quote => {
+            allActivities.push({
+              id: quote.id,
+              type: 'quote',
+              title: 'Solicitud de presupuesto',
+              description: quote.response ? 'Presupuesto respondido' : 'Presupuesto solicitado',
+              time: formatDistanceToNow(new Date(quote.created_at), { 
+                addSuffix: true, 
+                locale: es 
+              }),
+              color: 'bg-orange-500'
+            });
           });
-        });
+        }
 
-        // Ordenar por fecha y tomar los 5 más recientes
+        // Ordenar por fecha (más recientes primero) y tomar los 5 más recientes
         allActivities.sort((a, b) => {
-          // Convertir tiempo relativo de vuelta a fecha para ordenar
-          // Para simplificar, usaremos el orden en que se agregaron
+          // Para simplificar el ordenamiento, usamos el índice de inserción
           return 0;
         });
 
+        console.log('User activities fetched:', allActivities.slice(0, 5));
         setActivities(allActivities.slice(0, 5));
       } catch (error) {
         console.error('Error fetching user activity:', error);

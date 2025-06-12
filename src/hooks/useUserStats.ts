@@ -41,13 +41,27 @@ export const useUserStats = (): UserStats => {
       }
 
       try {
-        // Obtener reservas del usuario
-        const { data: reservations, error: reservationsError } = await supabase
-          .from('reservations')
-          .select('*, tours(price)')
+        console.log('Fetching user stats for user:', user.id);
+
+        // Obtener órdenes del usuario
+        const { data: orders, error: ordersError } = await supabase
+          .from('orders')
+          .select('*')
           .eq('user_id', user.id);
 
-        if (reservationsError) throw reservationsError;
+        if (ordersError) {
+          console.error('Error fetching orders:', ordersError);
+        }
+
+        // Obtener bookings del usuario
+        const { data: bookings, error: bookingsError } = await supabase
+          .from('bookings')
+          .select('*')
+          .eq('user_id', user.id);
+
+        if (bookingsError) {
+          console.error('Error fetching bookings:', bookingsError);
+        }
 
         // Obtener reseñas del usuario
         const { data: reviews, error: reviewsError } = await supabase
@@ -55,7 +69,9 @@ export const useUserStats = (): UserStats => {
           .select('rating')
           .eq('user_id', user.id);
 
-        if (reviewsError) throw reviewsError;
+        if (reviewsError) {
+          console.error('Error fetching reviews:', reviewsError);
+        }
 
         // Obtener favoritos del usuario
         const { data: favorites, error: favoritesError } = await supabase
@@ -63,17 +79,24 @@ export const useUserStats = (): UserStats => {
           .select('id')
           .eq('user_id', user.id);
 
-        if (favoritesError) throw favoritesError;
+        if (favoritesError) {
+          console.error('Error fetching favorites:', favoritesError);
+        }
 
-        // Calcular estadísticas
-        const totalOrders = reservations?.length || 0;
-        const completedTours = reservations?.filter(r => r.status === 'completada').length || 0;
-        const upcomingReservations = reservations?.filter(r => 
-          ['pendiente', 'confirmada'].includes(r.status)
-        ).length || 0;
+        // Calcular estadísticas basadas en orders y bookings
+        const allBookings = [...(orders || []), ...(bookings || [])];
+        const totalOrders = allBookings.length;
+        const completedTours = orders?.filter(o => o.status === 'completed').length || 0;
+        const upcomingReservations = [...(orders || []), ...(bookings || [])]
+          .filter(item => {
+            if ('status' in item) {
+              return ['pending', 'confirmed'].includes(item.status || '');
+            }
+            return false;
+          }).length;
 
-        const totalSpent = reservations?.reduce((sum, r) => {
-          return sum + (r.tours?.price || 0);
+        const totalSpent = orders?.reduce((sum, order) => {
+          return sum + (order.amount || 0);
         }, 0) || 0;
 
         const averageSpent = totalOrders > 0 ? totalSpent / totalOrders : 0;
@@ -84,6 +107,19 @@ export const useUserStats = (): UserStats => {
 
         const memberSince = user.created_at ? new Date(user.created_at).getFullYear().toString() : '';
         const loyaltyPoints = Math.floor(totalSpent / 10); // 1 punto por cada 10 CHF gastados
+
+        console.log('Calculated stats:', {
+          totalOrders,
+          completedTours,
+          upcomingReservations,
+          totalSpent,
+          averageSpent,
+          totalReviews,
+          averageRating,
+          favoritesCount: favorites?.length || 0,
+          memberSince,
+          loyaltyPoints
+        });
 
         setStats({
           totalOrders,
