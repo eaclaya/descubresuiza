@@ -1,0 +1,87 @@
+
+{
+  "nuestroEquipo": {
+    "meta": {
+      "title": "Nuestro Equipo | Descubre Suiza | Guías y Expertos",
+      "description": "Conoce a nuestro equipo de guías y profesionales de Descubre Suiza. Expertos locales apasionados por mostrar la verdadera esencia de Suiza."
+    },
+    "hero": {
+      "badge": "Desde 2019 creando experiencias inolvidables",
+      "title": "Nuestro Equipo",
+      "description": "En Descubre Suiza, creemos que la clave de una experiencia inolvidable reside en el talento y la dedicación de nuestro equipo. Cada uno de nuestros profesionales aporta su pasión, conocimiento y compromiso para que puedas descubrir lo mejor de Suiza."
+    },
+    "section": {
+      "badge": "Nuestros profesionales",
+      "title": "Pasión y Experiencia en cada viaje",
+      "description": "Nuestro equipo está compuesto por guías locales y profesionales apasionados por Suiza, su cultura, sus paisajes y su historia. Cada uno aporta su conocimiento y personalidad para crear experiencias únicas adaptadas a cada viajero.",
+      "additionalText": "Además de nuestro equipo principal, contamos con profesionales adicionales que se unen a nosotros durante las temporadas altas, garantizando siempre la mejor atención y calidad en nuestros servicios."
+    },
+    "team": {
+      "roger": {
+        "name": "Roger",
+        "position": "CEO y Fundador",
+        "bio": "Fundador y CEO de Descubre Suiza, Roger es el visionario detrás de este proyecto. Con una pasión innata por Suiza y su cultura, ha dedicado su energía a crear experiencias únicas que conecten a las personas con la belleza y los secretos de este país. Su enfoque innovador lidera a todo el equipo hacia la excelencia, buscando siempre ofrecer lo mejor a nuestros clientes.",
+        "specialties": ["Visión estratégica", "Innovación", "Conocimiento local"]
+      },
+      "sara": {
+        "name": "Sara",
+        "position": "Gerente de RRHH y Atención al Cliente",
+        "bio": "Sara es el puente que conecta nuestro equipo con las necesidades de nuestros clientes. Con una dedicación y empatía notables, se asegura de que cada miembro del equipo esté motivado y apoyado, mientras garantiza que nuestros visitantes reciban una atención cercana y personalizada. Su organización y dedicación son clave para un ambiente de trabajo armonioso.",
+        "specialties": ["Gestión de personas", "Atención al cliente", "Resolución de problemas"]
+      },
+      "alvaro": {
+        "name": "Álvaro",
+        "position": "Guía Turístico",
+        "bio": "Como el guía y conductor con más experiencia de la empresa, Álvaro posee una sólida pericia y conocimiento sobre el terreno. Habla español e inglés, y ha acompañado a numerosos viajeros, compartiendo historias y secretos que solo un verdadero experto local conoce. Su trayectoria y profesionalismo lo convierten en un pilar fundamental del equipo.",
+        "specialties": ["Conocimiento local", "Multilingüe", "Atención personalizada"]
+      },
+      "jorge": {
+        "name": "Jorge",
+        "position": "Guía Turístico",
+        "bio": "Con más de 15 años de experiencia en el sector turístico, Jorge convierte cada tour en una experiencia inolvidable. Habla español e inglés y está inmerso en la cultura local, mostrando los rincones más fascinantes de Suiza. Su pasión y entusiasmo hacen que cada viaje sea único y lleno de descubrimientos.",
+        "specialties": ["Historia local", "Rutas exclusivas", "Experiencias culturales"]
+      },
+      "sebas": {
+        "name": "Sebas",
+        "position": "Guía Turístico",
+        "bio": "Con 10 años de experiencia en el sector del transporte, Sebas es un guía que combina su dominio del español e inglés con gran habilidad en el manejo de la logística de cada salida. Su eficiencia y dedicación hacen que cada ruta sea cómoda, segura y llena de momentos memorables.",
+        "specialties": ["Logística avanzada", "Rutas eficientes", "Atención al detalle"]
+      },
+      "sandra": {
+        "name": "Sandra",
+        "position": "Fotógrafa y Community Manager",
+        "bio": "Fotógrafa apasionada y creadora de contenido, Sandra se encarga de capturar los momentos más especiales de tu viaje. Con un ojo creativo, da vida a las imágenes de la empresa y gestiona nuestras redes sociales. Su talento y dedicación son clave para mostrar la esencia de lo que hacemos.",
+        "specialties": ["Fotografía profesional", "Gestión de redes sociales", "Creatividad visual"]
+      }
+    },
+    "credentials": {
+      "title": "Pasión, Profesionalismo y Compromiso",
+      "description1": "Nuestro equipo de Descubre Suiza está formado por profesionales apasionados y dedicados que garantizan una experiencia inolvidable para cada cliente. Contamos con guías expertos que conocen cada rincón de Suiza y están ansiosos por compartir sus conocimientos y experiencias contigo.",
+      "description2": "Además, nuestros fotógrafos profesionales están disponibles para capturar cada momento especial de tu viaje, asegurando que te vayas con recuerdos tangibles de tus aventuras.",
+      "description3": "Con más de 5 años creando experiencias únicas y un 95% de satisfacción del cliente, en Descubre Suiza unimos pasión, profesionalismo y atención personalizada para que descubras la magia de este país de la forma más auténtica. ¡Estamos listos para acompañarte en tu próxima aventura!"
+    },
+    "joinTeam": {
+      "title": "¿Eres apasionado de Suiza y el turismo?",
+      "description": "Si tienes experiencia en el sector turístico, conoces Suiza y te gustaría formar parte de un equipo dinámico y apasionado, nos encantaría conocerte.",
+      "button": "Contáctanos",
+      "valuesTitle": "Valores que nos definen",
+      "values": {
+        "passion": {
+          "title": "Pasión",
+          "description": "Amamos lo que hacemos y se nota en cada experiencia."
+        },
+        "excellence": {
+          "title": "Excelencia",
+          "description": "Buscamos la perfección en cada detalle de nuestros tours."
+        },
+        "authenticity": {
+          "title": "Autenticidad",
+          "description": "Creamos experiencias genuinas alejadas del turismo masivo."
+        }
+      }
+    },
+    "common": {
+      "specialties": "Especialidades"
+    }
+  }
+}

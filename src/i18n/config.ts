@@ -31,7 +31,7 @@ i18n
     },
     // Espacios de nombres por defecto y disponibles
     defaultNS: 'common',
-    ns: ['common', 'faq', 'testimonios'],
+    ns: ['common', 'faq', 'testimonios', 'nuestro-equipo'],
     // Opciones de interpolación
     interpolation: {
       escapeValue: false, // No es necesario con React

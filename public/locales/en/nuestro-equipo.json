@@ -1,0 +1,87 @@
+
+{
+  "nuestroEquipo": {
+    "meta": {
+      "title": "Our Team | Discover Switzerland | Guides and Experts",
+      "description": "Meet our team of guides and professionals at Discover Switzerland. Local experts passionate about showing the true essence of Switzerland."
+    },
+    "hero": {
+      "badge": "Since 2019 creating unforgettable experiences",
+      "title": "Our Team",
+      "description": "At Discover Switzerland, we believe that the key to an unforgettable experience lies in the talent and dedication of our team. Each of our professionals brings their passion, knowledge, and commitment so you can discover the best of Switzerland."
+    },
+    "section": {
+      "badge": "Our professionals",
+      "title": "Passion and Experience in every trip",
+      "description": "Our team is made up of local guides and professionals passionate about Switzerland, its culture, its landscapes, and its history. Each one contributes their knowledge and personality to create unique experiences tailored to each traveler.",
+      "additionalText": "In addition to our core team, we have additional professionals who join us during peak seasons, always ensuring the best attention and quality in our services."
+    },
+    "team": {
+      "roger": {
+        "name": "Roger",
+        "position": "CEO & Founder",
+        "bio": "Founder and CEO of Discover Switzerland, Roger is the visionary behind this project. With an innate passion for Switzerland and its culture, he has dedicated his energy to creating unique experiences that connect people with the beauty and secrets of this country. His innovative approach leads the whole team towards excellence, always aiming to offer the best to our clients.",
+        "specialties": ["Strategic vision", "Innovation", "Local knowledge"]
+      },
+      "sara": {
+        "name": "Sara",
+        "position": "HR & Customer Service Manager",
+        "bio": "Sara is the bridge that connects our team with our clients' needs. With remarkable dedication and empathy, she ensures that each team member is motivated and supported, while guaranteeing our visitors receive close and personalized attention. Her organization and dedication are key to a harmonious work environment.",
+        "specialties": ["People management", "Customer service", "Problem solving"]
+      },
+      "alvaro": {
+        "name": "Álvaro",
+        "position": "Tour Guide",
+        "bio": "As the most experienced guide and driver in the company, Álvaro possesses solid expertise and knowledge on the ground. He speaks Spanish and English, and has accompanied numerous travelers, sharing stories and secrets that only a true local expert knows. His track record and professionalism make him a fundamental pillar of the team.",
+        "specialties": ["Local knowledge", "Multilingual", "Personalized attention"]
+      },
+      "jorge": {
+        "name": "Jorge",
+        "position": "Tour Guide",
+        "bio": "With over 15 years of experience in the tourism sector, Jorge turns every tour into an unforgettable experience. He speaks Spanish and English and is immersed in the local culture, showing the most fascinating corners of Switzerland. His passion and enthusiasm make every trip unique and full of discoveries.",
+        "specialties": ["Local history", "Exclusive routes", "Cultural experiences"]
+      },
+      "sebas": {
+        "name": "Sebas",
+        "position": "Tour Guide",
+        "bio": "With 10 years of experience in the transport sector, Sebas is a guide who combines his mastery of Spanish and English with great skill in managing the logistics of each outing. His efficiency and dedication make every route comfortable, safe, and full of memorable moments.",
+        "specialties": ["Advanced logistics", "Efficient routes", "Attention to detail"]
+      },
+      "sandra": {
+        "name": "Sandra",
+        "position": "Photographer & Social Media Manager",
+        "bio": "A passionate photographer and content creator, Sandra is responsible for capturing the most special moments of your trip. With a creative eye, she brings the company's images to life and manages our social networks. Her talent and dedication are key to showing the essence of what we do.",
+        "specialties": ["Professional photography", "Social media management", "Visual creativity"]
+      }
+    },
+    "credentials": {
+      "title": "Passion, Professionalism, and Commitment",
+      "description1": "Our Discover Switzerland team is made up of passionate and dedicated professionals who guarantee an unforgettable experience for every client. We have expert guides who know every corner of Switzerland and are eager to share their knowledge and experiences with you.",
+      "description2": "In addition, our professional photographers are available to capture every special moment of your trip, ensuring you leave with tangible memories of your adventures.",
+      "description3": "With more than 5 years creating unique experiences and a 95% customer satisfaction, at Discover Switzerland we unite passion, professionalism, and personalized attention so that you discover the magic of this country in the most authentic way. We are ready to accompany you on your next adventure!"
+    },
+    "joinTeam": {
+      "title": "Are you passionate about Switzerland and tourism?",
+      "description": "If you have experience in the tourism sector, know Switzerland and would like to be part of a dynamic and passionate team, we would love to meet you.",
+      "button": "Contact us",
+      "valuesTitle": "Values that define us",
+      "values": {
+        "passion": {
+          "title": "Passion",
+          "description": "We love what we do and it shows in every experience."
+        },
+        "excellence": {
+          "title": "Excellence",
+          "description": "We seek perfection in every detail of our tours."
+        },
+        "authenticity": {
+          "title": "Authenticity",
+          "description": "We create genuine experiences away from mass tourism."
+        }
+      }
+    },
+    "common": {
+      "specialties": "Specialties"
+    }
+  }
+}
