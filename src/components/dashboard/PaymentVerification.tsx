@@ -10,15 +10,25 @@ import { useToast } from '@/hooks/use-toast';
 interface PaymentData {
   id: string;
   tour_name: string;
-  stripe_session_id: string;
+  stripe_session_id: string | null;
   status: string;
   amount: number;
   created_at: string;
   updated_at: string;
-  customer_name?: string;
+  customer_name?: string | null;
 }
 
-const PaymentVerification = () => {
+interface PaymentVerificationProps {
+  quoteId?: string;
+  sessionId?: string;
+  onPaymentVerified?: () => void;
+}
+
+const PaymentVerification: React.FC<PaymentVerificationProps> = ({ 
+  quoteId, 
+  sessionId, 
+  onPaymentVerified 
+}) => {
   const [payments, setPayments] = useState<PaymentData[]>([]);
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();
@@ -78,6 +88,11 @@ const PaymentVerification = () => {
 
       // Recargar los pagos
       fetchPayments();
+      
+      // Llamar al callback si existe
+      if (onPaymentVerified) {
+        onPaymentVerified();
+      }
     } catch (error) {
       console.error('Error verifying payment:', error);
       toast({
