@@ -1,0 +1,29 @@
+
+{
+  "testimonios": {
+    "meta": {
+      "title": "Client Testimonials | Reviews about Discover Switzerland | Tours in Switzerland",
+      "description": "Read real opinions from clients who enjoyed our tours in Switzerland ✓ Verified reviews ✓ Private tours in Zurich, the Alps and more ✓ 5/5 star rating"
+    },
+    "title": "Verified Testimonials on TripAdvisor",
+    "slogan": "The voice of our clients",
+    "description": "At Discover Switzerland, we take pride in the quality of our service. All our reviews are verified by TripAdvisor, ensuring authentic opinions from real clients who have experienced our tours.",
+    "seeAllReviews": "See all our reviews on TripAdvisor",
+    "rating": "5.0 (432 reviews)",
+    "travelersChoice": {
+      "title": "TripAdvisor Travelers' Choice",
+      "subtitle": "Recognized among the top 10% of attractions worldwide",
+      "description": "We are proud to be recognized with the prestigious TripAdvisor Travelers' Choice award, which places us among the top 10% of attractions worldwide according to reviews and ratings from travelers around the globe."
+    },
+    "buttons": {
+      "readReviews": "Read our reviews",
+      "seeOurTours": "See our tours",
+      "submitTestimonial": "Submit your testimonial",
+      "writeOnTripAdvisor": "Write on TripAdvisor"
+    },
+    "callToAction": {
+      "title": "Have you traveled with us?",
+      "description": "We would love to hear about your experience. Your opinion helps us continue to improve and allows other travelers to learn firsthand what it's like to travel with Discover Switzerland."
+    }
+  }
+}

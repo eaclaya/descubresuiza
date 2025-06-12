@@ -1,0 +1,29 @@
+
+{
+  "testimonios": {
+    "meta": {
+      "title": "Testimonios de Clientes | Reseñas sobre Descubre Suiza | Tours en Suiza",
+      "description": "Lee opiniones reales de clientes que disfrutaron nuestros tours en Suiza ✓ Reseñas verificadas ✓ Tours privados en Zurich, los Alpes y más ✓ Calificación 5/5 estrellas"
+    },
+    "title": "Testimonios Verificados en TripAdvisor",
+    "slogan": "La voz de nuestros clientes",
+    "description": "En Descubre Suiza, nos enorgullecemos de la calidad de nuestro servicio. Todas nuestras reseñas están verificadas por TripAdvisor, garantizando opiniones auténticas de clientes reales que han vivido nuestros tours.",
+    "seeAllReviews": "Ver todas nuestras reseñas en TripAdvisor",
+    "rating": "5.0 (432 reseñas)",
+    "travelersChoice": {
+      "title": "TripAdvisor Travelers' Choice",
+      "subtitle": "Reconocidos entre el 10% mejor de atracciones mundiales",
+      "description": "Nos enorgullece ser reconocidos con el prestigioso premio TripAdvisor Travelers' Choice, que nos ubica entre el 10% mejor de atracciones a nivel mundial según las reseñas y calificaciones de viajeros de todo el mundo."
+    },
+    "buttons": {
+      "readReviews": "Leer nuestras reseñas",
+      "seeOurTours": "Ver nuestros tours",
+      "submitTestimonial": "Enviar tu testimonio",
+      "writeOnTripAdvisor": "Escribir en TripAdvisor"
+    },
+    "callToAction": {
+      "title": "¿Has viajado con nosotros?",
+      "description": "Nos encantaría conocer tu experiencia. Tu opinión nos ayuda a seguir mejorando y permite a otros viajeros conocer de primera mano cómo es viajar con Descubre Suiza."
+    }
+  }
+}
