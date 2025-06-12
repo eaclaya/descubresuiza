@@ -47,11 +47,11 @@ export const WelcomeHero = () => {
             <div className="flex items-center gap-2 mb-2">
               <Sparkles className="h-6 w-6 text-yellow-300" />
               <Badge className="bg-yellow-400 text-yellow-900 text-xs font-semibold">
-                Cliente Premium
+                Cliente Activo
               </Badge>
             </div>
             
-            <h1 className="text-3xl lg:text-4xl font-bold mb-2">
+            <h1 className="text-3xl lg:text-4xl font-bold mb-2 text-white">
               {getTimeOfDay()}, {getDisplayName()}
             </h1>
             
@@ -62,16 +62,16 @@ export const WelcomeHero = () => {
             
             <div className="flex flex-wrap gap-4 mb-6">
               <div className="flex items-center gap-2 bg-white bg-opacity-20 rounded-full px-4 py-2">
-                <Calendar className="h-4 w-4" />
-                <span className="text-sm font-medium">Próximo tour: 15 Dic</span>
+                <Calendar className="h-4 w-4 text-white" />
+                <span className="text-sm font-medium text-white">Próximo tour: 20 Ene</span>
               </div>
               <div className="flex items-center gap-2 bg-white bg-opacity-20 rounded-full px-4 py-2">
-                <MapPin className="h-4 w-4" />
-                <span className="text-sm font-medium">12 destinos visitados</span>
+                <MapPin className="h-4 w-4 text-white" />
+                <span className="text-sm font-medium text-white">3 destinos visitados</span>
               </div>
               <div className="flex items-center gap-2 bg-white bg-opacity-20 rounded-full px-4 py-2">
-                <Gift className="h-4 w-4" />
-                <span className="text-sm font-medium">340 puntos acumulados</span>
+                <Gift className="h-4 w-4 text-white" />
+                <span className="text-sm font-medium text-white">180 puntos acumulados</span>
               </div>
             </div>
             
