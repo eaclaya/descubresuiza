@@ -9,12 +9,13 @@ import { useToast } from '@/hooks/use-toast';
 
 interface PaymentData {
   id: string;
-  order_id: string;
+  tour_name: string;
   stripe_session_id: string;
   status: string;
   amount: number;
   created_at: string;
   updated_at: string;
+  customer_name?: string;
 }
 
 const PaymentVerification = () => {
@@ -29,8 +30,8 @@ const PaymentVerification = () => {
   const fetchPayments = async () => {
     try {
       const { data, error } = await supabase
-        .from('payments')
-        .select('*')
+        .from('orders')
+        .select('id, tour_name, stripe_session_id, status, amount, created_at, updated_at, customer_name')
         .order('created_at', { ascending: false });
 
       if (error) throw error;
@@ -47,11 +48,25 @@ const PaymentVerification = () => {
     }
   };
 
-  const verifyPayment = async (paymentId: string) => {
+  const verifyPayment = async (orderId: string) => {
     try {
+      // Buscar la orden para obtener el stripe_session_id
+      const { data: order, error: orderError } = await supabase
+        .from('orders')
+        .select('stripe_session_id')
+        .eq('id', orderId)
+        .single();
+
+      if (orderError || !order?.stripe_session_id) {
+        throw new Error('No se encontró la sesión de Stripe para esta orden');
+      }
+
       // Llamar a la función de Supabase para verificar el pago
       const { data, error } = await supabase.functions.invoke('verify-payment-status', {
-        body: { paymentId }
+        body: { 
+          quoteId: orderId,
+          sessionId: order.stripe_session_id 
+        }
       });
 
       if (error) throw error;
@@ -75,11 +90,13 @@ const PaymentVerification = () => {
 
   const getStatusIcon = (status: string) => {
     switch (status) {
+      case 'paid':
       case 'completed':
         return <CheckCircle className="h-4 w-4 text-green-600" />;
       case 'pending':
         return <Clock className="h-4 w-4 text-yellow-600" />;
       case 'failed':
+      case 'cancelled':
         return <AlertCircle className="h-4 w-4 text-red-600" />;
       default:
         return <CreditCard className="h-4 w-4 text-gray-600" />;
@@ -88,6 +105,7 @@ const PaymentVerification = () => {
 
   const getStatusBadge = (status: string) => {
     const variants = {
+      paid: 'default',
       completed: 'default',
       pending: 'secondary',
       failed: 'destructive',
@@ -99,6 +117,10 @@ const PaymentVerification = () => {
         {status}
       </Badge>
     );
+  };
+
+  const formatAmount = (amount: number) => {
+    return (amount / 100).toFixed(2); // Convertir de centavos a francos
   };
 
   if (loading) {
@@ -135,7 +157,10 @@ const PaymentVerification = () => {
                 <div className="flex items-center space-x-3">
                   {getStatusIcon(payment.status)}
                   <div>
-                    <p className="font-medium">Orden #{payment.order_id}</p>
+                    <p className="font-medium">{payment.tour_name}</p>
+                    {payment.customer_name && (
+                      <p className="text-sm text-gray-500">{payment.customer_name}</p>
+                    )}
                     <p className="text-sm text-gray-600">
                       {new Date(payment.created_at).toLocaleDateString()}
                     </p>
@@ -143,10 +168,10 @@ const PaymentVerification = () => {
                 </div>
                 <div className="flex items-center space-x-3">
                   <div className="text-right">
-                    <p className="font-medium">${payment.amount}</p>
+                    <p className="font-medium">CHF {formatAmount(payment.amount)}</p>
                     {getStatusBadge(payment.status)}
                   </div>
-                  {payment.status === 'pending' && (
+                  {payment.status === 'pending' && payment.stripe_session_id && (
                     <Button
                       size="sm"
                       onClick={() => verifyPayment(payment.id)}
