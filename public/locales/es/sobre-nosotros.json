@@ -1,0 +1,98 @@
+
+{
+  "sobreNosotros": {
+    "meta": {
+      "title": "Sobre Nosotros | Descubre Suiza | Tours y Experiencias",
+      "description": "Conoce más sobre Descubre Suiza ✓ Más de 15 años de experiencia en tours suizos ✓ Guías locales expertos ✓ Empresa comprometida con la excelencia y sostenibilidad"
+    },
+    "hero": {
+      "title": "Sobre Nosotros",
+      "description": "Más de 5 años creando experiencias únicas e inolvidables en los Alpes Suizos"
+    },
+    "story": {
+      "title": "Nuestra Historia",
+      "description1": "Nacimos en 2019 de la pasión por mostrar la belleza de Suiza a los viajeros de habla hispana. Desde entonces, hemos guiado a miles de personas a través de los paisajes más impresionantes de los Alpes Suizos.",
+      "description2": "Lo que comenzó como un pequeño equipo de guías locales apasionados por su país se ha convertido en la empresa de referencia para viajeros de todo el mundo que buscan descubrir la magia de Suiza.",
+      "description3": "Nuestra sede está en Zürich, pero operamos en toda Suiza, ofreciendo tours y experiencias que combinan los destinos más icónicos con esos rincones ocultos que solo los locales conocen.",
+      "stats": {
+        "experience": "Años de experiencia",
+        "tours": "Tours realizados",
+        "founded": "Año de fundación"
+      }
+    },
+    "values": {
+      "title": "Nuestros Valores",
+      "description": "Estos son los principios que guían nuestro trabajo cada día y nos comprometen a brindar experiencias excepcionales.",
+      "excellence": {
+        "title": "Excelencia en el servicio",
+        "description": "Nos esforzamos por superar las expectativas en cada detalle, con atención personalizada y un compromiso constante con la calidad.",
+        "points": [
+          "Atención meticulosa a cada detalle",
+          "Servicios adaptados a necesidades específicas"
+        ]
+      },
+      "nature": {
+        "title": "Respeto por la naturaleza",
+        "description": "Promovemos el turismo sostenible, respetando y preservando los impresionantes paisajes naturales de Suiza para las generaciones futuras.",
+        "points": [
+          "Prácticas de turismo sostenible",
+          "Colaboración con iniciativas de conservación"
+        ]
+      },
+      "culture": {
+        "title": "Pasión por compartir cultura",
+        "description": "Nos apasiona compartir las tradiciones, historia y forma de vida suiza de manera auténtica y accesible.",
+        "points": [
+          "Experiencias culturales auténticas",
+          "Guías con profundo conocimiento local"
+        ]
+      },
+      "innovation": {
+        "title": "Innovación constante",
+        "description": "Buscamos continuamente nuevas formas de mejorar y enriquecer nuestras experiencias de viaje, incorporando nuevas tecnologías y tendencias.",
+        "points": [
+          "Actualización constante de rutas y experiencias",
+          "Integración de tecnologías para mejorar la experiencia"
+        ]
+      }
+    },
+    "team": {
+      "title": "Nuestro Equipo",
+      "description": "Un grupo de profesionales apasionados por Suiza, con amplia experiencia y dedicación para ofrecer experiencias inolvidables.",
+      "stats": {
+        "professional": "Equipo profesional",
+        "experience": "Más de 5 años de experiencia combinada"
+      },
+      "cta": "Conoce a todo el equipo"
+    },
+    "testimonials": {
+      "title": "Lo que dicen nuestros clientes",
+      "description": "La satisfacción de nuestros clientes es nuestro mejor aval. Estas son algunas de sus experiencias.",
+      "reviews": [
+        {
+          "text": "Una experiencia maravillosa. Nuestro guía Jorge conocía cada rincón y nos mostró lugares que nunca habríamos encontrado por nuestra cuenta. Definitivamente volveremos.",
+          "author": "Laura & Pedro",
+          "location": "Madrid, España"
+        },
+        {
+          "text": "El viaje superó todas nuestras expectativas. La organización fue impecable y la atención personalizada. Sandra capturó momentos inolvidables que ahora son recuerdos atesorados.",
+          "author": "Familia Rodríguez",
+          "location": "Buenos Aires, Argentina"
+        },
+        {
+          "text": "He viajado mucho, pero pocas veces he encontrado un servicio tan profesional y amable. Álvaro conoce cada sendero de los Alpes y te hace sentir seguro en todo momento.",
+          "author": "Carlos Méndez",
+          "location": "Ciudad de México, México"
+        }
+      ]
+    },
+    "cta": {
+      "title": "¿Listo para descubrir Suiza con nosotros?",
+      "description": "Déjanos mostrarte la verdadera Suiza, con experiencias personalizadas adaptadas a tus intereses y necesidades.",
+      "buttons": {
+        "tours": "Ver nuestros tours",
+        "contact": "Contactar ahora"
+      }
+    }
+  }
+}

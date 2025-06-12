@@ -1,0 +1,98 @@
+
+{
+  "sobreNosotros": {
+    "meta": {
+      "title": "About Us | Discover Switzerland | Tours and Experiences",
+      "description": "Learn more about Discover Switzerland ✓ 15+ years of experience in Swiss tours ✓ Expert local guides ✓ Company committed to excellence and sustainability"
+    },
+    "hero": {
+      "title": "About Us",
+      "description": "Over 5 years creating unique and unforgettable experiences in the Swiss Alps"
+    },
+    "story": {
+      "title": "Our Story",
+      "description1": "We were born in 2019 from the passion to show the beauty of Switzerland to Spanish-speaking travelers. Since then, we have guided thousands of people through the most stunning landscapes of the Swiss Alps.",
+      "description2": "What started as a small team of local guides passionate about their country has grown to become the go-to company for travelers worldwide seeking to discover the magic of Switzerland.",
+      "description3": "Our headquarters are in Zürich, but we operate throughout Switzerland, offering tours and experiences that combine the most iconic destinations with those hidden gems that only locals know.",
+      "stats": {
+        "experience": "Years of experience",
+        "tours": "Tours delivered",
+        "founded": "Year founded"
+      }
+    },
+    "values": {
+      "title": "Our Values",
+      "description": "These are the principles that guide our work every day and commit us to delivering exceptional experiences.",
+      "excellence": {
+        "title": "Excellence in service",
+        "description": "We strive to exceed expectations in every detail, with personalized attention and an ongoing commitment to quality.",
+        "points": [
+          "Meticulous attention to every detail",
+          "Services tailored to specific needs"
+        ]
+      },
+      "nature": {
+        "title": "Respect for nature",
+        "description": "We promote sustainable tourism, respecting and preserving Switzerland's breathtaking natural scenery for future generations.",
+        "points": [
+          "Sustainable tourism practices",
+          "Collaboration with conservation initiatives"
+        ]
+      },
+      "culture": {
+        "title": "Passion for sharing culture",
+        "description": "We are passionate about sharing Swiss traditions, history, and way of life in an authentic and approachable way.",
+        "points": [
+          "Authentic cultural experiences",
+          "Guides with deep local knowledge"
+        ]
+      },
+      "innovation": {
+        "title": "Constant innovation",
+        "description": "We continuously seek new ways to enhance and enrich our travel experiences, incorporating new technologies and trends.",
+        "points": [
+          "Constantly updating routes and experiences",
+          "Integration of technologies to improve the experience"
+        ]
+      }
+    },
+    "team": {
+      "title": "Our Team",
+      "description": "A group of professionals passionate about Switzerland, with ample experience and dedication to offering unforgettable experiences.",
+      "stats": {
+        "professional": "Professional team",
+        "experience": "5+ years combined experience"
+      },
+      "cta": "Meet the whole team"
+    },
+    "testimonials": {
+      "title": "What our clients say",
+      "description": "Our clients' satisfaction is our best endorsement. These are some of their experiences.",
+      "reviews": [
+        {
+          "text": "A wonderful experience. Our guide Jorge knew every corner and showed us places we would never have found on our own. We will definitely come back.",
+          "author": "Laura & Pedro",
+          "location": "Madrid, Spain"
+        },
+        {
+          "text": "The trip exceeded all our expectations. The organization was impeccable and the personalized attention. Sandra captured unforgettable moments that are now treasured memories.",
+          "author": "Rodríguez Family",
+          "location": "Buenos Aires, Argentina"
+        },
+        {
+          "text": "I've traveled a lot, but rarely have I found such a professional and friendly service. Álvaro knows every path in the Alps and makes you feel safe at all times.",
+          "author": "Carlos Méndez",
+          "location": "Mexico City, Mexico"
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ready to discover Switzerland with us?",
+      "description": "Let us show you the real Switzerland, with personalized experiences adapted to your interests and needs.",
+      "buttons": {
+        "tours": "See our tours",
+        "contact": "Contact now"
+      }
+    }
+  }
+}
