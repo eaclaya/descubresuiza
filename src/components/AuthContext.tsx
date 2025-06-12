@@ -37,7 +37,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Función para verificar si el usuario es admin usando la nueva función de BD
+  // Enhanced function to check admin status using the secure database function
   const checkAdminStatus = async (currentUser: User) => {
     try {
       const { data, error } = await supabase.rpc('is_current_user_admin');
@@ -45,13 +45,53 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (error) {
         console.error('Error checking admin status:', error);
         setIsAdmin(false);
+        
+        // Log security event for failed admin check
+        await supabase.rpc('log_security_event', {
+          event_user_id: currentUser.id,
+          event_action: 'ADMIN_CHECK_FAILED',
+          event_details: {
+            error: error.message,
+            timestamp: new Date().toISOString(),
+            user_agent: navigator.userAgent
+          },
+          event_severity: 'warning'
+        });
         return;
       }
       
-      setIsAdmin(data || false);
+      const adminStatus = data || false;
+      setIsAdmin(adminStatus);
+      
+      // Log admin access for security monitoring
+      if (adminStatus) {
+        await supabase.rpc('log_security_event', {
+          event_user_id: currentUser.id,
+          event_action: 'ADMIN_ACCESS_VERIFIED',
+          event_details: {
+            timestamp: new Date().toISOString(),
+            user_agent: navigator.userAgent,
+            url: window.location.href
+          },
+          event_severity: 'info'
+        });
+      }
+      
     } catch (error) {
       console.error('Error in checkAdminStatus:', error);
       setIsAdmin(false);
+      
+      // Log critical security error
+      await supabase.rpc('log_security_event', {
+        event_user_id: currentUser.id,
+        event_action: 'ADMIN_CHECK_CRITICAL_ERROR',
+        event_details: {
+          error: String(error),
+          timestamp: new Date().toISOString(),
+          user_agent: navigator.userAgent
+        },
+        event_severity: 'error'
+      });
     }
   };
 
@@ -69,7 +109,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setSession(data.session);
         setUser(data.session?.user || null);
         
-        // Verificar estado de admin si hay usuario
+        // Verify admin status if user exists
         if (data.session?.user) {
           await checkAdminStatus(data.session.user);
         } else {
@@ -99,8 +139,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         
         setLoading(false);
         
-        // Manejar eventos de autenticación
-        if (event === 'SIGNED_IN') {
+        // Enhanced auth event logging
+        if (event === 'SIGNED_IN' && session?.user) {
+          await supabase.rpc('log_security_event', {
+            event_user_id: session.user.id,
+            event_action: 'USER_SIGNED_IN',
+            event_details: {
+              timestamp: new Date().toISOString(),
+              user_agent: navigator.userAgent,
+              ip_address: 'client-side' // Will be populated by edge function if available
+            },
+            event_severity: 'info'
+          });
+          
           toast({
             title: "¡Bienvenido!",
             description: "Has iniciado sesión correctamente",
@@ -143,12 +194,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signIn = async (email: string, password: string): Promise<{ error?: string }> => {
     try {
       setLoading(true);
+      
+      // Enhanced sign-in with security logging
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
 
       if (error) {
+        // Log failed login attempt
+        await supabase.rpc('log_security_event', {
+          event_user_id: null,
+          event_action: 'LOGIN_FAILED',
+          event_details: {
+            email: email,
+            error: error.message,
+            timestamp: new Date().toISOString(),
+            user_agent: navigator.userAgent
+          },
+          event_severity: 'warning'
+        });
+        
         return { error: error.message };
       }
 
@@ -159,7 +225,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         await checkAdminStatus(data.user);
       }
       
-      // No navegar aquí para login secreto
+      // Only navigate if not accessing admin routes (for secret admin login)
       if (!window.location.pathname.includes('/admin/')) {
         navigate('/dashboard');
       }
@@ -167,6 +233,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       return {};
     } catch (error: any) {
       const errorMessage = error.message || 'Error al iniciar sesión';
+      
+      // Log critical authentication error
+      await supabase.rpc('log_security_event', {
+        event_user_id: null,
+        event_action: 'LOGIN_CRITICAL_ERROR',
+        event_details: {
+          email: email,
+          error: errorMessage,
+          timestamp: new Date().toISOString(),
+          user_agent: navigator.userAgent
+        },
+        event_severity: 'error'
+      });
+      
       toast({
         variant: "destructive",
         title: "Error al iniciar sesión",
@@ -183,10 +263,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signUp = async (email: string, password: string, name?: string) => {
     try {
       setLoading(true);
+      
+      // Enhanced sign-up with proper email redirect and security
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
+          emailRedirectTo: `${window.location.origin}/dashboard`,
           data: {
             name: name || '',
             first_name: name?.split(' ')[0] || '',
@@ -198,6 +281,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (error) throw error;
 
       if (data.user) {
+        // Log successful registration
+        await supabase.rpc('log_security_event', {
+          event_user_id: data.user.id,
+          event_action: 'USER_REGISTERED',
+          event_details: {
+            email: email,
+            timestamp: new Date().toISOString(),
+            user_agent: navigator.userAgent,
+            needs_confirmation: !data.user.email_confirmed_at
+          },
+          event_severity: 'info'
+        });
+        
         toast({
           title: "Registro exitoso",
           description: "Tu cuenta ha sido creada correctamente. Verifica tu correo electrónico para confirmarla.",
@@ -205,6 +301,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         });
       }
     } catch (error: any) {
+      // Log registration error
+      await supabase.rpc('log_security_event', {
+        event_user_id: null,
+        event_action: 'REGISTRATION_FAILED',
+        event_details: {
+          email: email,
+          error: error.message,
+          timestamp: new Date().toISOString(),
+          user_agent: navigator.userAgent
+        },
+        event_severity: 'warning'
+      });
+      
       toast({
         variant: "destructive",
         title: "Error al registrarse",
@@ -220,6 +329,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signOut = async () => {
     try {
       setLoading(true);
+      
+      // Log sign out event before clearing user state
+      if (user) {
+        await supabase.rpc('log_security_event', {
+          event_user_id: user.id,
+          event_action: 'USER_SIGNED_OUT',
+          event_details: {
+            timestamp: new Date().toISOString(),
+            user_agent: navigator.userAgent
+          },
+          event_severity: 'info'
+        });
+      }
+      
       await supabase.auth.signOut();
       setUser(null);
       setSession(null);

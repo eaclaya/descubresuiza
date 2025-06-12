@@ -26,8 +26,8 @@ export const useSecureAdminAccess = () => {
       setSessionExpiry(expiry);
       setIsSecure(true);
 
-      // Log admin access
-      logSecurityEvent('ADMIN_ACCESS_GRANTED', 'info');
+      // Enhanced security logging for admin access
+      logSecurityEvent('ADMIN_SESSION_STARTED', 'info');
     } else {
       setIsSecure(false);
       setSessionExpiry(null);
@@ -43,7 +43,11 @@ export const useSecureAdminAccess = () => {
           event_details: {
             timestamp: new Date().toISOString(),
             user_agent: navigator.userAgent,
-            url: window.location.href
+            url: window.location.href,
+            session_info: {
+              admin_verified: isAdmin,
+              session_expiry: sessionExpiry
+            }
           },
           event_severity: severity
         });
@@ -78,11 +82,26 @@ export const useSecureAdminAccess = () => {
     };
   };
 
+  const checkSessionValidity = (): boolean => {
+    if (!sessionExpiry) return false;
+    return Date.now() < sessionExpiry;
+  };
+
+  const extendSession = () => {
+    if (user && isAdmin) {
+      const newExpiry = Date.now() + SECURITY_CONFIG.sessionTimeout;
+      setSessionExpiry(newExpiry);
+      logSecurityEvent('ADMIN_SESSION_EXTENDED', 'info');
+    }
+  };
+
   return {
     isSecure,
     sessionExpiry,
     logSecurityEvent,
     validatePasswordStrength,
+    checkSessionValidity,
+    extendSession,
     securityConfig: SECURITY_CONFIG
   };
 };
