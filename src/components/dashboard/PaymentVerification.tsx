@@ -60,10 +60,10 @@ export const PaymentVerification: React.FC<PaymentVerificationProps> = ({
   }
 
   return (
-    <Card className="border-blue-200">
-      <CardHeader>
+    <Card className="border-blue-200 shadow-lg">
+      <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50">
         <CardTitle className="flex items-center gap-2">
-          {verificationStatus === 'verifying' && <Loader2 className="h-5 w-5 animate-spin" />}
+          {verificationStatus === 'verifying' && <Loader2 className="h-5 w-5 animate-spin text-blue-600" />}
           {verificationStatus === 'paid' && <CheckCircle className="h-5 w-5 text-green-600" />}
           {verificationStatus === 'pending' && <RefreshCw className="h-5 w-5 text-blue-600" />}
           {verificationStatus === 'failed' && <XCircle className="h-5 w-5 text-red-600" />}
@@ -71,30 +71,41 @@ export const PaymentVerification: React.FC<PaymentVerificationProps> = ({
           Verificación de Pago
         </CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="pt-6">
         {verificationStatus === 'verifying' && (
-          <div className="text-center">
-            <p className="text-gray-600 mb-2">Verificando estado del pago...</p>
+          <div className="text-center animate-pulse">
+            <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
+              <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+            </div>
+            <p className="text-gray-600 mb-2 font-medium">Verificando estado del pago...</p>
+            <p className="text-sm text-gray-500">Esto puede tomar unos segundos</p>
           </div>
         )}
 
         {verificationStatus === 'paid' && (
           <div className="text-center">
-            <p className="text-green-600 font-medium mb-2">¡Pago procesado exitosamente!</p>
-            <p className="text-sm text-gray-600">Tu oferta ha sido marcada como pagada.</p>
+            <div className="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
+              <CheckCircle className="h-8 w-8 text-green-600" />
+            </div>
+            <p className="text-green-600 font-bold text-lg mb-2">¡Pago procesado exitosamente!</p>
+            <p className="text-sm text-gray-600">Tu oferta ha sido marcada como pagada y recibirás una confirmación por email.</p>
           </div>
         )}
 
         {verificationStatus === 'pending' && (
           <div className="text-center">
-            <p className="text-blue-600 font-medium mb-2">Pago pendiente</p>
+            <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
+              <RefreshCw className="h-8 w-8 text-blue-600" />
+            </div>
+            <p className="text-blue-600 font-medium text-lg mb-2">Pago en proceso</p>
             <p className="text-sm text-gray-600 mb-4">
-              El pago aún está en proceso. Puedes verificar nuevamente en unos minutos.
+              El pago está siendo procesado. Puedes verificar nuevamente en unos minutos.
             </p>
             <Button 
               variant="outline" 
               onClick={() => verifyPayment(true)}
               disabled={verificationStatus === 'verifying'}
+              className="border-blue-600 text-blue-600 hover:bg-blue-50"
             >
               <RefreshCw className="h-4 w-4 mr-2" />
               Verificar Nuevamente
@@ -104,13 +115,17 @@ export const PaymentVerification: React.FC<PaymentVerificationProps> = ({
 
         {verificationStatus === 'failed' && (
           <div className="text-center">
-            <p className="text-red-600 font-medium mb-2">Error en la verificación</p>
+            <div className="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
+              <XCircle className="h-8 w-8 text-red-600" />
+            </div>
+            <p className="text-red-600 font-medium text-lg mb-2">Error en la verificación</p>
             <p className="text-sm text-gray-600 mb-4">
-              No se pudo verificar el estado del pago. Inténtalo de nuevo.
+              No se pudo verificar el estado del pago. Por favor, contacta con nuestro soporte si el problema persiste.
             </p>
             <Button 
               variant="outline" 
               onClick={() => verifyPayment(true)}
+              className="border-red-600 text-red-600 hover:bg-red-50"
             >
               <RefreshCw className="h-4 w-4 mr-2" />
               Intentar Nuevamente
