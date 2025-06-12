@@ -1,60 +1,64 @@
+
 import React from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
 import PageLayout from "@/components/PageLayout";
+import { useTranslation } from 'react-i18next';
 
 const FAQ = () => {
+  const { t } = useTranslation();
+
   const faqs = [
     {
-      question: "What is your cancellation policy?",
-      answer: "We offer a flexible cancellation policy:\n\n- Cancel up to 24 hours before: full refund\n- Less than 24 hours: no refund\n\nFor special cases (illness, etc.), please contact us so we can evaluate your situation."
+      question: t('faq.cancellation.question'),
+      answer: t('faq.cancellation.answer')
     },
     {
-      question: "In which languages are tours offered?",
-      answer: "We have multilingual guides who speak Spanish, English, French, Italian, and Arabic. Let us know your language preference when booking."
+      question: t('faq.languages.question'),
+      answer: t('faq.languages.answer')
     },
     {
-      question: "What does the tour price include?",
-      answer: "Prices typically include transportation, accommodation (for multi-day tours), entry tickets to attractions, and a tour guide. See each tour's description for specific details."
+      question: t('faq.pricing.question'),
+      answer: t('faq.pricing.answer')
     },
     {
-      question: "How can I book a tour?",
-      answer: "You can book directly through our website. Select your desired tour, choose the date and number of participants, and follow the steps to complete your reservation."
+      question: t('faq.booking.question'),
+      answer: t('faq.booking.answer')
     },
     {
-      question: "Is it safe to travel in Switzerland?",
-      answer: "Switzerland is one of the safest countries in the world. Nevertheless, we recommend taking basic precautions, such as taking care of your belongings and following safety guidance."
+      question: t('faq.safety.question'),
+      answer: t('faq.safety.answer')
     },
     {
-      question: "What should I bring to a tour?",
-      answer: "We recommend bringing comfortable clothing suitable for the weather, appropriate footwear for walking, sunscreen, a hat, sunglasses, and a water bottle. Don't forget your camera to capture the best moments."
+      question: t('faq.preparation.question'),
+      answer: t('faq.preparation.answer')
     },
     {
-      question: "Do you offer private tours?",
-      answer: "Yes, we offer private tours tailored to your needs and preferences. Contact us for more information and to request a personalized quote."
+      question: t('faq.private.question'),
+      answer: t('faq.private.answer')
     },
     {
-      question: "What safety measures are implemented due to COVID-19?",
-      answer: "We have implemented additional safety protocols to protect our clients and guides, including the use of face masks, regular vehicle disinfection, and compliance with social distancing guidelines."
+      question: t('faq.covid.question'),
+      answer: t('faq.covid.answer')
     },
     {
-      question: "Can I request a custom tour?",
-      answer: "Absolutely! We specialize in creating unique, personalized experiences. Just contact us with your ideas and we will take care of the rest."
+      question: t('faq.custom.question'),
+      answer: t('faq.custom.answer')
     },
     {
-      question: "How can I contact you if I have a question?",
-      answer: "You can contact us through our online contact form, by email at info@descubresuiza.com, or by phone at +41766242662. We're here to help you!"
+      question: t('faq.contact.question'),
+      answer: t('faq.contact.answer')
     }
   ];
 
   return (
     <PageLayout>
       <Helmet>
-        <title>Frequently Asked Questions | Discover Switzerland</title>
+        <title>{t('faq.meta.title')}</title>
         <meta
           name="description"
-          content="Find answers to the most common questions about our tours and services in Switzerland. Information about bookings, cancellations, languages and more."
+          content={t('faq.meta.description')}
         />
       </Helmet>
 
@@ -63,7 +67,7 @@ const FAQ = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto">
               <h1 className="text-4xl font-bold text-gray-900 mb-8 text-center">
-                Frequently Asked Questions
+                {t('faq.title')}
               </h1>
 
               <Accordion type="single" collapsible className="w-full">
