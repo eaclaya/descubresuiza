@@ -37,7 +37,11 @@ export const useAdminQuotesForUser = () => {
           throw error;
         }
         
-        return data || [];
+        // Asegurar que el status tenga el tipo correcto
+        return (data || []).map(quote => ({
+          ...quote,
+          status: quote.status as 'pending' | 'sent' | 'accepted' | 'rejected' | 'paid' | 'expired'
+        }));
       } catch (err) {
         console.error('Error in admin quotes query:', err);
         throw err;
