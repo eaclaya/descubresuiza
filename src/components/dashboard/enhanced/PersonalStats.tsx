@@ -1,155 +1,211 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 import { 
   TrendingUp, 
+  Award, 
   MapPin, 
-  Heart, 
+  Star,
+  Wallet,
   Calendar,
-  Award,
-  Users,
-  Clock,
-  Star
+  Trophy,
+  Target
 } from 'lucide-react';
+import { useUserStats } from '@/hooks/useUserStats';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export const PersonalStats = () => {
-  // Datos más realistas basados en un usuario típico
-  const stats = {
-    toursCompleted: 3,
-    toursGoal: 6,
-    favoriteDestinations: ['Interlaken', 'Zermatt', 'Grindelwald'],
-    totalSpent: 1250,
-    loyaltyPoints: 180,
-    nextReward: 250,
-    averageRating: 4.7,
-    totalReviews: 3,
-    savedAmount: 320,
-    memberSince: '2024'
-  };
+  const stats = useUserStats();
 
-  const progressPercentage = (stats.toursCompleted / stats.toursGoal) * 100;
-  const loyaltyProgress = (stats.loyaltyPoints / stats.nextReward) * 100;
+  if (stats.loading) {
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[...Array(4)].map((_, i) => (
+          <Card key={i} className="shadow-lg border-0">
+            <CardHeader className="pb-3">
+              <Skeleton className="h-4 w-24" />
+            </CardHeader>
+            <CardContent>
+              <Skeleton className="h-8 w-16 mb-2" />
+              <Skeleton className="h-3 w-full" />
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    );
+  }
+
+  // Calcular progreso hacia próximo nivel de fidelidad
+  const nextLevelPoints = Math.ceil(stats.loyaltyPoints / 100) * 100 + 100;
+  const progressToNext = ((stats.loyaltyPoints % 100) / 100) * 100;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      {/* Tours Progress */}
-      <Card className="shadow-lg border-0 bg-gradient-to-br from-blue-50 to-indigo-100">
-        <CardHeader className="pb-4">
-          <CardTitle className="flex items-center gap-2 text-lg text-blue-800">
-            <TrendingUp className="h-5 w-5" />
-            Progreso de Tours 2024
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            <div className="flex justify-between items-center">
-              <span className="text-3xl font-bold text-blue-900">{stats.toursCompleted}</span>
-              <span className="text-sm text-blue-700">de {stats.toursGoal} tours planeados</span>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* Progreso de Tours */}
+      <Card className="shadow-lg border-0 bg-gradient-to-br from-white to-blue-50 hover:shadow-xl transition-all duration-200">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-lg font-medium flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Target className="h-5 w-5 text-blue-600" />
+              <span className="text-blue-900">Progreso de Tours 2024</span>
             </div>
-            <Progress value={progressPercentage} className="h-3" />
-            <p className="text-sm text-blue-700">
-              ¡Vas por buen camino! {stats.toursGoal - stats.toursCompleted} tours más para alcanzar tu meta.
-            </p>
-            <Badge variant="secondary" className="bg-blue-100 text-blue-800">
-              Miembro desde {stats.memberSince}
+            <Badge className="bg-blue-100 text-blue-800 text-xs">
+              {stats.completedTours > 0 ? 'Activo' : 'Nuevo'}
             </Badge>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Loyalty Points */}
-      <Card className="shadow-lg border-0 bg-gradient-to-br from-purple-50 to-pink-100">
-        <CardHeader className="pb-4">
-          <CardTitle className="flex items-center gap-2 text-lg text-purple-800">
-            <Award className="h-5 w-5" />
-            Programa de Fidelidad
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
-            <div className="flex justify-between items-center">
-              <span className="text-3xl font-bold text-purple-900">{stats.loyaltyPoints}</span>
-              <span className="text-sm text-purple-700">puntos acumulados</span>
-            </div>
-            <Progress value={loyaltyProgress} className="h-3" />
-            <p className="text-sm text-purple-700">
-              {stats.nextReward - stats.loyaltyPoints} puntos para obtener tu próximo descuento del 10%
+          <div className="text-center mb-4">
+            <span className="text-4xl font-bold text-blue-600">{stats.completedTours}</span>
+            <span className="text-gray-500 ml-2">
+              {stats.completedTours === 0 ? 'tours por completar' : 
+               stats.completedTours === 1 ? 'tour completado' : 'tours completados'}
+            </span>
+          </div>
+          
+          {stats.completedTours === 0 ? (
+            <p className="text-sm text-gray-600 text-center">
+              ¡Comienza tu aventura suiza! Explora nuestros tours disponibles.
             </p>
-            <Badge variant="secondary" className="bg-purple-100 text-purple-800">
-              ¡Has ahorrado CHF {stats.savedAmount} este año!
-            </Badge>
-          </div>
+          ) : (
+            <>
+              <Progress value={Math.min((stats.completedTours / 6) * 100, 100)} className="mb-2" />
+              <p className="text-sm text-gray-600 text-center">
+                {stats.completedTours < 6 
+                  ? `${6 - stats.completedTours} tours más para alcanzar el nivel oro`
+                  : '¡Felicidades! Has alcanzado el nivel oro'
+                }
+              </p>
+            </>
+          )}
         </CardContent>
       </Card>
 
-      {/* Spending Summary */}
-      <Card className="shadow-lg border-0 bg-gradient-to-br from-green-50 to-emerald-100">
-        <CardHeader className="pb-4">
-          <CardTitle className="flex items-center gap-2 text-lg text-green-800">
-            <Calendar className="h-5 w-5" />
-            Resumen de Inversión
+      {/* Programa de Fidelidad */}
+      <Card className="shadow-lg border-0 bg-gradient-to-br from-white to-purple-50 hover:shadow-xl transition-all duration-200">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-lg font-medium flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Award className="h-5 w-5 text-purple-600" />
+              <span className="text-purple-900">Programa de Fidelidad</span>
+            </div>
+            {stats.memberSince && (
+              <Badge className="bg-purple-100 text-purple-800 text-xs">
+                Miembro desde {stats.memberSince}
+              </Badge>
+            )}
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-green-900">CHF {stats.totalSpent.toLocaleString()}</div>
-              <div className="text-sm text-green-700">Total invertido</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-green-900">CHF {Math.round(stats.totalSpent / stats.toursCompleted)}</div>
-              <div className="text-sm text-green-700">Promedio por tour</div>
-            </div>
+          <div className="text-center mb-4">
+            <span className="text-4xl font-bold text-purple-600">{stats.loyaltyPoints}</span>
+            <span className="text-gray-500 ml-2">puntos acumulados</span>
           </div>
-          <div className="mt-4 pt-4 border-t border-green-200">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-green-700">Próximo tour estimado:</span>
-              <span className="font-semibold text-green-900">Febrero 2025</span>
-            </div>
-          </div>
+          
+          {stats.loyaltyPoints === 0 ? (
+            <p className="text-sm text-gray-600 text-center">
+              Acumula puntos con cada tour reservado. ¡1 punto por cada CHF gastado!
+            </p>
+          ) : (
+            <>
+              <Progress value={progressToNext} className="mb-2" />
+              <p className="text-sm text-gray-600 text-center">
+                {100 - (stats.loyaltyPoints % 100)} puntos para obtener tu próximo descuento del 10%
+              </p>
+              {stats.totalSpent > 0 && (
+                <p className="text-xs text-green-600 text-center mt-2">
+                  ¡Has ahorrado CHF {Math.floor(stats.loyaltyPoints / 100) * 10} este año!
+                </p>
+              )}
+            </>
+          )}
         </CardContent>
       </Card>
 
-      {/* Experiences & Reviews */}
-      <Card className="shadow-lg border-0 bg-gradient-to-br from-orange-50 to-red-100">
-        <CardHeader className="pb-4">
-          <CardTitle className="flex items-center gap-2 text-lg text-orange-800">
-            <Star className="h-5 w-5" />
-            Mis Experiencias
+      {/* Resumen de Inversión */}
+      <Card className="shadow-lg border-0 bg-gradient-to-br from-white to-green-50 hover:shadow-xl transition-all duration-200">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-lg font-medium flex items-center">
+            <Wallet className="mr-2 h-5 w-5 text-green-600" />
+            <span className="text-green-900">Resumen de Inversión</span>
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-orange-900 flex items-center justify-center gap-1">
-                  {stats.averageRating}
-                  <Star className="h-4 w-4 fill-orange-400 text-orange-400" />
+          <div className="space-y-3">
+            <div className="text-center">
+              <span className="text-3xl font-bold text-green-600">
+                CHF {stats.totalSpent.toFixed(0)}
+              </span>
+              <p className="text-sm text-gray-500">Total invertido</p>
+            </div>
+            
+            {stats.totalOrders > 0 ? (
+              <>
+                <div className="text-center">
+                  <span className="text-xl font-semibold text-gray-700">
+                    CHF {stats.averageSpent.toFixed(0)}
+                  </span>
+                  <p className="text-xs text-gray-500">Promedio por tour</p>
                 </div>
-                <div className="text-sm text-orange-700">Calificación promedio</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-orange-900">{stats.totalReviews}</div>
-                <div className="text-sm text-orange-700">Reseñas escritas</div>
-              </div>
-            </div>
-            <div className="space-y-2">
-              <h4 className="text-sm font-semibold text-orange-800">Destinos favoritos:</h4>
-              <div className="flex flex-wrap gap-1">
-                {stats.favoriteDestinations.map((destination, index) => (
-                  <Badge 
-                    key={destination} 
-                    variant="secondary" 
-                    className="bg-orange-100 text-orange-800 text-xs"
-                  >
-                    {destination}
-                  </Badge>
-                ))}
-              </div>
-            </div>
+                
+                {stats.upcomingReservations > 0 && (
+                  <p className="text-xs text-blue-600 text-center">
+                    Próximo tour estimado: En proceso
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="text-sm text-gray-600 text-center">
+                Aún no has realizado ninguna reserva. ¡Explora nuestras ofertas!
+              </p>
+            )}
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Mis Experiencias */}
+      <Card className="shadow-lg border-0 bg-gradient-to-br from-white to-yellow-50 hover:shadow-xl transition-all duration-200">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-lg font-medium flex items-center">
+            <Star className="mr-2 h-5 w-5 text-yellow-600" />
+            <span className="text-yellow-900">Mis Experiencias</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {stats.totalReviews > 0 ? (
+            <div className="space-y-3">
+              <div className="text-center">
+                <span className="text-3xl font-bold text-yellow-600">
+                  {stats.averageRating.toFixed(1)}
+                </span>
+                <p className="text-sm text-gray-500">Calificación promedio</p>
+              </div>
+              
+              <div className="text-center">
+                <span className="text-xl font-semibold text-gray-700">
+                  {stats.totalReviews}
+                </span>
+                <p className="text-xs text-gray-500">
+                  {stats.totalReviews === 1 ? 'Reseña escrita' : 'Reseñas escritas'}
+                </p>
+              </div>
+              
+              {stats.favoritesCount > 0 && (
+                <p className="text-xs text-pink-600 text-center">
+                  {stats.favoritesCount} {stats.favoritesCount === 1 ? 'destino favorito' : 'destinos favoritos'}
+                </p>
+              )}
+            </div>
+          ) : (
+            <div className="text-center">
+              <Calendar className="h-12 w-12 text-gray-300 mx-auto mb-3" />
+              <p className="text-sm text-gray-600">
+                ¡Completa tu primer tour para comenzar a acumular experiencias!
+              </p>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

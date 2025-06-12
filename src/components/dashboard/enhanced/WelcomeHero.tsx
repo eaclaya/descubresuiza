@@ -9,14 +9,17 @@ import {
   Calendar,
   Gift,
   Camera,
-  Mountain
+  Mountain,
+  Plus
 } from 'lucide-react';
 import { useAuth } from '@/components/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { useUserStats } from '@/hooks/useUserStats';
 
 export const WelcomeHero = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const stats = useUserStats();
 
   const getTimeOfDay = () => {
     const hour = new Date().getHours();
@@ -30,6 +33,20 @@ export const WelcomeHero = () => {
       return user.user_metadata.first_name;
     }
     return 'Aventurero';
+  };
+
+  const getNextTourDate = () => {
+    if (stats.upcomingReservations > 0) {
+      return 'Próximamente';
+    }
+    return null;
+  };
+
+  const getWelcomeMessage = () => {
+    if (stats.totalOrders === 0) {
+      return 'Tu aventura suiza está a punto de comenzar. Descubre paisajes únicos y crea recuerdos inolvidables con nuestros tours personalizados.';
+    }
+    return 'Tu próxima aventura suiza te está esperando. Descubre paisajes únicos, vive experiencias inolvidables y crea recuerdos que durarán toda la vida.';
   };
 
   return (
@@ -47,7 +64,7 @@ export const WelcomeHero = () => {
             <div className="flex items-center gap-2 mb-2">
               <Sparkles className="h-6 w-6 text-yellow-300" />
               <Badge className="bg-yellow-400 text-yellow-900 text-xs font-semibold">
-                Cliente Activo
+                {stats.totalOrders > 0 ? 'Cliente Activo' : 'Nuevo Miembro'}
               </Badge>
             </div>
             
@@ -56,22 +73,31 @@ export const WelcomeHero = () => {
             </h1>
             
             <p className="text-red-100 text-lg mb-6 max-w-2xl">
-              Tu próxima aventura suiza te está esperando. Descubre paisajes únicos, 
-              vive experiencias inolvidables y crea recuerdos que durarán toda la vida.
+              {getWelcomeMessage()}
             </p>
             
             <div className="flex flex-wrap gap-4 mb-6">
-              <div className="flex items-center gap-2 bg-white bg-opacity-20 rounded-full px-4 py-2">
-                <Calendar className="h-4 w-4 text-white" />
-                <span className="text-sm font-medium text-white">Próximo tour: 20 Ene</span>
-              </div>
+              {getNextTourDate() && (
+                <div className="flex items-center gap-2 bg-white bg-opacity-20 rounded-full px-4 py-2">
+                  <Calendar className="h-4 w-4 text-white" />
+                  <span className="text-sm font-medium text-white">
+                    Próximo tour: {getNextTourDate()}
+                  </span>
+                </div>
+              )}
+              
               <div className="flex items-center gap-2 bg-white bg-opacity-20 rounded-full px-4 py-2">
                 <MapPin className="h-4 w-4 text-white" />
-                <span className="text-sm font-medium text-white">3 destinos visitados</span>
+                <span className="text-sm font-medium text-white">
+                  {stats.completedTours} {stats.completedTours === 1 ? 'destino visitado' : 'destinos visitados'}
+                </span>
               </div>
+              
               <div className="flex items-center gap-2 bg-white bg-opacity-20 rounded-full px-4 py-2">
                 <Gift className="h-4 w-4 text-white" />
-                <span className="text-sm font-medium text-white">180 puntos acumulados</span>
+                <span className="text-sm font-medium text-white">
+                  {stats.loyaltyPoints} puntos acumulados
+                </span>
               </div>
             </div>
             
@@ -81,16 +107,28 @@ export const WelcomeHero = () => {
                 onClick={() => navigate('/tours')}
               >
                 <Camera className="h-4 w-4 mr-2" />
-                Explorar Tours
+                {stats.totalOrders === 0 ? 'Descubrir Tours' : 'Explorar Tours'}
               </Button>
-              <Button 
-                variant="outline" 
-                className="border-white text-white hover:bg-white hover:text-red-600 font-semibold"
-                onClick={() => navigate('/dashboard?tab=admin-quotes')}
-              >
-                <Gift className="h-4 w-4 mr-2" />
-                Ver Ofertas
-              </Button>
+              
+              {stats.totalOrders === 0 ? (
+                <Button 
+                  variant="outline" 
+                  className="border-white text-white hover:bg-white hover:text-red-600 font-semibold"
+                  onClick={() => navigate('/tours/personalizado')}
+                >
+                  <Plus className="h-4 w-4 mr-2" />
+                  Tour Personalizado
+                </Button>
+              ) : (
+                <Button 
+                  variant="outline" 
+                  className="border-white text-white hover:bg-white hover:text-red-600 font-semibold"
+                  onClick={() => navigate('/dashboard?tab=admin-quotes')}
+                >
+                  <Gift className="h-4 w-4 mr-2" />
+                  Ver Ofertas
+                </Button>
+              )}
             </div>
           </div>
           
@@ -98,7 +136,9 @@ export const WelcomeHero = () => {
           <div className="hidden lg:flex items-center justify-center w-64 h-48 bg-white bg-opacity-10 rounded-2xl mt-4 lg:mt-0">
             <div className="text-center">
               <Mountain className="h-16 w-16 mx-auto mb-2 text-white opacity-60" />
-              <p className="text-sm text-red-100">¡Tu aventura te espera!</p>
+              <p className="text-sm text-red-100">
+                {stats.totalOrders === 0 ? '¡Tu primera aventura te espera!' : '¡Tu aventura te espera!'}
+              </p>
             </div>
           </div>
         </div>

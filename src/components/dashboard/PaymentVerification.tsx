@@ -48,7 +48,6 @@ export const PaymentVerification: React.FC<PaymentVerificationProps> = ({
     }
   };
 
-  // Auto-verify on component mount if sessionId is provided (coming back from Stripe)
   useEffect(() => {
     if (sessionId && verificationStatus === 'idle') {
       verifyPayment(false);
