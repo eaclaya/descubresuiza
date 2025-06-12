@@ -799,12 +799,10 @@ export type Database = {
         }[]
       }
       user_has_role: {
-        Args:
-          | { user_id: number; role_name: string }
-          | {
-              user_id: string
-              role_name: Database["public"]["Enums"]["app_role"]
-            }
+        Args: {
+          user_id: string
+          role_name: Database["public"]["Enums"]["app_role"]
+        }
         Returns: boolean
       }
       validate_admin_role: {
