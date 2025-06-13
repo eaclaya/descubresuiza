@@ -12,6 +12,8 @@ import ProfileEditor from "@/components/dashboard/ProfileEditor";
 import { AdminQuotesList } from "@/components/dashboard/AdminQuotesList";
 import { CustomerBenefits } from "@/components/dashboard/CustomerBenefits";
 import PaymentVerification from "@/components/dashboard/PaymentVerification";
+import NotificationsCenter from "@/components/dashboard/NotificationsCenter";
+import DashboardStats from "@/components/dashboard/DashboardStats";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import SwissProgressBar from "@/components/SwissProgressBar";
@@ -289,7 +291,7 @@ const Dashboard = () => {
           {/* Tabs principales con diseño mejorado */}
           <Card className="shadow-xl border-0 bg-white/80 backdrop-blur-sm">
             <Tabs defaultValue={searchParams.get('tab') || "admin-quotes"} className="space-y-6">
-              <TabsList className="grid grid-cols-2 md:grid-cols-6 gap-2 md:gap-4 w-full whitespace-nowrap overflow-x-auto bg-gray-100 p-2 rounded-xl">
+              <TabsList className="grid grid-cols-2 md:grid-cols-7 gap-2 md:gap-4 w-full whitespace-nowrap overflow-x-auto bg-gray-100 p-2 rounded-xl">
                 <TabsTrigger value="admin-quotes" className="data-[state=active]:bg-purple-500 data-[state=active]:text-white rounded-lg font-medium transition-all duration-200">
                   Ofertas Personalizadas
                 </TabsTrigger>
@@ -304,6 +306,9 @@ const Dashboard = () => {
                 </TabsTrigger>
                 <TabsTrigger value="favorites" className="data-[state=active]:bg-pink-500 data-[state=active]:text-white rounded-lg font-medium transition-all duration-200">
                   {t('dashboard.favorites')}
+                </TabsTrigger>
+                <TabsTrigger value="notifications" className="data-[state=active]:bg-indigo-500 data-[state=active]:text-white rounded-lg font-medium transition-all duration-200">
+                  Notificaciones
                 </TabsTrigger>
                 <TabsTrigger value="profile" className="data-[state=active]:bg-red-500 data-[state=active]:text-white rounded-lg font-medium transition-all duration-200">
                   {t('dashboard.profile')}
@@ -370,6 +375,13 @@ const Dashboard = () => {
                     loading={favoritesLoading}
                     onRemoveFavorite={removeFromFavorites}
                   />
+                </div>
+              </TabsContent>
+
+              {/* Centro de Notificaciones */}
+              <TabsContent value="notifications" className="mt-6">
+                <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6">
+                  <NotificationsCenter />
                 </div>
               </TabsContent>
               
