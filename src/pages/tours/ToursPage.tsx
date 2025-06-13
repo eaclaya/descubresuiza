@@ -3,14 +3,16 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToursList } from "./components/ToursList";
-import { TourFilters } from "./components/TourFilters";
-import { TourSearch } from "./components/TourSearch";
 import { TourHero } from "./components/TourHero";
 import { ToursCTA } from "./components/ToursCTA";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { AdvancedSearchBar } from "./components/AdvancedSearchBar";
+import { FilterPanel } from "./components/FilterPanel";
+import { ActiveFilters } from "./components/ActiveFilters";
 import { useTourData } from "./hooks/useToursData";
-import { useTourFilters } from "./hooks/useTourFilters";
+import { useAdvancedTourSearch } from "./hooks/useAdvancedTourSearch";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
 
 // Tipos
 export interface Tour {
@@ -39,28 +41,21 @@ export interface TourPlans {
 }
 
 const Tours = () => {
+  const [isFilterPanelOpen, setIsFilterPanelOpen] = useState(false);
+  
   // Fetch de datos de tours
   const { tours, loading, tourPrices } = useTourData();
   
-  // Filtrado de tours
+  // Advanced search and filtering
   const {
-    activeTab,
-    setActiveTab,
-    searchTerm,
-    setSearchTerm,
-    sortOrder,
-    setSortOrder,
-    selectedLocations,
-    selectedDurations,
-    locations,
-    durations,
-    priceRange,
+    filters,
     filteredTours,
+    filterOptions,
+    updateFilter,
+    resetFilters,
     hasActiveFilters,
-    handleLocationChange,
-    handleDurationChange,
-    resetFilters
-  } = useTourFilters(tours);
+    activeFiltersCount
+  } = useAdvancedTourSearch(tours);
 
   // Variantes para animación
   const container = {
@@ -79,6 +74,18 @@ const Tours = () => {
   };
 
   const { t } = useTranslation();
+
+  const handleRemoveFilter = (filterType: string, value?: string) => {
+    if (filterType === 'searchTerm') {
+      updateFilter('searchTerm', '');
+    } else if (filterType === 'priceRange') {
+      updateFilter('priceRange', [0, 3000] as [number, number]);
+    } else if (value) {
+      const currentValues = filters[filterType as keyof typeof filters] as string[];
+      const newValues = currentValues.filter(v => v !== value);
+      updateFilter(filterType as keyof typeof filters, newValues);
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -104,21 +111,24 @@ const Tours = () => {
           bgImageUrl="/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png"
         />
         
-        {/* Search and filters section */}
-        <section className="bg-white py-4 sticky top-[64px] z-30 border-b shadow-sm">
+        {/* Enhanced search and filters section */}
+        <section className="bg-white py-6 sticky top-[64px] z-30 border-b shadow-sm">
           <div className="container mx-auto px-4">
-            <div className="flex flex-col md:flex-row gap-4">
-              {/* Buscador */}
-              <TourSearch 
-                searchTerm={searchTerm} 
-                setSearchTerm={setSearchTerm} 
-              />
-              
-              <div className="flex gap-2">
-                {/* Ordenamiento */}
+            <div className="space-y-4">
+              {/* Search bar and sort */}
+              <div className="flex flex-col md:flex-row gap-4">
+                <AdvancedSearchBar
+                  searchTerm={filters.searchTerm}
+                  onSearchChange={(value) => updateFilter('searchTerm', value)}
+                  onFiltersToggle={() => setIsFilterPanelOpen(true)}
+                  activeFiltersCount={activeFiltersCount}
+                  hasActiveFilters={hasActiveFilters}
+                  onClearSearch={() => updateFilter('searchTerm', '')}
+                />
+                
                 <div className="w-full md:w-48">
-                  <Select value={sortOrder} onValueChange={setSortOrder}>
-                    <SelectTrigger className="w-full">
+                  <Select value={filters.sortBy} onValueChange={(value) => updateFilter('sortBy', value)}>
+                    <SelectTrigger className="w-full h-12">
                       <SelectValue placeholder={t('tours.filter.sort.label')} />
                     </SelectTrigger>
                     <SelectContent>
@@ -130,21 +140,14 @@ const Tours = () => {
                     </SelectContent>
                   </Select>
                 </div>
-                
-                {/* Filtros */}
-                <TourFilters 
-                  selectedLocations={selectedLocations}
-                  selectedDurations={selectedDurations}
-                  priceRange={priceRange}
-                  locations={locations}
-                  durations={durations}
-                  searchTerm={searchTerm}
-                  handleLocationChange={handleLocationChange}
-                  handleDurationChange={handleDurationChange}
-                  hasActiveFilters={hasActiveFilters}
-                  resetFilters={resetFilters}
-                />
               </div>
+
+              {/* Active filters */}
+              <ActiveFilters
+                filters={filters}
+                onRemoveFilter={handleRemoveFilter}
+                onClearAll={resetFilters}
+              />
             </div>
           </div>
         </section>
@@ -153,7 +156,7 @@ const Tours = () => {
         <section id="tours-section" className="py-12 bg-gradient-to-b from-white to-gray-50">
           <div className="container mx-auto px-4">
             <div className="mb-8">
-              <Tabs defaultValue="all" value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <Tabs defaultValue="all" className="w-full">
                 <div className="flex justify-center mb-8">
                   <TabsList className="bg-white shadow-md rounded-full p-1">
                     <TabsTrigger value="all" className="rounded-full data-[state=active]:bg-red-600 data-[state=active]:text-white">
@@ -168,7 +171,6 @@ const Tours = () => {
                   </TabsList>
                 </div>
                 
-                {/* Todos los tours */}
                 <TabsContent value="all" className="mt-0">
                   <ToursList 
                     loading={loading}
@@ -181,7 +183,6 @@ const Tours = () => {
                   />
                 </TabsContent>
                 
-                {/* Tours grupales */}
                 <TabsContent value="grupal" className="mt-0">
                   <ToursList 
                     loading={loading}
@@ -195,7 +196,6 @@ const Tours = () => {
                   />
                 </TabsContent>
                 
-                {/* Tours privados */}
                 <TabsContent value="privado" className="mt-0">
                   <ToursList 
                     loading={loading}
@@ -216,6 +216,17 @@ const Tours = () => {
         {/* CTA section */}
         <ToursCTA />
       </main>
+      
+      {/* Filter Panel */}
+      <FilterPanel
+        isOpen={isFilterPanelOpen}
+        onClose={() => setIsFilterPanelOpen(false)}
+        filters={filters}
+        filterOptions={filterOptions}
+        onFilterChange={updateFilter}
+        onResetFilters={resetFilters}
+        activeFiltersCount={activeFiltersCount}
+      />
       
       <Footer />
     </div>
