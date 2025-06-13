@@ -764,6 +764,7 @@ export type Database = {
       }
       has_role: {
         Args:
+          | Record<PropertyKey, never>
           | { _user_id: string; _role: Database["public"]["Enums"]["app_role"] }
           | { user_id: number; role_name: string }
         Returns: boolean
@@ -771,15 +772,6 @@ export type Database = {
       is_current_user_admin: {
         Args: Record<PropertyKey, never>
         Returns: boolean
-      }
-      log_security_event: {
-        Args: {
-          event_user_id: string
-          event_action: string
-          event_details?: Json
-          event_severity?: string
-        }
-        Returns: undefined
       }
       search_tours: {
         Args: { search_term: string }
