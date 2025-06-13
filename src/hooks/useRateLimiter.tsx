@@ -1,88 +1,93 @@
 
 import { useState, useCallback } from 'react';
 
-interface RateLimitConfig {
+interface RateLimiterConfig {
   maxAttempts: number;
   windowMs: number;
   blockDurationMs: number;
 }
 
 interface AttemptRecord {
-  count: number;
-  windowStart: number;
+  attempts: number;
+  firstAttempt: number;
   blockedUntil?: number;
 }
 
-export const useRateLimiter = (config: RateLimitConfig) => {
-  const [attempts, setAttempts] = useState<Map<string, AttemptRecord>>(new Map());
+export const useRateLimiter = (config: RateLimiterConfig) => {
+  const [records, setRecords] = useState<Map<string, AttemptRecord>>(new Map());
 
-  const isBlocked = useCallback((identifier: string): boolean => {
-    const record = attempts.get(identifier);
-    if (!record) return false;
-
+  const recordAttempt = useCallback((identifier: string) => {
     const now = Date.now();
-    
-    // Check if still in block period
-    if (record.blockedUntil && now < record.blockedUntil) {
-      return true;
-    }
-
-    // Reset if window has expired
-    if (now - record.windowStart > config.windowMs) {
-      attempts.delete(identifier);
-      return false;
-    }
-
-    return false;
-  }, [attempts, config.windowMs]);
-
-  const recordAttempt = useCallback((identifier: string): { blocked: boolean; remainingAttempts: number } => {
-    const now = Date.now();
-    const record = attempts.get(identifier);
+    const record = records.get(identifier);
 
     if (!record) {
-      // First attempt
-      setAttempts(prev => new Map(prev).set(identifier, {
-        count: 1,
-        windowStart: now
-      }));
-      return { blocked: false, remainingAttempts: config.maxAttempts - 1 };
+      const newRecord: AttemptRecord = {
+        attempts: 1,
+        firstAttempt: now,
+      };
+      setRecords(prev => new Map(prev).set(identifier, newRecord));
+      return { remainingAttempts: config.maxAttempts - 1 };
     }
 
     // Check if window has expired
-    if (now - record.windowStart > config.windowMs) {
-      setAttempts(prev => new Map(prev).set(identifier, {
-        count: 1,
-        windowStart: now
-      }));
-      return { blocked: false, remainingAttempts: config.maxAttempts - 1 };
+    if (now - record.firstAttempt > config.windowMs) {
+      const newRecord: AttemptRecord = {
+        attempts: 1,
+        firstAttempt: now,
+      };
+      setRecords(prev => new Map(prev).set(identifier, newRecord));
+      return { remainingAttempts: config.maxAttempts - 1 };
     }
 
-    // Increment attempt count
-    const newCount = record.count + 1;
-    const blocked = newCount >= config.maxAttempts;
-    
-    setAttempts(prev => new Map(prev).set(identifier, {
+    // Increment attempts
+    const updatedRecord: AttemptRecord = {
       ...record,
-      count: newCount,
-      blockedUntil: blocked ? now + config.blockDurationMs : undefined
-    }));
-
-    return {
-      blocked,
-      remainingAttempts: Math.max(0, config.maxAttempts - newCount)
+      attempts: record.attempts + 1,
     };
-  }, [attempts, config]);
+
+    // Check if should be blocked
+    if (updatedRecord.attempts >= config.maxAttempts) {
+      updatedRecord.blockedUntil = now + config.blockDurationMs;
+    }
+
+    setRecords(prev => new Map(prev).set(identifier, updatedRecord));
+    return { remainingAttempts: Math.max(0, config.maxAttempts - updatedRecord.attempts) };
+  }, [records, config]);
+
+  const isBlocked = useCallback((identifier: string): boolean => {
+    const now = Date.now();
+    const record = records.get(identifier);
+
+    if (!record || !record.blockedUntil) {
+      return false;
+    }
+
+    if (now > record.blockedUntil) {
+      // Block has expired, clean up
+      setRecords(prev => {
+        const newMap = new Map(prev);
+        newMap.delete(identifier);
+        return newMap;
+      });
+      return false;
+    }
+
+    return true;
+  }, [records]);
 
   const getBlockTimeRemaining = useCallback((identifier: string): number => {
-    const record = attempts.get(identifier);
-    if (!record?.blockedUntil) return 0;
-    
-    return Math.max(0, record.blockedUntil - Date.now());
-  }, [attempts]);
+    const now = Date.now();
+    const record = records.get(identifier);
+
+    if (!record || !record.blockedUntil) {
+      return 0;
+    }
+
+    return Math.max(0, record.blockedUntil - now);
+  }, [records]);
 
   const reset = useCallback((identifier: string) => {
-    setAttempts(prev => {
+    setRecords(prev => {
       const newMap = new Map(prev);
       newMap.delete(identifier);
       return newMap;
@@ -90,9 +95,9 @@ export const useRateLimiter = (config: RateLimitConfig) => {
   }, []);
 
   return {
-    isBlocked,
     recordAttempt,
+    isBlocked,
     getBlockTimeRemaining,
-    reset
+    reset,
   };
 };

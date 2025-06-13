@@ -13,6 +13,11 @@ interface VerifyPaymentRequest {
   sessionId?: string;
 }
 
+const logStep = (step: string, details?: any) => {
+  const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
+  console.log(`[VERIFY-PAYMENT] ${step}${detailsStr}`);
+};
+
 serve(async (req) => {
   // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
@@ -20,10 +25,12 @@ serve(async (req) => {
   }
 
   try {
-    const { quoteId, sessionId }: VerifyPaymentRequest = await req.json();
+    logStep("Starting payment verification");
 
-    if (!quoteId) {
-      throw new Error("Quote ID is required");
+    // Authenticate user
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) {
+      throw new Error("Authentication required");
     }
 
     // Initialize Supabase client with service role key
@@ -32,16 +39,34 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
     );
 
-    // Get quote details
+    // Verify user authentication
+    const token = authHeader.replace("Bearer ", "");
+    const { data: userData, error: userError } = await supabaseAdmin.auth.getUser(token);
+    if (userError || !userData.user) {
+      throw new Error("Invalid authentication token");
+    }
+
+    logStep("User authenticated", { userId: userData.user.id });
+
+    const { quoteId, sessionId }: VerifyPaymentRequest = await req.json();
+
+    if (!quoteId) {
+      throw new Error("Quote ID is required");
+    }
+
+    // Get quote details and verify ownership
     const { data: quote, error: quoteError } = await supabaseAdmin
       .from('admin_quotes')
       .select('*')
       .eq('id', quoteId)
+      .eq('user_id', userData.user.id) // Verify ownership
       .single();
 
     if (quoteError || !quote) {
-      throw new Error("Quote not found");
+      throw new Error("Quote not found or access denied");
     }
+
+    logStep("Quote found and ownership verified", { quoteId, userId: userData.user.id });
 
     // Use session ID from parameter or from quote
     const stripeSessionId = sessionId || quote.stripe_session_id;
@@ -55,12 +80,40 @@ serve(async (req) => {
       apiVersion: "2023-10-16",
     });
 
-    // Retrieve session from Stripe
-    const session = await stripe.checkout.sessions.retrieve(stripeSessionId);
+    // Retrieve session from Stripe with expanded data
+    const session = await stripe.checkout.sessions.retrieve(stripeSessionId, {
+      expand: ['line_items', 'payment_intent']
+    });
 
-    console.log("Session status:", session.payment_status);
+    logStep("Stripe session retrieved", { 
+      sessionId: stripeSessionId, 
+      paymentStatus: session.payment_status,
+      amountTotal: session.amount_total
+    });
+
+    // Verify payment amount matches quote
+    if (session.amount_total !== quote.price) {
+      logStep("Payment amount mismatch", { 
+        sessionAmount: session.amount_total, 
+        quoteAmount: quote.price 
+      });
+      throw new Error("Payment amount verification failed");
+    }
 
     if (session.payment_status === 'paid') {
+      // Double-check the quote hasn't already been marked as paid
+      if (quote.status === 'paid') {
+        logStep("Quote already marked as paid");
+        return new Response(JSON.stringify({ 
+          success: true,
+          status: 'paid',
+          message: "Payment already verified and processed"
+        }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 200,
+        });
+      }
+
       // Update quote status to paid
       const { error: updateError } = await supabaseAdmin
         .from('admin_quotes')
@@ -68,18 +121,19 @@ serve(async (req) => {
           status: 'paid',
           updated_at: new Date().toISOString()
         })
-        .eq('id', quoteId);
+        .eq('id', quoteId)
+        .eq('user_id', userData.user.id); // Double-check ownership
 
       if (updateError) {
-        console.error("Error updating quote status:", updateError);
+        logStep("Error updating quote status", { error: updateError });
         throw updateError;
       }
 
-      // Create order record
+      // Create order record with proper validation
       const { error: orderError } = await supabaseAdmin
         .from('orders')
         .insert({
-          user_id: quote.user_id,
+          user_id: userData.user.id,
           tour_name: quote.title,
           amount: quote.price,
           currency: quote.currency.toLowerCase(),
@@ -90,7 +144,7 @@ serve(async (req) => {
         });
 
       if (orderError) {
-        console.error("Error creating order:", orderError);
+        logStep("Error creating order", { error: orderError });
         // Don't throw here as the payment is already processed
       }
 
@@ -98,7 +152,7 @@ serve(async (req) => {
       const { error: notificationError } = await supabaseAdmin
         .from('notifications')
         .insert({
-          user_id: quote.user_id,
+          user_id: userData.user.id,
           title: 'Pago Procesado',
           message: `Tu pago para "${quote.title}" ha sido procesado exitosamente.`,
           type: 'success',
@@ -106,10 +160,23 @@ serve(async (req) => {
         });
 
       if (notificationError) {
-        console.error("Error creating notification:", notificationError);
+        logStep("Error creating notification", { error: notificationError });
       }
 
-      console.log("Payment verified and quote updated to paid");
+      // Log security event
+      await supabaseAdmin.rpc('log_security_event', {
+        event_user_id: userData.user.id,
+        event_action: 'PAYMENT_VERIFIED',
+        event_details: {
+          quote_id: quoteId,
+          stripe_session_id: stripeSessionId,
+          amount: quote.price,
+          timestamp: new Date().toISOString()
+        },
+        event_severity: 'info'
+      });
+
+      logStep("Payment verified and quote updated to paid");
 
       return new Response(JSON.stringify({ 
         success: true,
@@ -120,7 +187,7 @@ serve(async (req) => {
         status: 200,
       });
     } else {
-      console.log("Payment not completed yet, status:", session.payment_status);
+      logStep("Payment not completed yet", { status: session.payment_status });
       
       return new Response(JSON.stringify({ 
         success: true,
@@ -132,7 +199,7 @@ serve(async (req) => {
       });
     }
   } catch (error: any) {
-    console.error("Error in verify-payment-status function:", error);
+    logStep("Error in verify-payment-status function", { error: error.message });
     return new Response(JSON.stringify({ error: error.message }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 500,
