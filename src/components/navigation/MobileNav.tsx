@@ -92,7 +92,7 @@ const MobileNav = ({
       text: fallbackT('navigation.about', 'Sobre nosotros'),
       icon: Info,
       submenu: [
-        { path: "/nuestro-equipo", text: fallbackT('aboutMenu.team', 'Nuestro equipo'), icon: Users },
+        // { path: "/nuestro-equipo", text: fallbackT('aboutMenu.team', 'Nuestro equipo'), icon: Users }, // Temporalmente oculto
         { path: "/testimonios", text: fallbackT('aboutMenu.testimonials', 'Testimonios'), icon: MessageSquareQuote },
         { path: "/faq", text: fallbackT('aboutMenu.faq', 'Preguntas frecuentes'), icon: HelpCircle },
         { path: "/flota", text: fallbackT('aboutMenu.fleet', 'Flota de vehículos'), icon: Car }

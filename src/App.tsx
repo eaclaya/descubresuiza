@@ -21,7 +21,7 @@ import Contacto from "./pages/contacto";
 import Servicios from "./pages/servicios";
 import ExperienciasEnSuiza from "./pages/experiencias";
 import SobreNosotros from "./pages/sobre-nosotros";
-import NuestroEquipo from "./pages/NuestroEquipo";
+// import NuestroEquipo from "./pages/NuestroEquipo"; // Temporalmente oculto
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import ProfileEditPage from "./pages/profile/edit";
@@ -96,7 +96,7 @@ const AppRoutes = () => {
         
         <Route path="/servicios" element={<Servicios />} />
         <Route path="/sobre-nosotros" element={<SobreNosotros />} />
-        <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
+        {/* <Route path="/nuestro-equipo" element={<NuestroEquipo />} /> */} {/* Temporalmente oculto */}
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/login" element={<Login />} />
         <Route path="/carrito" element={<Carrito />} />

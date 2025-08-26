@@ -191,12 +191,14 @@ const SobreNosotros = () => {
                   <span>{t('sobreNosotros.team.stats.experience')}</span>
                 </div>
               </div>
-              <Link to="/nuestro-equipo">
-                <Button className="bg-red-600 hover:bg-red-700">
+              {/* Temporalmente oculto mientras se actualiza el equipo */}
+              <div className="inline-block opacity-50 cursor-not-allowed">
+                <Button className="bg-red-600 hover:bg-red-700 opacity-50 cursor-not-allowed" disabled>
                   <span>{t('sobreNosotros.team.cta')}</span>
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-              </Link>
+                <p className="text-sm text-gray-500 mt-2">Actualizando información del equipo</p>
+              </div>
             </div>
           </div>
         </div>

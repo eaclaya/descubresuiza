@@ -88,7 +88,7 @@ export function DesktopNav({
       translationKey: 'navigation.about',
       icon: Info,
       submenu: [
-        { path: "/nuestro-equipo", text: t('aboutMenu.team'), translationKey: 'aboutMenu.team', icon: Users },
+        // { path: "/nuestro-equipo", text: t('aboutMenu.team'), translationKey: 'aboutMenu.team', icon: Users }, // Temporalmente oculto
         { path: "/testimonios", text: t('aboutMenu.testimonials'), translationKey: 'aboutMenu.testimonials', icon: MessageSquareQuote },
         { path: "/faq", text: t('aboutMenu.faq'), translationKey: 'aboutMenu.faq', icon: HelpCircle },
         { path: "/flota", text: t('aboutMenu.fleet'), translationKey: 'aboutMenu.fleet', icon: Car }
