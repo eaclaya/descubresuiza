@@ -70,7 +70,7 @@ const Footer = () => {
           <div>
             <h4 className="text-sm font-semibold uppercase text-[#c10016] mb-4 tracking-wide">{t("footer.quickLinks")}</h4>
             <ul className="space-y-2">
-              <li><Link to="/sobre-nosotros" className="footer-link">{t("footer.aboutUs")}</Link></li>
+              {/* <li><Link to="/sobre-nosotros" className="footer-link">{t("footer.aboutUs")}</Link></li> */} {/* Temporalmente oculto */}
               {/* <li><Link to="/nuestro-equipo" className="footer-link">{t("footer.team")}</Link></li> */} {/* Temporalmente oculto */}
               <li><Link to="/faq" className="footer-link">{t("footer.faq")}</Link></li>
               <li><Link to="/testimonios" className="footer-link">{t("footer.testimonials")}</Link></li>

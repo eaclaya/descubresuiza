@@ -82,18 +82,10 @@ export function DesktopNav({
         { path: "/servicios/fotografias", text: t('servicesMenu.photoSessions'), translationKey: 'servicesMenu.photoSessions', icon: Camera }
       ] 
     },
-    { 
-      path: "/sobre-nosotros", 
-      text: t('navigation.about'),
-      translationKey: 'navigation.about',
-      icon: Info,
-      submenu: [
-        // { path: "/nuestro-equipo", text: t('aboutMenu.team'), translationKey: 'aboutMenu.team', icon: Users }, // Temporalmente oculto
-        { path: "/testimonios", text: t('aboutMenu.testimonials'), translationKey: 'aboutMenu.testimonials', icon: MessageSquareQuote },
-        { path: "/faq", text: t('aboutMenu.faq'), translationKey: 'aboutMenu.faq', icon: HelpCircle },
-        { path: "/flota", text: t('aboutMenu.fleet'), translationKey: 'aboutMenu.fleet', icon: Car }
-      ]
-    },
+    // Temporalmente ocultamos "Sobre nosotros" - mantenemos solo las páginas individuales
+    { path: "/testimonios", text: t('aboutMenu.testimonials'), translationKey: 'aboutMenu.testimonials', icon: MessageSquareQuote },
+    { path: "/faq", text: t('aboutMenu.faq'), translationKey: 'aboutMenu.faq', icon: HelpCircle },
+    { path: "/flota", text: t('aboutMenu.fleet'), translationKey: 'aboutMenu.fleet', icon: Car },
     { path: "/experiencias", text: t('navigation.experiences'), translationKey: 'navigation.experiences' },
     { path: "/contacto", text: t('navigation.contact'), translationKey: 'navigation.contact' }
   ];

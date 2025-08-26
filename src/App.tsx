@@ -95,7 +95,7 @@ const AppRoutes = () => {
         <Route path="/testimonios" element={<Testimonios />} />
         
         <Route path="/servicios" element={<Servicios />} />
-        <Route path="/sobre-nosotros" element={<SobreNosotros />} />
+        {/* <Route path="/sobre-nosotros" element={<SobreNosotros />} /> */} {/* Temporalmente oculto */}
         {/* <Route path="/nuestro-equipo" element={<NuestroEquipo />} /> */} {/* Temporalmente oculto */}
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/login" element={<Login />} />
