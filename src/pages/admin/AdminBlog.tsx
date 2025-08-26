@@ -29,7 +29,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
 import { PlusCircle, Pencil, Trash2, Image, Save, Eye } from "lucide-react";
 import { useAuth } from "@/components/AuthContext";
 import Header from "@/components/Header";

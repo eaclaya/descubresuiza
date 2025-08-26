@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Clock, Users, Settings, Star, Check, MapPin, CalendarClock, Compass, Heart, Map, Wand, Camera, MessageSquare, Award, Coffee, Mountain, Sparkles, GlassWater, Send, ChevronRight, PlayCircle, Clock8, Smile, Ticket } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ToursCTA } from "../components/ToursCTA";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
 import { useTranslation, Trans } from "react-i18next";
 import Header from "@/components/Header";
 

@@ -21,7 +21,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
 import { Globe, Settings, Bell, Shield, Save } from "lucide-react";
 import { useAuth } from "@/components/AuthContext";
 import Header from "@/components/Header";

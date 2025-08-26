@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin, Clock, Send, User, Calendar, Loader2 } from "lucide-react";
-import SwissProgressBar from "@/components/SwissProgressBar";
+import { Mail, Phone, MapPin, Clock, Send, User, Calendar, Loader2, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -163,17 +161,10 @@ const Contacto = () => {
         console.warn("No se pudo enviar email admin:", mailErr);
       }
       
-      // Intentar obtener el ID del formulario creado para seguimiento
-      const { data } = await supabase
-        .from('contact_forms')
-        .select('id')
-        .eq('email', formData.email)
-        .order('created_at', { ascending: false })
-        .limit(1);
-        
-      if (data && data.length > 0) {
+      // El ID ahora se obtiene del resultado de la Edge Function
+      if (result.contactId) {
         setSubmission({
-          id: data[0].id,
+          id: result.contactId,
           status: 'success'
         });
       }
@@ -212,12 +203,6 @@ const Contacto = () => {
         <meta name="description" content={t('contact.metaDescription')} />
       </Helmet>
       
-      <Header />
-      
-      {/* Swiss Progress Bar below header */}
-      <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
-        <SwissProgressBar />
-      </div>
       
       <main className="flex-grow">
         <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white py-[80px]">
@@ -477,21 +462,5 @@ const Contacto = () => {
   );
 };
 
-const Check = ({ className }: { className?: string }) => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    width="24" 
-    height="24" 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
-    className={className}
-  >
-    <path d="M20 6L9 17l-5-5"/>
-  </svg>
-);
 
 export default Contacto;

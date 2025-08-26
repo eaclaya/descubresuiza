@@ -6,6 +6,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/components/AuthContext";
 import { Helmet, HelmetProvider } from "react-helmet-async";
+import Header from "./components/Header";
+import SwissProgressBar from "./components/SwissProgressBar";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Tours from "./pages/tours";
@@ -43,8 +45,6 @@ import Flota from "./pages/flota";
 import TransladosPage from "./pages/traslados/TransladosPage";
 import FotografiasPage from "./pages/servicios/fotografias/FotografiasPage";
 import GuiasPage from "./pages/servicios/guias/GuiasPage";
-import Header from "./components/Header";
-import SwissProgressBar from "./components/SwissProgressBar";
 import SearchPage from "./pages/busqueda";
 import AdminSetup from "./pages/admin/AdminSetup";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -79,10 +79,7 @@ const queryClient = new QueryClient({
 
 const AppRoutes = () => {
   return (
-    <>
-      <SwissProgressBar />
-      <Header />
-      <Routes>
+    <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/tours" element={<Tours />} />
         <Route path="/tour/:tourId" element={<TourDetail />} />
@@ -187,7 +184,6 @@ const AppRoutes = () => {
         <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
         <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
         <Route path="/politica-cookies" element={<PoliticaCookies />} />
-        <Route path="/faq" element={<FAQ />} />
 
         {/* Rutas de submenu para servicios con páginas específicas */}
         <Route path="/servicios/traslados" element={<TransladosPage />} />
@@ -196,7 +192,6 @@ const AppRoutes = () => {
         
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </>
   );
 };
 
@@ -207,6 +202,8 @@ const App = () => (
         <AuthProvider>
           <TooltipProvider>
             <ScrollToTop />
+            <Header />
+            <SwissProgressBar />
             <Toaster />
             <Sonner />
             <AppRoutes />

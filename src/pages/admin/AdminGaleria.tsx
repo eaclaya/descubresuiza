@@ -28,7 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
 import { PlusCircle, Pencil, Trash2, Image, FolderPlus } from "lucide-react";
 import { useAuth } from "@/components/AuthContext";
 import Header from "@/components/Header";
