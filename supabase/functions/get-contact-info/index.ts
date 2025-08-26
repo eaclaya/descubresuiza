@@ -49,16 +49,11 @@ serve(async (req) => {
       );
     }
     
-    // Verificar si el usuario es administrador
-    const { data: profile, error: profileError } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', user.id)
-      .single();
-      
-    const isAdmin = user.user_metadata?.isAdmin === true || profile?.role === 'admin';
+    // Verificar si el usuario es administrador usando función segura
+    const { data: isAdmin, error: roleError } = await supabase
+      .rpc("has_role", { _user_id: user.id, _role: "admin" });
     
-    if (!isAdmin) {
+    if (roleError || !isAdmin) {
       return new Response(
         JSON.stringify({ error: "Acceso denegado" }),
         {

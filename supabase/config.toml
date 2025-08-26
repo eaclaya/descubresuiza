@@ -22,14 +22,17 @@ site_url = "http://127.0.0.1:5173"
 [functions.submit-contact-form]
 verify_jwt = false
 
-[functions.send-admin-notification]
-verify_jwt = false
+[functions.create-payment]
+verify_jwt = true
 
-[functions.send-quote-notification]
-verify_jwt = false
+[functions.get-contact-info]
+verify_jwt = true
 
-[functions.create-admin-quote-payment]
-verify_jwt = false
+[functions.secure-send-admin-notification]
+verify_jwt = true
+
+[functions.secure-send-quote-notification]
+verify_jwt = true
 
 [realtime]
 enabled = true
