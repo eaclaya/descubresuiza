@@ -43,7 +43,7 @@ import Flota from "./pages/flota";
 import TransladosPage from "./pages/traslados/TransladosPage";
 import FotografiasPage from "./pages/servicios/fotografias/FotografiasPage";
 import GuiasPage from "./pages/servicios/guias/GuiasPage";
-import SimpleHeader from "./components/navigation/SimpleHeader";
+import Header from "./components/Header";
 import SwissProgressBar from "./components/SwissProgressBar";
 import SearchPage from "./pages/busqueda";
 import AdminSetup from "./pages/admin/AdminSetup";
@@ -81,7 +81,7 @@ const AppRoutes = () => {
   return (
     <>
       <SwissProgressBar />
-      <SimpleHeader />
+      <Header />
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/tours" element={<Tours />} />
