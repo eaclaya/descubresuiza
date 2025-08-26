@@ -84,13 +84,11 @@ const MobileNav = ({
         { path: "/servicios/traslados", text: fallbackT('servicesMenu.transfers', 'Traslados') },
         { path: "/servicios/guias", text: fallbackT('servicesMenu.guides', 'Guías turísticos') },
         { path: "/servicios/fotografias", text: fallbackT('servicesMenu.photoSessions', 'Fotografías'), icon: Camera },
-        { path: "/servicios/consultoria", text: fallbackT('servicesMenu.travel', 'Consultoría') }
+        { path: "/servicios/testimonios", text: fallbackT('aboutMenu.testimonials', 'Testimonios'), icon: MessageSquareQuote },
+        { path: "/servicios/faq", text: fallbackT('aboutMenu.faq', 'Preguntas frecuentes'), icon: HelpCircle },
+        { path: "/servicios/flota", text: fallbackT('aboutMenu.fleet', 'Flota de vehículos'), icon: Car }
       ] 
     },
-    // Temporalmente ocultamos "Sobre nosotros" - mantenemos solo las páginas individuales
-    { path: "/testimonios", text: fallbackT('aboutMenu.testimonials', 'Testimonios'), icon: MessageSquareQuote },
-    { path: "/faq", text: fallbackT('aboutMenu.faq', 'Preguntas frecuentes'), icon: HelpCircle },
-    { path: "/flota", text: fallbackT('aboutMenu.fleet', 'Flota de vehículos'), icon: Car },
     { path: "/experiencias", text: fallbackT('navigation.experiences', 'Experiencias') },
     { path: "/contacto", text: fallbackT('navigation.contact', 'Contacto') }
   ];

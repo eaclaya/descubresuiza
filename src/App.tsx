@@ -100,7 +100,6 @@ const AppRoutes = () => {
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/login" element={<Login />} />
         <Route path="/carrito" element={<Carrito />} />
-        <Route path="/flota" element={<Flota />} />
         
         {/* Ruta para configuración de administrador */}
         <Route path="/admin-setup" element={<AdminSetup />} />
@@ -117,9 +116,15 @@ const AppRoutes = () => {
           </ProtectedRoute>
         } />
         
-        {/* Mover "FAQ" y "Testimonios" bajo "Sobre Nosotros" en la ruta pero mantener las rutas originales */}
-        <Route path="/faq" element={<FAQ />} />
-        <Route path="/testimonios" element={<Testimonios />} />
+        {/* Rutas bajo servicios */}
+        <Route path="/servicios/testimonios" element={<Testimonios />} />
+        <Route path="/servicios/faq" element={<FAQ />} />
+        <Route path="/servicios/flota" element={<Flota />} />
+        
+        {/* Redirecciones de rutas antiguas */}
+        <Route path="/faq" element={<Navigate to="/servicios/faq" replace />} />
+        <Route path="/testimonios" element={<Navigate to="/servicios/testimonios" replace />} />
+        <Route path="/flota" element={<Navigate to="/servicios/flota" replace />} />
         
         {/* Rutas específicas de tours */}
         <Route path="/tours/zurich" element={<TourZurichDetail />} /> 

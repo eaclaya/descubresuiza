@@ -79,13 +79,12 @@ export function DesktopNav({
       submenu: [
         { path: "/servicios/traslados", text: t('servicesMenu.transfers'), translationKey: 'servicesMenu.transfers' },
         { path: "/servicios/guias", text: t('servicesMenu.guides'), translationKey: 'servicesMenu.guides' },
-        { path: "/servicios/fotografias", text: t('servicesMenu.photoSessions'), translationKey: 'servicesMenu.photoSessions', icon: Camera }
+        { path: "/servicios/fotografias", text: t('servicesMenu.photoSessions'), translationKey: 'servicesMenu.photoSessions', icon: Camera },
+        { path: "/servicios/testimonios", text: t('aboutMenu.testimonials'), translationKey: 'aboutMenu.testimonials', icon: MessageSquareQuote },
+        { path: "/servicios/faq", text: t('aboutMenu.faq'), translationKey: 'aboutMenu.faq', icon: HelpCircle },
+        { path: "/servicios/flota", text: t('aboutMenu.fleet'), translationKey: 'aboutMenu.fleet', icon: Car }
       ] 
     },
-    // Temporalmente ocultamos "Sobre nosotros" - mantenemos solo las páginas individuales
-    { path: "/testimonios", text: t('aboutMenu.testimonials'), translationKey: 'aboutMenu.testimonials', icon: MessageSquareQuote },
-    { path: "/faq", text: t('aboutMenu.faq'), translationKey: 'aboutMenu.faq', icon: HelpCircle },
-    { path: "/flota", text: t('aboutMenu.fleet'), translationKey: 'aboutMenu.fleet', icon: Car },
     { path: "/experiencias", text: t('navigation.experiences'), translationKey: 'navigation.experiences' },
     { path: "/contacto", text: t('navigation.contact'), translationKey: 'navigation.contact' }
   ];
