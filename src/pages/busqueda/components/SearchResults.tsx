@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import { CalendarRange, MapPin, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import DOMPurify from 'dompurify';
 
 // Definimos la interfaz Tour localmente para no depender de importaciones externas
 export interface Tour {
@@ -38,7 +39,7 @@ const SearchResults = ({ query, results = [], isLoading = false }: SearchResults
     return '/tours';
   };
   
-  // Resaltar palabras clave de la búsqueda en el texto
+  // Resaltar palabras clave de la búsqueda en el texto (sanitizado para prevenir XSS)
   const highlightText = (text: string, query: string) => {
     if (!query || !text) return text;
     
@@ -46,14 +47,18 @@ const SearchResults = ({ query, results = [], isLoading = false }: SearchResults
     
     if (keywords.length === 0) return text;
     
-    let highlightedText = text;
+    // Sanitize the input text first to prevent XSS
+    let highlightedText = DOMPurify.sanitize(text, { ALLOWED_TAGS: [] });
     
     keywords.forEach(keyword => {
-      const regex = new RegExp(`(${keyword})`, 'gi');
+      // Escape special regex characters in the keyword
+      const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedKeyword})`, 'gi');
       highlightedText = highlightedText.replace(regex, '<span class="bg-yellow-100 font-medium">$1</span>');
     });
     
-    return <span dangerouslySetInnerHTML={{ __html: highlightedText }} />;
+    // Sanitize the final output with allowed span tags only
+    return <span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(highlightedText, { ALLOWED_TAGS: ['span'], ALLOWED_ATTR: ['class'] }) }} />;
   };
 
   if (isLoading) {

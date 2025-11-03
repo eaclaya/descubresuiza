@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import DOMPurify from 'dompurify';
 
 // Datos de artículos de blog (estos deberían venir de una API o base de datos)
 const blogPosts = [
@@ -409,7 +410,7 @@ const BlogPost = () => {
                 <div className="p-6 md:p-8 lg:p-10">
                   <div 
                     className="prose prose-red max-w-none"
-                    dangerouslySetInnerHTML={{ __html: post.content }}
+                    dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }}
                   />
                   
                   {/* Etiquetas */}

@@ -34,6 +34,21 @@ verify_jwt = true
 [functions.secure-send-quote-notification]
 verify_jwt = true
 
+[functions.send-confirmation]
+verify_jwt = true
+
+[functions.send-contact-confirmation]
+verify_jwt = true
+
+[functions.send-admin-notification]
+verify_jwt = true
+
+[functions.send-quote-notification]
+verify_jwt = true
+
+[functions.chat-bot]
+verify_jwt = false
+
 [realtime]
 enabled = true
 
