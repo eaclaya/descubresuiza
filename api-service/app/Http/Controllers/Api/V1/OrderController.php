@@ -14,7 +14,7 @@ class OrderController extends Controller
     public function __construct(
         protected OrderService $orderService
     ) {
-        $this->middleware('auth:sanctum');
+        // Middleware is applied in routes/api.php
     }
 
     /**

@@ -12,7 +12,7 @@ class PaymentController extends Controller
     public function __construct(
         protected StripeService $stripeService
     ) {
-        $this->middleware('auth:sanctum');
+        // Middleware is applied in routes/api.php
     }
 
     /**
