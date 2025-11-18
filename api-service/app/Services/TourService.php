@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Tour;
+use Illuminate\Database\Eloquent\Builder;
+
+class TourService
+{
+    /**
+     * Get filtered and paginated tours
+     */
+    public function getTours(array $filters = [])
+    {
+        $query = Tour::query()
+            ->where('is_active', true)
+            ->with(['images', 'itineraries']);
+
+        // Apply filters
+        if (!empty($filters['category'])) {
+            $query->where('category', $filters['category']);
+        }
+
+        if (!empty($filters['difficulty'])) {
+            $query->where('difficulty', $filters['difficulty']);
+        }
+
+        if (!empty($filters['min_price'])) {
+            $query->where('base_price', '>=', $filters['min_price']);
+        }
+
+        if (!empty($filters['max_price'])) {
+            $query->where('base_price', '<=', $filters['max_price']);
+        }
+
+        if (!empty($filters['duration_days'])) {
+            $query->where('duration_days', $filters['duration_days']);
+        }
+
+        // Apply search
+        if (!empty($filters['search'])) {
+            $query->where(function (Builder $q) use ($filters) {
+                $q->where('title', 'ILIKE', "%{$filters['search']}%")
+                    ->orWhere('description', 'ILIKE', "%{$filters['search']}%")
+                    ->orWhere('short_description', 'ILIKE', "%{$filters['search']}%");
+            });
+        }
+
+        // Apply sorting
+        $sortBy = $filters['sort_by'] ?? 'created_at';
+        $sortOrder = $filters['sort_order'] ?? 'desc';
+        $query->orderBy($sortBy, $sortOrder);
+
+        $perPage = $filters['per_page'] ?? 15;
+
+        return $query->paginate($perPage);
+    }
+
+    /**
+     * Get featured tours
+     */
+    public function getFeaturedTours()
+    {
+        return Tour::where('is_active', true)
+            ->where('is_featured', true)
+            ->with(['images', 'itineraries'])
+            ->limit(6)
+            ->get();
+    }
+
+    /**
+     * Get single tour by slug
+     */
+    public function getTourBySlug(string $slug)
+    {
+        return Tour::where('slug', $slug)
+            ->where('is_active', true)
+            ->with(['images', 'itineraries', 'testimonials' => function ($query) {
+                $query->where('is_verified', true)
+                    ->orderBy('created_at', 'desc')
+                    ->limit(5);
+            }])
+            ->firstOrFail();
+    }
+}
