@@ -1,18 +1,18 @@
-import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ToursList } from "./components/ToursList";
-import { TourHero } from "./components/TourHero";
-import { ToursCTA } from "./components/ToursCTA";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { AdvancedSearchBar } from "./components/AdvancedSearchBar";
-import { FilterPanel } from "./components/FilterPanel";
-import { ActiveFilters } from "./components/ActiveFilters";
-import { useTourData } from "./hooks/useToursData";
-import { useAdvancedTourSearch } from "./hooks/useAdvancedTourSearch";
-import { useTranslation } from "react-i18next";
-import { useState } from "react";
+import { Helmet } from 'react-helmet-async';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ToursList } from './components/ToursList';
+import { TourHero } from './components/TourHero';
+import { ToursCTA } from './components/ToursCTA';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { AdvancedSearchBar } from './components/AdvancedSearchBar';
+import { FilterPanel } from './components/FilterPanel';
+import { ActiveFilters } from './components/ActiveFilters';
+import { useToursDataApi as useTourData } from './hooks/useToursDataApi';
+import { useAdvancedTourSearch } from './hooks/useAdvancedTourSearch';
+import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
 
 // Tipos
 export interface Tour {
@@ -42,20 +42,12 @@ export interface TourPlans {
 
 const Tours = () => {
   const [isFilterPanelOpen, setIsFilterPanelOpen] = useState(false);
-  
+
   // Fetch de datos de tours
   const { tours, loading, tourPrices } = useTourData();
-  
+
   // Advanced search and filtering
-  const {
-    filters,
-    filteredTours,
-    filterOptions,
-    updateFilter,
-    resetFilters,
-    hasActiveFilters,
-    activeFiltersCount
-  } = useAdvancedTourSearch(tours);
+  const { filters, filteredTours, filterOptions, updateFilter, resetFilters, hasActiveFilters, activeFiltersCount } = useAdvancedTourSearch(tours);
 
   // Variantes para animación
   const container = {
@@ -67,7 +59,7 @@ const Tours = () => {
       }
     }
   };
-  
+
   const item = {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0 }
@@ -82,7 +74,7 @@ const Tours = () => {
       updateFilter('priceRange', [0, 3000] as [number, number]);
     } else if (value) {
       const currentValues = filters[filterType as keyof typeof filters] as string[];
-      const newValues = currentValues.filter(v => v !== value);
+      const newValues = currentValues.filter((v) => v !== value);
       updateFilter(filterType as keyof typeof filters, newValues);
     }
   };
@@ -91,26 +83,26 @@ const Tours = () => {
     <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Tours en Suiza | Descubre Suiza</title>
-        <meta 
-          name="description" 
-          content="Explora nuestra selección de tours privados y grupales en Suiza. Visita Zúrich, los Alpes Suizos, Appenzell y descubre experiencias personalizadas con guías locales expertos." 
+        <meta
+          name="description"
+          content="Explora nuestra selección de tours privados y grupales en Suiza. Visita Zúrich, los Alpes Suizos, Appenzell y descubre experiencias personalizadas con guías locales expertos."
         />
-        <meta 
-          name="keywords" 
-          content="tours suiza, excursiones suiza, visitar zurich, alpes suizos, tours privados, tours grupales, tours personalizados" 
+        <meta
+          name="keywords"
+          content="tours suiza, excursiones suiza, visitar zurich, alpes suizos, tours privados, tours grupales, tours personalizados"
         />
       </Helmet>
-      
+
       <Header />
-      
+
       <main className="flex-grow">
         {/* Hero section */}
-        <TourHero 
+        <TourHero
           title={t('toursPage.heroTitle', 'Tours en Suiza')}
           subtitle={t('toursPage.heroSubtitle', 'Descubre la belleza de Suiza con nuestros tours guiados por expertos locales')}
           bgImageUrl="/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png"
         />
-        
+
         {/* Enhanced search and filters section */}
         <section className="bg-white py-6 sticky top-[64px] z-30 border-b shadow-sm">
           <div className="container mx-auto px-4">
@@ -125,7 +117,7 @@ const Tours = () => {
                   hasActiveFilters={hasActiveFilters}
                   onClearSearch={() => updateFilter('searchTerm', '')}
                 />
-                
+
                 <div className="w-full md:w-48">
                   <Select value={filters.sortBy} onValueChange={(value) => updateFilter('sortBy', value)}>
                     <SelectTrigger className="w-full h-12">
@@ -143,15 +135,11 @@ const Tours = () => {
               </div>
 
               {/* Active filters */}
-              <ActiveFilters
-                filters={filters}
-                onRemoveFilter={handleRemoveFilter}
-                onClearAll={resetFilters}
-              />
+              <ActiveFilters filters={filters} onRemoveFilter={handleRemoveFilter} onClearAll={resetFilters} />
             </div>
           </div>
         </section>
-        
+
         {/* Tours list section */}
         <section id="tours-section" className="py-12 bg-gradient-to-b from-white to-gray-50">
           <div className="container mx-auto px-4">
@@ -170,9 +158,9 @@ const Tours = () => {
                     </TabsTrigger>
                   </TabsList>
                 </div>
-                
+
                 <TabsContent value="all" className="mt-0">
-                  <ToursList 
+                  <ToursList
                     loading={loading}
                     tours={filteredTours}
                     totalTours={tours.length}
@@ -182,12 +170,11 @@ const Tours = () => {
                     resetFilters={resetFilters}
                   />
                 </TabsContent>
-                
                 <TabsContent value="grupal" className="mt-0">
-                  <ToursList 
+                  <ToursList
                     loading={loading}
-                    tours={filteredTours.filter(tour => tour.type === 'grupal')}
-                    totalTours={tours.filter(tour => tour.type === 'grupal').length}
+                    tours={filteredTours.filter((tour) => tour.type === 'grupal')}
+                    totalTours={tours.filter((tour) => tour.type === 'grupal').length}
                     container={container}
                     item={item}
                     tourPrices={tourPrices}
@@ -195,12 +182,11 @@ const Tours = () => {
                     showTotal={false}
                   />
                 </TabsContent>
-                
                 <TabsContent value="privado" className="mt-0">
-                  <ToursList 
+                  <ToursList
                     loading={loading}
-                    tours={filteredTours.filter(tour => tour.type === 'privado')}
-                    totalTours={tours.filter(tour => tour.type === 'privado').length}
+                    tours={filteredTours.filter((tour) => tour.type === 'privado')}
+                    totalTours={tours.filter((tour) => tour.type === 'privado').length}
                     container={container}
                     item={item}
                     tourPrices={tourPrices}
@@ -212,11 +198,11 @@ const Tours = () => {
             </div>
           </div>
         </section>
-        
+
         {/* CTA section */}
         <ToursCTA />
       </main>
-      
+
       {/* Filter Panel */}
       <FilterPanel
         isOpen={isFilterPanelOpen}
@@ -227,7 +213,7 @@ const Tours = () => {
         onResetFilters={resetFilters}
         activeFiltersCount={activeFiltersCount}
       />
-      
+
       <Footer />
     </div>
   );
