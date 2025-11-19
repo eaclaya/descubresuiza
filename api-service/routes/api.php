@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\TourController;
+use App\Http\Controllers\Api\V1\TourImageController;
 use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\TestimonialController;
@@ -31,7 +32,17 @@ Route::prefix('v1')->group(function () {
     Route::prefix('tours')->group(function () {
         Route::get('/', [TourController::class, 'index']);
         Route::get('/featured', [TourController::class, 'featured']);
-        Route::get('/{slug}', [TourController::class, 'show']);
+        Route::get('/{tour:slug}', [TourController::class, 'show']);
+
+        // Tour image routes (public read, protected write)
+        Route::get('/{tour}/images', [TourImageController::class, 'index']);
+
+        Route::middleware('auth:sanctum')->group(function () {
+            Route::post('/{tour}/images', [TourImageController::class, 'upload']);
+            Route::put('/{tour}/images/{image}', [TourImageController::class, 'update']);
+            Route::delete('/{tour}/images/{image}', [TourImageController::class, 'destroy']);
+            Route::post('/{tour}/images/{image}/set-primary', [TourImageController::class, 'setPrimary']);
+        });
     });
 
     // Order routes (protected)

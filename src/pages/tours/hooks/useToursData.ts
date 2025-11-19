@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Tour, TourPlans } from "../ToursPage";
-import { supabase } from "@/integrations/supabase/client";
+import { apiClient } from "@/lib/api-client";
 import { toast } from "sonner";
+import type { Tour as ApiTour } from "@/types/tour";
 
 export const useTourData = () => {
   const [tours, setTours] = useState<Tour[]>([]);
@@ -52,85 +53,62 @@ export const useTourData = () => {
   useEffect(() => {
     const fetchTours = async () => {
       setLoading(true);
-      
+
       try {
-        const { data, error } = await supabase
-          .from('tours')
-          .select('*');
-        
-        if (error) {
-          throw error;
+        const response = await apiClient.getTours();
+        const apiTours: ApiTour[] = 'data' in response ? response.data : [];
+
+        if (apiTours.length === 0) {
+          // Use default tours if API returns no data
+          setTours(getDefaultTours());
+          return;
         }
-        
-        let zurichExists = false;
-        let alpesExists = false;
-        let appenzellExists = false;
-        let packExists = false;
-        let personalizadoExists = false;
-        let interlakenExists = false;
-        let lucernaExists = false;
-        let bernaExists = false;
-        let fetchedTours = [];
-        
-        if (data && data.length > 0) {
-          zurichExists = data.some(tour => tour.id === "zurich");
-          alpesExists = data.some(tour => tour.id === "alpes");
-          appenzellExists = data.some(tour => tour.id === "appenzell");
-          packExists = data.some(tour => tour.id === "pack");
-          personalizadoExists = data.some(tour => tour.id === "personalizado");
-          interlakenExists = data.some(tour => tour.id === "interlaken");
-          lucernaExists = data.some(tour => tour.id === "lucerna");
-          bernaExists = data.some(tour => tour.id === "berna");
-          fetchedTours = data;
-        }
-        
-        if (!zurichExists || !alpesExists || !appenzellExists || !packExists || !personalizadoExists || 
-            !interlakenExists || !lucernaExists || !bernaExists) {
-          const defaultTours = getDefaultTours();
-          
-          const toursToAdd = defaultTours.filter(defaultTour => {
-            if (defaultTour.id === "zurich" && zurichExists) return false;
-            if (defaultTour.id === "alpes" && alpesExists) return false;
-            if (defaultTour.id === "appenzell" && appenzellExists) return false;
-            if (defaultTour.id === "pack" && packExists) return false;
-            if (defaultTour.id === "personalizado" && personalizadoExists) return false;
-            if (defaultTour.id === "interlaken" && interlakenExists) return false;
-            if (defaultTour.id === "lucerna" && lucernaExists) return false;
-            if (defaultTour.id === "berna" && bernaExists) return false;
-            return true;
-          });
-          
-          fetchedTours = [...fetchedTours, ...toursToAdd];
-        }
-        
-        const processedTours = fetchedTours.map(tour => {
-          if (!tour.images || !Array.isArray(tour.images) || tour.images.length === 0) {
-            return {
-              ...tour,
-              images: tour.image_url ? [tour.image_url] : ["/placeholder.svg"]
-            };
+
+        // Transform API tours to legacy format
+        const transformedTours = apiTours.map((apiTour): Tour => {
+          // Extract images URLs
+          const imageUrls = apiTour.images
+            ?.sort((a, b) => a.sort_order - b.sort_order)
+            .map(img => img.image_url) || [];
+
+          // Use featured image or first image or placeholder
+          const mainImage = apiTour.featured_image_url || imageUrls[0] || "/placeholder.svg";
+
+          // Format duration string
+          const dayText = apiTour.duration_days > 1 ? 'días' : 'día';
+          let duration = `${apiTour.duration_days} ${dayText}`;
+          if (apiTour.duration_hours) {
+            duration += ` (${apiTour.duration_hours} horas)`;
           }
-          
-          if (tour.images[0] !== tour.image_url) {
-            return {
-              ...tour,
-              image_url: tour.images[0]
-            };
-          }
-          
-          return tour;
+
+          return {
+            id: apiTour.slug,
+            title: apiTour.title,
+            description: apiTour.description,
+            price: apiTour.base_price,
+            regularPrice: apiTour.base_price,
+            duration,
+            features: [], // Will be populated from itineraries if needed
+            image_url: mainImage,
+            images: imageUrls.length > 0 ? imageUrls : [mainImage],
+            type: apiTour.category,
+            max_people: apiTour.max_participants,
+            rating: 4.8, // Default rating
+            reviewsCount: 100, // Default review count
+            location: apiTour.category,
+          };
         });
-        
-        setTours(processedTours);
+
+        setTours(transformedTours);
       } catch (error) {
-        console.error("Error al cargar tours:", error);
-        toast.error("Error al cargar los tours. Mostrando datos predeterminados.");
+        console.error("Error al cargar tours desde API:", error);
+        toast.error("Error al cargar los tours desde el servidor. Mostrando datos predeterminados.");
         setTours(getDefaultTours());
       } finally {
         setLoading(false);
       }
     };
-    
+
     fetchTours();
   }, []);
   

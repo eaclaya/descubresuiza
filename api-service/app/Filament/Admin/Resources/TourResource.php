@@ -66,7 +66,14 @@ class TourResource extends Resource
                     ->required(),
                 Forms\Components\Toggle::make('is_featured')
                     ->required(),
-                Forms\Components\Textarea::make('featured_image_url')
+                Forms\Components\FileUpload::make('featured_image_url')
+                    ->label('Featured Image')
+                    ->image()
+                    ->disk('public')
+                    ->directory('tours/featured')
+                    ->visibility('public')
+                    ->imageEditor()
+                    ->maxSize(5120)
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('meta_title')
                     ->maxLength(255),
@@ -145,7 +152,7 @@ class TourResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            RelationManagers\ImagesRelationManager::class,
         ];
     }
 

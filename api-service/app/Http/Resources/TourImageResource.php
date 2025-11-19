@@ -11,10 +11,14 @@ class TourImageResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'url' => $this->url,
+            'image_url' => $this->full_url,
+            'image_path' => $this->image_path,
             'alt_text' => $this->alt_text,
+            'width' => $this->width,
+            'height' => $this->height,
+            'file_size' => $this->file_size,
             'is_primary' => $this->is_primary,
-            'display_order' => $this->display_order,
+            'sort_order' => $this->sort_order,
         ];
     }
 }
