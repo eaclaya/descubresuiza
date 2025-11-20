@@ -1,10 +1,9 @@
-
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { serve } from 'https://deno.land/std@0.190.0/http/server.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type'
 };
 
 const handler = async (req: Request): Promise<Response> => {
@@ -13,81 +12,63 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const supabaseClient = createClient(
-      Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
-    );
+    const supabaseClient = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '');
 
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
       return new Response(JSON.stringify({ error: 'No authorization header' }), {
         status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
       });
     }
 
     // Verificar autenticación
     const token = authHeader.replace('Bearer ', '');
     const { data: user, error: authError } = await supabaseClient.auth.getUser(token);
-    
+
     if (authError || !user) {
       return new Response(JSON.stringify({ error: 'Unauthorized' }), {
         status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
       });
     }
 
     // Verificar si es admin
-    const isAdmin = user.user?.email?.endsWith('@admin.descubresuiza.com') || 
-                   user.user?.email === 'admin@descubresuiza.com' ||
-                   user.user?.email === 'info@descubresuiza.com';
+    const isAdmin =
+      user.user?.email?.endsWith('@admin.descubresuiza.com') ||
+      user.user?.email === 'admin@descubresuiza.com' ||
+      user.user?.email === 'info@descubresuiza.com';
 
     if (!isAdmin) {
       return new Response(JSON.stringify({ error: 'Admin access required' }), {
         status: 403,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
       });
     }
 
-    // Obtener analíticas reales
-    console.log('Fetching real analytics for admin:', user.user?.email);
-
     // Total de usuarios registrados
-    const { count: totalUsers } = await supabaseClient
-      .from('profiles')
-      .select('*', { count: 'exact', head: true });
+    const { count: totalUsers } = await supabaseClient.from('profiles').select('*', { count: 'exact', head: true });
 
     // Usuarios registrados en las últimas 24 horas
     const yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);
-    
+
     const { count: newUsers } = await supabaseClient
       .from('profiles')
       .select('*', { count: 'exact', head: true })
       .gte('created_at', yesterday.toISOString());
 
     // Total de órdenes
-    const { count: totalOrders } = await supabaseClient
-      .from('orders')
-      .select('*', { count: 'exact', head: true });
+    const { count: totalOrders } = await supabaseClient.from('orders').select('*', { count: 'exact', head: true });
 
     // Órdenes pendientes
-    const { count: pendingOrders } = await supabaseClient
-      .from('orders')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'pending');
+    const { count: pendingOrders } = await supabaseClient.from('orders').select('*', { count: 'exact', head: true }).eq('status', 'pending');
 
     // Órdenes completadas
-    const { count: completedOrders } = await supabaseClient
-      .from('orders')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'completed');
+    const { count: completedOrders } = await supabaseClient.from('orders').select('*', { count: 'exact', head: true }).eq('status', 'completed');
 
     // Ingresos totales (órdenes completadas)
-    const { data: revenueData } = await supabaseClient
-      .from('orders')
-      .select('amount')
-      .eq('status', 'completed');
+    const { data: revenueData } = await supabaseClient.from('orders').select('amount').eq('status', 'completed');
 
     const totalRevenue = revenueData?.reduce((sum, order) => sum + (order.amount || 0), 0) || 0;
 
@@ -118,49 +99,45 @@ const handler = async (req: Request): Promise<Response> => {
       .limit(5);
 
     // Quotes pendientes
-    const { count: pendingQuotes } = await supabaseClient
-      .from('quotes')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'pendiente');
+    const { count: pendingQuotes } = await supabaseClient.from('quotes').select('*', { count: 'exact', head: true }).eq('status', 'pendiente');
 
     const analytics = {
       users: {
         total: totalUsers || 0,
         new: newUsers || 0,
-        active: Math.floor((totalUsers || 0) * 0.3), // Estimado: 30% activos
+        active: Math.floor((totalUsers || 0) * 0.3) // Estimado: 30% activos
       },
       orders: {
         total: totalOrders || 0,
         pending: pendingOrders || 0,
         completed: completedOrders || 0,
-        revenue: totalRevenue,
+        revenue: totalRevenue
       },
       activity: {
         pendingContacts: pendingContacts || 0,
         pendingQuotes: pendingQuotes || 0,
         recentOrders: recentOrders || [],
-        recentContacts: recentContacts || [],
+        recentContacts: recentContacts || []
       },
       tours: {
-        popular: popularTours || [],
+        popular: popularTours || []
       },
       system: {
         errors: 0, // En producción se conectaría con logs reales
         uptime: 99.9,
-        responseTime: Math.floor(Math.random() * 100) + 50,
+        responseTime: Math.floor(Math.random() * 100) + 50
       }
     };
 
     return new Response(JSON.stringify(analytics), {
       status: 200,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' }
     });
-
   } catch (error) {
     console.error('Error in admin-real-analytics:', error);
     return new Response(JSON.stringify({ error: 'Internal server error' }), {
       status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' }
     });
   }
 };

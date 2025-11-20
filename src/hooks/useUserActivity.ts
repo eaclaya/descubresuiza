@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
@@ -27,7 +26,6 @@ export const useUserActivity = () => {
       }
 
       try {
-        console.log('Fetching user activity for user:', user.id);
         const allActivities: ActivityItem[] = [];
 
         // Obtener órdenes recientes
@@ -41,15 +39,15 @@ export const useUserActivity = () => {
         if (ordersError) {
           console.error('Error fetching orders:', ordersError);
         } else {
-          orders?.forEach(order => {
+          orders?.forEach((order) => {
             allActivities.push({
               id: order.id,
               type: 'booking',
               title: 'Reserva confirmada',
               description: `Tour: ${order.tour_name || 'Tour personalizado'}`,
-              time: formatDistanceToNow(new Date(order.created_at), { 
-                addSuffix: true, 
-                locale: es 
+              time: formatDistanceToNow(new Date(order.created_at), {
+                addSuffix: true,
+                locale: es
               }),
               color: 'bg-green-500'
             });
@@ -67,15 +65,15 @@ export const useUserActivity = () => {
         if (bookingsError) {
           console.error('Error fetching bookings:', bookingsError);
         } else {
-          bookings?.forEach(booking => {
+          bookings?.forEach((booking) => {
             allActivities.push({
               id: booking.id,
               type: 'booking',
               title: 'Reserva realizada',
               description: `Reserva para ${booking.number_of_people} personas`,
-              time: formatDistanceToNow(new Date(booking.created_at), { 
-                addSuffix: true, 
-                locale: es 
+              time: formatDistanceToNow(new Date(booking.created_at), {
+                addSuffix: true,
+                locale: es
               }),
               color: 'bg-blue-500'
             });
@@ -93,15 +91,15 @@ export const useUserActivity = () => {
         if (reviewsError) {
           console.error('Error fetching reviews:', reviewsError);
         } else {
-          reviews?.forEach(review => {
+          reviews?.forEach((review) => {
             allActivities.push({
               id: review.id,
               type: 'review',
               title: 'Reseña publicada',
               description: `Calificaste un tour con ${review.rating} estrellas`,
-              time: formatDistanceToNow(new Date(review.created_at), { 
-                addSuffix: true, 
-                locale: es 
+              time: formatDistanceToNow(new Date(review.created_at), {
+                addSuffix: true,
+                locale: es
               }),
               color: 'bg-yellow-500'
             });
@@ -119,15 +117,15 @@ export const useUserActivity = () => {
         if (quotesError) {
           console.error('Error fetching quotes:', quotesError);
         } else {
-          quotes?.forEach(quote => {
+          quotes?.forEach((quote) => {
             allActivities.push({
               id: quote.id,
               type: 'quote',
               title: 'Solicitud de presupuesto',
               description: quote.response ? 'Presupuesto respondido' : 'Presupuesto solicitado',
-              time: formatDistanceToNow(new Date(quote.created_at), { 
-                addSuffix: true, 
-                locale: es 
+              time: formatDistanceToNow(new Date(quote.created_at), {
+                addSuffix: true,
+                locale: es
               }),
               color: 'bg-orange-500'
             });
@@ -140,7 +138,6 @@ export const useUserActivity = () => {
           return 0;
         });
 
-        console.log('User activities fetched:', allActivities.slice(0, 5));
         setActivities(allActivities.slice(0, 5));
       } catch (error) {
         console.error('Error fetching user activity:', error);

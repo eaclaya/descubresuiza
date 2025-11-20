@@ -11,13 +11,7 @@ import SwissProgressBar from "./components/SwissProgressBar";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Tours from "./pages/tours";
-import TourDetail from "./pages/TourDetail";
-import TourZurichDetail from "./pages/tours/zurich/ZurichTourPage";
-import TourAlpesDetail from "./pages/tours/alpes";
-import TourAppenzellDetail from "./pages/tours/appenzell";
-import TourPackDetail from "./pages/tours/pack";
-import TourPersonalizado from "./pages/tours/personalizado";
-import PersonalizadoPage from "./pages/tours/personalizado";
+import TourDetailPage from "./pages/tours/TourDetailPage";
 import Testimonios from "./pages/Testimonios";
 import Contacto from "./pages/contacto";
 import Servicios from "./pages/servicios";
@@ -82,25 +76,31 @@ const AppRoutes = () => {
     <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/tours" element={<Tours />} />
-        <Route path="/tour/:tourId" element={<TourDetail />} />
-        
+
+        {/* Dynamic tour detail page - fetches data from API */}
+        <Route path="/tours/:slug" element={<TourDetailPage />} />
+
+        {/* Legacy redirects from old /tour/:id routes */}
+        <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
+        <Route path="/tour/:tourId" element={<Navigate to="/tours/:tourId" replace />} />
+
         {/* Página de búsqueda */}
         <Route path="/busqueda" element={<SearchPage />} />
-        
+
         {/* Nueva sección Experiencias en Suiza en lugar de Blog */}
         <Route path="/experiencias" element={<ExperienciasEnSuiza />} />
         <Route path="/testimonios" element={<Testimonios />} />
-        
+
         <Route path="/servicios" element={<Servicios />} />
         {/* <Route path="/sobre-nosotros" element={<SobreNosotros />} /> */} {/* Temporalmente oculto */}
         {/* <Route path="/nuestro-equipo" element={<NuestroEquipo />} /> */} {/* Temporalmente oculto */}
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/login" element={<Login />} />
         <Route path="/carrito" element={<Carrito />} />
-        
+
         {/* Ruta para configuración de administrador */}
         <Route path="/admin-setup" element={<AdminSetup />} />
-        
+
         {/* Rutas de admin - SOLO accesibles con login correcto */}
         <Route path="/admin/dashboard" element={
           <ProtectedRoute>
@@ -112,32 +112,16 @@ const AppRoutes = () => {
             <SecureAdminDashboard />
           </ProtectedRoute>
         } />
-        
+
         {/* Rutas bajo servicios */}
         <Route path="/servicios/testimonios" element={<Testimonios />} />
         <Route path="/servicios/faq" element={<FAQ />} />
         <Route path="/servicios/flota" element={<Flota />} />
-        
+
         {/* Redirecciones de rutas antiguas */}
         <Route path="/faq" element={<Navigate to="/servicios/faq" replace />} />
-        <Route path="/testimonios" element={<Navigate to="/servicios/testimonios" replace />} />
         <Route path="/flota" element={<Navigate to="/servicios/flota" replace />} />
-        
-        {/* Rutas específicas de tours */}
-        <Route path="/tours/zurich" element={<TourZurichDetail />} /> 
-        <Route path="/tours/alpes" element={<TourAlpesDetail />} />
-        <Route path="/tours/appenzell" element={<TourAppenzellDetail />} />
-        <Route path="/tours/pack" element={<TourPackDetail />} />
-        <Route path="/tours/personalizado" element={<PersonalizadoPage />} />
-        
-        {/* Redireccionamiento de la ruta antigua a la nueva */}
-        <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
-        <Route path="/tour/zurich" element={<Navigate to="/tours/zurich" replace />} />
-        <Route path="/tour/alpes" element={<Navigate to="/tours/alpes" replace />} />
-        <Route path="/tour/appenzell" element={<Navigate to="/tours/appenzell" replace />} />
-        <Route path="/tour/pack" element={<Navigate to="/tours/pack" replace />} />
-        <Route path="/tour/personalizado" element={<Navigate to="/tours/personalizado" replace />} />
-        
+
         {/* Redireccionamiento de la ruta de blog a experiencias */}
         <Route path="/blog" element={<Navigate to="/experiencias" replace />} />
         <Route path="/blog/*" element={<Navigate to="/experiencias" replace />} />

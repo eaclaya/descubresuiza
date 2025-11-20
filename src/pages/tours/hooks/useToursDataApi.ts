@@ -13,6 +13,7 @@ interface LegacyTour {
   duration: string;
   features: string[];
   image_url: string;
+  featured_image_url?: string;
   images?: string[];
   type?: string;
   max_people?: number;
@@ -53,14 +54,15 @@ const transformTour = (apiTour: ApiTour): LegacyTour => {
     price: apiTour.base_price,
     regularPrice: apiTour.base_price,
     duration,
-    features: [], // Will be populated from itineraries if needed
+    features: apiTour.features || [],
     image_url: mainImage,
+    featured_image_url: apiTour.featured_image_url,
     images: imageUrls.length > 0 ? imageUrls : [mainImage],
     type: apiTour.category,
     max_people: apiTour.max_participants,
     rating: 4.8, // Default rating
     reviewsCount: 100, // Default review count
-    location: apiTour.category,
+    location: apiTour.title.split(':')[0].replace('Tour de ', '').trim(),
   };
 };
 

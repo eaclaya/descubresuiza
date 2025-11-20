@@ -16,9 +16,6 @@ interface ToursListProps {
   showTotal?: boolean;
 }
 
-// Lista de tours a mostrar (por ID)
-const ALLOWED_TOURS = ["zurich", "alpes", "appenzell", "pack", "personalizado"];
-
 export const ToursList = ({
   loading,
   tours,
@@ -30,8 +27,8 @@ export const ToursList = ({
   showTotal = true
 }: ToursListProps) => {
   const { t } = useTranslation();
-  // Filtrar solo los tours permitidos
-  const filteredTours = tours.filter(tour => ALLOWED_TOURS.includes(tour.id));
+  // Use all tours from the API
+  const filteredTours = tours;
   
   if (loading) {
     return (

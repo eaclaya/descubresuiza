@@ -1,12 +1,35 @@
 export interface TourImage {
   id: number;
   image_url: string;
-  image_path: string;
+  image_path: string | null;
   alt_text: string | null;
   width: number | null;
   height: number | null;
   file_size: number | null;
   is_primary: boolean;
+  sort_order: number;
+}
+
+export interface TourItinerary {
+  id: number;
+  day_number: number;
+  title: string;
+  description: string;
+  activities: string[];
+  meals_included: string[];
+  accommodation: string | null;
+}
+
+export interface TourPricing {
+  id: number;
+  plan_type: 'group' | 'private' | 'photoSession';
+  plan_type_name: string;
+  regular_price: number;
+  discount_price: number | null;
+  discount_percentage: number | null;
+  features: string[];
+  description: string | null;
+  is_active: boolean;
   sort_order: number;
 }
 
@@ -16,6 +39,20 @@ export interface Tour {
   slug: string;
   description: string;
   short_description: string | null;
+  features?: string[];
+  activities?: string[];
+  faq?: Array<{
+    question: string;
+    answer: string;
+  }>;
+  stops?: Array<{
+    title: string;
+    duration?: string;
+    description: string;
+    includes_entry?: boolean;
+  }>;
+  included_services?: string[];
+  not_included_services?: string[];
   category: string;
   difficulty: string;
   duration_days: number;
@@ -26,7 +63,9 @@ export interface Tour {
   min_participants: number;
   is_featured: boolean;
   featured_image_url: string | null;
-  images: TourImage[];
+  images?: TourImage[];
+  itineraries?: TourItinerary[];
+  pricing?: TourPricing[];
   meta_title: string | null;
   meta_description: string | null;
   created_at: string;

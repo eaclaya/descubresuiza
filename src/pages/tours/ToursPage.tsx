@@ -24,6 +24,7 @@ export interface Tour {
   duration: string;
   features: string[];
   image_url: string;
+  featured_image_url?: string;
   images?: string[];
   type?: string;
   max_people?: number;
@@ -92,9 +93,7 @@ const Tours = () => {
           content="tours suiza, excursiones suiza, visitar zurich, alpes suizos, tours privados, tours grupales, tours personalizados"
         />
       </Helmet>
-
       <Header />
-
       <main className="flex-grow">
         {/* Hero section */}
         <TourHero
@@ -202,7 +201,6 @@ const Tours = () => {
         {/* CTA section */}
         <ToursCTA />
       </main>
-
       {/* Filter Panel */}
       <FilterPanel
         isOpen={isFilterPanelOpen}
@@ -213,7 +211,6 @@ const Tours = () => {
         onResetFilters={resetFilters}
         activeFiltersCount={activeFiltersCount}
       />
-
       <Footer />
     </div>
   );
