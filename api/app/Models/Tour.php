@@ -16,6 +16,12 @@ class Tour extends Model
         'slug',
         'description',
         'short_description',
+        'features',
+        'activities',
+        'faq',
+        'stops',
+        'included_services',
+        'not_included_services',
         'duration_days',
         'duration_hours',
         'max_participants',
@@ -33,11 +39,37 @@ class Tour extends Model
     ];
 
     protected $casts = [
+        'features' => 'array',
+        'activities' => 'array',
+        'faq' => 'array',
+        'stops' => 'array',
+        'included_services' => 'array',
+        'not_included_services' => 'array',
         'duration_hours' => 'decimal:2',
         'base_price' => 'decimal:2',
         'is_active' => 'boolean',
         'is_featured' => 'boolean',
     ];
+
+    protected $appends = ['featured_image_full_url'];
+
+    /**
+     * Get the full URL for the featured image
+     */
+    public function getFeaturedImageFullUrlAttribute(): ?string
+    {
+        if (!$this->featured_image_url) {
+            return null;
+        }
+
+        // If it's already a full URL, return it
+        if (str_starts_with($this->featured_image_url, 'http')) {
+            return $this->featured_image_url;
+        }
+
+        // Generate full URL from Digital Ocean Spaces
+        return \Storage::disk('do')->url($this->featured_image_url);
+    }
 
     public function images(): HasMany
     {
@@ -57,6 +89,11 @@ class Tour extends Model
     public function testimonials(): HasMany
     {
         return $this->hasMany(Testimonial::class);
+    }
+
+    public function pricing(): HasMany
+    {
+        return $this->hasMany(TourPricing::class)->orderBy('sort_order');
     }
 
     public function getRouteKeyName(): string

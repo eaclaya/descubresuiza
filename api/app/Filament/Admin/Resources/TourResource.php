@@ -34,6 +34,105 @@ class TourResource extends Resource
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('short_description')
                     ->maxLength(500),
+                Forms\Components\Repeater::make('features')
+                    ->label('Tour Features')
+                    ->simple(
+                        Forms\Components\TextInput::make('feature')
+                            ->label('')
+                            ->required()
+                            ->maxLength(255)
+                            ->placeholder('Enter tour feature')
+                    )
+                    ->defaultItems(0)
+                    ->addActionLabel('Add Feature')
+                    ->reorderable()
+                    ->columnSpanFull()
+                    ->helperText('Add the main features and highlights of this tour (drag to reorder)'),
+                Forms\Components\Repeater::make('activities')
+                    ->label('Activities')
+                    ->simple(
+                        Forms\Components\TextInput::make('activity')
+                            ->label('')
+                            ->required()
+                            ->maxLength(255)
+                            ->placeholder('Enter activity')
+                    )
+                    ->defaultItems(0)
+                    ->addActionLabel('Add Activity')
+                    ->reorderable()
+                    ->columnSpanFull()
+                    ->helperText('Add activities included in this tour'),
+                Forms\Components\Repeater::make('faq')
+                    ->label('Frequently Asked Questions')
+                    ->schema([
+                        Forms\Components\TextInput::make('question')
+                            ->label('Question')
+                            ->required()
+                            ->maxLength(255),
+                        Forms\Components\Textarea::make('answer')
+                            ->label('Answer')
+                            ->required()
+                            ->rows(3),
+                    ])
+                    ->defaultItems(0)
+                    ->addActionLabel('Add FAQ')
+                    ->reorderable()
+                    ->columnSpanFull()
+                    ->collapsible()
+                    ->helperText('Add frequently asked questions about this tour'),
+                Forms\Components\Repeater::make('stops')
+                    ->label('Tour Stops')
+                    ->schema([
+                        Forms\Components\TextInput::make('title')
+                            ->label('Stop Title')
+                            ->required()
+                            ->maxLength(255),
+                        Forms\Components\TextInput::make('duration')
+                            ->label('Duration')
+                            ->maxLength(50)
+                            ->placeholder('e.g., 1 hora'),
+                        Forms\Components\Textarea::make('description')
+                            ->label('Description')
+                            ->required()
+                            ->rows(3),
+                        Forms\Components\Toggle::make('includes_entry')
+                            ->label('Includes Entry')
+                            ->default(false),
+                    ])
+                    ->defaultItems(0)
+                    ->addActionLabel('Add Stop')
+                    ->reorderable()
+                    ->columnSpanFull()
+                    ->collapsible()
+                    ->helperText('Add stops and destinations in this tour itinerary'),
+                Forms\Components\Repeater::make('included_services')
+                    ->label('Included Services')
+                    ->simple(
+                        Forms\Components\TextInput::make('service')
+                            ->label('')
+                            ->required()
+                            ->maxLength(255)
+                            ->placeholder('Enter included service')
+                    )
+                    ->defaultItems(0)
+                    ->addActionLabel('Add Service')
+                    ->reorderable()
+                    ->columnSpanFull()
+                    ->helperText('Add services included in the tour price'),
+                Forms\Components\Repeater::make('not_included_services')
+                    ->label('Not Included Services')
+                    ->simple(
+                        Forms\Components\TextInput::make('service')
+                            ->label('')
+                            ->required()
+                            ->maxLength(255)
+                            ->placeholder('Enter not included service')
+                    )
+                    ->defaultItems(0)
+                    ->addActionLabel('Add Service')
+                    ->reorderable()
+                    ->columnSpanFull()
+                    ->helperText('Add services NOT included in the tour price'),
                 Forms\Components\TextInput::make('duration_days')
                     ->required()
                     ->numeric()
@@ -69,7 +168,7 @@ class TourResource extends Resource
                 Forms\Components\FileUpload::make('featured_image_url')
                     ->label('Featured Image')
                     ->image()
-                    ->disk('public')
+                    ->disk('do')
                     ->directory('tours/featured')
                     ->visibility('public')
                     ->imageEditor()
@@ -94,6 +193,17 @@ class TourResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('short_description')
                     ->searchable(),
+                Tables\Columns\TextColumn::make('features')
+                    ->badge()
+                    ->separator(',')
+                    ->limit(3)
+                    ->tooltip(function ($record) {
+                        if (!$record->features || count($record->features) <= 3) {
+                            return null;
+                        }
+                        return implode(', ', array_slice($record->features, 3));
+                    })
+                    ->formatStateUsing(fn ($state) => is_array($state) ? count($state) . ' features' : '-'),
                 Tables\Columns\TextColumn::make('duration_days')
                     ->numeric()
                     ->sortable(),
@@ -153,6 +263,7 @@ class TourResource extends Resource
     {
         return [
             RelationManagers\ImagesRelationManager::class,
+            RelationManagers\PricingRelationManager::class,
         ];
     }
 

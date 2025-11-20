@@ -1,0 +1,524 @@
+{
+  "tours": [
+    {
+      "slug": "zurich",
+      "activities": [
+        "Visita guiada",
+        "Degustación",
+        "Paseo fluvial"
+      ],
+      "faq": [
+        {
+          "question": "¿Está incluido el almuerzo?",
+          "answer": "No, el almuerzo no está incluido, pero haremos una parada en un lugar con varias opciones gastronómicas donde podrás elegir según tus preferencias."
+        },
+        {
+          "question": "¿Es adecuado para niños?",
+          "answer": "Sí, este tour es apto para todas las edades. Los niños suelen disfrutar especialmente de la visita a la fábrica de chocolate Lindt."
+        },
+        {
+          "question": "¿Qué debo llevar?",
+          "answer": "Recomendamos ropa y calzado cómodo, protección solar, una botella de agua y, según la temporada, un paraguas o impermeable."
+        },
+        {
+          "question": "¿El precio incluye las entradas?",
+          "answer": "Sí, el precio incluye la entrada a la fábrica de chocolate Lindt y a las Cascadas del Rin."
+        }
+      ],
+      "stops": [
+        {
+          "title": "Cascadas del Rin",
+          "duration": "1 hora",
+          "description": "Comenzamos el día con una visita a las impresionantes Cascadas del Rin, donde podrás admirar la fuerza y la belleza de estas majestuosas cataratas.",
+          "includes_entry": true
+        },
+        {
+          "title": "Recorrido por Zúrich",
+          "duration": "2 horas",
+          "description": "Continuamos con una visita a pie por la ciudad, recorriendo calles históricas y monumentos emblemáticos como la Bahnhofstrasse y el casco antiguo.",
+          "includes_entry": false
+        },
+        {
+          "title": "Parada para Comer",
+          "duration": "1 hora",
+          "description": "Hacemos una pausa en un restaurante local para que disfrutes de la auténtica gastronomía suiza.",
+          "includes_entry": false
+        },
+        {
+          "title": "Fábrica de Chocolate Lindt",
+          "duration": "2 horas",
+          "description": "Visitamos la famosa fábrica, donde conocerás el proceso de elaboración del chocolate y disfrutarás de degustaciones.",
+          "includes_entry": true
+        }
+      ],
+      "included_services": [
+        "Conexión Wi-Fi a bordo",
+        "Vehículo con aire acondicionado",
+        "Guía conductor y atención personalizada",
+        "Recogida en el hotel",
+        "Entrada a la Fábrica de Chocolate Lindt",
+        "Entrada a las Cascadas del Rin"
+      ],
+      "not_included_services": [
+        "Almuerzo",
+        "Propina"
+      ]
+    },
+    {
+      "slug": "alpes",
+      "activities": [
+        "Senderismo",
+        "Fotografía paisajística",
+        "Paseos en teleférico"
+      ],
+      "faq": [
+        {
+          "question": "¿Cuál es el nivel de dificultad de las caminatas?",
+          "answer": "Las caminatas son de nivel fácil a moderado, adaptadas para la mayoría de los visitantes. No se requiere experiencia previa en senderismo."
+        },
+        {
+          "question": "¿Cómo es el clima en los Alpes?",
+          "answer": "El clima en los Alpes puede cambiar rápidamente. Recomendamos llevar ropa abrigada incluso en verano, así como protección para la lluvia."
+        },
+        {
+          "question": "¿Es posible ver nieve durante el tour?",
+          "answer": "Sí, dependiendo de la temporada. En las zonas más elevadas suele haber nieve incluso en verano. En invierno, todo el paisaje estará cubierto de nieve."
+        }
+      ],
+      "stops": [
+        {
+          "title": "Lago Lungern",
+          "duration": "1.5 horas",
+          "description": "Comenzamos el recorrido en el espectacular Lago Lungern, conocido por sus aguas turquesas y rodeado de imponentes montañas.",
+          "includes_entry": false
+        },
+        {
+          "title": "Cataratas de Giessbach",
+          "duration": "2 horas",
+          "description": "Visitaremos las impresionantes Cataratas de Giessbach, que caen en 14 etapas hacia el Lago de Brienz.",
+          "includes_entry": true
+        },
+        {
+          "title": "Pueblo de Grindelwald",
+          "duration": "2.5 horas",
+          "description": "Exploraremos el encantador pueblo alpino de Grindelwald, situado al pie del impresionante Eiger.",
+          "includes_entry": false
+        },
+        {
+          "title": "Valle de Lauterbrunnen",
+          "duration": "2 horas",
+          "description": "Finalizamos el día en el espectacular Valle de Lauterbrunnen, conocido como el 'valle de las 72 cascadas'.",
+          "includes_entry": false
+        }
+      ],
+      "included_services": [
+        "Transporte en vehículo confortable",
+        "Guía de montaña especializado",
+        "Wi-Fi a bordo",
+        "Botella de agua de cortesía",
+        "Entrada a las Cataratas de Giessbach"
+      ],
+      "not_included_services": [
+        "Almuerzo",
+        "Teleféricos opcionales",
+        "Propina para el guía",
+        "Equipo personal de senderismo"
+      ]
+    },
+    {
+      "slug": "appenzell",
+      "activities": [
+        "Aventura",
+        "Gastronomía",
+        "Cultura local"
+      ],
+      "faq": [
+        {
+          "question": "¿En qué épocas del año está disponible el tobogán alpino?",
+          "answer": "El tobogán alpino Kronberg Schlitteln está generalmente disponible desde mayo hasta octubre, dependiendo de las condiciones climáticas."
+        },
+        {
+          "question": "¿Qué tipo de ropa se recomienda?",
+          "answer": "Recomendamos ropa cómoda y abrigada, así como calzado adecuado para caminar. Incluso en verano, las temperaturas en la montaña pueden ser frescas."
+        },
+        {
+          "question": "¿Se puede comprar queso y chocolate para llevar?",
+          "answer": "Sí, tanto en Appenzell como en el Chocolarium tendrás la oportunidad de comprar productos locales."
+        }
+      ],
+      "stops": [
+        {
+          "title": "Tobogán Alpino Kronberg Schlitteln",
+          "duration": "2 horas",
+          "description": "Comienza el día con una emocionante actividad en Kronberg Schlitteln. Este tobogán alpino ofrece diversión y adrenalina con vistas panorámicas impresionantes.",
+          "includes_entry": true
+        },
+        {
+          "title": "Pueblo de Appenzell",
+          "duration": "2.5 horas",
+          "description": "Explora las pintorescas calles del tradicional pueblo de Appenzell, famoso por sus casas coloridas y fachadas pintadas.",
+          "includes_entry": false
+        },
+        {
+          "title": "Cervecería Brauerei Locher",
+          "duration": "1.5 horas",
+          "description": "Visita a la tradicional cervecería Brauerei Locher, donde se produce la famosa cerveza Appenzeller.",
+          "includes_entry": true
+        },
+        {
+          "title": "Museo del Chocolate Chocolarium",
+          "duration": "2 horas",
+          "description": "Finaliza el día con una dulce visita al Chocolarium, un fascinante museo interactivo.",
+          "includes_entry": true
+        }
+      ],
+      "included_services": [
+        "Transporte privado con aire acondicionado",
+        "Guía local experto",
+        "Entrada al tobogán alpino Kronberg",
+        "Visita y degustación en la Cervecería Locher",
+        "Entrada al Chocolarium con degustación",
+        "Wi-Fi a bordo"
+      ],
+      "not_included_services": [
+        "Almuerzo",
+        "Bebidas adicionales",
+        "Artículos de compra personal",
+        "Propina para el guía"
+      ]
+    },
+    {
+      "slug": "lucerna",
+      "activities": [
+        "Visita cultural",
+        "Paseo en teleférico",
+        "Fotografía"
+      ],
+      "faq": [
+        {
+          "question": "¿El teleférico está incluido?",
+          "answer": "Sí, el precio incluye el teleférico de ida y vuelta al Monte Pilatus."
+        },
+        {
+          "question": "¿Qué sucede si hay mal tiempo?",
+          "answer": "En caso de mal tiempo, se ajustará el itinerario para maximizar la experiencia con actividades alternativas."
+        }
+      ],
+      "stops": [
+        {
+          "title": "Puente de la Capilla",
+          "duration": "1 hora",
+          "description": "Visitamos el icónico Puente de la Capilla, el puente de madera cubierto más antiguo de Europa.",
+          "includes_entry": false
+        },
+        {
+          "title": "Monte Pilatus",
+          "duration": "3 horas",
+          "description": "Ascenso en teleférico al Monte Pilatus para disfrutar de vistas panorámicas espectaculares.",
+          "includes_entry": true
+        },
+        {
+          "title": "Centro Medieval de Lucerna",
+          "duration": "1.5 horas",
+          "description": "Recorrido por el encantador centro histórico de Lucerna.",
+          "includes_entry": false
+        }
+      ],
+      "included_services": [
+        "Teleférico al Monte Pilatus",
+        "Guía turístico profesional",
+        "Transporte en vehículo privado",
+        "Wi-Fi a bordo"
+      ],
+      "not_included_services": [
+        "Comidas",
+        "Propinas",
+        "Gastos personales"
+      ]
+    },
+    {
+      "slug": "chocolate",
+      "activities": [
+        "Degustación",
+        "Experiencia gastronómica",
+        "Tour de fábrica"
+      ],
+      "faq": [
+        {
+          "question": "¿Hay degustaciones incluidas?",
+          "answer": "Sí, el tour incluye múltiples degustaciones de chocolate suizo."
+        },
+        {
+          "question": "¿Es apto para niños?",
+          "answer": "Absolutamente, es una experiencia familiar perfecta para todas las edades."
+        }
+      ],
+      "stops": [
+        {
+          "title": "Fábrica Lindt",
+          "duration": "2 horas",
+          "description": "Visita completa a la fábrica de chocolate Lindt con degustaciones.",
+          "includes_entry": true
+        },
+        {
+          "title": "Museo del Chocolate",
+          "duration": "1.5 horas",
+          "description": "Explora la historia del chocolate suizo en un museo interactivo.",
+          "includes_entry": true
+        }
+      ],
+      "included_services": [
+        "Entradas a todas las atracciones",
+        "Degustaciones de chocolate",
+        "Transporte privado",
+        "Guía especializado"
+      ],
+      "not_included_services": [
+        "Compras personales de chocolate",
+        "Almuerzo",
+        "Propinas"
+      ]
+    },
+    {
+      "slug": "paragliding",
+      "activities": [
+        "Parapente",
+        "Deportes de aventura",
+        "Fotografía aérea"
+      ],
+      "faq": [
+        {
+          "question": "¿Es seguro?",
+          "answer": "Sí, todos los vuelos son realizados por pilotos certificados con equipos de última generación."
+        },
+        {
+          "question": "¿Cuál es el peso máximo?",
+          "answer": "El peso máximo es de 100 kg para garantizar la seguridad del vuelo."
+        }
+      ],
+      "stops": [
+        {
+          "title": "Briefing de seguridad",
+          "duration": "30 minutos",
+          "description": "Instrucciones completas de seguridad y preparación para el vuelo.",
+          "includes_entry": false
+        },
+        {
+          "title": "Vuelo en parapente",
+          "duration": "20-30 minutos",
+          "description": "Vuelo en parapente biplaza sobre los Alpes suizos con vistas impresionantes.",
+          "includes_entry": true
+        }
+      ],
+      "included_services": [
+        "Vuelo en parapente biplaza",
+        "Equipo completo de seguridad",
+        "Piloto profesional certificado",
+        "Fotos y video del vuelo",
+        "Seguro de accidentes"
+      ],
+      "not_included_services": [
+        "Transporte al punto de despegue",
+        "Ropa especial (se puede alquilar)",
+        "Propinas"
+      ]
+    },
+    {
+      "slug": "berna",
+      "activities": [
+        "Tour histórico",
+        "Visita cultural",
+        "Fotografía urbana"
+      ],
+      "faq": [
+        {
+          "question": "¿Cuánto tiempo dura el tour?",
+          "answer": "El tour completo dura aproximadamente 6 horas incluyendo tiempo libre."
+        },
+        {
+          "question": "¿Está incluido el almuerzo?",
+          "answer": "No, pero haremos una parada en una zona con excelentes opciones de restaurantes."
+        }
+      ],
+      "stops": [
+        {
+          "title": "Casco Antiguo de Berna",
+          "duration": "2 horas",
+          "description": "Recorrido por el casco antiguo medieval, Patrimonio de la Humanidad de la UNESCO.",
+          "includes_entry": false
+        },
+        {
+          "title": "Foso de los Osos",
+          "duration": "1 hora",
+          "description": "Visita al famoso Foso de los Osos, símbolo de la ciudad.",
+          "includes_entry": true
+        },
+        {
+          "title": "Jardín de Rosas",
+          "duration": "1 hora",
+          "description": "Disfruta de las vistas panorámicas de Berna desde el Jardín de Rosas.",
+          "includes_entry": false
+        }
+      ],
+      "included_services": [
+        "Guía turístico experto",
+        "Entrada al Foso de los Osos",
+        "Transporte desde/hacia el hotel",
+        "Wi-Fi en el vehículo"
+      ],
+      "not_included_services": [
+        "Comidas y bebidas",
+        "Entradas a museos opcionales",
+        "Propinas"
+      ]
+    },
+    {
+      "slug": "castillos-ginebra",
+      "activities": [
+        "Visita a castillos",
+        "Tour histórico",
+        "Paseo por viñedos"
+      ],
+      "faq": [
+        {
+          "question": "¿Visitamos el interior de los castillos?",
+          "answer": "Sí, el tour incluye visitas guiadas al interior de los principales castillos."
+        },
+        {
+          "question": "¿Hay degustación de vinos?",
+          "answer": "Sí, incluimos una degustación de vinos locales en un viñedo cercano."
+        }
+      ],
+      "stops": [
+        {
+          "title": "Castillo de Chillon",
+          "duration": "2 horas",
+          "description": "Explora este impresionante castillo medieval a orillas del Lago Lemán.",
+          "includes_entry": true
+        },
+        {
+          "title": "Viñedos de Lavaux",
+          "duration": "1.5 horas",
+          "description": "Paseo por los viñedos en terrazas, Patrimonio de la Humanidad.",
+          "includes_entry": false
+        },
+        {
+          "title": "Ginebra ciudad",
+          "duration": "2 horas",
+          "description": "Tour por la ciudad de Ginebra incluyendo el Jet d'Eau y el casco antiguo.",
+          "includes_entry": false
+        }
+      ],
+      "included_services": [
+        "Entrada al Castillo de Chillon",
+        "Degustación de vinos",
+        "Guía especializado en historia",
+        "Transporte privado",
+        "Wi-Fi a bordo"
+      ],
+      "not_included_services": [
+        "Almuerzo",
+        "Compras de vino adicionales",
+        "Propinas"
+      ]
+    },
+    {
+      "slug": "pack",
+      "activities": [
+        "Tour combinado",
+        "Experiencia completa",
+        "Multi-destino"
+      ],
+      "faq": [
+        {
+          "question": "¿Cuántos días dura el pack?",
+          "answer": "El pack completo dura 3 días con itinerarios diseñados para aprovechar al máximo cada destino."
+        },
+        {
+          "question": "¿Incluye alojamiento?",
+          "answer": "No, el alojamiento no está incluido, pero podemos recomendarte opciones excelentes."
+        },
+        {
+          "question": "¿Puedo personalizar el itinerario?",
+          "answer": "Sí, podemos adaptar el pack según tus preferencias e intereses."
+        }
+      ],
+      "stops": [
+        {
+          "title": "Día 1: Zúrich Completo",
+          "duration": "8 horas",
+          "description": "Tour completo de Zúrich incluyendo cascadas del Rin y fábrica de chocolate Lindt.",
+          "includes_entry": true
+        },
+        {
+          "title": "Día 2: Alpes Suizos",
+          "duration": "10 horas",
+          "description": "Expedición a los Alpes visitando Jungfraujoch, Interlaken y valles glaciares.",
+          "includes_entry": true
+        },
+        {
+          "title": "Día 3: Appenzell Tradicional",
+          "duration": "9 horas",
+          "description": "Inmersión en la cultura suiza auténtica en Appenzell con gastronomía local.",
+          "includes_entry": true
+        }
+      ],
+      "included_services": [
+        "Todos los tours de 3 días",
+        "Transporte privado durante todo el pack",
+        "Guía experto en español",
+        "Todas las entradas a atracciones",
+        "Wi-Fi en el vehículo",
+        "Recogidas y devoluciones al hotel"
+      ],
+      "not_included_services": [
+        "Alojamiento",
+        "Comidas",
+        "Gastos personales",
+        "Propinas"
+      ]
+    },
+    {
+      "slug": "personalizado",
+      "activities": [
+        "Personalización completa",
+        "Tours a medida",
+        "Experiencias únicas"
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo funciona el tour personalizado?",
+          "answer": "Nos reunimos contigo para entender tus intereses, preferencias y presupuesto, y diseñamos un itinerario completamente a medida."
+        },
+        {
+          "question": "¿Cuál es el tiempo mínimo?",
+          "answer": "Los tours personalizados tienen una duración mínima de 4 horas."
+        },
+        {
+          "question": "¿Puedo modificar el itinerario durante el tour?",
+          "answer": "Sí, somos flexibles y podemos ajustar el itinerario sobre la marcha según tus preferencias."
+        }
+      ],
+      "stops": [
+        {
+          "title": "Diseño personalizado",
+          "duration": "A definir",
+          "description": "Trabajamos contigo para crear el itinerario perfecto según tus intereses específicos.",
+          "includes_entry": false
+        }
+      ],
+      "included_services": [
+        "Consulta personalizada previa",
+        "Diseño de itinerario a medida",
+        "Guía experto privado",
+        "Transporte privado",
+        "Flexibilidad total en horarios"
+      ],
+      "not_included_services": [
+        "Entradas a atracciones (cotizadas por separado)",
+        "Comidas (cotizadas por separado)",
+        "Alojamiento"
+      ]
+    }
+  ]
+}

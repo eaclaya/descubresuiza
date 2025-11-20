@@ -22,7 +22,7 @@ class ImagesRelationManager extends RelationManager
                     ->label('Image')
                     ->required()
                     ->image()
-                    ->disk('public')
+                    ->disk('do')
                     ->directory('tours')
                     ->visibility('public')
                     ->imageEditor()
@@ -30,7 +30,7 @@ class ImagesRelationManager extends RelationManager
                     ->columnSpanFull()
                     ->afterStateUpdated(function ($state, callable $set) {
                         if ($state) {
-                            $set('image_url', \Storage::disk('public')->url($state));
+                            $set('image_url', \Storage::disk('do')->url($state));
                         }
                     }),
                 Forms\Components\TextInput::make('alt_text')
@@ -56,7 +56,7 @@ class ImagesRelationManager extends RelationManager
             ->columns([
                 Tables\Columns\ImageColumn::make('image_path')
                     ->label('Image')
-                    ->disk('public')
+                    ->disk('do')
                     ->width(100)
                     ->height(100),
                 Tables\Columns\TextColumn::make('alt_text')
@@ -85,16 +85,20 @@ class ImagesRelationManager extends RelationManager
             ->headerActions([
                 Tables\Actions\CreateAction::make()
                     ->mutateFormDataUsing(function (array $data): array {
-                        // Get image dimensions
+                        // Get image URL from Digital Ocean Spaces
                         if (isset($data['image_path'])) {
-                            $fullPath = storage_path('app/public/' . $data['image_path']);
-                            if (file_exists($fullPath)) {
-                                $imageSize = getimagesize($fullPath);
-                                $data['width'] = $imageSize[0] ?? null;
-                                $data['height'] = $imageSize[1] ?? null;
-                                $data['file_size'] = filesize($fullPath);
-                                $data['mime_type'] = $imageSize['mime'] ?? null;
-                                $data['image_url'] = \Storage::disk('public')->url($data['image_path']);
+                            $data['image_url'] = \Storage::disk('do')->url($data['image_path']);
+
+                            // Try to get image metadata if stored locally temporarily
+                            $tempPath = storage_path('app/public/' . $data['image_path']);
+                            if (file_exists($tempPath)) {
+                                $imageSize = @getimagesize($tempPath);
+                                if ($imageSize) {
+                                    $data['width'] = $imageSize[0] ?? null;
+                                    $data['height'] = $imageSize[1] ?? null;
+                                    $data['mime_type'] = $imageSize['mime'] ?? null;
+                                }
+                                $data['file_size'] = @filesize($tempPath);
                             }
                         }
                         return $data;

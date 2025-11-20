@@ -14,7 +14,9 @@ class TourService
     {
         $query = Tour::query()
             ->where('is_active', true)
-            ->with(['images', 'itineraries']);
+            ->with(['images', 'itineraries', 'pricing' => function ($query) {
+                $query->where('is_active', true)->orderBy('sort_order');
+            }]);
 
         // Apply filters
         if (!empty($filters['category'])) {
@@ -63,7 +65,9 @@ class TourService
     {
         return Tour::where('is_active', true)
             ->where('is_featured', true)
-            ->with(['images', 'itineraries'])
+            ->with(['images', 'itineraries', 'pricing' => function ($query) {
+                $query->where('is_active', true)->orderBy('sort_order');
+            }])
             ->limit(6)
             ->get();
     }
@@ -75,11 +79,18 @@ class TourService
     {
         return Tour::where('slug', $slug)
             ->where('is_active', true)
-            ->with(['images', 'itineraries', 'testimonials' => function ($query) {
-                $query->where('is_verified', true)
-                    ->orderBy('created_at', 'desc')
-                    ->limit(5);
-            }])
+            ->with([
+                'images',
+                'itineraries',
+                'testimonials' => function ($query) {
+                    $query->where('is_verified', true)
+                        ->orderBy('created_at', 'desc')
+                        ->limit(5);
+                },
+                'pricing' => function ($query) {
+                    $query->where('is_active', true)->orderBy('sort_order');
+                }
+            ])
             ->firstOrFail();
     }
 }
