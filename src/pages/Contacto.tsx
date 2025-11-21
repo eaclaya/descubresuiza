@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Mail, Phone, MapPin, Clock, Send, User, Calendar, Loader2, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useSearchParams, useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useTranslation, Trans } from "react-i18next";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1";
 
 interface FormState {
   nombre: string;
@@ -37,7 +38,7 @@ const Contacto = () => {
   });
   const { toast } = useToast();
   const navigate = useNavigate();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   
   // Obtener parámetros de URL si se viene desde un tour
   const [searchParams] = useSearchParams();
@@ -90,82 +91,64 @@ const Contacto = () => {
         return;
       }
       
-      // Enviar datos a la función de borde de Supabase (guardar en DB)
-      const response = await fetch(
-        "https://dgssbglaskcvwwatnwtd.functions.supabase.co/submit-contact-form",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            nombre: formData.nombre,
-            email: formData.email,
-            telefono: formData.telefono || null,
-            fecha_viaje: formData.fecha_viaje || null,
-            tour_interes: formData.tour_interes || null,
-            mensaje: formData.mensaje,
-            num_personas: parseInt(formData.num_personas) || 1,
-            tour_id: tourId,
-            tour_plan: planName,
-          }),
-        }
-      );
+      const subjectParts = [
+        formData.tour_interes?.trim(),
+        planName?.trim(),
+      ].filter(Boolean);
+      const subject =
+        subjectParts.join(" - ") ||
+        t("contact.form.defaultSubject", {
+          defaultValue: "Consulta de contacto desde Descubre Suiza",
+        });
+
+      const additionalDetails = [
+        formData.telefono && `Teléfono: ${formData.telefono}`,
+        formData.fecha_viaje && `Fecha de viaje: ${formData.fecha_viaje}`,
+        formData.tour_interes && `Tour de interés: ${formData.tour_interes}`,
+        formData.num_personas &&
+          `Número de personas: ${formData.num_personas}`,
+        tourId && `ID del tour: ${tourId}`,
+        planName && `Plan seleccionado: ${planName}`,
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const payload = {
+        name: formData.nombre.trim(),
+        email: formData.email.trim(),
+        phone: formData.telefono?.trim() || null,
+        subject,
+        message: additionalDetails
+          ? `${formData.mensaje}\n\nInformación adicional:\n${additionalDetails}`
+          : formData.mensaje,
+      };
+
+      const response = await fetch(`${API_URL}/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || t('contact.form.submitError'));
-      }
-
-      // Enviar email de confirmación al cliente (detectando idioma actual)
-      try {
-        await fetch("https://dgssbglaskcvwwatnwtd.functions.supabase.co/send-contact-confirmation", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: formData.email,
-            nombre: formData.nombre,
-            idioma: i18n.language || "es",
-            tour_interes: formData.tour_interes,
-            mensaje: formData.mensaje
-          })
-        });
-      } catch (emailErr) {
-        // No bloqueante
-        console.warn("No se pudo enviar email de confirmación al cliente:", emailErr);
-      }
-
-      // Enviar email al admin notificando el nuevo contacto
-      try {
-        await fetch("https://dgssbglaskcvwwatnwtd.functions.supabase.co/send-admin-notification", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            type: "contact",
-            data: {
-              nombre: formData.nombre,
-              email: formData.email,
-              telefono: formData.telefono,
-              fecha_viaje: formData.fecha_viaje,
-              tour_interes: formData.tour_interes,
-              mensaje: formData.mensaje,
-              num_personas: formData.num_personas,
-              tour_id: tourId,
-              tour_plan: planName
-            }
-          })
-        });
-      } catch (mailErr) {
-        // No bloquea al usuario si el email falla, solo loguea
-        console.warn("No se pudo enviar email admin:", mailErr);
+        const apiError =
+          result?.message ||
+          result?.error ||
+          t("contact.form.submitError");
+        throw new Error(apiError);
       }
       
-      // El ID ahora se obtiene del resultado de la Edge Function
-      if (result.contactId) {
+      const contactId =
+        result?.data?.id?.toString() || result?.id?.toString();
+
+      if (contactId) {
         setSubmission({
-          id: result.contactId,
-          status: 'success'
+          id: contactId,
+          status: "success",
         });
       }
 

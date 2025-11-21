@@ -43,7 +43,17 @@ async function apiRequest<T>(
     const data = await response.json();
 
     if (!response.ok) {
-      return { data: null, error: { message: data.message || `HTTP error! status: ${response.status}`, status: response.status } };
+      const errorMessage = data?.message || data?.error || `HTTP error! status: ${response.status}`;
+      const errorDetails = data?.errors || data?.error;
+
+      return {
+        data: null,
+        error: {
+          message: errorMessage,
+          status: response.status,
+          details: errorDetails,
+        },
+      };
     }
 
     return { data: data.data || data, error: null };
