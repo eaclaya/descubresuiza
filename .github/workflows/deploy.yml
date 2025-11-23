@@ -4,218 +4,41 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch: # Manual trigger
+  workflow_dispatch:
 
 env:
   NODE_VERSION: '20'
-  PHP_VERSION: '8.2'
-  API_DEPLOY_PATH: /var/www/descubresuiza/api
-  FRONTEND_DEPLOY_PATH: /var/www/descubresuiza/frontend
+  PHP_VERSION: '8.3'
 
 jobs:
-  # Detect what changed
-  detect-changes:
-    name: Detect Changes
+  deploy:
+    name: Deploy to Production
     runs-on: ubuntu-latest
-    outputs:
-      api: ${{ steps.filter.outputs.api }}
-      frontend: ${{ steps.filter.outputs.frontend }}
+
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
 
-      - name: 🔍 Detect Changes
-        uses: dorny/paths-filter@v3
-        id: filter
-        with:
-          filters: |
-            api:
-              - 'api/**'
-              - '.github/workflows/deploy.yml'
-            frontend:
-              - 'src/**'
-              - 'public/**'
-              - 'index.html'
-              - 'package.json'
-              - 'vite.config.ts'
-              - '.github/workflows/deploy.yml'
-
-  # Deploy API (if changed)
-  deploy-api:
-    name: Deploy API
-    needs: detect-changes
-    if: needs.detect-changes.outputs.api == 'true' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: 🚀 Deploy API to Production
+      # ===== DEPLOY API =====
+      - name: 🚀 Deploy API
         uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT || 22 }}
-          script_stop: true
-          command_timeout: 30m
           script: |
-            set -e
-
-            echo "🔍 Starting API deployment..."
-
-            # Check if directory exists and has Laravel files
-            if [ ! -f "${{ env.API_DEPLOY_PATH }}/composer.json" ]; then
-              echo "📁 Initial setup required: Laravel files not found"
-              echo ""
-              echo "⚠️  MANUAL SETUP REQUIRED:"
-              echo ""
-              echo "SSH to your server and run:"
-              echo ""
-              echo "  sudo mkdir -p /var/www/descubresuiza/api"
-              echo "  sudo chown -R \$USER:\$USER /var/www/descubresuiza"
-              echo "  cd /var/www/descubresuiza"
-              echo "  git clone ${{ github.server_url }}/${{ github.repository }}.git temp"
-              echo "  cp -r temp/api/* api/"
-              echo "  rm -rf temp"
-              echo "  cd api"
-              echo "  mkdir -p storage/framework/{cache,sessions,views}"
-              echo "  mkdir -p storage/app/public storage/logs bootstrap/cache"
-              echo "  cp .env.example .env"
-              echo "  nano .env  # Edit with production values"
-              echo "  composer install --no-interaction --optimize-autoloader --no-dev"
-              echo "  php artisan key:generate"
-              echo "  sudo chown -R www-data:www-data storage bootstrap/cache"
-              echo "  sudo chmod -R 775 storage bootstrap/cache"
-              echo "  php artisan migrate --force"
-              echo "  php artisan storage:link"
-              echo ""
-              echo "❌ Deployment stopped - please complete setup first"
-              exit 1
-            fi
-
-            # Navigate to project directory
-            cd ${{ env.API_DEPLOY_PATH }}
-
-            # Verify we're in the right place
-            if [ ! -f "composer.json" ]; then
-              echo "❌ Error: composer.json not found in $(pwd)"
-              exit 1
-            fi
-
-            # Pull latest changes
-            echo "📥 Pulling latest code from GitHub..."
-            git fetch origin main
-            git reset --hard origin/main
-
-            # Check if .env exists
-            if [ ! -f ".env" ]; then
-              echo "❌ Error: .env not found"
-              exit 1
-            fi
-
-            # Backup database
-            echo "💾 Creating database backup..."
-            BACKUP_DATE=$(date +%Y%m%d-%H%M%S)
-            mkdir -p /var/backups/descubresuiza
-
-            # Check if pg_dump is available
-            if command -v pg_dump > /dev/null 2>&1; then
-              PGPASSWORD="${DB_PASSWORD}" pg_dump -h localhost -U descubresuiza_user descubresuiza_prod | \
-                gzip > /var/backups/descubresuiza/pre-deploy-${BACKUP_DATE}.sql.gz || \
-                echo "⚠️ Database backup failed, continuing..."
-            else
-              echo "⚠️ pg_dump not found, skipping backup"
-            fi
-
-            # Put application in maintenance mode
-            echo "🔧 Enabling maintenance mode..."
-            php artisan down || echo "⚠️ Maintenance mode not enabled"
-
-            # Ensure storage directories exist
-            echo "📁 Ensuring storage directories exist..."
-            mkdir -p storage/framework/{cache,sessions,views}
-            mkdir -p storage/app/public
-            mkdir -p storage/logs
-            mkdir -p bootstrap/cache
-
-            # Verify PHP extensions
-            echo "🔍 Verifying required PHP extensions..."
-            if ! php -m | grep -q pdo_pgsql; then
-              echo "❌ ERROR: PostgreSQL PDO extension not found!"
-              echo ""
-              echo "Install it with:"
-              echo "  sudo apt install -y php8.2-pgsql"
-              echo "  sudo systemctl restart php8.2-fpm"
-              echo ""
-              exit 1
-            fi
-            echo "✅ PHP extensions verified"
-
-            # Install/Update Composer dependencies
-            echo "📦 Installing Composer dependencies..."
-            composer install --no-interaction --optimize-autoloader --no-dev --prefer-dist
-
-            # Clear caches before migration
-            echo "🧹 Clearing caches..."
-            php artisan config:clear
-            php artisan cache:clear
-            php artisan route:clear
-            php artisan view:clear
-
-            # Run database migrations
-            echo "🗄️ Running database migrations..."
+            cd /var/www/descubresuiza/api
+            git pull origin main
+            composer install --no-dev --optimize-autoloader
             php artisan migrate --force
-
-            # Optimize application
-            echo "⚡ Optimizing application..."
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache
-            php artisan optimize
-
-            # Restart PHP-FPM
-            echo "🔄 Restarting PHP-FPM..."
-            sudo systemctl restart php${{ env.PHP_VERSION }}-fpm || \
-              sudo systemctl restart php-fpm || \
-              echo "⚠️ Could not restart PHP-FPM automatically"
-
-            # Restart queue workers
-            echo "🔄 Restarting queue workers..."
             php artisan queue:restart
+            sudo systemctl restart php8.3-fpm
 
-            # Bring application back up
-            echo "✅ Disabling maintenance mode..."
-            php artisan up
-
-            # Health check
-            echo "🏥 Running health check..."
-            sleep 3
-
-            HEALTH_CHECK=$(curl -s -o /dev/null -w "%{http_code}" http://localhost/api/health 2>/dev/null || echo "000")
-
-            if [ "$HEALTH_CHECK" = "200" ]; then
-              echo "✅ API deployment successful!"
-            else
-              echo "⚠️ Warning: Health check returned status $HEALTH_CHECK"
-              echo "Application is deployed but health check may need investigation"
-            fi
-
-            echo "📊 Deployment completed at $(date)"
-
-      - name: 🔔 API Deployment Result
-        if: success()
-        run: echo "✅ API deployed successfully"
-
-  # Deploy Frontend (if changed)
-  deploy-frontend:
-    name: Deploy Frontend
-    needs: detect-changes
-    if: needs.detect-changes.outputs.frontend == 'true' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: 📥 Checkout Code
-        uses: actions/checkout@v4
-
+      # ===== BUILD & DEPLOY FRONTEND =====
       - name: 🔧 Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -225,35 +48,14 @@ jobs:
       - name: 📦 Install Dependencies
         run: npm ci
 
-      - name: 🔨 Build Production Bundle
+      - name: 🔨 Build Frontend
         run: npm run build
         env:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
           VITE_APP_URL: ${{ secrets.VITE_APP_URL }}
           VITE_STRIPE_PUBLISHABLE_KEY: ${{ secrets.VITE_STRIPE_PUBLISHABLE_KEY }}
 
-      - name: 🚀 Prepare Server
-        uses: appleboy/ssh-action@v1.0.0
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          script: |
-            set -e
-            mkdir -p ${{ env.FRONTEND_DEPLOY_PATH }}
-            cd ${{ env.FRONTEND_DEPLOY_PATH }}
-
-            # Backup current
-            if [ -d "current" ]; then
-              BACKUP_DATE=$(date +%Y%m%d-%H%M%S)
-              mkdir -p backups
-              mv current backups/backup-${BACKUP_DATE}
-              ls -dt backups/backup-* | tail -n +6 | xargs rm -rf || true
-            fi
-            mkdir -p current
-
-      - name: 📤 Transfer Build Files
+      - name: 📤 Deploy Frontend
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.SSH_HOST }}
@@ -261,65 +63,6 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT || 22 }}
           source: "dist/*"
-          target: "${{ env.FRONTEND_DEPLOY_PATH }}/current"
+          target: "/var/www/descubresuiza/frontend"
           strip_components: 1
-
-      - name: 🔄 Finalize Deployment
-        uses: appleboy/ssh-action@v1.0.0
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          script: |
-            cd ${{ env.FRONTEND_DEPLOY_PATH }}
-            chmod -R 755 current
-
-            if [ ! -f "current/index.html" ]; then
-              echo "❌ Error: index.html not found"
-              exit 1
-            fi
-
-            echo "✅ Frontend deployment completed"
-
-      - name: 🔔 Frontend Deployment Result
-        if: success()
-        run: echo "✅ Frontend deployed successfully"
-
-  # Summary
-  deployment-summary:
-    name: Deployment Summary
-    needs: [detect-changes, deploy-api, deploy-frontend]
-    if: always()
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: 📊 Summary
-        run: |
-          echo "🎉 Deployment Summary"
-          echo "===================="
-          echo ""
-
-          if [ "${{ needs.detect-changes.outputs.api }}" = "true" ]; then
-            echo "📦 API: ${{ needs.deploy-api.result }}"
-          else
-            echo "📦 API: No changes (skipped)"
-          fi
-
-          if [ "${{ needs.detect-changes.outputs.frontend }}" = "true" ]; then
-            echo "🌐 Frontend: ${{ needs.deploy-frontend.result }}"
-          else
-            echo "🌐 Frontend: No changes (skipped)"
-          fi
-
-          echo ""
-          echo "🌐 URLs:"
-          echo "  Frontend: https://descubresuiza.com"
-          echo "  API: https://api.descubresuiza.com/api/v1"
-          echo "  Health: https://api.descubresuiza.com/api/health"
-
-          if [ "${{ needs.deploy-api.result }}" = "failure" ] || [ "${{ needs.deploy-frontend.result }}" = "failure" ]; then
-            echo ""
-            echo "❌ Deployment had failures"
-            exit 1
-          fi
+          rm: true
