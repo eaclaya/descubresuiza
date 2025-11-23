@@ -4,7 +4,13 @@ namespace App\Services;
 
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\User;
+use App\Mail\OrderApprovedMail;
+use App\Mail\PaymentReceivedAdminNotification;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Stripe\Stripe;
+use Stripe\Checkout\Session as StripeSession;
 
 class OrderService
 {
@@ -80,8 +86,201 @@ class OrderService
     public function getUserOrders(int $userId)
     {
         return Order::where('user_id', $userId)
-            ->with(['items.tour'])
+            ->with([
+                'items.tour:id,title,slug,short_description,featured_image_url',
+                'items' => function($query) {
+                    $query->orderBy('tour_date', 'asc');
+                }
+            ])
             ->orderBy('created_at', 'desc')
             ->paginate(15);
+    }
+
+    /**
+     * Approve order and send payment link
+     */
+    public function approveOrder(Order $order, int $approvedById): Order
+    {
+        if (!$order->canBeApproved()) {
+            throw new \Exception('Order cannot be approved. Current status: ' . $order->status);
+        }
+
+        DB::transaction(function () use ($order, $approvedById) {
+            // Create Stripe payment link
+            $paymentLink = $this->createStripePaymentLink($order);
+
+            // Update order
+            $order->update([
+                'status' => 'approved',
+                'approved_at' => now(),
+                'approved_by' => $approvedById,
+                'stripe_payment_link' => $paymentLink->url,
+                'stripe_payment_intent_id' => $paymentLink->id,
+                'payment_link_sent_at' => now(),
+            ]);
+
+            // Send email notification
+            Mail::to($order->customer_email)->send(new OrderApprovedMail($order));
+        });
+
+        return $order->fresh();
+    }
+
+    /**
+     * Deny order
+     */
+    public function denyOrder(Order $order, int $deniedById, ?string $reason = null): Order
+    {
+        if (!$order->canBeDenied()) {
+            throw new \Exception('Order cannot be denied. Current status: ' . $order->status);
+        }
+
+        $order->update([
+            'status' => 'denied',
+            'denied_at' => now(),
+            'denied_by' => $deniedById,
+            'denial_reason' => $reason,
+        ]);
+
+        // TODO: Send denial email notification to customer
+
+        return $order->fresh();
+    }
+
+    /**
+     * Create Stripe payment link
+     */
+    protected function createStripePaymentLink(Order $order): \Stripe\Checkout\Session
+    {
+        Stripe::setApiKey(config('services.stripe.secret_key'));
+
+        // Build line items from order items
+        $lineItems = [];
+        foreach ($order->items as $item) {
+            $lineItems[] = [
+                'price_data' => [
+                    'currency' => strtolower($order->currency),
+                    'product_data' => [
+                        'name' => $item->tour->title,
+                        'description' => "Tour Date: {$item->tour_date->format('Y-m-d')}, Participants: {$item->participants}",
+                    ],
+                    'unit_amount' => (int)($item->subtotal * 100), // Convert to cents
+                ],
+                'quantity' => 1,
+            ];
+        }
+
+        // Create Stripe Checkout Session
+        $session = StripeSession::create([
+            'payment_method_types' => ['card'],
+            'line_items' => $lineItems,
+            'mode' => 'payment',
+            'success_url' => config('app.frontend_url') . '/orders/' . $order->order_number . '/payment-success?session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url' => config('app.frontend_url') . '/orders/' . $order->order_number . '/payment-cancelled',
+            'client_reference_id' => $order->order_number,
+            'customer_email' => $order->customer_email,
+            'expires_at' => now()->addHours(24)->timestamp,
+            'metadata' => [
+                'order_number' => $order->order_number,
+                'order_id' => $order->id,
+            ],
+        ]);
+
+        return $session;
+    }
+
+    /**
+     * Mark order as paid (called by webhook)
+     */
+    public function markAsPaid(Order $order, string $paymentIntentId): Order
+    {
+        $order->update([
+            'payment_status' => 'paid',
+            'payment_method' => 'stripe',
+            'stripe_payment_intent_id' => $paymentIntentId,
+            'paid_at' => now(),
+        ]);
+
+        // Load order relationships for email
+        $order->load('items.tour');
+
+        // Send admin notifications to all users with admin role
+        $this->notifyAdminsOfPayment($order);
+
+        return $order->fresh();
+    }
+
+    /**
+     * Send payment notification to all admin users
+     */
+    protected function notifyAdminsOfPayment(Order $order): void
+    {
+        // Check if admin notifications are enabled
+        if (!config('notifications.admin_payment_notifications.enabled', true)) {
+            \Illuminate\Support\Facades\Log::info('Admin payment notifications disabled by configuration', [
+                'order_number' => $order->order_number,
+            ]);
+            return;
+        }
+
+        try {
+            // Get all users with admin role
+            $adminUsers = User::whereHas('roles', function ($query) {
+                $query->where('role', 'admin');
+            })->get();
+
+            if ($adminUsers->isEmpty()) {
+                \Illuminate\Support\Facades\Log::warning('No admin users found for payment notification', [
+                    'order_number' => $order->order_number,
+                ]);
+                return;
+            }
+
+            // Send email to each admin
+            foreach ($adminUsers as $admin) {
+                Mail::to($admin->email)->send(new PaymentReceivedAdminNotification($order));
+            }
+
+            \Illuminate\Support\Facades\Log::info('Admin payment notifications sent', [
+                'order_number' => $order->order_number,
+                'admin_count' => $adminUsers->count(),
+                'admin_emails' => $adminUsers->pluck('email')->toArray(),
+            ]);
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Failed to send admin payment notifications', [
+                'order_number' => $order->order_number,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+            // Don't throw - we don't want to fail the payment processing
+        }
+    }
+
+    /**
+     * Resend payment link
+     */
+    public function resendPaymentLink(Order $order): Order
+    {
+        if (!$order->isApproved()) {
+            throw new \Exception('Order must be approved to resend payment link');
+        }
+
+        if ($order->isPaid()) {
+            throw new \Exception('Order is already paid');
+        }
+
+        // Create new payment link
+        $paymentLink = $this->createStripePaymentLink($order);
+
+        $order->update([
+            'stripe_payment_link' => $paymentLink->url,
+            'stripe_payment_intent_id' => $paymentLink->id,
+            'payment_link_sent_at' => now(),
+        ]);
+
+        // Resend email
+        Mail::to($order->customer_email)->send(new OrderApprovedMail($order));
+
+        return $order->fresh();
     }
 }

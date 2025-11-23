@@ -11,7 +11,7 @@ Disallow: /api/
 Disallow: /login/reset-password
 Disallow: /checkout/
 Disallow: /dashboard
-Disallow: /mis-reservas
+Disallow: /bookings
 Disallow: /carrito
 
 # Allow search engines to access resources

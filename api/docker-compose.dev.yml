@@ -37,9 +37,21 @@ services:
       - DB_PASSWORD=${DB_PASSWORD:-secret}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
+      - MAIL_MAILER=smtp
+      - MAIL_HOST=mailpit
+      - MAIL_PORT=1025
+      - MAIL_USERNAME=null
+      - MAIL_PASSWORD=null
+      - MAIL_ENCRYPTION=null
+      - MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS:-noreply@descubresuiza.com}
+      - MAIL_FROM_NAME=${MAIL_FROM_NAME:-"Descubre Suiza"}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
     depends_on:
       - postgres
       - redis
+      - mailpit
     networks:
       - descubresuiza-network
 
@@ -70,6 +82,20 @@ services:
       - redis-data:/data
     ports:
       - '6379:6379'
+    networks:
+      - descubresuiza-network
+
+  # Mailpit - Email Testing
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: descubresuiza-mailpit
+    restart: unless-stopped
+    ports:
+      - '8028:8025' # Web UI
+      - '1028:1025' # SMTP Server
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
     networks:
       - descubresuiza-network
 

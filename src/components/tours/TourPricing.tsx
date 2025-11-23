@@ -21,12 +21,12 @@ export interface TourPricingProps {
     private?: TourPlanOption;
     photoSession?: TourPlanOption;
   };
-  tourId: string;
+  tourSlug: string;
   tourTitle: string;
   tourImage?: string;
 }
 
-const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle, tourImage }) => {
+const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourSlug, tourTitle, tourImage }) => {
   const { toast } = useToast();
   const { t } = useTranslation();
   const [selectedPlan, setSelectedPlan] = useState<string | null>(
@@ -114,7 +114,7 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourId, tourTitle,
                           <ul className="space-y-1">
                             <li className="flex items-center">
                               <Check className="w-4 h-4 text-green-500 mr-2" />
-                              {t('tours.pricing.smallGroup')} {tourId === "alpes" ? t('tours.pricing.maxPeopleAlps') : t('tours.pricing.maxPeopleDefault')}
+                              {t('tours.pricing.smallGroup')} {tourSlug === "alpes" ? t('tours.pricing.maxPeopleAlps') : t('tours.pricing.maxPeopleDefault')}
                             </li>
                             <li className="flex items-center">
                               <Check className="w-4 h-4 text-green-500 mr-2" />

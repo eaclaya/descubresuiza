@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { apiClient } from '@/lib/api-client';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
 const TOKEN_STORAGE_KEY = 'auth_token';
 
 type Role = {
@@ -40,27 +40,6 @@ const defaultContext: AuthContextType = {
 
 const AuthContext = createContext<AuthContextType>(defaultContext);
 
-const extractErrorMessage = (data: any): string => {
-  if (data?.errors) {
-    const messages = Object.values(data.errors)
-      .flat()
-      .filter((message): message is string => typeof message === 'string');
-    if (messages.length) {
-      return messages.join(' ');
-    }
-  }
-
-  if (typeof data?.message === 'string') {
-    return data.message;
-  }
-
-  if (typeof data?.error === 'string') {
-    return data.error;
-  }
-
-  return 'Ocurrió un error inesperado.';
-};
-
 const getStoredToken = () => {
   return localStorage.getItem(TOKEN_STORAGE_KEY);
 };
@@ -71,44 +50,8 @@ const persistToken = (token: string | null, updateState: (value: string | null) 
   } else {
     localStorage.removeItem(TOKEN_STORAGE_KEY);
   }
+  apiClient.setAuthToken(token);
   updateState(token);
-};
-
-const makeRequest = async <T>(
-  endpoint: string,
-  options: RequestInit = {},
-  requiresAuth = false
-): Promise<T> => {
-  const headers: HeadersInit = {
-    'Content-Type': 'application/json',
-    Accept: 'application/json',
-    ...options.headers
-  };
-
-  if (requiresAuth) {
-    const token = getStoredToken();
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
-  }
-
-  const response = await fetch(`${API_URL}${endpoint}`, {
-    ...options,
-    headers
-  });
-
-  let data: any = null;
-  try {
-    data = await response.json();
-  } catch (error) {
-    // Ignore parse errors, a generic message will be shown below
-  }
-
-  if (!response.ok) {
-    throw new Error(extractErrorMessage(data));
-  }
-
-  return data as T;
 };
 
 const hasAdminRole = (user: AuthUser | null) => {
@@ -127,13 +70,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const initializeUser = async () => {
+      apiClient.setAuthToken(token);
+
       if (!token) {
+        setUser(null);
+        setIsAdmin(false);
         setLoading(false);
         return;
       }
 
       try {
-        const data = await makeRequest<AuthUser>('/auth/user', { method: 'GET' }, true);
+        const data = await apiClient.getAuthenticatedUser<AuthUser>();
         setUser(data);
         setIsAdmin(hasAdminRole(data));
       } catch (error) {
@@ -152,10 +99,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signIn = async (email: string, password: string): Promise<{ error?: string }> => {
     try {
       setLoading(true);
-      const data = await makeRequest<{ user: AuthUser; token: string }>('/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ email, password })
-      });
+      const data = await apiClient.login({ email, password });
 
       persistToken(data.token, setToken);
       setUser(data.user);
@@ -183,14 +127,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   ): Promise<{ error?: string }> => {
     try {
       setLoading(true);
-      await makeRequest('/auth/register', {
-        method: 'POST',
-        body: JSON.stringify({
-          name: name || email.split('@')[0],
-          email,
-          password,
-          password_confirmation: password
-        })
+      await apiClient.register({
+        name: name || email.split('@')[0],
+        email,
+        password,
+        password_confirmation: password
       });
 
       return {};
@@ -205,7 +146,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signOut = async () => {
     try {
       if (token) {
-        await makeRequest('/auth/logout', { method: 'POST' }, true);
+        await apiClient.logout();
       }
     } catch (error) {
       console.error('Error signing out:', error);
@@ -225,7 +166,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (!token) return;
 
     try {
-      const data = await makeRequest<AuthUser>('/auth/user', { method: 'GET' }, true);
+      const data = await apiClient.getAuthenticatedUser<AuthUser>();
       setUser(data);
       setIsAdmin(hasAdminRole(data));
     } catch (error) {

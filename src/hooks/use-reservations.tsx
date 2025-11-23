@@ -1,11 +1,13 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { apiClient } from '@/lib/api-client';
+import type { PaginatedResponse } from '@/types/tour';
 
 interface DashboardReservation {
   id: string;
+  orderId?: number;
   title: string;
   date: string;
   status: "confirmada" | "pendiente" | "cancelada" | "completada";
@@ -15,6 +17,35 @@ interface DashboardReservation {
   price: number;
   image: string;
   tourId: string;
+  currency?: string;
+}
+
+interface ApiOrderTour {
+  id: number;
+  slug: string;
+  title: string;
+  featured_image_url?: string | null;
+  short_description?: string | null;
+}
+
+interface ApiOrderItem {
+  id: number;
+  tour_date: string;
+  participants: number;
+  special_requests?: string | null;
+  tour?: ApiOrderTour;
+}
+
+interface ApiOrder {
+  id: number;
+  order_number: string;
+  status: string;
+  payment_status?: string;
+  total: number | string;
+  currency: string;
+  notes?: string | null;
+  created_at: string;
+  items?: ApiOrderItem[];
 }
 
 export const useReservations = () => {
@@ -28,32 +59,33 @@ export const useReservations = () => {
     queryFn: async () => {
       if (!user) return [];
 
-      const { data: orders, error } = await supabase
-        .from('orders')
-        .select('*')
-        .order('created_at', { ascending: false });
+      const response = await apiClient.getOrders<PaginatedResponse<ApiOrder>>();
+      const orders = Array.isArray(response?.data) ? response.data : [];
 
-      if (error) {
-        console.error('Error fetching orders:', error);
-        throw error;
-      }
+      const formattedReservations: DashboardReservation[] = (orders || []).map(order => {
+        const firstItem = order.items?.[0];
+        const tour = firstItem?.tour;
+        const tourDate = firstItem?.tour_date || order.created_at;
+        const image = tour?.featured_image_url || '/placeholder.svg';
+        const price = typeof order.total === 'string' ? parseFloat(order.total) : order.total || 0;
 
-      // Convertir órdenes a formato de reservaciones
-      const formattedReservations: DashboardReservation[] = (orders || []).map(order => ({
-        id: order.id,
-        title: order.tour_name || 'Tour desconocido',
-        date: order.tour_date || order.created_at,
-        status: mapOrderStatusToReservationStatus(order.status),
-        location: order.meeting_point || 'Por confirmar',
-        time: order.tour_date ? new Date(order.tour_date).toLocaleTimeString('es-ES', { 
-          hour: '2-digit', 
-          minute: '2-digit' 
-        }) : 'Por confirmar',
-        people: order.people,
-        price: order.amount / 100, // Convertir de centavos a unidades
-        image: '/placeholder.svg', // Por defecto
-        tourId: order.tour_id || order.id,
-      }));
+        return {
+          id: order.order_number || order.id.toString(),
+          orderId: order.id,
+          title: tour?.title || 'Tour personalizado',
+          date: tourDate,
+          status: mapOrderStatusToReservationStatus(order.status, order.payment_status),
+          location: tour?.short_description || tour?.title || 'Por confirmar',
+          time: tourDate
+            ? new Date(tourDate).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+            : '09:00',
+          people: firstItem?.participants || 1,
+          price,
+          image,
+          tourId: tour?.slug || (tour?.id ? tour.id.toString() : ''),
+          currency: order.currency || 'CHF',
+        };
+      });
 
       return formattedReservations;
     },
@@ -63,12 +95,7 @@ export const useReservations = () => {
   // Cancelar reservación
   const cancelReservationMutation = useMutation({
     mutationFn: async (reservationId: string) => {
-      const { error } = await supabase
-        .from('orders')
-        .update({ status: 'canceled' })
-        .eq('id', reservationId);
-
-      if (error) throw error;
+      await apiClient.cancelOrder(reservationId);
       return reservationId;
     },
     onSuccess: () => {
@@ -88,17 +115,37 @@ export const useReservations = () => {
     },
   });
 
-  // Función helper para mapear estados
-  const mapOrderStatusToReservationStatus = (orderStatus: string): DashboardReservation['status'] => {
+  // Función helper para mapear estados basado en order status y payment status
+  const mapOrderStatusToReservationStatus = (orderStatus: string, paymentStatus?: string): DashboardReservation['status'] => {
+    // If payment is paid, determine status based on order status
+    if (paymentStatus === 'paid') {
+      switch (orderStatus) {
+        case 'completed':
+          return 'completada';
+        case 'approved':
+        case 'confirmed':
+          return 'confirmada';
+        case 'canceled':
+        case 'cancelled':
+          return 'cancelada';
+        default:
+          return 'confirmada'; // Paid orders are confirmed by default
+      }
+    }
+
+    // Map based on order status if not paid
     switch (orderStatus) {
       case 'completed':
         return 'completada';
+      case 'approved':
+        return 'pendiente'; // Approved but not paid yet
       case 'confirmed':
         return 'confirmada';
       case 'canceled':
       case 'cancelled':
         return 'cancelada';
       case 'pending':
+      case 'draft':
       default:
         return 'pendiente';
     }
@@ -107,7 +154,7 @@ export const useReservations = () => {
   return {
     reservations,
     loading: isLoading,
-    error: error?.message || null,
+    error: error instanceof Error ? error.message : null,
     cancelReservation: cancelReservationMutation.mutate,
     isCanceling: cancelReservationMutation.isPending,
     refetch: () => queryClient.invalidateQueries({ queryKey: ['user-reservations'] }),

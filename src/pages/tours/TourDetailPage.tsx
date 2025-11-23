@@ -318,9 +318,9 @@ const TourDetailPage: React.FC = () => {
                   <CardTitle>{t('tours.bookThisTour')}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  {tour.tourPlans && <TourPricing tourPlans={tour.tourPlans} tourId={tour.slug} tourTitle={tour.title} tourImage={mainImage} />}
+                  {tour.tourPlans && <TourPricing tourPlans={tour.tourPlans} tourSlug={tour.slug} tourTitle={tour.title} tourImage={mainImage} />}
 
-                  <TourBookingForm tourId={tour.slug} tourTitle={tour.title} tourImage={mainImage} />
+                  <TourBookingForm tourId={tour.id} tourSlug={tour.slug} tourTitle={tour.title} tourImage={mainImage} />
                 </CardContent>
               </Card>
             </div>

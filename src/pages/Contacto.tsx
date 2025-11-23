@@ -7,8 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useTranslation, Trans } from "react-i18next";
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1";
+import { apiClient } from "@/lib/api-client";
 
 interface FormState {
   nombre: string;
@@ -123,24 +122,11 @@ const Contacto = () => {
           : formData.mensaje,
       };
 
-      const response = await fetch(`${API_URL}/contact`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        const apiError =
-          result?.message ||
-          result?.error ||
-          t("contact.form.submitError");
-        throw new Error(apiError);
-      }
+      const result = await apiClient.submitContactForm<{
+        data?: { id?: number };
+        id?: number;
+        message?: string;
+      }>(payload);
       
       const contactId =
         result?.data?.id?.toString() || result?.id?.toString();

@@ -63,4 +63,75 @@ class OrderController extends Controller
 
         return new OrderResource($order);
     }
+
+    /**
+     * Approve order (Admin only)
+     */
+    public function approve(string $orderNumber)
+    {
+        $order = Order::where('order_number', $orderNumber)->firstOrFail();
+
+        try {
+            $order = $this->orderService->approveOrder($order, auth()->id());
+
+            return response()->json([
+                'message' => 'Order approved successfully and payment link sent to customer',
+                'data' => new OrderResource($order)
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => $e->getMessage()
+            ], 400);
+        }
+    }
+
+    /**
+     * Deny order (Admin only)
+     */
+    public function deny(Request $request, string $orderNumber)
+    {
+        $order = Order::where('order_number', $orderNumber)->firstOrFail();
+
+        $request->validate([
+            'reason' => 'nullable|string|max:1000',
+        ]);
+
+        try {
+            $order = $this->orderService->denyOrder(
+                $order,
+                auth()->id(),
+                $request->input('reason')
+            );
+
+            return response()->json([
+                'message' => 'Order denied successfully',
+                'data' => new OrderResource($order)
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => $e->getMessage()
+            ], 400);
+        }
+    }
+
+    /**
+     * Resend payment link (Admin only)
+     */
+    public function resendPaymentLink(string $orderNumber)
+    {
+        $order = Order::where('order_number', $orderNumber)->firstOrFail();
+
+        try {
+            $order = $this->orderService->resendPaymentLink($order);
+
+            return response()->json([
+                'message' => 'Payment link resent successfully',
+                'data' => new OrderResource($order)
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => $e->getMessage()
+            ], 400);
+        }
+    }
 }

@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\Log;
 class WebhookController extends Controller
 {
     public function __construct(
-        protected StripeService $stripeService
+        protected StripeService $stripeService,
+        protected \App\Services\OrderService $orderService
     ) {}
 
     public function stripe(Request $request)
@@ -35,6 +36,10 @@ class WebhookController extends Controller
 
         // Handle the event
         switch ($event->type) {
+            case 'checkout.session.completed':
+                $this->handleCheckoutSessionCompleted($event->data->object);
+                break;
+
             case 'payment_intent.succeeded':
                 $this->stripeService->handlePaymentSuccess($event->data->object);
                 break;
@@ -52,5 +57,46 @@ class WebhookController extends Controller
         }
 
         return response()->json(['status' => 'success']);
+    }
+
+    /**
+     * Handle Stripe Checkout Session completed
+     */
+    protected function handleCheckoutSessionCompleted($session): void
+    {
+        try {
+            $orderNumber = $session->metadata->order_number ?? $session->client_reference_id;
+
+            if (!$orderNumber) {
+                Log::error('Checkout session completed but no order reference found', [
+                    'session_id' => $session->id
+                ]);
+                return;
+            }
+
+            $order = \App\Models\Order::where('order_number', $orderNumber)->first();
+
+            if (!$order) {
+                Log::error('Order not found for checkout session', [
+                    'order_number' => $orderNumber,
+                    'session_id' => $session->id
+                ]);
+                return;
+            }
+
+            // Mark order as paid
+            $this->orderService->markAsPaid($order, $session->payment_intent);
+
+            Log::info('Order marked as paid from checkout session', [
+                'order_number' => $orderNumber,
+                'session_id' => $session->id,
+                'payment_intent' => $session->payment_intent
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error handling checkout session completed', [
+                'error' => $e->getMessage(),
+                'session_id' => $session->id
+            ]);
+        }
     }
 }

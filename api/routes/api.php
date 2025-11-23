@@ -8,6 +8,9 @@ use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\TestimonialController;
 use App\Http\Controllers\Api\V1\ContactController;
+use App\Http\Controllers\Api\V1\ReviewController;
+use App\Http\Controllers\Api\V1\UserFavoriteController;
+use App\Http\Controllers\Api\V1\BookingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,6 +54,11 @@ Route::prefix('v1')->group(function () {
         Route::post('/', [OrderController::class, 'store']);
         Route::get('/{orderNumber}', [OrderController::class, 'show']);
         Route::put('/{orderNumber}/cancel', [OrderController::class, 'cancel']);
+
+        // Admin-only order management
+        Route::post('/{orderNumber}/approve', [OrderController::class, 'approve'])->middleware('admin');
+        Route::post('/{orderNumber}/deny', [OrderController::class, 'deny'])->middleware('admin');
+        Route::post('/{orderNumber}/resend-payment-link', [OrderController::class, 'resendPaymentLink'])->middleware('admin');
     });
 
     // Payment routes (protected)
@@ -67,4 +75,38 @@ Route::prefix('v1')->group(function () {
     // Contact & Quote routes (public)
     Route::post('/contact', [ContactController::class, 'store']);
     Route::post('/quotes', [ContactController::class, 'storeQuote']);
+
+    // Review routes
+    Route::prefix('reviews')->group(function () {
+        // Public routes
+        Route::get('/tours/{tourId}', [ReviewController::class, 'index']);
+        Route::get('/tours/{tourId}/stats', [ReviewController::class, 'stats']);
+
+        // Protected routes
+        Route::middleware('auth:sanctum')->group(function () {
+            Route::get('/my-reviews', [ReviewController::class, 'myReviews']);
+            Route::post('/', [ReviewController::class, 'store']);
+            Route::put('/{id}', [ReviewController::class, 'update']);
+            Route::delete('/{id}', [ReviewController::class, 'destroy']);
+        });
+    });
+
+    // User Favorites routes (protected)
+    Route::middleware('auth:sanctum')->prefix('user-favorites')->group(function () {
+        Route::get('/', [UserFavoriteController::class, 'index']);
+        Route::get('/check/{tourId}', [UserFavoriteController::class, 'check']);
+        Route::post('/', [UserFavoriteController::class, 'store']);
+        Route::delete('/{tourId}', [UserFavoriteController::class, 'destroy']);
+    });
+
+    // Booking routes (protected)
+    Route::middleware('auth:sanctum')->prefix('bookings')->group(function () {
+        Route::get('/', [BookingController::class, 'index']);
+        Route::get('/stats', [BookingController::class, 'stats']);
+        Route::post('/', [BookingController::class, 'store']);
+        Route::get('/{bookingNumber}', [BookingController::class, 'show']);
+        Route::put('/{bookingNumber}', [BookingController::class, 'update']);
+        Route::post('/{bookingNumber}/confirm', [BookingController::class, 'confirm']);
+        Route::post('/{bookingNumber}/cancel', [BookingController::class, 'cancel']);
+    });
 });

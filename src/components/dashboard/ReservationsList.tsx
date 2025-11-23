@@ -15,6 +15,7 @@ interface DashboardReservation {
   price: number;
   image: string;
   tourId: string;
+  currency?: string;
 }
 
 interface ReservationsListProps {
@@ -111,7 +112,9 @@ export function ReservationsList({ reservations, loading, onCancelReservation }:
               
               <div className="flex items-center justify-between mt-3">
                 <div>
-                  <span className="font-semibold text-lg">CHF {reservation.price.toFixed(2)}</span>
+                  <span className="font-semibold text-lg">
+                    {(reservation.currency || 'CHF')} {Number(reservation.price || 0).toFixed(2)}
+                  </span>
                   <span className={`ml-3 px-2 py-1 rounded-full text-xs font-medium ${
                     reservation.status === 'confirmada' ? 'bg-green-100 text-green-800' :
                     reservation.status === 'pendiente' ? 'bg-yellow-100 text-yellow-800' :

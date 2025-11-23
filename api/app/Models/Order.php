@@ -27,12 +27,25 @@ class Order extends Model
         'payment_method',
         'notes',
         'admin_notes',
+        'approved_at',
+        'approved_by',
+        'denied_at',
+        'denied_by',
+        'denial_reason',
+        'stripe_payment_link',
+        'stripe_payment_intent_id',
+        'payment_link_sent_at',
+        'paid_at',
     ];
 
     protected $casts = [
         'subtotal' => 'decimal:2',
         'tax' => 'decimal:2',
         'total' => 'decimal:2',
+        'approved_at' => 'datetime',
+        'denied_at' => 'datetime',
+        'payment_link_sent_at' => 'datetime',
+        'paid_at' => 'datetime',
     ];
 
     protected static function boot()
@@ -59,6 +72,63 @@ class Order extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    public function approvedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approved_by');
+    }
+
+    public function deniedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'denied_by');
+    }
+
+    // Scopes
+    public function scopePending($query)
+    {
+        return $query->where('status', 'pending');
+    }
+
+    public function scopeApproved($query)
+    {
+        return $query->where('status', 'approved');
+    }
+
+    public function scopeDenied($query)
+    {
+        return $query->where('status', 'denied');
+    }
+
+    public function scopePaid($query)
+    {
+        return $query->where('payment_status', 'paid');
+    }
+
+    // Helper methods
+    public function isApproved(): bool
+    {
+        return $this->status === 'approved';
+    }
+
+    public function isDenied(): bool
+    {
+        return $this->status === 'denied';
+    }
+
+    public function isPaid(): bool
+    {
+        return $this->payment_status === 'paid';
+    }
+
+    public function canBeApproved(): bool
+    {
+        return $this->status === 'pending';
+    }
+
+    public function canBeDenied(): bool
+    {
+        return $this->status === 'pending';
     }
 
     public function getRouteKeyName(): string

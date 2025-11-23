@@ -1,10 +1,60 @@
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
 
+type ContactFormPayload = {
+  name: string;
+  email: string;
+  phone?: string | null;
+  subject: string;
+  message: string;
+};
+
+type LoginPayload = {
+  email: string;
+  password: string;
+};
+
+type RegisterPayload = {
+  name: string;
+  email: string;
+  password: string;
+  password_confirmation: string;
+};
+
+type AuthResponse = {
+  user: any;
+  token: string;
+};
+
+type OrderItemPayload = {
+  tour_id: number;
+  tour_date: string;
+  participants: number;
+  participant_details?: Array<Record<string, any>>;
+  special_requests?: string | null;
+};
+
+type CreateOrderPayload = {
+  customer_name: string;
+  customer_email: string;
+  customer_phone?: string | null;
+  notes?: string | null;
+  items: OrderItemPayload[];
+};
+
 class ApiClient {
   private baseURL: string;
+  private authToken: string | null = null;
 
   constructor(baseURL: string) {
     this.baseURL = baseURL;
+  }
+
+  setAuthToken(token: string | null) {
+    this.authToken = token;
+  }
+
+  getAuthToken() {
+    return this.authToken;
   }
 
   private async request<T>(
@@ -12,25 +62,39 @@ class ApiClient {
     options: RequestInit = {}
   ): Promise<T> {
     const url = `${this.baseURL}${endpoint}`;
+
+    const headers: HeadersInit = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      ...options.headers,
+    };
+
+    if (this.authToken) {
+      headers['Authorization'] = `Bearer ${this.authToken}`;
+    }
     
     const config: RequestInit = {
       ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        ...options.headers,
-      },
+      headers,
     };
 
     try {
       const response = await fetch(url, config);
-      
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+      let data: any = null;
+
+      try {
+        data = await response.json();
+      } catch {
+        // Ignore JSON parse errors (e.g. empty responses)
       }
       
-      const data = await response.json();
-      return data;
+      if (!response.ok) {
+        const message =
+          data?.message || data?.error || `HTTP error! status: ${response.status}`;
+        throw new Error(message);
+      }
+      
+      return data as T;
     } catch (error) {
       console.error('API request failed:', error);
       throw error;
@@ -52,6 +116,62 @@ class ApiClient {
 
   async getTourImages(tourId: number) {
     return this.request<{ data: any[] }>(`/tours/${tourId}/images`);
+  }
+
+  // Contact endpoints
+  async submitContactForm<T = any>(payload: ContactFormPayload) {
+    return this.request<T>('/contact', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  // Auth endpoints
+  async login(credentials: LoginPayload) {
+    return this.request<AuthResponse>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify(credentials),
+    });
+  }
+
+  async register(payload: RegisterPayload) {
+    return this.request<AuthResponse>('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async logout<T = any>() {
+    return this.request<T>('/auth/logout', {
+      method: 'POST',
+    });
+  }
+
+  async getAuthenticatedUser<T = any>() {
+    return this.request<T>('/auth/user', {
+      method: 'GET',
+    });
+  }
+
+  // Order endpoints
+  async createOrder<T = any>(payload: CreateOrderPayload) {
+    return this.request<T>('/orders', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async getOrders<T = any>(page?: number) {
+    const query = page ? `?page=${page}` : '';
+    return this.request<T>(`/orders${query}`, {
+      method: 'GET',
+    });
+  }
+
+  async cancelOrder<T = any>(orderNumber: string) {
+    return this.request<T>(`/orders/${orderNumber}/cancel`, {
+      method: 'PUT',
+    });
   }
 }
 
