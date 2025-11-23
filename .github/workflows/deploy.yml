@@ -77,6 +77,8 @@ jobs:
               echo "  cp -r temp/api/* api/"
               echo "  rm -rf temp"
               echo "  cd api"
+              echo "  mkdir -p storage/framework/{cache,sessions,views}"
+              echo "  mkdir -p storage/app/public storage/logs bootstrap/cache"
               echo "  cp .env.example .env"
               echo "  nano .env  # Edit with production values"
               echo "  composer install --no-interaction --optimize-autoloader --no-dev"
@@ -127,6 +129,26 @@ jobs:
             # Put application in maintenance mode
             echo "🔧 Enabling maintenance mode..."
             php artisan down || echo "⚠️ Maintenance mode not enabled"
+
+            # Ensure storage directories exist
+            echo "📁 Ensuring storage directories exist..."
+            mkdir -p storage/framework/{cache,sessions,views}
+            mkdir -p storage/app/public
+            mkdir -p storage/logs
+            mkdir -p bootstrap/cache
+
+            # Verify PHP extensions
+            echo "🔍 Verifying required PHP extensions..."
+            if ! php -m | grep -q pdo_pgsql; then
+              echo "❌ ERROR: PostgreSQL PDO extension not found!"
+              echo ""
+              echo "Install it with:"
+              echo "  sudo apt install -y php8.2-pgsql"
+              echo "  sudo systemctl restart php8.2-fpm"
+              echo ""
+              exit 1
+            fi
+            echo "✅ PHP extensions verified"
 
             # Install/Update Composer dependencies
             echo "📦 Installing Composer dependencies..."

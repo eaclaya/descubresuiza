@@ -175,6 +175,13 @@ sudo apt update && sudo apt upgrade -y
 sudo apt install -y php8.2 php8.2-fpm php8.2-pgsql php8.2-mbstring \
   php8.2-xml php8.2-curl php8.2-zip php8.2-redis php8.2-bcmath php8.2-gd
 
+# Verify PostgreSQL extension is loaded (CRITICAL for Laravel)
+php -m | grep pgsql
+# Should show: pdo_pgsql and pgsql
+
+# If not found, restart PHP-FPM
+sudo systemctl restart php8.2-fpm
+
 # Install Composer
 curl -sS https://getcomposer.org/installer | php
 sudo mv composer.phar /usr/local/bin/composer
