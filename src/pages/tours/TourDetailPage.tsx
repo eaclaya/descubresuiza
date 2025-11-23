@@ -78,8 +78,8 @@ const TourDetailPage: React.FC = () => {
   // Extract location from title (fallback)
   const location = tour.title.split(':')[0].replace('Tour de ', '').trim();
 
-  // Build canonical URL
-  const canonicalUrl = `https://descubresuiza.com${currentLanguage.code !== 'es' ? '/' + currentLanguage.code : ''}/tours/${tour.slug}`;
+  // Build canonical URL (no language prefix)
+  const canonicalUrl = `https://descubresuiza.com/tours/${tour.slug}`;
 
   // Get images for gallery
   const images = tour.images?.map((img) => img.image_url) || [];

@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useLanguage } from "@/hooks/useLanguage";
 
 interface TourPlan {
   id: string;
@@ -24,13 +23,12 @@ interface AddToCartButtonProps {
 
 const AddToCartButton = ({ tourId, tourTitle }: AddToCartButtonProps) => {
   const { t } = useTranslation();
-  const { currentLanguage } = useLanguage();
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
-  
-  // Prepare contact path with current language prefix
-  const contactPath = currentLanguage.code === 'es' ? '/contacto' : `/en/contacto`;
+
+  // No language prefix in URLs - language is managed locally
+  const contactPath = '/contacto';
   
   const handleRequestBudget = () => {
     setLoading(true);

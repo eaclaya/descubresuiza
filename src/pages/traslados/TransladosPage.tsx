@@ -117,7 +117,7 @@ const TransladosPage = () => {
         <title>{t('transfers.meta.title')}</title>
         <meta name="description" content={t('transfers.meta.description')} />
         <meta name="keywords" content={t('transfers.meta.keywords')} />
-        <link rel="canonical" href={`https://descubresuiza.com${currentLanguage.code === 'es' ? '' : `/${currentLanguage.code}`}/servicios/traslados`} />
+        <link rel="canonical" href="https://descubresuiza.com/servicios/traslados" />
       </Helmet>
       <Header />
       

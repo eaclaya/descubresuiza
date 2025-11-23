@@ -5,7 +5,6 @@ import { Link } from "react-router-dom";
 import { Check, Mountain, Globe, MapPin, Camera, Car, HeartHandshake } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
-import { useLanguage } from "@/hooks/useLanguage";
 
 interface ServiceFeature {
   feature: string;
@@ -61,11 +60,8 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, fea
 
 const ServicesCardGrid: React.FC = () => {
   const { t } = useTranslation();
-  const { currentLanguage } = useLanguage();
-  
-  // Define base paths with language prefix
-  const langPrefix = currentLanguage.code === 'es' ? '' : `/${currentLanguage.code}`;
-  
+
+  // No language prefix in URLs - language is managed locally
   const services = [
     {
       icon: <MapPin className="h-10 w-10" />,
@@ -78,7 +74,7 @@ const ServicesCardGrid: React.FC = () => {
         t('services.cards.alpes.feature4')
       ],
       highlight: true,
-      linkTo: `${langPrefix}/tours/alpes`,
+      linkTo: '/tours/alpes',
       linkText: t('services.cards.alpes.linkText')
     },
     {
@@ -91,7 +87,7 @@ const ServicesCardGrid: React.FC = () => {
         t('services.cards.appenzell.feature3'),
         t('services.cards.appenzell.feature4')
       ],
-      linkTo: `${langPrefix}/tours/appenzell`,
+      linkTo: '/tours/appenzell',
       linkText: t('services.cards.appenzell.linkText')
     },
     {
@@ -104,7 +100,7 @@ const ServicesCardGrid: React.FC = () => {
         t('services.cards.photography.feature3'),
         t('services.cards.photography.feature4')
       ],
-      linkTo: `${langPrefix}/servicios/fotografias`,
+      linkTo: '/servicios/fotografias',
       linkText: t('services.cards.photography.linkText')
     },
     {
@@ -117,7 +113,7 @@ const ServicesCardGrid: React.FC = () => {
         t('services.cards.transfers.feature3'),
         t('services.cards.transfers.feature4')
       ],
-      linkTo: `${langPrefix}/servicios/traslados`,
+      linkTo: '/servicios/traslados',
       linkText: t('services.cards.transfers.linkText')
     },
     {
@@ -130,7 +126,7 @@ const ServicesCardGrid: React.FC = () => {
         t('services.cards.custom.feature3'),
         t('services.cards.custom.feature4')
       ],
-      linkTo: `${langPrefix}/tours/personalizado`,
+      linkTo: '/tours/personalizado',
       linkText: t('services.cards.custom.linkText')
     },
     {
@@ -143,7 +139,7 @@ const ServicesCardGrid: React.FC = () => {
         t('services.cards.mountain.feature3'),
         t('services.cards.mountain.feature4')
       ],
-      linkTo: `${langPrefix}/experiencias`,
+      linkTo: '/experiencias',
       linkText: t('services.cards.mountain.linkText')
     }
   ];

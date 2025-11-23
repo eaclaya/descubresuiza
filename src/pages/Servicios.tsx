@@ -19,12 +19,12 @@ const Servicios = () => {
         <title>{t('services.meta.title')}</title>
         <meta name="description" content={t('services.meta.description')} />
         <meta name="keywords" content={t('services.meta.keywords')} />
-        <link rel="canonical" href={`https://descubresuiza.com${currentLanguage.code === 'es' ? '' : `/${currentLanguage.code}`}/servicios`} />
+        <link rel="canonical" href="https://descubresuiza.com/servicios" />
         {/* Open Graph Tags */}
         <meta property="og:title" content={t('services.meta.title')} />
         <meta property="og:description" content={t('services.meta.description')} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`https://descubresuiza.com${currentLanguage.code === 'es' ? '' : `/${currentLanguage.code}`}/servicios`} />
+        <meta property="og:url" content="https://descubresuiza.com/servicios" />
         <meta property="og:image" content="https://descubresuiza.comhttps://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />

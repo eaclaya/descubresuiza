@@ -5,15 +5,14 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
-import { useLanguage } from "@/hooks/useLanguage";
 
 const FleetSection = () => {
   const { t } = useTranslation();
-  const { currentLanguage } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
   const vehicleImages = ["https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png", "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/47f89595-5460-482c-9ec1-41536299928b.png"];
-  
-  const fleetPath = currentLanguage.code === 'es' ? '/flota' : `/${currentLanguage.code}/flota`;
+
+  // No language prefix in URLs - language is managed locally
+  const fleetPath = '/flota';
   
   const nextSlide = () => {
     setCurrentSlide(prev => prev === vehicleImages.length - 1 ? 0 : prev + 1);

@@ -3,16 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Calendar, Shield, CreditCard, CheckCircle, Wand } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useLanguage } from "@/hooks/useLanguage";
 
 const CTASection = () => {
   const { t } = useTranslation();
-  const { currentLanguage } = useLanguage();
   const currentYear = new Date().getFullYear();
   const nextYear = currentYear + 1;
-  
-  // Prepare contact path with current language prefix
-  const contactPath = currentLanguage.code === 'es' ? '/contacto' : `/en/contacto`;
+
+  // No language prefix in URLs - language is managed locally
+  const contactPath = '/contacto';
   
   return <section className="relative overflow-hidden bg-gradient-to-r from-red-700 to-red-900 py-24" id="custom-tour">
       <div className="absolute inset-0 bg-[url('https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/64e16030-2365-4aeb-8935-0a58572a68db.jpg')] bg-cover bg-center opacity-20"></div>

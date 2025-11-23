@@ -3,21 +3,18 @@ import { Link } from "react-router-dom";
 import { Flame, Wand2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
-import { useLanguage } from "@/hooks/useLanguage";
 
 export function TopNav({ className, isTransparent = false }: { className?: string; isTransparent?: boolean }) {
   const { t } = useTranslation();
-  const { currentLanguage } = useLanguage();
-  
-  // Define base paths with language prefix
-  const langPrefix = currentLanguage.code === 'es' ? '' : `/${currentLanguage.code}`;
-  const homePath = langPrefix ? langPrefix : '/';
-  const toursPath = `${langPrefix}/tours`;
-  const customTourPath = `${langPrefix}/tours/personalizado`;
-  const servicesPath = `${langPrefix}/servicios`;
-  const experiencesPath = `${langPrefix}/experiencias`;
-  const aboutPath = `${langPrefix}/sobre-nosotros`;
-  const contactPath = `${langPrefix}/contacto`;
+
+  // No language prefix in URLs - language is managed locally
+  const homePath = '/';
+  const toursPath = '/tours';
+  const customTourPath = '/tours/personalizado';
+  const servicesPath = '/servicios';
+  const experiencesPath = '/experiencias';
+  const aboutPath = '/sobre-nosotros';
+  const contactPath = '/contacto';
 
   const textColorClass = isTransparent ? "text-white" : "text-black";
   

@@ -93,10 +93,8 @@ const MobileNav = ({
     { path: '/contacto', text: fallbackT('navigation.contact', 'Contacto') }
   ];
 
-  const getPathWithLangPrefix = (path: string) => {
-    if (currentLanguage.code === 'es') return path;
-    return `/${currentLanguage.code}${path}`;
-  };
+  // No language prefix in URLs - language is managed locally
+  const getPathWithLangPrefix = (path: string) => path;
 
   return (
     <motion.div

@@ -14,8 +14,8 @@ const ContactoPage: React.FC = () => {
     window.scrollTo(0, 0);
   }, []);
   
-  // Build canonical URL based on the current language
-  const canonicalUrl = `https://descubresuiza.com${currentLanguage.code !== 'es' ? '/' + currentLanguage.code : ''}/contacto`;
+  // Build canonical URL (no language prefix)
+  const canonicalUrl = 'https://descubresuiza.com/contacto';
   
   return (
     <>
