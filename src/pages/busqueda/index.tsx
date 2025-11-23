@@ -9,8 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Search, X, AlertCircle } from "lucide-react";
 import SearchResults, { Tour } from "./components/SearchResults";
 import SwissProgressBar from "@/components/SwissProgressBar";
-import { supabase } from "@/integrations/supabase/client";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { apiClient } from "@/lib/api-client";
 
 const SearchPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -33,59 +33,35 @@ const SearchPage = () => {
       setError(null);
       
       try {
-        // Usar la función search_tours creada en la base de datos
-        const { data, error } = await supabase
-          .rpc('search_tours', { search_term: query })
-          .order('relevance', { ascending: false });
-          
-        if (error) {
-          throw error;
-        }
-        
-        if (data && data.length > 0) {
-          // Convertir los resultados al formato Tour
-          const searchResults: Tour[] = data.map(tour => ({
-            id: tour.id,
+        const response = await apiClient.searchTours(query);
+        const tours = Array.isArray((response as any)?.data) ? (response as any).data : response;
+
+        if (tours && tours.length > 0) {
+          const searchResults: Tour[] = tours.map((tour: any) => ({
+            id: String(tour.id),
             title: tour.title,
-            description: tour.description || '',
-            image_url: tour.image_url || '',
-            type: tour.type || 'personalizado',
-            price: tour.price || 0,
-            duration: tour.duration || '1 día',
+            description: tour.short_description || tour.description || '',
+            image_url: tour.featured_image_url || '/placeholder.svg',
+            type: tour.category || 'personalizado',
+            price: tour.base_price || 0,
+            duration: tour.duration_hours ? `${tour.duration_hours} horas` : '1 día',
             rating: tour.rating || 4.5,
             reviewsCount: tour.reviews_count || 0,
             features: tour.features || [],
-            max_people: tour.max_people
+            max_people: tour.max_participants || undefined,
+            location: tour.stops?.[0]?.title || ''
           }));
-          
+
           setResults(searchResults);
+
+          // Generar sugerencias a partir de los títulos de los tours devueltos
+          const derivedSuggestions = tours
+            .flatMap((tour: any) => (tour.title || '').split(' '))
+            .filter((word: string) => word.length > 3);
+          setSuggestions([...new Set(derivedSuggestions)].slice(0, 5));
         } else {
-          // Si no hay resultados exactos, buscar términos similares para sugerencias
-          const { data: similarTerms } = await supabase
-            .from('tours')
-            .select('title, description')
-            .limit(5);
-            
-          if (similarTerms && similarTerms.length > 0) {
-            // Extraer palabras clave de títulos y descripciones para sugerencias
-            const allTerms = similarTerms.flatMap(item => 
-              [...(item.title?.split(' ') || []), ...(item.description?.split(' ') || [])]
-                .filter(word => word.length > 3)
-            );
-            
-            // Encontrar términos similares al término de búsqueda
-            const uniqueTerms = [...new Set(allTerms)];
-            const similarSuggestions = uniqueTerms
-              .filter(term => {
-                const similarity = levenshteinDistance(term.toLowerCase(), query.toLowerCase());
-                return similarity <= 3 && similarity > 0; // términos razonablemente similares
-              })
-              .slice(0, 5);
-              
-            setSuggestions(similarSuggestions);
-          }
-          
           setResults([]);
+          setSuggestions([]);
         }
       } catch (err) {
         console.error("Error en la búsqueda:", err);
@@ -106,30 +82,6 @@ const SearchPage = () => {
     if (searchTerm.trim()) {
       setSearchParams({ q: searchTerm });
     }
-  };
-  
-  // Función auxiliar para calcular la distancia de Levenshtein (similaridad de cadenas)
-  const levenshteinDistance = (a: string, b: string): number => {
-    if (a.length === 0) return b.length;
-    if (b.length === 0) return a.length;
-  
-    const matrix = Array(a.length + 1).fill(null).map(() => Array(b.length + 1).fill(null));
-  
-    for (let i = 0; i <= a.length; i++) matrix[i][0] = i;
-    for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
-  
-    for (let i = 1; i <= a.length; i++) {
-      for (let j = 1; j <= b.length; j++) {
-        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-        matrix[i][j] = Math.min(
-          matrix[i - 1][j] + 1,
-          matrix[i][j - 1] + 1,
-          matrix[i - 1][j - 1] + cost
-        );
-      }
-    }
-  
-    return matrix[a.length][b.length];
   };
   
   const trySuggestion = (suggestion: string) => {

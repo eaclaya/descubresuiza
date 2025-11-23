@@ -32,7 +32,7 @@ import FAQ from './pages/FAQ';
 import CookieConsent from './components/CookieConsent';
 import { useAuth } from './components/AuthContext';
 import Bookings from './pages/Bookings';
-import Carrito from './pages/Carrito';
+import Cart from './pages/Cart';
 import PlaceholderPage from './pages/PlaceholderPage';
 import Flota from './pages/flota';
 import TransladosPage from './pages/traslados/TransladosPage';
@@ -92,7 +92,7 @@ const AppRoutes = () => {
       {/* <Route path="/nuestro-equipo" element={<NuestroEquipo />} /> */} {/* Temporalmente oculto */}
       <Route path="/contacto" element={<Contacto />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/carrito" element={<Carrito />} />
+      <Route path="/cart" element={<Cart />} />
       {/* Ruta para configuración de administrador */}
       <Route path="/admin-setup" element={<AdminSetup />} />
       {/* Rutas de admin - SOLO accesibles con login correcto */}

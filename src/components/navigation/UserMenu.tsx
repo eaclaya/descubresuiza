@@ -45,7 +45,7 @@ export default function UserMenu({
         }}
       >
         {cartItemCount > 0 && (
-          <Link to="/carrito" className={cn('relative p-0.5 rounded-full transition-colors', hoverColorClass)} aria-label="Carrito de compras">
+          <Link to="/cart" className={cn('relative p-0.5 rounded-full transition-colors', hoverColorClass)} aria-label="Cart de compras">
             <ShoppingCart className={cn('h-5 w-5', textColorClass)} />
             <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
               {cartItemCount}
@@ -80,7 +80,7 @@ export default function UserMenu({
       }}
     >
       {cartItemCount > 0 && (
-        <Link to="/carrito" className={cn('relative p-0.5 rounded-full transition-colors', hoverColorClass)} aria-label="Carrito de compras">
+        <Link to="/cart" className={cn('relative p-0.5 rounded-full transition-colors', hoverColorClass)} aria-label="Cart de compras">
           <ShoppingCart className={cn('h-5 w-5', textColorClass)} />
           <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
             {cartItemCount}

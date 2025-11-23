@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\User;
 use App\Mail\OrderApprovedMail;
+use App\Mail\NewOrderAdminNotification;
 use App\Mail\PaymentReceivedAdminNotification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -66,7 +67,11 @@ class OrderService
                 'total' => $total,
             ]);
 
-            return $order->load('items.tour');
+            $order = $order->load('items.tour');
+
+            $this->notifyAdminsOfNewOrder($order);
+
+            return $order;
         });
     }
 
@@ -253,6 +258,41 @@ class OrderService
                 'trace' => $e->getTraceAsString(),
             ]);
             // Don't throw - we don't want to fail the payment processing
+        }
+    }
+
+    /**
+     * Notify admins when a new order is created
+     */
+    protected function notifyAdminsOfNewOrder(Order $order): void
+    {
+        try {
+            $adminUsers = User::whereHas('roles', function ($query) {
+                $query->where('role', 'admin');
+            })->get();
+
+            if ($adminUsers->isEmpty()) {
+                \Illuminate\Support\Facades\Log::warning('No admin users found for new order notification', [
+                    'order_number' => $order->order_number,
+                ]);
+                return;
+            }
+
+            foreach ($adminUsers as $admin) {
+                Mail::to($admin->email)->send(new NewOrderAdminNotification($order));
+            }
+
+            \Illuminate\Support\Facades\Log::info('Admin new order notifications sent', [
+                'order_number' => $order->order_number,
+                'admin_count' => $adminUsers->count(),
+                'admin_emails' => $adminUsers->pluck('email')->toArray(),
+            ]);
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Failed to send admin new order notifications', [
+                'order_number' => $order->order_number,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
         }
     }
 

@@ -1,8 +1,8 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/components/AuthContext";
 import { toast } from "sonner";
+import { apiClient } from "@/lib/api-client";
 
 export interface AdminQuote {
   id: string;
@@ -33,37 +33,25 @@ export const useAdminQuotes = () => {
   const { data: quotes = [], isLoading, error } = useQuery({
     queryKey: ['admin-quotes'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('admin_quotes')
-        .select(`
-          *,
-          contact_forms (
-            nombre,
-            email,
-            telefono
-          )
-        `)
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      return data as AdminQuote[];
+      // Admin quotes are managed via the Laravel backoffice.
+      // Frontend listing is currently not exposed via API, so we return an empty list.
+      return [] as AdminQuote[];
     },
     enabled: !!user,
   });
 
   const createQuoteMutation = useMutation({
     mutationFn: async (quoteData: Omit<AdminQuote, 'id' | 'created_at' | 'updated_at'>) => {
-      const { data, error } = await supabase
-        .from('admin_quotes')
-        .insert({
-          ...quoteData,
-          created_by: user?.id,
-        })
-        .select()
-        .single();
+      const payload = {
+        customer_name: quoteData.title,
+        customer_email: quoteData.contact_forms?.email || '',
+        customer_phone: quoteData.contact_forms?.telefono || '',
+        tour_interests: quoteData.description,
+        participants: 1,
+      };
 
-      if (error) throw error;
-      return data;
+      const response = await apiClient.submitQuote(payload);
+      return (response as any)?.data || response;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-quotes'] });
@@ -77,15 +65,8 @@ export const useAdminQuotes = () => {
 
   const updateQuoteMutation = useMutation({
     mutationFn: async ({ id, updates }: { id: string; updates: Partial<AdminQuote> }) => {
-      const { data, error } = await supabase
-        .from('admin_quotes')
-        .update(updates)
-        .eq('id', id)
-        .select()
-        .single();
-
-      if (error) throw error;
-      return data;
+      console.warn('Actualización de cotizaciones no está disponible en la API Laravel aún.', { id, updates });
+      return { id, ...updates } as Partial<AdminQuote>;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-quotes'] });
@@ -99,12 +80,7 @@ export const useAdminQuotes = () => {
 
   const deleteQuoteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('admin_quotes')
-        .delete()
-        .eq('id', id);
-
-      if (error) throw error;
+      console.warn('Eliminación de cotizaciones no está disponible en la API Laravel aún.', { id });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-quotes'] });

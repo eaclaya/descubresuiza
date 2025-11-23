@@ -1,6 +1,5 @@
 
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/components/AuthContext";
 
 export interface CustomerBenefit {
@@ -21,15 +20,7 @@ export const useCustomerBenefits = () => {
   const { data: benefits = [], isLoading, error } = useQuery({
     queryKey: ['customer-benefits', user?.id],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('customer_benefits')
-        .select('*')
-        .eq('user_id', user?.id)
-        .eq('active', true)
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      return data as CustomerBenefit[];
+      return [] as CustomerBenefit[];
     },
     enabled: !!user,
   });

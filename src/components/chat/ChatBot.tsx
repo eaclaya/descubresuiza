@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Loader2, Send } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { SITE_DOMAIN } from "@/utils/constants";
 
 interface Message {
@@ -33,20 +32,20 @@ export function ChatBot() {
     setLoading(true);
 
     try {
-      const { data, error } = await supabase.functions.invoke('chat-bot', {
-        body: { message: userMessage, domain: SITE_DOMAIN }
-      });
-
-      if (error) throw error;
-
-      setMessages(prev => [...prev, { role: 'assistant', content: data.response }]);
+      // Temporal: responder con un mensaje estático mientras el chatbot se mueve al backend Laravel
+      setTimeout(() => {
+        setMessages(prev => [...prev, { 
+          role: 'assistant', 
+          content: 'Gracias por tu mensaje. Nuestro equipo responderá lo antes posible. También puedes escribirnos a contacto@' + SITE_DOMAIN 
+        }]);
+        setLoading(false);
+      }, 400);
     } catch (error) {
       console.error('Error al enviar mensaje:', error);
       setMessages(prev => [...prev, {
         role: 'assistant',
         content: 'Lo siento, hubo un error al procesar tu mensaje. Por favor, intenta de nuevo.'
       }]);
-    } finally {
       setLoading(false);
     }
   };

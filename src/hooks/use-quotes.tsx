@@ -1,8 +1,8 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { apiClient } from '@/lib/api-client';
 
 export interface Quote {
   id: string;
@@ -36,26 +36,9 @@ export const useQuotes = () => {
     queryFn: async () => {
       if (!user) return [];
 
-      const { data, error } = await supabase
-        .from('quotes')
-        .select(`
-          *,
-          tours:tour_id (
-            id,
-            title,
-            image_url,
-            location,
-            duration
-          )
-        `)
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        console.error('Error fetching quotes:', error);
-        throw error;
-      }
-
-      return data || [];
+      // The Laravel API currently exposes quote creation via /quotes.
+      // Listing quotes is not implemented, so we return an empty list to keep the UI stable.
+      return [];
     },
     enabled: !!user,
   });
@@ -67,14 +50,16 @@ export const useQuotes = () => {
       user_id: string;
       status?: string;
     }) => {
-      const { data, error } = await supabase
-        .from('quotes')
-        .insert(quoteData)
-        .select()
-        .single();
+      const payload = {
+        customer_name: user?.name || 'Cliente',
+        customer_email: user?.email || '',
+        customer_phone: user?.profile?.phone || '',
+        tour_interests: quoteData.tour_id,
+        participants: 1,
+      };
 
-      if (error) throw error;
-      return data;
+      const response = await apiClient.submitQuote(payload);
+      return (response as any)?.data || response;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-quotes'] });

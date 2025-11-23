@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
 import { formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { apiClient } from '@/lib/api-client';
 
 interface ActivityItem {
   id: string;
@@ -28,114 +28,61 @@ export const useUserActivity = () => {
       try {
         const allActivities: ActivityItem[] = [];
 
-        // Obtener órdenes recientes
-        const { data: orders, error: ordersError } = await supabase
-          .from('orders')
-          .select('*')
-          .eq('user_id', user.id)
-          .order('created_at', { ascending: false })
-          .limit(5);
+        const ordersResponse = await apiClient.getOrders<{ data?: any[] }>();
+        const orders = Array.isArray(ordersResponse?.data) ? ordersResponse.data : (Array.isArray(ordersResponse as any) ? (ordersResponse as any) : []);
 
-        if (ordersError) {
-          console.error('Error fetching orders:', ordersError);
-        } else {
-          orders?.forEach((order) => {
-            allActivities.push({
-              id: order.id,
-              type: 'booking',
-              title: 'Reserva confirmada',
-              description: `Tour: ${order.tour_name || 'Tour personalizado'}`,
-              time: formatDistanceToNow(new Date(order.created_at), {
-                addSuffix: true,
-                locale: es
-              }),
-              color: 'bg-green-500'
-            });
+        orders?.slice(0, 5).forEach((order: any) => {
+          const createdAt = order.created_at || new Date().toISOString();
+          const title = order.items?.[0]?.tour?.title || 'Tour personalizado';
+          allActivities.push({
+            id: String(order.id || order.order_number),
+            type: 'booking',
+            title: 'Reserva creada',
+            description: `Tour: ${title}`,
+            time: formatDistanceToNow(new Date(createdAt), {
+              addSuffix: true,
+              locale: es
+            }),
+            color: 'bg-green-500'
           });
-        }
+        });
 
-        // Obtener bookings recientes
-        const { data: bookings, error: bookingsError } = await supabase
-          .from('bookings')
-          .select('*')
-          .eq('user_id', user.id)
-          .order('created_at', { ascending: false })
-          .limit(3);
+        const bookingsResponse = await apiClient.getBookings<{ data?: any[] }>();
+        const bookings = Array.isArray(bookingsResponse?.data) ? bookingsResponse.data : (Array.isArray(bookingsResponse as any) ? (bookingsResponse as any) : []);
 
-        if (bookingsError) {
-          console.error('Error fetching bookings:', bookingsError);
-        } else {
-          bookings?.forEach((booking) => {
-            allActivities.push({
-              id: booking.id,
-              type: 'booking',
-              title: 'Reserva realizada',
-              description: `Reserva para ${booking.number_of_people} personas`,
-              time: formatDistanceToNow(new Date(booking.created_at), {
-                addSuffix: true,
-                locale: es
-              }),
-              color: 'bg-blue-500'
-            });
+        bookings?.slice(0, 3).forEach((booking: any) => {
+          allActivities.push({
+            id: String(booking.id),
+            type: 'booking',
+            title: 'Reserva realizada',
+            description: `Reserva para ${booking.participants || booking.number_of_people || 1} personas`,
+            time: formatDistanceToNow(new Date(booking.created_at), {
+              addSuffix: true,
+              locale: es
+            }),
+            color: 'bg-blue-500'
           });
-        }
+        });
 
-        // Obtener reseñas recientes
-        const { data: reviews, error: reviewsError } = await supabase
-          .from('reviews')
-          .select('*')
-          .eq('user_id', user.id)
-          .order('created_at', { ascending: false })
-          .limit(3);
+        const reviewsResponse = await apiClient.getMyReviews<{ data?: any[] }>();
+        const reviews = Array.isArray(reviewsResponse?.data) ? reviewsResponse.data : (Array.isArray(reviewsResponse as any) ? (reviewsResponse as any) : []);
 
-        if (reviewsError) {
-          console.error('Error fetching reviews:', reviewsError);
-        } else {
-          reviews?.forEach((review) => {
-            allActivities.push({
-              id: review.id,
-              type: 'review',
-              title: 'Reseña publicada',
-              description: `Calificaste un tour con ${review.rating} estrellas`,
-              time: formatDistanceToNow(new Date(review.created_at), {
-                addSuffix: true,
-                locale: es
-              }),
-              color: 'bg-yellow-500'
-            });
+        reviews?.slice(0, 3).forEach((review: any) => {
+          allActivities.push({
+            id: String(review.id),
+            type: 'review',
+            title: 'Reseña publicada',
+            description: `Calificaste un tour con ${review.rating} estrellas`,
+            time: formatDistanceToNow(new Date(review.created_at), {
+              addSuffix: true,
+              locale: es
+            }),
+            color: 'bg-yellow-500'
           });
-        }
+        });
 
-        // Obtener presupuestos recientes
-        const { data: quotes, error: quotesError } = await supabase
-          .from('quotes')
-          .select('*')
-          .eq('user_id', user.id)
-          .order('created_at', { ascending: false })
-          .limit(3);
-
-        if (quotesError) {
-          console.error('Error fetching quotes:', quotesError);
-        } else {
-          quotes?.forEach((quote) => {
-            allActivities.push({
-              id: quote.id,
-              type: 'quote',
-              title: 'Solicitud de presupuesto',
-              description: quote.response ? 'Presupuesto respondido' : 'Presupuesto solicitado',
-              time: formatDistanceToNow(new Date(quote.created_at), {
-                addSuffix: true,
-                locale: es
-              }),
-              color: 'bg-orange-500'
-            });
-          });
-        }
-
-        // Ordenar por fecha (más recientes primero) y tomar los 5 más recientes
         allActivities.sort((a, b) => {
-          // Para simplificar el ordenamiento, usamos el índice de inserción
-          return 0;
+          return a.time > b.time ? -1 : 1;
         });
 
         setActivities(allActivities.slice(0, 5));

@@ -9,7 +9,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Calendar, Mail, Phone, User, DollarSign, Clock, Copy, Send, CheckCircle } from "lucide-react";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 const getStatusColor = (status: string) => {
@@ -44,19 +43,7 @@ export const QuotesList = () => {
   const handleGeneratePayment = async (quote: AdminQuote) => {
     try {
       setGeneratingPayment(quote.id);
-      
-      const { data, error } = await supabase.functions.invoke('create-admin-quote-payment', {
-        body: { quoteId: quote.id }
-      });
-
-      if (error) throw error;
-
-      if (data.url) {
-        toast.success('Enlace de pago generado exitosamente');
-        // La función actualiza automáticamente el estado en la base de datos
-        // Refrescar la lista para mostrar los cambios
-        window.location.reload();
-      }
+      toast.info('Genera y envía el enlace de pago desde el panel de administración de Laravel.');
     } catch (error) {
       console.error("Error generating payment:", error);
       toast.error('Error al generar el enlace de pago');
@@ -81,21 +68,7 @@ export const QuotesList = () => {
         return;
       }
 
-      const { error } = await supabase.functions.invoke('send-quote-notification', {
-        body: {
-          quoteId: quote.id,
-          userEmail: quote.contact_forms.email,
-          userName: quote.contact_forms.nombre,
-          quoteTitle: quote.title,
-          quotePrice: quote.price,
-          quoteCurrency: quote.currency,
-          paymentUrl: quote.payment_url
-        }
-      });
-
-      if (error) throw error;
-
-      toast.success('Notificación enviada al cliente');
+      toast.info('Envía la notificación desde el panel de administración.');
     } catch (error) {
       console.error("Error sending notification:", error);
       toast.error('Error al enviar la notificación');

@@ -8,7 +8,6 @@ import { DollarSign, Calendar, ExternalLink } from "lucide-react";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/components/AuthContext";
 
 interface AdminQuote {
@@ -55,17 +54,8 @@ export const AdminQuotesList = () => {
     queryFn: async () => {
       if (!user) return [];
 
-      const { data, error } = await supabase
-        .from('admin_quotes')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        console.error('Error fetching admin quotes:', error);
-        throw error;
-      }
-      
-      return data as AdminQuote[];
+      // Las ofertas personalizadas ahora se gestionan desde el panel de administración de Laravel.
+      return [] as AdminQuote[];
     },
     enabled: !!user,
   });

@@ -2,7 +2,6 @@
 import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +12,7 @@ import Footer from "@/components/Footer";
 import ImageWithFallback from "@/components/ImageWithFallback";
 import { useSecureAdminAccess } from "@/hooks/useSecureAdminAccess";
 import { useInputSanitization } from "@/hooks/useInputSanitization";
+import { useAuth } from "@/components/AuthContext";
 
 const AdminSetup = () => {
   const [email, setEmail] = useState("");
@@ -24,6 +24,7 @@ const AdminSetup = () => {
   const { toast } = useToast();
   const { validatePasswordStrength, logSecurityEvent } = useSecureAdminAccess();
   const { sanitizeInput } = useInputSanitization();
+  const { signUp } = useAuth();
 
   const handleCreateAdmin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,50 +48,19 @@ const AdminSetup = () => {
     }
     
     try {
-      const { data, error } = await supabase.auth.signUp({
-        email: sanitizedEmail,
-        password,
-        options: {
-          data: {
-            name: `${sanitizedFirstName} ${sanitizedLastName}`,
-            first_name: sanitizedFirstName,
-            last_name: sanitizedLastName,
-          },
-        },
-      });
+      const result = await signUp(sanitizedEmail, password, `${sanitizedFirstName} ${sanitizedLastName}`);
 
-      if (error) throw error;
-
-      if (data.user) {
-        const { error: roleError } = await supabase
-          .from('user_roles')
-          .insert({
-            user_id: data.user.id,
-            role: 'admin'
-          });
-
-        if (roleError) {
-          console.error('Error assigning admin role:', roleError);
-        }
-
-        // Log admin account creation
-        await supabase.rpc('log_security_event', {
-          event_user_id: data.user.id,
-          event_action: 'ADMIN_ACCOUNT_CREATED',
-          event_details: {
-            timestamp: new Date().toISOString(),
-            created_email: sanitizedEmail
-          },
-          event_severity: 'info'
-        });
-
-        setSuccess(true);
-        toast({
-          title: "Cuenta de administrador creada",
-          description: "La cuenta de administrador se ha creado exitosamente con medidas de seguridad mejoradas.",
-          duration: 5000,
-        });
+      if (result.error) {
+        throw new Error(result.error);
       }
+
+      logSecurityEvent('ADMIN_ACCOUNT_CREATED', 'info');
+      setSuccess(true);
+      toast({
+        title: "Cuenta de administrador creada",
+        description: "La cuenta de administrador se ha creado exitosamente con medidas de seguridad mejoradas.",
+        duration: 5000,
+      });
     } catch (error: any) {
       console.error("Error creating admin:", error);
       toast({

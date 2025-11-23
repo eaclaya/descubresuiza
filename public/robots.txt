@@ -12,7 +12,7 @@ Disallow: /login/reset-password
 Disallow: /checkout/
 Disallow: /dashboard
 Disallow: /bookings
-Disallow: /carrito
+Disallow: /cart
 
 # Allow search engines to access resources
 Allow: /*.js

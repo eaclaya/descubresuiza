@@ -32,17 +32,6 @@ Backend API for the Descubre Suiza tour booking platform, built with Laravel 12,
 
 ### Installation
 
-**Opción 1: Script Automático (Recomendado)**
-
-```bash
-cd api
-./init.sh
-```
-
-Este script configura todo automáticamente.
-
-**Opción 2: Manual**
-
 1. Copiar variables de entorno:
 
 ```bash
@@ -64,34 +53,34 @@ STRIPE_WEBHOOK_SECRET=whsec_xxx
 3. Levantar contenedores:
 
 ```bash
-docker-compose up -d --build
+docker compose -f docker-compose.dev.yml up -d --build
 ```
 
 4. Instalar dependencias:
 
 ```bash
-docker-compose exec php composer install
+docker compose -f docker-compose.dev.yml exec php composer install
 ```
 
 5. Generar application key:
 
 ```bash
-docker-compose exec php php artisan key:generate
+docker compose -f docker-compose.dev.yml exec php php artisan key:generate
 ```
 
 6. Ejecutar migraciones:
 
 ```bash
-docker-compose exec php php artisan migrate
+docker compose -f docker-compose.dev.yml exec php php artisan migrate
 ```
 
 7. Crear usuario admin:
 
 ```bash
-docker-compose exec php php artisan make:filament-user
+docker compose -f docker-compose.dev.yml exec php php artisan make:filament-user
 ```
 
-📖 **Ver guía detallada**: [QUICKSTART.md](./QUICKSTART.md)
+📖 **Complete setup guide**: See main [README.md](../README.md)
 
 ## API Endpoints
 
@@ -159,34 +148,34 @@ POST   /webhooks/stripe
 ### Running Tests
 
 ```bash
-docker-compose exec php php artisan test
+docker compose -f docker-compose.dev.yml exec php php artisan test
 ```
 
 ### Code Formatting
 
 ```bash
-docker-compose exec php ./vendor/bin/pint
+docker compose -f docker-compose.dev.yml exec php ./vendor/bin/pint
 ```
 
 ### Clear Cache
 
 ```bash
-docker-compose exec php php artisan cache:clear
-docker-compose exec php php artisan config:clear
-docker-compose exec php php artisan route:clear
+docker compose -f docker-compose.dev.yml exec php php artisan cache:clear
+docker compose -f docker-compose.dev.yml exec php php artisan config:clear
+docker compose -f docker-compose.dev.yml exec php php artisan route:clear
 ```
 
 ### Access Containers
 
 ```bash
 # PHP Container
-docker-compose exec php sh
+docker compose -f docker-compose.dev.yml exec php sh
 
 # PostgreSQL
-docker-compose exec postgres psql -U postgres -d descubresuiza
+docker compose -f docker-compose.dev.yml exec postgres psql -U postgres -d descubresuiza
 
 # Redis
-docker-compose exec redis redis-cli
+docker compose -f docker-compose.dev.yml exec redis redis-cli
 ```
 
 ## Stripe Webhook Testing
@@ -236,26 +225,9 @@ URL: http://localhost:8000/admin
 
 ## Production Deployment
 
-### Build Production Image
+Production uses a traditional LAMP stack without Docker.
 
-```bash
-docker-compose -f docker-compose.prod.yml build
-```
-
-### Run Migrations
-
-```bash
-docker-compose exec php php artisan migrate --force
-```
-
-### Optimize for Production
-
-```bash
-docker-compose exec php php artisan config:cache
-docker-compose exec php php artisan route:cache
-docker-compose exec php php artisan view:cache
-docker-compose exec php composer install --optimize-autoloader --no-dev
-```
+See the main [README.md](../README.md) and [DEPLOYMENT.md](../DEPLOYMENT.md) for complete production deployment instructions.
 
 ## Security
 

@@ -1,21 +1,11 @@
-
-import React, { useState, useEffect } from 'react';
+import React, { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { 
-  Bell, 
-  Gift, 
-  AlertCircle, 
-  CheckCircle, 
-  Info,
-  Calendar
-} from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { Bell, Gift, AlertCircle, CheckCircle, Info, Calendar } from 'lucide-react';
 import { useAuth } from '@/components/AuthContext';
 import { formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { Skeleton } from '@/components/ui/skeleton';
 
 interface Notification {
   id: string;
@@ -29,58 +19,37 @@ interface Notification {
 
 export const NotificationCenter = () => {
   const { user } = useAuth();
-  const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchNotifications = async () => {
-      if (!user) {
-        setLoading(false);
-        return;
-      }
-      
-      try {
-        const { data, error } = await supabase
-          .from('notifications')
-          .select('*')
-          .eq('user_id', user.id)
-          .order('created_at', { ascending: false })
-          .limit(4);
-          
-        if (error) throw error;
-        
-        if (data) {
-          setNotifications(data as Notification[]);
-        }
-      } catch (error) {
-        console.error('Error al cargar notificaciones:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchNotifications();
+  const notifications: Notification[] = useMemo(() => {
+    if (!user) return [];
+    const now = new Date().toISOString();
+    return [
+      {
+        id: 'welcome',
+        title: 'Bienvenido a tu panel',
+        message: 'Aquí verás confirmaciones de reservas y mensajes importantes.',
+        type: 'info',
+        read: false,
+        created_at: now,
+      },
+      {
+        id: 'profile',
+        title: 'Mantén tus datos actualizados',
+        message: 'Si cambias de email o teléfono, contáctanos para actualizar tu perfil.',
+        type: 'warning',
+        read: true,
+        created_at: now,
+      },
+      {
+        id: 'tours',
+        title: 'Nuevos tours disponibles',
+        message: 'Explora las últimas experiencias agregadas a Descubre Suiza.',
+        type: 'offer',
+        read: true,
+        created_at: now,
+      },
+    ];
   }, [user]);
-
-  const markAllAsRead = async () => {
-    if (!user) return;
-    
-    try {
-      const unreadIds = notifications.filter(n => !n.read).map(n => n.id);
-      if (unreadIds.length === 0) return;
-      
-      const { error } = await supabase
-        .from('notifications')
-        .update({ read: true })
-        .in('id', unreadIds);
-        
-      if (error) throw error;
-      
-      setNotifications(notifications.map(n => ({ ...n, read: true })));
-    } catch (error) {
-      console.error('Error al marcar notificaciones como leídas:', error);
-    }
-  };
 
   const unreadCount = notifications.filter(n => !n.read).length;
 
@@ -133,33 +102,8 @@ export const NotificationCenter = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <Card className="shadow-lg border-0 bg-gradient-to-br from-white to-gray-50">
-        <CardHeader className="pb-4">
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <Bell className="h-5 w-5 text-blue-600" />
-            Notificaciones
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            {[...Array(3)].map((_, i) => (
-              <div key={i} className="p-3 rounded-lg border">
-                <div className="flex items-start gap-3">
-                  <Skeleton className="h-8 w-8 rounded-full" />
-                  <div className="flex-grow">
-                    <Skeleton className="h-4 w-32 mb-2" />
-                    <Skeleton className="h-3 w-48 mb-2" />
-                    <Skeleton className="h-3 w-20" />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    );
+  if (!user) {
+    return null;
   }
 
   return (
@@ -198,26 +142,27 @@ export const NotificationCenter = () => {
                   className={`relative p-3 rounded-lg border transition-all duration-200 hover:shadow-sm ${colors.bgColor} ${colors.borderColor} ${notification.read ? '' : 'ring-2 ring-blue-200'}`}
                 >
                   {!notification.read && (
-                    <div className="absolute top-2 right-2 w-2 h-2 bg-blue-500 rounded-full"></div>
+                    <span className="absolute top-3 right-3 w-2 h-2 rounded-full bg-blue-500" />
                   )}
-                  
                   <div className="flex items-start gap-3">
-                    <div className={`${colors.color} p-2 rounded-full text-white flex-shrink-0`}>
-                      <IconComponent className="h-4 w-4" />
+                    <div className={`p-2 rounded-full ${colors.color} bg-opacity-10`}>
+                      <IconComponent className="h-4 w-4 text-current" />
                     </div>
-                    <div className="flex-grow min-w-0">
-                      <h4 className={`font-medium text-sm text-gray-900 truncate ${!notification.read ? 'font-semibold' : ''}`}>
-                        {notification.title}
-                      </h4>
-                      <p className="text-xs text-gray-600 mt-1 line-clamp-2">
-                        {notification.message}
-                      </p>
-                      <p className="text-xs text-gray-500 mt-2">
-                        {formatDistanceToNow(new Date(notification.created_at), { 
-                          addSuffix: true, 
-                          locale: es 
-                        })}
-                      </p>
+                    <div className="flex-grow">
+                      <div className="flex items-center gap-2">
+                        <p className="font-medium text-gray-900">{notification.title}</p>
+                        {notification.type === 'offer' && (
+                          <Badge className="bg-purple-100 text-purple-700">Oferta</Badge>
+                        )}
+                        {notification.type === 'warning' && (
+                          <Badge className="bg-orange-100 text-orange-700">Atención</Badge>
+                        )}
+                      </div>
+                      <p className="text-sm text-gray-600 mt-1">{notification.message}</p>
+                      <div className="flex items-center gap-2 text-xs text-gray-500 mt-2">
+                        <Calendar className="h-3 w-3" />
+                        {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true, locale: es })}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -225,29 +170,10 @@ export const NotificationCenter = () => {
             })
           )}
         </div>
-        
         {notifications.length > 0 && (
-          <div className="mt-4 pt-4 border-t border-gray-200">
-            <div className="flex justify-between items-center">
-              <Button 
-                variant="ghost" 
-                size="sm" 
-                className="text-xs text-gray-600 hover:text-gray-900"
-                onClick={markAllAsRead}
-                disabled={unreadCount === 0}
-              >
-                Marcar todas como leídas
-              </Button>
-              <Button 
-                variant="ghost" 
-                size="sm" 
-                className="text-xs text-blue-600 hover:text-blue-800"
-                onClick={() => {/* Navigate to full notifications page */}}
-              >
-                Ver todas
-              </Button>
-            </div>
-          </div>
+          <Button variant="ghost" size="sm" className="mt-3 text-sm text-gray-600">
+            Marcar todo como leído
+          </Button>
         )}
       </CardContent>
     </Card>

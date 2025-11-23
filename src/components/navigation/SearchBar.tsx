@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Search, X, Loader2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
+import { apiClient } from "@/lib/api-client";
 
 interface SearchBarProps {
   isOpen: boolean;
@@ -54,17 +54,16 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
       if (query.length > 2) {
         setIsLoading(true);
         try {
-          // Buscar tours que coincidan con la consulta usando la función RPC
-          const { data, error } = await supabase
-            .rpc('search_tours', { search_term: query })
-            .limit(5);
+          const response = await apiClient.searchTours(query);
+          const data = Array.isArray((response as any)?.data) ? (response as any).data : (Array.isArray(response as any) ? response as any : []);
+          const mappedSuggestions: TourResult[] = data.slice(0, 5).map((tour: any) => ({
+            id: String(tour.id),
+            title: tour.title,
+            type: tour.category,
+            description: tour.short_description || tour.description
+          }));
 
-          if (error) {
-            console.error("Error buscando tours:", error);
-            return;
-          }
-
-          setSuggestions(data || []);
+          setSuggestions(mappedSuggestions);
         } catch (err) {
           console.error("Error al buscar:", err);
         } finally {

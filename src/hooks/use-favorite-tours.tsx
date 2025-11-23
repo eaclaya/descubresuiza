@@ -1,8 +1,8 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { apiClient } from '@/lib/api-client';
 
 export interface FavoriteTour {
   id: string;
@@ -31,51 +31,27 @@ export const useFavoriteTours = () => {
     queryFn: async () => {
       if (!user) return [];
 
-      const { data: favorites, error } = await supabase
-        .from('user_favorites')
-        .select(`
-          id,
-          tour_id,
-          created_at,
-          tours:tour_id (
-            id,
-            title,
-            description,
-            price,
-            image_url,
-            location,
-            duration,
-            rating
-          )
-        `)
-        .order('created_at', { ascending: false });
+      const response = await apiClient.getFavorites<{ data?: any[] }>();
+      const favorites = Array.isArray(response?.data) ? response.data : (Array.isArray(response as any) ? (response as any) : []);
 
-      if (error) {
-        console.error('Error fetching favorites:', error);
-        throw error;
-      }
-
-      // Mapear los datos a la estructura esperada
-      const mappedFavorites: FavoriteTour[] = (favorites || [])
-        .filter(fav => fav.tours && typeof fav.tours === 'object' && !Array.isArray(fav.tours))
-        .map(fav => {
-          const tour = fav.tours as any;
-          return {
-            id: fav.id,
-            tour_id: fav.tour_id,
-            created_at: fav.created_at,
-            tour: {
-              id: tour.id || fav.tour_id,
-              title: tour.title || 'Tour sin título',
-              description: tour.description || '',
-              price: tour.price || 0,
-              image_url: tour.image_url || '/placeholder.svg',
-              location: tour.location || '',
-              duration: tour.duration || '',
-              rating: tour.rating || 0,
-            }
-          };
-        });
+      const mappedFavorites: FavoriteTour[] = (favorites || []).map((fav: any) => {
+        const tour = fav.tour || {};
+        return {
+          id: String(fav.id),
+          tour_id: String(tour.id || fav.tour_id || ''),
+          created_at: fav.created_at,
+          tour: {
+            id: String(tour.id || fav.tour_id || ''),
+            title: tour.title || 'Tour sin título',
+            description: tour.short_description || tour.description || '',
+            price: tour.base_price || 0,
+            image_url: tour.featured_image_url || '/placeholder.svg',
+            location: tour.stops?.[0]?.title || '',
+            duration: tour.duration_hours ? `${tour.duration_hours} horas` : '',
+            rating: tour.rating || 0,
+          }
+        };
+      });
 
       return mappedFavorites;
     },
@@ -87,17 +63,13 @@ export const useFavoriteTours = () => {
     mutationFn: async (tourId: string) => {
       if (!user) throw new Error('Usuario no autenticado');
 
-      const { data, error } = await supabase
-        .from('user_favorites')
-        .insert({
-          user_id: user.id,
-          tour_id: tourId,
-        })
-        .select()
-        .single();
+      const numericId = Number(tourId);
+      if (Number.isNaN(numericId)) {
+        throw new Error('ID de tour inválido');
+      }
 
-      if (error) throw error;
-      return data;
+      const response = await apiClient.addFavorite(numericId);
+      return response;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-favorites'] });
@@ -119,12 +91,13 @@ export const useFavoriteTours = () => {
   // Remover de favoritos
   const removeFromFavoritesMutation = useMutation({
     mutationFn: async (favoriteId: string) => {
-      const { error } = await supabase
-        .from('user_favorites')
-        .delete()
-        .eq('id', favoriteId);
-
-      if (error) throw error;
+      const matchingFavorite = favoriteTours.find(
+        (fav) => fav.id === favoriteId || fav.tour_id === favoriteId
+      );
+      const tourId = Number(matchingFavorite?.tour_id || favoriteId);
+      if (!Number.isNaN(tourId)) {
+        await apiClient.removeFavorite(tourId);
+      }
       return favoriteId;
     },
     onSuccess: () => {

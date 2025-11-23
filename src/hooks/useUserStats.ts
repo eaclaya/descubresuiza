@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
+import { apiClient } from '@/lib/api-client';
 
 interface UserStats {
   totalOrders: number;
@@ -40,71 +40,34 @@ export const useUserStats = (): UserStats => {
       }
 
       try {
-        console.log('Fetching user stats for user:', user.id);
+        const ordersResponse = await apiClient.getOrders<{ data?: any[] }>();
+        const orders = Array.isArray(ordersResponse?.data) ? ordersResponse.data : (Array.isArray(ordersResponse as any) ? (ordersResponse as any) : []);
 
-        // Obtener órdenes del usuario
-        const { data: orders, error: ordersError } = await supabase.from('orders').select('*').eq('user_id', user.id);
+        const bookingsResponse = await apiClient.getBookings<{ data?: any[] }>();
+        const bookings = Array.isArray(bookingsResponse?.data) ? bookingsResponse.data : (Array.isArray(bookingsResponse as any) ? (bookingsResponse as any) : []);
 
-        if (ordersError) {
-          console.error('Error fetching orders:', ordersError);
-        }
+        const reviewsResponse = await apiClient.getMyReviews<{ data?: Array<{ rating: number }> }>();
+        const reviews = Array.isArray(reviewsResponse?.data) ? reviewsResponse.data : (Array.isArray(reviewsResponse as any) ? (reviewsResponse as any) : []);
 
-        // Obtener bookings del usuario
-        const { data: bookings, error: bookingsError } = await supabase.from('bookings').select('*').eq('user_id', user.id);
+        const favoritesResponse = await apiClient.getFavorites<{ data?: any[] }>();
+        const favorites = Array.isArray(favoritesResponse?.data) ? favoritesResponse.data : (Array.isArray(favoritesResponse as any) ? (favoritesResponse as any) : []);
 
-        if (bookingsError) {
-          console.error('Error fetching bookings:', bookingsError);
-        }
-
-        // Obtener reseñas del usuario
-        const { data: reviews, error: reviewsError } = await supabase.from('reviews').select('rating').eq('user_id', user.id);
-
-        if (reviewsError) {
-          console.error('Error fetching reviews:', reviewsError);
-        }
-
-        // Obtener favoritos del usuario
-        const { data: favorites, error: favoritesError } = await supabase.from('user_favorites').select('id').eq('user_id', user.id);
-
-        if (favoritesError) {
-          console.error('Error fetching favorites:', favoritesError);
-        }
-
-        // Calcular estadísticas basadas en orders y bookings
-        const allBookings = [...(orders || []), ...(bookings || [])];
-        const totalOrders = allBookings.length;
-        const completedTours = orders?.filter((o) => o.status === 'completed').length || 0;
-        const upcomingReservations = [...(orders || []), ...(bookings || [])].filter((item) => {
-          if ('status' in item) {
-            return ['pending', 'confirmed'].includes(item.status || '');
-          }
-          return false;
-        }).length;
+        const totalOrders = (orders?.length || 0) + (bookings?.length || 0);
+        const completedTours = orders?.filter((o: any) => o.status === 'completed' || o.payment_status === 'paid').length || 0;
+        const upcomingReservations = bookings?.filter((b: any) => ['pending', 'confirmed'].includes(b.status)).length || 0;
 
         const totalSpent =
-          orders?.reduce((sum, order) => {
-            return sum + (order.amount || 0);
+          orders?.reduce((sum: number, order: any) => {
+            const orderTotal = typeof order.total === 'string' ? parseFloat(order.total) : order.total || 0;
+            return sum + orderTotal;
           }, 0) || 0;
 
         const averageSpent = totalOrders > 0 ? totalSpent / totalOrders : 0;
         const totalReviews = reviews?.length || 0;
-        const averageRating = totalReviews > 0 ? reviews.reduce((sum, r) => sum + r.rating, 0) / totalReviews : 0;
+        const averageRating = totalReviews > 0 ? reviews.reduce((sum: number, r: any) => sum + (r.rating || 0), 0) / totalReviews : 0;
 
-        const memberSince = user.created_at ? new Date(user.created_at).getFullYear().toString() : '';
+        const memberSince = (user as any)?.created_at ? new Date((user as any).created_at).getFullYear().toString() : '';
         const loyaltyPoints = Math.floor(totalSpent / 10); // 1 punto por cada 10 CHF gastados
-
-        console.log('Calculated stats:', {
-          totalOrders,
-          completedTours,
-          upcomingReservations,
-          totalSpent,
-          averageSpent,
-          totalReviews,
-          averageRating,
-          favoritesCount: favorites?.length || 0,
-          memberSince,
-          loyaltyPoints
-        });
 
         setStats({
           totalOrders,

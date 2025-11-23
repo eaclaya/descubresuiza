@@ -102,8 +102,20 @@ class ApiClient {
   }
 
   // Tours endpoints
-  async getTours() {
-    return this.request<{ data: any[] }>('/tours');
+  async getTours(params?: Record<string, string | number | undefined>) {
+    const searchParams = new URLSearchParams();
+    if (params) {
+      Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          searchParams.set(key, String(value));
+        }
+      });
+    }
+
+    const query = searchParams.toString();
+    const path = query ? `/tours?${query}` : '/tours';
+
+    return this.request<{ data: any[]; meta?: any }>(path);
   }
 
   async getFeaturedTours() {
@@ -116,6 +128,10 @@ class ApiClient {
 
   async getTourImages(tourId: number) {
     return this.request<{ data: any[] }>(`/tours/${tourId}/images`);
+  }
+
+  async searchTours(term: string) {
+    return this.getTours({ search: term, per_page: 50 });
   }
 
   // Contact endpoints
@@ -168,9 +184,70 @@ class ApiClient {
     });
   }
 
+  async getOrder<T = any>(orderNumber: string) {
+    return this.request<T>(`/orders/${orderNumber}`, {
+      method: 'GET',
+    });
+  }
+
   async cancelOrder<T = any>(orderNumber: string) {
     return this.request<T>(`/orders/${orderNumber}/cancel`, {
       method: 'PUT',
+    });
+  }
+
+  // Booking endpoints
+  async getBookings<T = any>(page?: number) {
+    const query = page ? `?page=${page}` : '';
+    return this.request<T>(`/bookings${query}`, { method: 'GET' });
+  }
+
+  async getBookingStats<T = any>() {
+    return this.request<T>('/bookings/stats', { method: 'GET' });
+  }
+
+  // Favorites
+  async getFavorites<T = any>() {
+    return this.request<T>('/user-favorites', { method: 'GET' });
+  }
+
+  async addFavorite<T = any>(tourId: number) {
+    return this.request<T>('/user-favorites', {
+      method: 'POST',
+      body: JSON.stringify({ tour_id: tourId }),
+    });
+  }
+
+  async removeFavorite<T = any>(tourId: number) {
+    return this.request<T>(`/user-favorites/${tourId}`, {
+      method: 'DELETE',
+    });
+  }
+
+  // Quotes and contact
+  async submitQuote<T = any>(payload: Record<string, any>) {
+    return this.request<T>('/quotes', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  // Reviews
+  async getMyReviews<T = any>() {
+    return this.request<T>('/reviews/my-reviews', { method: 'GET' });
+  }
+
+  async submitReview<T = any>(payload: Record<string, any>) {
+    return this.request<T>('/reviews', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async updateReview<T = any>(id: number, payload: Record<string, any>) {
+    return this.request<T>(`/reviews/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
     });
   }
 }

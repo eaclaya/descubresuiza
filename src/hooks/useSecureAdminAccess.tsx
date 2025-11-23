@@ -1,7 +1,6 @@
 
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/components/AuthContext';
-import { supabase } from '@/integrations/supabase/client';
 
 interface SecurityConfig {
   sessionTimeout: number;
@@ -36,24 +35,12 @@ export const useSecureAdminAccess = () => {
 
   const logSecurityEvent = async (action: string, severity: 'info' | 'warning' | 'error') => {
     if (user) {
-      try {
-        await supabase.rpc('log_security_event', {
-          event_user_id: user.id,
-          event_action: action,
-          event_details: {
-            timestamp: new Date().toISOString(),
-            user_agent: navigator.userAgent,
-            url: window.location.href,
-            session_info: {
-              admin_verified: isAdmin,
-              session_expiry: sessionExpiry
-            }
-          },
-          event_severity: severity
-        });
-      } catch (error) {
-        console.error('Failed to log security event:', error);
-      }
+      console.info('Security event', {
+        action,
+        severity,
+        userId: user.id,
+        timestamp: new Date().toISOString(),
+      });
     }
   };
 

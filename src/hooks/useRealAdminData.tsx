@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
+import { apiClient } from '@/lib/api-client';
 
 interface AdminAnalytics {
   users: {
@@ -51,76 +51,30 @@ export const useRealAdminData = () => {
         throw new Error('Unauthorized access');
       }
 
-      // Fetch users data
-      const { data: usersData, error: usersError } = await supabase
-        .from('profiles')
-        .select('id, created_at');
+      const ordersResponse = await apiClient.getOrders<{ data?: any[] }>();
+      const ordersData = Array.isArray(ordersResponse?.data) ? ordersResponse.data : (Array.isArray(ordersResponse as any) ? (ordersResponse as any) : []);
 
-      if (usersError) throw usersError;
+      const bookingsStats = await apiClient.getBookingStats<{ total_bookings?: number; confirmed_bookings?: number }>().catch(() => ({}));
 
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      
-      const newUsersToday = usersData?.filter(user => 
-        new Date(user.created_at) >= today
-      ).length || 0;
-
-      // Calculate active users (users created in the last 30 days)
-      const thirtyDaysAgo = new Date();
-      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-      
-      const activeUsers = usersData?.filter(user => 
-        new Date(user.created_at) >= thirtyDaysAgo
-      ).length || 0;
-
-      // Fetch orders data
-      const { data: ordersData, error: ordersError } = await supabase
-        .from('orders')
-        .select('id, status, amount, customer_name, tour_name, created_at');
-
-      if (ordersError) throw ordersError;
-
-      const pendingOrders = ordersData?.filter(order => order.status === 'pending').length || 0;
-      const completedOrders = ordersData?.filter(order => order.status === 'completed').length || 0;
-      const totalRevenue = ordersData?.reduce((sum, order) => {
-        if (order.status === 'completed') {
-          return sum + (order.amount / 100); // Convert from cents
-        }
-        return sum;
+      const pendingOrders = ordersData?.filter((order: any) => order.status === 'pending').length || 0;
+      const completedOrders = ordersData?.filter((order: any) => order.status === 'completed' || order.payment_status === 'paid').length || 0;
+      const totalRevenue = ordersData?.reduce((sum: number, order: any) => {
+        const total = typeof order.total === 'string' ? parseFloat(order.total) : order.total || 0;
+        return sum + total;
       }, 0) || 0;
 
-      // Fetch recent orders (limit 5)
       const recentOrders = ordersData
-        ?.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+        ?.sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
         ?.slice(0, 5) || [];
 
-      // Fetch contacts data
-      const { data: contactsData, error: contactsError } = await supabase
-        .from('contact_forms')
-        .select('id, nombre, tour_interes, status, created_at');
-
-      if (contactsError) throw contactsError;
-
-      const pendingContacts = contactsData?.filter(contact => contact.status === 'pendiente').length || 0;
-      
-      const recentContacts = contactsData
-        ?.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
-        ?.slice(0, 5) || [];
-
-      // Fetch tours data
-      const { data: toursData, error: toursError } = await supabase
-        .from('tours')
-        .select('id, title, rating, reviews_count')
-        .order('reviews_count', { ascending: false })
-        .limit(5);
-
-      if (toursError) throw toursError;
+      const toursResponse = await apiClient.getTours({ per_page: 5 });
+      const toursData = Array.isArray((toursResponse as any)?.data) ? (toursResponse as any).data : [];
 
       return {
         users: {
-          total: usersData?.length || 0,
-          new: newUsersToday,
-          active: activeUsers,
+          total: 0,
+          new: 0,
+          active: 0,
         },
         orders: {
           total: ordersData?.length || 0,
@@ -130,8 +84,8 @@ export const useRealAdminData = () => {
         },
         activity: {
           recentOrders,
-          recentContacts,
-          pendingContacts,
+          recentContacts: [],
+          pendingContacts: (bookingsStats as any)?.pending || 0,
         },
         tours: {
           popular: toursData || [],

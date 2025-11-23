@@ -5,10 +5,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Star, Send, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/components/AuthContext';
 import { useInputSanitization } from '@/hooks/useInputSanitization';
 import { useRateLimiter } from '@/hooks/useRateLimiter';
+import { apiClient } from '@/lib/api-client';
 
 interface FeedbackFormProps {
   tourId: string;
@@ -69,41 +69,25 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ tourId, onSubmitSuccess }) 
       // Sanitize input
       const sanitizedComment = sanitizeInput(comment, { maxLength: 1000 });
 
-      // Check if user already reviewed this tour
-      const { data: existingReview, error: checkError } = await supabase
-        .from('user_reviews')
-        .select('id')
-        .eq('user_id', user.id)
-        .eq('tour_id', tourId)
-        .single();
+      const myReviewsResponse = await apiClient.getMyReviews<{ data?: Array<{ id: number; tour_id: number }> }>();
+      const myReviews = Array.isArray(myReviewsResponse?.data)
+        ? myReviewsResponse.data
+        : (Array.isArray(myReviewsResponse as any) ? (myReviewsResponse as any) : []);
 
-      if (checkError && checkError.code !== 'PGRST116') {
-        throw checkError;
-      }
+      const existingReview = myReviews.find((review) => String(review.tour_id) === String(tourId));
+      const numericTourId = Number(tourId);
 
-      if (existingReview) {
-        // Update existing review
-        const { error: updateError } = await supabase
-          .from('user_reviews')
-          .update({
-            rating,
-            comment: sanitizedComment,
-          })
-          .eq('id', existingReview.id);
-
-        if (updateError) throw updateError;
+      if (existingReview && existingReview.id) {
+        await apiClient.updateReview(existingReview.id, {
+          rating,
+          comment: sanitizedComment,
+        });
       } else {
-        // Create new review
-        const { error: insertError } = await supabase
-          .from('user_reviews')
-          .insert({
-            user_id: user.id,
-            tour_id: tourId,
-            rating,
-            comment: sanitizedComment,
-          });
-
-        if (insertError) throw insertError;
+        await apiClient.submitReview({
+          tour_id: numericTourId,
+          rating,
+          comment: sanitizedComment,
+        });
       }
 
       rateLimiter.reset(identifier);

@@ -9,16 +9,26 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/components/AuthContext';
-import { supabase } from '@/integrations/supabase/client';
 import { useTranslation } from 'react-i18next';
+import { apiClient } from '@/lib/api-client';
 
 interface Order {
-  id: string;
-  tour_name: string;
-  tour_date: string;
-  people: number;
-  meeting_point: string;
-  amount: number;
+  order_number: string;
+  customer_name: string;
+  customer_email: string;
+  total: number;
+  currency?: string;
+  status?: string;
+  payment_status?: string;
+  items?: Array<{
+    tour?: {
+      title?: string;
+      featured_image_url?: string | null;
+      slug?: string;
+    };
+    tour_date?: string;
+    participants?: number;
+  }>;
 }
 
 interface AdditionalProduct {
@@ -51,18 +61,7 @@ export default function PaymentSuccess() {
       try {
         setIsLoading(true);
 
-        // Try to find order by order_number first, then by session_id
-        let query = supabase.from('orders').select('*');
-
-        if (orderNumber) {
-          query = query.eq('order_number', orderNumber);
-        } else if (sessionId) {
-          query = query.eq('stripe_session_id', sessionId);
-        }
-
-        const { data: orderData, error } = await query.single();
-
-        if (error || !orderData) {
+        if (!orderNumber) {
           toast({
             variant: "destructive",
             title: t('common.error'),
@@ -72,38 +71,27 @@ export default function PaymentSuccess() {
           return;
         }
 
-        setOrder(orderData);
-        
-        // Enviar correo de confirmación
-        await supabase.functions.invoke('send-confirmation', {
-          body: { orderId: orderData.id }
-        });
+        const response = await apiClient.getOrder<any>(orderNumber);
+        const orderData = (response as any)?.data || response;
 
-        // Cargar productos adicionales sugeridos
-        const { data: products } = await supabase
-          .from('additional_products')
-          .select('*')
-          .eq('active', true)
-          .limit(3);
-
-        if (products) {
-          setAdditionalProducts(products);
+        if (!orderData) {
+          toast({
+            variant: "destructive",
+            title: t('common.error'),
+            description: t('payment.orderNotFound'),
+          });
+          setIsLoading(false);
+          return;
         }
 
-        // Si hay un usuario logueado, mostrar un mensaje de bienvenida personalizado
-        if (user) {
-          const { data: profile } = await supabase
-            .from('profiles')
-            .select('first_name')
-            .eq('id', user.id)
-            .single();
-            
-          if (profile?.first_name) {
-            toast({
-              title: `¡Gracias por tu reserva, ${profile.first_name}!`,
-              description: "Tu reserva ha sido confirmada correctamente",
-            });
-          }
+        setOrder(orderData as Order);
+
+        // Mensaje de bienvenida para usuarios autenticados
+        if (user?.name) {
+          toast({
+            title: `¡Gracias por tu reserva, ${user.name}!`,
+            description: "Tu reserva ha sido confirmada correctamente",
+          });
         }
       } catch (err) {
         console.error("Error al cargar los detalles de la reserva:", err);
@@ -123,11 +111,12 @@ export default function PaymentSuccess() {
   const addToCalendar = () => {
     if (!order) return;
 
-    const eventTitle = `Tour: ${order.tour_name}`;
-    const startDate = new Date(order.tour_date);
+    const firstItem = order.items?.[0];
+    const eventTitle = `Tour: ${firstItem?.tour?.title || 'Descubre Suiza'}`;
+    const startDate = new Date(firstItem?.tour_date || new Date());
     const endDate = new Date(startDate.getTime() + 4 * 60 * 60 * 1000); // Asumimos 4 horas de duración
     
-    const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventTitle)}&dates=${startDate.toISOString().replace(/[-:]/g, '').replace(/\.\d\d\d/g, '')}/${endDate.toISOString().replace(/[-:]/g, '').replace(/\.\d\d\d/g, '')}&details=${encodeURIComponent(`Punto de encuentro: ${order.meeting_point}`)}`;
+    const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventTitle)}&dates=${startDate.toISOString().replace(/[-:]/g, '').replace(/\.\d\d\d/g, '')}/${endDate.toISOString().replace(/[-:]/g, '').replace(/\.\d\d\d/g, '')}&details=${encodeURIComponent(`Reserva confirmada para ${order.customer_name}`)}`;
     
     window.open(googleCalendarUrl, '_blank');
   };
@@ -147,14 +136,14 @@ export default function PaymentSuccess() {
     if (!order) return;
     
     try {
+      const firstItem = order.items?.[0];
       if (navigator.share) {
         await navigator.share({
-          title: `Mi reserva con Descubre Suiza: ${order.tour_name}`,
-          text: `¡He reservado un tour con Descubre Suiza! Fecha: ${formatDate(order.tour_date)}`,
+          title: `Mi reserva con Descubre Suiza: ${firstItem?.tour?.title || 'Tour'}`,
+          text: `¡He reservado un tour con Descubre Suiza! Fecha: ${firstItem?.tour_date ? formatDate(firstItem.tour_date) : ''}`,
           url: window.location.href,
         });
       } else {
-        // Fallback para navegadores que no soportan Web Share API
         navigator.clipboard.writeText(window.location.href);
         toast({
           title: "Enlace copiado",
@@ -198,11 +187,10 @@ export default function PaymentSuccess() {
                   <div className="bg-gray-50 p-6 rounded-lg">
                     <h2 className="text-xl font-semibold mb-4">{t('payment.bookingDetails')}</h2>
                     <div className="space-y-3">
-                      <p><strong>{t('payment.tour')}:</strong> {order.tour_name}</p>
-                      <p><strong>{t('payment.date')}:</strong> {formatDate(order.tour_date)}</p>
-                      <p><strong>{t('payment.people')}:</strong> {order.people}</p>
-                      <p><strong>{t('payment.meetingPoint')}:</strong> {order.meeting_point}</p>
-                      <p><strong>{t('payment.totalPaid')}:</strong> CHF {(order.amount / 100).toFixed(2)}</p>
+                      <p><strong>{t('payment.tour')}:</strong> {order.items?.[0]?.tour?.title || 'Tour personalizado'}</p>
+                      <p><strong>{t('payment.date')}:</strong> {order.items?.[0]?.tour_date ? formatDate(order.items?.[0]?.tour_date) : t('payment.loadingOrder')}</p>
+                      <p><strong>{t('payment.people')}:</strong> {order.items?.[0]?.participants || 1}</p>
+                      <p><strong>{t('payment.totalPaid')}:</strong> {order.currency || 'CHF'} {order.total?.toFixed ? order.total.toFixed(2) : order.total}</p>
                     </div>
                   </div>
 
