@@ -31,12 +31,14 @@ jobs:
           filters: |
             api:
               - 'api/**'
+              - '.github/workflows/deploy.yml'
             frontend:
               - 'src/**'
               - 'public/**'
               - 'index.html'
               - 'package.json'
               - 'vite.config.ts'
+              - '.github/workflows/deploy.yml'
 
   # Deploy API (if changed)
   deploy-api:

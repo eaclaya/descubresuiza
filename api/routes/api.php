@@ -11,19 +11,12 @@ use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\ReviewController;
 use App\Http\Controllers\Api\V1\UserFavoriteController;
 use App\Http\Controllers\Api\V1\BookingController;
-use App\Http\Controllers\HealthCheckController;
 
 /*
 |--------------------------------------------------------------------------
 | API Routes - Version 1
 |--------------------------------------------------------------------------
 */
-
-// Health Check Routes (outside versioning for load balancers)
-Route::get('/health', [HealthCheckController::class, 'simple']);
-Route::get('/health/detailed', [HealthCheckController::class, 'detailed']);
-Route::get('/health/ready', [HealthCheckController::class, 'ready']);
-Route::get('/health/live', [HealthCheckController::class, 'live']);
 
 Route::prefix('v1')->group(function () {
 
