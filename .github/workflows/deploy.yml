@@ -60,6 +60,34 @@ jobs:
 
             echo "🔍 Starting API deployment..."
 
+            # Check if directory exists and has Laravel files
+            if [ ! -f "${{ env.API_DEPLOY_PATH }}/composer.json" ]; then
+              echo "📁 Initial setup required: Laravel files not found"
+              echo ""
+              echo "⚠️  MANUAL SETUP REQUIRED:"
+              echo ""
+              echo "SSH to your server and run:"
+              echo ""
+              echo "  sudo mkdir -p /var/www/descubresuiza/api"
+              echo "  sudo chown -R \$USER:\$USER /var/www/descubresuiza"
+              echo "  cd /var/www/descubresuiza"
+              echo "  git clone ${{ github.server_url }}/${{ github.repository }}.git temp"
+              echo "  cp -r temp/api/* api/"
+              echo "  rm -rf temp"
+              echo "  cd api"
+              echo "  cp .env.example .env"
+              echo "  nano .env  # Edit with production values"
+              echo "  composer install --no-interaction --optimize-autoloader --no-dev"
+              echo "  php artisan key:generate"
+              echo "  sudo chown -R www-data:www-data storage bootstrap/cache"
+              echo "  sudo chmod -R 775 storage bootstrap/cache"
+              echo "  php artisan migrate --force"
+              echo "  php artisan storage:link"
+              echo ""
+              echo "❌ Deployment stopped - please complete setup first"
+              exit 1
+            fi
+
             # Navigate to project directory
             cd ${{ env.API_DEPLOY_PATH }}
 

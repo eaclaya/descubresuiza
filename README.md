@@ -208,11 +208,18 @@ sudo apt install -y supervisor
 sudo mkdir -p /var/www/descubresuiza/{api,frontend}
 sudo chown -R $USER:$USER /var/www/descubresuiza
 
-# Clone repository
+# Clone repository (replace with your actual GitHub URL)
 cd /var/www/descubresuiza
-git clone <YOUR_GIT_URL> temp
+git clone https://github.com/YOUR_USERNAME/descubresuiza.git temp
 mv temp/api api
 rm -rf temp
+
+# Verify the setup
+ls -la /var/www/descubresuiza/api
+# Should show: composer.json, artisan, app/, database/, etc.
+
+# IMPORTANT: The directory /var/www/descubresuiza/api must exist
+# before GitHub Actions can deploy. This is a ONE-TIME setup.
 ```
 
 ### 3. Configure API
