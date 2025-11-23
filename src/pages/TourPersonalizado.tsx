@@ -36,13 +36,13 @@ const TourPersonalizado = () => {
         <meta property="og:description" content="Diseña tu propio tour en Suiza con expertos locales. Tours completamente personalizados según tus intereses, tiempo y presupuesto." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/tours/personalizado" />
-        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/518e23a1-0e57-48c5-86b5-75da53e07e13.png" />
+        <meta property="og:image" content="https://descubresuiza.comhttps://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/518e23a1-0e57-48c5-86b5-75da53e07e13.png" />
         
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Tour Personalizado en Suiza | A Tu Medida | Descubre Suiza" />
         <meta name="twitter:description" content="Diseña tu propio tour en Suiza con expertos locales. Tours completamente personalizados según tus intereses, tiempo y presupuesto." />
-        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/518e23a1-0e57-48c5-86b5-75da53e07e13.png" />
+        <meta name="twitter:image" content="https://descubresuiza.comhttps://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/518e23a1-0e57-48c5-86b5-75da53e07e13.png" />
         
         {/* Idiomas alternativos */}
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/tours/personalizado" />
@@ -88,7 +88,7 @@ const TourPersonalizado = () => {
               
               <div className="w-full max-w-4xl">
                 <img
-                  src="/lovable-uploads/518e23a1-0e57-48c5-86b5-75da53e07e13.png"
+                  src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/518e23a1-0e57-48c5-86b5-75da53e07e13.png"
                   alt="Tour personalizado en Suiza con vistas panorámicas del Matterhorn"
                   title="Diseña tu propia aventura en los Alpes Suizos"
                   className="w-full h-auto rounded-xl shadow-lg"
@@ -214,13 +214,13 @@ const TourPersonalizado = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4">
                   <img 
-                    src="/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" 
+                    src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" 
                     alt="Familia disfrutando de un paseo por la ciudad vieja de Zúrich" 
                     title="Disfruta de momentos familiares inolvidables en Suiza"
                     className="rounded-lg shadow-md h-40 w-full object-cover sm:h-48 lg:h-64"
                   />
                   <img 
-                    src="/lovable-uploads/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png" 
+                    src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png" 
                     alt="Castillo de Chillon junto al lago Lemán en Suiza" 
                     title="Descubre los castillos históricos de Suiza"
                     className="rounded-lg shadow-md h-48 w-full object-cover lg:h-60"
@@ -228,13 +228,13 @@ const TourPersonalizado = () => {
                 </div>
                 <div className="space-y-4 mt-6">
                   <img 
-                    src="/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png" 
+                    src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b9a78f74-eda7-44ce-9086-f969292e4dd1.png" 
                     alt="Impresionantes montañas alpinas durante un tour personalizado en Suiza" 
                     title="Tours exclusivos por los Alpes Suizos"
                     className="rounded-lg shadow-md h-48 w-full object-cover lg:h-60"
                   />
                   <img 
-                    src="/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png" 
+                    src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/e5980464-5641-464f-a41c-a1de107a15d3.png" 
                     alt="Valle alpino con cascada y pueblos tradicionales suizos" 
                     title="Experiencias únicas en los valles suizos"
                     className="rounded-lg shadow-md h-40 w-full object-cover sm:h-48 lg:h-64"
@@ -261,47 +261,47 @@ const TourPersonalizado = () => {
                 {
                   title: "Ciudades históricas",
                   description: "Zürich, Berna, Lucerna, Ginebra y más, con visitas guiadas a medida.",
-                  image: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png"
+                  image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png"
                 },
                 {
                   title: "Alpes suizos",
                   description: "Jungfraujoch, Zermatt, Interlaken y otros destinos alpinos impresionantes.",
-                  image: "/lovable-uploads/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
+                  image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b9a78f74-eda7-44ce-9086-f969292e4dd1.png"
                 },
                 {
                   title: "Experiencias gastronómicas",
                   description: "Degustaciones de chocolates, quesos, vinos y platos tradicionales suizos.",
-                  image: "/lovable-uploads/90f61e30-78a0-4754-b042-8e6df5c4259d.png"
+                  image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/90f61e30-78a0-4754-b042-8e6df5c4259d.png"
                 },
                 {
                   title: "Actividades de aventura",
                   description: "Senderismo, esquí, parapente, rafting y más experiencias emocionantes.",
-                  image: "/lovable-uploads/69d8fad5-3138-47d7-8727-55e704974751.png"
+                  image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/69d8fad5-3138-47d7-8727-55e704974751.png"
                 },
                 {
                   title: "Cultura y tradiciones",
                   description: "Festivales locales, museos, talleres artesanales y experiencias culturales auténticas.",
-                  image: "/lovable-uploads/c8e93392-4386-4e3b-90dd-5f921e699d0d.png"
+                  image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/c8e93392-4386-4e3b-90dd-5f921e699d0d.png"
                 },
                 {
                   title: "Tesoros escondidos",
                   description: "Pueblos pintorescos, miradores secretos y rutas poco conocidas pero espectaculares.",
-                  image: "/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png"
+                  image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/e5980464-5641-464f-a41c-a1de107a15d3.png"
                 },
                 {
                   title: "Trenes panorámicos",
                   description: "Glacier Express, Bernina Express y otras rutas ferroviarias con vistas impresionantes.",
-                  image: "/lovable-uploads/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png"
+                  image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/1582afdd-aa9d-4351-8ab9-b274a2ab7ca1.png"
                 },
                 {
                   title: "Lagos suizos",
                   description: "Paseos en barco, actividades acuáticas y visitas a pueblos lacustres.",
-                  image: "/lovable-uploads/71be63df-adad-4f30-b149-b36586480a37.png"
+                  image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/71be63df-adad-4f30-b149-b36586480a37.png"
                 },
                 {
                   title: "Fotografía especializada",
                   description: "Tours diseñados para capturar las mejores imágenes con consejos profesionales.",
-                  image: "/lovable-uploads/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png"
+                  image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b091155b-81ca-4f6a-a3f1-3f6ab0a5821b.png"
                 }
               ].map((item, index) => (
                 <motion.div 

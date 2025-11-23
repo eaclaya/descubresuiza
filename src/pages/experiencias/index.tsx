@@ -20,7 +20,7 @@ const ExperienciasEnSuiza = () => {
       {/* Hero Section */}
       <section className="relative h-[70vh] min-h-[500px] overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10"></div>
-        <img src="/lovable-uploads/79a4a6ce-4011-4cdc-9b80-8463ae92b068.png" alt="Paisaje alpino de Suiza" className="absolute inset-0 w-full h-full object-cover" />
+        <img src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/79a4a6ce-4011-4cdc-9b80-8463ae92b068.png" alt="Paisaje alpino de Suiza" className="absolute inset-0 w-full h-full object-cover" />
         <div className="container mx-auto px-4 h-full flex items-center relative z-20">
           <div className="max-w-3xl">
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
@@ -108,7 +108,7 @@ const ExperienciasEnSuiza = () => {
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 }}
               className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
               <div className="relative h-60 overflow-hidden">
-                <img alt="Museo suizo" className="w-full h-full object-cover transition-transform hover:scale-105 duration-700" src="/lovable-uploads/30fe4fe5-3b6c-45ba-a6ae-132d4d5ff06e.jpg" />
+                <img alt="Museo suizo" className="w-full h-full object-cover transition-transform hover:scale-105 duration-700" src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/30fe4fe5-3b6c-45ba-a6ae-132d4d5ff06e.jpg" />
               </div>
               <div className="p-6">
                 <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mb-4">
@@ -187,7 +187,7 @@ const ExperienciasEnSuiza = () => {
             
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
               className="relative h-[500px] rounded-xl overflow-hidden">
-              <img alt="Gastronomía suiza" className="absolute inset-0 w-full h-full object-cover" src="/lovable-uploads/620e1156-c14c-40ee-801c-8d2553019021.png" />
+              <img alt="Gastronomía suiza" className="absolute inset-0 w-full h-full object-cover" src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/620e1156-c14c-40ee-801c-8d2553019021.png" />
             </motion.div>
           </div>
         </div>
@@ -199,7 +199,7 @@ const ExperienciasEnSuiza = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
               className="order-2 lg:order-1 relative h-[500px] rounded-xl overflow-hidden">
-              <img alt="Innovación suiza" className="absolute inset-0 w-full h-full object-cover" src="/lovable-uploads/785b037e-217d-45d4-8466-ca2abc689215.jpg" />
+              <img alt="Innovación suiza" className="absolute inset-0 w-full h-full object-cover" src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/785b037e-217d-45d4-8466-ca2abc689215.jpg" />
             </motion.div>
             
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}

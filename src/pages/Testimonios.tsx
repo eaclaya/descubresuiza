@@ -23,13 +23,13 @@ const Testimonios = () => {
         <meta property="og:description" content={t('testimonios.meta.description')} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/testimonios" />
-        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/6930c7d3-88a2-4e06-b8c8-5955ad800ec0.png" />
+        <meta property="og:image" content="https://descubresuiza.comhttps://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/6930c7d3-88a2-4e06-b8c8-5955ad800ec0.png" />
 
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={t('testimonios.meta.title')} />
         <meta name="twitter:description" content={t('testimonios.meta.description')} />
-        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/6930c7d3-88a2-4e06-b8c8-5955ad800ec0.png" />
+        <meta name="twitter:image" content="https://descubresuiza.comhttps://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/6930c7d3-88a2-4e06-b8c8-5955ad800ec0.png" />
 
         {/* Alternate languages */}
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/es/testimonios" />

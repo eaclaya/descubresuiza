@@ -140,10 +140,10 @@ const AdminSetup = () => {
             <div className="bg-white shadow-lg rounded-xl p-8">
               <div className="text-center mb-8">
                 <ImageWithFallback 
-                  src="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
+                  src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
                   alt="Descubre Suiza Logo" 
                   className="w-36 h-auto mx-auto mb-4"
-                  fallbackSrc="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png"
+                  fallbackSrc="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png"
                 />
                 <Shield className="w-12 h-12 text-red-600 mx-auto mb-4" />
                 <h1 className="text-2xl font-bold text-gray-900">Configurar Administrador</h1>

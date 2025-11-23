@@ -40,14 +40,14 @@ const Index = () => {
         <meta property="og:description" content={t('seo.home.description')} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`https://descubresuiza.com${currentLang !== 'es' ? '/' + currentLang : ''}`} />
-        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
+        <meta property="og:image" content="https://descubresuiza.comhttps://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
         <meta property="og:image:alt" content={t('seo.home.imageAlt')} />
         <meta property="og:site_name" content="Descubre Suiza" />
         
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={t('seo.home.title')} />
         <meta name="twitter:description" content={t('seo.home.description')} />
-        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
+        <meta name="twitter:image" content="https://descubresuiza.comhttps://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/071af0a1-0e47-49c0-93a1-7e8f09842d70.png" />
         
         <link rel="canonical" href={`https://descubresuiza.com${currentLang !== 'es' ? '/' + currentLang : ''}`} />
         

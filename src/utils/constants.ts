@@ -24,7 +24,7 @@ export const DEFAULT_SEO = {
     siteName: SITE_NAME,
     images: [
       {
-        url: `${SITE_DOMAIN}/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png`,
+        url: `${SITE_DOMAIN}https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/071af0a1-0e47-49c0-93a1-7e8f09842d70.png`,
         width: 1200,
         height: 630,
         alt: "Descubre Suiza - Tours privados con guías expertos",

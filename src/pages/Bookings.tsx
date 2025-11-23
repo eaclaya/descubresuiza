@@ -37,7 +37,7 @@ const dummyReservations: Reservation[] = [
     time: '09:00',
     people: 2,
     price: 149,
-    image: '/lovable-uploads/75a7f9ea-2164-4b4f-953f-005ae73cd529.png',
+    image: 'https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/75a7f9ea-2164-4b4f-953f-005ae73cd529.png',
     tourId: 'tour-001'
   },
   {
@@ -49,7 +49,7 @@ const dummyReservations: Reservation[] = [
     time: '08:30',
     people: 3,
     price: 249,
-    image: '/lovable-uploads/17365199-0b9f-41a2-a12d-f1f8e9e96e2a.png',
+    image: 'https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/17365199-0b9f-41a2-a12d-f1f8e9e96e2a.png',
     tourId: 'tour-002'
   }
 ];

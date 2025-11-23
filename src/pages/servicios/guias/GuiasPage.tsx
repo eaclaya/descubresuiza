@@ -143,13 +143,13 @@ const GuiasPage = () => {
         <meta property="og:description" content={t('guides.meta.description')} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`https://descubresuiza.com${currentLang !== 'es' ? '/' + currentLang : ''}/servicios/guias`} />
-        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
+        <meta property="og:image" content="https://descubresuiza.comhttps://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
 
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={t('guides.meta.title')} />
         <meta name="twitter:description" content={t('guides.meta.description')} />
-        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
+        <meta name="twitter:image" content="https://descubresuiza.comhttps://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
 
         {/* Alternate languages */}
         <link rel="alternate" hrefLang="en" href="https://descubresuiza.com/en/services/guides" />

@@ -99,7 +99,7 @@ const Tours = () => {
         <TourHero
           title={t('toursPage.heroTitle', 'Tours en Suiza')}
           subtitle={t('toursPage.heroSubtitle', 'Descubre la belleza de Suiza con nuestros tours guiados por expertos locales')}
-          bgImageUrl="/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png"
+          bgImageUrl="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png"
         />
 
         {/* Enhanced search and filters section */}

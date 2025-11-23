@@ -6,7 +6,7 @@ export const organizationSchema = {
   "@type": "TravelAgency",
   "name": "Descubre Suiza",
   "url": "https://descubresuiza.com",
-  "logo": "https://descubresuiza.com/lovable-uploads/071af0a1-0e47-49c0-93a1-7e8f09842d70.png",
+  "logo": "https://descubresuiza.comhttps://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/071af0a1-0e47-49c0-93a1-7e8f09842d70.png",
   "description": "Tours privados y personalizados por Suiza con guías locales expertos en español",
   "address": {
     "@type": "PostalAddress",

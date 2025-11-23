@@ -130,11 +130,11 @@ const getDefaultTours = (): Tour[] => {
         "Visita a la Fábrica de Chocolate Lindt",
         "Tiempo libre para compras"
       ],
-      image_url: "/lovable-uploads/d16938ab-a4f7-452e-89fe-e7012f915289.png",
+      image_url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/d16938ab-a4f7-452e-89fe-e7012f915289.png",
       images: [
-        "/lovable-uploads/d16938ab-a4f7-452e-89fe-e7012f915289.png",
-        "/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png",
-        "/lovable-uploads/ed41a584-8320-48ad-a714-1af1ce53d80a.png"
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/d16938ab-a4f7-452e-89fe-e7012f915289.png",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/90ed0b20-2053-4f7e-8174-d79aecb72570.png",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/ed41a584-8320-48ad-a714-1af1ce53d80a.png"
       ],
       type: "grupal",
       max_people: 7,
@@ -155,11 +155,11 @@ const getDefaultTours = (): Tour[] => {
         "Recorrido por el pueblo de Grindelwald",
         "Valle de Lauterbrunnen y sus 72 cascadas"
       ],
-      image_url: "/lovable-uploads/0144ba8f-beb1-41a5-b5aa-1467c44360b0.png",
+      image_url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/0144ba8f-beb1-41a5-b5aa-1467c44360b0.png",
       images: [
-        "/lovable-uploads/0144ba8f-beb1-41a5-b5aa-1467c44360b0.png",
-        "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",
-        "/lovable-uploads/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png"
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/0144ba8f-beb1-41a5-b5aa-1467c44360b0.png",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png"
       ],
       type: "grupal",
       max_people: 8,
@@ -180,11 +180,11 @@ const getDefaultTours = (): Tour[] => {
         "Degustación en la Cervecería Brauerei Locher",
         "Experiencia en el Museo del Chocolate Chocolarium"
       ],
-      image_url: "/lovable-uploads/d911273c-2cb1-4b58-a331-361d08e7f02e.png",
+      image_url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/d911273c-2cb1-4b58-a331-361d08e7f02e.png",
       images: [
-        "/lovable-uploads/d911273c-2cb1-4b58-a331-361d08e7f02e.png",
-        "/lovable-uploads/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
-        "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg"
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/d911273c-2cb1-4b58-a331-361d08e7f02e.png",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/85053fe8-d5d8-4109-b48c-840fecca0f34.jpg",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg"
       ],
       type: "grupal",
       max_people: 7,
@@ -205,11 +205,11 @@ const getDefaultTours = (): Tour[] => {
         "Experiencia auténtica en la tradicional región de Appenzell",
         "Guía exclusivo multilingüe los 3 días"
       ],
-      image_url: "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
+      image_url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
       images: [
-        "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
-        "/lovable-uploads/24704502-60c3-45e2-9c42-788ce8d52347.png",
-        "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg"
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/24704502-60c3-45e2-9c42-788ce8d52347.png",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg"
       ],
       type: "privado",
       max_people: 6,
@@ -230,11 +230,11 @@ const getDefaultTours = (): Tour[] => {
         "Transporte exclusivo y confortable",
         "Experiencias únicas según tus intereses específicos"
       ],
-      image_url: "/lovable-uploads/50316183-8164-48da-ab9c-d5533c4e0eac.png",
+      image_url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/50316183-8164-48da-ab9c-d5533c4e0eac.png",
       images: [
-        "/lovable-uploads/50316183-8164-48da-ab9c-d5533c4e0eac.png",
-        "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg",
-        "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg"
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/50316183-8164-48da-ab9c-d5533c4e0eac.png",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg"
       ],
       type: "privado",
       max_people: 8,
@@ -255,11 +255,11 @@ const getDefaultTours = (): Tour[] => {
         "Experiencia en barco por el lago Brienz",
         "Exploración del valle de Lauterbrunnen"
       ],
-      image_url: "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
+      image_url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
       images: [
-        "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
-        "/lovable-uploads/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",
-        "/lovable-uploads/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg"
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/d9708b91-cb21-475b-b4d9-676eb58e52aa.png",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/3935ed0d-f0ba-41ac-82b9-012a5a336a12.jpg"
       ],
       type: "grupal",
       max_people: 6,
@@ -280,11 +280,11 @@ const getDefaultTours = (): Tour[] => {
         "Recorrido por el casco antiguo de Lucerna",
         "Paseo en barco por el Lago de los Cuatro Cantones (opcional)"
       ],
-      image_url: "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
+      image_url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
       images: [
-        "/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
-        "/lovable-uploads/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
-        "/lovable-uploads/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png"
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/64e16030-2365-4aeb-8935-0a58572a68db.jpg",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/e35a5e2d-b1b7-4de7-a7a1-a70f19a32c4b.png"
       ],
       type: "privado",
       max_people: 4,
@@ -305,11 +305,11 @@ const getDefaultTours = (): Tour[] => {
         "Foso de los osos (Bärengraben)",
         "Visita al Palacio Federal"
       ],
-      image_url: "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
+      image_url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
       images: [
-        "/lovable-uploads/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
-        "/lovable-uploads/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
-        "/lovable-uploads/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg"
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b8166db4-df4e-43c0-9d6b-d255eec6d03d.png",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/fa295da4-8ab2-408a-91a4-e948123a85ee.jpg",
+        "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/665625cc-29ac-4559-b2fc-c2db4d3965b2.jpg"
       ],
       type: "grupal",
       max_people: 8,

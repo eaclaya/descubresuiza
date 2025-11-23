@@ -13,27 +13,27 @@ const ImageCarousel = ({ className }: ImageCarouselProps) => {
   
   const images = [
     {
-      url: "/lovable-uploads/518e23a1-0e57-48c5-86b5-75da53e07e13.png",
+      url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/518e23a1-0e57-48c5-86b5-75da53e07e13.png",
       alt: "Matterhorn reflejado en un lago alpino de Suiza",
     },
     {
-      url: "/lovable-uploads/a54bde6b-7354-4aa3-aab0-2da71df82eda.png",
+      url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/a54bde6b-7354-4aa3-aab0-2da71df82eda.png",
       alt: "Bandera suiza ondeando con los Alpes suizos de fondo",
     },
     {
-      url: "/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png",
+      url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png",
       alt: "Ciudad de Zúrich con la iglesia Grossmünster y el río Limmat",
     },
     {
-      url: "/lovable-uploads/11f28c64-ea46-4e75-ac1d-6f1628fd8149.png",
+      url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/11f28c64-ea46-4e75-ac1d-6f1628fd8149.png",
       alt: "Pueblo suizo cubierto de nieve en invierno",
     },
     {
-      url: "/lovable-uploads/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png",
+      url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/7b816b98-bd5a-481a-96a8-4ab2dc689acc.png",
       alt: "Castillo a orillas de un lago en los Alpes suizos",
     },
     {
-      url: "/lovable-uploads/e5980464-5641-464f-a41c-a1de107a15d3.png",
+      url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/e5980464-5641-464f-a41c-a1de107a15d3.png",
       alt: "Valle alpino con cascada y casas tradicionales bajo la luz del sol",
     }
   ];

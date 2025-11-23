@@ -13,8 +13,8 @@ const Flota = () => {
   const { t } = useTranslation();
   const [currentSlide, setCurrentSlide] = useState(0);
   const vehicleImages = [
-    "/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png",
-    "/lovable-uploads/47f89595-5460-482c-9ec1-41536299928b.png"
+    "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png",
+    "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/47f89595-5460-482c-9ec1-41536299928b.png"
   ];
   const nextSlide = () => {
     setCurrentSlide(prev => prev === vehicleImages.length - 1 ? 0 : prev + 1);

@@ -36,7 +36,7 @@ const TransladosPage = () => {
       id: "sedan",
       name: "Mercedes-Benz E-Class",
       passengers: 3,
-      image: "/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png",
+      image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png",
       price: 120,
       features: [t('transfers.vehicles.sedan.feature1'), t('transfers.vehicles.sedan.feature2'), t('transfers.vehicles.sedan.feature3'), t('transfers.vehicles.sedan.feature4')]
     },
@@ -44,7 +44,7 @@ const TransladosPage = () => {
       id: "van",
       name: "Mercedes-Benz Vito",
       passengers: 7,
-      image: "/lovable-uploads/47f89595-5460-482c-9ec1-41536299928b.png",
+      image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/47f89595-5460-482c-9ec1-41536299928b.png",
       price: 220,
       features: [t('transfers.vehicles.van.feature1'), t('transfers.vehicles.van.feature2'), t('transfers.vehicles.van.feature3'), t('transfers.vehicles.van.feature4'), t('transfers.vehicles.van.feature5')]
     }

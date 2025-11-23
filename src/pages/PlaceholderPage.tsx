@@ -43,20 +43,20 @@ export default function PlaceholderPage() {
 
   // Obtener imagen de fondo según la categoría
   const getBackgroundImage = () => {
-    if (segments.length < 1) return "/lovable-uploads/b78ed0b9-6570-4415-bd64-8395c90333b9.png";
+    if (segments.length < 1) return "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b78ed0b9-6570-4415-bd64-8395c90333b9.png";
     
     const section = segments[0];
     switch (section) {
       case "experiencias":
-        return "/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png";
+        return "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png";
       case "tours":
-        return "/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png"; // Imagen panorámica de Zurich
+        return "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png"; // Imagen panorámica de Zurich
       case "servicios":
-        return "/lovable-uploads/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png";
+        return "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/3a2a2b16-bd91-45ae-a330-6d25b4ccffb0.png";
       case "zurich": // Para la página específica del Tour de Zurich
-        return "/lovable-uploads/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png"; // Imagen panorámica de Zurich
+        return "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/580a6fda-cb7f-4aa5-91d2-9deb817528f0.png"; // Imagen panorámica de Zurich
       default:
-        return "/lovable-uploads/b78ed0b9-6570-4415-bd64-8395c90333b9.png";
+        return "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b78ed0b9-6570-4415-bd64-8395c90333b9.png";
     }
   };
 

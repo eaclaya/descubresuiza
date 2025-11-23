@@ -58,22 +58,22 @@ const FeaturesSection = () => {
   ];
   
   const swissImages = [{
-    url: "/lovable-uploads/9b192601-d91c-4cb0-a223-1049e991dd50.png",
+    url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/9b192601-d91c-4cb0-a223-1049e991dd50.png",
     alt: "Matterhorn mirrored in an alpine lake in Switzerland"
   }, {
-    url: "/lovable-uploads/8d56aa2f-d69f-4d8b-98d6-dabc5a1b38da.png",
+    url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/8d56aa2f-d69f-4d8b-98d6-dabc5a1b38da.png",
     alt: "Swiss flag waving with the Swiss Alps in the background"
   }, {
-    url: "/lovable-uploads/c8e93392-4386-4e3b-90dd-5f921e699d0d.png",
+    url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/c8e93392-4386-4e3b-90dd-5f921e699d0d.png",
     alt: "City of Zurich with Grossmünster church and river"
   }, {
-    url: "/lovable-uploads/0f347d2c-3948-4c40-9748-45af38e83013.png",
+    url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/0f347d2c-3948-4c40-9748-45af38e83013.png",
     alt: "Castle on the shores of a lake in the Swiss Alps"
   }, {
-    url: "/lovable-uploads/b1ec4857-2d20-413c-a1ef-06f4d6c28851.png",
+    url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b1ec4857-2d20-413c-a1ef-06f4d6c28851.png",
     alt: "Majestic waterfall in the Swiss Alps with traditional cabin"
   }, {
-    url: "/lovable-uploads/22d7f98f-6688-411b-b7ff-542ed253550d.png",
+    url: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/22d7f98f-6688-411b-b7ff-542ed253550d.png",
     alt: "Swiss village covered in snow in winter"
   }];
   

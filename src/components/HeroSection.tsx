@@ -14,17 +14,17 @@ const HeroSection = () => {
   
   const backgrounds = [
     {
-      image: "/lovable-uploads/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png",
+      image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/2a52fe51-2b07-4f7e-b219-05df2bf34fca.png",
       title: t("hero.viewpoints"),
       subtitle: t("hero.viewpointsSubtitle")
     }, 
     {
-      image: "/lovable-uploads/11a2ebc2-32d4-45bc-9095-018f9bd7ec0a.png",
+      image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/11a2ebc2-32d4-45bc-9095-018f9bd7ec0a.png",
       title: t("hero.zurich"),
       subtitle: t("hero.zurichSubtitle")
     }, 
     {
-      image: "/lovable-uploads/2eca5d62-53c7-47ea-a14a-04cca3059383.png",
+      image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/2eca5d62-53c7-47ea-a14a-04cca3059383.png",
       title: t("hero.valleys"),
       subtitle: t("hero.valleysSubtitle")
     }

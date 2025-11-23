@@ -37,7 +37,7 @@ const NotFound = () => {
           <div className="container mx-auto px-4 py-20">
             <div className="max-w-2xl mx-auto text-center">
               <img 
-                src="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
+                src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/0db22e42-9034-4237-a8ea-53a451aa9785.png" 
                 alt="Logo Descubre Suiza" 
                 title="Descubre Suiza - Tours privados en Suiza"
                 className="w-32 h-auto mx-auto mb-8" 

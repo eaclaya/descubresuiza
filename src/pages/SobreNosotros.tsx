@@ -20,7 +20,7 @@ const SobreNosotros = () => {
         <meta property="og:description" content={t('sobreNosotros.meta.description')} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/sobre-nosotros" />
-        <meta property="og:image" content="/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png" />
+        <meta property="og:image" content="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png" />
         <link rel="canonical" href="https://descubresuiza.com/sobre-nosotros" />
       </Helmet>
       
@@ -35,7 +35,7 @@ const SobreNosotros = () => {
       <section className="relative bg-red-600 text-white py-20 overflow-hidden mx-0 px-0 md:py-[222px]">
         <div className="absolute inset-0 overflow-hidden my-0 py-0 px-0 mx-0">
           <div className="absolute inset-0 bg-black opacity-40 mx-0 py-[19px] px-[7px]"></div>
-          <img src="/lovable-uploads/60130944-7953-4dc1-b8bb-d0a6e7719167.png" alt="Railway bridge in Swiss winter landscape" className="w-full h-full object-cover" />
+          <img src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/60130944-7953-4dc1-b8bb-d0a6e7719167.png" alt="Railway bridge in Swiss winter landscape" className="w-full h-full object-cover" />
         </div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
@@ -67,7 +67,7 @@ const SobreNosotros = () => {
             </div>
             
             <div className="relative">
-              <img alt="Swiss mountain landscape" className="rounded-lg shadow-lg" src="/lovable-uploads/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg" />
+              <img alt="Swiss mountain landscape" className="rounded-lg shadow-lg" src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/2e4a632a-6c46-4fe3-a70d-f6dd4c5f0447.jpg" />
               <div className="absolute -bottom-10 -right-10 bg-red-600 text-white p-8 rounded-lg shadow-xl hidden md:block">
                 <div className="text-4xl font-bold">2019</div>
                 <div className="text-lg">{t('sobreNosotros.story.stats.founded')}</div>
@@ -156,7 +156,7 @@ const SobreNosotros = () => {
           <div className="bg-white rounded-lg shadow-md overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
               <div className="relative h-[300px]">
-                <img src="/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png" alt="Roger - CEO" className="w-full h-full object-cover object-center object-top" />
+                <img src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/90ed0b20-2053-4f7e-8174-d79aecb72570.png" alt="Roger - CEO" className="w-full h-full object-cover object-center object-top" />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                   <h3 className="text-xl font-bold text-white">Roger</h3>
                   <p className="text-white/80">CEO & Founder</p>
@@ -164,7 +164,7 @@ const SobreNosotros = () => {
               </div>
               
               <div className="relative h-[300px]">
-                <img src="/lovable-uploads/3d89df83-cdb0-415b-895d-34eceff799e8.png" alt="Sara - HR & Customer Service" className="w-full h-full object-cover object-center" />
+                <img src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/3d89df83-cdb0-415b-895d-34eceff799e8.png" alt="Sara - HR & Customer Service" className="w-full h-full object-cover object-center" />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                   <h3 className="text-xl font-bold text-white">Sara</h3>
                   <p className="text-white/80">HR & Customer Service</p>
@@ -172,7 +172,7 @@ const SobreNosotros = () => {
               </div>
               
               <div className="relative h-[300px] hidden lg:block">
-                <img src="/lovable-uploads/c7bf7137-53cb-4df2-b3a1-86dd4a263ab5.png" alt="Álvaro - Tour Guide" className="w-full h-full object-cover object-center" />
+                <img src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/c7bf7137-53cb-4df2-b3a1-86dd4a263ab5.png" alt="Álvaro - Tour Guide" className="w-full h-full object-cover object-center" />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                   <h3 className="text-xl font-bold text-white">Álvaro</h3>
                   <p className="text-white/80">Tour Guide</p>

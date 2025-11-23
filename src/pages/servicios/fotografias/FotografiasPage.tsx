@@ -42,7 +42,7 @@ const FotografiasPage: React.FC = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
               <div className="rounded-2xl overflow-hidden shadow-lg">
-                <img alt={t('photography.hero.imageAlt')} className="w-full h-[400px] object-cover" src="/lovable-uploads/f4bdb2a3-3109-430d-bb06-da8c2b1bf2c5.jpg" />
+                <img alt={t('photography.hero.imageAlt')} className="w-full h-[400px] object-cover" src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/f4bdb2a3-3109-430d-bb06-da8c2b1bf2c5.jpg" />
               </div>
               <div className="space-y-6">
                 <div>

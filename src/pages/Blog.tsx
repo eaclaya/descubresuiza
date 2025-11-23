@@ -289,7 +289,7 @@ const Blog = () => {
         <meta property="og:description" content="Blog con los mejores artículos sobre Suiza ✓ Consejos de viaje ✓ Rutas ✓ Gastronomía ✓ Cultura y tradiciones ✓ Guías prácticas para tu viaje" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://descubresuiza.com/blog" />
-        <meta property="og:image" content="/lovable-uploads/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png" />
+        <meta property="og:image" content="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b0b5b7c7-fa64-45a8-862a-ad2a763b55d3.png" />
         <link rel="canonical" href="https://descubresuiza.com/blog" />
       </Helmet>
       

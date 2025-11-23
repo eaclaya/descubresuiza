@@ -17,42 +17,42 @@ const NuestroEquipo = () => {
     name: t('nuestroEquipo.team.roger.name'),
     position: t('nuestroEquipo.team.roger.position'),
     bio: t('nuestroEquipo.team.roger.bio'),
-    image: "/lovable-uploads/90ed0b20-2053-4f7e-8174-d79aecb72570.png",
+    image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/90ed0b20-2053-4f7e-8174-d79aecb72570.png",
     specialties: t('nuestroEquipo.team.roger.specialties', { returnObjects: true }) as string[]
   }, {
     id: 2,
     name: t('nuestroEquipo.team.sara.name'),
     position: t('nuestroEquipo.team.sara.position'),
     bio: t('nuestroEquipo.team.sara.bio'),
-    image: "/lovable-uploads/3d89df83-cdb0-415b-895d-34eceff799e8.png",
+    image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/3d89df83-cdb0-415b-895d-34eceff799e8.png",
     specialties: t('nuestroEquipo.team.sara.specialties', { returnObjects: true }) as string[]
   }, {
     id: 3,
     name: t('nuestroEquipo.team.alvaro.name'),
     position: t('nuestroEquipo.team.alvaro.position'),
     bio: t('nuestroEquipo.team.alvaro.bio'),
-    image: "/lovable-uploads/c7bf7137-53cb-4df2-b3a1-86dd4a263ab5.png",
+    image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/c7bf7137-53cb-4df2-b3a1-86dd4a263ab5.png",
     specialties: t('nuestroEquipo.team.alvaro.specialties', { returnObjects: true }) as string[]
   }, {
     id: 4,
     name: t('nuestroEquipo.team.jorge.name'),
     position: t('nuestroEquipo.team.jorge.position'),
     bio: t('nuestroEquipo.team.jorge.bio'),
-    image: "/lovable-uploads/a2749ef4-1093-4c88-bed2-70781d83d12c.png",
+    image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/a2749ef4-1093-4c88-bed2-70781d83d12c.png",
     specialties: t('nuestroEquipo.team.jorge.specialties', { returnObjects: true }) as string[]
   }, {
     id: 5,
     name: t('nuestroEquipo.team.sebas.name'),
     position: t('nuestroEquipo.team.sebas.position'),
     bio: t('nuestroEquipo.team.sebas.bio'),
-    image: "/lovable-uploads/4bbdf2a4-0694-4fb4-b75d-545d22f7b1c9.png",
+    image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/4bbdf2a4-0694-4fb4-b75d-545d22f7b1c9.png",
     specialties: t('nuestroEquipo.team.sebas.specialties', { returnObjects: true }) as string[]
   }, {
     id: 6,
     name: t('nuestroEquipo.team.sandra.name'),
     position: t('nuestroEquipo.team.sandra.position'),
     bio: t('nuestroEquipo.team.sandra.bio'),
-    image: "/lovable-uploads/5382c96d-34e4-46cb-bf9d-1c8dc243a4cc.png",
+    image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/5382c96d-34e4-46cb-bf9d-1c8dc243a4cc.png",
     specialties: t('nuestroEquipo.team.sandra.specialties', { returnObjects: true }) as string[]
   }];
 

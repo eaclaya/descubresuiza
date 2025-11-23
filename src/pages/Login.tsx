@@ -180,10 +180,10 @@ const Login = () => {
             <div className="bg-white shadow-lg rounded-xl p-8">
               <div className="text-center mb-8">
                 <ImageWithFallback
-                  src="/lovable-uploads/0db22e42-9034-4237-a8ea-53a451aa9785.png"
+                  src="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/0db22e42-9034-4237-a8ea-53a451aa9785.png"
                   alt="Descubre Suiza Logo"
                   className="w-36 h-auto mx-auto mb-4"
-                  fallbackSrc="/lovable-uploads/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png"
+                  fallbackSrc="https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/2b6c044e-f03d-4723-9d79-abbacd2da1b0.png"
                 />
                 <h1 className="text-2xl font-bold text-gray-900">Bienvenido a Descubre Suiza</h1>
                 <p className="text-gray-600 mt-1">Accede a tu cuenta o crea una nueva</p>

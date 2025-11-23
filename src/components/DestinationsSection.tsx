@@ -22,49 +22,49 @@ const DestinationsSection = () => {
     {
       id: 2,
       name: t('destinations.alps.name'),
-      image: "/lovable-uploads/49602c0e-ff64-4619-972a-b95864e1ae19.png",
+      image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/49602c0e-ff64-4619-972a-b95864e1ae19.png",
       description: t('destinations.alps.description'),
       link: "/tours/alpes"
     },
     {
       id: 3,
       name: t('destinations.interlaken.name'),
-      image: "/lovable-uploads/221b27b7-d736-4f11-9425-109fce9391ff.png",
+      image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/221b27b7-d736-4f11-9425-109fce9391ff.png",
       description: t('destinations.interlaken.description'),
       link: "/tours/personalizado"
     },
     {
       id: 4,
       name: t('destinations.lucerne.name'),
-      image: "/lovable-uploads/8e081e22-9636-4136-8172-703fc79b9b48.png",
+      image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/8e081e22-9636-4136-8172-703fc79b9b48.png",
       description: t('destinations.lucerne.description'),
       link: "/tours/personalizado"
     },
     {
       id: 5,
       name: t('destinations.grindelwald.name'),
-      image: "/lovable-uploads/bc26a535-21fb-4932-b466-6c6c02c3f0d9.png",
+      image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/bc26a535-21fb-4932-b466-6c6c02c3f0d9.png",
       description: t('destinations.grindelwald.description'),
       link: "/tours/personalizado"
     },
     {
       id: 6,
       name: t('destinations.bern.name'),
-      image: "/lovable-uploads/b973532c-c1ca-4f8b-930c-0ccda7c26c59.png",
+      image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/b973532c-c1ca-4f8b-930c-0ccda7c26c59.png",
       description: t('destinations.bern.description'),
       link: "/tours/personalizado"
     },
     {
       id: 7,
       name: t('destinations.lausanne.name'),
-      image: "/lovable-uploads/de7ad7f8-0ca6-457f-b085-ff3ac124b117.png",
+      image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/de7ad7f8-0ca6-457f-b085-ff3ac124b117.png",
       description: t('destinations.lausanne.description'),
       link: "/tours/personalizado"
     },
     {
       id: 8,
       name: t('destinations.zermatt.name'),
-      image: "/lovable-uploads/e007e3e6-e530-4d83-9181-5dc0ec89a7ba.png",
+      image: "https://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/e007e3e6-e530-4d83-9181-5dc0ec89a7ba.png",
       description: t('destinations.zermatt.description'),
       link: "/tours/personalizado"
     }

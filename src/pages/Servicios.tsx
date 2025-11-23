@@ -25,12 +25,12 @@ const Servicios = () => {
         <meta property="og:description" content={t('services.meta.description')} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`https://descubresuiza.com${currentLanguage.code === 'es' ? '' : `/${currentLanguage.code}`}/servicios`} />
-        <meta property="og:image" content="https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
+        <meta property="og:image" content="https://descubresuiza.comhttps://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={t('services.meta.title')} />
         <meta name="twitter:description" content={t('services.meta.description')} />
-        <meta name="twitter:image" content="https://descubresuiza.com/lovable-uploads/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
+        <meta name="twitter:image" content="https://descubresuiza.comhttps://descubresuiza.lon1.cdn.digitaloceanspaces.com/assets/1ac5e7cc-93ba-4844-8f65-d79d2ee0b890.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         {/* Alternate languages */}
         <link rel="alternate" hrefLang="es" href="https://descubresuiza.com/servicios" />
