@@ -110,10 +110,23 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourSlug, tourTitl
           const adultPrice = toNumber(planData.adultPrice ?? planData.regular);
           const childPrice = toNumber(planData.childPrice ?? planData.discount ?? planData.regular);
           const directPayment = !!planData.allowDirectPayment;
+          const handleSelect = () => setSelectedPlan(planType);
 
           return (
             <div key={planType} className="relative">
-              <Card className={`border p-4 ${selectedPlan === planType ? 'border-red-500 bg-red-50' : 'border-gray-200'}`}>
+              <Card
+                className={`border p-4 cursor-pointer ${selectedPlan === planType ? 'border-red-500 bg-red-50' : 'border-gray-200'}`}
+                onClick={handleSelect}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSelect();
+                  }
+                }}
+                tabIndex={0}
+                role="button"
+                aria-pressed={selectedPlan === planType}
+              >
                 <RadioGroupItem value={planType} id={`plan-${planType}`} className="absolute top-4 right-4" />
                 <div className="flex flex-col">
                   <div className="flex justify-between items-start">

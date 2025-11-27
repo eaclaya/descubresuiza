@@ -320,7 +320,13 @@ const TourDetailPage: React.FC = () => {
                 <CardContent className="space-y-6">
                   {tour.tourPlans && <TourPricing tourPlans={tour.tourPlans} tourSlug={tour.slug} tourTitle={tour.title} tourImage={mainImage} />}
 
-                  <TourBookingForm tourId={tour.id} tourSlug={tour.slug} tourTitle={tour.title} tourImage={mainImage} />
+                  <TourBookingForm
+                    tourId={tour.id}
+                    tourSlug={tour.slug}
+                    tourTitle={tour.title}
+                    tourImage={mainImage}
+                    maxParticipants={tour.max_participants}
+                  />
                 </CardContent>
               </Card>
             </div>

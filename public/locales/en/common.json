@@ -176,6 +176,9 @@
     "approxDate": "This date is indicative and may be modified according to availability",
     "request": "Request a quote",
     "submit": "Confirm booking",
+    "adults": "Adults",
+    "children": "Children",
+    "guests": "Guests",
     "contactInfo": "Contact details",
     "nameLabel": "Full name",
     "emailLabel": "Email address",
@@ -194,7 +197,11 @@
     "redirectingToPayment": "Redirecting to payment",
     "payNowWithStripe": "We will take you to Stripe checkout to complete your payment.",
     "payNow": "Pay now",
-    "edit": "Edit"
+    "edit": "Edit",
+    "ageAdult": "12+ years",
+    "ageChild": "0-11 years",
+    "maxParticipants": "Maximum {{count}} participants",
+    "maxParticipantsError": "The maximum allowed is {{count}} participants"
   },
   "footer": {
     "title": "Discover Switzerland",

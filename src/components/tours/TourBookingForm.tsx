@@ -26,6 +26,7 @@ export interface TourBookingFormProps {
   planName?: string;
   tourImage?: string;
   planPricing?: Record<string, { adultPrice?: number; childPrice?: number }>;
+  maxParticipants?: number;
 }
 
 // Objeto para mapear los locales de i18n a los de date-fns
@@ -36,7 +37,7 @@ const locales: Record<string, Locale> = {
   fr
 };
 
-const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tourTitle, tourImage }) => {
+const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tourTitle, tourImage, maxParticipants }) => {
   const { t, i18n } = useTranslation();
   const { toast } = useToast();
   const { user } = useAuth();
@@ -57,6 +58,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const totalParticipants = adults + children;
 
   // Obtener el locale actual para date-fns
   const currentLocale = locales[i18n.language] || es;
@@ -112,13 +114,22 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
   };
 
   const isFormComplete = () => {
-    return !!user && !!date && !!planId && !!planName && !!customerName.trim() && !!customerEmail.trim();
+    return (
+      !!user &&
+      !!date &&
+      !!planId &&
+      !!planName &&
+      (!maxParticipants || totalParticipants <= maxParticipants) &&
+      !!customerName.trim() &&
+      !!customerEmail.trim()
+    );
   };
 
   const getIncompleteMessage = () => {
     if (!user) return t('booking.loginRequired');
     if (!planId) return t('booking.selectPlan');
     if (!date) return t('booking.selectDateToContinue');
+    if (maxParticipants && totalParticipants > maxParticipants) return t('booking.maxParticipantsError', { count: maxParticipants });
     if (!customerName.trim() || !customerEmail.trim()) return t('contact.form.fillRequiredFields');
     return '';
   };
@@ -128,6 +139,27 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
     const childPrice = planPricing.childPrice ?? adultPrice;
     return adultPrice * adults + childPrice * children;
   };
+
+  const canAddParticipant = (countToAdd: number) => {
+    if (!maxParticipants) return true;
+    return totalParticipants + countToAdd <= maxParticipants;
+  };
+
+  useEffect(() => {
+    if (!maxParticipants) return;
+    if (totalParticipants <= maxParticipants) return;
+
+    const excess = totalParticipants - maxParticipants;
+    const reduceChildren = Math.min(children, excess);
+    const remaining = excess - reduceChildren;
+
+    if (reduceChildren > 0) {
+      setChildren(children - reduceChildren);
+    }
+    if (remaining > 0) {
+      setAdults(Math.max(1, adults - remaining));
+    }
+  }, [maxParticipants, totalParticipants, children, adults]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -153,6 +185,12 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
     setIsSubmitting(true);
 
     try {
+      if (maxParticipants && totalParticipants > maxParticipants) {
+        setError(t('booking.maxParticipantsError', { count: maxParticipants }));
+        setIsSubmitting(false);
+        return;
+      }
+
       const payload = {
         customer_name: customerName.trim(),
         customer_email: customerEmail.trim(),
@@ -238,22 +276,22 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
           <div className="col-span-2">
-            <Label>Personas</Label>
+            <Label>{t('booking.guests') || 'Personas'}</Label>
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="outline" className="w-full justify-between mt-1" type="button">
                   <span className="text-left">
-                    {adults} {'adultos'} · {children} {'niños'}
+                    {adults} {t('booking.adults') || 'adultos'} · {children} {t('booking.children') || 'niños'}
                   </span>
-                  <span className="text-xs text-muted-foreground">{'Editar'}</span>
+                  <span className="text-xs text-muted-foreground">{t('booking.edit') || 'Editar'}</span>
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-72">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="font-medium">{'Adultos'}</p>
-                      <p className="text-xs text-muted-foreground">{'12+ años'}</p>
+                      <p className="font-medium">{t('booking.adults') || 'Adultos'}</p>
+                      <p className="text-xs text-muted-foreground">{t('booking.ageAdult') || '12+ años'}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <Button
@@ -266,7 +304,18 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
                         -
                       </Button>
                       <span className="w-8 text-center font-semibold">{adults}</span>
-                      <Button type="button" variant="outline" size="icon" onClick={() => setAdults(adults + 1)} aria-label="Add adult">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        onClick={() => {
+                          if (canAddParticipant(1)) {
+                            setAdults(adults + 1);
+                          }
+                        }}
+                        disabled={!canAddParticipant(1)}
+                        aria-label="Add adult"
+                      >
                         +
                       </Button>
                     </div>
@@ -274,8 +323,8 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
 
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="font-medium">{'Niños'}</p>
-                      <p className="text-xs text-muted-foreground">{'0-11 años'}</p>
+                      <p className="font-medium">{t('booking.children') || 'Niños'}</p>
+                      <p className="text-xs text-muted-foreground">{t('booking.ageChild') || '0-11 años'}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <Button
@@ -288,11 +337,27 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
                         -
                       </Button>
                       <span className="w-8 text-center font-semibold">{children}</span>
-                      <Button type="button" variant="outline" size="icon" onClick={() => setChildren(children + 1)} aria-label="Add child">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        onClick={() => {
+                          if (canAddParticipant(1)) {
+                            setChildren(children + 1);
+                          }
+                        }}
+                        disabled={!canAddParticipant(1)}
+                        aria-label="Add child"
+                      >
                         +
                       </Button>
                     </div>
                   </div>
+                  {maxParticipants && (
+                    <p className="text-xs text-muted-foreground">
+                      {t('booking.maxParticipants', { count: maxParticipants })}
+                    </p>
+                  )}
                 </div>
               </PopoverContent>
             </Popover>

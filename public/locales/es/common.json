@@ -136,6 +136,9 @@
     "approxDate": "Esta fecha es orientativa y podrá modificarse según disponibilidad",
     "request": "Solicitar presupuesto",
     "submit": "Confirmar reserva",
+    "adults": "Adultos",
+    "children": "Niños",
+    "guests": "Personas",
     "contactInfo": "Datos de contacto",
     "nameLabel": "Nombre completo",
     "emailLabel": "Correo electrónico",
@@ -154,7 +157,11 @@
     "redirectingToPayment": "Redirigiendo al pago",
     "payNowWithStripe": "Te llevaremos a Stripe para completar tu pago.",
     "payNow": "Pagar ahora",
-    "edit": "Editar"
+    "edit": "Editar",
+    "ageAdult": "12+ años",
+    "ageChild": "0-11 años",
+    "maxParticipants": "Máximo {{count}} participantes",
+    "maxParticipantsError": "El máximo permitido es de {{count}} participantes"
   },
   "footer": {
     "title": "Descubre Suiza",
