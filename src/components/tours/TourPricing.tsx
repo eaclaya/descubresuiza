@@ -1,18 +1,20 @@
-
-import React, { useState } from "react";
-import { Check, X } from "lucide-react";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { useToast } from "@/hooks/use-toast";
-import { useTranslation } from "react-i18next";
+import React, { useEffect, useRef, useState } from 'react';
+import { Check, X } from 'lucide-react';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
+import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface TourPlanOption {
   regular: number;
   discount: number;
+  adultPrice?: number;
+  childPrice?: number;
   features?: string[];
   description?: string;
+  allowDirectPayment?: boolean;
 }
 
 export interface TourPricingProps {
@@ -29,74 +31,107 @@ export interface TourPricingProps {
 const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourSlug, tourTitle, tourImage }) => {
   const { toast } = useToast();
   const { t } = useTranslation();
-  const [selectedPlan, setSelectedPlan] = useState<string | null>(
-    tourPlans.group ? "group" : tourPlans.private ? "private" : "photoSession"
-  );
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const hasDispatchedInitial = useRef(false);
+
+  const toNumber = (value: number | string | undefined | null) => {
+    const num = typeof value === 'string' ? parseFloat(value) : value;
+    return Number.isFinite(num) ? Number(num) : 0;
+  };
 
   const getPlanName = (planType: string): string => {
     switch (planType) {
-      case "group":
+      case 'group':
         return t('tours.pricing.groupTour');
-      case "private":
+      case 'private':
         return t('tours.pricing.privateTour');
-      case "photoSession":
+      case 'photoSession':
         return t('tours.pricing.photoTour');
       default:
         return t('tours.pricing.unknownPlan');
     }
   };
 
-  const handleSelectionChange = (planType: string) => {
-    setSelectedPlan(planType);
-    
-    // Emitir evento para comunicar con el componente TourBookingForm
+  const dispatchPlanSelection = (planType: string, options?: { silent?: boolean }) => {
+    const plan = (tourPlans as any)[planType];
     const event = new CustomEvent('plan-selected', {
-      detail: { planId: planType, planName: getPlanName(planType) }
+      detail: {
+        planId: planType,
+        planName: getPlanName(planType),
+        adultPrice: plan?.adultPrice ?? plan?.regular,
+        childPrice: plan?.childPrice ?? plan?.discount,
+        allowDirectPayment: !!plan?.allowDirectPayment
+      }
     });
     document.dispatchEvent(event);
-    
-    toast({
-      title: t('tours.pricing.planSelected'),
-      description: `${t('tours.pricing.youSelected')}: ${getPlanName(planType)}`,
-      duration: 3000,
-    });
+
+    if (!options?.silent) {
+      toast({
+        title: t('tours.pricing.planSelected'),
+        description: `${t('tours.pricing.youSelected')}: ${getPlanName(planType)}`,
+        duration: 3000
+      });
+    }
   };
+
+  const getDefaultPlanType = () => {
+    if (tourPlans.group) return 'group';
+    if (tourPlans.private) return 'private';
+    if (tourPlans.photoSession) return 'photoSession';
+    return null;
+  };
+
+  // Ensure a default plan is set whenever plans change
+  useEffect(() => {
+    const defaultPlan = getDefaultPlanType();
+    if (!defaultPlan) return;
+
+    setSelectedPlan((current) => current ?? defaultPlan);
+  }, [tourPlans]);
+
+  // Emit selection when the selected plan changes
+  useEffect(() => {
+    if (!selectedPlan) return;
+
+    const silent = !hasDispatchedInitial.current;
+    hasDispatchedInitial.current = true;
+    dispatchPlanSelection(selectedPlan, { silent });
+  }, [selectedPlan]);
 
   return (
     <div className="space-y-4">
       <h3 className="text-lg font-semibold">{t('tours.pricing.selectOption')}:</h3>
-      
-      <RadioGroup 
-        value={selectedPlan || undefined} 
-        onValueChange={handleSelectionChange}
-        className="gap-3"
-      >
+
+      <RadioGroup value={selectedPlan || undefined} onValueChange={(value) => setSelectedPlan(value)} className="gap-3">
         {Object.entries(tourPlans).map(([planType, planData]) => {
           const planName = getPlanName(planType);
           const features = planData.features || [];
           const hasApiFeatures = features.length > 0;
+          const adultPrice = toNumber(planData.adultPrice ?? planData.regular);
+          const childPrice = toNumber(planData.childPrice ?? planData.discount ?? planData.regular);
+          const directPayment = !!planData.allowDirectPayment;
 
           return (
             <div key={planType} className="relative">
               <Card className={`border p-4 ${selectedPlan === planType ? 'border-red-500 bg-red-50' : 'border-gray-200'}`}>
-                <RadioGroupItem
-                  value={planType}
-                  id={`plan-${planType}`}
-                  className="absolute top-4 right-4"
-                />
+                <RadioGroupItem value={planType} id={`plan-${planType}`} className="absolute top-4 right-4" />
                 <div className="flex flex-col">
                   <div className="flex justify-between items-start">
-                    <Label
-                      htmlFor={`plan-${planType}`}
-                      className="text-base font-medium cursor-pointer"
-                    >
+                    <Label htmlFor={`plan-${planType}`} className="text-base font-medium cursor-pointer">
                       {planName}
                     </Label>
                   </div>
 
-                  {planData.description && (
-                    <p className="mt-2 text-sm text-gray-600">{planData.description}</p>
-                  )}
+                  {planData.description && <p className="mt-2 text-sm text-gray-600">{planData.description}</p>}
+
+                  <div className="mt-2 text-sm text-gray-800">
+                    <div className="font-semibold">
+                      {t('tours.pricing.adultFrom', { defaultValue: 'Adulto desde' })}: CHF {adultPrice.toFixed(2)}
+                    </div>
+                    <div className="text-gray-600">
+                      {t('tours.pricing.childFrom', { defaultValue: 'Niño desde' })}: CHF {childPrice.toFixed(2)}
+                    </div>
+                  </div>
 
                   <div className="mt-3 text-sm text-gray-500">
                     {hasApiFeatures ? (
@@ -110,11 +145,12 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourSlug, tourTitl
                       </ul>
                     ) : (
                       <>
-                        {planType === "group" && (
+                        {planType === 'group' && (
                           <ul className="space-y-1">
                             <li className="flex items-center">
                               <Check className="w-4 h-4 text-green-500 mr-2" />
-                              {t('tours.pricing.smallGroup')} {tourSlug === "alpes" ? t('tours.pricing.maxPeopleAlps') : t('tours.pricing.maxPeopleDefault')}
+                              {t('tours.pricing.smallGroup')}{' '}
+                              {tourSlug === 'alpes' ? t('tours.pricing.maxPeopleAlps') : t('tours.pricing.maxPeopleDefault')}
                             </li>
                             <li className="flex items-center">
                               <Check className="w-4 h-4 text-green-500 mr-2" />
@@ -127,7 +163,7 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourSlug, tourTitl
                           </ul>
                         )}
 
-                        {planType === "private" && (
+                        {planType === 'private' && (
                           <ul className="space-y-1">
                             <li className="flex items-center">
                               <Check className="w-4 h-4 text-green-500 mr-2" />
@@ -144,7 +180,7 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourSlug, tourTitl
                           </ul>
                         )}
 
-                        {planType === "photoSession" && (
+                        {planType === 'photoSession' && (
                           <ul className="space-y-1">
                             <li className="flex items-center">
                               <Check className="w-4 h-4 text-green-500 mr-2" />
@@ -169,12 +205,10 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourSlug, tourTitl
           );
         })}
       </RadioGroup>
-      
+
       {selectedPlan && (
         <div className="mt-6">
-          <p className="text-sm text-center text-gray-600">
-            {t('tours.pricing.selectDateAndOptions')}
-          </p>
+          <p className="text-sm text-center text-gray-600">{t('tours.pricing.selectDateAndOptions')}</p>
         </div>
       )}
     </div>

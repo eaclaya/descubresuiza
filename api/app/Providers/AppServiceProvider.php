@@ -26,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
             $key = $request->user()?->id ?: $request->ip();
 
             return [
-                Limit::perMinute(3)->by($key)->response(function () {
+                Limit::perMinute(1)->by($key)->response(function () {
                     return response()->json([
                         'message' => 'Too many order attempts. Please wait a moment before trying again.'
                     ], 429);

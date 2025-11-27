@@ -146,7 +146,8 @@
       "youSelected": "You have selected",
       "selectDateAndOptions": "Select a date and additional options below to continue your booking.",
       "unknownPlan": "Unknown plan",
-      "selectPlanMsg": "Please select a plan above before continuing with your quote request."
+      "selectPlanMsg": "Please select a plan above before continuing with your quote request.",
+      "directPayment": "Pay now with Stripe"
     }
   },
   "servicesMenu": {
@@ -189,7 +190,11 @@
     "contactDirectly": "You can also contact us directly through our form",
     "contactForm": "through our form",
     "planSelected": "Plan selected:",
-    "selectPlanMsg": "Please select a plan above before continuing with your quote request."
+    "selectPlanMsg": "Please select a plan above before continuing with your quote request.",
+    "redirectingToPayment": "Redirecting to payment",
+    "payNowWithStripe": "We will take you to Stripe checkout to complete your payment.",
+    "payNow": "Pay now",
+    "edit": "Edit"
   },
   "footer": {
     "title": "Discover Switzerland",

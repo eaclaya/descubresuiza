@@ -9,6 +9,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Validation\Rules\Unique;
 
 class PricingRelationManager extends RelationManager
 {
@@ -26,7 +27,13 @@ class PricingRelationManager extends RelationManager
                         'photoSession' => 'Tour con Sesión Fotográfica',
                     ])
                     ->required()
-                    ->unique(ignoreRecord: true),
+                    ->unique(
+                        modifyRuleUsing: fn (Unique $rule) => $rule->where(
+                            'tour_id',
+                            $this->getOwnerRecord()?->getKey()
+                        ),
+                        ignoreRecord: true
+                    ),
                 Forms\Components\TextInput::make('regular_price')
                     ->label('Regular Price')
                     ->required()
@@ -41,11 +48,30 @@ class PricingRelationManager extends RelationManager
                     ->minValue(0)
                     ->step(0.01)
                     ->nullable(),
+                Forms\Components\TextInput::make('adult_price')
+                    ->label('Adult Price')
+                    ->numeric()
+                    ->prefix('CHF')
+                    ->minValue(0)
+                    ->step(0.01)
+                    ->helperText('Overrides regular price for adults if set'),
+                Forms\Components\TextInput::make('child_price')
+                    ->label('Child Price')
+                    ->numeric()
+                    ->prefix('CHF')
+                    ->minValue(0)
+                    ->step(0.01)
+                    ->helperText('Price per child; defaults to adult price if empty')
+                    ->nullable(),
                 Forms\Components\Textarea::make('description')
                     ->label('Description')
                     ->rows(3)
                     ->maxLength(500)
                     ->columnSpanFull(),
+                Forms\Components\Toggle::make('allow_direct_payment')
+                    ->label('Permitir pago directo con Stripe')
+                    ->helperText('Si está activo, el cliente podrá pagar inmediatamente sin esperar aprobación.')
+                    ->default(false),
                 Forms\Components\Repeater::make('features')
                     ->label('Plan Features')
                     ->simple(
@@ -101,6 +127,14 @@ class PricingRelationManager extends RelationManager
                     ->label('Discount Price')
                     ->money('CHF')
                     ->placeholder('N/A'),
+                Tables\Columns\TextColumn::make('adult_price')
+                    ->label('Adult Price')
+                    ->money('CHF')
+                    ->placeholder('Regular'),
+                Tables\Columns\TextColumn::make('child_price')
+                    ->label('Child Price')
+                    ->money('CHF')
+                    ->placeholder('Adult price'),
                 Tables\Columns\TextColumn::make('discount_percentage')
                     ->label('Discount %')
                     ->suffix('%')

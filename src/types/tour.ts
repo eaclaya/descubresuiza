@@ -26,9 +26,12 @@ export interface TourPricing {
   plan_type_name: string;
   regular_price: number;
   discount_price: number | null;
+  adult_price?: number | null;
+  child_price?: number | null;
   discount_percentage: number | null;
   features: string[];
   description: string | null;
+  allow_direct_payment?: boolean;
   is_active: boolean;
   sort_order: number;
 }

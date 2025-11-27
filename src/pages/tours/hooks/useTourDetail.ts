@@ -30,18 +30,21 @@ export interface TourDetail extends ApiTour {
       discount: number;
       features?: string[];
       description?: string;
+      allowDirectPayment?: boolean;
     };
     private?: {
       regular: number;
       discount: number;
       features?: string[];
       description?: string;
+      allowDirectPayment?: boolean;
     };
     photoSession?: {
       regular: number;
       discount: number;
       features?: string[];
       description?: string;
+      allowDirectPayment?: boolean;
     };
   };
 }
@@ -105,8 +108,11 @@ export const useTourDetail = (slug: string) => {
               [pricing.plan_type]: {
                 regular: pricing.regular_price,
                 discount: pricing.discount_price || pricing.regular_price,
+                adultPrice: pricing.adult_price || pricing.regular_price,
+                childPrice: pricing.child_price || pricing.discount_price || pricing.regular_price,
                 features: pricing.features || [],
                 description: pricing.description || '',
+                allowDirectPayment: pricing.allow_direct_payment ?? false,
               }
             };
           }, {}) || {},

@@ -22,6 +22,8 @@ class OrderResource extends JsonResource
             'total' => $this->total,
             'currency' => $this->currency,
             'payment_method' => $this->payment_method,
+            'stripe_payment_link' => $this->stripe_payment_link,
+            'stripe_payment_intent_id' => $this->stripe_payment_intent_id,
             'notes' => $this->notes,
             'items' => OrderItemResource::collection($this->whenLoaded('items')),
             'payments' => PaymentResource::collection($this->whenLoaded('payments')),

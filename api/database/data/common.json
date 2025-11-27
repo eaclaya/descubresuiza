@@ -2,11 +2,7 @@
   "tours": [
     {
       "slug": "zurich",
-      "activities": [
-        "Visita guiada",
-        "Degustación",
-        "Paseo fluvial"
-      ],
+      "activities": ["Visita guiada", "Degustación", "Paseo fluvial"],
       "faq": [
         {
           "question": "¿Está incluido el almuerzo?",
@@ -59,18 +55,11 @@
         "Entrada a la Fábrica de Chocolate Lindt",
         "Entrada a las Cascadas del Rin"
       ],
-      "not_included_services": [
-        "Almuerzo",
-        "Propina"
-      ]
+      "not_included_services": ["Almuerzo", "Propina"]
     },
     {
       "slug": "alpes",
-      "activities": [
-        "Senderismo",
-        "Fotografía paisajística",
-        "Paseos en teleférico"
-      ],
+      "activities": ["Senderismo", "Fotografía paisajística", "Paseos en teleférico"],
       "faq": [
         {
           "question": "¿Cuál es el nivel de dificultad de las caminatas?",
@@ -118,20 +107,11 @@
         "Botella de agua de cortesía",
         "Entrada a las Cataratas de Giessbach"
       ],
-      "not_included_services": [
-        "Almuerzo",
-        "Teleféricos opcionales",
-        "Propina para el guía",
-        "Equipo personal de senderismo"
-      ]
+      "not_included_services": ["Almuerzo", "Teleféricos opcionales", "Propina para el guía", "Equipo personal de senderismo"]
     },
     {
       "slug": "appenzell",
-      "activities": [
-        "Aventura",
-        "Gastronomía",
-        "Cultura local"
-      ],
+      "activities": ["Aventura", "Gastronomía", "Cultura local"],
       "faq": [
         {
           "question": "¿En qué épocas del año está disponible el tobogán alpino?",
@@ -180,255 +160,11 @@
         "Entrada al Chocolarium con degustación",
         "Wi-Fi a bordo"
       ],
-      "not_included_services": [
-        "Almuerzo",
-        "Bebidas adicionales",
-        "Artículos de compra personal",
-        "Propina para el guía"
-      ]
-    },
-    {
-      "slug": "lucerna",
-      "activities": [
-        "Visita cultural",
-        "Paseo en teleférico",
-        "Fotografía"
-      ],
-      "faq": [
-        {
-          "question": "¿El teleférico está incluido?",
-          "answer": "Sí, el precio incluye el teleférico de ida y vuelta al Monte Pilatus."
-        },
-        {
-          "question": "¿Qué sucede si hay mal tiempo?",
-          "answer": "En caso de mal tiempo, se ajustará el itinerario para maximizar la experiencia con actividades alternativas."
-        }
-      ],
-      "stops": [
-        {
-          "title": "Puente de la Capilla",
-          "duration": "1 hora",
-          "description": "Visitamos el icónico Puente de la Capilla, el puente de madera cubierto más antiguo de Europa.",
-          "includes_entry": false
-        },
-        {
-          "title": "Monte Pilatus",
-          "duration": "3 horas",
-          "description": "Ascenso en teleférico al Monte Pilatus para disfrutar de vistas panorámicas espectaculares.",
-          "includes_entry": true
-        },
-        {
-          "title": "Centro Medieval de Lucerna",
-          "duration": "1.5 horas",
-          "description": "Recorrido por el encantador centro histórico de Lucerna.",
-          "includes_entry": false
-        }
-      ],
-      "included_services": [
-        "Teleférico al Monte Pilatus",
-        "Guía turístico profesional",
-        "Transporte en vehículo privado",
-        "Wi-Fi a bordo"
-      ],
-      "not_included_services": [
-        "Comidas",
-        "Propinas",
-        "Gastos personales"
-      ]
-    },
-    {
-      "slug": "chocolate",
-      "activities": [
-        "Degustación",
-        "Experiencia gastronómica",
-        "Tour de fábrica"
-      ],
-      "faq": [
-        {
-          "question": "¿Hay degustaciones incluidas?",
-          "answer": "Sí, el tour incluye múltiples degustaciones de chocolate suizo."
-        },
-        {
-          "question": "¿Es apto para niños?",
-          "answer": "Absolutamente, es una experiencia familiar perfecta para todas las edades."
-        }
-      ],
-      "stops": [
-        {
-          "title": "Fábrica Lindt",
-          "duration": "2 horas",
-          "description": "Visita completa a la fábrica de chocolate Lindt con degustaciones.",
-          "includes_entry": true
-        },
-        {
-          "title": "Museo del Chocolate",
-          "duration": "1.5 horas",
-          "description": "Explora la historia del chocolate suizo en un museo interactivo.",
-          "includes_entry": true
-        }
-      ],
-      "included_services": [
-        "Entradas a todas las atracciones",
-        "Degustaciones de chocolate",
-        "Transporte privado",
-        "Guía especializado"
-      ],
-      "not_included_services": [
-        "Compras personales de chocolate",
-        "Almuerzo",
-        "Propinas"
-      ]
-    },
-    {
-      "slug": "paragliding",
-      "activities": [
-        "Parapente",
-        "Deportes de aventura",
-        "Fotografía aérea"
-      ],
-      "faq": [
-        {
-          "question": "¿Es seguro?",
-          "answer": "Sí, todos los vuelos son realizados por pilotos certificados con equipos de última generación."
-        },
-        {
-          "question": "¿Cuál es el peso máximo?",
-          "answer": "El peso máximo es de 100 kg para garantizar la seguridad del vuelo."
-        }
-      ],
-      "stops": [
-        {
-          "title": "Briefing de seguridad",
-          "duration": "30 minutos",
-          "description": "Instrucciones completas de seguridad y preparación para el vuelo.",
-          "includes_entry": false
-        },
-        {
-          "title": "Vuelo en parapente",
-          "duration": "20-30 minutos",
-          "description": "Vuelo en parapente biplaza sobre los Alpes suizos con vistas impresionantes.",
-          "includes_entry": true
-        }
-      ],
-      "included_services": [
-        "Vuelo en parapente biplaza",
-        "Equipo completo de seguridad",
-        "Piloto profesional certificado",
-        "Fotos y video del vuelo",
-        "Seguro de accidentes"
-      ],
-      "not_included_services": [
-        "Transporte al punto de despegue",
-        "Ropa especial (se puede alquilar)",
-        "Propinas"
-      ]
-    },
-    {
-      "slug": "berna",
-      "activities": [
-        "Tour histórico",
-        "Visita cultural",
-        "Fotografía urbana"
-      ],
-      "faq": [
-        {
-          "question": "¿Cuánto tiempo dura el tour?",
-          "answer": "El tour completo dura aproximadamente 6 horas incluyendo tiempo libre."
-        },
-        {
-          "question": "¿Está incluido el almuerzo?",
-          "answer": "No, pero haremos una parada en una zona con excelentes opciones de restaurantes."
-        }
-      ],
-      "stops": [
-        {
-          "title": "Casco Antiguo de Berna",
-          "duration": "2 horas",
-          "description": "Recorrido por el casco antiguo medieval, Patrimonio de la Humanidad de la UNESCO.",
-          "includes_entry": false
-        },
-        {
-          "title": "Foso de los Osos",
-          "duration": "1 hora",
-          "description": "Visita al famoso Foso de los Osos, símbolo de la ciudad.",
-          "includes_entry": true
-        },
-        {
-          "title": "Jardín de Rosas",
-          "duration": "1 hora",
-          "description": "Disfruta de las vistas panorámicas de Berna desde el Jardín de Rosas.",
-          "includes_entry": false
-        }
-      ],
-      "included_services": [
-        "Guía turístico experto",
-        "Entrada al Foso de los Osos",
-        "Transporte desde/hacia el hotel",
-        "Wi-Fi en el vehículo"
-      ],
-      "not_included_services": [
-        "Comidas y bebidas",
-        "Entradas a museos opcionales",
-        "Propinas"
-      ]
-    },
-    {
-      "slug": "castillos-ginebra",
-      "activities": [
-        "Visita a castillos",
-        "Tour histórico",
-        "Paseo por viñedos"
-      ],
-      "faq": [
-        {
-          "question": "¿Visitamos el interior de los castillos?",
-          "answer": "Sí, el tour incluye visitas guiadas al interior de los principales castillos."
-        },
-        {
-          "question": "¿Hay degustación de vinos?",
-          "answer": "Sí, incluimos una degustación de vinos locales en un viñedo cercano."
-        }
-      ],
-      "stops": [
-        {
-          "title": "Castillo de Chillon",
-          "duration": "2 horas",
-          "description": "Explora este impresionante castillo medieval a orillas del Lago Lemán.",
-          "includes_entry": true
-        },
-        {
-          "title": "Viñedos de Lavaux",
-          "duration": "1.5 horas",
-          "description": "Paseo por los viñedos en terrazas, Patrimonio de la Humanidad.",
-          "includes_entry": false
-        },
-        {
-          "title": "Ginebra ciudad",
-          "duration": "2 horas",
-          "description": "Tour por la ciudad de Ginebra incluyendo el Jet d'Eau y el casco antiguo.",
-          "includes_entry": false
-        }
-      ],
-      "included_services": [
-        "Entrada al Castillo de Chillon",
-        "Degustación de vinos",
-        "Guía especializado en historia",
-        "Transporte privado",
-        "Wi-Fi a bordo"
-      ],
-      "not_included_services": [
-        "Almuerzo",
-        "Compras de vino adicionales",
-        "Propinas"
-      ]
+      "not_included_services": ["Almuerzo", "Bebidas adicionales", "Artículos de compra personal", "Propina para el guía"]
     },
     {
       "slug": "pack",
-      "activities": [
-        "Tour combinado",
-        "Experiencia completa",
-        "Multi-destino"
-      ],
+      "activities": ["Tour combinado", "Experiencia completa", "Multi-destino"],
       "faq": [
         {
           "question": "¿Cuántos días dura el pack?",
@@ -471,20 +207,11 @@
         "Wi-Fi en el vehículo",
         "Recogidas y devoluciones al hotel"
       ],
-      "not_included_services": [
-        "Alojamiento",
-        "Comidas",
-        "Gastos personales",
-        "Propinas"
-      ]
+      "not_included_services": ["Alojamiento", "Comidas", "Gastos personales", "Propinas"]
     },
     {
       "slug": "personalizado",
-      "activities": [
-        "Personalización completa",
-        "Tours a medida",
-        "Experiencias únicas"
-      ],
+      "activities": ["Personalización completa", "Tours a medida", "Experiencias únicas"],
       "faq": [
         {
           "question": "¿Cómo funciona el tour personalizado?",
@@ -514,11 +241,7 @@
         "Transporte privado",
         "Flexibilidad total en horarios"
       ],
-      "not_included_services": [
-        "Entradas a atracciones (cotizadas por separado)",
-        "Comidas (cotizadas por separado)",
-        "Alojamiento"
-      ]
+      "not_included_services": ["Entradas a atracciones (cotizadas por separado)", "Comidas (cotizadas por separado)", "Alojamiento"]
     }
   ]
 }

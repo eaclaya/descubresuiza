@@ -1,23 +1,22 @@
-
-import React, { useState, useEffect } from "react";
-import { Calendar } from "@/components/ui/calendar";
-import { format } from "date-fns";
-import { es, enUS, fr, de } from "date-fns/locale";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, Mail, AlertCircle, Check } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { useToast } from "@/hooks/use-toast";
-import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { useTranslation } from "react-i18next";
-import { Locale } from "date-fns";
-import { useAuth } from "@/components/AuthContext";
-import { apiClient } from "@/lib/api-client";
-import { useQueryClient } from "@tanstack/react-query";
+import React, { useState, useEffect } from 'react';
+import { Calendar } from '@/components/ui/calendar';
+import { format, startOfToday } from 'date-fns';
+import { es, enUS, fr, de } from 'date-fns/locale';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { CalendarIcon, Mail, AlertCircle, Check, CreditCard } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { useTranslation } from 'react-i18next';
+import { Locale } from 'date-fns';
+import { useAuth } from '@/components/AuthContext';
+import { apiClient } from '@/lib/api-client';
+import { useQueryClient } from '@tanstack/react-query';
 
 export interface TourBookingFormProps {
   tourId: number;
@@ -26,6 +25,7 @@ export interface TourBookingFormProps {
   planId?: string;
   planName?: string;
   tourImage?: string;
+  planPricing?: Record<string, { adultPrice?: number; childPrice?: number }>;
 }
 
 // Objeto para mapear los locales de i18n a los de date-fns
@@ -44,25 +44,28 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
   const location = useLocation();
   const queryClient = useQueryClient();
   const [date, setDate] = useState<Date>();
-  const [numPeople, setNumPeople] = useState(1);
+  const [adults, setAdults] = useState(2);
+  const [children, setChildren] = useState(0);
   const [planId, setPlanId] = useState<string>();
   const [planName, setPlanName] = useState<string>();
-  const [customerName, setCustomerName] = useState(user?.name || "");
-  const [customerEmail, setCustomerEmail] = useState(user?.email || "");
-  const [customerPhone, setCustomerPhone] = useState(user?.profile?.phone || "");
-  const [specialRequests, setSpecialRequests] = useState("");
+  const [planPricing, setPlanPricing] = useState<{ adultPrice?: number; childPrice?: number }>({});
+  const [allowDirectPayment, setAllowDirectPayment] = useState(false);
+  const [customerName, setCustomerName] = useState(user?.name || '');
+  const [customerEmail, setCustomerEmail] = useState(user?.email || '');
+  const [customerPhone, setCustomerPhone] = useState(user?.profile?.phone || '');
+  const [specialRequests, setSpecialRequests] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-  
+
   // Obtener el locale actual para date-fns
   const currentLocale = locales[i18n.language] || es;
 
   useEffect(() => {
     if (user) {
-      setCustomerName((prev) => prev || user.name || "");
-      setCustomerEmail((prev) => prev || user.email || "");
-      setCustomerPhone((prev) => prev || user.profile?.phone || "");
+      setCustomerName((prev) => prev || user.name || '');
+      setCustomerEmail((prev) => prev || user.email || '');
+      setCustomerPhone((prev) => prev || user.profile?.phone || '');
     }
   }, [user]);
 
@@ -71,46 +74,45 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
       const detail = (e as CustomEvent).detail;
       setPlanId(detail.planId);
       setPlanName(detail.planName);
+      setPlanPricing({
+        adultPrice: detail.adultPrice,
+        childPrice: detail.childPrice
+      });
+      setAllowDirectPayment(!!detail.allowDirectPayment);
     };
 
-    document.addEventListener("plan-selected", handlePlanSelected);
+    document.addEventListener('plan-selected', handlePlanSelected);
 
     return () => {
-      document.removeEventListener("plan-selected", handlePlanSelected);
+      document.removeEventListener('plan-selected', handlePlanSelected);
     };
   }, []);
 
   // Construir URL con parámetros para el formulario de contacto
   const contactUrlWithParams = () => {
     const params = new URLSearchParams();
-    params.append("tourId", tourSlug);
-    params.append("tourTitle", tourTitle);
+    params.append('tourId', tourSlug);
+    params.append('tourTitle', tourTitle);
     if (date) {
-      params.append("date", format(date, 'dd/MM/yyyy'));
+      params.append('date', format(date, 'dd/MM/yyyy'));
     }
     if (planId) {
-      params.append("planType", planId);
+      params.append('planType', planId);
     }
     if (planName) {
-      params.append("planName", planName);
+      params.append('planName', planName);
     }
     if (tourImage) {
-      params.append("tourImage", tourImage);
+      params.append('tourImage', tourImage);
     }
-    params.append("numPeople", numPeople.toString());
-    
+    params.append('adults', adults.toString());
+    params.append('children', children.toString());
+
     return `/contacto?${params.toString()}`;
   };
 
   const isFormComplete = () => {
-    return (
-      !!user &&
-      !!date &&
-      !!planId &&
-      !!planName &&
-      !!customerName.trim() &&
-      !!customerEmail.trim()
-    );
+    return !!user && !!date && !!planId && !!planName && !!customerName.trim() && !!customerEmail.trim();
   };
 
   const getIncompleteMessage = () => {
@@ -118,7 +120,13 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
     if (!planId) return t('booking.selectPlan');
     if (!date) return t('booking.selectDateToContinue');
     if (!customerName.trim() || !customerEmail.trim()) return t('contact.form.fillRequiredFields');
-    return "";
+    return '';
+  };
+
+  const calculateTotal = () => {
+    const adultPrice = planPricing.adultPrice ?? planPricing.childPrice ?? 0;
+    const childPrice = planPricing.childPrice ?? adultPrice;
+    return adultPrice * adults + childPrice * children;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -128,16 +136,17 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
 
     if (!user) {
       toast({
-        variant: "destructive",
+        variant: 'destructive',
         title: t('common.error'),
-        description: t('booking.loginRequired'),
+        description: t('booking.loginRequired')
       });
-      navigate("/login", { state: { from: location } });
+      navigate('/login', { state: { from: location } });
       return;
     }
 
+    const incompleteMessage = getIncompleteMessage();
     if (!isFormComplete() || !date) {
-      setError(t('booking.selectPlan'));
+      setError(incompleteMessage || t('booking.selectPlan'));
       return;
     }
 
@@ -152,33 +161,46 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
         items: [
           {
             tour_id: tourId,
-            tour_date: format(date, "yyyy-MM-dd"),
-            participants: numPeople,
+            tour_date: format(date, 'yyyy-MM-dd'),
+            participants: adults + children,
+            adults,
+            children,
+            plan_type: planId,
             participant_details: [],
-            special_requests: planName
-              ? `Plan: ${planName}${specialRequests ? ` - ${specialRequests}` : ''}`
-              : specialRequests || null,
-          },
-        ],
+            special_requests: planName ? `Plan: ${planName}${specialRequests ? ` - ${specialRequests}` : ''}` : specialRequests || null
+          }
+        ]
       };
 
-      await apiClient.createOrder(payload);
+      const response = await apiClient.createOrder<any>(payload);
+      const order = (response as any)?.data ?? response;
+
       if (user?.id) {
         queryClient.invalidateQueries({ queryKey: ['user-reservations', user.id] });
       }
       setSuccess(t('booking.success'));
+
+      if (order?.stripe_payment_link && allowDirectPayment) {
+        toast({
+          title: t('booking.redirectingToPayment') || t('booking.success'),
+          description: t('booking.payNowWithStripe') || 'Te llevamos al checkout para completar el pago.'
+        });
+        window.location.href = order.stripe_payment_link;
+        return;
+      }
+
       toast({
         title: t('booking.success'),
-        description: t('reservations.viewAvailableTours'),
+        description: t('reservations.viewAvailableTours')
       });
-      setSpecialRequests("");
+      setSpecialRequests('');
     } catch (err: any) {
       const message = err?.message || t('booking.error');
       setError(message);
       toast({
-        variant: "destructive",
+        variant: 'destructive',
         title: t('booking.error'),
-        description: message,
+        description: message
       });
     } finally {
       setIsSubmitting(false);
@@ -190,9 +212,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
       {!planId && !planName ? (
         <Alert variant="default" className="bg-amber-50 border border-amber-200">
           <AlertCircle className="h-4 w-4 text-amber-700" />
-          <AlertDescription className="text-sm text-amber-700">
-            {t('booking.selectPlanMsg')}
-          </AlertDescription>
+          <AlertDescription className="text-sm text-amber-700">{t('booking.selectPlanMsg')}</AlertDescription>
         </Alert>
       ) : (
         <Alert variant="default" className="bg-green-50 border border-green-200">
@@ -207,7 +227,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
         <Alert variant="default" className="bg-blue-50 border border-blue-200">
           <AlertCircle className="h-4 w-4 text-blue-700" />
           <AlertDescription className="text-sm text-blue-700">
-            {t('booking.loginRequired')}{" "}
+            {t('booking.loginRequired')}{' '}
             <Link to="/login" className="underline font-medium text-blue-800">
               {t('navigation.login')}
             </Link>
@@ -216,19 +236,76 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
       )}
 
       <div className="space-y-4">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="col-span-2">
+            <Label>Personas</Label>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="outline" className="w-full justify-between mt-1" type="button">
+                  <span className="text-left">
+                    {adults} {'adultos'} · {children} {'niños'}
+                  </span>
+                  <span className="text-xs text-muted-foreground">{'Editar'}</span>
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-72">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="font-medium">{'Adultos'}</p>
+                      <p className="text-xs text-muted-foreground">{'12+ años'}</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        onClick={() => setAdults(Math.max(1, adults - 1))}
+                        aria-label="Remove adult"
+                      >
+                        -
+                      </Button>
+                      <span className="w-8 text-center font-semibold">{adults}</span>
+                      <Button type="button" variant="outline" size="icon" onClick={() => setAdults(adults + 1)} aria-label="Add adult">
+                        +
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="font-medium">{'Niños'}</p>
+                      <p className="text-xs text-muted-foreground">{'0-11 años'}</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        onClick={() => setChildren(Math.max(0, children - 1))}
+                        aria-label="Remove child"
+                      >
+                        -
+                      </Button>
+                      <span className="w-8 text-center font-semibold">{children}</span>
+                      <Button type="button" variant="outline" size="icon" onClick={() => setChildren(children + 1)} aria-label="Add child">
+                        +
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </PopoverContent>
+            </Popover>
+          </div>
+        </div>
+
         <div className="space-y-2">
-          <Label htmlFor="date">{t('booking.date')}</Label>
+          <Label htmlFor="date">Fecha</Label>
           <Popover>
             <PopoverTrigger asChild>
-              <Button
-                variant={"outline"}
-                className={cn(
-                  "w-full justify-start text-left font-normal",
-                  !date && "text-muted-foreground"
-                )}
-              >
+              <Button variant={'outline'} className={cn('w-full justify-start text-left font-normal', !date && 'text-muted-foreground')}>
                 <CalendarIcon className="mr-2 h-4 w-4" />
-                {date ? format(date, "PPP", { locale: currentLocale }) : <span>{t('booking.selectDate')}</span>}
+                {date ? format(date, 'PPP', { locale: currentLocale }) : <span>{t('booking.selectDate')}</span>}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0">
@@ -237,44 +314,13 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
                 selected={date}
                 onSelect={setDate}
                 initialFocus
-                disabled={(day) => day < new Date()}
+                disabled={(day) => day < startOfToday()}
                 locale={currentLocale}
               />
             </PopoverContent>
           </Popover>
-          {!date && (
-            <p className="text-xs text-amber-600">{t('booking.requiredField')}</p>
-          )}
+          {!date && <p className="text-xs text-amber-600">{t('booking.requiredField')}</p>}
           <p className="text-xs text-gray-500">{t('booking.approxDate')}</p>
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="numPeople">{t('booking.peopleCount')}</Label>
-          <div className="flex">
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              onClick={() => setNumPeople(Math.max(1, numPeople - 1))}
-              className="rounded-r-none"
-              aria-label="Remove person"
-            >
-              -
-            </Button>
-            <div className="flex-1 flex items-center justify-center border-y border-input">
-              <span className="font-medium">{numPeople}</span>
-            </div>
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              onClick={() => setNumPeople(Math.min(10, numPeople + 1))}
-              className="rounded-l-none"
-              aria-label="Add person"
-            >
-              +
-            </Button>
-          </div>
         </div>
 
         <div className="space-y-3">
@@ -322,6 +368,19 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
             rows={3}
           />
         </div>
+
+        <div className="bg-gray-50 border border-gray-200 rounded-md p-3 text-sm flex items-center justify-between">
+          <div>
+            <p className="font-medium text-gray-900">{t('booking.summary', { defaultValue: 'Resumen' })}</p>
+            <p className="text-gray-600">
+              {adults} {'adultos'} · {children} {'niños'}
+            </p>
+          </div>
+          <div className="text-right">
+            <p className="text-xs text-gray-500">{planName || t('booking.planSelected')}</p>
+            <p className="text-lg font-semibold text-red-600">CHF {calculateTotal().toFixed(2)}</p>
+          </div>
+        </div>
       </div>
 
       {error && (
@@ -334,30 +393,27 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
       {success && (
         <Alert className="bg-green-50 border-green-200">
           <Check className="h-4 w-4 text-green-600" />
-          <AlertDescription className="text-sm text-green-700">
-            {success}
-          </AlertDescription>
+          <AlertDescription className="text-sm text-green-700">{success}</AlertDescription>
         </Alert>
       )}
 
       <div className="pt-4">
-        <Button 
-          type="submit"
-          className="w-full bg-red-600 hover:bg-red-700"
-          disabled={!isFormComplete() || isSubmitting}
-        >
-          <Mail className="mr-2 h-4 w-4" />
-          {isSubmitting ? t('contact.form.sending') : t('booking.submit')}
-        </Button>
-        
-        {!isFormComplete() && (
-          <p className="text-center text-sm mt-2 text-amber-600">
-            {getIncompleteMessage()}
-          </p>
+        {allowDirectPayment ? (
+          <Button type="submit" className="w-full bg-red-600" disabled={!isFormComplete() || isSubmitting}>
+            <CreditCard className="mr-2 h-4 w-4" />
+            Pagar ahora
+          </Button>
+        ) : (
+          <Button type="submit" className="w-full bg-red-600" disabled={!isFormComplete() || isSubmitting}>
+            <Mail className="mr-2 h-4 w-4" />
+            Reservar
+          </Button>
         )}
-        
+
+        {!isFormComplete() && <p className="text-center text-sm mt-2 text-amber-600">{getIncompleteMessage()}</p>}
+
         <p className="text-center text-sm mt-3 text-gray-500">
-          {t('booking.contactDirectly')}{" "}
+          {t('booking.contactDirectly')}{' '}
           <Link to={contactUrlWithParams()} className="text-red-600 hover:underline">
             {t('booking.contactForm')}
           </Link>

@@ -94,7 +94,8 @@
       "youSelected": "Has seleccionado",
       "selectDateAndOptions": "Selecciona una fecha y opciones adicionales a continuación para continuar con tu reserva.",
       "unknownPlan": "Plan desconocido",
-      "selectPlanMsg": "Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto."
+      "selectPlanMsg": "Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto.",
+      "directPayment": "Paga ahora con Stripe"
     },
     "filters": {
       "reset": "Restablecer filtros",
@@ -149,7 +150,11 @@
     "contactDirectly": "También puedes contactarnos directamente a través de nuestro formulario",
     "contactForm": "través de nuestro formulario",
     "planSelected": "Plan seleccionado:",
-    "selectPlanMsg": "Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto."
+    "selectPlanMsg": "Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto.",
+    "redirectingToPayment": "Redirigiendo al pago",
+    "payNowWithStripe": "Te llevaremos a Stripe para completar tu pago.",
+    "payNow": "Pagar ahora",
+    "edit": "Editar"
   },
   "footer": {
     "title": "Descubre Suiza",

@@ -14,8 +14,11 @@ class TourPricing extends Model
         'plan_type',
         'regular_price',
         'discount_price',
+        'adult_price',
+        'child_price',
         'features',
         'description',
+        'allow_direct_payment',
         'is_active',
         'sort_order',
     ];
@@ -23,7 +26,10 @@ class TourPricing extends Model
     protected $casts = [
         'regular_price' => 'decimal:2',
         'discount_price' => 'decimal:2',
+        'adult_price' => 'decimal:2',
+        'child_price' => 'decimal:2',
         'features' => 'array',
+        'allow_direct_payment' => 'boolean',
         'is_active' => 'boolean',
         'sort_order' => 'integer',
     ];

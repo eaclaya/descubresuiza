@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Mail\OrderApprovedMail;
 use App\Mail\NewOrderAdminNotification;
 use App\Mail\PaymentReceivedAdminNotification;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Stripe\Stripe;
@@ -35,30 +36,54 @@ class OrderService
             ]);
 
             $subtotal = 0;
+            $requiresDirectPayment = false;
 
             // Create order items
             foreach ($data['items'] as $itemData) {
-                $tour = \App\Models\Tour::findOrFail($itemData['tour_id']);
-                $itemSubtotal = $tour->base_price * $itemData['participants'];
+                $tour = \App\Models\Tour::with('pricing')->findOrFail($itemData['tour_id']);
+                $planType = $itemData['plan_type'] ?? 'group';
+
+                $pricingPlan = $this->resolvePricingPlan($tour->pricing, $planType);
+                $adultPrice = $pricingPlan?->adult_price ?? $pricingPlan?->regular_price ?? $tour->base_price;
+                $childPrice = $pricingPlan?->child_price ?? $adultPrice;
+                $requiresDirectPayment = $requiresDirectPayment || (bool)($pricingPlan?->allow_direct_payment);
+
+                $adults = max((int)($itemData['adults'] ?? $itemData['participants'] ?? 1), 1);
+                $children = max((int)($itemData['children'] ?? 0), 0);
+                $participants = $adults + $children;
+
+                $itemSubtotal = ($adultPrice * $adults) + ($childPrice * $children);
 
                 OrderItem::create([
                     'order_id' => $order->id,
                     'tour_id' => $tour->id,
+                    'plan_type' => $planType,
                     'quantity' => 1,
-                    'unit_price' => $tour->base_price,
+                    'unit_price' => $adultPrice,
+                    'adult_unit_price' => $adultPrice,
+                    'child_unit_price' => $childPrice,
                     'subtotal' => $itemSubtotal,
                     'tour_date' => $itemData['tour_date'],
-                    'participants' => $itemData['participants'],
+                    'participants' => $participants,
+                    'adults' => $adults,
+                    'children' => $children,
                     'participant_details' => $itemData['participant_details'] ?? [],
+                    'pricing_breakdown' => [
+                        'plan_type' => $planType,
+                        'adult_price' => $adultPrice,
+                        'child_price' => $childPrice,
+                        'adults' => $adults,
+                        'children' => $children,
+                    ],
                     'special_requests' => $itemData['special_requests'] ?? null,
                 ]);
 
                 $subtotal += $itemSubtotal;
             }
 
-            // Calculate tax (7.7% Swiss VAT)
-            $tax = $subtotal * 0.077;
-            $total = $subtotal + $tax;
+            // No tax collection for now
+            $tax = 0;
+            $total = $subtotal;
 
             // Update order totals
             $order->update([
@@ -68,6 +93,18 @@ class OrderService
             ]);
 
             $order = $order->load('items.tour');
+
+            // Auto-generate a Stripe checkout session when the selected plan allows direct payment
+            if ($requiresDirectPayment) {
+                $paymentLink = $this->createStripePaymentLink($order);
+
+                $order->update([
+                    'status' => 'approved',
+                    'stripe_payment_link' => $paymentLink->url,
+                    'stripe_payment_intent_id' => $paymentLink->id,
+                    'payment_link_sent_at' => now(),
+                ]);
+            }
 
             $this->notifyAdminsOfNewOrder($order);
 
@@ -294,6 +331,18 @@ class OrderService
                 'trace' => $e->getTraceAsString(),
             ]);
         }
+    }
+
+    /**
+     * Determine the pricing plan for a tour and plan type
+     */
+    protected function resolvePricingPlan(\Illuminate\Support\Collection $pricing, string $planType)
+    {
+        if ($pricing->isEmpty()) {
+            return null;
+        }
+
+        return $pricing->firstWhere('plan_type', $planType) ?? $pricing->first();
     }
 
     /**
