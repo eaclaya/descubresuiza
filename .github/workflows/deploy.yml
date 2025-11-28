@@ -32,7 +32,17 @@ jobs:
             set -euo pipefail
 
             cd /var/www/descubresuiza
-            git pull origin main
+            if [ ! -d .git ]; then
+              echo "ℹ️  No .git directory found in /var/www/descubresuiza. Bootstrapping git repo..."
+              git init
+              git remote add origin git@github.com:${{ github.repository }}.git
+              git fetch origin main
+              git checkout -f main
+            else
+              git pull origin main
+            fi
+
+            mkdir -p /var/www/descubresuiza/frontend
 
             cd /var/www/descubresuiza/api
             composer install --no-dev --optimize-autoloader
