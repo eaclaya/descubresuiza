@@ -91,6 +91,9 @@ jobs:
 
             cd /var/www/descubresuiza
 
+            # Fix Git safe directory (root running on www-data owned dir)
+            git config --global --add safe.directory /var/www/descubresuiza
+
             # Ensure git repo is clean and up-to-date
             if [ ! -d .git ]; then
               echo "ℹ️  Bootstrapping git repo..."
@@ -102,6 +105,9 @@ jobs:
             git fetch origin "${DEPLOY_BRANCH}"
             git reset --hard "origin/${DEPLOY_BRANCH}"
             git clean -fd
+
+            # Fix ownership after git operations
+            chown -R www-data:www-data /var/www/descubresuiza
 
             # Laravel deployment
             cd /var/www/descubresuiza/api
