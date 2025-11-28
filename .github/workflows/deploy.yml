@@ -9,6 +9,7 @@ on:
 env:
   NODE_VERSION: '20'
   PHP_VERSION: '8.3'
+  DEPLOY_BRANCH: 'main'
 
 jobs:
   deploy:
@@ -29,17 +30,17 @@ jobs:
           port: ${{ secrets.SSH_PORT || 22 }}
           script_stop: true
           script: |
-            set -euo pipefail
+            set -euxo pipefail
 
             cd /var/www/descubresuiza
             if [ ! -d .git ]; then
               echo "ℹ️  No .git directory found in /var/www/descubresuiza. Bootstrapping git repo..."
               git init
               git remote add origin git@github.com:${{ github.repository }}.git
-              git fetch origin main
-              git checkout -f main || git checkout -f origin/main
+              git fetch origin "${DEPLOY_BRANCH}"
+              git checkout -f "${DEPLOY_BRANCH}" || git checkout -f "origin/${DEPLOY_BRANCH}"
             else
-              git pull origin main
+              git pull origin "${DEPLOY_BRANCH}"
             fi
 
             mkdir -p /var/www/descubresuiza/frontend
