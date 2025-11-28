@@ -7,6 +7,5 @@ Route::get('/', function () {
         'name' => 'Descubre Suiza API',
         'version' => '1.0.0',
         'status' => 'active',
-        'documentation' => '/api/documentation',
     ]);
 });
