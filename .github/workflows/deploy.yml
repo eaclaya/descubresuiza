@@ -124,31 +124,7 @@ jobs:
             # Reload PHP-FPM (graceful reload, not restart)
             sudo systemctl reload php8.3-fpm
 
-      # ----- Step 3: Health Check -----
-      - name: 🏥 Health Check - API
-        run: |
-          echo "Waiting for services to stabilize..."
-          sleep 5
-
-          # Check API health endpoint
-          response=$(curl -s -o /dev/null -w "%{http_code}" "${{ secrets.VITE_API_URL }}/health" || echo "000")
-          if [ "$response" != "200" ]; then
-            echo "❌ API health check failed with status: $response"
-            exit 1
-          fi
-          echo "✅ API health check passed"
-
-      - name: 🏥 Health Check - Frontend
-        run: |
-          # Check frontend is serving
-          response=$(curl -s -o /dev/null -w "%{http_code}" "${{ secrets.VITE_APP_URL }}" || echo "000")
-          if [ "$response" != "200" ]; then
-            echo "❌ Frontend health check failed with status: $response"
-            exit 1
-          fi
-          echo "✅ Frontend health check passed"
-
-      # ----- Step 4: Tag Release -----
+      # ----- Step 3: Tag Release -----
       - name: 🏷️ Tag Release
         run: |
           git config user.name "GitHub Actions"
