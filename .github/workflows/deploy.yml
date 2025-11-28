@@ -133,17 +133,6 @@ jobs:
             # Reload PHP-FPM (graceful reload, not restart)
             sudo systemctl reload php8.3-fpm
 
-      # ----- Step 3: Tag Release -----
-      - name: 🏷️ Tag Release
-        run: |
-          git config user.name "GitHub Actions"
-          git config user.email "actions@github.com"
-          TAG="deploy-$(date +'%Y%m%d-%H%M%S')"
-          git tag -a "$TAG" -m "Production deployment at $(date)"
-          git push origin "$TAG"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
   # ===== JOB 3: NOTIFY =====
   notify:
     name: Notify Deployment Status
