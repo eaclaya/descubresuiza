@@ -55,26 +55,7 @@ jobs:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
 
-      - name: 📥 Download Frontend Build
-        uses: actions/download-artifact@v4
-        with:
-          name: frontend-dist
-          path: dist/
-
-      # ----- Step 1: Deploy Frontend First -----
-      - name: 🎨 Deploy Frontend
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT }}
-          source: "dist/*"
-          target: "/var/www/descubresuiza/frontend"
-          strip_components: 1
-          rm: true
-
-      # ----- Step 2: Deploy API After Frontend -----
+      # ----- Step 1: Deploy API First (includes git clean) -----
       - name: 🚀 Deploy API
         uses: appleboy/ssh-action@v1.2.0
         env:
@@ -132,6 +113,35 @@ jobs:
 
             # Reload PHP-FPM (graceful reload, not restart)
             sudo systemctl reload php8.3-fpm
+
+      # ----- Step 2: Deploy Frontend After API -----
+      - name: 📥 Download Frontend Build
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: dist/
+
+      - name: 🎨 Deploy Frontend
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          source: "dist/*"
+          target: "/var/www/descubresuiza/frontend"
+          strip_components: 1
+          rm: true
+
+      - name: 🔧 Fix Frontend Permissions
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            chown -R www-data:www-data /var/www/descubresuiza/frontend
 
   # ===== JOB 3: NOTIFY =====
   notify:
