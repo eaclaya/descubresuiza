@@ -71,7 +71,35 @@ export default function PaymentSuccess() {
           return;
         }
 
-        const response = await apiClient.getOrder<any>(orderNumber);
+        let response: any;
+
+        if (user) {
+          // Authenticated user - use regular order endpoint
+          response = await apiClient.getOrder<any>(orderNumber);
+        } else {
+          // Guest user - try to get email from sessionStorage or URL params
+          const guestEmail = sessionStorage.getItem('guest_order_email') || searchParams.get('email');
+
+          if (guestEmail) {
+            // Use guest order endpoint
+            response = await apiClient.getGuestOrder<any>(orderNumber, guestEmail);
+          } else {
+            // No email available, try regular endpoint (will fail for guest orders)
+            try {
+              response = await apiClient.getOrder<any>(orderNumber);
+            } catch {
+              // Order requires authentication or email verification
+              toast({
+                variant: "destructive",
+                title: t('common.error'),
+                description: "Para ver tu pedido, necesitas verificar tu email.",
+              });
+              setIsLoading(false);
+              return;
+            }
+          }
+        }
+
         const orderData = (response as any)?.data || response;
 
         if (!orderData) {
@@ -86,12 +114,18 @@ export default function PaymentSuccess() {
 
         setOrder(orderData as Order);
 
-        // Mensaje de bienvenida para usuarios autenticados
-        if (user?.name) {
+        // Welcome message
+        const customerName = user?.name || orderData.customer_name;
+        if (customerName) {
           toast({
-            title: `¡Gracias por tu reserva, ${user.name}!`,
+            title: `¡Gracias por tu reserva, ${customerName}!`,
             description: "Tu reserva ha sido confirmada correctamente",
           });
+        }
+
+        // Clear guest email from session storage after successful fetch
+        if (!user) {
+          sessionStorage.removeItem('guest_order_email');
         }
       } catch (err) {
         console.error("Error al cargar los detalles de la reserva:", err);
@@ -106,7 +140,7 @@ export default function PaymentSuccess() {
     };
 
     fetchOrderDetails();
-  }, [orderNumber, sessionId, toast, user, t]);
+  }, [orderNumber, sessionId, toast, user, t, searchParams]);
 
   const addToCalendar = () => {
     if (!order) return;
@@ -203,10 +237,17 @@ export default function PaymentSuccess() {
                       <Share2 className="w-4 h-4 mr-2" />
                       {t('payment.shareBooking')}
                     </Button>
-                    <Button onClick={() => navigate('/dashboard')} variant="default" className="bg-red-600 hover:bg-red-700">
-                      <Settings className="w-4 h-4 mr-2" />
-                      {t('payment.manageBooking')}
-                    </Button>
+                    {user ? (
+                      <Button onClick={() => navigate('/dashboard')} variant="default" className="bg-red-600 hover:bg-red-700">
+                        <Settings className="w-4 h-4 mr-2" />
+                        {t('payment.manageBooking')}
+                      </Button>
+                    ) : (
+                      <Button onClick={() => navigate('/order-lookup')} variant="default" className="bg-red-600 hover:bg-red-700">
+                        <Settings className="w-4 h-4 mr-2" />
+                        Consultar pedido
+                      </Button>
+                    )}
                   </div>
 
                   {additionalProducts.length > 0 && (

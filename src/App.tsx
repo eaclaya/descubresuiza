@@ -44,6 +44,7 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import SecureAdminDashboard from './pages/admin/SecureAdminDashboard';
 import PaymentSuccess from './pages/PaymentSuccess';
 import PaymentCanceled from './pages/PaymentCanceled';
+import OrderLookup from './pages/OrderLookup';
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();
@@ -183,6 +184,8 @@ const AppRoutes = () => {
       {/* Payment pages */}
       <Route path="/orders/:orderNumber/payment-success" element={<PaymentSuccess />} />
       <Route path="/orders/:orderNumber/payment-cancelled" element={<PaymentCanceled />} />
+      {/* Guest order lookup */}
+      <Route path="/order-lookup" element={<OrderLookup />} />
       {/* Páginas de políticas y legales */}
       <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
       <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />

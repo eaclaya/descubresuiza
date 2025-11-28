@@ -51,6 +51,34 @@ class OrderController extends Controller
     }
 
     /**
+     * Guest checkout - create order without authentication
+     */
+    public function guestStore(CreateOrderRequest $request)
+    {
+        $order = $this->orderService->createGuestOrder($request->validated());
+
+        return new OrderResource($order);
+    }
+
+    /**
+     * Guest order lookup by order number and email
+     */
+    public function guestShow(Request $request, string $orderNumber)
+    {
+        $request->validate([
+            'email' => 'required|email',
+        ]);
+
+        $order = Order::where('order_number', $orderNumber)
+            ->where('customer_email', $request->email)
+            ->whereNull('user_id')
+            ->with(['items.tour', 'payments'])
+            ->firstOrFail();
+
+        return new OrderResource($order);
+    }
+
+    /**
      * Cancel order
      */
     public function cancel(string $orderNumber)

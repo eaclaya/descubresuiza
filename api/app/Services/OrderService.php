@@ -113,6 +113,100 @@ class OrderService
     }
 
     /**
+     * Create a guest order (no user_id)
+     */
+    public function createGuestOrder(array $data): Order
+    {
+        return DB::transaction(function () use ($data) {
+            // Create order without user_id
+            $order = Order::create([
+                'user_id' => null,
+                'customer_name' => $data['customer_name'],
+                'customer_email' => $data['customer_email'],
+                'customer_phone' => $data['customer_phone'] ?? null,
+                'notes' => $data['notes'] ?? null,
+                'subtotal' => 0,
+                'tax' => 0,
+                'total' => 0,
+                'currency' => 'CHF',
+            ]);
+
+            $subtotal = 0;
+            $requiresDirectPayment = false;
+
+            // Create order items
+            foreach ($data['items'] as $itemData) {
+                $tour = \App\Models\Tour::with('pricing')->findOrFail($itemData['tour_id']);
+                $planType = $itemData['plan_type'] ?? 'group';
+
+                $pricingPlan = $this->resolvePricingPlan($tour->pricing, $planType);
+                $adultPrice = $pricingPlan?->adult_price ?? $pricingPlan?->regular_price ?? $tour->base_price;
+                $childPrice = $pricingPlan?->child_price ?? $adultPrice;
+                $requiresDirectPayment = $requiresDirectPayment || (bool)($pricingPlan?->allow_direct_payment);
+
+                $adults = max((int)($itemData['adults'] ?? $itemData['participants'] ?? 1), 1);
+                $children = max((int)($itemData['children'] ?? 0), 0);
+                $participants = $adults + $children;
+
+                $itemSubtotal = ($adultPrice * $adults) + ($childPrice * $children);
+
+                OrderItem::create([
+                    'order_id' => $order->id,
+                    'tour_id' => $tour->id,
+                    'plan_type' => $planType,
+                    'quantity' => 1,
+                    'unit_price' => $adultPrice,
+                    'adult_unit_price' => $adultPrice,
+                    'child_unit_price' => $childPrice,
+                    'subtotal' => $itemSubtotal,
+                    'tour_date' => $itemData['tour_date'],
+                    'participants' => $participants,
+                    'adults' => $adults,
+                    'children' => $children,
+                    'participant_details' => $itemData['participant_details'] ?? [],
+                    'pricing_breakdown' => [
+                        'plan_type' => $planType,
+                        'adult_price' => $adultPrice,
+                        'child_price' => $childPrice,
+                        'adults' => $adults,
+                        'children' => $children,
+                    ],
+                    'special_requests' => $itemData['special_requests'] ?? null,
+                ]);
+
+                $subtotal += $itemSubtotal;
+            }
+
+            $tax = 0;
+            $total = $subtotal;
+
+            $order->update([
+                'subtotal' => $subtotal,
+                'tax' => $tax,
+                'total' => $total,
+            ]);
+
+            $order = $order->load('items.tour');
+
+            // Auto-generate Stripe checkout for direct payment plans
+            if ($requiresDirectPayment) {
+                $paymentLink = $this->createStripePaymentLink($order);
+
+                $order->update([
+                    'status' => 'approved',
+                    'stripe_payment_link' => $paymentLink->url,
+                    'stripe_payment_intent_id' => $paymentLink->id,
+                    'payment_link_sent_at' => now(),
+                ]);
+            }
+
+            $this->notifyAdminsOfNewOrder($order);
+
+            return $order;
+        });
+    }
+
+    /**
      * Cancel an order
      */
     public function cancelOrder(Order $order): Order

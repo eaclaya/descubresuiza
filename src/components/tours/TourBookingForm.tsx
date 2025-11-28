@@ -114,23 +114,23 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
   };
 
   const isFormComplete = () => {
+    // Allow both authenticated users and guests with valid contact info
+    const hasValidContactInfo = !!customerName.trim() && !!customerEmail.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail);
     return (
-      !!user &&
       !!date &&
       !!planId &&
       !!planName &&
       (!maxParticipants || totalParticipants <= maxParticipants) &&
-      !!customerName.trim() &&
-      !!customerEmail.trim()
+      hasValidContactInfo
     );
   };
 
   const getIncompleteMessage = () => {
-    if (!user) return t('booking.loginRequired');
     if (!planId) return t('booking.selectPlan');
     if (!date) return t('booking.selectDateToContinue');
     if (maxParticipants && totalParticipants > maxParticipants) return t('booking.maxParticipantsError', { count: maxParticipants });
     if (!customerName.trim() || !customerEmail.trim()) return t('contact.form.fillRequiredFields');
+    if (customerEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) return 'Por favor, introduce un email válido';
     return '';
   };
 
@@ -166,16 +166,6 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
     setError(null);
     setSuccess(null);
 
-    if (!user) {
-      toast({
-        variant: 'destructive',
-        title: t('common.error'),
-        description: t('booking.loginRequired')
-      });
-      navigate('/login', { state: { from: location } });
-      return;
-    }
-
     const incompleteMessage = getIncompleteMessage();
     if (!isFormComplete() || !date) {
       setError(incompleteMessage || t('booking.selectPlan'));
@@ -210,12 +200,23 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
         ]
       };
 
-      const response = await apiClient.createOrder<any>(payload);
+      let response: any;
+
+      if (user) {
+        // Authenticated user - use regular order endpoint
+        response = await apiClient.createOrder<any>(payload);
+        if (user.id) {
+          queryClient.invalidateQueries({ queryKey: ['user-reservations', user.id] });
+        }
+      } else {
+        // Guest user - use guest order endpoint
+        response = await apiClient.createGuestOrder<any>(payload);
+        // Store email in session for order lookup
+        sessionStorage.setItem('guest_order_email', customerEmail.trim());
+      }
+
       const order = (response as any)?.data ?? response;
 
-      if (user?.id) {
-        queryClient.invalidateQueries({ queryKey: ['user-reservations', user.id] });
-      }
       setSuccess(t('booking.success'));
 
       if (order?.stripe_payment_link && allowDirectPayment) {
@@ -229,9 +230,14 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
 
       toast({
         title: t('booking.success'),
-        description: t('reservations.viewAvailableTours')
+        description: user ? t('reservations.viewAvailableTours') : 'Te enviaremos los detalles a tu email.'
       });
       setSpecialRequests('');
+
+      // Navigate to order confirmation for guests
+      if (!user && order?.order_number) {
+        navigate(`/orders/${order.order_number}/payment-success`);
+      }
     } catch (err: any) {
       const message = err?.message || t('booking.error');
       setError(message);
@@ -265,10 +271,11 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
         <Alert variant="default" className="bg-blue-50 border border-blue-200">
           <AlertCircle className="h-4 w-4 text-blue-700" />
           <AlertDescription className="text-sm text-blue-700">
-            {t('booking.loginRequired')}{' '}
+            Puedes reservar como invitado o{' '}
             <Link to="/login" className="underline font-medium text-blue-800">
-              {t('navigation.login')}
+              iniciar sesión
             </Link>
+            {' '}para acceder a tu historial de reservas.
           </AlertDescription>
         </Alert>
       )}

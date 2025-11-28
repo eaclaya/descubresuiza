@@ -48,7 +48,13 @@ Route::prefix('v1')->group(function () {
         });
     });
 
-    // Order routes (protected)
+    // Guest checkout routes (public)
+    Route::prefix('guest')->group(function () {
+        Route::post('/orders', [OrderController::class, 'guestStore'])->middleware('throttle:orders');
+        Route::get('/orders/{orderNumber}', [OrderController::class, 'guestShow']);
+    });
+
+    // Order routes (protected - for authenticated users)
     Route::middleware('auth:sanctum')->prefix('orders')->group(function () {
         Route::get('/', [OrderController::class, 'index']);
         Route::post('/', [OrderController::class, 'store'])->middleware('throttle:orders');

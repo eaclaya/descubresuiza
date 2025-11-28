@@ -196,6 +196,20 @@ class ApiClient {
     });
   }
 
+  // Guest order endpoints (no authentication required)
+  async createGuestOrder<T = any>(payload: CreateOrderPayload) {
+    return this.request<T>('/guest/orders', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async getGuestOrder<T = any>(orderNumber: string, email: string) {
+    return this.request<T>(`/guest/orders/${orderNumber}?email=${encodeURIComponent(email)}`, {
+      method: 'GET',
+    });
+  }
+
   // Booking endpoints
   async getBookings<T = any>(page?: number) {
     const query = page ? `?page=${page}` : '';

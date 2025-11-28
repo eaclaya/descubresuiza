@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Trash2, ShoppingBag, AlertCircle } from 'lucide-react';
+import { Trash2, ShoppingBag, AlertCircle, User, Mail, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Input } from '@/components/ui/input';
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Label } from '@/components/ui/label';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/components/AuthContext';
@@ -32,6 +34,11 @@ export default function Cart() {
   const [couponCode, setCouponCode] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
   const [discountAmount, setDiscountAmount] = useState(0);
+  const [checkoutMode, setCheckoutMode] = useState<'login' | 'guest'>('login');
+  const [guestName, setGuestName] = useState('');
+  const [guestEmail, setGuestEmail] = useState('');
+  const [guestPhone, setGuestPhone] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
   const { user } = useAuth();
@@ -129,37 +136,35 @@ export default function Cart() {
     }
   };
 
+  const buildOrderItems = () => {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const defaultDate = tomorrow.toISOString().slice(0, 10);
+
+    return cartItems
+      .map((item) => {
+        const tourId = Number(item.tourId);
+        if (Number.isNaN(tourId)) {
+          return null;
+        }
+        return {
+          tour_id: tourId,
+          tour_date: item.date ? item.date.slice(0, 10) : defaultDate,
+          participants: item.people || item.quantity || 1,
+          special_requests: item.special_requests || null,
+          participant_details: item.participant_details || []
+        };
+      })
+      .filter(Boolean) as Array<Record<string, any>>;
+  };
+
   const handleCheckout = async () => {
+    if (isSubmitting) return;
+
     try {
-      if (!user) {
-        toast({
-          title: 'Inicia sesión para continuar',
-          description: 'Necesitas una cuenta para completar tu reserva.',
-          variant: 'destructive'
-        });
-        navigate('/login');
-        return;
-      }
+      setIsSubmitting(true);
 
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      const defaultDate = tomorrow.toISOString().slice(0, 10);
-
-      const items = cartItems
-        .map((item) => {
-          const tourId = Number(item.tourId);
-          if (Number.isNaN(tourId)) {
-            return null;
-          }
-          return {
-            tour_id: tourId,
-            tour_date: item.date ? item.date.slice(0, 10) : defaultDate,
-            participants: item.people || item.quantity || 1,
-            special_requests: item.special_requests || null,
-            participant_details: item.participant_details || []
-          };
-        })
-        .filter(Boolean) as Array<Record<string, any>>;
+      const items = buildOrderItems();
 
       if (items.length === 0) {
         toast({
@@ -170,25 +175,66 @@ export default function Cart() {
         return;
       }
 
-      const response = await apiClient.createOrder<any>({
-        customer_name: user.name || user.email || 'Cliente',
-        customer_email: user.email,
-        customer_phone: user.profile?.phone || null,
-        notes: null,
-        items
-      });
+      let response: any;
+
+      if (user) {
+        // Authenticated checkout
+        response = await apiClient.createOrder<any>({
+          customer_name: user.name || user.email || 'Cliente',
+          customer_email: user.email,
+          customer_phone: user.profile?.phone || null,
+          notes: null,
+          items
+        });
+      } else {
+        // Guest checkout
+        if (!guestName.trim() || !guestEmail.trim()) {
+          toast({
+            title: 'Datos requeridos',
+            description: 'Por favor, completa tu nombre y email.',
+            variant: 'destructive'
+          });
+          return;
+        }
+
+        response = await apiClient.createGuestOrder<any>({
+          customer_name: guestName.trim(),
+          customer_email: guestEmail.trim(),
+          customer_phone: guestPhone.trim() || null,
+          notes: null,
+          items
+        });
+      }
 
       const order = (response as any)?.data || response;
 
+      // Clear cart after successful order
+      localStorage.removeItem('cart');
+      setCartItems([]);
+
       toast({
         title: 'Reserva creada',
-        description: 'Te enviaremos el enlace de pago una vez que confirmemos los detalles.'
+        description: order?.stripe_payment_link
+          ? 'Redirigiendo al pago...'
+          : 'Te enviaremos el enlace de pago una vez que confirmemos los detalles.'
       });
 
+      // If order has Stripe payment link, redirect to it
+      if (order?.stripe_payment_link) {
+        window.location.href = order.stripe_payment_link;
+        return;
+      }
+
       if (order?.order_number) {
+        // For guests, store email to allow order lookup
+        if (!user && guestEmail) {
+          sessionStorage.setItem('guest_order_email', guestEmail.trim());
+        }
         navigate(`/orders/${order.order_number}/payment-success`);
-      } else {
+      } else if (user) {
         navigate('/dashboard');
+      } else {
+        navigate('/');
       }
     } catch (error) {
       console.error('Error al procesar el pago:', error);
@@ -197,7 +243,13 @@ export default function Cart() {
         description: 'No se pudo procesar el pago. Por favor, inténtalo de nuevo.',
         variant: 'destructive'
       });
+    } finally {
+      setIsSubmitting(false);
     }
+  };
+
+  const isGuestFormValid = () => {
+    return guestName.trim().length > 0 && guestEmail.trim().length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail);
   };
 
   const formatDate = (dateString?: string) => {
@@ -375,11 +427,88 @@ export default function Cart() {
                         Cupón aplicado correctamente: 10% descuento
                       </div>
                     )}
+
+                    {/* Guest Checkout Section */}
+                    {!user && (
+                      <div className="pt-4">
+                        <Separator className="mb-4" />
+                        <Tabs value={checkoutMode} onValueChange={(v) => setCheckoutMode(v as 'login' | 'guest')}>
+                          <TabsList className="grid w-full grid-cols-2">
+                            <TabsTrigger value="login">Iniciar sesión</TabsTrigger>
+                            <TabsTrigger value="guest">Continuar como invitado</TabsTrigger>
+                          </TabsList>
+                          <TabsContent value="login" className="mt-4">
+                            <p className="text-sm text-gray-600 mb-3">
+                              Inicia sesión para acceder a tu historial de reservas y gestionar tus pedidos.
+                            </p>
+                            <Button
+                              variant="outline"
+                              className="w-full"
+                              onClick={() => navigate('/login', { state: { from: '/cart' } })}
+                            >
+                              Ir a iniciar sesión
+                            </Button>
+                          </TabsContent>
+                          <TabsContent value="guest" className="mt-4 space-y-3">
+                            <p className="text-sm text-gray-600 mb-2">
+                              Completa tu reserva sin necesidad de crear una cuenta.
+                            </p>
+                            <div className="space-y-2">
+                              <Label htmlFor="guest-name">Nombre completo *</Label>
+                              <div className="relative">
+                                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                                <Input
+                                  id="guest-name"
+                                  value={guestName}
+                                  onChange={(e) => setGuestName(e.target.value)}
+                                  placeholder="Tu nombre"
+                                  className="pl-10"
+                                  required
+                                />
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <Label htmlFor="guest-email">Email *</Label>
+                              <div className="relative">
+                                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                                <Input
+                                  id="guest-email"
+                                  type="email"
+                                  value={guestEmail}
+                                  onChange={(e) => setGuestEmail(e.target.value)}
+                                  placeholder="tu@email.com"
+                                  className="pl-10"
+                                  required
+                                />
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <Label htmlFor="guest-phone">Teléfono (opcional)</Label>
+                              <div className="relative">
+                                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                                <Input
+                                  id="guest-phone"
+                                  type="tel"
+                                  value={guestPhone}
+                                  onChange={(e) => setGuestPhone(e.target.value)}
+                                  placeholder="+41 XX XXX XX XX"
+                                  className="pl-10"
+                                />
+                              </div>
+                            </div>
+                          </TabsContent>
+                        </Tabs>
+                      </div>
+                    )}
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button className="w-full bg-red-600 hover:bg-red-700 text-white" onClick={handleCheckout} disabled={cartItems.length === 0}>
-                    Completar Compra
+                  <Button
+                    className="w-full bg-red-600 hover:bg-red-700 text-white"
+                    onClick={handleCheckout}
+                    disabled={cartItems.length === 0 || isSubmitting || (!user && checkoutMode === 'guest' && !isGuestFormValid())}
+                  >
+                    {isSubmitting ? 'Procesando...' : 'Completar Compra'}
                   </Button>
                 </CardFooter>
               </Card>
