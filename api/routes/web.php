@@ -6,6 +6,5 @@ Route::get('/', function () {
     return response()->json([
         'name' => 'Descubre Suiza API',
         'version' => '1.0.0',
-        'status' => 'active',
     ]);
 });

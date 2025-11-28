@@ -47,14 +47,6 @@ jobs:
             cd /var/www/descubresuiza/api
             composer install --no-dev --optimize-autoloader
 
-            if command -v npm >/dev/null 2>&1; then
-              npm install
-              npm run build
-            else
-              echo "❌ npm not found on the server. Install Node.js 20+ to build Filament assets."
-              exit 1
-            fi
-
             php artisan migrate --force
             php artisan config:cache
             php artisan route:cache
