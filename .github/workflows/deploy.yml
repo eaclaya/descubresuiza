@@ -37,7 +37,7 @@ jobs:
               git init
               git remote add origin git@github.com:${{ github.repository }}.git
               git fetch origin main
-              git checkout -f main
+              git checkout -f main || git checkout -f origin/main
             else
               git pull origin main
             fi
