@@ -5,6 +5,12 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      skip_tests:
+        description: 'Skip tests (emergency deploy only)'
+        required: false
+        default: 'false'
+        type: boolean
 
 env:
   NODE_VERSION: '20'
@@ -12,50 +18,87 @@ env:
   DEPLOY_BRANCH: 'main'
 
 jobs:
-  deploy:
-    name: Deploy to Production
+  # ===== JOB 1: TEST =====
+  test:
+    name: Run Tests
     runs-on: ubuntu-latest
+    if: ${{ github.event.inputs.skip_tests != 'true' }}
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: testing
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
 
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
 
-      # ===== DEPLOY API =====
-      - name: 🚀 Deploy API
-        uses: appleboy/ssh-action@v1.0.0
+      # ----- Frontend Tests -----
+      - name: 🔧 Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          script_stop: true
-          script: |
-            set -euxo pipefail
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
 
-            cd /var/www/descubresuiza
-            if [ ! -d .git ]; then
-              echo "ℹ️  No .git directory found in /var/www/descubresuiza. Bootstrapping git repo..."
-              git init
-              git remote add origin git@github.com:${{ github.repository }}.git
-              git fetch origin "${DEPLOY_BRANCH}"
-              git checkout -f "${DEPLOY_BRANCH}" || git checkout -f "origin/${DEPLOY_BRANCH}"
-            else
-              git pull origin "${DEPLOY_BRANCH}"
-            fi
+      - name: 📦 Install Frontend Dependencies
+        run: npm ci
 
-            mkdir -p /var/www/descubresuiza/frontend
+      - name: 🔍 Lint Frontend
+        run: npm run lint
 
-            cd /var/www/descubresuiza/api
-            composer install --no-dev --optimize-autoloader
+      - name: 🏗️ TypeScript Check
+        run: npx tsc --noEmit
 
-            php artisan migrate --force
-            php artisan config:cache
-            php artisan route:cache
-            php artisan view:cache
-            php artisan queue:restart
-            sudo systemctl restart php8.3-fpm
+      # ----- Backend Tests -----
+      - name: 🐘 Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: mbstring, pdo, pdo_pgsql, bcmath, gd, zip
+          coverage: none
 
-      # ===== BUILD & DEPLOY FRONTEND =====
+      - name: 📦 Install Composer Dependencies
+        working-directory: api
+        run: composer install --prefer-dist --no-progress
+
+      - name: 🔧 Setup Laravel
+        working-directory: api
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: 🧪 Run PHPUnit Tests
+        working-directory: api
+        env:
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          DB_DATABASE: testing
+          DB_USERNAME: postgres
+          DB_PASSWORD: password
+        run: php artisan test --parallel
+
+  # ===== JOB 2: BUILD FRONTEND =====
+  build-frontend:
+    name: Build Frontend
+    runs-on: ubuntu-latest
+    needs: test
+    if: ${{ always() && (needs.test.result == 'success' || github.event.inputs.skip_tests == 'true') }}
+
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
       - name: 🔧 Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -72,14 +115,155 @@ jobs:
           VITE_APP_URL: ${{ secrets.VITE_APP_URL }}
           VITE_STRIPE_PUBLISHABLE_KEY: ${{ secrets.VITE_STRIPE_PUBLISHABLE_KEY }}
 
-      - name: 📤 Deploy Frontend
+      - name: 📤 Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: dist/
+          retention-days: 1
+
+  # ===== JOB 3: DEPLOY =====
+  deploy:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    needs: build-frontend
+    environment: production
+
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 📥 Download Frontend Build
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: dist/
+
+      # ----- Step 1: Deploy Frontend First -----
+      - name: 🎨 Deploy Frontend
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT || 22 }}
+          port: ${{ secrets.SSH_PORT }}
           source: "dist/*"
           target: "/var/www/descubresuiza/frontend"
           strip_components: 1
           rm: true
+
+      # ----- Step 2: Deploy API After Frontend -----
+      - name: 🚀 Deploy API
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          DEPLOY_BRANCH: ${{ env.DEPLOY_BRANCH }}
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          envs: DEPLOY_BRANCH
+          script_stop: true
+          script: |
+            set -euxo pipefail
+
+            cd /var/www/descubresuiza
+
+            # Ensure git repo is clean and up-to-date
+            if [ ! -d .git ]; then
+              echo "ℹ️  Bootstrapping git repo..."
+              git init
+              git remote add origin git@github.com:${{ github.repository }}.git
+            fi
+
+            # Fetch and force-reset to ensure clean state
+            git fetch origin "${DEPLOY_BRANCH}"
+            git reset --hard "origin/${DEPLOY_BRANCH}"
+            git clean -fd
+
+            # Laravel deployment
+            cd /var/www/descubresuiza/api
+
+            # Install dependencies
+            composer install --no-dev --optimize-autoloader --no-interaction
+
+            # Run migrations
+            php artisan migrate --force
+
+            # Clear and rebuild caches
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+            php artisan event:cache
+
+            # Restart queue workers gracefully
+            php artisan queue:restart
+
+            # Reload PHP-FPM (graceful reload, not restart)
+            sudo systemctl reload php8.3-fpm
+
+      # ----- Step 3: Health Check -----
+      - name: 🏥 Health Check - API
+        run: |
+          echo "Waiting for services to stabilize..."
+          sleep 5
+
+          # Check API health endpoint
+          response=$(curl -s -o /dev/null -w "%{http_code}" "${{ secrets.VITE_API_URL }}/health" || echo "000")
+          if [ "$response" != "200" ]; then
+            echo "❌ API health check failed with status: $response"
+            exit 1
+          fi
+          echo "✅ API health check passed"
+
+      - name: 🏥 Health Check - Frontend
+        run: |
+          # Check frontend is serving
+          response=$(curl -s -o /dev/null -w "%{http_code}" "${{ secrets.VITE_APP_URL }}" || echo "000")
+          if [ "$response" != "200" ]; then
+            echo "❌ Frontend health check failed with status: $response"
+            exit 1
+          fi
+          echo "✅ Frontend health check passed"
+
+      # ----- Step 4: Tag Release -----
+      - name: 🏷️ Tag Release
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          TAG="deploy-$(date +'%Y%m%d-%H%M%S')"
+          git tag -a "$TAG" -m "Production deployment at $(date)"
+          git push origin "$TAG"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ===== JOB 4: NOTIFY =====
+  notify:
+    name: Notify Deployment Status
+    runs-on: ubuntu-latest
+    needs: [test, build-frontend, deploy]
+    if: always()
+
+    steps:
+      - name: 📢 Deployment Status
+        run: |
+          if [ "${{ needs.deploy.result }}" == "success" ]; then
+            echo "✅ Deployment completed successfully!"
+            echo "📦 Commit: ${{ github.sha }}"
+            echo "👤 Triggered by: ${{ github.actor }}"
+          else
+            echo "❌ Deployment failed!"
+            echo "Test result: ${{ needs.test.result }}"
+            echo "Build result: ${{ needs.build-frontend.result }}"
+            echo "Deploy result: ${{ needs.deploy.result }}"
+          fi
+
+      # Uncomment to enable Slack notifications
+      # - name: 📢 Slack Notification
+      #   if: always()
+      #   uses: 8398a7/action-slack@v3
+      #   with:
+      #     status: ${{ needs.deploy.result }}
+      #     fields: repo,message,commit,author,action,eventName,workflow
+      #   env:
+      #     SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
