@@ -27,12 +27,24 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT || 22 }}
+          script_stop: true
           script: |
-            cd /var/www/descubresuiza/api
+            set -euo pipefail
+
+            cd /var/www/descubresuiza
             git pull origin main
+
+            cd /var/www/descubresuiza/api
             composer install --no-dev --optimize-autoloader
-            npm install
-            npm run build
+
+            if command -v npm >/dev/null 2>&1; then
+              npm install
+              npm run build
+            else
+              echo "❌ npm not found on the server. Install Node.js 20+ to build Filament assets."
+              exit 1
+            fi
+
             php artisan migrate --force
             php artisan config:cache
             php artisan route:cache
