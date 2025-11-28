@@ -101,11 +101,8 @@ jobs:
             fi
 
             # Ensure origin remote is configured correctly
-            if git remote get-url origin &>/dev/null; then
-              git remote set-url origin git@github.com:eaclaya/descubresuiza.git
-            else
-              git remote add origin git@github.com:eaclaya/descubresuiza.git
-            fi
+            git remote remove origin 2>/dev/null || true
+            git remote add origin git@github.com:eaclaya/descubresuiza.git
 
             # Fetch and force-reset to ensure clean state
             git fetch origin "${DEPLOY_BRANCH}"
