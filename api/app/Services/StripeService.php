@@ -59,13 +59,44 @@ class StripeService
      */
     public function handlePaymentSuccess(PaymentIntent $paymentIntent): void
     {
-        $payment = Payment::where('stripe_payment_intent_id', $paymentIntent->id)->firstOrFail();
-        $order = $payment->order;
+        $payment = Payment::where('stripe_payment_intent_id', $paymentIntent->id)->first();
+        $metadata = $paymentIntent->metadata ? $paymentIntent->metadata->toArray() : [];
+        $order = $payment?->order;
+
+        // Create payment record on the fly for checkout sessions that didn't pre-create one
+        if (!$payment) {
+            $order = $order
+                ?? (!empty($metadata['order_id']) ? Order::find($metadata['order_id']) : null)
+                ?? (!empty($metadata['order_number']) ? Order::where('order_number', $metadata['order_number'])->first() : null);
+
+            if (!$order) {
+                Log::error('Payment intent succeeded but no matching order/payment found', [
+                    'payment_intent_id' => $paymentIntent->id,
+                    'metadata' => $metadata,
+                ]);
+                return;
+            }
+
+            $payment = Payment::create([
+                'order_id' => $order->id,
+                'stripe_payment_intent_id' => $paymentIntent->id,
+                'stripe_charge_id' => $paymentIntent->latest_charge,
+                'amount' => (($paymentIntent->amount_received ?? $paymentIntent->amount) ?? 0) / 100,
+                'currency' => strtoupper($paymentIntent->currency ?? $order->currency),
+                'status' => 'pending',
+                'payment_method' => $paymentIntent->payment_method_types[0] ?? 'card',
+                'payment_method_details' => [
+                    'type' => $paymentIntent->payment_method_types[0] ?? 'card',
+                ],
+                'stripe_metadata' => $metadata,
+            ]);
+        }
 
         // Update payment
         $payment->update([
             'status' => 'paid',
             'stripe_charge_id' => $paymentIntent->latest_charge,
+            'payment_method' => $paymentIntent->payment_method_types[0] ?? $payment->payment_method,
             'payment_method_details' => [
                 'type' => $paymentIntent->payment_method_types[0] ?? 'card',
             ],
@@ -75,6 +106,9 @@ class StripeService
         $order->update([
             'payment_status' => 'paid',
             'status' => 'confirmed',
+            'payment_method' => 'stripe',
+            'stripe_payment_intent_id' => $order->stripe_payment_intent_id ?? $paymentIntent->id,
+            'paid_at' => $order->paid_at ?? now(),
         ]);
 
         // Trigger events

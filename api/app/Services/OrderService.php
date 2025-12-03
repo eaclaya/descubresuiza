@@ -320,6 +320,14 @@ class OrderService
                 'order_number' => $order->order_number,
                 'order_id' => $order->id,
             ],
+            'payment_intent_data' => [
+                'metadata' => [
+                    'order_number' => $order->order_number,
+                    'order_id' => $order->id,
+                    'customer_email' => $order->customer_email,
+                ],
+                'description' => "Order #{$order->order_number} - {$order->customer_name}",
+            ],
         ]);
 
         return $session;
