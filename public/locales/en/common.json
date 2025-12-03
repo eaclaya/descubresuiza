@@ -206,7 +206,7 @@
   "footer": {
     "title": "Discover Switzerland",
     "description": "Customized tours to discover the beauty and culture of Switzerland with expert Spanish-speaking guides. Creating unique experiences in the heart of Europe since 2019.",
-    "address": "Wilenstrasse 36, 9532 Rickenbach (Thurgau), Switzerland",
+    "address": "Hintergasse 2, 9532 Rickenbach Thurgau, Switzerland",
     "schedule": "Mon-Fri: 9:00-18:00 | Sat: 10:00-14:00",
     "popularTours": "Popular Tours",
     "zurich": "Zurich Tour",
@@ -809,12 +809,7 @@
         "Activities and admissions included",
         "Exclusive multilingual guide for all 3 days"
       ],
-      "activities": [
-        "Cultural visits",
-        "Mountain adventure",
-        "Gastronomy",
-        "Photography"
-      ],
+      "activities": ["Cultural visits", "Mountain adventure", "Gastronomy", "Photography"],
       "faq": [
         {
           "question": "Where do you stay during the 3 days?",
@@ -834,9 +829,18 @@
         }
       ],
       "stops": [
-        { "title": "Day 1: Zurich Tour", "description": "We start the 3-day program with a complete visit of Zurich and surroundings. We’ll see the impressive Rhine Falls, walk through the Zurich old town, and enjoy a delicious experience at the Lindt chocolate factory." },
-        { "title": "Day 2: Swiss Alps Tour", "description": "The second day we adventure into the majestic Swiss Alps. We’ll visit crystal-clear Lake Lungern, Giessbach Falls, the charming village of Grindelwald and the breathtaking Lauterbrunnen Valley with its 72 waterfalls." },
-        { "title": "Day 3: Appenzell Tour", "description": "We finish the 3-day program discovering authentic rural Switzerland in Appenzell. Enjoy the thrilling Kronberg alpine slide, visit the picturesque town, tour the traditional local brewery and end with a sweet experience at the chocolate museum." }
+        {
+          "title": "Day 1: Zurich Tour",
+          "description": "We start the 3-day program with a complete visit of Zurich and surroundings. We’ll see the impressive Rhine Falls, walk through the Zurich old town, and enjoy a delicious experience at the Lindt chocolate factory."
+        },
+        {
+          "title": "Day 2: Swiss Alps Tour",
+          "description": "The second day we adventure into the majestic Swiss Alps. We’ll visit crystal-clear Lake Lungern, Giessbach Falls, the charming village of Grindelwald and the breathtaking Lauterbrunnen Valley with its 72 waterfalls."
+        },
+        {
+          "title": "Day 3: Appenzell Tour",
+          "description": "We finish the 3-day program discovering authentic rural Switzerland in Appenzell. Enjoy the thrilling Kronberg alpine slide, visit the picturesque town, tour the traditional local brewery and end with a sweet experience at the chocolate museum."
+        }
       ],
       "includedServices": [
         "Wi-Fi onboard",
@@ -846,13 +850,7 @@
         "All admissions mentioned in the itinerary",
         "Complimentary bottled water"
       ],
-      "notIncludedServices": [
-        "Meals (lunch, dinner, breakfast)",
-        "Optional cable cars",
-        "Guide’s gratuity",
-        "Accommodation",
-        "Travel insurance"
-      ]
+      "notIncludedServices": ["Meals (lunch, dinner, breakfast)", "Optional cable cars", "Guide’s gratuity", "Accommodation", "Travel insurance"]
     }
   },
   "personalized": {

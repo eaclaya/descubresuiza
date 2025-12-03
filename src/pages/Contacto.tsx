@@ -1,13 +1,13 @@
-import { useState, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
-import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin, Clock, Send, User, Calendar, Loader2, Check } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
-import { useSearchParams, useNavigate } from "react-router-dom";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { useTranslation, Trans } from "react-i18next";
-import { apiClient } from "@/lib/api-client";
+import { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
+import Footer from '@/components/Footer';
+import { Button } from '@/components/ui/button';
+import { Mail, Phone, MapPin, Clock, Send, User, Calendar, Loader2, Check } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import { useSearchParams, useNavigate } from 'react-router-dom';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { useTranslation, Trans } from 'react-i18next';
+import { apiClient } from '@/lib/api-client';
 
 interface FormState {
   nombre: string;
@@ -23,13 +23,13 @@ const Contacto = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState<FormState>({
-    nombre: "",
-    email: "",
-    telefono: "",
-    fecha_viaje: "",
-    tour_interes: "",
-    mensaje: "",
-    num_personas: "1",
+    nombre: '',
+    email: '',
+    telefono: '',
+    fecha_viaje: '',
+    tour_interes: '',
+    mensaje: '',
+    num_personas: '1'
   });
   const [formError, setFormError] = useState<string | null>(null);
   const [submission, setSubmission] = useState<{ id?: string; status: string }>({
@@ -38,25 +38,25 @@ const Contacto = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const { t } = useTranslation();
-  
+
   // Obtener parámetros de URL si se viene desde un tour
   const [searchParams] = useSearchParams();
-  
+
   useEffect(() => {
     // Pre-rellenar el formulario si hay parámetros en la URL
-    const tourId = searchParams.get("tourId");
-    const tourTitle = searchParams.get("tourTitle");
-    const date = searchParams.get("date");
-    const planType = searchParams.get("planType");
-    const planName = searchParams.get("planName");
-    const numPeople = searchParams.get("numPeople");
-    
+    const tourId = searchParams.get('tourId');
+    const tourTitle = searchParams.get('tourTitle');
+    const date = searchParams.get('date');
+    const planType = searchParams.get('planType');
+    const planName = searchParams.get('planName');
+    const numPeople = searchParams.get('numPeople');
+
     if (tourTitle) {
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
         tour_interes: tourTitle,
-        fecha_viaje: date || "",
-        num_personas: numPeople || "1",
+        fecha_viaje: date || '',
+        num_personas: numPeople || '1',
         mensaje: planName ? t('booking.interestedInPlan', { planName, tourTitle }) : prev.mensaje
       }));
     }
@@ -66,7 +66,7 @@ const Contacto = () => {
     const { id, value } = e.target;
     setFormData({
       ...formData,
-      [id]: value,
+      [id]: value
     });
   };
 
@@ -74,52 +74,46 @@ const Contacto = () => {
     e.preventDefault();
     setIsSubmitting(true);
     setFormError(null); // Limpiar errores previos
-    
+
     try {
-      const tourId = searchParams.get("tourId") || null;
-      const planName = searchParams.get("planName") || null;
-      
+      const tourId = searchParams.get('tourId') || null;
+      const planName = searchParams.get('planName') || null;
+
       // Validar el formulario
       if (!formData.nombre.trim() || !formData.email.trim() || !formData.mensaje.trim()) {
         toast({
           title: t('common.error'),
           description: t('contact.form.fillRequiredFields'),
-          variant: "destructive"
+          variant: 'destructive'
         });
         setIsSubmitting(false);
         return;
       }
-      
-      const subjectParts = [
-        formData.tour_interes?.trim(),
-        planName?.trim(),
-      ].filter(Boolean);
+
+      const subjectParts = [formData.tour_interes?.trim(), planName?.trim()].filter(Boolean);
       const subject =
-        subjectParts.join(" - ") ||
-        t("contact.form.defaultSubject", {
-          defaultValue: "Consulta de contacto desde Descubre Suiza",
+        subjectParts.join(' - ') ||
+        t('contact.form.defaultSubject', {
+          defaultValue: 'Consulta de contacto desde Descubre Suiza'
         });
 
       const additionalDetails = [
         formData.telefono && `Teléfono: ${formData.telefono}`,
         formData.fecha_viaje && `Fecha de viaje: ${formData.fecha_viaje}`,
         formData.tour_interes && `Tour de interés: ${formData.tour_interes}`,
-        formData.num_personas &&
-          `Número de personas: ${formData.num_personas}`,
+        formData.num_personas && `Número de personas: ${formData.num_personas}`,
         tourId && `ID del tour: ${tourId}`,
-        planName && `Plan seleccionado: ${planName}`,
+        planName && `Plan seleccionado: ${planName}`
       ]
         .filter(Boolean)
-        .join("\n");
+        .join('\n');
 
       const payload = {
         name: formData.nombre.trim(),
         email: formData.email.trim(),
         phone: formData.telefono?.trim() || null,
         subject,
-        message: additionalDetails
-          ? `${formData.mensaje}\n\nInformación adicional:\n${additionalDetails}`
-          : formData.mensaje,
+        message: additionalDetails ? `${formData.mensaje}\n\nInformación adicional:\n${additionalDetails}` : formData.mensaje
       };
 
       const result = await apiClient.submitContactForm<{
@@ -127,14 +121,13 @@ const Contacto = () => {
         id?: number;
         message?: string;
       }>(payload);
-      
-      const contactId =
-        result?.data?.id?.toString() || result?.id?.toString();
+
+      const contactId = result?.data?.id?.toString() || result?.id?.toString();
 
       if (contactId) {
         setSubmission({
           id: contactId,
-          status: "success",
+          status: 'success'
         });
       }
 
@@ -142,15 +135,15 @@ const Contacto = () => {
       toast({
         title: t('contact.form.messageSent'),
         description: t('contact.form.willContactSoon'),
-        variant: "default"
+        variant: 'default'
       });
 
       // Redirigir después de 3 segundos
       setTimeout(() => {
-        navigate("/");
+        navigate('/');
       }, 3000);
     } catch (error) {
-      console.error("Error enviando formulario:", error);
+      console.error('Error enviando formulario:', error);
       setFormError(error instanceof Error ? error.message : t('contact.form.errorOccurred'));
       setSubmission({
         status: 'error'
@@ -158,36 +151,33 @@ const Contacto = () => {
       toast({
         title: t('common.error'),
         description: error instanceof Error ? error.message : t('contact.form.couldNotSend'),
-        variant: "destructive"
+        variant: 'destructive'
       });
     } finally {
       setIsSubmitting(false);
     }
   };
-  
+
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>{t('contact.title')} | Discover Switzerland</title>
         <meta name="description" content={t('contact.metaDescription')} />
       </Helmet>
-      
-      
+
       <main className="flex-grow">
         <section className="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white py-[80px]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h1 className="text-4xl font-bold text-red-600 mb-4">{t('contact.title')}</h1>
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                {t('contact.subtitle')}
-              </p>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">{t('contact.subtitle')}</p>
             </div>
-            
+
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               <div>
                 <div className="bg-white rounded-xl shadow-sm p-8 mb-8">
                   <h2 className="text-2xl font-bold mb-6">{t('contact.form.sendMessage')}</h2>
-                  
+
                   {formSubmitted ? (
                     <div className="bg-green-50 border border-green-200 text-green-700 p-6 rounded-lg mb-4 flex flex-col items-center">
                       <div className="h-16 w-16 rounded-full bg-green-100 flex items-center justify-center mb-4">
@@ -195,7 +185,7 @@ const Contacto = () => {
                       </div>
                       <p className="font-medium text-lg mb-2">{t('contact.form.success')}</p>
                       <p className="text-sm text-center mb-4">{t('contact.form.willContactSoon')}</p>
-                      
+
                       {submission.id && (
                         <div className="w-full mt-2 p-3 bg-green-100 rounded-md">
                           <p className="text-xs text-center">
@@ -203,7 +193,7 @@ const Contacto = () => {
                           </p>
                         </div>
                       )}
-                      
+
                       <div className="mt-4">
                         <p className="text-xs text-center">{t('contact.form.redirectingToHome')}</p>
                       </div>
@@ -215,19 +205,22 @@ const Contacto = () => {
                           <AlertDescription>{formError}</AlertDescription>
                         </Alert>
                       )}
-                      
+
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
-                          <label htmlFor="nombre" className="block text-sm font-medium text-gray-700 mb-1">{t('contact.form.name')}<span className="text-red-600">*</span></label>
+                          <label htmlFor="nombre" className="block text-sm font-medium text-gray-700 mb-1">
+                            {t('contact.form.name')}
+                            <span className="text-red-600">*</span>
+                          </label>
                           <div className="relative">
                             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                               <User className="h-5 w-5 text-gray-400" />
                             </div>
-                            <input 
-                              type="text" 
-                              id="nombre" 
-                              required 
-                              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                            <input
+                              type="text"
+                              id="nombre"
+                              required
+                              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
                               placeholder={t('contact.form.namePlaceholder')}
                               value={formData.nombre}
                               onChange={handleInputChange}
@@ -235,16 +228,19 @@ const Contacto = () => {
                           </div>
                         </div>
                         <div>
-                          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">{t('contact.form.email')}<span className="text-red-600">*</span></label>
+                          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                            {t('contact.form.email')}
+                            <span className="text-red-600">*</span>
+                          </label>
                           <div className="relative">
                             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                               <Mail className="h-5 w-5 text-gray-400" />
                             </div>
-                            <input 
-                              type="email" 
-                              id="email" 
-                              required 
-                              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                            <input
+                              type="email"
+                              id="email"
+                              required
+                              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
                               placeholder={t('contact.form.emailPlaceholder')}
                               value={formData.email}
                               onChange={handleInputChange}
@@ -252,18 +248,20 @@ const Contacto = () => {
                           </div>
                         </div>
                       </div>
-                      
+
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
-                          <label htmlFor="telefono" className="block text-sm font-medium text-gray-700 mb-1">{t('contact.form.phone')}</label>
+                          <label htmlFor="telefono" className="block text-sm font-medium text-gray-700 mb-1">
+                            {t('contact.form.phone')}
+                          </label>
                           <div className="relative">
                             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                               <Phone className="h-5 w-5 text-gray-400" />
                             </div>
-                            <input 
-                              type="tel" 
-                              id="telefono" 
-                              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                            <input
+                              type="tel"
+                              id="telefono"
+                              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
                               placeholder="+41 783091813"
                               value={formData.telefono}
                               onChange={handleInputChange}
@@ -271,15 +269,17 @@ const Contacto = () => {
                           </div>
                         </div>
                         <div>
-                          <label htmlFor="fecha_viaje" className="block text-sm font-medium text-gray-700 mb-1">{t('contact.form.travelDate')}</label>
+                          <label htmlFor="fecha_viaje" className="block text-sm font-medium text-gray-700 mb-1">
+                            {t('contact.form.travelDate')}
+                          </label>
                           <div className="relative">
                             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                               <Calendar className="h-5 w-5 text-gray-400" />
                             </div>
-                            <input 
-                              type="text" 
-                              id="fecha_viaje" 
-                              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                            <input
+                              type="text"
+                              id="fecha_viaje"
+                              className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
                               placeholder={t('contact.form.monthYear')}
                               value={formData.fecha_viaje}
                               onChange={handleInputChange}
@@ -287,11 +287,13 @@ const Contacto = () => {
                           </div>
                         </div>
                       </div>
-                      
+
                       <div className="mb-4">
-                        <label htmlFor="tour_interes" className="block text-sm font-medium text-gray-700 mb-1">{t('contact.form.tourInterest')}</label>
-                        <select 
-                          id="tour_interes" 
+                        <label htmlFor="tour_interes" className="block text-sm font-medium text-gray-700 mb-1">
+                          {t('contact.form.tourInterest')}
+                        </label>
+                        <select
+                          id="tour_interes"
                           className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
                           value={formData.tour_interes}
                           onChange={handleInputChange}
@@ -307,32 +309,37 @@ const Contacto = () => {
                           <option value="fotografias">{t('servicesMenu.photoSessions')}</option>
                         </select>
                       </div>
-                      
+
                       <div className="mb-4">
-                        <label htmlFor="num_personas" className="block text-sm font-medium text-gray-700 mb-1">{t('booking.peopleCount')}</label>
-                        <input 
-                          type="number" 
-                          id="num_personas" 
-                          min="1" 
-                          className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                        <label htmlFor="num_personas" className="block text-sm font-medium text-gray-700 mb-1">
+                          {t('booking.peopleCount')}
+                        </label>
+                        <input
+                          type="number"
+                          id="num_personas"
+                          min="1"
+                          className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
                           value={formData.num_personas}
                           onChange={handleInputChange}
                         />
                       </div>
-                      
+
                       <div className="mb-6">
-                        <label htmlFor="mensaje" className="block text-sm font-medium text-gray-700 mb-1">{t('contact.form.message')}<span className="text-red-600">*</span></label>
-                        <textarea 
-                          id="mensaje" 
-                          rows={4} 
-                          required 
-                          className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500" 
+                        <label htmlFor="mensaje" className="block text-sm font-medium text-gray-700 mb-1">
+                          {t('contact.form.message')}
+                          <span className="text-red-600">*</span>
+                        </label>
+                        <textarea
+                          id="mensaje"
+                          rows={4}
+                          required
+                          className="block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:ring-red-500 focus:border-red-500"
                           placeholder={t('contact.form.messagePlaceholder')}
                           value={formData.mensaje}
                           onChange={handleInputChange}
                         ></textarea>
                       </div>
-                      
+
                       <div className="flex items-start mb-6">
                         <div className="flex items-center h-5">
                           <input id="terminos" type="checkbox" required className="focus:ring-red-500 h-4 w-4 text-red-600 border-gray-300 rounded" />
@@ -342,15 +349,15 @@ const Contacto = () => {
                             <Trans
                               i18nKey="contact.form.acceptPrivacyPolicy"
                               components={{
-                                privacyLink: <a href="/politica-privacidad" className="text-red-600 hover:underline" target="_blank" rel="noopener" />,
+                                privacyLink: <a href="/politica-privacidad" className="text-red-600 hover:underline" target="_blank" rel="noopener" />
                               }}
                             />
                           </label>
                         </div>
                       </div>
-                      
-                      <Button 
-                        type="submit" 
+
+                      <Button
+                        type="submit"
                         className="w-full bg-red-600 hover:bg-red-700 text-white py-3 flex items-center justify-center"
                         disabled={isSubmitting}
                       >
@@ -370,7 +377,7 @@ const Contacto = () => {
                   )}
                 </div>
               </div>
-              
+
               <div>
                 <div className="bg-white rounded-xl shadow-sm p-8 mb-8">
                   <h2 className="text-2xl font-bold mb-6">{t('contact.contactInfo.title')}</h2>
@@ -382,10 +389,12 @@ const Contacto = () => {
                       <div>
                         <h3 className="font-semibold text-lg">{t('contact.contactInfo.phone')}</h3>
                         <p className="text-gray-600">{t('contact.contactInfo.weekdayHours')}</p>
-                        <a href="tel:+41783091813" className="text-red-600 hover:underline font-medium">+41 783091813</a>
+                        <a href="tel:+41783091813" className="text-red-600 hover:underline font-medium">
+                          +41 783091813
+                        </a>
                       </div>
                     </div>
-                    
+
                     <div className="flex items-start">
                       <div className="bg-red-100 rounded-full p-3 text-red-600 mr-4">
                         <Mail className="w-6 h-6" />
@@ -393,21 +402,23 @@ const Contacto = () => {
                       <div>
                         <h3 className="font-semibold text-lg">{t('contact.contactInfo.email')}</h3>
                         <p className="text-gray-600">{t('contact.contactInfo.responseTime')}</p>
-                        <a href="mailto:info@descubresuiza.com" className="text-red-600 hover:underline font-medium">info@descubresuiza.com</a>
+                        <a href="mailto:info@descubresuiza.com" className="text-red-600 hover:underline font-medium">
+                          info@descubresuiza.com
+                        </a>
                       </div>
                     </div>
-                    
+
                     <div className="flex items-start">
                       <div className="bg-red-100 rounded-full p-3 text-red-600 mr-4">
                         <MapPin className="w-6 h-6" />
                       </div>
                       <div>
                         <h3 className="font-semibold text-lg">{t('contact.contactInfo.headquarters')}</h3>
-                        <p className="text-gray-600">Wilenstrasse 36</p>
-                        <p className="text-gray-600">9532 Rickenbach (Thurgau), {t('contact.contactInfo.switzerland')}</p>
+                        <p className="text-gray-600">Hintergasse 2 </p>
+                        <p className="text-gray-600">9532 Rickenbach Thurgau, {t('contact.contactInfo.switzerland')}</p>
                       </div>
                     </div>
-                    
+
                     <div className="flex items-start">
                       <div className="bg-red-100 rounded-full p-3 text-red-600 mr-4">
                         <Clock className="w-6 h-6" />
@@ -425,11 +436,10 @@ const Contacto = () => {
           </div>
         </section>
       </main>
-      
+
       <Footer />
     </div>
   );
 };
-
 
 export default Contacto;

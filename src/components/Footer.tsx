@@ -1,7 +1,6 @@
-
-import { Phone, Mail, MapPin, Clock, Facebook, Twitter, Instagram, Youtube, CreditCard, Shield, Award } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { Phone, Mail, MapPin, Clock, Facebook, Twitter, Instagram, Youtube, CreditCard, Shield, Award } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -19,11 +18,13 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center text-sm text-gray-600 gap-2 group">
                 <Phone className="w-4 h-4 text-gray-400 group-hover:text-[#e30613] transition" />
-                <span>+41766242662</span>
+                <span>+41783091813</span>
               </div>
               <div className="flex items-center text-sm text-gray-600 gap-2 group">
                 <Mail className="w-4 h-4 text-gray-400 group-hover:text-[#e30613] transition" />
-                <a href="mailto:info@descubresuiza.com" className="hover:text-[#e30613] underline underline-offset-4 transition">{t("footer.email", "info@descubresuiza.com")}</a>
+                <a href="mailto:info@descubresuiza.com" className="hover:text-[#e30613] underline underline-offset-4 transition">
+                  {t('footer.email', 'info@descubresuiza.com')}
+                </a>
               </div>
               <div className="flex items-center text-sm text-gray-600 gap-2 group">
                 <MapPin className="w-4 h-4 text-gray-400 group-hover:text-[#e30613] transition" />
@@ -39,22 +40,51 @@ const Footer = () => {
           <div>
             <h4 className="text-sm font-semibold uppercase text-[#c10016] mb-4 tracking-wide">{t('footer.popularTours')}</h4>
             <ul className="space-y-2">
-              <li><Link to="/tours/zurich" className="footer-link">{t('footer.zurich')}</Link></li>
-              <li><Link to="/tours/alpes" className="footer-link">{t('footer.alps')}</Link></li>
-              <li><Link to="/tours/appenzell" className="footer-link">{t('footer.appenzell')}</Link></li>
-              <li><Link to="/tours/pack" className="footer-link">{t('footer.combined')}</Link></li>
-              <li><Link to="/tours/personalizado" className="footer-link">{t('footer.customTour')}</Link></li>
-              <li><Link to="/flota" className="footer-link">{t('footer.fleet')}</Link></li>
+              <li>
+                <Link to="/tours/zurich" className="footer-link">
+                  {t('footer.zurich')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/tours/alpes" className="footer-link">
+                  {t('footer.alps')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/tours/appenzell" className="footer-link">
+                  {t('footer.appenzell')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/tours/personalizado" className="footer-link">
+                  {t('footer.customTour')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/flota" className="footer-link">
+                  {t('footer.fleet')}
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
-            <h4 className="text-sm font-semibold uppercase text-[#c10016] mb-4 tracking-wide">{t("footer.services")}</h4>
+            <h4 className="text-sm font-semibold uppercase text-[#c10016] mb-4 tracking-wide">{t('footer.services')}</h4>
             <ul className="space-y-2">
-              <li><Link to="/servicios/traslados" className="footer-link">{t("footer.transfers")}</Link></li>
-              <li><Link to="/servicios/fotografias" className="footer-link">{t("footer.photographies")}</Link></li>
-              <li><Link to="/servicios/guias" className="footer-link">{t("footer.guides")}</Link></li>
-              <li><Link to="/experiencias" className="footer-link">{t("footer.experiences")}</Link></li>
-              <li><Link to="/contacto" className="footer-link">{t("footer.contact")}</Link></li>
+              <li>
+                <Link to="/servicios/traslados" className="footer-link">
+                  {t('footer.transfers')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/experiencias" className="footer-link">
+                  {t('footer.experiences')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/contacto" className="footer-link">
+                  {t('footer.contact')}
+                </Link>
+              </li>
               <li>
                 <a
                   href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html"
@@ -62,22 +92,46 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="footer-link"
                 >
-                  {t("footer.tripadvisorReviews")}
+                  {t('footer.tripadvisorReviews')}
                 </a>
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="text-sm font-semibold uppercase text-[#c10016] mb-4 tracking-wide">{t("footer.quickLinks")}</h4>
+            <h4 className="text-sm font-semibold uppercase text-[#c10016] mb-4 tracking-wide">{t('footer.quickLinks')}</h4>
             <ul className="space-y-2">
               {/* <li><Link to="/sobre-nosotros" className="footer-link">{t("footer.aboutUs")}</Link></li> */} {/* Temporalmente oculto */}
               {/* <li><Link to="/nuestro-equipo" className="footer-link">{t("footer.team")}</Link></li> */} {/* Temporalmente oculto */}
-              <li><Link to="/faq" className="footer-link">{t("footer.faq")}</Link></li>
-              <li><Link to="/testimonios" className="footer-link">{t("footer.testimonials")}</Link></li>
-              <li><Link to="/contacto" className="footer-link">{t("footer.contact")}</Link></li>
-              <li><Link to="/terminos-condiciones" className="footer-link">{t("footer.termsAndConditions")}</Link></li>
-              <li><Link to="/politica-privacidad" className="footer-link">{t("footer.privacyPolicy")}</Link></li>
-              <li><Link to="/politica-cookies" className="footer-link">{t("footer.cookiePolicy")}</Link></li>
+              <li>
+                <Link to="/faq" className="footer-link">
+                  {t('footer.faq')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/testimonios" className="footer-link">
+                  {t('footer.testimonials')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/contacto" className="footer-link">
+                  {t('footer.contact')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/terminos-condiciones" className="footer-link">
+                  {t('footer.termsAndConditions')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/politica-privacidad" className="footer-link">
+                  {t('footer.privacyPolicy')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/politica-cookies" className="footer-link">
+                  {t('footer.cookiePolicy')}
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
@@ -117,13 +171,25 @@ const Footer = () => {
             <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Twitter">
               <Twitter className="w-5 h-5" />
             </a>
-            <a href="https://www.instagram.com/descubre_suiza/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Instagram">
+            <a
+              href="https://www.instagram.com/descubre_suiza/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-link"
+              aria-label="Instagram"
+            >
               <Instagram className="w-5 h-5" />
             </a>
             <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="YouTube">
               <Youtube className="w-5 h-5" />
             </a>
-            <a href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="TripAdvisor">
+            <a
+              href="https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-link"
+              aria-label="TripAdvisor"
+            >
               <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor">
                 <path d="M12.006 14.793c-1.472 0-2.668-1.195-2.668-2.668s1.196-2.668 2.668-2.668c1.473 0 2.669 1.195 2.669 2.668s-1.196 2.668-2.669 2.668zm0-7.735c-2.788 0-5.067 2.279-5.067 5.067s2.279 5.066 5.067 5.066c2.789 0 5.067-2.277 5.067-5.066s-2.278-5.067-5.067-5.067zm8.87 6.917c-1.703-1.703-1.703-4.454 0-6.156-1.704 1.703-4.454 1.703-6.157 0 1.703 1.703 1.703 4.454 0 6.156 1.703-1.703 4.454-1.703 6.157 0zm-17.74 0c1.703-1.703 4.453-1.703 6.156 0-1.703-1.703-1.703-4.454 0-6.156-1.703 1.703-4.453 1.703-6.156 0 1.703 1.703 1.703 4.454 0 6.156zm13.598-10.39C14.592 1.343 12.35 0 9.996 0c2.355 1.343 3.698 3.584 3.698 6.196-1.343-2.354-3.584-3.698-6.196-3.698 2.355 1.343 3.698 3.584 3.698 6.196 0 3.371-2.236 6.174-5.396 6.957 1.322.74 2.852 1.169 4.475 1.169 5.13 0 9.292-4.162 9.292-9.292 0-2.12-.761-4.039-1.935-5.552zM12 21.953c-5.527 0-10.02-4.493-10.02-10.02 0-2.25.756-4.32 2.019-5.992-2.945 1.747-4.94 4.876-5.008 8.478C-1.09 20.635 4.506 24.09 10.724 24c3.932-.058 7.298-2.908 8.855-6.952-1.908 3.017-5.263 4.905-8.969 4.905z" />
               </svg>

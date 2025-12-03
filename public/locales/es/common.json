@@ -1,4 +1,3 @@
-
 {
   "navigation": {
     "home": "Inicio",
@@ -48,7 +47,7 @@
     "featured": "Destacado",
     "groupTour": "Tour Grupal",
     "privateTour": "Tour Privado",
-    "tourism": "Turismo", 
+    "tourism": "Turismo",
     "favorite": "Añadir a favoritos",
     "unfavorite": "Quitar de favoritos",
     "requestBudget": "Solicitar presupuesto",
@@ -165,8 +164,8 @@
   },
   "footer": {
     "title": "Descubre Suiza",
-    "description": "Tours personalizados para descubrir la belleza y cultura de Suiza con guías expertos en español. Desde 2019 creando experiencias únicas en el corazón de Europa.",
-    "address": "Wilenstrasse 36, 9532 Rickenbach (Thurgau), Suiza",
+    "description": "Tours personalizados para descubrir la belleza y cultura de Suiza con guías expertos en inglés y español. Desde 2019 creando experiencias únicas en el corazón de Europa.",
+    "address": "Hintergasse 2, 9532 Rickenbach Thurgau, Suiza",
     "schedule": "Lun-Vie: 9:00-18:00 | Sáb: 10:00-14:00",
     "popularTours": "Tours Populares",
     "zurich": "Tour por Zúrich",
@@ -1106,12 +1105,7 @@
         "Actividades y entradas incluidas",
         "Guía exclusivo multilingüe los 3 días"
       ],
-      "activities": [
-        "Visitas culturales",
-        "Aventura en montaña",
-        "Gastronomía",
-        "Fotografía"
-      ],
+      "activities": ["Visitas culturales", "Aventura en montaña", "Gastronomía", "Fotografía"],
       "faq": [
         {
           "question": "¿Dónde se aloja durante los 3 días?",
@@ -1131,9 +1125,18 @@
         }
       ],
       "stops": [
-        { "title": "Día 1: Tour por Zúrich", "description": "Comenzamos nuestro programa de 3 días con una completa visita a Zúrich y sus alrededores. Visitaremos las impresionantes Cataratas del Rin, recorreremos el centro histórico de la ciudad y disfrutaremos de una deliciosa experiencia en la fábrica de chocolate Lindt." },
-        { "title": "Día 2: Tour por los Alpes Suizos", "description": "El segundo día nos aventuramos hacia los majestuosos Alpes suizos. Visitaremos el cristalino Lago Lungern, las Cataratas de Giessbach, el encantador pueblo de Grindelwald y el impresionante Valle de Lauterbrunnen con sus 72 cascadas." },
-        { "title": "Día 3: Tour por Appenzell", "description": "Finalizamos nuestro programa de 3 días descubriendo la auténtica Suiza rural en Appenzell. Disfrutaremos del emocionante tobogán alpino Kronberg, visitaremos el pintoresco pueblo, conoceremos la tradicional cervecería local y culminaremos con una dulce experiencia en el museo del chocolate." }
+        {
+          "title": "Día 1: Tour por Zúrich",
+          "description": "Comenzamos nuestro programa de 3 días con una completa visita a Zúrich y sus alrededores. Visitaremos las impresionantes Cataratas del Rin, recorreremos el centro histórico de la ciudad y disfrutaremos de una deliciosa experiencia en la fábrica de chocolate Lindt."
+        },
+        {
+          "title": "Día 2: Tour por los Alpes Suizos",
+          "description": "El segundo día nos aventuramos hacia los majestuosos Alpes suizos. Visitaremos el cristalino Lago Lungern, las Cataratas de Giessbach, el encantador pueblo de Grindelwald y el impresionante Valle de Lauterbrunnen con sus 72 cascadas."
+        },
+        {
+          "title": "Día 3: Tour por Appenzell",
+          "description": "Finalizamos nuestro programa de 3 días descubriendo la auténtica Suiza rural en Appenzell. Disfrutaremos del emocionante tobogán alpino Kronberg, visitaremos el pintoresco pueblo, conoceremos la tradicional cervecería local y culminaremos con una dulce experiencia en el museo del chocolate."
+        }
       ],
       "includedServices": [
         "Conexión Wi-Fi a bordo",
