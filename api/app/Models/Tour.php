@@ -45,7 +45,7 @@ class Tour extends Model
         'stops' => 'array',
         'included_services' => 'array',
         'not_included_services' => 'array',
-        'duration_hours' => 'decimal:2',
+        'duration_hours' => 'integer',
         'base_price' => 'decimal:2',
         'is_active' => 'boolean',
         'is_featured' => 'boolean',
