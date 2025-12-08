@@ -2,7 +2,7 @@ export const SITE_DOMAIN = 'https://descubresuiza.com';
 export const SITE_NAME = 'Descubre Suiza';
 export const SITE_DESCRIPTION = 'Tours privados y experiencias únicas en Suiza con guías locales expertos';
 export const CONTACT_EMAIL = 'info@descubresuiza.com';
-export const PHONE_NUMBER = '+41783091813';
+export const PHONE_NUMBER = '+41782469559';
 
 // Redes sociales
 export const SOCIAL_MEDIA = {

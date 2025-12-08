@@ -18,7 +18,7 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center text-sm text-gray-600 gap-2 group">
                 <Phone className="w-4 h-4 text-gray-400 group-hover:text-[#e30613] transition" />
-                <span>+41783091813</span>
+                <span>+41782469559</span>
               </div>
               <div className="flex items-center text-sm text-gray-600 gap-2 group">
                 <Mail className="w-4 h-4 text-gray-400 group-hover:text-[#e30613] transition" />

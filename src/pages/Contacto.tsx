@@ -389,7 +389,7 @@ const Contacto = () => {
                       <div>
                         <h3 className="font-semibold text-lg">{t('contact.contactInfo.phone')}</h3>
                         <p className="text-gray-600">{t('contact.contactInfo.weekdayHours')}</p>
-                        <a href="tel:+41783091813" className="text-red-600 hover:underline font-medium">
+                        <a href="tel:+41782469559" className="text-red-600 hover:underline font-medium">
                           +41 783091813
                         </a>
                       </div>
