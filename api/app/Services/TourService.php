@@ -10,13 +10,27 @@ class TourService
     /**
      * Get filtered and paginated tours
      */
-    public function getTours(array $filters = [])
+    public function getTours(array $filters = [], string $lang = 'es')
     {
         $query = Tour::query()
             ->where('is_active', true)
-            ->with(['images', 'itineraries', 'pricing' => function ($query) {
-                $query->where('is_active', true)->orderBy('sort_order');
-            }]);
+            ->with([
+                'translations',
+                'images',
+                'itineraries.translations',
+                'pricing' => function ($query) {
+                    $query->where('is_active', true)->orderBy('sort_order');
+                },
+                'pricing.translations',
+            ]);
+
+        // Use translation table for English search
+        if ($lang === 'en') {
+            $query->leftJoin('tour_translations as tt', function ($join) use ($lang) {
+                $join->on('tt.tour_id', '=', 'tours.id')->where('tt.locale', '=', $lang);
+            });
+            $query->select('tours.*')->distinct('tours.id');
+        }
 
         // Apply filters
         if (!empty($filters['category'])) {
@@ -41,10 +55,16 @@ class TourService
 
         // Apply search
         if (!empty($filters['search'])) {
-            $query->where(function (Builder $q) use ($filters) {
-                $q->where('title', 'ILIKE', "%{$filters['search']}%")
-                    ->orWhere('description', 'ILIKE', "%{$filters['search']}%")
-                    ->orWhere('short_description', 'ILIKE', "%{$filters['search']}%");
+            $query->where(function (Builder $q) use ($filters, $lang) {
+                if ($lang === 'en') {
+                    $q->where('tt.title', 'ILIKE', "%{$filters['search']}%")
+                        ->orWhere('tt.description', 'ILIKE', "%{$filters['search']}%")
+                        ->orWhere('tt.short_description', 'ILIKE', "%{$filters['search']}%");
+                }
+
+                $q->orWhere('tours.title', 'ILIKE', "%{$filters['search']}%")
+                    ->orWhere('tours.description', 'ILIKE', "%{$filters['search']}%")
+                    ->orWhere('tours.short_description', 'ILIKE', "%{$filters['search']}%");
             });
         }
 
@@ -61,13 +81,19 @@ class TourService
     /**
      * Get featured tours
      */
-    public function getFeaturedTours()
+    public function getFeaturedTours(string $lang = 'es')
     {
         return Tour::where('is_active', true)
             ->where('is_featured', true)
-            ->with(['images', 'itineraries', 'pricing' => function ($query) {
-                $query->where('is_active', true)->orderBy('sort_order');
-            }])
+            ->with([
+                'translations',
+                'images',
+                'itineraries.translations',
+                'pricing' => function ($query) {
+                    $query->where('is_active', true)->orderBy('sort_order');
+                },
+                'pricing.translations',
+            ])
             ->limit(6)
             ->get();
     }
@@ -75,13 +101,14 @@ class TourService
     /**
      * Get single tour by slug
      */
-    public function getTourBySlug(string $slug)
+    public function getTourBySlug(string $slug, string $lang = 'es')
     {
         return Tour::where('slug', $slug)
             ->where('is_active', true)
             ->with([
+                'translations',
                 'images',
-                'itineraries',
+                'itineraries.translations',
                 'testimonials' => function ($query) {
                     $query->where('is_verified', true)
                         ->orderBy('created_at', 'desc')
@@ -89,7 +116,8 @@ class TourService
                 },
                 'pricing' => function ($query) {
                     $query->where('is_active', true)->orderBy('sort_order');
-                }
+                },
+                'pricing.translations',
             ])
             ->firstOrFail();
     }

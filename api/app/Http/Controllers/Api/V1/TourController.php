@@ -18,6 +18,8 @@ class TourController extends Controller
      */
     public function index(Request $request)
     {
+        $lang = $this->resolveLanguage($request);
+
         $filters = $request->only([
             'category',
             'difficulty',
@@ -30,7 +32,7 @@ class TourController extends Controller
             'per_page',
         ]);
 
-        $tours = $this->tourService->getTours($filters);
+        $tours = $this->tourService->getTours($filters, $lang);
 
         return TourResource::collection($tours);
     }
@@ -40,7 +42,8 @@ class TourController extends Controller
      */
     public function featured()
     {
-        $tours = $this->tourService->getFeaturedTours();
+        $lang = $this->resolveLanguage(request());
+        $tours = $this->tourService->getFeaturedTours($lang);
 
         return TourResource::collection($tours);
     }
@@ -50,8 +53,17 @@ class TourController extends Controller
      */
     public function show(string $slug)
     {
-        $tour = $this->tourService->getTourBySlug($slug);
+        $lang = $this->resolveLanguage(request());
+        $tour = $this->tourService->getTourBySlug($slug, $lang);
 
         return new TourResource($tour);
+    }
+
+    private function resolveLanguage(Request $request): string
+    {
+        $supported = ['es', 'en'];
+        $lang = strtolower($request->get('lang', 'es'));
+
+        return in_array($lang, $supported, true) ? $lang : 'es';
     }
 }

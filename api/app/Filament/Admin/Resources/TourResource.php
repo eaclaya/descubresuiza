@@ -180,6 +180,115 @@ class TourResource extends Resource
                     ->maxLength(500),
                 Forms\Components\Textarea::make('seo_keywords')
                     ->columnSpanFull(),
+                Forms\Components\Section::make('Translations')
+                    ->description('Add localized content. Spanish is the default language.')
+                    ->schema([
+                        Forms\Components\Repeater::make('translations')
+                            ->relationship()
+                            ->schema([
+                                Forms\Components\Select::make('locale')
+                                    ->options([
+                                        'es' => 'Español',
+                                        'en' => 'English',
+                                    ])
+                                    ->required()
+                                    ->label('Locale'),
+                                Forms\Components\TextInput::make('slug')
+                                    ->label('Localized Slug')
+                                    ->maxLength(255)
+                                    ->helperText('Optional per-locale slug'),
+                                Forms\Components\TextInput::make('title')
+                                    ->required()
+                                    ->maxLength(255),
+                                Forms\Components\TextInput::make('short_description')
+                                    ->maxLength(500),
+                                Forms\Components\Textarea::make('description')
+                                    ->rows(4),
+                                Forms\Components\Repeater::make('features')
+                                    ->label('Features')
+                                    ->simple(
+                                        Forms\Components\TextInput::make('feature')
+                                            ->label('')
+                                            ->maxLength(255)
+                                    )
+                                    ->defaultItems(0)
+                                    ->addActionLabel('Add Feature')
+                                    ->reorderable(),
+                                Forms\Components\Repeater::make('activities')
+                                    ->label('Activities')
+                                    ->simple(
+                                        Forms\Components\TextInput::make('activity')
+                                            ->label('')
+                                            ->maxLength(255)
+                                    )
+                                    ->defaultItems(0)
+                                    ->addActionLabel('Add Activity')
+                                    ->reorderable(),
+                                Forms\Components\Repeater::make('faq')
+                                    ->label('FAQ')
+                                    ->schema([
+                                        Forms\Components\TextInput::make('question')
+                                            ->maxLength(255)
+                                            ->required(),
+                                        Forms\Components\Textarea::make('answer')
+                                            ->rows(3)
+                                            ->required(),
+                                    ])
+                                    ->defaultItems(0)
+                                    ->addActionLabel('Add Question')
+                                    ->reorderable(),
+                                Forms\Components\Repeater::make('stops')
+                                    ->label('Stops')
+                                    ->schema([
+                                        Forms\Components\TextInput::make('title')
+                                            ->maxLength(255)
+                                            ->required(),
+                                        Forms\Components\TextInput::make('duration')
+                                            ->maxLength(50),
+                                        Forms\Components\Textarea::make('description')
+                                            ->rows(3)
+                                            ->required(),
+                                        Forms\Components\Toggle::make('includes_entry')
+                                            ->label('Includes Entry')
+                                            ->default(false),
+                                    ])
+                                    ->defaultItems(0)
+                                    ->addActionLabel('Add Stop')
+                                    ->reorderable()
+                                    ->collapsible(),
+                                Forms\Components\Repeater::make('included_services')
+                                    ->label('Included Services')
+                                    ->simple(
+                                        Forms\Components\TextInput::make('service')
+                                            ->label('')
+                                            ->maxLength(255)
+                                    )
+                                    ->defaultItems(0)
+                                    ->addActionLabel('Add Service')
+                                    ->reorderable(),
+                                Forms\Components\Repeater::make('not_included_services')
+                                    ->label('Not Included Services')
+                                    ->simple(
+                                        Forms\Components\TextInput::make('service')
+                                            ->label('')
+                                            ->maxLength(255)
+                                    )
+                                    ->defaultItems(0)
+                                    ->addActionLabel('Add Service')
+                                    ->reorderable(),
+                                Forms\Components\TextInput::make('meta_title')
+                                    ->maxLength(255),
+                                Forms\Components\TextInput::make('meta_description')
+                                    ->maxLength(500),
+                                Forms\Components\Textarea::make('seo_keywords')
+                                    ->label('SEO Keywords')
+                                    ->rows(2),
+                            ])
+                            ->collapsed()
+                            ->addActionLabel('Add Translation')
+                            ->columnSpanFull(),
+                    ])
+                    ->collapsed(),
             ]);
     }
 

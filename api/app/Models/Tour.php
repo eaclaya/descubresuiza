@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\TourTranslation;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -52,6 +53,34 @@ class Tour extends Model
     ];
 
     protected $appends = ['featured_image_full_url'];
+
+    /**
+     * Get translations for the tour
+     */
+    public function translations(): HasMany
+    {
+        return $this->hasMany(TourTranslation::class);
+    }
+
+    /**
+     * Get translation for a locale with Spanish fallback
+     */
+    public function translation(?string $locale = null): ?TourTranslation
+    {
+        $locale = $locale ?: app()->getLocale() ?? 'es';
+
+        if ($this->relationLoaded('translations')) {
+            return $this->translations->firstWhere('locale', $locale)
+                ?? $this->translations->firstWhere('locale', 'es');
+        }
+
+        return $this->translations()
+            ->where('locale', $locale)
+            ->first()
+            ?? $this->translations()
+                ->where('locale', 'es')
+                ->first();
+    }
 
     /**
      * Get the full URL for the featured image

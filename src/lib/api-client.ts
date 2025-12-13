@@ -61,7 +61,8 @@ class ApiClient {
     endpoint: string,
     options: RequestInit = {}
   ): Promise<T> {
-    const url = `${this.baseURL}${endpoint}`;
+    const urlWithLang = this.appendLangParam(endpoint);
+    const url = `${this.baseURL}${urlWithLang}`;
 
     const headers: HeadersInit = {
       'Content-Type': 'application/json',
@@ -98,6 +99,34 @@ class ApiClient {
     } catch (error) {
       console.error('API request failed:', error);
       throw error;
+    }
+  }
+
+  /**
+   * Ensure the lang query param is present on every request to match backend translations.
+   */
+  private appendLangParam(endpoint: string): string {
+    const lang =
+      (typeof window !== 'undefined' && window.localStorage.getItem('i18nextLng')) ||
+      'es';
+
+    try {
+      const temp = new URL(endpoint, 'http://localhost');
+      const params = temp.searchParams;
+
+      if (!params.has('lang')) {
+        params.set('lang', lang);
+      }
+
+      const search = params.toString();
+      return `${temp.pathname}${search ? `?${search}` : ''}`;
+    } catch {
+      // If URL parsing fails, fallback to appending manually
+      const separator = endpoint.includes('?') ? '&' : '?';
+      if (endpoint.includes('lang=')) {
+        return endpoint;
+      }
+      return `${endpoint}${separator}lang=${lang}`;
     }
   }
 

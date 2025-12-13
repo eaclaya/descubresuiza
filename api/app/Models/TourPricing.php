@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\TourPricingTranslation;
 
 class TourPricing extends Model
 {
@@ -33,6 +35,28 @@ class TourPricing extends Model
         'is_active' => 'boolean',
         'sort_order' => 'integer',
     ];
+
+    public function translations(): HasMany
+    {
+        return $this->hasMany(TourPricingTranslation::class);
+    }
+
+    public function translation(?string $locale = null): ?TourPricingTranslation
+    {
+        $locale = $locale ?: app()->getLocale() ?? 'es';
+
+        if ($this->relationLoaded('translations')) {
+            return $this->translations->firstWhere('locale', $locale)
+                ?? $this->translations->firstWhere('locale', 'es');
+        }
+
+        return $this->translations()
+            ->where('locale', $locale)
+            ->first()
+            ?? $this->translations()
+                ->where('locale', 'es')
+                ->first();
+    }
 
     public function tour(): BelongsTo
     {

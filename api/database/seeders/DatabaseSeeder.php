@@ -4,6 +4,9 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\Tour;
+use App\Models\TourItineraryTranslation;
+use App\Models\TourPricingTranslation;
+use App\Models\TourTranslation;
 use App\Models\TourImage;
 use App\Models\TourItinerary;
 use App\Models\TourPricing;
@@ -251,6 +254,9 @@ class DatabaseSeeder extends Seeder
                     'is_featured' => $tour->is_featured,
                 ]);
             }
+
+            // Ensure Spanish translations exist (default language)
+            $this->seedTranslationsForTour($tour);
         }
 
         $this->command->info('✅ Database seeded successfully!');
@@ -335,6 +341,60 @@ class DatabaseSeeder extends Seeder
                     'plan_type' => $pricing['plan_type'],
                 ],
                 $pricing
+            );
+        }
+    }
+
+    /**
+     * Seed Spanish translations based on canonical fields
+     */
+    private function seedTranslationsForTour(Tour $tour): void
+    {
+        $tour->loadMissing(['pricing', 'itineraries']);
+
+        $seoKeywords = $tour->seo_keywords;
+        if (is_string($seoKeywords)) {
+            $seoKeywords = array_filter(array_map('trim', explode(',', $seoKeywords)));
+        }
+
+        TourTranslation::firstOrCreate(
+            ['tour_id' => $tour->id, 'locale' => 'es'],
+            [
+                'slug' => $tour->slug,
+                'title' => $tour->title,
+                'short_description' => $tour->short_description,
+                'description' => $tour->description,
+                'features' => $tour->features ?? [],
+                'activities' => $tour->activities ?? [],
+                'faq' => $tour->faq ?? [],
+                'stops' => $tour->stops ?? [],
+                'included_services' => $tour->included_services ?? [],
+                'not_included_services' => $tour->not_included_services ?? [],
+                'meta_title' => $tour->meta_title,
+                'meta_description' => $tour->meta_description,
+                'seo_keywords' => $seoKeywords ?? [],
+            ]
+        );
+
+        foreach ($tour->pricing as $pricing) {
+            TourPricingTranslation::firstOrCreate(
+                ['tour_pricing_id' => $pricing->id, 'locale' => 'es'],
+                [
+                    'title' => null,
+                    'description' => $pricing->description,
+                    'features' => $pricing->features ?? [],
+                ]
+            );
+        }
+
+        foreach ($tour->itineraries as $itinerary) {
+            TourItineraryTranslation::firstOrCreate(
+                ['tour_itinerary_id' => $itinerary->id, 'locale' => 'es'],
+                [
+                    'title' => $itinerary->title,
+                    'description' => $itinerary->description,
+                    'activities' => $itinerary->activities ?? [],
+                ]
             );
         }
     }
