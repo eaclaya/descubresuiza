@@ -86,6 +86,43 @@ class PricingRelationManager extends RelationManager
                     ->reorderable()
                     ->columnSpanFull()
                     ->helperText('Add features specific to this pricing plan'),
+                Forms\Components\Section::make('Translations')
+                    ->description('Add localized titles, descriptions, and features. Spanish content is used by default.')
+                    ->schema([
+                        Forms\Components\Repeater::make('translations')
+                            ->relationship()
+                            ->schema([
+                                Forms\Components\Select::make('locale')
+                                    ->options([
+                                        'es' => 'Español',
+                                        'en' => 'English',
+                                    ])
+                                    ->required()
+                                    ->label('Locale'),
+                                Forms\Components\TextInput::make('title')
+                                    ->label('Plan name (translated)')
+                                    ->maxLength(255)
+                                    ->helperText('Overrides the default plan label for this locale'),
+                                Forms\Components\Textarea::make('description')
+                                    ->label('Description')
+                                    ->rows(3)
+                                    ->maxLength(500),
+                                Forms\Components\Repeater::make('features')
+                                    ->label('Features')
+                                    ->simple(
+                                        Forms\Components\TextInput::make('feature')
+                                            ->label('')
+                                            ->maxLength(255)
+                                    )
+                                    ->defaultItems(0)
+                                    ->addActionLabel('Add Feature')
+                                    ->reorderable(),
+                            ])
+                            ->collapsed()
+                            ->addActionLabel('Add Translation')
+                            ->columnSpanFull(),
+                    ])
+                    ->collapsed(),
                 Forms\Components\Toggle::make('is_active')
                     ->label('Active')
                     ->default(true)

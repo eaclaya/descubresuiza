@@ -145,6 +145,8 @@
       "planSelected": "Plan selected",
       "youSelected": "You have selected",
       "selectDateAndOptions": "Select a date and additional options below to continue your booking.",
+      "adultFrom": "Adult from",
+      "childFrom": "Child from",
       "unknownPlan": "Unknown plan",
       "selectPlanMsg": "Please select a plan above before continuing with your quote request.",
       "directPayment": "Pay now with Stripe"

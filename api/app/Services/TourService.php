@@ -25,11 +25,14 @@ class TourService
             ]);
 
         // Use translation table for English search
+        $usesDistinctOnId = false;
+
         if ($lang === 'en') {
             $query->leftJoin('tour_translations as tt', function ($join) use ($lang) {
                 $join->on('tt.tour_id', '=', 'tours.id')->where('tt.locale', '=', $lang);
             });
             $query->select('tours.*')->distinct('tours.id');
+            $usesDistinctOnId = true;
         }
 
         // Apply filters
@@ -71,6 +74,12 @@ class TourService
         // Apply sorting
         $sortBy = $filters['sort_by'] ?? 'created_at';
         $sortOrder = $filters['sort_order'] ?? 'desc';
+
+        // For Postgres DISTINCT ON(tours.id) requires the id to be first in ORDER BY
+        if ($usesDistinctOnId) {
+            $query->orderBy('tours.id');
+        }
+
         $query->orderBy($sortBy, $sortOrder);
 
         $perPage = $filters['per_page'] ?? 15;

@@ -94,6 +94,8 @@
       "planSelected": "Plan seleccionado",
       "youSelected": "Has seleccionado",
       "selectDateAndOptions": "Selecciona una fecha y opciones adicionales a continuación para continuar con tu reserva.",
+      "adultFrom": "Adulto desde",
+      "childFrom": "Niño desde",
       "unknownPlan": "Plan desconocido",
       "selectPlanMsg": "Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto.",
       "directPayment": "Paga ahora con Stripe"

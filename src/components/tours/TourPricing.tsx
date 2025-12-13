@@ -139,10 +139,10 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourSlug, tourTitl
 
                   <div className="mt-2 text-sm text-gray-800">
                     <div className="font-semibold">
-                      {t('tours.pricing.adultFrom', { defaultValue: 'Adulto desde' })}: CHF {adultPrice.toFixed(2)}
+                      {t('tours.pricing.adultFrom')}: CHF {adultPrice.toFixed(2)}
                     </div>
                     <div className="text-gray-600">
-                      {t('tours.pricing.childFrom', { defaultValue: 'Niño desde' })}: CHF {childPrice.toFixed(2)}
+                      {t('tours.pricing.childFrom')}: CHF {childPrice.toFixed(2)}
                     </div>
                   </div>
 
