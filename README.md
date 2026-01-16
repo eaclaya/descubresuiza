@@ -7,7 +7,6 @@ Laravel + PostgreSQL API + React SPA for tour bookings.
 - **Backend**: Laravel 11 + PHP 8.3 + PostgreSQL
 - **Frontend**: React + TypeScript + Vite
 - **Dev**: Docker Compose
-- **Prod**: Traditional LAMP stack
 
 ---
 
