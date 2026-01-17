@@ -64,15 +64,34 @@ ssh deploy@your-server-ip
 mkdir -p /var/www/descubresuiza
 ```
 
-**3. Add your public SSH key for GitHub Actions**
+**3. Add your SSH key files for GitHub Actions**
+
+You must create the private and public key files for the `deploy` user on the server if they don't exist:
 
 ```bash
+# Switch to deploy user
+sudo -i -u deploy
+
+# Create .ssh folder if not exists
 mkdir -p ~/.ssh
-nano ~/.ssh/authorized_keys
-# Paste the public key that matches your GitHub Actions private key
 chmod 700 ~/.ssh
-chmod 600 ~/.ssh/authorized_keys
+
+# Create private key (id_ed25519)
+nano ~/.ssh/id_ed25519
+# Paste the private key content
+chmod 600 ~/.ssh/id_ed25519
+
+# Create public key (id_ed25519.pub)
+nano ~/.ssh/id_ed25519.pub
+# Paste the corresponding public key
+chmod 644 ~/.ssh/id_ed25519.pub
+
+# Add GitHub to known_hosts to avoid verification prompts
+ssh-keyscan github.com >> ~/.ssh/known_hosts
+chmod 644 ~/.ssh/known_hosts
 ```
+
+> Make sure the private key matches the public key registered in GitHub Actions secrets.
 
 **4. Copy the server setup script and run**
 
@@ -122,14 +141,6 @@ GitHub Actions will automatically:
 4. Run migrations
 5. Build React app
 6. Deploy to production
-
-**Important**: the deployment script now uses:
-
-```bash
-git remote set-url origin git@github.com:eaclaya/descubresuiza.git
-```
-
-so it works even if the folder was deleted or already exists.
 
 ---
 
