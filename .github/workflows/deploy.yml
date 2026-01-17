@@ -91,7 +91,7 @@ jobs:
             git clean -fd
 
             # Fix ownership after git operations
-            chown -R www-data:www-data /var/www/descubresuiza
+            #chown -R www-data:www-data /var/www/descubresuiza
 
             # Laravel deployment
             cd /var/www/descubresuiza/api
@@ -141,7 +141,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
           script: |
-            chown -R www-data:www-data /var/www/descubresuiza/frontend
+            #chown -R www-data:www-data /var/www/descubresuiza/frontend
 
   # ===== JOB 3: NOTIFY =====
   notify:
