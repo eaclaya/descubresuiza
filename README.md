@@ -17,6 +17,35 @@ Laravel + PostgreSQL API + React SPA for tour bookings.
 * Docker & Docker Compose
 * Node.js 20+
 
+### PHP Extensions Required
+
+The following PHP extensions are required for the application:
+
+| Extension | Purpose |
+|-----------|---------|
+| `pdo` | Database abstraction layer |
+| `pdo_pgsql` | PostgreSQL PDO driver |
+| `pgsql` | PostgreSQL native driver |
+| `mbstring` | Multibyte string handling |
+| `xml` | XML parsing (SimpleXML, DOM) |
+| `curl` | HTTP client requests |
+| `zip` | ZIP archive handling |
+| `redis` | Redis cache/queue driver |
+| `bcmath` | Arbitrary precision math |
+| `gd` | Image processing (with freetype & jpeg) |
+| `intl` | Internationalization |
+| `exif` | Image metadata reading |
+| `pcntl` | Process control (queue workers) |
+| `opcache` | PHP bytecode caching |
+| `fileinfo` | File MIME type detection |
+| `openssl` | Encryption & SSL support |
+| `ctype` | Character type checking |
+| `tokenizer` | PHP token parsing |
+| `filter` | Data filtering |
+| `posix` | POSIX functions (queue workers) |
+
+> **Note**: For Docker development, all extensions are pre-installed in the Dockerfile. For production server setup, the `server-setup.sh` script installs all required extensions automatically.
+
 ### Setup
 
 ```bash
