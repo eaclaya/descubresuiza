@@ -112,7 +112,7 @@ jobs:
             php artisan queue:restart
 
             # Reload PHP-FPM (graceful reload, not restart)
-            sudo systemctl reload php8.3-fpm
+            #sudo systemctl reload php8.3-fpm
 
       # ----- Step 2: Deploy Frontend After API -----
       - name: 📥 Download Frontend Build
