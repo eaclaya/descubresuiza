@@ -259,6 +259,9 @@ class DatabaseSeeder extends Seeder
             $this->seedTranslationsForTour($tour);
         }
 
+        // Seed English translations for all tours
+        $this->call(EnglishTourTranslationsSeeder::class);
+
         $this->command->info('✅ Database seeded successfully!');
         $this->command->info('📧 Admin: admin@descubresuiza.com / password');
         $this->command->info('📧 Customer: customer@example.com / password');
