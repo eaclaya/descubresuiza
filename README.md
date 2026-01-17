@@ -4,17 +4,18 @@ Laravel + PostgreSQL API + React SPA for tour bookings.
 
 ## 📦 Stack
 
-- **Backend**: Laravel 11 + PHP 8.3 + PostgreSQL
-- **Frontend**: React + TypeScript + Vite
-- **Dev**: Docker Compose
+* **Backend**: Laravel 11 + PHP 8.3 + PostgreSQL
+* **Frontend**: React + TypeScript + Vite
+* **Dev**: Docker Compose
 
 ---
 
 ## 🚀 Local Development
 
 ### Prerequisites
-- Docker & Docker Compose
-- Node.js 20+
+
+* Docker & Docker Compose
+* Node.js 20+
 
 ### Setup
 
@@ -49,24 +50,48 @@ docker compose -f docker-compose.dev.yml exec php php artisan make:filament-user
 
 ### One-Time Server Setup
 
-**1. Copy the setup script to your server:**
+**1. Create a deploy user (recommended)**
+
 ```bash
-scp server-setup.sh user@your-server:~
+sudo adduser deploy
+sudo usermod -aG sudo deploy
 ```
 
-**2. SSH to your server and run it:**
+**2. SSH to the server and setup the folder**
+
 ```bash
-ssh user@your-server
+ssh deploy@your-server-ip
+mkdir -p /var/www/descubresuiza
+```
+
+**3. Add your public SSH key for GitHub Actions**
+
+```bash
+mkdir -p ~/.ssh
+nano ~/.ssh/authorized_keys
+# Paste the public key that matches your GitHub Actions private key
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+```
+
+**4. Copy the server setup script and run**
+
+```bash
+scp server-setup.sh deploy@your-server-ip:~
+ssh deploy@your-server-ip
 bash server-setup.sh
 ```
 
 The script will:
-- Install PHP 8.3, PostgreSQL, Redis, Nginx, Supervisor
-- Clone your repository
-- Setup Laravel
-- Configure Nginx for both API and frontend
-- Setup queue workers and cron
-- Install SSL certificates
+
+* Install PHP 8.3, PostgreSQL, Redis, Nginx, Supervisor
+* Clone your repository (fresh if deleted)
+* Setup Laravel
+* Configure Nginx for API and frontend
+* Setup queue workers and cron
+* Install SSL certificates
+
+---
 
 ### GitHub Actions (Automated Deployment)
 
@@ -76,7 +101,7 @@ Go to **Settings → Secrets → Actions** and add:
 
 ```
 SSH_HOST=your-server-ip
-SSH_USER=ubuntu
+SSH_USER=deploy
 SSH_PRIVATE_KEY=<your-ssh-private-key>
 VITE_API_URL=https://api.descubresuiza.com
 VITE_APP_URL=https://descubresuiza.com
@@ -90,17 +115,28 @@ git push origin main
 ```
 
 GitHub Actions will automatically:
-1. Pull latest code on server
-2. Install composer dependencies
-3. Run migrations
-4. Build React app
-5. Deploy to production
+
+1. Clone the repo if it doesn’t exist, or pull latest changes
+2. Set the `origin` remote safely
+3. Install composer dependencies
+4. Run migrations
+5. Build React app
+6. Deploy to production
+
+**Important**: the deployment script now uses:
+
+```bash
+git remote set-url origin git@github.com:eaclaya/descubresuiza.git
+```
+
+so it works even if the folder was deleted or already exists.
 
 ---
 
-## 📝 Environment Variables
+## 🗑️ Environment Variables
 
 ### Frontend (.env)
+
 ```env
 VITE_API_URL=http://localhost:8082/api/v1
 VITE_APP_URL=http://localhost:5173
@@ -108,6 +144,7 @@ VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...
 ```
 
 ### Backend (api/.env)
+
 ```env
 APP_ENV=local  # or production
 DB_HOST=postgres  # or localhost in production
@@ -120,9 +157,10 @@ STRIPE_SECRET_KEY=sk_test_...  # or sk_live_... in production
 
 ---
 
-## 🛠️ Common Commands
+## 🔧 Common Commands
 
 ### Development
+
 ```bash
 # Frontend
 npm run dev
@@ -137,10 +175,14 @@ docker compose -f docker-compose.dev.yml logs -f php
 ```
 
 ### Production (SSH)
+
 ```bash
 # Deploy manually
 cd /var/www/descubresuiza/api
-git pull origin main
+
+git fetch origin
+git reset --hard origin/main
+
 composer install --no-dev --optimize-autoloader
 php artisan migrate --force
 php artisan config:cache
@@ -164,7 +206,6 @@ sudo tail -f /var/log/nginx/error.log
 
 ### Development
 
-**Containers not starting:**
 ```bash
 docker compose -f api/docker-compose.dev.yml down -v
 docker compose -f api/docker-compose.dev.yml up -d --build
@@ -173,6 +214,7 @@ docker compose -f api/docker-compose.dev.yml up -d --build
 ### Production
 
 **API 500 error:**
+
 ```bash
 cd /var/www/descubresuiza/api
 sudo chown -R www-data:www-data storage bootstrap/cache
@@ -181,6 +223,7 @@ tail -f storage/logs/laravel.log
 ```
 
 **Queue not working:**
+
 ```bash
 sudo supervisorctl restart descubresuiza-worker:*
 tail -f storage/logs/worker.log
@@ -190,9 +233,10 @@ tail -f storage/logs/worker.log
 
 ## 📚 Documentation
 
-- API Endpoints: Check `api/routes/api.php`
-- Admin Panel: `/admin` (Filament)
-- Stripe: See `api/STRIPE_CONFIGURATION.md`
+* API Endpoints: Check `api/routes/api.php`
+* Admin Panel: `/admin` (Filament)
+* Stripe: See `api/STRIPE_CONFIGURATION.md`
 
 ---
+
 
