@@ -10,7 +10,6 @@ A new order has been placed on {{ config('app.name') }}.
 - **Email:** {{ $customerEmail }}
 - **Phone:** {{ $customerPhone ?? 'N/A' }}
 - **Total:** {{ $currency }} {{ $total }}
-- **Created At:** {{ $createdAt }}
 
 ## Booking Information
 
