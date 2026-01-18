@@ -33,8 +33,15 @@ class NewOrderAdminNotification extends Mailable implements ShouldQueue
      */
     public function content(): Content
     {
-        $tourNames = $this->order->items->pluck('tour.title')->filter()->join(', ');
         $participantCount = $this->order->items->sum('participants');
+
+        $orderItems = $this->order->items->map(function ($item) {
+            return [
+                'tourName' => $item->tour?->title ?? 'Unknown Tour',
+                'tourDate' => $item->tour_date?->format('l, F j, Y'),
+                'participants' => $item->participants,
+            ];
+        });
 
         return new Content(
             markdown: 'emails.admin.new-order-submitted',
@@ -46,7 +53,7 @@ class NewOrderAdminNotification extends Mailable implements ShouldQueue
                 'total' => number_format($this->order->total, 2),
                 'currency' => $this->order->currency,
                 'createdAt' => $this->order->created_at?->format('Y-m-d H:i:s'),
-                'tourNames' => $tourNames,
+                'orderItems' => $orderItems,
                 'participantCount' => $participantCount,
                 'adminUrl' => config('app.url') . '/admin/orders/' . $this->order->id,
             ],

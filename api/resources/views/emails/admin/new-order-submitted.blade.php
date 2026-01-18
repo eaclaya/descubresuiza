@@ -14,8 +14,11 @@ A new order has been placed on {{ config('app.name') }}.
 
 ## Booking Information
 
-- **Tour(s):** {{ $tourNames ?: 'N/A' }}
-- **Total Participants:** {{ $participantCount ?: 0 }}
+@foreach($orderItems as $item)
+- **{{ $item['tourName'] }}** – {{ $item['tourDate'] ?? 'Date not set' }} ({{ $item['participants'] }} {{ $item['participants'] === 1 ? 'participant' : 'participants' }})
+@endforeach
+
+**Total Participants:** {{ $participantCount ?: 0 }}
 
 @component('mail::button', ['url' => $adminUrl])
 Review Order
