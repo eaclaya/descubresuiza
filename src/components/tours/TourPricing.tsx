@@ -7,11 +7,24 @@ import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 
+interface ManualPrices {
+  '1'?: number | null;
+  '2'?: number | null;
+  '3'?: number | null;
+  '4'?: number | null;
+  '5'?: number | null;
+  '6'?: number | null;
+  '7'?: number | null;
+  '8'?: number | null;
+}
+
 interface TourPlanOption {
   regular: number;
   discount: number;
   adultPrice?: number;
   childPrice?: number;
+  pricingMode?: 'per_person' | 'manual';
+  manualPrices?: ManualPrices | null;
   features?: string[];
   description?: string;
   allowDirectPayment?: boolean;
@@ -54,12 +67,15 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourSlug, tourTitl
 
   const dispatchPlanSelection = (planType: string, options?: { silent?: boolean }) => {
     const plan = (tourPlans as any)[planType];
+    const pricingMode = plan?.pricingMode ?? 'per_person';
     const event = new CustomEvent('plan-selected', {
       detail: {
         planId: planType,
         planName: getPlanName(planType),
+        pricingMode: pricingMode,
         adultPrice: plan?.adultPrice ?? plan?.regular,
         childPrice: plan?.childPrice ?? plan?.discount,
+        manualPrices: pricingMode === 'manual' ? plan?.manualPrices : null,
         allowDirectPayment: !!plan?.allowDirectPayment
       }
     });
@@ -107,10 +123,22 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourSlug, tourTitl
           const planName = getPlanName(planType);
           const features = planData.features || [];
           const hasApiFeatures = features.length > 0;
+          const pricingMode = planData.pricingMode ?? 'per_person';
+          const isManualPricing = pricingMode === 'manual';
           const adultPrice = toNumber(planData.adultPrice ?? planData.regular);
           const childPrice = toNumber(planData.childPrice ?? planData.discount ?? planData.regular);
+          const manualPrices = planData.manualPrices;
           const directPayment = !!planData.allowDirectPayment;
           const handleSelect = () => setSelectedPlan(planType);
+
+          // Get min and max manual prices for display
+          const getManualPriceRange = () => {
+            if (!manualPrices) return null;
+            const prices = Object.values(manualPrices).filter((p): p is number => p !== null && p !== undefined);
+            if (prices.length === 0) return null;
+            return { min: Math.min(...prices), max: Math.max(...prices) };
+          };
+          const manualPriceRange = isManualPricing ? getManualPriceRange() : null;
 
           return (
             <div key={planType} className="relative">
@@ -138,12 +166,25 @@ const TourPricing: React.FC<TourPricingProps> = ({ tourPlans, tourSlug, tourTitl
                   {planData.description && <p className="mt-2 text-sm text-gray-600">{planData.description}</p>}
 
                   <div className="mt-2 text-sm text-gray-800">
-                    <div className="font-semibold">
-                      {t('tours.pricing.adultFrom')}: CHF {adultPrice.toFixed(2)}
-                    </div>
-                    <div className="text-gray-600">
-                      {t('tours.pricing.childFrom')}: CHF {childPrice.toFixed(2)}
-                    </div>
+                    {isManualPricing && manualPriceRange ? (
+                      <>
+                        <div className="font-semibold">
+                          {t('tours.pricing.priceFrom', { defaultValue: 'Desde' })}: CHF {manualPriceRange.min.toFixed(2)}
+                        </div>
+                        <div className="text-gray-600 text-xs">
+                          {t('tours.pricing.priceByGroupSize', { defaultValue: 'Precio según número de personas (1-8)' })}
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="font-semibold">
+                          {t('tours.pricing.adultFrom')}: CHF {adultPrice.toFixed(2)}
+                        </div>
+                        <div className="text-gray-600">
+                          {t('tours.pricing.childFrom')}: CHF {childPrice.toFixed(2)}
+                        </div>
+                      </>
+                    )}
                   </div>
 
                   <div className="mt-3 text-sm text-gray-500">

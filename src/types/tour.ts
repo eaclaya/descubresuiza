@@ -20,14 +20,29 @@ export interface TourItinerary {
   accommodation: string | null;
 }
 
+export type PricingMode = 'per_person' | 'manual';
+
+export interface ManualPrices {
+  '1'?: number | null;
+  '2'?: number | null;
+  '3'?: number | null;
+  '4'?: number | null;
+  '5'?: number | null;
+  '6'?: number | null;
+  '7'?: number | null;
+  '8'?: number | null;
+}
+
 export interface TourPricing {
   id: number;
   plan_type: 'group' | 'private' | 'photoSession';
   plan_type_name: string;
+  pricing_mode: PricingMode;
   regular_price: number;
   discount_price: number | null;
   adult_price?: number | null;
   child_price?: number | null;
+  manual_prices?: ManualPrices | null;
   discount_percentage: number | null;
   features: string[];
   description: string | null;

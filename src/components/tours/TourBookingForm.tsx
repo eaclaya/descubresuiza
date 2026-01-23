@@ -37,6 +37,10 @@ const locales: Record<string, Locale> = {
   fr
 };
 
+interface ManualPrices {
+  [key: string]: number | null | undefined;
+}
+
 const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tourTitle, tourImage, maxParticipants }) => {
   const { t, i18n } = useTranslation();
   const { toast } = useToast();
@@ -49,7 +53,9 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
   const [children, setChildren] = useState(0);
   const [planId, setPlanId] = useState<string>();
   const [planName, setPlanName] = useState<string>();
+  const [pricingMode, setPricingMode] = useState<'per_person' | 'manual'>('per_person');
   const [planPricing, setPlanPricing] = useState<{ adultPrice?: number; childPrice?: number }>({});
+  const [manualPrices, setManualPrices] = useState<ManualPrices | null>(null);
   const [allowDirectPayment, setAllowDirectPayment] = useState(false);
   const [customerName, setCustomerName] = useState(user?.name || '');
   const [customerEmail, setCustomerEmail] = useState(user?.email || '');
@@ -76,10 +82,12 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
       const detail = (e as CustomEvent).detail;
       setPlanId(detail.planId);
       setPlanName(detail.planName);
+      setPricingMode(detail.pricingMode ?? 'per_person');
       setPlanPricing({
         adultPrice: detail.adultPrice,
         childPrice: detail.childPrice
       });
+      setManualPrices(detail.manualPrices ?? null);
       setAllowDirectPayment(!!detail.allowDirectPayment);
     };
 
@@ -116,12 +124,20 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
   const isFormComplete = () => {
     // Allow both authenticated users and guests with valid contact info
     const hasValidContactInfo = !!customerName.trim() && !!customerEmail.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail);
+
+    // Check if manual pricing has a valid price for the group size
+    const hasValidManualPrice =
+      pricingMode !== 'manual' ||
+      !manualPrices ||
+      getManualPriceForSize(totalParticipants) !== null;
+
     return (
       !!date &&
       !!planId &&
       !!planName &&
       (!maxParticipants || totalParticipants <= maxParticipants) &&
-      hasValidContactInfo
+      hasValidContactInfo &&
+      hasValidManualPrice
     );
   };
 
@@ -129,15 +145,44 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
     if (!planId) return t('booking.selectPlan');
     if (!date) return t('booking.selectDateToContinue');
     if (maxParticipants && totalParticipants > maxParticipants) return t('booking.maxParticipantsError', { count: maxParticipants });
+    if (pricingMode === 'manual' && manualPrices && getManualPriceForSize(totalParticipants) === null) {
+      return t('booking.groupSizeNotAvailable', { defaultValue: 'Este tamaño de grupo no está disponible para este plan' });
+    }
     if (!customerName.trim() || !customerEmail.trim()) return t('contact.form.fillRequiredFields');
     if (customerEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) return 'Por favor, introduce un email válido';
     return '';
   };
 
   const calculateTotal = () => {
+    const totalParticipants = adults + children;
+
+    // Manual pricing: use fixed price by group size
+    if (pricingMode === 'manual' && manualPrices) {
+      const key = String(totalParticipants);
+      const manualPrice = manualPrices[key];
+      if (manualPrice !== null && manualPrice !== undefined) {
+        return manualPrice;
+      }
+      // Fallback: find nearest lower price
+      for (let i = totalParticipants; i >= 1; i--) {
+        const fallbackPrice = manualPrices[String(i)];
+        if (fallbackPrice !== null && fallbackPrice !== undefined) {
+          return fallbackPrice;
+        }
+      }
+    }
+
+    // Per-person pricing (default)
     const adultPrice = planPricing.adultPrice ?? planPricing.childPrice ?? 0;
     const childPrice = planPricing.childPrice ?? adultPrice;
     return adultPrice * adults + childPrice * children;
+  };
+
+  // Get the price for a specific group size (for displaying manual pricing breakdown)
+  const getManualPriceForSize = (size: number): number | null => {
+    if (!manualPrices) return null;
+    const price = manualPrices[String(size)];
+    return price !== null && price !== undefined ? price : null;
   };
 
   const canAddParticipant = (countToAdd: number) => {
@@ -447,10 +492,21 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
             <p className="text-gray-600">
               {adults} {'adultos'} · {children} {'niños'}
             </p>
+            {pricingMode === 'manual' && (
+              <p className="text-xs text-gray-500">
+                {t('booking.groupPricing', { defaultValue: 'Precio por grupo' })}
+              </p>
+            )}
           </div>
           <div className="text-right">
             <p className="text-xs text-gray-500">{planName || t('booking.planSelected')}</p>
-            <p className="text-lg font-semibold text-red-600">CHF {calculateTotal().toFixed(2)}</p>
+            {pricingMode === 'manual' && manualPrices && getManualPriceForSize(adults + children) === null ? (
+              <p className="text-sm text-amber-600">
+                {t('booking.groupSizeNotAvailable', { defaultValue: 'Tamaño de grupo no disponible' })}
+              </p>
+            ) : (
+              <p className="text-lg font-semibold text-red-600">CHF {calculateTotal().toFixed(2)}</p>
+            )}
           </div>
         </div>
       </div>
