@@ -34,35 +34,127 @@ class PricingRelationManager extends RelationManager
                         ),
                         ignoreRecord: true
                     ),
-                Forms\Components\TextInput::make('regular_price')
-                    ->label('Regular Price')
-                    ->required()
-                    ->numeric()
-                    ->prefix('CHF')
-                    ->minValue(0)
-                    ->step(0.01),
-                Forms\Components\TextInput::make('discount_price')
-                    ->label('Discount Price')
-                    ->numeric()
-                    ->prefix('CHF')
-                    ->minValue(0)
-                    ->step(0.01)
-                    ->nullable(),
-                Forms\Components\TextInput::make('adult_price')
-                    ->label('Adult Price')
-                    ->numeric()
-                    ->prefix('CHF')
-                    ->minValue(0)
-                    ->step(0.01)
-                    ->helperText('Overrides regular price for adults if set'),
-                Forms\Components\TextInput::make('child_price')
-                    ->label('Child Price')
-                    ->numeric()
-                    ->prefix('CHF')
-                    ->minValue(0)
-                    ->step(0.01)
-                    ->helperText('Price per child; defaults to adult price if empty')
-                    ->nullable(),
+
+                Forms\Components\Section::make('Pricing Configuration')
+                    ->description('Choose between per-person pricing or manual pricing for different group sizes (1-8 people)')
+                    ->schema([
+                        Forms\Components\Select::make('pricing_mode')
+                            ->label('Pricing Mode')
+                            ->options([
+                                'per_person' => 'Per Person - Price multiplied by number of participants',
+                                'manual' => 'Manual - Set different prices for each group size (1-8 people)',
+                            ])
+                            ->default('per_person')
+                            ->required()
+                            ->live()
+                            ->helperText('Per Person: Set adult/child prices that multiply by participant count. Manual: Set fixed total prices for each group size.'),
+
+                        // Per-Person Pricing Fields
+                        Forms\Components\Fieldset::make('Per-Person Pricing')
+                            ->schema([
+                                Forms\Components\TextInput::make('regular_price')
+                                    ->label('Regular Price (per person)')
+                                    ->required()
+                                    ->numeric()
+                                    ->prefix('CHF')
+                                    ->minValue(0)
+                                    ->step(0.01)
+                                    ->helperText('Base price per person'),
+                                Forms\Components\TextInput::make('discount_price')
+                                    ->label('Discount Price (per person)')
+                                    ->numeric()
+                                    ->prefix('CHF')
+                                    ->minValue(0)
+                                    ->step(0.01)
+                                    ->nullable()
+                                    ->helperText('Optional discounted price per person'),
+                                Forms\Components\TextInput::make('adult_price')
+                                    ->label('Adult Price (per person)')
+                                    ->numeric()
+                                    ->prefix('CHF')
+                                    ->minValue(0)
+                                    ->step(0.01)
+                                    ->helperText('Overrides regular price for adults if set'),
+                                Forms\Components\TextInput::make('child_price')
+                                    ->label('Child Price (per person)')
+                                    ->numeric()
+                                    ->prefix('CHF')
+                                    ->minValue(0)
+                                    ->step(0.01)
+                                    ->helperText('Price per child; defaults to adult price if empty')
+                                    ->nullable(),
+                            ])
+                            ->columns(2)
+                            ->visible(fn (Forms\Get $get): bool => $get('pricing_mode') !== 'manual'),
+
+                        // Manual Pricing Fields
+                        Forms\Components\Fieldset::make('Manual Pricing by Group Size')
+                            ->schema([
+                                Forms\Components\TextInput::make('manual_prices.1')
+                                    ->label('1 Person')
+                                    ->numeric()
+                                    ->prefix('CHF')
+                                    ->minValue(0)
+                                    ->step(0.01)
+                                    ->placeholder('Total price'),
+                                Forms\Components\TextInput::make('manual_prices.2')
+                                    ->label('2 People')
+                                    ->numeric()
+                                    ->prefix('CHF')
+                                    ->minValue(0)
+                                    ->step(0.01)
+                                    ->placeholder('Total price'),
+                                Forms\Components\TextInput::make('manual_prices.3')
+                                    ->label('3 People')
+                                    ->numeric()
+                                    ->prefix('CHF')
+                                    ->minValue(0)
+                                    ->step(0.01)
+                                    ->placeholder('Total price'),
+                                Forms\Components\TextInput::make('manual_prices.4')
+                                    ->label('4 People')
+                                    ->numeric()
+                                    ->prefix('CHF')
+                                    ->minValue(0)
+                                    ->step(0.01)
+                                    ->placeholder('Total price'),
+                                Forms\Components\TextInput::make('manual_prices.5')
+                                    ->label('5 People')
+                                    ->numeric()
+                                    ->prefix('CHF')
+                                    ->minValue(0)
+                                    ->step(0.01)
+                                    ->placeholder('Total price'),
+                                Forms\Components\TextInput::make('manual_prices.6')
+                                    ->label('6 People')
+                                    ->numeric()
+                                    ->prefix('CHF')
+                                    ->minValue(0)
+                                    ->step(0.01)
+                                    ->placeholder('Total price'),
+                                Forms\Components\TextInput::make('manual_prices.7')
+                                    ->label('7 People')
+                                    ->numeric()
+                                    ->prefix('CHF')
+                                    ->minValue(0)
+                                    ->step(0.01)
+                                    ->placeholder('Total price'),
+                                Forms\Components\TextInput::make('manual_prices.8')
+                                    ->label('8 People')
+                                    ->numeric()
+                                    ->prefix('CHF')
+                                    ->minValue(0)
+                                    ->step(0.01)
+                                    ->placeholder('Total price'),
+                            ])
+                            ->columns(4)
+                            ->visible(fn (Forms\Get $get): bool => $get('pricing_mode') === 'manual'),
+
+                        Forms\Components\Placeholder::make('manual_pricing_hint')
+                            ->content('Set the total price for each group size. Leave empty if that group size is not available.')
+                            ->visible(fn (Forms\Get $get): bool => $get('pricing_mode') === 'manual'),
+                    ]),
+
                 Forms\Components\Textarea::make('description')
                     ->label('Description')
                     ->rows(3)
@@ -156,26 +248,44 @@ class PricingRelationManager extends RelationManager
                         'photoSession' => 'info',
                         default => 'gray',
                     }),
-                Tables\Columns\TextColumn::make('regular_price')
-                    ->label('Regular Price')
-                    ->money('CHF')
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('discount_price')
-                    ->label('Discount Price')
-                    ->money('CHF')
-                    ->placeholder('N/A'),
+                Tables\Columns\TextColumn::make('pricing_mode')
+                    ->label('Pricing Mode')
+                    ->formatStateUsing(fn (?string $state): string => match($state) {
+                        'manual' => 'Manual',
+                        default => 'Per Person',
+                    })
+                    ->badge()
+                    ->color(fn (?string $state): string => match($state) {
+                        'manual' => 'info',
+                        default => 'success',
+                    }),
                 Tables\Columns\TextColumn::make('adult_price')
                     ->label('Adult Price')
                     ->money('CHF')
-                    ->placeholder('Regular'),
+                    ->placeholder('Regular')
+                    ->visible(fn ($record): bool => $record?->pricing_mode !== 'manual'),
                 Tables\Columns\TextColumn::make('child_price')
                     ->label('Child Price')
                     ->money('CHF')
-                    ->placeholder('Adult price'),
-                Tables\Columns\TextColumn::make('discount_percentage')
-                    ->label('Discount %')
-                    ->suffix('%')
-                    ->placeholder('N/A'),
+                    ->placeholder('Adult price')
+                    ->visible(fn ($record): bool => $record?->pricing_mode !== 'manual'),
+                Tables\Columns\TextColumn::make('manual_prices')
+                    ->label('Group Prices')
+                    ->formatStateUsing(function ($state, $record): string {
+                        if ($record->pricing_mode !== 'manual' || empty($state)) {
+                            return '-';
+                        }
+                        $prices = is_array($state) ? $state : json_decode($state, true);
+                        $formatted = [];
+                        foreach ($prices as $size => $price) {
+                            if ($price !== null && $price !== '') {
+                                $formatted[] = "{$size}p: CHF " . number_format((float) $price, 2);
+                            }
+                        }
+                        return implode(', ', array_slice($formatted, 0, 3)) . (count($formatted) > 3 ? '...' : '');
+                    })
+                    ->wrap()
+                    ->visible(fn ($record): bool => $record?->pricing_mode === 'manual'),
                 Tables\Columns\IconColumn::make('is_active')
                     ->label('Active')
                     ->boolean()

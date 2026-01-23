@@ -44,15 +44,17 @@ class OrderService
                 $planType = $itemData['plan_type'] ?? 'group';
 
                 $pricingPlan = $this->resolvePricingPlan($tour->pricing, $planType);
-                $adultPrice = $pricingPlan?->adult_price ?? $pricingPlan?->regular_price ?? $tour->base_price;
-                $childPrice = $pricingPlan?->child_price ?? $adultPrice;
                 $requiresDirectPayment = $requiresDirectPayment || (bool)($pricingPlan?->allow_direct_payment);
 
                 $adults = max((int)($itemData['adults'] ?? $itemData['participants'] ?? 1), 1);
                 $children = max((int)($itemData['children'] ?? 0), 0);
                 $participants = $adults + $children;
 
-                $itemSubtotal = ($adultPrice * $adults) + ($childPrice * $children);
+                // Calculate pricing based on mode (per_person or manual)
+                $pricing = $this->calculateItemPricing($pricingPlan, $tour, $adults, $children);
+                $itemSubtotal = $pricing['subtotal'];
+                $adultPrice = $pricing['adult_price'];
+                $childPrice = $pricing['child_price'];
 
                 OrderItem::create([
                     'order_id' => $order->id,
@@ -70,10 +72,12 @@ class OrderService
                     'participant_details' => $itemData['participant_details'] ?? [],
                     'pricing_breakdown' => [
                         'plan_type' => $planType,
+                        'pricing_mode' => $pricing['pricing_mode'],
                         'adult_price' => $adultPrice,
                         'child_price' => $childPrice,
                         'adults' => $adults,
                         'children' => $children,
+                        'manual_price' => $pricing['manual_price'],
                     ],
                     'special_requests' => $itemData['special_requests'] ?? null,
                 ]);
@@ -140,15 +144,17 @@ class OrderService
                 $planType = $itemData['plan_type'] ?? 'group';
 
                 $pricingPlan = $this->resolvePricingPlan($tour->pricing, $planType);
-                $adultPrice = $pricingPlan?->adult_price ?? $pricingPlan?->regular_price ?? $tour->base_price;
-                $childPrice = $pricingPlan?->child_price ?? $adultPrice;
                 $requiresDirectPayment = $requiresDirectPayment || (bool)($pricingPlan?->allow_direct_payment);
 
                 $adults = max((int)($itemData['adults'] ?? $itemData['participants'] ?? 1), 1);
                 $children = max((int)($itemData['children'] ?? 0), 0);
                 $participants = $adults + $children;
 
-                $itemSubtotal = ($adultPrice * $adults) + ($childPrice * $children);
+                // Calculate pricing based on mode (per_person or manual)
+                $pricing = $this->calculateItemPricing($pricingPlan, $tour, $adults, $children);
+                $itemSubtotal = $pricing['subtotal'];
+                $adultPrice = $pricing['adult_price'];
+                $childPrice = $pricing['child_price'];
 
                 OrderItem::create([
                     'order_id' => $order->id,
@@ -166,10 +172,12 @@ class OrderService
                     'participant_details' => $itemData['participant_details'] ?? [],
                     'pricing_breakdown' => [
                         'plan_type' => $planType,
+                        'pricing_mode' => $pricing['pricing_mode'],
                         'adult_price' => $adultPrice,
                         'child_price' => $childPrice,
                         'adults' => $adults,
                         'children' => $children,
+                        'manual_price' => $pricing['manual_price'],
                     ],
                     'special_requests' => $itemData['special_requests'] ?? null,
                 ]);
@@ -445,6 +453,58 @@ class OrderService
         }
 
         return $pricing->firstWhere('plan_type', $planType) ?? $pricing->first();
+    }
+
+    /**
+     * Calculate pricing for an order item based on the pricing plan
+     *
+     * @param \App\Models\TourPricing|null $pricingPlan
+     * @param \App\Models\Tour $tour
+     * @param int $adults
+     * @param int $children
+     * @return array{subtotal: float, adult_price: float, child_price: float, pricing_mode: string, manual_price: float|null}
+     */
+    protected function calculateItemPricing(
+        ?\App\Models\TourPricing $pricingPlan,
+        \App\Models\Tour $tour,
+        int $adults,
+        int $children
+    ): array {
+        $totalParticipants = $adults + $children;
+        $pricingMode = $pricingPlan?->pricing_mode ?? 'per_person';
+
+        // Manual pricing mode: use fixed prices by group size
+        if ($pricingMode === 'manual' && $pricingPlan) {
+            $manualPrice = $pricingPlan->getManualPriceForGroupSize($totalParticipants);
+
+            if ($manualPrice !== null) {
+                // For manual pricing, we store the total as subtotal
+                // adult_price and child_price represent the effective per-person breakdown
+                $perPersonPrice = $totalParticipants > 0 ? $manualPrice / $totalParticipants : 0;
+
+                return [
+                    'subtotal' => $manualPrice,
+                    'adult_price' => $perPersonPrice,
+                    'child_price' => $perPersonPrice,
+                    'pricing_mode' => 'manual',
+                    'manual_price' => $manualPrice,
+                ];
+            }
+            // Fallback to per-person if manual price not defined for this group size
+        }
+
+        // Per-person pricing (default): calculate based on adult and child counts
+        $adultPrice = $pricingPlan?->adult_price ?? $pricingPlan?->regular_price ?? $tour->base_price;
+        $childPrice = $pricingPlan?->child_price ?? $adultPrice;
+        $subtotal = ($adultPrice * $adults) + ($childPrice * $children);
+
+        return [
+            'subtotal' => $subtotal,
+            'adult_price' => $adultPrice,
+            'child_price' => $childPrice,
+            'pricing_mode' => 'per_person',
+            'manual_price' => null,
+        ];
     }
 
     /**

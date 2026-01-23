@@ -18,14 +18,18 @@ class TourPricingResource extends JsonResource
         $lang = in_array($lang, ['es', 'en'], true) ? $lang : 'es';
         $translation = $this->translation($lang);
 
+        $pricingMode = $this->pricing_mode ?? 'per_person';
+
         return [
             'id' => $this->id,
             'plan_type' => $this->plan_type,
             'plan_type_name' => $translation?->title ?? $this->plan_type_name,
+            'pricing_mode' => $pricingMode,
             'regular_price' => $this->regular_price,
             'discount_price' => $this->discount_price,
             'adult_price' => $this->adult_price ?? $this->regular_price,
             'child_price' => $this->child_price ?? $this->discount_price ?? $this->regular_price,
+            'manual_prices' => $pricingMode === 'manual' ? $this->normalizeManualPrices($this->manual_prices) : null,
             'discount_percentage' => $this->discount_percentage,
             'allow_direct_payment' => $this->allow_direct_payment,
             'features' => $this->normalizeSimpleList($translation?->features ?? $this->features ?? [], 'feature'),
@@ -52,5 +56,29 @@ class TourPricingResource extends JsonResource
         }
 
         return $value;
+    }
+
+    /**
+     * Normalize manual prices to a consistent format
+     * Returns an object with keys 1-8 and float values (or null)
+     */
+    private function normalizeManualPrices($prices): ?object
+    {
+        if (empty($prices)) {
+            return null;
+        }
+
+        $normalized = new \stdClass();
+        for ($i = 1; $i <= 8; $i++) {
+            // Check both integer and string keys since PHP's json_decode
+            // may convert numeric string keys to integers
+            $value = $prices[$i] ?? $prices[(string) $i] ?? null;
+            $key = (string) $i;
+            $normalized->$key = ($value !== null && $value !== '')
+                ? (float) $value
+                : null;
+        }
+
+        return $normalized;
     }
 }
