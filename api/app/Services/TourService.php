@@ -18,10 +18,6 @@ class TourService
                 'translations',
                 'images',
                 'itineraries.translations',
-                'pricing' => function ($query) {
-                    $query->where('is_active', true)->orderBy('sort_order');
-                },
-                'pricing.translations',
             ]);
 
         // Use translation table for English search
@@ -98,10 +94,6 @@ class TourService
                 'translations',
                 'images',
                 'itineraries.translations',
-                'pricing' => function ($query) {
-                    $query->where('is_active', true)->orderBy('sort_order');
-                },
-                'pricing.translations',
             ])
             ->limit(6)
             ->get();
@@ -123,10 +115,6 @@ class TourService
                         ->orderBy('created_at', 'desc')
                         ->limit(5);
                 },
-                'pricing' => function ($query) {
-                    $query->where('is_active', true)->orderBy('sort_order');
-                },
-                'pricing.translations',
             ])
             ->firstOrFail();
     }

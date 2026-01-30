@@ -19,12 +19,7 @@ class Order extends Model
         'customer_email',
         'customer_phone',
         'status',
-        'subtotal',
-        'tax',
-        'total',
         'currency',
-        'payment_status',
-        'payment_method',
         'notes',
         'admin_notes',
         'approved_at',
@@ -32,20 +27,11 @@ class Order extends Model
         'denied_at',
         'denied_by',
         'denial_reason',
-        'stripe_payment_link',
-        'stripe_payment_intent_id',
-        'payment_link_sent_at',
-        'paid_at',
     ];
 
     protected $casts = [
-        'subtotal' => 'decimal:2',
-        'tax' => 'decimal:2',
-        'total' => 'decimal:2',
         'approved_at' => 'datetime',
         'denied_at' => 'datetime',
-        'payment_link_sent_at' => 'datetime',
-        'paid_at' => 'datetime',
     ];
 
     protected static function boot()
@@ -67,11 +53,6 @@ class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
-    }
-
-    public function payments(): HasMany
-    {
-        return $this->hasMany(Payment::class);
     }
 
     public function approvedBy(): BelongsTo
@@ -100,11 +81,6 @@ class Order extends Model
         return $query->where('status', 'denied');
     }
 
-    public function scopePaid($query)
-    {
-        return $query->where('payment_status', 'paid');
-    }
-
     // Helper methods
     public function isApproved(): bool
     {
@@ -114,11 +90,6 @@ class Order extends Model
     public function isDenied(): bool
     {
         return $this->status === 'denied';
-    }
-
-    public function isPaid(): bool
-    {
-        return $this->payment_status === 'paid';
     }
 
     public function canBeApproved(): bool

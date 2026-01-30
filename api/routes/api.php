@@ -5,7 +5,6 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\TourController;
 use App\Http\Controllers\Api\V1\TourImageController;
 use App\Http\Controllers\Api\V1\OrderController;
-use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\TestimonialController;
 use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\ReviewController;
@@ -64,12 +63,6 @@ Route::prefix('v1')->group(function () {
         // Admin-only order management
         Route::post('/{orderNumber}/approve', [OrderController::class, 'approve'])->middleware('admin');
         Route::post('/{orderNumber}/deny', [OrderController::class, 'deny'])->middleware('admin');
-        Route::post('/{orderNumber}/resend-payment-link', [OrderController::class, 'resendPaymentLink'])->middleware('admin');
-    });
-
-    // Payment routes (protected)
-    Route::middleware('auth:sanctum')->prefix('payments')->group(function () {
-        Route::post('/create-intent', [PaymentController::class, 'createIntent']);
     });
 
     // Testimonial routes

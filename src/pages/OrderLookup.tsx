@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Search, Mail, FileText, AlertCircle, CheckCircle, Calendar, CreditCard } from 'lucide-react';
+import { Search, Mail, FileText, AlertCircle, CheckCircle, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -16,11 +16,7 @@ interface Order {
   order_number: string;
   customer_name: string;
   customer_email: string;
-  total: number;
-  currency?: string;
   status?: string;
-  payment_status?: string;
-  stripe_payment_link?: string;
   items?: Array<{
     tour?: {
       title?: string;
@@ -101,21 +97,6 @@ export default function OrderLookup() {
       denied: { label: 'Denegado', color: 'bg-red-100 text-red-800' },
     };
     const statusInfo = statusMap[status || 'pending'] || statusMap.pending;
-    return (
-      <span className={`px-2 py-1 rounded-full text-xs font-medium ${statusInfo.color}`}>
-        {statusInfo.label}
-      </span>
-    );
-  };
-
-  const getPaymentStatusBadge = (paymentStatus?: string) => {
-    const statusMap: Record<string, { label: string; color: string }> = {
-      pending: { label: 'Pago pendiente', color: 'bg-yellow-100 text-yellow-800' },
-      paid: { label: 'Pagado', color: 'bg-green-100 text-green-800' },
-      failed: { label: 'Pago fallido', color: 'bg-red-100 text-red-800' },
-      refunded: { label: 'Reembolsado', color: 'bg-gray-100 text-gray-800' },
-    };
-    const statusInfo = statusMap[paymentStatus || 'pending'] || statusMap.pending;
     return (
       <span className={`px-2 py-1 rounded-full text-xs font-medium ${statusInfo.color}`}>
         {statusInfo.label}
@@ -225,10 +206,7 @@ export default function OrderLookup() {
                       Pedido #{order.order_number}
                     </CardDescription>
                   </div>
-                  <div className="flex gap-2">
-                    {getStatusBadge(order.status)}
-                    {getPaymentStatusBadge(order.payment_status)}
-                  </div>
+                  {getStatusBadge(order.status)}
                 </div>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -278,32 +256,7 @@ export default function OrderLookup() {
                   </div>
                 )}
 
-                <div className="border-t pt-4">
-                  <div className="flex justify-between items-center text-lg font-semibold">
-                    <span>Total</span>
-                    <span>{order.currency || 'CHF'} {order.total?.toFixed ? order.total.toFixed(2) : order.total}</span>
-                  </div>
-                </div>
-
-                {order.stripe_payment_link && order.payment_status !== 'paid' && (
-                  <Alert className="bg-amber-50 border-amber-200">
-                    <CreditCard className="h-4 w-4 text-amber-600" />
-                    <AlertDescription className="text-amber-800">
-                      Tu pedido está pendiente de pago. Haz clic en el botón para completar el pago.
-                    </AlertDescription>
-                  </Alert>
-                )}
-
                 <div className="flex flex-wrap gap-3">
-                  {order.stripe_payment_link && order.payment_status !== 'paid' && (
-                    <Button
-                      className="bg-red-600 hover:bg-red-700"
-                      onClick={() => window.location.href = order.stripe_payment_link!}
-                    >
-                      <CreditCard className="h-4 w-4 mr-2" />
-                      Pagar ahora
-                    </Button>
-                  )}
                   <Button variant="outline" onClick={() => setOrder(null)}>
                     Buscar otro pedido
                   </Button>

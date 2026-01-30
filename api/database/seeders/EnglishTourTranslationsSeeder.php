@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Tour;
 use App\Models\TourItineraryTranslation;
-use App\Models\TourPricingTranslation;
 use App\Models\TourTranslation;
 use Illuminate\Database\Seeder;
 
@@ -15,7 +14,7 @@ class EnglishTourTranslationsSeeder extends Seeder
      */
     public function run(): void
     {
-        $tours = Tour::with(['pricing', 'itineraries'])->get();
+        $tours = Tour::with(['itineraries'])->get();
 
         foreach ($tours as $tour) {
             $this->seedEnglishTranslation($tour);
@@ -54,21 +53,6 @@ class EnglishTourTranslationsSeeder extends Seeder
                 'seo_keywords' => $data['seo_keywords'] ?? [],
             ]
         );
-
-        // Seed pricing translations
-        foreach ($tour->pricing as $pricing) {
-            $pricingData = $data['pricing'][$pricing->plan_type] ?? null;
-            if ($pricingData) {
-                TourPricingTranslation::firstOrCreate(
-                    ['tour_pricing_id' => $pricing->id, 'locale' => 'en'],
-                    [
-                        'title' => $pricingData['title'] ?? null,
-                        'description' => $pricingData['description'],
-                        'features' => $pricingData['features'],
-                    ]
-                );
-            }
-        }
 
         // Seed itinerary translations
         foreach ($tour->itineraries as $itinerary) {

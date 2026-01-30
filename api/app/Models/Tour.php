@@ -120,11 +120,6 @@ class Tour extends Model
         return $this->hasMany(Testimonial::class);
     }
 
-    public function pricing(): HasMany
-    {
-        return $this->hasMany(TourPricing::class)->orderBy('sort_order');
-    }
-
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);

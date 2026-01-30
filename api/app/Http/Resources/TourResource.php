@@ -41,7 +41,6 @@ class TourResource extends JsonResource
             'images' => TourImageResource::collection($this->whenLoaded('images')),
             'itineraries' => TourItineraryResource::collection($this->whenLoaded('itineraries')),
             'testimonials' => TestimonialResource::collection($this->whenLoaded('testimonials')),
-            'pricing' => TourPricingResource::collection($this->whenLoaded('pricing')),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

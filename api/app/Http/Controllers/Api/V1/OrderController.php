@@ -44,7 +44,7 @@ class OrderController extends Controller
     {
         $order = Order::where('order_number', $orderNumber)
             ->where('user_id', auth()->id())
-            ->with(['items.tour', 'payments'])
+            ->with(['items.tour'])
             ->firstOrFail();
 
         return new OrderResource($order);
@@ -72,7 +72,7 @@ class OrderController extends Controller
         $order = Order::where('order_number', $orderNumber)
             ->where('customer_email', $request->email)
             ->whereNull('user_id')
-            ->with(['items.tour', 'payments'])
+            ->with(['items.tour'])
             ->firstOrFail();
 
         return new OrderResource($order);
@@ -103,7 +103,7 @@ class OrderController extends Controller
             $order = $this->orderService->approveOrder($order, auth()->id());
 
             return response()->json([
-                'message' => 'Order approved successfully and payment link sent to customer',
+                'message' => 'Order approved successfully',
                 'data' => new OrderResource($order)
             ]);
         } catch (\Exception $e) {
@@ -142,24 +142,4 @@ class OrderController extends Controller
         }
     }
 
-    /**
-     * Resend payment link (Admin only)
-     */
-    public function resendPaymentLink(string $orderNumber)
-    {
-        $order = Order::where('order_number', $orderNumber)->firstOrFail();
-
-        try {
-            $order = $this->orderService->resendPaymentLink($order);
-
-            return response()->json([
-                'message' => 'Payment link resent successfully',
-                'data' => new OrderResource($order)
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'message' => $e->getMessage()
-            ], 400);
-        }
-    }
 }

@@ -5,11 +5,9 @@ namespace Database\Seeders;
 use App\Models\User;
 use App\Models\Tour;
 use App\Models\TourItineraryTranslation;
-use App\Models\TourPricingTranslation;
 use App\Models\TourTranslation;
 use App\Models\TourImage;
 use App\Models\TourItinerary;
-use App\Models\TourPricing;
 use App\Models\Testimonial;
 use Illuminate\Database\Seeder;
 
@@ -208,9 +206,6 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
 
-            // Add pricing plans if they don't exist
-            $this->seedTourPricing($tour);
-
             // Add sample images only if they don't exist
             if ($tour->images()->count() === 0) {
                 $tour->images()->createMany([
@@ -268,92 +263,11 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * Seed tour pricing based on tour category and base_price
-     */
-    private function seedTourPricing(Tour $tour): void
-    {
-        // Skip if pricing already exists
-        if ($tour->pricing()->count() > 0) {
-            return;
-        }
-
-        // Default pricing based on tour category
-        $pricingPlans = [];
-
-        // Group tour pricing (if category is grupal)
-        if ($tour->category === 'grupal') {
-            $pricingPlans[] = [
-                'plan_type' => 'group',
-                'regular_price' => $tour->base_price,
-                'discount_price' => round($tour->base_price * 0.9, 2), // 10% discount
-                'features' => [
-                    'Grupo pequeño (máximo ' . $tour->max_participants . ' personas)',
-                    'Guía multilingüe profesional',
-                    'Itinerario establecido',
-                    'Mejor precio por persona',
-                ],
-                'description' => 'Tour en grupo pequeño con itinerario fijo y horarios establecidos.',
-                'is_active' => true,
-                'sort_order' => 1,
-            ];
-        }
-
-        // Private tour pricing (available for all tours)
-        if ($tour->category === 'privado' || $tour->slug === 'personalizado') {
-            $privatePrice = $tour->category === 'privado' ? $tour->base_price : $tour->base_price;
-            $pricingPlans[] = [
-                'plan_type' => 'private',
-                'regular_price' => $privatePrice,
-                'discount_price' => null,
-                'features' => [
-                    'Exclusivo para tu grupo',
-                    'Itinerario personalizable',
-                    'Elige el idioma del guía',
-                    'Flexibilidad de horarios',
-                    'Atención personalizada',
-                ],
-                'description' => 'Tour privado completamente personalizable según tus preferencias.',
-                'is_active' => true,
-                'sort_order' => 2,
-            ];
-        } else {
-            // Offer private option for group tours at higher price
-            $pricingPlans[] = [
-                'plan_type' => 'private',
-                'regular_price' => round($tour->base_price * 2.5, 2),
-                'discount_price' => round($tour->base_price * 2.3, 2),
-                'features' => [
-                    'Exclusivo para tu grupo',
-                    'Itinerario personalizable',
-                    'Elige el idioma del guía',
-                    'Flexibilidad de horarios',
-                    'Atención personalizada',
-                ],
-                'description' => 'Tour privado completamente personalizable según tus preferencias.',
-                'is_active' => true,
-                'sort_order' => 2,
-            ];
-        }
-
-
-        // Create pricing records
-        foreach ($pricingPlans as $pricing) {
-            TourPricing::firstOrCreate(
-                [
-                    'tour_id' => $tour->id,
-                    'plan_type' => $pricing['plan_type'],
-                ],
-                $pricing
-            );
-        }
-    }
-
-    /**
      * Seed Spanish translations based on canonical fields
      */
     private function seedTranslationsForTour(Tour $tour): void
     {
-        $tour->loadMissing(['pricing', 'itineraries']);
+        $tour->loadMissing(['itineraries']);
 
         $seoKeywords = $tour->seo_keywords;
         if (is_string($seoKeywords)) {
@@ -378,17 +292,6 @@ class DatabaseSeeder extends Seeder
                 'seo_keywords' => $seoKeywords ?? [],
             ]
         );
-
-        foreach ($tour->pricing as $pricing) {
-            TourPricingTranslation::firstOrCreate(
-                ['tour_pricing_id' => $pricing->id, 'locale' => 'es'],
-                [
-                    'title' => null,
-                    'description' => $pricing->description,
-                    'features' => $pricing->features ?? [],
-                ]
-            );
-        }
 
         foreach ($tour->itineraries as $itinerary) {
             TourItineraryTranslation::firstOrCreate(

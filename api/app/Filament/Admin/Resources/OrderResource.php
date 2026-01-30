@@ -61,54 +61,6 @@ class OrderResource extends Resource
                             ->maxLength(50),
                     ])->columns(3),
 
-                Forms\Components\Section::make('Pricing')
-                    ->schema([
-                        Forms\Components\TextInput::make('subtotal')
-                            ->required()
-                            ->numeric()
-                            ->prefix('CHF')
-                            ->disabled(),
-                        Forms\Components\TextInput::make('tax')
-                            ->required()
-                            ->numeric()
-                            ->prefix('CHF')
-                            ->disabled(),
-                        Forms\Components\TextInput::make('total')
-                            ->required()
-                            ->numeric()
-                            ->prefix('CHF')
-                            ->disabled(),
-                        Forms\Components\TextInput::make('currency')
-                            ->required()
-                            ->maxLength(3)
-                            ->default('CHF')
-                            ->disabled(),
-                    ])->columns(4),
-
-                Forms\Components\Section::make('Payment')
-                    ->schema([
-                        Forms\Components\Select::make('payment_status')
-                            ->options([
-                                'pending' => 'Pending',
-                                'paid' => 'Paid',
-                                'failed' => 'Failed',
-                                'refunded' => 'Refunded',
-                            ])
-                            ->required()
-                            ->default('pending')
-                            ->disabled()
-                            ->dehydrated(false)
-                            ->helperText('Updated automatically when customer completes payment.'),
-                        Forms\Components\TextInput::make('payment_method')
-                            ->maxLength(50)
-                            ->disabled(),
-                        Forms\Components\TextInput::make('stripe_payment_link')
-                            ->label('Stripe Payment Link')
-                            ->maxLength(255)
-                            ->disabled()
-                            ->url(),
-                    ])->columns(3),
-
                 Forms\Components\Section::make('Notes')
                     ->schema([
                         Forms\Components\Textarea::make('notes')
@@ -138,10 +90,6 @@ class OrderResource extends Resource
                         Forms\Components\Select::make('denied_by')
                             ->relationship('deniedBy', 'name')
                             ->disabled(),
-                        Forms\Components\DateTimePicker::make('payment_link_sent_at')
-                            ->disabled(),
-                        Forms\Components\DateTimePicker::make('paid_at')
-                            ->disabled(),
                     ])->columns(3)
                     ->collapsed(),
             ]);
@@ -161,6 +109,18 @@ class OrderResource extends Resource
                 Tables\Columns\TextColumn::make('customer_email')
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\BadgeColumn::make('items.0.plan_type')
+                    ->label('Plan')
+                    ->getStateUsing(fn (Order $record) => $record->items->first()?->plan_type)
+                    ->colors([
+                        'primary' => 'group',
+                        'success' => 'private',
+                    ])
+                    ->formatStateUsing(fn (?string $state): string => match ($state) {
+                        'group' => 'Group',
+                        'private' => 'Private',
+                        default => '-',
+                    }),
                 Tables\Columns\BadgeColumn::make('status')
                     ->colors([
                         'warning' => 'pending',
@@ -169,22 +129,7 @@ class OrderResource extends Resource
                         'secondary' => 'cancelled',
                     ])
                     ->sortable(),
-                Tables\Columns\BadgeColumn::make('payment_status')
-                    ->colors([
-                        'warning' => 'pending',
-                        'success' => 'paid',
-                        'danger' => 'failed',
-                        'secondary' => 'refunded',
-                    ])
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('total')
-                    ->money('CHF')
-                    ->sortable(),
                 Tables\Columns\TextColumn::make('approved_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('paid_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -201,13 +146,6 @@ class OrderResource extends Resource
                         'denied' => 'Denied',
                         'cancelled' => 'Cancelled',
                     ]),
-                Tables\Filters\SelectFilter::make('payment_status')
-                    ->options([
-                        'pending' => 'Pending',
-                        'paid' => 'Paid',
-                        'failed' => 'Failed',
-                        'refunded' => 'Refunded',
-                    ]),
             ])
             ->actions([
                 Tables\Actions\Action::make('approve')
@@ -221,7 +159,7 @@ class OrderResource extends Resource
                             Notification::make()
                                 ->title('Order Approved')
                                 ->success()
-                                ->body('Payment link has been sent to the customer.')
+                                ->body('Order has been approved and customer has been notified.')
                                 ->send();
                         } catch (\Exception $e) {
                             Notification::make()
@@ -257,27 +195,6 @@ class OrderResource extends Resource
                                 ->send();
                         }
                     }),
-                Tables\Actions\Action::make('resendPaymentLink')
-                    ->label('Resend Payment Link')
-                    ->icon('heroicon-o-envelope')
-                    ->color('info')
-                    ->requiresConfirmation()
-                    ->visible(fn (Order $record) => $record->isApproved() && !$record->isPaid())
-                    ->action(function (Order $record) {
-                        try {
-                            app(\App\Services\OrderService::class)->resendPaymentLink($record);
-                            Notification::make()
-                                ->title('Payment Link Resent')
-                                ->success()
-                                ->send();
-                        } catch (\Exception $e) {
-                            Notification::make()
-                                ->title('Error')
-                                ->danger()
-                                ->body($e->getMessage())
-                                ->send();
-                        }
-                    }),
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
             ])
@@ -292,7 +209,7 @@ class OrderResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            RelationManagers\ItemsRelationManager::class,
         ];
     }
 

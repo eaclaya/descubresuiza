@@ -40,6 +40,7 @@ class NewOrderAdminNotification extends Mailable implements ShouldQueue
                 'tourName' => $item->tour?->title ?? 'Unknown Tour',
                 'tourDate' => $item->tour_date?->format('l, F j, Y'),
                 'participants' => $item->participants,
+                'planType' => $item->plan_type === 'private' ? 'Private' : 'Group',
             ];
         });
 
@@ -50,9 +51,6 @@ class NewOrderAdminNotification extends Mailable implements ShouldQueue
                 'customerName' => $this->order->customer_name,
                 'customerEmail' => $this->order->customer_email,
                 'customerPhone' => $this->order->customer_phone,
-                'total' => number_format($this->order->total, 2),
-                'currency' => $this->order->currency,
-                'createdAt' => $this->order->created_at?->format('Y-m-d H:i:s'),
                 'orderItems' => $orderItems,
                 'participantCount' => $participantCount,
                 'adminUrl' => config('app.url') . '/admin/orders/' . $this->order->id,

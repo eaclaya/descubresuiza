@@ -23,7 +23,7 @@ class CreateOrderRequest extends FormRequest
             'items.*.participants' => ['nullable', 'integer', 'min:1'],
             'items.*.adults' => ['nullable', 'integer', 'min:1'],
             'items.*.children' => ['nullable', 'integer', 'min:0'],
-            'items.*.plan_type' => ['nullable', 'string', 'max:50'],
+            'items.*.plan_type' => ['required', 'string', 'in:group,private'],
             'items.*.participant_details' => ['nullable', 'array'],
             'items.*.special_requests' => ['nullable', 'string'],
             'notes' => ['nullable', 'string'],

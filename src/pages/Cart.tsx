@@ -213,17 +213,9 @@ export default function Cart() {
       setCartItems([]);
 
       toast({
-        title: 'Reserva creada',
-        description: order?.stripe_payment_link
-          ? 'Redirigiendo al pago...'
-          : 'Te enviaremos el enlace de pago una vez que confirmemos los detalles.'
+        title: 'Solicitud enviada',
+        description: 'Te enviaremos los detalles de tu presupuesto por email.'
       });
-
-      // If order has Stripe payment link, redirect to it
-      if (order?.stripe_payment_link) {
-        window.location.href = order.stripe_payment_link;
-        return;
-      }
 
       if (order?.order_number) {
         // For guests, store email to allow order lookup

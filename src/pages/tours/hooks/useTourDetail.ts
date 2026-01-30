@@ -3,27 +3,9 @@ import { apiClient } from '@/lib/api-client';
 import { toast } from 'sonner';
 import type { Tour as ApiTour } from '@/types/tour';
 
-interface ManualPrices {
-  '1'?: number | null;
-  '2'?: number | null;
-  '3'?: number | null;
-  '4'?: number | null;
-  '5'?: number | null;
-  '6'?: number | null;
-  '7'?: number | null;
-  '8'?: number | null;
-}
-
 interface TourPlanOption {
-  regular: number;
-  discount: number;
-  adultPrice?: number;
-  childPrice?: number;
-  pricingMode?: 'per_person' | 'manual';
-  manualPrices?: ManualPrices | null;
   features?: string[];
   description?: string;
-  allowDirectPayment?: boolean;
 }
 
 export interface TourDetail extends ApiTour {
@@ -106,23 +88,17 @@ export const useTourDetail = (slug: string) => {
           // Optional fields
           tripAdvisorUrl: undefined,
           languages: [],
-          // Map pricing from API to tourPlans format for backwards compatibility
-          tourPlans: apiTour.pricing?.reduce((plans, pricing) => {
-            return {
-              ...plans,
-              [pricing.plan_type]: {
-                regular: pricing.regular_price,
-                discount: pricing.discount_price || pricing.regular_price,
-                adultPrice: pricing.adult_price || pricing.regular_price,
-                childPrice: pricing.child_price || pricing.discount_price || pricing.regular_price,
-                pricingMode: pricing.pricing_mode ?? 'per_person',
-                manualPrices: pricing.manual_prices ?? null,
-                features: pricing.features || [],
-                description: pricing.description || '',
-                allowDirectPayment: pricing.allow_direct_payment ?? false,
-              }
-            };
-          }, {}) || {},
+          // Static plan options (group & private) — pricing is handled offline
+          tourPlans: {
+            group: {
+              features: [],
+              description: '',
+            },
+            private: {
+              features: [],
+              description: '',
+            },
+          },
         };
 
         setTour(transformedTour);

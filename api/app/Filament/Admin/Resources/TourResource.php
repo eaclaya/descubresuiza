@@ -372,7 +372,6 @@ class TourResource extends Resource
     {
         return [
             RelationManagers\ImagesRelationManager::class,
-            RelationManagers\PricingRelationManager::class,
         ];
     }
 
