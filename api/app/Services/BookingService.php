@@ -2,10 +2,15 @@
 
 namespace App\Services;
 
+use App\Mail\NewBookingAdminNotification;
+use App\Mail\NewBookingCustomerNotification;
 use App\Models\Booking;
 use App\Models\Tour;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class BookingService
 {
@@ -73,7 +78,11 @@ class BookingService
                 'payment_status' => 'pending',
             ]);
 
-            return $booking->fresh('tour');
+            $booking = $booking->fresh('tour');
+
+            $this->notifyBookingCreated($booking);
+
+            return $booking;
         });
     }
 
@@ -201,5 +210,49 @@ class BookingService
             'cancelled' => $bookings->where('status', 'cancelled')->count(),
             'completed' => $bookings->where('status', 'completed')->count(),
         ];
+    }
+
+    /**
+     * Notify customer and admins when a new booking is created
+     */
+    protected function notifyBookingCreated(Booking $booking): void
+    {
+        try {
+            // Determine customer locale from authenticated user's profile
+            $locale = Auth::user()?->profile?->language_preference ?? 'es';
+
+            // Send customer notification
+            Mail::to($booking->customer_email)
+                ->send(new NewBookingCustomerNotification($booking, $locale));
+
+            // Send admin notifications
+            $adminUsers = User::whereHas('roles', function ($query) {
+                $query->where('role', 'admin');
+            })->get();
+
+            if ($adminUsers->isEmpty()) {
+                Log::warning('No admin users found for new booking notification', [
+                    'booking_number' => $booking->booking_number,
+                ]);
+                return;
+            }
+
+            foreach ($adminUsers as $admin) {
+                Mail::to($admin->email)->send(new NewBookingAdminNotification($booking));
+            }
+
+            Log::info('Booking notifications sent', [
+                'booking_number' => $booking->booking_number,
+                'customer_email' => $booking->customer_email,
+                'customer_locale' => $locale,
+                'admin_count' => $adminUsers->count(),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Failed to send booking notifications', [
+                'booking_number' => $booking->booking_number,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+        }
     }
 }
