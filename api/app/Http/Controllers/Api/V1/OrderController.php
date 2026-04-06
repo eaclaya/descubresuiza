@@ -32,7 +32,8 @@ class OrderController extends Controller
      */
     public function store(CreateOrderRequest $request)
     {
-        $order = $this->orderService->createOrder($request->validated());
+        $locale = $request->query('lang', 'es');
+        $order = $this->orderService->createOrder($request->validated(), $locale);
 
         return new OrderResource($order);
     }
@@ -55,7 +56,8 @@ class OrderController extends Controller
      */
     public function guestStore(CreateOrderRequest $request)
     {
-        $order = $this->orderService->createGuestOrder($request->validated());
+        $locale = $request->query('lang', 'es');
+        $order = $this->orderService->createGuestOrder($request->validated(), $locale);
 
         return new OrderResource($order);
     }

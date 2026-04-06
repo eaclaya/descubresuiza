@@ -1,27 +1,27 @@
 @component('mail::message')
-# 🧭 New Order Submitted
+# Nueva Solicitud de Reserva
 
-A new order has been placed on {{ config('app.name') }}.
+Se ha recibido una nueva solicitud en {{ config('app.name') }}.
 
-## Order Details
+## Detalles del Pedido
 
-- **Order #:** {{ $orderNumber }}
-- **Customer:** {{ $customerName }}
+- **Pedido #:** {{ $orderNumber }}
+- **Cliente:** {{ $customerName }}
 - **Email:** {{ $customerEmail }}
-- **Phone:** {{ $customerPhone ?? 'N/A' }}
+- **Telefono:** {{ $customerPhone ?? 'N/A' }}
 
-## Booking Information
+## Informacion de la Reserva
 
 @foreach($orderItems as $item)
-- **{{ $item['tourName'] }}** ({{ $item['planType'] }}) – {{ $item['tourDate'] ?? 'Date not set' }} ({{ $item['participants'] }} {{ $item['participants'] === 1 ? 'participant' : 'participants' }})
+- **{{ $item['tourName'] }}** ({{ $item['planType'] }}) – {{ $item['tourDate'] ?? 'Fecha no definida' }} ({{ $item['participants'] }} {{ $item['participants'] === 1 ? 'participante' : 'participantes' }})
 @endforeach
 
-**Total Participants:** {{ $participantCount ?: 0 }}
+**Total Participantes:** {{ $participantCount ?: 0 }}
 
 @component('mail::button', ['url' => $adminUrl])
-Review Order
+Ver Pedido
 @endcomponent
 
-Thanks,<br>
+Saludos,<br>
 {{ config('app.name') }}
 @endcomponent

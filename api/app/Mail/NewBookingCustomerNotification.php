@@ -16,7 +16,7 @@ class NewBookingCustomerNotification extends Mailable implements ShouldQueue
 
     public function __construct(
         public Booking $booking,
-        public string $locale = 'es'
+        public string $customerLocale = 'es'
     ) {}
 
     /**
@@ -24,7 +24,7 @@ class NewBookingCustomerNotification extends Mailable implements ShouldQueue
      */
     public function envelope(): Envelope
     {
-        $subject = $this->locale === 'en'
+        $subject = $this->customerLocale === 'en'
             ? 'Booking Confirmation - Booking #' . $this->booking->booking_number
             : 'Confirmacion de Reserva - Reserva #' . $this->booking->booking_number;
 
@@ -39,7 +39,7 @@ class NewBookingCustomerNotification extends Mailable implements ShouldQueue
     public function content(): Content
     {
         $tour = $this->booking->tour;
-        $tourName = $tour?->translation($this->locale)?->title ?? $tour?->title ?? 'Tour';
+        $tourName = $tour?->translation($this->customerLocale)?->title ?? $tour?->title ?? 'Tour';
 
         return new Content(
             markdown: 'emails.bookings.new-booking-customer',
@@ -55,7 +55,7 @@ class NewBookingCustomerNotification extends Mailable implements ShouldQueue
                 'total' => number_format($this->booking->total, 2),
                 'currency' => $this->booking->currency,
                 'specialRequests' => $this->booking->special_requests,
-                'locale' => $this->locale,
+                'locale' => $this->customerLocale,
             ],
         );
     }

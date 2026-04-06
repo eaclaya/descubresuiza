@@ -1,0 +1,186 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - link "Descubre Suiza - Página principal" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - img "Logo Descubre Suiza" [ref=e10]
+      - navigation [ref=e12]:
+        - link "Home" [ref=e13] [cursor=pointer]:
+          - /url: /
+        - link "Tours Popular" [ref=e14] [cursor=pointer]:
+          - /url: /tours
+          - text: Tours
+          - generic [ref=e15]:
+            - img [ref=e16]
+            - text: Popular
+        - link "Custom Tour" [ref=e18] [cursor=pointer]:
+          - /url: /tours/personalizado
+          - img [ref=e19]
+          - generic [ref=e22]: Custom Tour
+        - link "Services" [ref=e23] [cursor=pointer]:
+          - /url: /servicios
+        - link "Experiences" [ref=e24] [cursor=pointer]:
+          - /url: /experiencias
+        - link "About Us" [ref=e25] [cursor=pointer]:
+          - /url: /sobre-nosotros
+        - link "Contact" [ref=e26] [cursor=pointer]:
+          - /url: /contacto
+      - generic [ref=e27]:
+        - button "Language Selector" [ref=e28] [cursor=pointer]:
+          - img [ref=e29]
+          - generic [ref=e32]: EN
+        - button "Buscar" [ref=e33] [cursor=pointer]:
+          - img [ref=e34]
+        - button "Reservar" [ref=e37] [cursor=pointer]
+        - button "Menú principal" [ref=e38] [cursor=pointer]:
+          - generic [ref=e39]: Abrir menú
+          - img [ref=e40]
+  - region "Notifications (F8)":
+    - list
+  - generic [ref=e42]:
+    - banner [ref=e43]:
+      - generic [ref=e45]:
+        - link "Descubre Suiza - Página principal" [ref=e47] [cursor=pointer]:
+          - /url: /
+          - img "Logo Descubre Suiza" [ref=e50]
+        - navigation [ref=e52]:
+          - link "Home" [ref=e53] [cursor=pointer]:
+            - /url: /
+          - link "Tours Popular" [ref=e54] [cursor=pointer]:
+            - /url: /tours
+            - text: Tours
+            - generic [ref=e55]:
+              - img [ref=e56]
+              - text: Popular
+          - link "Custom Tour" [ref=e58] [cursor=pointer]:
+            - /url: /tours/personalizado
+            - img [ref=e59]
+            - generic [ref=e62]: Custom Tour
+          - link "Services" [ref=e63] [cursor=pointer]:
+            - /url: /servicios
+          - link "Experiences" [ref=e64] [cursor=pointer]:
+            - /url: /experiencias
+          - link "About Us" [ref=e65] [cursor=pointer]:
+            - /url: /sobre-nosotros
+          - link "Contact" [ref=e66] [cursor=pointer]:
+            - /url: /contacto
+        - generic [ref=e67]:
+          - button "Language Selector" [ref=e68] [cursor=pointer]:
+            - img [ref=e69]
+            - generic [ref=e72]: EN
+          - button "Buscar" [ref=e73] [cursor=pointer]:
+            - img [ref=e74]
+          - button "Reservar" [ref=e77] [cursor=pointer]
+          - button "Menú principal" [ref=e78] [cursor=pointer]:
+            - generic [ref=e79]: Abrir menú
+            - img [ref=e80]
+    - main [ref=e82]
+    - contentinfo [ref=e89]:
+      - generic [ref=e90]:
+        - generic [ref=e91]:
+          - generic [ref=e92]:
+            - heading "Discover Switzerland" [level=3] [ref=e93]
+            - paragraph [ref=e94]: Customized tours to discover the beauty and culture of Switzerland with expert Spanish-speaking guides. Creating unique experiences in the heart of Europe since 2019.
+            - generic [ref=e95]:
+              - generic [ref=e96]:
+                - img [ref=e97]
+                - generic [ref=e99]: "+41782469559"
+              - generic [ref=e100]:
+                - img [ref=e101]
+                - link "info@descubresuiza.com" [ref=e104] [cursor=pointer]:
+                  - /url: mailto:info@descubresuiza.com
+              - generic [ref=e105]:
+                - img [ref=e106]
+                - generic [ref=e109]: Hintergasse 2, 9532 Rickenbach Thurgau, Switzerland
+              - generic [ref=e110]:
+                - img [ref=e111]
+                - generic [ref=e114]: "Mon-Fri: 9:00-18:00 | Sat: 10:00-14:00"
+          - generic [ref=e115]:
+            - heading "Popular Tours" [level=4] [ref=e116]
+            - list [ref=e117]:
+              - listitem [ref=e118]:
+                - link "Zurich Tour" [ref=e119] [cursor=pointer]:
+                  - /url: /tours/zurich
+              - listitem [ref=e120]:
+                - link "Swiss Alps" [ref=e121] [cursor=pointer]:
+                  - /url: /tours/alpes
+              - listitem [ref=e122]:
+                - link "Appenzell" [ref=e123] [cursor=pointer]:
+                  - /url: /tours/appenzell
+              - listitem [ref=e124]:
+                - link "Custom Tour" [ref=e125] [cursor=pointer]:
+                  - /url: /tours/personalizado
+              - listitem [ref=e126]:
+                - link "Our Fleet" [ref=e127] [cursor=pointer]:
+                  - /url: /flota
+          - generic [ref=e128]:
+            - heading "Services" [level=4] [ref=e129]
+            - list [ref=e130]:
+              - listitem [ref=e131]:
+                - link "Transfers" [ref=e132] [cursor=pointer]:
+                  - /url: /servicios/traslados
+              - listitem [ref=e133]:
+                - link "Experiences" [ref=e134] [cursor=pointer]:
+                  - /url: /experiencias
+              - listitem [ref=e135]:
+                - link "Contact" [ref=e136] [cursor=pointer]:
+                  - /url: /contacto
+              - listitem [ref=e137]:
+                - link "TripAdvisor Reviews" [ref=e138] [cursor=pointer]:
+                  - /url: https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html
+          - generic [ref=e139]:
+            - heading "Quick Links" [level=4] [ref=e140]
+            - list [ref=e141]:
+              - listitem [ref=e142]:
+                - link "Frequently Asked Questions" [ref=e143] [cursor=pointer]:
+                  - /url: /faq
+              - listitem [ref=e144]:
+                - link "Testimonials" [ref=e145] [cursor=pointer]:
+                  - /url: /testimonios
+              - listitem [ref=e146]:
+                - link "Contact" [ref=e147] [cursor=pointer]:
+                  - /url: /contacto
+              - listitem [ref=e148]:
+                - link "Terms and Conditions" [ref=e149] [cursor=pointer]:
+                  - /url: /terminos-condiciones
+              - listitem [ref=e150]:
+                - link "Privacy Policy" [ref=e151] [cursor=pointer]:
+                  - /url: /politica-privacidad
+              - listitem [ref=e152]:
+                - link "Cookie Policy" [ref=e153] [cursor=pointer]:
+                  - /url: /politica-cookies
+        - generic [ref=e154]:
+          - generic [ref=e155]:
+            - img [ref=e156]
+            - generic [ref=e158]:
+              - heading "Secure Payment" [level=5] [ref=e159]
+              - paragraph [ref=e160]: Visa, Mastercard, PayPal
+          - generic [ref=e161]:
+            - img [ref=e162]
+            - generic [ref=e164]:
+              - heading "Protected Trip" [level=5] [ref=e165]
+              - paragraph [ref=e166]: Insurance included in all tours
+          - generic [ref=e167]:
+            - img [ref=e168]
+            - generic [ref=e171]:
+              - heading "Awards" [level=5] [ref=e172]
+              - paragraph [ref=e173]: Swiss Tourism Gold Partner
+        - generic [ref=e174]:
+          - paragraph [ref=e175]: © 2026 Discover Switzerland. All rights reserved.
+          - generic [ref=e176]:
+            - link "Facebook" [ref=e177] [cursor=pointer]:
+              - /url: https://facebook.com
+              - img [ref=e178]
+            - link "Twitter" [ref=e180] [cursor=pointer]:
+              - /url: https://twitter.com
+              - img [ref=e181]
+            - link "Instagram" [ref=e183] [cursor=pointer]:
+              - /url: https://www.instagram.com/descubre_suiza/
+              - img [ref=e184]
+            - link "YouTube" [ref=e187] [cursor=pointer]:
+              - /url: https://youtube.com
+              - img [ref=e188]
+            - link "TripAdvisor" [ref=e191] [cursor=pointer]:
+              - /url: https://www.tripadvisor.es/Attraction_Review-g188113-d27492357-Reviews-Descubre_Suiza-Zurich.html
+              - img [ref=e192]
+        - paragraph [ref=e195]: The images used are the property of Switzerland Tourism and official partners. Prices subject to availability.

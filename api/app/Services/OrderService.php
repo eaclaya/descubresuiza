@@ -7,18 +7,22 @@ use App\Models\OrderItem;
 use App\Models\User;
 use App\Mail\OrderApprovedMail;
 use App\Mail\NewOrderAdminNotification;
+use App\Mail\NewOrderCustomerNotification;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class OrderService
 {
+    public function __construct(
+        protected EmailLogService $emailLogService,
+    ) {}
     /**
      * Create a new order with items
      */
-    public function createOrder(array $data): Order
+    public function createOrder(array $data, string $locale = 'es'): Order
     {
-        return DB::transaction(function () use ($data) {
+        return DB::transaction(function () use ($data, $locale) {
             $order = Order::create([
                 'user_id' => auth()->id(),
                 'customer_name' => $data['customer_name'],
@@ -51,7 +55,7 @@ class OrderService
 
             $order = $order->load('items.tour');
 
-            $this->notifyAdminsOfNewOrder($order);
+            $this->notifyOrderCreated($order, $locale);
 
             return $order;
         });
@@ -60,9 +64,9 @@ class OrderService
     /**
      * Create a guest order (no user_id)
      */
-    public function createGuestOrder(array $data): Order
+    public function createGuestOrder(array $data, string $locale = 'es'): Order
     {
-        return DB::transaction(function () use ($data) {
+        return DB::transaction(function () use ($data, $locale) {
             $order = Order::create([
                 'user_id' => null,
                 'customer_name' => $data['customer_name'],
@@ -95,7 +99,7 @@ class OrderService
 
             $order = $order->load('items.tour');
 
-            $this->notifyAdminsOfNewOrder($order);
+            $this->notifyOrderCreated($order, $locale);
 
             return $order;
         });
@@ -142,7 +146,14 @@ class OrderService
             'approved_by' => $approvedById,
         ]);
 
-        Mail::to($order->customer_email)->send(new OrderApprovedMail($order));
+        $this->emailLogService->send(
+            recipientEmail: $order->customer_email,
+            mailable: new OrderApprovedMail($order),
+            recipientName: $order->customer_name,
+            relatedType: 'Order',
+            relatedId: $order->id,
+            relatedReference: $order->order_number,
+        );
 
         return $order->fresh();
     }
@@ -167,36 +178,48 @@ class OrderService
     }
 
     /**
-     * Notify admins when a new order is created
+     * Notify customer and admins when a new order is created
      */
-    protected function notifyAdminsOfNewOrder(Order $order): void
+    protected function notifyOrderCreated(Order $order, string $locale = 'es'): void
     {
         try {
+            // Send customer notification in their preferred language
+            $this->emailLogService->send(
+                recipientEmail: $order->customer_email,
+                mailable: new NewOrderCustomerNotification($order, $locale),
+                recipientName: $order->customer_name,
+                relatedType: 'Order',
+                relatedId: $order->id,
+                relatedReference: $order->order_number,
+                locale: $locale,
+            );
+
+            // Send admin notifications (always in Spanish)
             $adminUsers = User::whereHas('roles', function ($query) {
                 $query->where('role', 'admin');
             })->get();
 
             if ($adminUsers->isEmpty()) {
-                \Illuminate\Support\Facades\Log::warning('No admin users found for new order notification', [
+                Log::warning('No admin users found for new order notification', [
                     'order_number' => $order->order_number,
                 ]);
                 return;
             }
 
             foreach ($adminUsers as $admin) {
-                Mail::to($admin->email)->send(new NewOrderAdminNotification($order));
+                $this->emailLogService->send(
+                    recipientEmail: $admin->email,
+                    mailable: new NewOrderAdminNotification($order),
+                    recipientName: $admin->name,
+                    relatedType: 'Order',
+                    relatedId: $order->id,
+                    relatedReference: $order->order_number,
+                );
             }
-
-            \Illuminate\Support\Facades\Log::info('Admin new order notifications sent', [
-                'order_number' => $order->order_number,
-                'admin_count' => $adminUsers->count(),
-                'admin_emails' => $adminUsers->pluck('email')->toArray(),
-            ]);
         } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::error('Failed to send admin new order notifications', [
+            Log::error('Failed to send order notifications', [
                 'order_number' => $order->order_number,
                 'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
             ]);
         }
     }

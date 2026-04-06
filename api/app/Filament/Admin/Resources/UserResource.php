@@ -13,9 +13,9 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use App\Mail\UserInvitationMail;
+use App\Services\EmailLogService;
 use Filament\Notifications\Notification;
 
 class UserResource extends Resource
@@ -156,8 +156,12 @@ class UserResource extends Resource
                             $record->update(['password' => Hash::make($newPassword)]);
 
                             // Send invitation email
-                            Mail::to($record->email)->send(
-                                new UserInvitationMail($record, $newPassword)
+                            app(EmailLogService::class)->send(
+                                recipientEmail: $record->email,
+                                mailable: new UserInvitationMail($record, $newPassword),
+                                recipientName: $record->name,
+                                relatedType: 'User',
+                                relatedId: $record->id,
                             );
 
                             Notification::make()

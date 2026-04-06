@@ -6,9 +6,9 @@ use App\Filament\Admin\Resources\UserResource;
 use App\Mail\UserInvitationMail;
 use App\Models\UserRole;
 use Filament\Notifications\Notification;
+use App\Services\EmailLogService;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class CreateUser extends CreateRecord
@@ -51,8 +51,12 @@ class CreateUser extends CreateRecord
 
         if ($sendInvitation && $this->generatedPassword) {
             try {
-                Mail::to($this->record->email)->send(
-                    new UserInvitationMail($this->record, $this->generatedPassword)
+                app(EmailLogService::class)->send(
+                    recipientEmail: $this->record->email,
+                    mailable: new UserInvitationMail($this->record, $this->generatedPassword),
+                    recipientName: $this->record->name,
+                    relatedType: 'User',
+                    relatedId: $this->record->id,
                 );
 
                 Notification::make()

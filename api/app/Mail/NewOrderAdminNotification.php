@@ -24,7 +24,7 @@ class NewOrderAdminNotification extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Order Submitted - Order #' . $this->order->order_number,
+            subject: 'Nueva Solicitud - Pedido #' . $this->order->order_number,
         );
     }
 
