@@ -18,6 +18,7 @@ class EmailLog extends Model
         'related_id',
         'related_reference',
         'error_message',
+        'provider_response',
         'sent_at',
     ];
 
@@ -38,11 +39,12 @@ class EmailLog extends Model
         ]);
     }
 
-    public function markAsFailed(string $error): void
+    public function markAsFailed(string $error, ?string $providerResponse = null): void
     {
         $this->update([
             'status' => 'failed',
             'error_message' => $error,
+            'provider_response' => $providerResponse,
         ]);
     }
 

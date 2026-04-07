@@ -6,6 +6,7 @@ use App\Models\EmailLog;
 use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class EmailLogService
 {
@@ -45,7 +46,11 @@ class EmailLogService
                 'related_reference' => $relatedReference,
             ]);
         } catch (\Exception $e) {
-            $log->markAsFailed($e->getMessage());
+            $providerResponse = $e instanceof TransportExceptionInterface
+                ? $e->getDebug()
+                : null;
+
+            $log->markAsFailed($e->getMessage(), $providerResponse);
 
             Log::error('Email failed', [
                 'email_log_id' => $log->id,
