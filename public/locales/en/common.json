@@ -17,6 +17,7 @@
     "language": "Language"
   },
   "tours": {
+    "duration": "Duration",
     "zurich": "Zurich City Tour",
     "zurich.description": "Explore the most cosmopolitan city in Switzerland, where history, culture, and modernity blend perfectly. Stroll through the charming old town, relax by the lake, and visit museums and exclusive boutiques.",
     "zurich.location": "Zurich",
@@ -353,6 +354,11 @@
     }
   },
   "services": {
+    "meta": {
+      "title": "Exclusive Services in Switzerland | Guides, Transfers and Photography | Discover Switzerland",
+      "description": "Explore Switzerland with our exclusive services ✓ Certified local guides ✓ Transfers in luxury Mercedes-Benz vehicles ✓ Professional photography sessions",
+      "keywords": "services switzerland, private transfers switzerland, spanish guides switzerland, photographer switzerland, premium services switzerland"
+    },
     "header": {
       "badge": "Since 2008",
       "title": "Exclusive Services in Switzerland",
@@ -385,6 +391,63 @@
       "contact": "Contact now",
       "viewTours": "View all tours",
       "taxIncluded": "All our tours include taxes and can be customized according to your preferences"
+    },
+    "cards": {
+      "mostRequested": "Most Requested",
+      "alpes": {
+        "title": "Swiss Alps Tour",
+        "description": "Explore majestic Swiss mountains, pristine lakes and alpine villages in an unforgettable experience.",
+        "feature1": "Visit Grindelwald and Lauterbrunnen Valley",
+        "feature2": "Optional cable car up to 3,000m altitude",
+        "feature3": "Lake Lungern and Brienz with turquoise waters",
+        "feature4": "Expert guide with local knowledge",
+        "linkText": "Explore the Alps"
+      },
+      "appenzell": {
+        "title": "Appenzell Tour",
+        "description": "Discover the most authentic side of Switzerland in Appenzell, with traditions -old traditions and unique rustic landscapes.",
+        "feature1": "Traditional village of Appenzell",
+        "feature2": "Kronberg alpine slide (summer)",
+        "feature3": "Local brewery and tastings",
+        "feature4": "Chocolate museum and Swiss sweets",
+        "linkText": "Discover Appenzell"
+      },
+      "photography": {
+        "title": "Photo Sessions",
+        "description": "Capture the most special moments of your trip with our professional photography service.",
+        "feature1": "Specialized professional photographer",
+        "feature2": "50+ high quality edited photos",
+        "feature3": "Iconic and secret locations",
+        "feature4": "Digital delivery in 48-72 hours",
+        "linkText": "Book Session"
+      },
+      "transfers": {
+        "title": "Premium Transfers",
+        "description": "Comfortable and safe transportation services for your travels around Switzerland with professional drivers.",
+        "feature1": "Premium Mercedes-Benz vehicles",
+        "feature2": "Multilingual professional drivers",
+        "feature3": "Door-to-door service",
+        "feature4": "Free WiFi and water included",
+        "linkText": "Request Transfer"
+      },
+      "custom": {
+        "title": "Customized Tours",
+        "description": "We design unique experiences fully tailored to your interests, time and budget.",
+        "feature1": "100% customized itinerary",
+        "feature2": "Private guide in your language",
+        "feature3": "Full schedule flexibility",
+        "feature4": "Activities based on your interests",
+        "linkText": "Create My Tour"
+      },
+      "mountain": {
+        "title": "Mountain Experiences",
+        "description": "Unique alpine adventures: hiking, panoramic cable cars and mountain activities for all levels.",
+        "feature1": "Guided hiking routes",
+        "feature2": "Panoramic cable cars and funiculars",
+        "feature3": "Activities depending on the season",
+        "feature4": "Equipment and safety included",
+        "linkText": "Live the Adventure"
+      }
     }
   },
   "toursCTA": {
@@ -1131,5 +1194,326 @@
     "requestSent": "Request sent",
     "requestSentDesc": "We will send you your quote details by email.",
     "checkoutError": "Could not process payment. Please try again."
+  },
+  "guides": {
+    "meta": {
+      "title": "Professional Tour Guides in Switzerland | Discover Switzerland",
+      "description": "Professional local bilingual guides for tourism in Switzerland ✓ Expert knowledge ✓ Customized tours ✓ Exclusive experiences ✓ Certified guides",
+      "keywords": "tour guides switzerland, local guides switzerland, professional guides switzerland, bilingual guides, spanish guides switzerland"
+    },
+    "hero": {
+      "badge": "Professional Guides",
+      "title": "Discover Switzerland with Expert Local Guides",
+      "description": "Our team of professional guides will accompany you every step of the way, sharing insider knowledge about the culture, history and secrets of every place you visit."
+    },
+    "features": {
+      "multilingual": {
+        "title": "Multilingual",
+        "description": "Our guides speak Spanish, English, Arabic, French and Italian to guarantee smooth communication."
+      },
+      "certified": {
+        "title": "Certified",
+        "description": "All our guides are certified and have extensive experience in Swiss tourism."
+      },
+      "locals": {
+        "title": "Locals",
+        "description": "Deep local knowledge that will allow you to discover places and experiences outside the conventional tourist route."
+      }
+    },
+    "benefits": {
+      "title": "Why choose our guides?",
+      "description": "Beyond conventional tourist knowledge, our guides offer added value that transforms your visit into a memorable experience.",
+      "expertKnowledge": {
+        "title": "Expert Knowledge",
+        "description": "History, culture, architecture, gastronomy and local curiosities explained in an entertaining and educational way tailored to your interests."
+      },
+      "exclusiveExperiences": {
+        "title": "Exclusive Experiences",
+        "description": "Access to places outside the conventional tourist circuit, contact with locals and authentic experiences that you wouldn't find on your own."
+      },
+      "safety": {
+        "title": "Safety and Peace of Mind",
+        "description": "Travel with confidence knowing that you have a local expert who perfectly knows the environment, customs and how to move around safely."
+      },
+      "personalizedAttention": {
+        "title": "Personalized Attention",
+        "description": "Tours adapted to your rhythm, preferences and interests. Close and personalized attention to resolve all your questions and needs during your visit."
+      }
+    },
+    "cta": {
+      "title": "Ready to experience Switzerland with a professional guide?",
+      "description": "Contact us and we will assign you the perfect guide for your visit. Customize your experience and make the most of your time in Switzerland.",
+      "requestGuide": "Request a guide",
+      "viewTours": "View all tours",
+      "includes": "All our guided experiences include transport, entrance to attractions and personalized attention."
+    }
+  },
+  "transfers": {
+    "meta": {
+      "title": "Private Transfers in Switzerland | Premium Transportation | Discover Switzerland",
+      "description": "Exclusive transfer services in Switzerland ✓ Airport-to-hotel ✓ City-to-city ✓ Multilingual professional drivers ✓ Luxury Mercedes-Benz vehicles ✓ Fixed price with no surprises",
+      "keywords": "transfers switzerland, zurich airport transfer, private transport switzerland, airport taxi switzerland, vip transfer switzerland"
+    },
+    "hero": {
+      "badge": "PREMIUM TRANSPORTATION",
+      "title": "Private Transfer Service in Switzerland",
+      "description": "The most comfortable and elegant way to move around Switzerland. Luxury vehicles with professional drivers who know every corner of the country.",
+      "bookNow": "Book Now"
+    },
+    "booking": {
+      "badge": "Book in Minutes",
+      "title": "Plan Your Transfer",
+      "description": "Complete the form below to receive a personalized quote for your transfer in Switzerland. We confirm all requests within 24 hours."
+    },
+    "form": {
+      "origin": "Origin",
+      "originPlaceholder": "Zurich Airport, hotel, etc.",
+      "destination": "Destination",
+      "destinationPlaceholder": "Hotel name, address, etc.",
+      "dateTime": "Date and Time",
+      "passengers": "Passengers",
+      "requestQuote": "Request Quote",
+      "responseTime": "We will send you a quote within 24 hours"
+    },
+    "vehicles": {
+      "badge": "Premium Fleet",
+      "title": "Our Transfer Vehicles",
+      "description": "Travel in style and comfort in our modern Mercedes-Benz fleet, equipped with all amenities for your transfer in Switzerland.",
+      "viewFleet": "View Our Full Fleet",
+      "sedan": {
+        "feature1": "Free WiFi",
+        "feature2": "Bottled water",
+        "feature3": "Spacious trunk",
+        "feature4": "Professional driver"
+      },
+      "van": {
+        "feature1": "Free WiFi",
+        "feature2": "Bottled water",
+        "feature3": "Luggage space",
+        "feature4": "Reclining seats",
+        "feature5": "Professional driver"
+      }
+    },
+    "whyChoose": {
+      "badge": "Why Choose Us",
+      "title": "Advantages of Our Transfer Service",
+      "description": "We offer a first-class service with attention to detail, so that your transfer experience is as special as the rest of your trip."
+    },
+    "features": {
+      "punctuality": {
+        "title": "Punctuality Guaranteed",
+        "description": "Our drivers are rigorously punctual. In case of flight delays, we monitor your arrival and adjust the schedule at no additional cost."
+      },
+      "professional": {
+        "title": "Professional Drivers",
+        "description": "We have multilingual tour guides who speak English, Spanish, French, Italian and Arabic."
+      },
+      "doorToDoor": {
+        "title": "Door-to-Door Service",
+        "description": "We pick you up wherever you need and take you directly to your destination, with no intermediate stops or waiting."
+      },
+      "pricing": {
+        "title": "Transparent Pricing",
+        "description": "Our rates are all-inclusive, with no surprises or hidden charges. The price you see is the final price."
+      },
+      "safety": {
+        "title": "Guaranteed Safety",
+        "description": "High-end vehicles with the highest safety standards and regular maintenance."
+      }
+    },
+    "destinations": {
+      "zurichAirport": "Zurich Airport",
+      "zurichCity": "Zurich City Center",
+      "lucerne": "Lucerne",
+      "interlaken": "Interlaken",
+      "zurich": "Zurich",
+      "bern": "Bern"
+    },
+    "faq": {
+      "badge": "FAQ",
+      "title": "Everything You Need to Know",
+      "description": "We answer your questions about our transfer service in Switzerland",
+      "seeMore": "View More FAQs",
+      "airportPickup": {
+        "question": "How does the airport pickup service work?",
+        "answer": "Our driver will wait for you in the arrivals area with a sign with your name. We monitor your flight status to adjust the pickup time at no additional cost in case of delays. The driver will help you with luggage and accompany you to your vehicle."
+      },
+      "flightDelay": {
+        "question": "What happens if my flight is delayed?",
+        "answer": "Don't worry, we monitor all flight statuses. Our driver will adjust the schedule according to your new arrival time at no additional cost. Waiting time is included in the price."
+      },
+      "languages": {
+        "question": "Do the drivers speak English?",
+        "answer": "We have multilingual tour guides who speak English, Spanish, French, Italian and Arabic."
+      }
+    },
+    "cta": {
+      "title": "Ready to travel with comfort and style?",
+      "description": "Book your private transfer now and enjoy an exclusive, personalized service during your stay in Switzerland. Travel worry-free.",
+      "bookTransfer": "Book Transfer"
+    }
+  },
+  "photography": {
+    "meta": {
+      "title": "Photography Services | Discover Switzerland",
+      "description": "Capture the most special moments of your trip to Switzerland with our professional photography sessions."
+    },
+    "hero": {
+      "badge": "Premium Service",
+      "title": "Photography Services in Switzerland",
+      "description": "Capture the most special moments of your trip with our professional photography sessions in the most stunning locations in Switzerland.",
+      "imageAlt": "Photoshoot in the Swiss Alps",
+      "subtitle": "Professional photos in stunning locations",
+      "detailedDescription": "Our team of professional photographers will accompany you to capture the most special moments of your trip in Switzerland. Whether it's a shoot in the majestic Alps, lovely lakes, or historic Swiss cities, we will make sure you have unforgettable memories.",
+      "duration": "2-4 hours per session",
+      "equipment": "Professional equipment",
+      "price": "From 250 CHF",
+      "bookButton": "Book Photoshoot"
+    },
+    "packages": {
+      "title": "Our Photography Packages",
+      "description": "We offer different options so you can choose the one that best suits your needs. All packages include professional editing and high-quality digital delivery.",
+      "mostPopular": "Most popular",
+      "bookNow": "Book now",
+      "basic": {
+        "title": "Basic Package",
+        "price": "250 CHF",
+        "duration": "2-hour session",
+        "feature1": "1 location of your choice",
+        "feature2": "30 professionally edited photos",
+        "feature3": "7-day digital delivery",
+        "feature4": "Hotel pickup"
+      },
+      "premium": {
+        "title": "Premium Package",
+        "price": "450 CHF",
+        "duration": "4-hour session",
+        "feature1": "2 locations of your choice",
+        "feature2": "60 professionally edited photos",
+        "feature3": "5-day digital delivery",
+        "feature4": "Hotel pickup",
+        "feature5": "5 high-quality prints"
+      },
+      "exclusive": {
+        "title": "Exclusive Package",
+        "price": "750 CHF",
+        "duration": "Full day session",
+        "feature1": "Multiple locations",
+        "feature2": "100+ professionally edited photos",
+        "feature3": "3-day digital delivery",
+        "feature4": "All-day private transport",
+        "feature5": "Printed photo album",
+        "feature6": "Highlight recap video"
+      }
+    },
+    "process": {
+      "title": "Our Process",
+      "description": "We work professionally to ensure your photoshoot is perfect and hassle-free.",
+      "step1": {
+        "title": "1. Booking",
+        "description": "Contact us to coordinate the date, time and location of your photoshoot. We will confirm availability and guide you through the process."
+      },
+      "step2": {
+        "title": "2. Photoshoot",
+        "description": "On the day of the photoshoot, our photographer will pick you up at your hotel and guide you throughout the experience to capture the best moments in the chosen locations."
+      },
+      "step3": {
+        "title": "3. Delivery",
+        "description": "After the session, our professional editing team will work on your photos and deliver them in high-resolution digital format within the agreed timeframe."
+      }
+    },
+    "cta": {
+      "title": "Ready to capture unforgettable memories?",
+      "description": "Don't miss the opportunity to take home the best memories of your trip to Switzerland. Our professional photographers are ready to help you create memorable moments.",
+      "bookNow": "Book session now",
+      "viewServices": "View all services"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "description": "Here we answer some of the most common questions about our photography services.",
+      "weather": {
+        "question": "What happens if it rains on the day of my session?",
+        "answer": "If the weather is not favorable, we can reschedule the session at no additional cost or adapt it to interesting indoor locations depending on your package."
+      },
+      "languages": {
+        "question": "In what languages is the service available?",
+        "answer": "Our photographers speak Spanish, English, French, Arabic and Italian, so communication will not be a problem during your session."
+      },
+      "delivery": {
+        "question": "When will I receive my photos?",
+        "answer": "Depending on the package, your photos will be ready between 3 and 7 days after the session. You will receive them through a private download link."
+      },
+      "locations": {
+        "question": "Can I request specific locations?",
+        "answer": "Of course! If you have a specific place in mind, let us know and we will evaluate if it is possible to include it in your photoshoot depending on time and distance."
+      },
+      "whatToBring": {
+        "question": "What should I bring for my photoshoot?",
+        "answer": "We recommend bringing 2-3 outfit changes and accessories that complement your style. The day before your session, we will send you specific recommendations."
+      },
+      "additionalPhotos": {
+        "question": "Can I buy additional photos?",
+        "answer": "Yes, if you would like more photos than included in your package, you can select and purchase them for an additional cost after receiving your preliminary gallery."
+      }
+    }
+  },
+  "flota": {
+    "badge": "Travel with Style and Comfort",
+    "title": "Our Vehicle Fleet",
+    "bannerSubtitle": "Discover Switzerland with comfort, safety and elegance.",
+    "description": "Enjoy the best travel experience in our modern fleet of Mercedes-Benz vehicles, equipped with all amenities for your trip around Switzerland.",
+    "slogan": "Premium Experience · Mercedes-Benz Fleet · Expert drivers",
+    "premium": "Premium Mercedes-Benz Fleet",
+    "viewAllFleet": "View Our Full Fleet",
+    "qualityCertified": "Quality Certified Service",
+    "vehicleImageAlt": "Mercedes-Benz Vehicle {index}",
+    "prevVehicle": "Previous vehicle",
+    "nextVehicle": "Next vehicle",
+    "goToVehicle": "Go to vehicle {index}",
+    "tripAdvisorRating": "5.0/5 on TripAdvisor",
+    "tripAdvisorDescription": "Discover authentic customer experiences on TripAdvisor. Over 400 verified reviews endorse the quality of our service and the uniqueness of our Swiss experiences.",
+    "viewAllReviews": "View all reviews on TripAdvisor",
+    "travelersChoice": "Travelers' Choice 2024",
+    "travelersChoiceDescription": "Among the top 10% of attractions worldwide",
+    "features": {
+      "comfort": {
+        "title": "Maximum Comfort",
+        "description": "Ergonomic seats, advanced climate control, and generous interior space so you enjoy every kilometer."
+      },
+      "safety": {
+        "title": "Guaranteed Safety",
+        "description": "Vehicles equipped with the most advanced safety systems and professional drivers."
+      },
+      "capacity": {
+        "title": "Adaptable Capacity",
+        "description": "Different models and configurations for groups of all sizes, from couples to groups of up to 7 people."
+      }
+    },
+    "testimonialAuthor": "Sophie Müller",
+    "testimonialTour": "Tour: Swiss Alps & Lucerne"
+  },
+  "notifications": {
+    "center": "Notification center",
+    "manage": "Manage your notifications and preferences.",
+    "news": "new",
+    "preferences": "Notification preferences",
+    "emailNotifications": "Email notifications",
+    "emailNotificationsDesc": "Receive important notifications related to your bookings and activities.",
+    "smsNotifications": "SMS notifications",
+    "smsNotificationsDesc": "Receive notifications on your mobile via SMS messages.",
+    "browserNotifications": "Browser notifications",
+    "browserNotificationsDesc": "Receive alerts directly in your browser when there are updates.",
+    "savePreferences": "Save preferences",
+    "recent": "Recent",
+    "markAllAsRead": "Mark all as read",
+    "markAsRead": "Mark as read",
+    "noNotifications": "You don't have notifications yet.",
+    "allRead": "All notifications read",
+    "preferencesUpdated": "Preferences updated!",
+    "preferencesUpdatedDesc": "Your notification preferences have been saved successfully.",
+    "errorUpdatingPreferences": "Error updating preferences",
+    "errorUpdatingPreferencesDesc": "An error occurred while saving your preferences. Please try again.",
+    "errorLoadingNotifications": "Could not load notifications.",
+    "errorDeletingNotification": "Could not delete notification."
   }
 }
