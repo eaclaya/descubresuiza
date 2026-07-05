@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 interface ActiveFiltersProps {
   filters: {
@@ -19,6 +20,7 @@ interface ActiveFiltersProps {
 }
 
 export const ActiveFilters = ({ filters, onRemoveFilter, onClearAll }: ActiveFiltersProps) => {
+  const { t } = useTranslation();
   const hasFilters = filters.searchTerm.trim() !== '' ||
                     filters.locations.length > 0 ||
                     filters.durations.length > 0 ||
@@ -35,7 +37,7 @@ export const ActiveFilters = ({ filters, onRemoveFilter, onClearAll }: ActiveFil
       animate={{ opacity: 1, y: 0 }}
       className="flex flex-wrap items-center gap-2 py-3"
     >
-      <span className="text-sm text-gray-600 font-medium">Filtros activos:</span>
+      <span className="text-sm text-gray-600 font-medium">{t('tours.filters.activeLabel', 'Filtros activos:')}</span>
       
       <AnimatePresence>
         {/* Search term */}
@@ -64,7 +66,7 @@ export const ActiveFilters = ({ filters, onRemoveFilter, onClearAll }: ActiveFil
             exit={{ opacity: 0, scale: 0.8 }}
           >
             <Badge variant="secondary" className="flex items-center gap-1">
-              Tour {type}
+              {type === 'grupal' ? t('tours.groupTour', 'Tour Grupal') : type === 'privado' ? t('tours.privateTour', 'Tour Privado') : `${t('tours.filter.typeLabel', 'Tour')} ${type}`}
               <X 
                 className="h-3 w-3 cursor-pointer" 
                 onClick={() => onRemoveFilter('tourTypes', type)}
@@ -130,7 +132,7 @@ export const ActiveFilters = ({ filters, onRemoveFilter, onClearAll }: ActiveFil
         {/* Show more features badge */}
         {filters.features.length > 3 && (
           <Badge variant="outline" className="text-xs">
-            +{filters.features.length - 3} más
+            +{filters.features.length - 3} {t('common.more', 'más')}
           </Badge>
         )}
 
@@ -158,7 +160,7 @@ export const ActiveFilters = ({ filters, onRemoveFilter, onClearAll }: ActiveFil
         onClick={onClearAll}
         className="text-red-600 hover:text-red-700 hover:bg-red-50"
       >
-        Limpiar todo
+        {t('tours.filters.reset', 'Limpiar todo')}
       </Button>
     </motion.div>
   );

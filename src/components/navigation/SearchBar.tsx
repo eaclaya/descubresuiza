@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Search, X, Loader2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { apiClient } from "@/lib/api-client";
+import { useTranslation } from "react-i18next";
 
 interface SearchBarProps {
   isOpen: boolean;
@@ -17,15 +18,18 @@ interface TourResult {
 }
 
 const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
+  const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<TourResult[]>([]);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
-  const [popularSearches] = useState<string[]>([
-    "Alpes Suizos", 
-    "Zúrich", 
-    "Traslados", 
-    "Tour Personalizado"
-  ]);
+  
+  const popularSearchesKeys = [
+    { key: 'tours.alps', fallback: "Alpes Suizos" },
+    { key: 'tours.zurich', fallback: "Zúrich" },
+    { key: 'servicesMenu.transfers', fallback: "Traslados" },
+    { key: 'navigation.customTour', fallback: "Tour Personalizado" }
+  ];
+  
   const [isLoading, setIsLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
@@ -165,9 +169,9 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
             type="text" 
             value={query}
             onChange={handleInputChange}
-            placeholder="Buscar destinos, tours, actividades..." 
+            placeholder={t('tours.search.placeholder', 'Buscar tours, destinos, actividades...')} 
             className="w-full px-4 py-3 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-transparent shadow-sm" 
-            aria-label="Buscar en el sitio" 
+            aria-label={t('common.searchSite', 'Buscar en el sitio')} 
           />
           <div className="absolute right-3 top-3 flex items-center">
             {isLoading && (
@@ -178,7 +182,7 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
                 type="button"
                 onClick={() => setQuery("")}
                 className="p-1 mr-1 text-gray-400 hover:text-gray-600"
-                aria-label="Limpiar búsqueda"
+                aria-label={t('common.clearSearch', 'Limpiar búsqueda')}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -186,7 +190,7 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
             <button
               type="submit"
               className="p-1 text-red-600 hover:text-red-700"
-              aria-label="Buscar"
+              aria-label={t('common.search', 'Buscar')}
             >
               <Search className="h-5 w-5" />
             </button>
@@ -212,11 +216,11 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
                         </div>
                       )}
                       <div className="text-xs text-gray-400 mt-1">
-                        {suggestion.type === 'zurich' && 'Tour de Zúrich'}
-                        {suggestion.type === 'alpes' && 'Tour de los Alpes Suizos'}
-                        {suggestion.type === 'appenzell' && 'Tour de Appenzell'}
-                        {suggestion.type === 'combinado' && 'Tour Combinado'}
-                        {suggestion.type === 'personalizado' && 'Tour Personalizado'}
+                        {suggestion.type === 'zurich' && t('tours.zurich', 'Tour de Zúrich')}
+                        {suggestion.type === 'alpes' && t('tours.alps', 'Tour de los Alpes Suizos')}
+                        {suggestion.type === 'appenzell' && t('tours.appenzell', 'Tour de Appenzell')}
+                        {suggestion.type === 'combinado' && t('tours.combined', 'Tour Combinado')}
+                        {suggestion.type === 'personalizado' && t('navigation.customTour', 'Tour Personalizado')}
                       </div>
                     </button>
                   </li>
@@ -230,7 +234,7 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
           {/* Búsquedas recientes */}
           {recentSearches.length > 0 && (
             <div className="mb-2">
-              <span className="text-sm text-gray-500 mr-2">Búsquedas recientes:</span>
+              <span className="text-sm text-gray-500 mr-2">{t('search.recent', 'Búsquedas recientes:')}</span>
               <div className="flex flex-wrap gap-2 mt-1">
                 {recentSearches.map((term, index) => (
                   <button
@@ -247,16 +251,19 @@ const SearchBar = ({ isOpen, onClose }: SearchBarProps) => {
           
           {/* Búsquedas populares */}
           <div className="flex flex-wrap gap-2 mt-2">
-            <span className="text-sm text-gray-500">Búsquedas populares:</span>
-            {popularSearches.map((term, index) => (
-              <button
-                key={index}
-                onClick={() => selectSuggestion(term)}
-                className="text-sm bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-full text-gray-700 hover:text-red-600 transition-colors"
-              >
-                {term}
-              </button>
-            ))}
+            <span className="text-sm text-gray-500">{t('search.popular', 'Búsquedas populares:')}</span>
+            {popularSearchesKeys.map((item, index) => {
+              const term = t(item.key, item.fallback);
+              return (
+                <button
+                  key={index}
+                  onClick={() => selectSuggestion(term)}
+                  className="text-sm bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-full text-gray-700 hover:text-red-600 transition-colors"
+                >
+                  {term}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

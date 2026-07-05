@@ -1,0 +1,18 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package description files
+COPY package.json package-lock.json* bun.lockb* ./
+
+# Install dependencies
+RUN npm install
+
+# Copy application source code
+COPY . .
+
+# Expose Vite development port
+EXPOSE 5175
+
+# Run local development server
+CMD ["npm", "run", "dev"]

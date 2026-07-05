@@ -61,6 +61,46 @@
       "3": "Pick-up and drop-off at your Zurich hotel",
       "4": "Professional photographer available"
     },
+    "filtersButton": "Filters",
+    "filters.advancedTitle": "Advanced Filters",
+    "filters.tourType": "Tour Type",
+    "filters.locationsTitle": "Destinations",
+    "filters.durationTitle": "Duration",
+    "filters.priceRangeTitle": "Price Range",
+    "filters.featuresTitle": "Features",
+    "filters.applyWithCount": "Apply filters ({{count}})",
+    "search.placeholder": "Search tours, destinations, activities...",
+    "alps": "Swiss Alps Adventure",
+    "alps.description": "Live an unforgettable day in the heart of the Swiss Alps. Marvel at pristine alpine landscapes, lakes, waterfalls, and picturesque villages. Feel the pure mountain air and the majesty of the Swiss nature.",
+    "alps.location": "Swiss Alps",
+    "alps.duration": "1 day (10 hours)",
+    "alps.features": {
+      "0": "Stops at scenic lookout points",
+      "1": "Lake and waterfall tours",
+      "2": "Visit to the charming village of Grindelwald",
+      "3": "Flexible itinerary depending on the season",
+      "4": "Hiking or cable car (optional)"
+    },
+    "pack": "Switzerland Tour Pack - 3 Days",
+    "pack.description": "Complete 3-day package discovering the best of Switzerland. Day 1: Zurich and surroundings. Day 2: Swiss Alps and Jungfraujoch. Day 3: Lucerne and Mount Pilatus. Includes transportation, expert guide, attraction tickets, and 2 nights at a 3-star hotel.",
+    "pack.location": "Zurich, Alps & Appenzell",
+    "pack.duration": "3 days (24 total hours)",
+    "pack.features": {
+      "0": "Private tour of Zurich with all main attractions",
+      "1": "Full day exploring the wonders of the Swiss Alps",
+      "2": "Authentic experience in the traditional region of Appenzell",
+      "3": "Exclusive multilingual guide for 3 days"
+    },
+    "personalizado": "Custom Private Tour in Switzerland",
+    "personalizado.description": "Your vision, our local knowledge. Create a fully customized tour according to your interests, available time, and preferences. Whether you are looking for adventure, gastronomy, history, or photography, we will design the perfect experience adapted exclusively to you.",
+    "personalizado.location": "All Switzerland",
+    "personalizado.duration": "Customizable (4-12 hours)",
+    "personalizado.features": {
+      "0": "Fully tailored itinerary",
+      "1": "Exclusive multilingual guide for your group",
+      "2": "Exclusive and comfortable private transport",
+      "3": "Unique experiences based on your specific interests"
+    },
     "filter": {
       "search": "Search tours...",
       "sort": {
@@ -192,7 +232,7 @@
     "error": "We couldn't complete your booking. Please try again or contact our team directly.",
     "selectPlan": "Select a plan above to continue",
     "selectDateToContinue": "Select a date to continue",
-    "contactDirectly": "You can also contact us directly through our form",
+    "contactDirectly": "You can also contact us directly",
     "contactForm": "through our form",
     "planSelected": "Plan selected:",
     "selectPlanMsg": "Please select a plan above before continuing with your quote request.",
@@ -203,7 +243,14 @@
     "ageAdult": "12+ years",
     "ageChild": "0-11 years",
     "maxParticipants": "Maximum {{count}} participants",
-    "maxParticipantsError": "The maximum allowed is {{count}} participants"
+    "maxParticipantsError": "The maximum allowed is {{count}} participants",
+    "guestAlert": "You can book as a guest or",
+    "guestAlertSuffix": "to access your booking history.",
+    "summary": "Summary",
+    "requestQuote": "Request a quote",
+    "adultsLabel": "adults",
+    "childrenLabel": "children",
+    "dateLabel": "Date"
   },
   "footer": {
     "title": "Discover Switzerland",
@@ -1012,5 +1059,77 @@
     "orderNumber": "Order number",
     "backToCart": "Back to cart",
     "continueBrowsing": "Continue browsing"
+  },
+  "common": {
+    "more": "more",
+    "closeSearch": "Close search",
+    "search": "Search",
+    "searchSite": "Search this site",
+    "clearSearch": "Clear search"
+  },
+  "search": {
+    "recent": "Recent searches:",
+    "popular": "Popular searches:"
+  },
+  "seo": {
+    "title": "Private Tours in Switzerland | Local Guides | Discover Switzerland",
+    "description": "Private tours in Switzerland ✓ Expert local guides ✓ Swiss Alps, Zurich, Interlaken, Grindelwald ✓ Customized tours ✓ Unique experiences ✓ 15+ years of experience",
+    "tours": {
+      "title": "Tours in Switzerland | Local Guides | Discover Switzerland",
+      "description": "Explore our selection of private and group tours in Switzerland. Visit Zurich, the Swiss Alps, Appenzell, and discover customized experiences with local expert guides.",
+      "keywords": "switzerland tours, swiss excursions, visit zurich, swiss alps, private tours, group tours, customized tours"
+    },
+    "home": {
+      "title": "Discover Switzerland - Private Tours & Unique Experiences in the Alps",
+      "description": "Explore the beauty of Switzerland with our exclusive private tours. Expert local guides, luxury vehicles, and customized experiences in Zurich, Swiss Alps, and unique destinations.",
+      "keywords": "discover switzerland, switzerland tours, switzerland excursions, tour guide switzerland, swiss alps, zurich tours, private tours switzerland, spanish tours switzerland, visit switzerland, what to see in switzerland",
+      "imageAlt": "Discover Switzerland - Private tours with expert guides"
+    }
+  },
+  "cart": {
+    "title": "My Shopping Cart",
+    "empty": "Your cart is empty",
+    "emptyDesc": "Don't know where to start? Explore our featured tours.",
+    "viewTours": "View Available Tours",
+    "itemsCount": "Items ({{count}})",
+    "itemsDesc": "Review the services in your cart",
+    "product": "Product",
+    "price": "Price",
+    "quantity": "Quantity",
+    "total": "Total",
+    "date": "Date",
+    "peopleCount": "people",
+    "personCount": "person",
+    "decreaseQty": "Decrease quantity",
+    "increaseQty": "Increase quantity",
+    "removeItem": "Remove product",
+    "continueShopping": "Continue Shopping",
+    "orderSummary": "Order Summary",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "promoCode": "Promo code",
+    "apply": "Apply",
+    "couponSuccess": "Coupon applied successfully: 10% discount",
+    "login": "Log in",
+    "continueAsGuest": "Continue as guest",
+    "loginDesc": "Log in to access your booking history and manage your orders.",
+    "goToLogin": "Go to login",
+    "guestDesc": "Complete your booking without creating an account.",
+    "fullName": "Full name *",
+    "email": "Email *",
+    "phone": "Phone (optional)",
+    "placeholderName": "Your name",
+    "placeholderEmail": "you@email.com",
+    "placeholderPhone": "+41 XX XXX XX XX",
+    "paymentProcessing": "Processing...",
+    "completePurchase": "Complete Purchase",
+    "acceptedPaymentTitle": "Accepted payment methods:",
+    "acceptedPaymentDesc": "Credit cards, PayPal, Bank transfer",
+    "customBookingDesc": "For large groups or customized bookings, please",
+    "contactUs": "contact us directly",
+    "errorLoad": "Could not load cart products",
+    "requestSent": "Request sent",
+    "requestSentDesc": "We will send you your quote details by email.",
+    "checkoutError": "Could not process payment. Please try again."
   }
 }

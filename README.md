@@ -48,6 +48,39 @@ The following PHP extensions are required for the application:
 
 ### Setup
 
+#### Option A: Docker Compose (Recommended)
+
+This runs the entire stack (React frontend + Laravel API + PostgreSQL + Redis + Mailpit) in Docker containers.
+
+```bash
+# 1. Clone the repository
+git clone <YOUR_REPO_URL>
+cd descubresuiza
+
+# 2. Copy environment files
+cp .env.example .env
+cp api/.env.example api/.env
+
+# 3. Build and start the containers
+docker compose up -d
+
+# 4. Initialize the Laravel application
+docker compose exec php composer install
+docker compose exec php php artisan key:generate
+docker compose exec php php artisan migrate
+docker compose exec php php artisan make:filament-user
+
+# Access URLs:
+# - Frontend: http://localhost:5175
+# - Laravel API: http://localhost:8082/api/v1
+# - Admin Panel: http://localhost:8082/admin
+# - Mailpit Web UI: http://localhost:8028
+```
+
+#### Option B: Manual Host Setup
+
+If you prefer to run the services on your host machine without Docker:
+
 ```bash
 # 1. Clone
 git clone <YOUR_REPO_URL>
@@ -58,19 +91,17 @@ npm install
 cp .env.example .env
 # Edit .env: VITE_API_URL=http://localhost:8082/api/v1
 npm run dev
-# → http://localhost:5173
+# → http://localhost:5175 (or port configured in vite.config.ts)
 
 # 3. Backend
 cd api
 cp .env.example .env
-# Edit .env: DB_HOST=postgres, STRIPE_SECRET_KEY=sk_test_...
-docker compose -f docker-compose.dev.yml up -d
-docker compose -f docker-compose.dev.yml exec php composer install
-docker compose -f docker-compose.dev.yml exec php php artisan key:generate
-docker compose -f docker-compose.dev.yml exec php php artisan migrate
-docker compose -f docker-compose.dev.yml exec php php artisan make:filament-user
-# → http://localhost:8082/api/v1
-# → http://localhost:8082/admin
+# Edit .env: DB_HOST=localhost, etc.
+# Run your local PostgreSQL, Redis, and run:
+composer install
+php artisan key:generate
+php artisan migrate
+php artisan serve
 ```
 
 ---
@@ -179,7 +210,7 @@ GitHub Actions will automatically:
 
 ```env
 VITE_API_URL=http://localhost:8082/api/v1
-VITE_APP_URL=http://localhost:5173
+VITE_APP_URL=http://localhost:5175
 VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...
 ```
 
@@ -199,19 +230,26 @@ STRIPE_SECRET_KEY=sk_test_...  # or sk_live_... in production
 
 ## 🔧 Common Commands
 
-### Development
+### Development (Docker Compose)
 
 ```bash
-# Frontend
-npm run dev
-npm run build
+# Start all containers in the background
+docker compose up -d
 
-# Backend
-cd api
-docker compose -f docker-compose.dev.yml up -d
-docker compose -f docker-compose.dev.yml exec php php artisan migrate
-docker compose -f docker-compose.dev.yml exec php php artisan test
-docker compose -f docker-compose.dev.yml logs -f php
+# Stop all containers
+docker compose down
+
+# Stop all containers and remove volumes (reset database)
+docker compose down -v
+
+# View logs for all or specific services
+docker compose logs -f
+docker compose logs -f frontend
+docker compose logs -f php
+
+# Run artisan commands inside the PHP container
+docker compose exec php php artisan migrate
+docker compose exec php php artisan test
 ```
 
 ### Production (SSH)

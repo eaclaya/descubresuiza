@@ -1,0 +1,129 @@
+services:
+  # React Frontend (Vite)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: descubresuiza-frontend
+    restart: unless-stopped
+    ports:
+      - '5175:5175'
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8082/api/v1
+    depends_on:
+      - nginx
+    networks:
+      - descubresuiza-network
+
+  # Nginx Web Server for Laravel API
+  nginx:
+    image: nginx:alpine
+    container_name: descubresuiza-nginx
+    restart: unless-stopped
+    ports:
+      - '8082:80'
+    volumes:
+      - ./api:/var/www/html
+      - ./api/docker/nginx/conf.d:/etc/nginx/conf.d
+      - ./api/docker/nginx/ssl:/etc/nginx/ssl
+    depends_on:
+      - php
+    networks:
+      - descubresuiza-network
+
+  # PHP-FPM Application (Laravel API)
+  php:
+    build:
+      context: ./api
+      dockerfile: ./docker/php/Dockerfile
+    container_name: descubresuiza-php
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./api:/var/www/html
+      - ./api/docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    environment:
+      - APP_ENV=${APP_ENV:-local}
+      - APP_DEBUG=${APP_DEBUG:-true}
+      - DB_CONNECTION=pgsql
+      - DB_HOST=postgres
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_DATABASE=${DB_DATABASE:-descubresuiza}
+      - DB_USERNAME=${DB_USERNAME:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:-secret}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - MAIL_MAILER=${MAIL_MAILER:-smtp}
+      - MAIL_HOST=${MAIL_HOST:-mailpit}
+      - MAIL_PORT=${MAIL_PORT:-1025}
+      - MAIL_USERNAME=${MAIL_USERNAME:-}
+      - MAIL_PASSWORD=${MAIL_PASSWORD:-}
+      - MAIL_ENCRYPTION=${MAIL_ENCRYPTION:-}
+      - MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS:-noreply@descubresuiza.com}
+      - MAIL_FROM_NAME=${MAIL_FROM_NAME:-"Descubre Suiza"}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+    depends_on:
+      - postgres
+      - redis
+      - mailpit
+    networks:
+      - descubresuiza-network
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: descubresuiza-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=${DB_DATABASE:-descubresuiza}
+      - POSTGRES_USER=${DB_USERNAME:-postgres}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-secret}
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - '5435:5432'
+    networks:
+      - descubresuiza-network
+
+  # Redis Cache & Queue
+  redis:
+    image: redis:7-alpine
+    container_name: descubresuiza-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    ports:
+      - '6379:6379'
+    networks:
+      - descubresuiza-network
+
+  # Mailpit - Email Testing
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: descubresuiza-mailpit
+    restart: unless-stopped
+    ports:
+      - '8028:8025' # Web UI
+      - '1028:1025' # SMTP Server
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+    networks:
+      - descubresuiza-network
+
+networks:
+  descubresuiza-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+    driver: local
+  redis-data:
+    driver: local

@@ -14,6 +14,7 @@ import SearchBar from "./navigation/SearchBar";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { TopNav } from "./navigation/TopNav";
 import { useLanguage } from "@/hooks/useLanguage";
+import { useTranslation } from "react-i18next";
 
 const languages = [
   { code: 'es', name: 'Español' }, 
@@ -38,6 +39,7 @@ const Header = () => {
   const isMobile = useIsMobile();
   const isHomePage = location.pathname === "/";
   const { currentLanguage, languages, changeLanguage } = useLanguage();
+  const { t } = useTranslation();
 
   // Evitar scroll cuando el menú está abierto y aplicar a body
   useEffect(() => {
@@ -200,7 +202,7 @@ const Header = () => {
                     ? "hover:bg-white/20 hover:text-white" 
                     : "hover:bg-gray-100 hover:text-red-600"
                 )} 
-                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
+                aria-label={searchOpen ? t('common.closeSearch', 'Cerrar búsqueda') : t('common.search', 'Buscar')} 
                 aria-expanded={searchOpen}
               >
                 <Search className={cn("h-5 w-5", iconColorClass)} />
@@ -231,7 +233,7 @@ const Header = () => {
                 onClick={() => navigate('/tours')} 
                 size="sm"
               >
-                Reservar
+                {t('navigation.book', 'Reservar')}
               </Button>
             </div>
             
@@ -252,7 +254,7 @@ const Header = () => {
                     ? "hover:bg-white/20 hover:text-white" 
                     : "hover:bg-gray-100 hover:text-red-600"
                 )} 
-                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
+                aria-label={searchOpen ? t('common.closeSearch', 'Cerrar búsqueda') : t('common.search', 'Buscar')} 
                 aria-expanded={searchOpen}
               >
                 <Search className={cn("h-5 w-5", iconColorClass)} />
@@ -279,7 +281,7 @@ const Header = () => {
                 onClick={() => navigate('/tours')} 
                 size="sm"
               >
-                Reservar
+                {t('navigation.book', 'Reservar')}
               </Button>
               
               <button 
@@ -319,7 +321,7 @@ const Header = () => {
                     ? "hover:bg-white/20 hover:text-white" 
                     : "hover:bg-gray-100 hover:text-red-600"
                 )} 
-                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"} 
+                aria-label={searchOpen ? t('common.closeSearch', 'Cerrar búsqueda') : t('common.search', 'Buscar')} 
                 aria-expanded={searchOpen}
               >
                 <Search className={cn("h-5 w-5", iconColorClass)} />

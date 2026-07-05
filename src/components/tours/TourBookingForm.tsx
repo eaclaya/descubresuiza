@@ -215,11 +215,11 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
         <Alert variant="default" className="bg-blue-50 border border-blue-200">
           <AlertCircle className="h-4 w-4 text-blue-700" />
           <AlertDescription className="text-sm text-blue-700">
-            Puedes reservar como invitado o{' '}
+            {t('booking.guestAlert', 'Puedes reservar como invitado o')}{' '}
             <Link to="/login" className="underline font-medium text-blue-800">
-              iniciar sesión
+              {t('navigation.login', 'iniciar sesión')}
             </Link>
-            {' '}para acceder a tu historial de reservas.
+            {' '}{t('booking.guestAlertSuffix', 'para acceder a tu historial de reservas.')}
           </AlertDescription>
         </Alert>
       )}
@@ -232,17 +232,17 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
               <PopoverTrigger asChild>
                 <Button variant="outline" className="w-full justify-between mt-1" type="button">
                   <span className="text-left">
-                    {adults} {t('booking.adults') || 'adultos'} · {children} {t('booking.children') || 'niños'}
+                    {adults} {t('booking.adults', 'Adults').toLowerCase()} · {children} {t('booking.children', 'Children').toLowerCase()}
                   </span>
-                  <span className="text-xs text-muted-foreground">{t('booking.edit') || 'Editar'}</span>
+                  <span className="text-xs text-muted-foreground">{t('booking.edit', 'Editar')}</span>
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-72">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="font-medium">{t('booking.adults') || 'Adultos'}</p>
-                      <p className="text-xs text-muted-foreground">{t('booking.ageAdult') || '12+ años'}</p>
+                      <p className="font-medium">{t('booking.adults', 'Adultos')}</p>
+                      <p className="text-xs text-muted-foreground">{t('booking.ageAdult', '12+ años')}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <Button type="button" variant="outline" size="icon" onClick={() => setAdults(Math.max(1, adults - 1))} aria-label="Remove adult">-</Button>
@@ -253,8 +253,8 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
 
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="font-medium">{t('booking.children') || 'Niños'}</p>
-                      <p className="text-xs text-muted-foreground">{t('booking.ageChild') || '0-11 años'}</p>
+                      <p className="font-medium">{t('booking.children', 'Niños')}</p>
+                      <p className="text-xs text-muted-foreground">{t('booking.ageChild', '0-11 años')}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <Button type="button" variant="outline" size="icon" onClick={() => setChildren(Math.max(0, children - 1))} aria-label="Remove child">-</Button>
@@ -274,7 +274,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="date">Fecha</Label>
+          <Label htmlFor="date">{t('booking.dateLabel', 'Fecha')}</Label>
           <Popover>
             <PopoverTrigger asChild>
               <Button variant={'outline'} className={cn('w-full justify-start text-left font-normal', !date && 'text-muted-foreground')}>
@@ -320,9 +320,9 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
 
         <div className="bg-gray-50 border border-gray-200 rounded-md p-3 text-sm flex items-center justify-between">
           <div>
-            <p className="font-medium text-gray-900">{t('booking.summary', { defaultValue: 'Resumen' })}</p>
+            <p className="font-medium text-gray-900">{t('booking.summary', 'Resumen')}</p>
             <p className="text-gray-600">
-              {adults} {'adultos'} · {children} {'niños'}
+              {adults} {t('booking.adultsLabel', 'adultos')} · {children} {t('booking.childrenLabel', 'niños')}
             </p>
           </div>
           <div className="text-right">
@@ -348,7 +348,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
       <div className="pt-4">
         <Button type="submit" className="w-full bg-red-600" disabled={!isFormComplete() || isSubmitting}>
           <Mail className="mr-2 h-4 w-4" />
-          {t('booking.requestQuote', { defaultValue: 'Solicitar presupuesto' })}
+          {t('booking.requestQuote', 'Solicitar presupuesto')}
         </Button>
 
         {!isFormComplete() && <p className="text-center text-sm mt-2 text-amber-600">{getIncompleteMessage()}</p>}

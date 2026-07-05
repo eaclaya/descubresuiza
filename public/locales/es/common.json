@@ -21,6 +21,36 @@
     "alps": "Alpes Suizos",
     "appenzell": "Appenzell",
     "combined": "Tours Combinados",
+    "filtersButton": "Filtros",
+    "filters.advancedTitle": "Filtros avanzados",
+    "filters.tourType": "Tipo de tour",
+    "filters.locationsTitle": "Destinos",
+    "filters.durationTitle": "Duración",
+    "filters.priceRangeTitle": "Rango de precio",
+    "filters.featuresTitle": "Características",
+    "filters.applyWithCount": "Aplicar filtros ({{count}})",
+    "search.placeholder": "Buscar tours, destinos, actividades...",
+    "alpes": "Alpes Suizos",
+    "pack": "Pack Promocional 3 Tours Privados",
+    "pack.description": "La experiencia definitiva de Suiza en tres días inolvidables. Este pack exclusivo combina nuestros tres mejores tours: Zúrich, Alpes Suizos y Appenzell. Disfruta de atención personalizada, flexibilidad en el itinerario y la comodidad de un guía privado dedicado exclusivamente a tu grupo.",
+    "pack.location": "Zúrich, Alpes y Appenzell",
+    "pack.duration": "3 días (24 horas totales)",
+    "pack.features": {
+      "0": "Tour privado por Zúrich con todas las atracciones principales",
+      "1": "Día completo explorando las maravillas de los Alpes Suizos",
+      "2": "Experiencia auténtica en la tradicional región de Appenzell",
+      "3": "Guía exclusivo multilingüe los 3 días"
+    },
+    "personalizado": "Tour Personalizado en Suiza",
+    "personalizado.description": "Tu visión, nuestro conocimiento local. Crea un tour completamente a medida según tus intereses, tiempo disponible y preferencias. Tanto si buscas aventura, gastronomía, historia o fotografía, diseñaremos juntos la experiencia perfecta adaptada exclusivamente a ti.",
+    "personalizado.location": "Toda Suiza",
+    "personalizado.duration": "Personalizable (4-12 horas)",
+    "personalizado.features": {
+      "0": "Itinerario totalmente a medida",
+      "1": "Guía privado multilingüe dedicado a tu grupo",
+      "2": "Transporte exclusivo y confortable",
+      "3": "Experiencias únicas según tus intereses específicos"
+    },
     "filter": {
       "search": "Buscar tours...",
       "sort": {
@@ -153,8 +183,8 @@
     "error": "No pudimos crear tu reserva. Por favor, inténtalo nuevamente o contáctanos directamente.",
     "selectPlan": "Selecciona un plan arriba para continuar",
     "selectDateToContinue": "Selecciona una fecha para continuar",
-    "contactDirectly": "También puedes contactarnos directamente a través de nuestro formulario",
-    "contactForm": "través de nuestro formulario",
+    "contactDirectly": "También puedes contactarnos directamente",
+    "contactForm": "a través de nuestro formulario",
     "planSelected": "Plan seleccionado:",
     "selectPlanMsg": "Por favor, selecciona un plan arriba antes de continuar con tu solicitud de presupuesto.",
     "redirectingToPayment": "Redirigiendo al pago",
@@ -164,7 +194,14 @@
     "ageAdult": "12+ años",
     "ageChild": "0-11 años",
     "maxParticipants": "Máximo {{count}} participantes",
-    "maxParticipantsError": "El máximo permitido es de {{count}} participantes"
+    "maxParticipantsError": "El máximo permitido es de {{count}} participantes",
+    "guestAlert": "Puedes reservar como invitado o",
+    "guestAlertSuffix": "para acceder a tu historial de reservas.",
+    "summary": "Resumen",
+    "requestQuote": "Solicitar presupuesto",
+    "adultsLabel": "adultos",
+    "childrenLabel": "niños",
+    "dateLabel": "Fecha"
   },
   "footer": {
     "title": "Descubre Suiza",
@@ -1215,5 +1252,69 @@
     "orderNumber": "Número de pedido",
     "backToCart": "Volver al carrito",
     "continueBrowsing": "Seguir explorando"
+  },
+  "common": {
+    "more": "más",
+    "closeSearch": "Cerrar búsqueda",
+    "search": "Buscar",
+    "searchSite": "Buscar en el sitio",
+    "clearSearch": "Limpiar búsqueda"
+  },
+  "search": {
+    "recent": "Búsquedas recientes:",
+    "popular": "Búsquedas populares:"
+  },
+  "seo": {
+    "tours": {
+      "title": "Tours en Suiza | Descubre Suiza",
+      "description": "Explora nuestra selección de tours privados y grupales en Suiza. Visita Zúrich, los Alpes Suizos, Appenzell y descubre experiencias personalizadas con guías locales expertos.",
+      "keywords": "tours suiza, excursiones suiza, visitar zurich, alpes suizos, tours privados, tours grupales, tours personalizados"
+    }
+  },
+  "cart": {
+    "title": "Mi Carrito de Compras",
+    "empty": "Tu carrito está vacío",
+    "emptyDesc": "¿No sabes por dónde empezar? Explora nuestros tours destacados.",
+    "viewTours": "Ver Tours Disponibles",
+    "itemsCount": "Artículos ({{count}})",
+    "itemsDesc": "Revisa los servicios en tu carrito",
+    "product": "Producto",
+    "price": "Precio",
+    "quantity": "Cantidad",
+    "total": "Total",
+    "date": "Fecha",
+    "peopleCount": "personas",
+    "personCount": "persona",
+    "decreaseQty": "Disminuir cantidad",
+    "increaseQty": "Aumentar cantidad",
+    "removeItem": "Eliminar producto",
+    "continueShopping": "Seguir Comprando",
+    "orderSummary": "Resumen del pedido",
+    "subtotal": "Subtotal",
+    "discount": "Descuento",
+    "promoCode": "Código promocional",
+    "apply": "Aplicar",
+    "couponSuccess": "Cupón aplicado correctamente: 10% descuento",
+    "login": "Iniciar sesión",
+    "continueAsGuest": "Continuar como invitado",
+    "loginDesc": "Inicia sesión para acceder a tu historial de reservas y gestionar tus pedidos.",
+    "goToLogin": "Ir a iniciar sesión",
+    "guestDesc": "Completa tu reserva sin necesidad de crear una cuenta.",
+    "fullName": "Nombre completo *",
+    "email": "Email *",
+    "phone": "Teléfono (opcional)",
+    "placeholderName": "Tu nombre",
+    "placeholderEmail": "tu@email.com",
+    "placeholderPhone": "+41 XX XXX XX XX",
+    "paymentProcessing": "Procesando...",
+    "completePurchase": "Completar Compra",
+    "acceptedPaymentTitle": "Métodos de pago aceptados:",
+    "acceptedPaymentDesc": "Tarjetas de crédito, PayPal, Transferencia bancaria",
+    "customBookingDesc": "Para reservas de grupos grandes o personalizadas, por favor",
+    "contactUs": "contáctanos directamente",
+    "errorLoad": "No se pudieron cargar los productos del carrito",
+    "requestSent": "Solicitud enviada",
+    "requestSentDesc": "Te enviaremos los detalles de tu presupuesto por email.",
+    "checkoutError": "No se pudo procesar el pago. Por favor, inténtalo de nuevo."
   }
 }

@@ -78,7 +78,7 @@ export const FilterPanel = ({
           >
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b bg-gray-50">
-              <h3 className="text-lg font-semibold">Filtros avanzados</h3>
+              <h3 className="text-lg font-semibold">{t('tours.filters.advancedTitle', 'Filtros avanzados')}</h3>
               <div className="flex items-center gap-2">
                 {activeFiltersCount > 0 && (
                   <Button
@@ -88,7 +88,7 @@ export const FilterPanel = ({
                     className="text-red-600 hover:text-red-700 hover:bg-red-50"
                   >
                     <RotateCcw className="h-4 w-4 mr-1" />
-                    Limpiar
+                    {t('tours.filters.clear', 'Limpiar')}
                   </Button>
                 )}
                 <Button variant="ghost" size="sm" onClick={onClose}>
@@ -103,7 +103,7 @@ export const FilterPanel = ({
                 {/* Tour Types */}
                 {filterOptions.tourTypes.length > 0 && (
                   <div>
-                    <h4 className="font-medium mb-3">Tipo de tour</h4>
+                    <h4 className="font-medium mb-3">{t('tours.filters.tourType', 'Tipo de tour')}</h4>
                     <div className="space-y-2">
                       {filterOptions.tourTypes.map(type => (
                         <div key={type} className="flex items-center space-x-2">
@@ -127,7 +127,7 @@ export const FilterPanel = ({
 
                 {/* Locations */}
                 <div>
-                  <h4 className="font-medium mb-3">Destinos</h4>
+                  <h4 className="font-medium mb-3">{t('tours.filters.locationsTitle', 'Destinos')}</h4>
                   <div className="space-y-2">
                     {filterOptions.locations.map(location => (
                       <div key={location} className="flex items-center space-x-2">
@@ -150,7 +150,7 @@ export const FilterPanel = ({
 
                 {/* Duration */}
                 <div>
-                  <h4 className="font-medium mb-3">Duración</h4>
+                  <h4 className="font-medium mb-3">{t('tours.filters.durationTitle', 'Duración')}</h4>
                   <div className="space-y-2">
                     {filterOptions.durations.map(duration => (
                       <div key={duration} className="flex items-center space-x-2">
@@ -173,7 +173,7 @@ export const FilterPanel = ({
 
                 {/* Price Range */}
                 <div>
-                  <h4 className="font-medium mb-3">Rango de precio</h4>
+                  <h4 className="font-medium mb-3">{t('tours.filters.priceRangeTitle', 'Rango de precio')}</h4>
                   <div className="space-y-4">
                     <div className="flex justify-between text-sm text-gray-600">
                       <span>{filters.priceRange[0]} CHF</span>
@@ -195,7 +195,7 @@ export const FilterPanel = ({
                 {/* Features */}
                 {filterOptions.features.length > 0 && (
                   <div>
-                    <h4 className="font-medium mb-3">Características</h4>
+                    <h4 className="font-medium mb-3">{t('tours.filters.featuresTitle', 'Características')}</h4>
                     <div className="space-y-2">
                       {filterOptions.features.slice(0, 10).map(feature => (
                         <div key={feature} className="flex items-center space-x-2">
@@ -223,7 +223,7 @@ export const FilterPanel = ({
                 onClick={onClose}
                 className="w-full bg-red-600 hover:bg-red-700"
               >
-                Aplicar filtros ({activeFiltersCount})
+                {t('tours.filters.applyWithCount', { count: activeFiltersCount, defaultValue: `Aplicar filtros (${activeFiltersCount})` })}
               </Button>
             </div>
           </motion.div>

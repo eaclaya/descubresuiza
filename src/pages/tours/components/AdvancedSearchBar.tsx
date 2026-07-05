@@ -46,7 +46,7 @@ export const AdvancedSearchBar = ({
                 exit={{ opacity: 0, scale: 0.8 }}
                 onClick={onClearSearch}
                 className="p-1 hover:bg-gray-100 rounded-full transition-colors"
-                aria-label="Limpiar búsqueda"
+                aria-label={t('common.clearSearch', 'Limpiar búsqueda')}
               >
                 <X className="h-4 w-4 text-gray-400" />
               </motion.button>
@@ -60,7 +60,7 @@ export const AdvancedSearchBar = ({
             className="relative h-8 px-3 border-gray-300 hover:border-red-400"
           >
             <SlidersHorizontal className="h-4 w-4 mr-1" />
-            Filtros
+            {t('tours.filtersButton', 'Filtros')}
             {activeFiltersCount > 0 && (
               <Badge className="absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center justify-center bg-red-600 text-white text-xs">
                 {activeFiltersCount}

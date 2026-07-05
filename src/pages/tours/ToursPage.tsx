@@ -83,14 +83,14 @@ const Tours = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Tours en Suiza | Descubre Suiza</title>
+        <title>{t('seo.tours.title', 'Tours en Suiza | Descubre Suiza')}</title>
         <meta
           name="description"
-          content="Explora nuestra selección de tours privados y grupales en Suiza. Visita Zúrich, los Alpes Suizos, Appenzell y descubre experiencias personalizadas con guías locales expertos."
+          content={t('seo.tours.description', 'Explora nuestra selección de tours privados y grupales en Suiza. Visita Zúrich, los Alpes Suizos, Appenzell y descubre experiencias personalizadas con guías locales expertos.')}
         />
         <meta
           name="keywords"
-          content="tours suiza, excursiones suiza, visitar zurich, alpes suizos, tours privados, tours grupales, tours personalizados"
+          content={t('seo.tours.keywords', 'tours suiza, excursiones suiza, visitar zurich, alpes suizos, tours privados, tours grupales, tours personalizados')}
         />
       </Helmet>
       <Header />

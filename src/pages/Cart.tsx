@@ -12,6 +12,7 @@ import { useNavigate } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/components/AuthContext';
 import { apiClient } from '@/lib/api-client';
+import { useTranslation } from 'react-i18next';
 
 interface CartItem {
   id: string;
@@ -30,6 +31,7 @@ interface CartItem {
 }
 
 export default function Cart() {
+  const { t, i18n } = useTranslation();
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [couponCode, setCouponCode] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
@@ -54,8 +56,8 @@ export default function Cart() {
       } catch (error) {
         console.error('Error al cargar el carrito:', error);
         toast({
-          title: 'Error',
-          description: 'No se pudieron cargar los productos del carrito',
+          title: t('common.error', 'Error'),
+          description: t('cart.errorLoad', 'No se pudieron cargar los productos del carrito'),
           variant: 'destructive'
         });
       }
@@ -213,8 +215,8 @@ export default function Cart() {
       setCartItems([]);
 
       toast({
-        title: 'Solicitud enviada',
-        description: 'Te enviaremos los detalles de tu presupuesto por email.'
+        title: t('cart.requestSent', 'Solicitud enviada'),
+        description: t('cart.requestSentDesc', 'Te enviaremos los detalles de tu presupuesto por email.')
       });
 
       if (order?.order_number) {
@@ -231,8 +233,8 @@ export default function Cart() {
     } catch (error) {
       console.error('Error al procesar el pago:', error);
       toast({
-        title: 'Error',
-        description: 'No se pudo procesar el pago. Por favor, inténtalo de nuevo.',
+        title: t('common.error', 'Error'),
+        description: t('cart.checkoutError', 'No se pudo procesar el pago. Por favor, inténtalo de nuevo.'),
         variant: 'destructive'
       });
     } finally {
@@ -248,7 +250,7 @@ export default function Cart() {
     if (!dateString) return '';
     try {
       const date = new Date(dateString);
-      return date.toLocaleDateString('es-ES', {
+      return date.toLocaleDateString(i18n.language === 'en' ? 'en-US' : 'es-ES', {
         year: 'numeric',
         month: 'long',
         day: 'numeric'
@@ -274,16 +276,16 @@ export default function Cart() {
         }}
         className="py-[30px]"
       >
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 border-l-4 border-red-600 pl-4 mb-8">Mi Cart de Compras</h1>
+        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 border-l-4 border-red-600 pl-4 mb-8">{t('cart.title', 'Mi Cart de Compras')}</h1>
 
         {cartItems.length === 0 ? (
           <Card className="text-center py-12">
             <CardContent className="flex flex-col items-center">
               <ShoppingBag className="h-16 w-16 text-gray-400 mb-4" />
-              <h2 className="text-2xl font-semibold mb-2">Tu carrito está vacío</h2>
-              <p className="text-gray-500 mb-6">¿No sabes por dónde empezar? Explora nuestros tours destacados.</p>
+              <h2 className="text-2xl font-semibold mb-2">{t('cart.empty', 'Tu carrito está vacío')}</h2>
+              <p className="text-gray-500 mb-6">{t('cart.emptyDesc', '¿No sabes por dónde empezar? Explora nuestros tours destacados.')}</p>
               <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={() => navigate('/tours')}>
-                Ver Tours Disponibles
+                {t('cart.viewTours', 'Ver Tours Disponibles')}
               </Button>
             </CardContent>
           </Card>
@@ -292,17 +294,17 @@ export default function Cart() {
             <div className="lg:col-span-2">
               <Card>
                 <CardHeader>
-                  <CardTitle>Artículos ({cartItems.reduce((sum, item) => sum + item.quantity, 0)})</CardTitle>
-                  <CardDescription>Revisa los servicios en tu carrito</CardDescription>
+                  <CardTitle>{t('cart.itemsCount', { count: cartItems.reduce((sum, item) => sum + item.quantity, 0), defaultValue: `Artículos (${cartItems.reduce((sum, item) => sum + item.quantity, 0)})` })}</CardTitle>
+                  <CardDescription>{t('cart.itemsDesc', 'Revisa los servicios en tu carrito')}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead className="w-[250px]">Producto</TableHead>
-                        <TableHead>Precio</TableHead>
-                        <TableHead>Cantidad</TableHead>
-                        <TableHead>Total</TableHead>
+                        <TableHead className="w-[250px]">{t('cart.product', 'Producto')}</TableHead>
+                        <TableHead>{t('cart.price', 'Precio')}</TableHead>
+                        <TableHead>{t('cart.quantity', 'Cantidad')}</TableHead>
+                        <TableHead>{t('cart.total', 'Total')}</TableHead>
                         <TableHead className="w-[50px]"></TableHead>
                       </TableRow>
                     </TableHeader>
@@ -324,8 +326,8 @@ export default function Cart() {
                                 <p className="text-sm text-gray-500">{item.planName}</p>
                                 {item.date && (
                                   <p className="text-xs text-gray-400 mt-1">
-                                    Fecha: {formatDate(item.date)}
-                                    {item.people && ` | ${item.people} ${item.people > 1 ? 'personas' : 'persona'}`}
+                                    {t('cart.date', 'Fecha')}: {formatDate(item.date)}
+                                    {item.people && ` | ${item.people} ${item.people > 1 ? t('cart.peopleCount', 'personas') : t('cart.personCount', 'persona')}`}
                                   </p>
                                 )}
                               </div>
@@ -340,7 +342,7 @@ export default function Cart() {
                                 className="h-8 w-8"
                                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
                                 disabled={item.quantity <= 1}
-                                aria-label="Disminuir cantidad"
+                                aria-label={t('cart.decreaseQty', 'Disminuir cantidad')}
                               >
                                 -
                               </Button>
@@ -350,7 +352,7 @@ export default function Cart() {
                                 size="icon"
                                 className="h-8 w-8"
                                 onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                aria-label="Aumentar cantidad"
+                                aria-label={t('cart.increaseQty', 'Aumentar cantidad')}
                               >
                                 +
                               </Button>
@@ -358,7 +360,7 @@ export default function Cart() {
                           </TableCell>
                           <TableCell className="font-medium">CHF {(item.price * item.quantity).toFixed(2)}</TableCell>
                           <TableCell>
-                            <Button variant="ghost" size="icon" onClick={() => removeItem(item.id)} aria-label="Eliminar producto">
+                            <Button variant="ghost" size="icon" onClick={() => removeItem(item.id)} aria-label={t('cart.removeItem', 'Eliminar producto')}>
                               <Trash2 className="h-4 w-4 text-gray-500" />
                             </Button>
                           </TableCell>
@@ -369,7 +371,7 @@ export default function Cart() {
                 </CardContent>
                 <CardFooter className="flex justify-between">
                   <Button variant="outline" onClick={() => navigate('/tours')}>
-                    Seguir Comprando
+                    {t('cart.continueShopping', 'Seguir Comprando')}
                   </Button>
                 </CardFooter>
               </Card>
@@ -378,18 +380,18 @@ export default function Cart() {
             <div>
               <Card>
                 <CardHeader>
-                  <CardTitle>Resumen del pedido</CardTitle>
+                  <CardTitle>{t('cart.orderSummary', 'Resumen del pedido')}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Subtotal</span>
+                      <span className="text-gray-600">{t('cart.subtotal', 'Subtotal')}</span>
                       <span>CHF {subtotal.toFixed(2)}</span>
                     </div>
 
                     {discountAmount > 0 && (
                       <div className="flex justify-between text-green-600">
-                        <span>Descuento</span>
+                        <span>{t('cart.discount', 'Descuento')}</span>
                         <span>-CHF {discountAmount.toFixed(2)}</span>
                       </div>
                     )}
@@ -397,26 +399,26 @@ export default function Cart() {
                     <Separator />
 
                     <div className="flex justify-between font-bold text-lg">
-                      <span>Total</span>
+                      <span>{t('cart.total', 'Total')}</span>
                       <span>CHF {total.toFixed(2)}</span>
                     </div>
 
                     <div className="flex space-x-2">
                       <Input
-                        placeholder="Código promocional"
+                        placeholder={t('cart.promoCode', 'Código promocional')}
                         value={couponCode}
                         onChange={(e) => setCouponCode(e.target.value)}
-                        aria-label="Código promocional"
+                        aria-label={t('cart.promoCode', 'Código promocional')}
                       />
                       <Button variant="outline" onClick={applyCoupon} disabled={!couponCode}>
-                        Aplicar
+                        {t('cart.apply', 'Aplicar')}
                       </Button>
                     </div>
 
                     {couponApplied && (
                       <div className="text-green-600 text-sm flex items-center">
                         <AlertCircle className="h-4 w-4 mr-1" />
-                        Cupón aplicado correctamente: 10% descuento
+                        {t('cart.couponSuccess', 'Cupón aplicado correctamente: 10% descuento')}
                       </div>
                     )}
 
@@ -426,41 +428,41 @@ export default function Cart() {
                         <Separator className="mb-4" />
                         <Tabs value={checkoutMode} onValueChange={(v) => setCheckoutMode(v as 'login' | 'guest')}>
                           <TabsList className="grid w-full grid-cols-2">
-                            <TabsTrigger value="login">Iniciar sesión</TabsTrigger>
-                            <TabsTrigger value="guest">Continuar como invitado</TabsTrigger>
+                            <TabsTrigger value="login">{t('cart.login', 'Iniciar sesión')}</TabsTrigger>
+                            <TabsTrigger value="guest">{t('cart.continueAsGuest', 'Continuar como invitado')}</TabsTrigger>
                           </TabsList>
                           <TabsContent value="login" className="mt-4">
                             <p className="text-sm text-gray-600 mb-3">
-                              Inicia sesión para acceder a tu historial de reservas y gestionar tus pedidos.
+                              {t('cart.loginDesc', 'Inicia sesión para acceder a tu historial de reservas y gestionar tus pedidos.')}
                             </p>
                             <Button
                               variant="outline"
                               className="w-full"
                               onClick={() => navigate('/login', { state: { from: '/cart' } })}
                             >
-                              Ir a iniciar sesión
+                              {t('cart.goToLogin', 'Ir a iniciar sesión')}
                             </Button>
                           </TabsContent>
                           <TabsContent value="guest" className="mt-4 space-y-3">
                             <p className="text-sm text-gray-600 mb-2">
-                              Completa tu reserva sin necesidad de crear una cuenta.
+                              {t('cart.guestDesc', 'Completa tu reserva sin necesidad de crear una cuenta.')}
                             </p>
                             <div className="space-y-2">
-                              <Label htmlFor="guest-name">Nombre completo *</Label>
+                              <Label htmlFor="guest-name">{t('cart.fullName', 'Nombre completo *')}</Label>
                               <div className="relative">
                                 <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
                                 <Input
                                   id="guest-name"
                                   value={guestName}
                                   onChange={(e) => setGuestName(e.target.value)}
-                                  placeholder="Tu nombre"
+                                  placeholder={t('cart.placeholderName', 'Tu nombre')}
                                   className="pl-10"
                                   required
                                 />
                               </div>
                             </div>
                             <div className="space-y-2">
-                              <Label htmlFor="guest-email">Email *</Label>
+                              <Label htmlFor="guest-email">{t('cart.email', 'Email *')}</Label>
                               <div className="relative">
                                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
                                 <Input
@@ -468,14 +470,14 @@ export default function Cart() {
                                   type="email"
                                   value={guestEmail}
                                   onChange={(e) => setGuestEmail(e.target.value)}
-                                  placeholder="tu@email.com"
+                                  placeholder={t('cart.placeholderEmail', 'tu@email.com')}
                                   className="pl-10"
                                   required
                                 />
                               </div>
                             </div>
                             <div className="space-y-2">
-                              <Label htmlFor="guest-phone">Teléfono (opcional)</Label>
+                              <Label htmlFor="guest-phone">{t('cart.phone', 'Teléfono (opcional)')}</Label>
                               <div className="relative">
                                 <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
                                 <Input
@@ -483,7 +485,7 @@ export default function Cart() {
                                   type="tel"
                                   value={guestPhone}
                                   onChange={(e) => setGuestPhone(e.target.value)}
-                                  placeholder="+41 XX XXX XX XX"
+                                  placeholder={t('cart.placeholderPhone', '+41 XX XXX XX XX')}
                                   className="pl-10"
                                 />
                               </div>
@@ -500,18 +502,18 @@ export default function Cart() {
                     onClick={handleCheckout}
                     disabled={cartItems.length === 0 || isSubmitting || (!user && checkoutMode === 'guest' && !isGuestFormValid())}
                   >
-                    {isSubmitting ? 'Procesando...' : 'Completar Compra'}
+                    {isSubmitting ? t('cart.paymentProcessing', 'Procesando...') : t('cart.completePurchase', 'Completar Compra')}
                   </Button>
                 </CardFooter>
               </Card>
 
               <div className="mt-4 bg-gray-50 p-4 rounded-md text-sm text-gray-600">
-                <h3 className="font-semibold mb-2">Métodos de pago aceptados:</h3>
-                <p>Tarjetas de crédito, PayPal, Transferencia bancaria</p>
+                <h3 className="font-semibold mb-2">{t('cart.acceptedPaymentTitle', 'Métodos de pago aceptados:')}</h3>
+                <p>{t('cart.acceptedPaymentDesc', 'Tarjetas de crédito, PayPal, Transferencia bancaria')}</p>
                 <p className="mt-2">
-                  Para reservas de grupos grandes o personalizadas, por favor{' '}
+                  {t('cart.customBookingDesc', 'Para reservas de grupos grandes o personalizadas, por favor')}{' '}
                   <Button variant="link" className="p-0 h-auto text-red-600" onClick={() => navigate('/contacto')}>
-                    contáctanos directamente
+                    {t('cart.contactUs', 'contáctanos directamente')}
                   </Button>
                   .
                 </p>
