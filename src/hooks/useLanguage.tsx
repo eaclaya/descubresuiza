@@ -22,8 +22,8 @@ export const useLanguage = () => {
       // Solo actualizamos idioma y preferencia
       localStorage.setItem('i18nextLng', lang.code);
 
-      // Opcional: podríamos recargar la página para triggers completos pero normalmente react-i18next lo gestiona solo
-      // window.location.reload();
+      // Recargamos la página para asegurar que todos los componentes se actualicen por completo
+      window.location.reload();
     }
   };
 
