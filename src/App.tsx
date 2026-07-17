@@ -2,15 +2,20 @@ import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from '@/components/AuthContext';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
-import Header from './components/Header';
+import HeaderV2 from './components/HeaderV2';
+import Header, { HeaderContext } from './components/Header';
 import SwissProgressBar from './components/SwissProgressBar';
 import Index from './pages/Index';
 import NotFound from './pages/NotFound';
 import Tours from './pages/tours';
 import TourDetailPage from './pages/tours/TourDetailPage';
+import IndexV2 from './pages/IndexV2';
+import IndexV3 from './pages/IndexV3';
+import TourDetailPageV2 from './pages/tours/TourDetailPageV2';
+import WhatsAppFloat from './components/chat/WhatsAppFloat';
 import Testimonios from './pages/Testimonios';
 import Contacto from './pages/contacto';
 import Servicios from './pages/servicios';
@@ -80,6 +85,28 @@ const AppRoutes = () => {
       <Route path="/tours" element={<Tours />} />
       {/* Dynamic tour detail page - fetches data from API */}
       <Route path="/tours/:slug" element={<TourDetailPage />} />
+      
+      {/* V2/V3 Interactive Scroll Journey routes */}
+      <Route path="/v2" element={<IndexV3 />} />
+      <Route path="/v2/tours/:slug" element={<TourDetailPageV2 />} />
+      <Route path="/v3" element={<IndexV3 />} />
+
+      {/* V2 Versions of pages */}
+      <Route path="/v2/tours" element={<Tours />} />
+      <Route path="/v2/servicios" element={<Servicios />} />
+      <Route path="/v2/servicios/faq" element={<FAQ />} />
+      <Route path="/v2/faq" element={<Navigate to="/v2/servicios/faq" replace />} />
+      <Route path="/v2/servicios/flota" element={<Flota />} />
+      <Route path="/v2/flota" element={<Navigate to="/v2/servicios/flota" replace />} />
+      <Route path="/v2/servicios/traslados" element={<TransladosPage />} />
+      <Route path="/v2/servicios/fotografias" element={<FotografiasPage />} />
+      <Route path="/v2/servicios/guias" element={<GuiasPage />} />
+      <Route path="/v2/contacto" element={<Contacto />} />
+      <Route path="/v2/testimonios" element={<Testimonios />} />
+      <Route path="/v2/experiencias" element={<ExperienciasEnSuiza />} />
+      <Route path="/v2/terminos-condiciones" element={<TerminosCondiciones />} />
+      <Route path="/v2/politica-privacidad" element={<PoliticaPrivacidad />} />
+      <Route path="/v2/politica-cookies" element={<PoliticaCookies />} />
       {/* Legacy redirects from old /tour/:id routes */}
       <Route path="/tour/485042ff-9395-45ba-bae3-8f0926312733" element={<Navigate to="/tours/zurich" replace />} />
       <Route path="/tour/:tourId" element={<Navigate to="/tours/:tourId" replace />} />
@@ -199,20 +226,29 @@ const AppRoutes = () => {
   );
 };
 
+const AppLayout = () => {
+  return (
+    <TooltipProvider>
+      <ScrollToTop />
+      <Header />
+      <SwissProgressBar />
+      <Toaster />
+      <Sonner />
+      <HeaderContext.Provider value={true}>
+        <AppRoutes />
+      </HeaderContext.Provider>
+      <CookieConsent />
+      <WhatsAppFloat />
+    </TooltipProvider>
+  );
+};
+
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <AuthProvider>
-          <TooltipProvider>
-            <ScrollToTop />
-            <Header />
-            <SwissProgressBar />
-            <Toaster />
-            <Sonner />
-            <AppRoutes />
-            <CookieConsent />
-          </TooltipProvider>
+          <AppLayout />
         </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>

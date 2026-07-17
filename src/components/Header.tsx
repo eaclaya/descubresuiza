@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, createContext, useContext } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Search, ChevronUp } from "lucide-react";
@@ -15,6 +15,9 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { TopNav } from "./navigation/TopNav";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useTranslation } from "react-i18next";
+import HeaderV2 from "./HeaderV2";
+
+export const HeaderContext = createContext<boolean>(false);
 
 const languages = [
   { code: 'es', name: 'Español' }, 
@@ -27,12 +30,22 @@ type Language = {
 };
 
 const Header = () => {
+  const isInsidePage = useContext(HeaderContext);
+  if (isInsidePage) {
+    return null;
+  }
+
+  const location = useLocation();
+  const isV2OrV3 = location.pathname.startsWith('/v2') || location.pathname.startsWith('/v3');
+  if (isV2OrV3) {
+    return <HeaderV2 />;
+  }
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
   const [cartItemCount, setCartItemCount] = useState(0);

@@ -88,7 +88,11 @@ export const useTourData = () => {
             price: apiTour.base_price,
             regularPrice: apiTour.base_price,
             duration,
-            features: [], // Will be populated from itineraries if needed
+            features: (apiTour.stops && apiTour.stops.length > 0)
+              ? apiTour.stops.map(st => st.title)
+              : (apiTour.itineraries && apiTour.itineraries.length > 0)
+                ? apiTour.itineraries.map(it => it.title)
+                : [],
             image_url: mainImage,
             images: imageUrls.length > 0 ? imageUrls : [mainImage],
             type: apiTour.category,

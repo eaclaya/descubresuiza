@@ -1,10 +1,20 @@
 import { Phone, Mail, MapPin, Clock, Facebook, Twitter, Instagram, Youtube, CreditCard, Shield, Award } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 const Footer = () => {
   const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
+  const location = useLocation();
+  const isV2 = location.pathname.startsWith('/v2') || location.pathname.startsWith('/v3');
+
+  const getLinkPath = (path: string) => {
+    if (isV2) {
+      if (path.startsWith('/v2')) return path;
+      return `/v2${path}`;
+    }
+    return path;
+  };
   return (
     <footer className="relative bg-white pt-16 pb-8 border-t border-gray-200 shadow-[0_-4px_24px_0_rgba(220,38,38,0.04)]">
       {/* Gradiente decorativo superior */}
@@ -41,27 +51,27 @@ const Footer = () => {
             <h4 className="text-sm font-semibold uppercase text-[#c10016] mb-4 tracking-wide">{t('footer.popularTours')}</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/tours/zurich" className="footer-link">
+                <Link to={getLinkPath("/tours/zurich")} className="footer-link">
                   {t('footer.zurich')}
                 </Link>
               </li>
               <li>
-                <Link to="/tours/alpes" className="footer-link">
+                <Link to={getLinkPath("/tours/alpes")} className="footer-link">
                   {t('footer.alps')}
                 </Link>
               </li>
               <li>
-                <Link to="/tours/appenzell" className="footer-link">
+                <Link to={getLinkPath("/tours/appenzell")} className="footer-link">
                   {t('footer.appenzell')}
                 </Link>
               </li>
               <li>
-                <Link to="/tours/personalizado" className="footer-link">
+                <Link to={getLinkPath("/tours/personalizado")} className="footer-link">
                   {t('footer.customTour')}
                 </Link>
               </li>
               <li>
-                <Link to="/flota" className="footer-link">
+                <Link to={getLinkPath("/flota")} className="footer-link">
                   {t('footer.fleet')}
                 </Link>
               </li>
@@ -71,17 +81,17 @@ const Footer = () => {
             <h4 className="text-sm font-semibold uppercase text-[#c10016] mb-4 tracking-wide">{t('footer.services')}</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/servicios/traslados" className="footer-link">
+                <Link to={getLinkPath("/servicios/traslados")} className="footer-link">
                   {t('footer.transfers')}
                 </Link>
               </li>
               <li>
-                <Link to="/experiencias" className="footer-link">
+                <Link to={getLinkPath("/experiencias")} className="footer-link">
                   {t('footer.experiences')}
                 </Link>
               </li>
               <li>
-                <Link to="/contacto" className="footer-link">
+                <Link to={getLinkPath("/contacto")} className="footer-link">
                   {t('footer.contact')}
                 </Link>
               </li>
@@ -103,32 +113,32 @@ const Footer = () => {
               {/* <li><Link to="/sobre-nosotros" className="footer-link">{t("footer.aboutUs")}</Link></li> */} {/* Temporalmente oculto */}
               {/* <li><Link to="/nuestro-equipo" className="footer-link">{t("footer.team")}</Link></li> */} {/* Temporalmente oculto */}
               <li>
-                <Link to="/faq" className="footer-link">
+                <Link to={getLinkPath("/faq")} className="footer-link">
                   {t('footer.faq')}
                 </Link>
               </li>
               <li>
-                <Link to="/testimonios" className="footer-link">
+                <Link to={getLinkPath("/testimonios")} className="footer-link">
                   {t('footer.testimonials')}
                 </Link>
               </li>
               <li>
-                <Link to="/contacto" className="footer-link">
+                <Link to={getLinkPath("/contacto")} className="footer-link">
                   {t('footer.contact')}
                 </Link>
               </li>
               <li>
-                <Link to="/terminos-condiciones" className="footer-link">
+                <Link to={getLinkPath("/terminos-condiciones")} className="footer-link">
                   {t('footer.termsAndConditions')}
                 </Link>
               </li>
               <li>
-                <Link to="/politica-privacidad" className="footer-link">
+                <Link to={getLinkPath("/politica-privacidad")} className="footer-link">
                   {t('footer.privacyPolicy')}
                 </Link>
               </li>
               <li>
-                <Link to="/politica-cookies" className="footer-link">
+                <Link to={getLinkPath("/politica-cookies")} className="footer-link">
                   {t('footer.cookiePolicy')}
                 </Link>
               </li>
