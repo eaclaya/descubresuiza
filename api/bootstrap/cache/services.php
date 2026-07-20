@@ -47,6 +47,7 @@
     43 => 'App\\Providers\\AppServiceProvider',
     44 => 'App\\Providers\\Filament\\AdminPanelProvider',
     45 => 'App\\Providers\\EventServiceProvider',
+    46 => 'App\\Providers\\HorizonServiceProvider',
   ),
   'eager' => 
   array (
@@ -82,6 +83,7 @@
     29 => 'App\\Providers\\AppServiceProvider',
     30 => 'App\\Providers\\Filament\\AdminPanelProvider',
     31 => 'App\\Providers\\EventServiceProvider',
+    32 => 'App\\Providers\\HorizonServiceProvider',
   ),
   'deferred' => 
   array (
