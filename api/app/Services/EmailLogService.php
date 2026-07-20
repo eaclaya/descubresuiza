@@ -35,11 +35,9 @@ class EmailLogService
         ]);
 
         try {
-            Mail::to($recipientEmail)->send($mailable);
+            Mail::to($recipientEmail)->queue($mailable);
 
-            $log->markAsSent();
-
-            Log::info('Email sent', [
+            Log::info('Email queued', [
                 'email_log_id' => $log->id,
                 'mailable' => $log->short_mailable_name,
                 'recipient' => $recipientEmail,
@@ -52,7 +50,7 @@ class EmailLogService
 
             $log->markAsFailed($e->getMessage(), $providerResponse);
 
-            Log::error('Email failed', [
+            Log::error('Email queue failed', [
                 'email_log_id' => $log->id,
                 'mailable' => $log->short_mailable_name,
                 'recipient' => $recipientEmail,

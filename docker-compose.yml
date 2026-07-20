@@ -74,6 +74,39 @@ services:
     networks:
       - descubresuiza-network
 
+  # PHP Queue Worker
+  queue:
+    build:
+      context: ./api
+      dockerfile: ./docker/php/Dockerfile
+    container_name: descubresuiza-queue
+    restart: unless-stopped
+    command: php artisan queue:work redis --tries=3 --timeout=90
+    working_dir: /var/www/html
+    volumes:
+      - ./api:/var/www/html
+      - ./api/docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    environment:
+      - APP_ENV=${APP_ENV:-local}
+      - APP_DEBUG=${APP_DEBUG:-true}
+      - DB_CONNECTION=pgsql
+      - DB_HOST=postgres
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_DATABASE=${DB_DATABASE:-descubresuiza}
+      - DB_USERNAME=${DB_USERNAME:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:-secret}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - MAIL_MAILER=${MAIL_MAILER:-smtp}
+      - MAIL_HOST=${MAIL_HOST:-mailpit}
+      - MAIL_PORT=${MAIL_PORT:-1025}
+    depends_on:
+      - php
+      - postgres
+      - redis
+    networks:
+      - descubresuiza-network
+
   # PostgreSQL Database
   postgres:
     image: postgres:16-alpine
