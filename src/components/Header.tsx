@@ -36,7 +36,7 @@ const Header = () => {
   }
 
   const location = useLocation();
-  const isV2OrV3 = location.pathname.startsWith('/v2') || location.pathname.startsWith('/v3');
+  const isV2OrV3 = location.pathname === '/' || location.pathname.startsWith('/v2') || location.pathname.startsWith('/v3') || location.pathname.startsWith('/tours');
   if (isV2OrV3) {
     return <HeaderV2 />;
   }

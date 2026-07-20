@@ -28,7 +28,7 @@ const HeaderV2: React.FC<HeaderV2Props> = () => {
     <header className="w-full fixed top-0 left-0 bg-white/80 backdrop-blur-md z-40 border-b border-neutral-100 h-20">
       <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
         {/* Brand Logo & Name */}
-        <Link to="/v2" className="flex items-center space-x-2 group flex-shrink-0" aria-label="Descubre Suiza - Página principal">
+        <Link to="/" className="flex items-center space-x-2 group flex-shrink-0" aria-label="Descubre Suiza - Página principal">
           <img 
             src="/logo.png" 
             alt="Logo Descubre Suiza" 

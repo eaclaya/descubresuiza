@@ -624,7 +624,7 @@ const IndexV3: React.FC = () => {
                       <img src={gridImages[3]} alt="" className="aspect-[3/4] w-full object-cover rounded-3xl shadow-lg border border-neutral-200/50" />
                     </div>
                   </div>
-                  <Link to={`/v2/tours/${tour.id}`} className="dest-card group relative z-10">
+                  <Link to={`/tours/${tour.id}`} className="dest-card group relative z-10">
                     <div 
                       className="dest-photo" 
                       style={{ backgroundImage: `url(${tour.image_url})` }}

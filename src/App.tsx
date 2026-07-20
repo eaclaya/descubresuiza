@@ -81,10 +81,10 @@ const queryClient = new QueryClient({
 const AppRoutes = () => {
   return (
     <Routes>
-      <Route path="/" element={<Index />} />
+      <Route path="/" element={<IndexV3 />} />
       <Route path="/tours" element={<Tours />} />
       {/* Dynamic tour detail page - fetches data from API */}
-      <Route path="/tours/:slug" element={<TourDetailPage />} />
+      <Route path="/tours/:slug" element={<TourDetailPageV2 />} />
       
       {/* V2/V3 Interactive Scroll Journey routes */}
       <Route path="/v2" element={<IndexV3 />} />
