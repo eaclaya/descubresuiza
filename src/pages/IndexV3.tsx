@@ -7,12 +7,51 @@ import Footer from "@/components/Footer";
 import { useTourData } from "./tours/hooks/useToursData";
 import { MapPin, Clock, ArrowRight } from "lucide-react";
 
+// Dynamic SVG curve generator for N tours
+const generateRoutePath = (count: number) => {
+  if (count <= 0) {
+    return {
+      viewBox: "0 0 100 400",
+      d: "M 50 0 C 50 20, 78 30, 78 50 C 78 72, 22 80, 22 100 C 22 122, 76 128, 76 150 C 76 172, 24 180, 24 200 C 24 222, 78 228, 78 250 C 78 272, 22 280, 22 300 C 22 322, 74 330, 74 350 C 74 372, 50 385, 50 400"
+    };
+  }
+
+  const totalHeight = count * 100;
+  let d = "M 50 0";
+  let currentX = 50;
+
+  for (let i = 0; i < count; i++) {
+    const yStart = i * 100;
+    const yMid = i * 100 + 50;
+    const yEnd = (i + 1) * 100;
+
+    const isEven = i % 2 === 0;
+    const xMid = isEven ? 76 : 24;
+    const isLast = i === count - 1;
+    const xEnd = isLast ? 50 : (isEven ? 22 : 78);
+
+    // Curve to midpoint
+    d += ` C ${currentX} ${yStart + 20}, ${xMid} ${yMid - 20}, ${xMid} ${yMid}`;
+    // Curve to endpoint
+    d += ` C ${xMid} ${yMid + 20}, ${xEnd} ${yEnd - 20}, ${xEnd} ${yEnd}`;
+
+    currentX = xEnd;
+  }
+
+  return {
+    viewBox: `0 0 100 ${totalHeight}`,
+    d
+  };
+};
+
 const IndexV3: React.FC = () => {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language;
   const { tours, loading } = useTourData();
 
   const isEn = currentLang === "en";
+  const displayTours = tours;
+  const pathConfig = generateRoutePath(displayTours.length);
 
   // Refs for scroll journey SVG path calculation
   const journeyRef = useRef<HTMLDivElement>(null);
@@ -35,7 +74,10 @@ const IndexV3: React.FC = () => {
     const progress = progressRef.current;
     const vehicle = vehicleRef.current;
     const svg = svgRef.current;
-    if (!journey || !base || !progress || !vehicle || !svg || loading || tours.length === 0) return;
+    if (!journey || !base || !progress || !vehicle || !svg || loading || displayTours.length === 0) return;
+
+    sectionsRef.current = sectionsRef.current.slice(0, displayTours.length);
+    markersRef.current = markersRef.current.slice(0, displayTours.length);
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const totalLen = base.getTotalLength();
@@ -279,8 +321,6 @@ const IndexV3: React.FC = () => {
           align-items: center;
           padding: 10vh 8vw;
         }
-        .destination:nth-child(odd) { justify-content: flex-start; }
-        .destination:nth-child(even) { justify-content: flex-end; }
 
         .dest-card {
           width: min(530px, 86vw);
@@ -474,27 +514,9 @@ const IndexV3: React.FC = () => {
         {/* Scroll Journey Main Element */}
         <main className="journey" id="journey" ref={journeyRef}>
           {/* Curved road SVG */}
-          <svg className="route-svg" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true" ref={svgRef}>
-            <path className="route-base" id="routeBase" ref={baseRef}
-              d="M 50 0
-                 C 50 20, 78 30, 78 50
-                 C 78 72, 22 80, 22 100
-                 C 22 122, 76 128, 76 150
-                 C 76 172, 24 180, 24 200
-                 C 24 222, 78 228, 78 250
-                 C 78 272, 22 280, 22 300
-                 C 22 322, 74 330, 74 350
-                 C 74 372, 50 385, 50 400" />
-            <path className="route-progress" id="routeProgress" ref={progressRef}
-              d="M 50 0
-                 C 50 20, 78 30, 78 50
-                 C 78 72, 22 80, 22 100
-                 C 22 122, 76 128, 76 150
-                 C 76 172, 24 180, 24 200
-                 C 24 222, 78 228, 78 250
-                 C 78 272, 22 280, 22 300
-                 C 22 322, 74 330, 74 350
-                 C 74 372, 50 385, 50 400" />
+          <svg className="route-svg" viewBox={pathConfig.viewBox} preserveAspectRatio="none" aria-hidden="true" ref={svgRef}>
+            <path className="route-base" id="routeBase" ref={baseRef} d={pathConfig.d} />
+            <path className="route-progress" id="routeProgress" ref={progressRef} d={pathConfig.d} />
           </svg>
 
           {/* Swiss Train Locomotive */}
@@ -549,7 +571,7 @@ const IndexV3: React.FC = () => {
           </svg>
 
           {/* Create stop markers dynamically */}
-          {!loading && tours.slice(0, 4).map((_, idx) => (
+          {!loading && displayTours.map((_, idx) => (
             <div 
               key={idx} 
               className="stop-marker" 
@@ -563,7 +585,7 @@ const IndexV3: React.FC = () => {
               <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
             </div>
           ) : (
-            tours.slice(0, 4).map((tour, idx) => {
+            displayTours.map((tour, idx) => {
               const excerpt = tour.description 
                 ? (tour.description.length > 150 ? tour.description.substring(0, 150) + "..." : tour.description)
                 : "";
@@ -585,13 +607,13 @@ const IndexV3: React.FC = () => {
               return (
                 <section 
                   key={tour.id}
-                  className="destination" 
+                  className={`destination ${isEven ? "justify-start" : "justify-end"}`} 
                   data-wash={washes[idx % washes.length]}
                   ref={(el) => { sectionsRef.current[idx] = el; }}
                 >
                   {/* Background Image Grid */}
-                  <div className={`dest-bg-grid absolute top-[12%] bottom-[12%] w-[42%] hidden lg:grid grid-cols-2 gap-4 pointer-events-none z-0 ${
-                    isEven ? "right-[8%]" : "left-[8%]"
+                  <div className={`dest-bg-grid absolute top-[12%] bottom-[12%] w-[38%] hidden xl:grid grid-cols-2 gap-4 pointer-events-none z-0 ${
+                    isEven ? "right-[6%]" : "left-[6%]"
                   }`}>
                     <div className="space-y-4">
                       <img src={gridImages[0]} alt="" className="aspect-[3/4] w-full object-cover rounded-3xl shadow-lg border border-neutral-200/50" />
@@ -602,7 +624,7 @@ const IndexV3: React.FC = () => {
                       <img src={gridImages[3]} alt="" className="aspect-[3/4] w-full object-cover rounded-3xl shadow-lg border border-neutral-200/50" />
                     </div>
                   </div>
-                  <Link to={`/v2/tours/${tour.id}`} className="dest-card group">
+                  <Link to={`/v2/tours/${tour.id}`} className="dest-card group relative z-10">
                     <div 
                       className="dest-photo" 
                       style={{ backgroundImage: `url(${tour.image_url})` }}
