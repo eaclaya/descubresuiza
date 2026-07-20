@@ -153,9 +153,18 @@ const TourDetailPageV2: React.FC = () => {
       setPhone("");
     } catch (err: any) {
       console.error(err);
-      setErrorMessage(
-        err?.message || (isEn ? "Failed to send request. Please try again." : "Error al enviar la solicitud. Intente nuevamente.")
-      );
+      const rawMsg = err?.message || "";
+      if (rawMsg.includes("Too many order attempts") || rawMsg.includes("Demasiados intentos")) {
+        setErrorMessage(
+          isEn
+            ? "Too many order attempts. Please wait a moment before trying again."
+            : "Demasiados intentos de reserva. Por favor, espere un momento antes de intentarlo de nuevo."
+        );
+      } else {
+        setErrorMessage(
+          rawMsg || (isEn ? "Failed to send request. Please try again." : "Error al enviar la solicitud. Intente nuevamente.")
+        );
+      }
     } finally {
       setIsSubmitting(false);
     }
