@@ -33,13 +33,20 @@ const locales: Record<string, Locale> = {
   fr
 };
 
+const getTomorrowDate = () => {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  tomorrow.setHours(0, 0, 0, 0);
+  return tomorrow;
+};
+
 const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tourTitle, tourImage, maxParticipants }) => {
   const { t, i18n } = useTranslation();
   const { toast } = useToast();
   const { user } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [date, setDate] = useState<Date>();
+  const [date, setDate] = useState<Date>(getTomorrowDate());
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [planId, setPlanId] = useState<string>();
@@ -288,7 +295,7 @@ const TourBookingForm: React.FC<TourBookingFormProps> = ({ tourId, tourSlug, tou
                 selected={date}
                 onSelect={setDate}
                 initialFocus
-                disabled={(day) => day < startOfToday()}
+                disabled={(day) => day < getTomorrowDate()}
                 locale={currentLocale}
               />
             </PopoverContent>

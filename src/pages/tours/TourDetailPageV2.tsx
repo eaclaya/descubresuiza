@@ -17,6 +17,15 @@ import {
   AlertCircle 
 } from "lucide-react";
 
+const getTomorrowDateString = () => {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const year = tomorrow.getFullYear();
+  const month = String(tomorrow.getMonth() + 1).padStart(2, '0');
+  const day = String(tomorrow.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 const TourDetailPageV2: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { t, i18n } = useTranslation();
@@ -29,11 +38,12 @@ const TourDetailPageV2: React.FC = () => {
   const [activeTab, setActiveTab] = useState<"desc" | "itinerary" | "included">("desc");
   
   // Booking Form State
+  const minBookingDate = getTomorrowDateString();
   const [tourOption, setTourOption] = useState<"group" | "private">("group");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [showGuestEdit, setShowGuestEdit] = useState(false);
-  const [bookingDate, setBookingDate] = useState("");
+  const [bookingDate, setBookingDate] = useState(minBookingDate);
   const [fullName, setFullName] = useState(user?.name || "");
   const [email, setEmail] = useState(user?.email || "");
   const [phone, setPhone] = useState("");
@@ -102,8 +112,8 @@ const TourDetailPageV2: React.FC = () => {
     setSuccessMessage(null);
     setIsSubmitting(true);
 
-    if (!bookingDate) {
-      setErrorMessage(isEn ? "Please select a date." : "Por favor, seleccione una fecha.");
+    if (!bookingDate || bookingDate < minBookingDate) {
+      setErrorMessage(isEn ? "Please select a date starting from tomorrow." : "Por favor, seleccione una fecha a partir de mañana.");
       setIsSubmitting(false);
       return;
     }
@@ -524,6 +534,7 @@ const TourDetailPageV2: React.FC = () => {
                   </label>
                   <input 
                     type="date" 
+                    min={minBookingDate}
                     value={bookingDate}
                     onChange={(e) => setBookingDate(e.target.value)}
                     className="w-full px-4 py-3 border border-neutral-200 rounded-xl text-sm text-neutral-700 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 bg-white"
