@@ -74,14 +74,14 @@ services:
     networks:
       - descubresuiza-network
 
-  # PHP Queue Worker
+  # PHP Queue Worker (Laravel Horizon)
   queue:
     build:
       context: ./api
       dockerfile: ./docker/php/Dockerfile
     container_name: descubresuiza-queue
     restart: unless-stopped
-    command: php artisan queue:work redis --tries=3 --timeout=90
+    command: php artisan horizon
     working_dir: /var/www/html
     volumes:
       - ./api:/var/www/html
