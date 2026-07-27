@@ -129,6 +129,30 @@ class OrderResource extends Resource
                         'secondary' => 'cancelled',
                     ])
                     ->sortable(),
+                Tables\Columns\BadgeColumn::make('payment_status')
+                    ->label('Payment')
+                    ->colors([
+                        'warning' => 'pending',
+                        'success' => 'paid',
+                        'danger' => 'failed',
+                        'secondary' => 'refunded',
+                    ])
+                    ->formatStateUsing(fn (?string $state): string => match ($state) {
+                        'pending' => 'Pending',
+                        'paid' => 'Paid',
+                        'failed' => 'Failed',
+                        'refunded' => 'Refunded',
+                        default => '-',
+                    })
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('total')
+                    ->money(fn (Order $record) => $record->currency ?? 'CHF')
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('paid_at')
+                    ->label('Paid at')
+                    ->dateTime()
+                    ->placeholder('—')
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('approved_at')
                     ->dateTime()
                     ->sortable()
@@ -145,6 +169,14 @@ class OrderResource extends Resource
                         'approved' => 'Approved',
                         'denied' => 'Denied',
                         'cancelled' => 'Cancelled',
+                    ]),
+                Tables\Filters\SelectFilter::make('payment_status')
+                    ->label('Payment')
+                    ->options([
+                        'pending' => 'Pending',
+                        'paid' => 'Paid',
+                        'failed' => 'Failed',
+                        'refunded' => 'Refunded',
                     ]),
             ])
             ->actions([

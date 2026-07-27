@@ -2,7 +2,7 @@ import React from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import Header from "@/components/Header";
+
 import HeroSectionV2 from "@/components/home/HeroSectionV2";
 import Footer from "@/components/Footer";
 import { useTourData } from "./tours/hooks/useToursData";
@@ -80,7 +80,6 @@ const IndexV2: React.FC = () => {
       </Helmet>
 
       <div className="min-h-screen bg-[#fafafa] flex flex-col antialiased selection:bg-red-100 selection:text-red-900">
-        <Header />
         <main className="flex-grow">
           {/* Hero Section */}
           <HeroSectionV2 />

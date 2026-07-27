@@ -4,7 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/components/AuthContext";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import ReservationsList from "@/components/dashboard/ReservationsList";
 import FavoritesList from "@/components/dashboard/FavoritesList";
@@ -105,7 +105,6 @@ const Dashboard = () => {
         <meta name="robots" content="noindex" />
       </Helmet>
       
-      <Header />
 
       {/* Swiss Progress Bar */}
       <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">

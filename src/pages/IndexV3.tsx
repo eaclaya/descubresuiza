@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import { useTourData } from "./tours/hooks/useToursData";
 import { MapPin, Clock, ArrowRight } from "lucide-react";
@@ -475,7 +475,6 @@ const IndexV3: React.FC = () => {
       ` }} />
 
       <div className="min-h-screen bg-[#fbfbfb] flex flex-col antialiased">
-        <Header />
 
         {/* Hero Section */}
         <header className="hero-v3 pt-24 flex items-center justify-center">

@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Lock, Mail, User, Shield, AlertTriangle } from "lucide-react";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import ImageWithFallback from "@/components/ImageWithFallback";
 import { useSecureAdminAccess } from "@/hooks/useSecureAdminAccess";
@@ -77,7 +77,6 @@ const AdminSetup = () => {
   if (success) {
     return (
       <div className="min-h-screen flex flex-col">
-        <Header />
         <main className="flex-grow flex items-center justify-center bg-gradient-to-b from-gray-50 to-white py-20">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -128,7 +127,6 @@ const AdminSetup = () => {
       </Helmet>
       
       <div className="min-h-screen flex flex-col">
-        <Header />
         
         <main className="flex-grow flex items-center justify-center bg-gradient-to-b from-gray-50 to-white py-20">
           <motion.div 

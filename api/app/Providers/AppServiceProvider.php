@@ -23,6 +23,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         RateLimiter::for('orders', function (Request $request) {
+            if (app()->environment('local')) {
+                return Limit::none();
+            }
+
             $key = $request->user()?->id ?: $request->ip();
 
             return [

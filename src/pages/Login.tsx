@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { TabsContent, Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Eye, EyeOff, Lock, Mail, UserPlus, User, AlertCircle, Shield } from 'lucide-react';
-import Header from '@/components/Header';
+
 import Footer from '@/components/Footer';
 import SwissProgressBar from '@/components/SwissProgressBar';
 import ImageWithFallback from '@/components/ImageWithFallback';
@@ -169,7 +169,6 @@ const Login = () => {
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
-        <Header />
 
         <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">
           <SwissProgressBar />

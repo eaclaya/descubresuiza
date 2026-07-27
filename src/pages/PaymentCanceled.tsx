@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import Header from '@/components/Header';
+
 import Footer from '@/components/Footer';
 import { useTranslation } from 'react-i18next';
 
@@ -14,7 +14,6 @@ export default function PaymentCanceled() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
 
       <main className="flex-grow container mx-auto px-4 py-8 mt-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>

@@ -64,9 +64,6 @@ services:
       - MAIL_ENCRYPTION=${MAIL_ENCRYPTION:-}
       - MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS:-noreply@descubresuiza.com}
       - MAIL_FROM_NAME=${MAIL_FROM_NAME:-"Descubre Suiza"}
-      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
-      - STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY}
-      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
     depends_on:
       - postgres
       - redis

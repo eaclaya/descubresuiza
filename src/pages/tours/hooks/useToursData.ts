@@ -100,6 +100,7 @@ export const useTourData = () => {
             rating: 4.8, // Default rating
             reviewsCount: 100, // Default review count
             location: apiTour.category,
+            sort_order: apiTour.sort_order,
           };
         });
 
@@ -144,7 +145,8 @@ const getDefaultTours = (): Tour[] => {
       max_people: 7,
       rating: 4.9,
       reviewsCount: 168,
-      location: "Zúrich"
+      location: "Zúrich",
+      sort_order: 1
     },
     {
       id: "alpes",
@@ -169,7 +171,8 @@ const getDefaultTours = (): Tour[] => {
       max_people: 8,
       rating: 4.8,
       reviewsCount: 142,
-      location: "Alpes Suizos"
+      location: "Alpes Suizos",
+      sort_order: 2
     },
     {
       id: "appenzell",
@@ -194,7 +197,8 @@ const getDefaultTours = (): Tour[] => {
       max_people: 7,
       rating: 4.7,
       reviewsCount: 129,
-      location: "Appenzell"
+      location: "Appenzell",
+      sort_order: 3
     },
     {
       id: "pack",
@@ -219,7 +223,8 @@ const getDefaultTours = (): Tour[] => {
       max_people: 6,
       rating: 5.0,
       reviewsCount: 118,
-      location: "Zúrich, Alpes y Appenzell"
+      location: "Zúrich, Alpes y Appenzell",
+      sort_order: 4
     },
     {
       id: "personalizado",
@@ -244,7 +249,8 @@ const getDefaultTours = (): Tour[] => {
       max_people: 8,
       rating: 5.0,
       reviewsCount: 156,
-      location: "Toda Suiza"
+      location: "Toda Suiza",
+      sort_order: 5
     },
     {
       id: "interlaken",
@@ -269,7 +275,8 @@ const getDefaultTours = (): Tour[] => {
       max_people: 6,
       rating: 4.8,
       reviewsCount: 135,
-      location: "Interlaken"
+      location: "Interlaken",
+      sort_order: 6
     },
     {
       id: "lucerna",
@@ -294,7 +301,8 @@ const getDefaultTours = (): Tour[] => {
       max_people: 4,
       rating: 4.7,
       reviewsCount: 127,
-      location: "Lucerna"
+      location: "Lucerna",
+      sort_order: 7
     },
     {
       id: "berna",
@@ -319,7 +327,8 @@ const getDefaultTours = (): Tour[] => {
       max_people: 8,
       rating: 4.6,
       reviewsCount: 122,
-      location: "Berna"
+      location: "Berna",
+      sort_order: 8
     }
   ];
 };

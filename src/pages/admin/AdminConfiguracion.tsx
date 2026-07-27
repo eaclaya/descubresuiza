@@ -24,7 +24,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Globe, Settings, Bell, Shield, Save } from "lucide-react";
 import { useAuth } from "@/components/AuthContext";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 
 const AdminConfiguracion = () => {
@@ -82,7 +82,6 @@ const AdminConfiguracion = () => {
         />
       </Helmet>
       
-      <Header />
       
       <main className="flex-grow pt-24 pb-16 bg-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

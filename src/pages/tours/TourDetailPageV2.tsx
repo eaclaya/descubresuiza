@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "@/components/AuthContext";
 import { apiClient } from "@/lib/api-client";
 import { useTourDetail } from "./hooks/useTourDetail";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import { 
   Clock, 
@@ -14,7 +14,9 @@ import {
   ChevronLeft, 
   ChevronRight, 
   Check, 
-  AlertCircle 
+  AlertCircle,
+  CreditCard,
+  Mail
 } from "lucide-react";
 
 const getTomorrowDateString = () => {
@@ -39,7 +41,7 @@ const TourDetailPageV2: React.FC = () => {
   
   // Booking Form State
   const minBookingDate = getTomorrowDateString();
-  const [tourOption, setTourOption] = useState<"group" | "private">("group");
+  const [tourOption, setTourOption] = useState<"group" | "private" | "photoSession">("group");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [showGuestEdit, setShowGuestEdit] = useState(false);
@@ -50,6 +52,56 @@ const TourDetailPageV2: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const selectedPlan = tour?.tourPlans?.[tourOption];
+  const isDirectPayment = selectedPlan?.allowDirectPayment ?? false;
+
+  useEffect(() => {
+    if (tour?.tourPlans) {
+      if (tour.tourPlans.group) {
+        setTourOption("group");
+      } else if (tour.tourPlans.private) {
+        setTourOption("private");
+      } else if (tour.tourPlans.photoSession) {
+        setTourOption("photoSession");
+      }
+    }
+  }, [tour]);
+
+  const getPlanPrice = () => {
+    if (!tour || !tour.tourPlans) return null;
+    const plan = tour.tourPlans[tourOption];
+    if (!plan) return null;
+
+    const totalParticipants = adults + children;
+
+    if (plan.pricingMode === 'manual' && plan.manualPrices) {
+      const groupSize = Math.max(1, Math.min(8, totalParticipants));
+      const prices = plan.manualPrices as any;
+      const price = prices[String(groupSize)];
+      if (price !== undefined && price !== null) {
+        return {
+          total: Number(price),
+          pricingMode: 'manual',
+          perPerson: Number(price) / totalParticipants
+        };
+      }
+    }
+
+    // The API serialises decimals as strings, so coerce before doing any arithmetic
+    const adultPrice = Number(plan.adultPrice ?? plan.regular ?? 0);
+    const childPrice = Number(plan.childPrice ?? plan.discount ?? adultPrice);
+    const total = (adultPrice * adults) + (childPrice * children);
+
+    return {
+      total,
+      pricingMode: 'per_person',
+      adultPrice,
+      childPrice
+    };
+  };
+
+  const priceDetails = getPlanPrice();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -65,7 +117,6 @@ const TourDetailPageV2: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col bg-[#fafafa]">
-        <Header />
         <main className="flex-grow flex items-center justify-center pt-28">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
         </main>
@@ -77,7 +128,6 @@ const TourDetailPageV2: React.FC = () => {
   if (error || !tour) {
     return (
       <div className="min-h-screen flex flex-col bg-[#fafafa]">
-        <Header />
         <main className="flex-grow max-w-4xl mx-auto px-6 py-28 text-center space-y-6">
           <h1 className="text-3xl font-light text-neutral-900">{t('tours.notFound', 'Tour no encontrado')}</h1>
           <p className="text-neutral-500 font-light">{t('tours.tourNotExistsOrRemoved', 'Lo sentimos, el tour que buscas no existe o ha sido eliminado.')}</p>
@@ -138,10 +188,29 @@ const TourDetailPageV2: React.FC = () => {
         ]
       };
 
+      let response;
       if (user) {
-        await apiClient.createOrder(payload);
+        response = await apiClient.createOrder(payload);
       } else {
-        await apiClient.createGuestOrder(payload);
+        response = await apiClient.createGuestOrder(payload);
+      }
+
+      const order = (response as any)?.data ?? response;
+
+      if (order?.stripe_payment_link && isDirectPayment) {
+        // Persist the email so the payment-success page can look up the guest order on return
+        if (!user) {
+          sessionStorage.setItem('guest_order_email', email.trim());
+        }
+        setSuccessMessage(
+          isEn 
+            ? "Booking created! Redirecting to secure checkout..." 
+            : "¡Reserva creada! Redirigiendo al pago seguro..."
+        );
+        setTimeout(() => {
+          window.location.href = order.stripe_payment_link;
+        }, 1000);
+        return;
       }
 
       setSuccessMessage(
@@ -178,7 +247,6 @@ const TourDetailPageV2: React.FC = () => {
       </Helmet>
 
       <div className="min-h-screen bg-[#fafafa] flex flex-col antialiased selection:bg-red-100 selection:text-red-900">
-        <Header />
 
         <main className="pt-28 max-w-7xl mx-auto px-6 pb-24 flex-grow w-full">
           {/* Top Title Section */}
@@ -408,60 +476,141 @@ const TourDetailPageV2: React.FC = () => {
               <form onSubmit={handleBookingSubmit} className="space-y-5">
                 
                 {/* Radio Option 1: Group Tour */}
-                <label className="block cursor-pointer">
-                  <input 
-                    type="radio" 
-                    name="tour_option" 
-                    className="sr-only peer"
-                    checked={tourOption === "group"}
-                    onChange={() => setTourOption("group")}
-                  />
-                  <div className="p-4 bg-white border-2 border-neutral-100 peer-checked:border-red-600 peer-checked:bg-red-50/10 rounded-xl transition-all">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-semibold text-neutral-900">
-                        {isEn ? "Group Tour" : "Tour Grupal"}
-                      </span>
-                      <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                        tourOption === "group" ? "border-red-600" : "border-neutral-300"
-                      }`}>
-                        {tourOption === "group" && <div className="w-2 h-2 rounded-full bg-red-600"></div>}
+                {tour.tourPlans?.group && (
+                  <label className="block cursor-pointer">
+                    <input 
+                      type="radio" 
+                      name="tour_option" 
+                      className="sr-only peer"
+                      checked={tourOption === "group"}
+                      onChange={() => setTourOption("group")}
+                    />
+                    <div className="p-4 bg-white border-2 border-neutral-100 peer-checked:border-red-600 peer-checked:bg-red-50/10 rounded-xl transition-all">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center space-x-2">
+                          <span className="text-sm font-semibold text-neutral-900">
+                            {isEn ? "Group Tour" : "Tour Grupal"}
+                          </span>
+                          {tour.tourPlans.group.allowDirectPayment && (
+                            <span className="bg-emerald-100 text-emerald-800 text-[9px] font-medium px-2 py-0.5 rounded-full flex items-center space-x-1">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                              <span>{isEn ? "Direct Book" : "Reserva Inmediata"}</span>
+                            </span>
+                          )}
+                        </div>
+                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                          tourOption === "group" ? "border-red-600" : "border-neutral-300"
+                        }`}>
+                          {tourOption === "group" && <div className="w-2 h-2 rounded-full bg-red-600"></div>}
+                        </div>
                       </div>
+                      {tour.tourPlans.group.features && tour.tourPlans.group.features.length > 0 ? (
+                        <ul className="text-xs text-neutral-500 space-y-1 font-light">
+                          {tour.tourPlans.group.features.map((feat, idx) => (
+                            <li key={idx} className="text-neutral-700">✓ {feat}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <ul className="text-xs text-neutral-500 space-y-1 font-light">
+                          <li className="text-neutral-700">✓ {isEn ? "Small group Max. 16 people" : "Grupo reducido Máx. 16 personas"}</li>
+                          <li className="text-neutral-700">✓ {isEn ? "Spanish Guide" : "Guía de habla hispana"}</li>
+                          <li className="text-red-600">✕ {isEn ? "Fixed itinerary" : "Itinerario fijo (sin personalización)"}</li>
+                        </ul>
+                      )}
                     </div>
-                    <ul className="text-xs text-neutral-500 space-y-1 font-light">
-                      <li className="text-neutral-700">✓ {isEn ? "Small group Max. 16 people" : "Grupo reducido Máx. 16 personas"}</li>
-                      <li className="text-neutral-700">✓ {isEn ? "Spanish Guide" : "Guía de habla hispana"}</li>
-                      <li className="text-red-600">✕ {isEn ? "Fixed itinerary" : "Itinerario fijo (sin personalización)"}</li>
-                    </ul>
-                  </div>
-                </label>
+                  </label>
+                )}
 
                 {/* Radio Option 2: Private Tour */}
-                <label className="block cursor-pointer">
-                  <input 
-                    type="radio" 
-                    name="tour_option" 
-                    className="sr-only peer"
-                    checked={tourOption === "private"}
-                    onChange={() => setTourOption("private")}
-                  />
-                  <div className="p-4 bg-white border-2 border-neutral-100 peer-checked:border-red-600 peer-checked:bg-red-50/10 rounded-xl transition-all">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-semibold text-neutral-900">
-                        {isEn ? "Private Tour" : "Tour Privado"}
-                      </span>
-                      <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                        tourOption === "private" ? "border-red-600" : "border-neutral-300"
-                      }`}>
-                        {tourOption === "private" && <div className="w-2 h-2 rounded-full bg-red-600"></div>}
+                {tour.tourPlans?.private && (
+                  <label className="block cursor-pointer">
+                    <input 
+                      type="radio" 
+                      name="tour_option" 
+                      className="sr-only peer"
+                      checked={tourOption === "private"}
+                      onChange={() => setTourOption("private")}
+                    />
+                    <div className="p-4 bg-white border-2 border-neutral-100 peer-checked:border-red-600 peer-checked:bg-red-50/10 rounded-xl transition-all">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center space-x-2">
+                          <span className="text-sm font-semibold text-neutral-900">
+                            {isEn ? "Private Tour" : "Tour Privado"}
+                          </span>
+                          {tour.tourPlans.private.allowDirectPayment && (
+                            <span className="bg-emerald-100 text-emerald-800 text-[9px] font-medium px-2 py-0.5 rounded-full flex items-center space-x-1">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                              <span>{isEn ? "Direct Book" : "Reserva Inmediata"}</span>
+                            </span>
+                          )}
+                        </div>
+                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                          tourOption === "private" ? "border-red-600" : "border-neutral-300"
+                        }`}>
+                          {tourOption === "private" && <div className="w-2 h-2 rounded-full bg-red-600"></div>}
+                        </div>
                       </div>
+                      {tour.tourPlans.private.features && tour.tourPlans.private.features.length > 0 ? (
+                        <ul className="text-xs text-neutral-500 space-y-1 font-light">
+                          {tour.tourPlans.private.features.map((feat, idx) => (
+                            <li key={idx} className="text-neutral-700">✓ {feat}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <ul className="text-xs text-neutral-500 space-y-1 font-light">
+                          <li className="text-neutral-700">✓ {isEn ? "Exclusive for your group" : "Exclusivo para tu grupo y acompañantes"}</li>
+                          <li className="text-neutral-700">✓ {isEn ? "100% customizable itinerary" : "Personaliza el itinerario"}</li>
+                          <li className="text-neutral-700">✓ {isEn ? "Pick your preferred language" : "Elige tu idioma preferido"}</li>
+                        </ul>
+                      )}
                     </div>
-                    <ul className="text-xs text-neutral-500 space-y-1 font-light">
-                      <li className="text-neutral-700">✓ {isEn ? "Exclusive for your group" : "Exclusivo para tu grupo y acompañantes"}</li>
-                      <li className="text-neutral-700">✓ {isEn ? "100% customizable itinerary" : "Personaliza el itinerario"}</li>
-                      <li className="text-neutral-700">✓ {isEn ? "Pick your preferred language" : "Elige tu idioma preferido"}</li>
-                    </ul>
-                  </div>
-                </label>
+                  </label>
+                )}
+
+                {/* Radio Option 3: Photo Session */}
+                {tour.tourPlans?.photoSession && (
+                  <label className="block cursor-pointer">
+                    <input 
+                      type="radio" 
+                      name="tour_option" 
+                      className="sr-only peer"
+                      checked={tourOption === "photoSession"}
+                      onChange={() => setTourOption("photoSession")}
+                    />
+                    <div className="p-4 bg-white border-2 border-neutral-100 peer-checked:border-red-600 peer-checked:bg-red-50/10 rounded-xl transition-all">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center space-x-2">
+                          <span className="text-sm font-semibold text-neutral-900">
+                            {isEn ? "Photo Session Tour" : "Tour con Sesión Fotográfica"}
+                          </span>
+                          {tour.tourPlans.photoSession.allowDirectPayment && (
+                            <span className="bg-emerald-100 text-emerald-800 text-[9px] font-medium px-2 py-0.5 rounded-full flex items-center space-x-1">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                              <span>{isEn ? "Direct Book" : "Reserva Inmediata"}</span>
+                            </span>
+                          )}
+                        </div>
+                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                          tourOption === "photoSession" ? "border-red-600" : "border-neutral-300"
+                        }`}>
+                          {tourOption === "photoSession" && <div className="w-2 h-2 rounded-full bg-red-600"></div>}
+                        </div>
+                      </div>
+                      {tour.tourPlans.photoSession.features && tour.tourPlans.photoSession.features.length > 0 ? (
+                        <ul className="text-xs text-neutral-500 space-y-1 font-light">
+                          {tour.tourPlans.photoSession.features.map((feat, idx) => (
+                            <li key={idx} className="text-neutral-700">✓ {feat}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <ul className="text-xs text-neutral-500 space-y-1 font-light">
+                          <li className="text-neutral-700">✓ {isEn ? "Professional photographer" : "Fotógrafo profesional"}</li>
+                          <li className="text-neutral-700">✓ {isEn ? "High-res edited photos" : "Fotos editadas en alta resolución"}</li>
+                        </ul>
+                      )}
+                    </div>
+                  </label>
+                )}
 
                 {/* Guest counter selector */}
                 <div className="space-y-1.5">
@@ -589,6 +738,42 @@ const TourDetailPageV2: React.FC = () => {
                   />
                 </div>
 
+                {priceDetails && (
+                  <div className="p-4 bg-neutral-50 border border-neutral-100 rounded-xl space-y-2.5">
+                    <div className="flex justify-between items-center text-[10px] uppercase font-semibold tracking-wider text-neutral-400">
+                      <span>{isEn ? "Pricing details" : "Detalles del precio"}</span>
+                      {priceDetails.pricingMode === 'manual' && (
+                        <span>({isEn ? "Group rate" : "Tarifa de grupo"})</span>
+                      )}
+                    </div>
+
+                    {priceDetails.pricingMode === 'per_person' ? (
+                      <div className="space-y-1 text-xs text-neutral-600 font-light">
+                        <div className="flex justify-between">
+                          <span>{adults} x {isEn ? "Adults" : "Adultos"} · CHF {(priceDetails.adultPrice ?? 0).toFixed(2)} {isEn ? "each" : "c/u"}</span>
+                          <span>CHF {((priceDetails.adultPrice ?? 0) * adults).toFixed(2)}</span>
+                        </div>
+                        {children > 0 && (
+                          <div className="flex justify-between">
+                            <span>{children} x {isEn ? "Children" : "Niños"} · CHF {(priceDetails.childPrice ?? 0).toFixed(2)} {isEn ? "each" : "c/u"}</span>
+                            <span>CHF {((priceDetails.childPrice ?? 0) * children).toFixed(2)}</span>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="text-xs text-neutral-600 font-light flex justify-between">
+                        <span>{isEn ? "Group rate for" : "Tarifa de grupo para"} {adults + children} {isEn ? "guests" : "personas"}</span>
+                        <span>CHF {priceDetails.total.toFixed(2)}</span>
+                      </div>
+                    )}
+                    
+                    <div className="border-t border-neutral-200/60 pt-2 flex justify-between items-center">
+                      <span className="text-sm font-semibold text-neutral-800">{isEn ? "Total Price" : "Precio Total"}</span>
+                      <span className="text-lg font-bold text-red-600">CHF {priceDetails.total.toFixed(2)}</span>
+                    </div>
+                  </div>
+                )}
+
                 {errorMessage && (
                   <div className="p-3 bg-red-50 border border-red-100 text-red-800 text-xs rounded-xl flex items-center space-x-2">
                     <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
@@ -606,11 +791,22 @@ const TourDetailPageV2: React.FC = () => {
                 <button 
                   type="submit" 
                   disabled={isSubmitting}
-                  className="w-full py-4 text-xs font-semibold tracking-widest uppercase text-white bg-neutral-950 hover:bg-red-600 rounded-xl transition-colors duration-300 shadow-md disabled:bg-neutral-400"
+                  className="w-full py-4 text-xs font-semibold tracking-widest uppercase text-white bg-neutral-950 hover:bg-red-600 rounded-xl transition-colors duration-300 shadow-md disabled:bg-neutral-400 flex items-center justify-center space-x-2"
                 >
-                  {isSubmitting 
-                    ? (isEn ? "Sending..." : "Enviando...") 
-                    : (isEn ? "Request Availability" : "Solicitar disponibilidad")}
+                  {isDirectPayment ? (
+                    <CreditCard className="w-4 h-4" />
+                  ) : (
+                    <Mail className="w-4 h-4" />
+                  )}
+                  <span>
+                    {isSubmitting 
+                      ? (isDirectPayment 
+                          ? (isEn ? "Redirecting..." : "Redireccionando...") 
+                          : (isEn ? "Sending..." : "Enviando..."))
+                      : (isDirectPayment 
+                          ? (isEn ? "Pay & Book" : "Pagar y Reservar") 
+                          : (isEn ? "Request Availability" : "Solicitar disponibilidad"))}
+                  </span>
                 </button>
               </form>
             </div>

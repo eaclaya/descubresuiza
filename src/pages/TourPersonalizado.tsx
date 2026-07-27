@@ -1,7 +1,7 @@
 
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -51,7 +51,6 @@ const TourPersonalizado = () => {
         <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/tours/personalizado" />
       </Helmet>
       
-      <Header />
       
       <main className="flex-grow">
         <section className="bg-gradient-to-b from-white to-blue-50 pt-32 pb-20">

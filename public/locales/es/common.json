@@ -248,6 +248,11 @@
       "description": "Explora la belleza de Suiza con nuestros tours privados exclusivos. Guías locales expertos, vehículos de lujo y experiencias personalizadas en Zúrich, Alpes suizos y destinos únicos.",
       "keywords": "descubre suiza, tours suiza, excursiones suiza, guía turístico suiza, alpes suizos, tours zúrich, tours privados suiza, tours en español suiza, visitar suiza, qué ver en suiza",
       "imageAlt": "Descubre Suiza - Tours privados con guías expertos"
+    },
+    "tours": {
+      "title": "Tours en Suiza | Descubre Suiza",
+      "description": "Explora nuestra selección de tours privados y grupales en Suiza. Visita Zúrich, los Alpes Suizos, Appenzell y descubre experiencias personalizadas con guías locales expertos.",
+      "keywords": "tours suiza, excursiones suiza, visitar zurich, alpes suizos, tours privados, tours grupales, tours personalizados"
     }
   },
   "guides": {
@@ -1235,6 +1240,17 @@
     "people": "Personas",
     "meetingPoint": "Punto de encuentro",
     "totalPaid": "Total pagado",
+    "totalDue": "Total",
+    "paymentProcessing": "Estamos confirmando tu pago",
+    "paymentProcessingDescription": "Tu pago se está procesando. Esta página se actualizará automáticamente en unos segundos.",
+    "paymentProcessingTimeout": "La confirmación está tardando más de lo habitual. Si el importe se ha cargado en tu tarjeta, recibirás un correo en breve. Si tienes dudas, contacta con nuestro equipo.",
+    "viewOrder": "Consultar pedido",
+    "thanksForBooking": "¡Gracias por tu reserva, {{name}}!",
+    "bookingConfirmedToast": "Tu reserva ha sido confirmada correctamente",
+    "verifyEmailRequired": "Para ver tu pedido, necesitas verificar tu email.",
+    "loadError": "Hubo un problema al procesar tu reserva. Por favor, contacta con soporte.",
+    "linkCopied": "Enlace copiado",
+    "linkCopiedDescription": "El enlace de tu reserva ha sido copiado al portapapeles",
     "addToCalendar": "Añadir al calendario",
     "shareBooking": "Compartir reserva",
     "manageBooking": "Gestionar reserva",
@@ -1255,6 +1271,7 @@
     "continueBrowsing": "Seguir explorando"
   },
   "common": {
+    "error": "Error",
     "more": "más",
     "closeSearch": "Cerrar búsqueda",
     "search": "Buscar",
@@ -1264,13 +1281,6 @@
   "search": {
     "recent": "Búsquedas recientes:",
     "popular": "Búsquedas populares:"
-  },
-  "seo": {
-    "tours": {
-      "title": "Tours en Suiza | Descubre Suiza",
-      "description": "Explora nuestra selección de tours privados y grupales en Suiza. Visita Zúrich, los Alpes Suizos, Appenzell y descubre experiencias personalizadas con guías locales expertos.",
-      "keywords": "tours suiza, excursiones suiza, visitar zurich, alpes suizos, tours privados, tours grupales, tours personalizados"
-    }
   },
   "cart": {
     "title": "Mi Carrito de Compras",

@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, Star, CheckCircle2, Award } from "lucide-rea
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import { useTranslation } from "react-i18next";
 
@@ -29,7 +29,6 @@ const Flota = () => {
         <meta name="description" content={t("flota.description")} />
       </Helmet>
 
-      <Header />
 
       <main className="pt-10 py-0">
         {/* Banner principal */}

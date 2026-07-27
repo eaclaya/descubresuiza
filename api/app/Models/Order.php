@@ -19,7 +19,12 @@ class Order extends Model
         'customer_email',
         'customer_phone',
         'status',
+        'subtotal',
+        'tax',
+        'total',
         'currency',
+        'payment_status',
+        'payment_method',
         'notes',
         'admin_notes',
         'approved_at',
@@ -27,11 +32,20 @@ class Order extends Model
         'denied_at',
         'denied_by',
         'denial_reason',
+        'stripe_payment_link',
+        'stripe_payment_intent_id',
+        'payment_link_sent_at',
+        'paid_at',
     ];
 
     protected $casts = [
+        'subtotal' => 'decimal:2',
+        'tax' => 'decimal:2',
+        'total' => 'decimal:2',
         'approved_at' => 'datetime',
         'denied_at' => 'datetime',
+        'payment_link_sent_at' => 'datetime',
+        'paid_at' => 'datetime',
     ];
 
     protected static function boot()
@@ -53,6 +67,11 @@ class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
     }
 
     public function approvedBy(): BelongsTo
@@ -81,6 +100,11 @@ class Order extends Model
         return $query->where('status', 'denied');
     }
 
+    public function scopePaid($query)
+    {
+        return $query->where('payment_status', 'paid');
+    }
+
     // Helper methods
     public function isApproved(): bool
     {
@@ -92,9 +116,24 @@ class Order extends Model
         return $this->status === 'denied';
     }
 
+    public function isPaid(): bool
+    {
+        return $this->payment_status === 'paid';
+    }
+
+    /**
+     * Instant-book orders are issued a Stripe payment link at creation and stay
+     * pending until the payment webhook confirms them. They must never enter the
+     * approval queue: approving one would mint a second payment link and email it.
+     */
+    public function isAwaitingDirectPayment(): bool
+    {
+        return $this->status === 'pending' && !empty($this->stripe_payment_link);
+    }
+
     public function canBeApproved(): bool
     {
-        return $this->status === 'pending';
+        return $this->status === 'pending' && !$this->isAwaitingDirectPayment();
     }
 
     public function canBeDenied(): bool

@@ -290,10 +290,6 @@
     "rights": "All rights reserved.",
     "images": "The images used are the property of Switzerland Tourism and official partners. Prices subject to availability."
   },
-  "seo": {
-    "title": "Private Tours in Switzerland | Local Guides | Discover Switzerland",
-    "description": "Private tours in Switzerland ✓ Expert local guides ✓ Swiss Alps, Zurich, Interlaken, Grindelwald ✓ Customized tours ✓ Unique experiences ✓ 15+ years of experience"
-  },
   "hero": {
     "badge": "More than 5 years of experience",
     "cta": {
@@ -744,12 +740,6 @@
     "teamAvailable": "Our team is available to resolve any questions about your tours or quotes.",
     "contactUs": "Contact us"
   },
-  "notifications": {
-    "center": "Notifications Center",
-    "markAsRead": "Mark as read",
-    "noNotifications": "You have no notifications yet.",
-    "allRead": "All notifications read"
-  },
   "legal": {
     "privacy": {
       "title": "Privacy Policy",
@@ -1105,6 +1095,17 @@
     "people": "People",
     "meetingPoint": "Meeting point",
     "totalPaid": "Total paid",
+    "totalDue": "Total",
+    "paymentProcessing": "We're confirming your payment",
+    "paymentProcessingDescription": "Your payment is being processed. This page will update automatically in a few seconds.",
+    "paymentProcessingTimeout": "Confirmation is taking longer than usual. If your card has been charged you'll receive an email shortly. If in doubt, contact our team.",
+    "viewOrder": "Look up order",
+    "thanksForBooking": "Thanks for your booking, {{name}}!",
+    "bookingConfirmedToast": "Your booking has been confirmed successfully",
+    "verifyEmailRequired": "To view your order you need to verify your email.",
+    "loadError": "There was a problem processing your booking. Please contact support.",
+    "linkCopied": "Link copied",
+    "linkCopiedDescription": "The link to your booking has been copied to the clipboard",
     "addToCalendar": "Add to calendar",
     "shareBooking": "Share booking",
     "manageBooking": "Manage booking",
@@ -1125,6 +1126,7 @@
     "continueBrowsing": "Continue browsing"
   },
   "common": {
+    "error": "Error",
     "more": "more",
     "closeSearch": "Close search",
     "search": "Search",

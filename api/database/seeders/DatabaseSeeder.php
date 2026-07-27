@@ -9,6 +9,8 @@ use App\Models\TourTranslation;
 use App\Models\TourImage;
 use App\Models\TourItinerary;
 use App\Models\Testimonial;
+use App\Models\TourPricing;
+use App\Models\TourPricingTranslation;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -84,6 +86,7 @@ class DatabaseSeeder extends Seeder
                 'base_price' => 195.00,
                 'is_active' => true,
                 'is_featured' => true,
+                'sort_order' => 1,
             ],
             [
                 'title' => 'Alpes Suizos: Jungfraujoch y Interlaken',
@@ -107,6 +110,7 @@ class DatabaseSeeder extends Seeder
                 'base_price' => 250.00,
                 'is_active' => true,
                 'is_featured' => true,
+                'sort_order' => 2,
             ],
             [
                 'title' => 'Appenzell: Tradición Suiza y Naturaleza',
@@ -130,6 +134,7 @@ class DatabaseSeeder extends Seeder
                 'base_price' => 205.00,
                 'is_active' => true,
                 'is_featured' => true,
+                'sort_order' => 3,
             ],
             [
                 'title' => 'Pack Tours Suiza - 3 Días',
@@ -155,6 +160,7 @@ class DatabaseSeeder extends Seeder
                 'base_price' => 595.00,
                 'is_active' => true,
                 'is_featured' => true,
+                'sort_order' => 4,
             ],
             [
                 'title' => 'Tour Personalizado Privado',
@@ -179,6 +185,7 @@ class DatabaseSeeder extends Seeder
                 'base_price' => 850.00,
                 'is_active' => true,
                 'is_featured' => true,
+                'sort_order' => 5,
             ],
         ];
 
@@ -250,6 +257,9 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
 
+            // Add pricing plans if they don't exist
+            $this->seedTourPricing($tour);
+
             // Ensure Spanish translations exist (default language)
             $this->seedTranslationsForTour($tour);
         }
@@ -267,7 +277,7 @@ class DatabaseSeeder extends Seeder
      */
     private function seedTranslationsForTour(Tour $tour): void
     {
-        $tour->loadMissing(['itineraries']);
+        $tour->loadMissing(['pricing', 'itineraries']);
 
         $seoKeywords = $tour->seo_keywords;
         if (is_string($seoKeywords)) {
@@ -301,6 +311,99 @@ class DatabaseSeeder extends Seeder
                     'description' => $itinerary->description,
                     'activities' => $itinerary->activities ?? [],
                 ]
+            );
+        }
+
+        foreach ($tour->pricing as $pricing) {
+            TourPricingTranslation::firstOrCreate(
+                ['tour_pricing_id' => $pricing->id, 'locale' => 'es'],
+                [
+                    'title' => null,
+                    'description' => $pricing->description,
+                    'features' => $pricing->features ?? [],
+                ]
+            );
+        }
+    }
+
+    /**
+     * Seed tour pricing based on tour category and base_price
+     */
+    private function seedTourPricing(Tour $tour): void
+    {
+        // Skip if pricing already exists
+        if ($tour->pricing()->count() > 0) {
+            return;
+        }
+
+        // Default pricing based on tour category
+        $pricingPlans = [];
+
+        // Group tour pricing (if category is grupal)
+        if ($tour->category === 'grupal') {
+            $pricingPlans[] = [
+                'plan_type' => 'group',
+                'regular_price' => $tour->base_price,
+                'discount_price' => round($tour->base_price * 0.9, 2), // 10% discount
+                'features' => [
+                    'Grupo pequeño (máximo ' . $tour->max_participants . ' personas)',
+                    'Guía multilingüe profesional',
+                    'Itinerario establecido',
+                    'Mejor precio por persona',
+                ],
+                'description' => 'Tour en grupo pequeño con itinerario fijo y horarios establecidos.',
+                'allow_direct_payment' => $tour->slug === 'zurich', // Zúrich allows direct booking!
+                'is_active' => true,
+                'sort_order' => 1,
+            ];
+        }
+
+        // Private tour pricing (available for all tours)
+        if ($tour->category === 'privado' || $tour->slug === 'personalizado') {
+            $pricingPlans[] = [
+                'plan_type' => 'private',
+                'regular_price' => $tour->base_price,
+                'discount_price' => null,
+                'features' => [
+                    'Exclusivo para tu grupo',
+                    'Itinerario personalizable',
+                    'Elige el idioma del guía',
+                    'Flexibilidad de horarios',
+                    'Atención personalizada',
+                ],
+                'description' => 'Tour privado completamente personalizable según tus preferencias.',
+                'allow_direct_payment' => false,
+                'is_active' => true,
+                'sort_order' => 2,
+            ];
+        } else {
+            // Offer private option for group tours at higher price
+            $pricingPlans[] = [
+                'plan_type' => 'private',
+                'regular_price' => round($tour->base_price * 2.5, 2),
+                'discount_price' => round($tour->base_price * 2.3, 2),
+                'features' => [
+                    'Exclusivo para tu grupo',
+                    'Itinerario personalizable',
+                    'Elige el idioma del guía',
+                    'Flexibilidad de horarios',
+                    'Atención personalizada',
+                ],
+                'description' => 'Tour privado completamente personalizable según tus preferencias.',
+                'allow_direct_payment' => false,
+                'is_active' => true,
+                'sort_order' => 2,
+            ];
+        }
+
+        // Create pricing records
+        foreach ($pricingPlans as $pricing) {
+            TourPricing::firstOrCreate(
+                [
+                    'tour_id' => $tour->id,
+                    'plan_type' => $pricing['plan_type'],
+                ],
+                $pricing
             );
         }
     }

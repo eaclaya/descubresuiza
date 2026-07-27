@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Search, Calendar, User, Tag, ArrowRight, Filter, Clock, Eye, ChevronRight } from "lucide-react";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { TourCard, BlogPost } from "./tours/components/TourCard";
@@ -293,7 +293,6 @@ const Blog = () => {
         <link rel="canonical" href="https://descubresuiza.com/blog" />
       </Helmet>
       
-      <Header />
       
       {/* Barra de progreso */}
       <div className="fixed top-16 md:top-[6.25rem] left-0 right-0 z-40">

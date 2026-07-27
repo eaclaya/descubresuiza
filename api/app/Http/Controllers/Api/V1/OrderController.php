@@ -144,4 +144,24 @@ class OrderController extends Controller
         }
     }
 
+    /**
+     * Resend payment link for approved order (Admin only)
+     */
+    public function resendPaymentLink(string $orderNumber)
+    {
+        $order = Order::where('order_number', $orderNumber)->firstOrFail();
+
+        try {
+            $order = $this->orderService->resendPaymentLink($order);
+
+            return response()->json([
+                'message' => 'Payment link resent successfully',
+                'data' => new OrderResource($order)
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => $e->getMessage()
+            ], 400);
+        }
+    }
 }

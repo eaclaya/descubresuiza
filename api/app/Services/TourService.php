@@ -21,14 +21,11 @@ class TourService
             ]);
 
         // Use translation table for English search
-        $usesDistinctOnId = false;
-
         if ($lang === 'en') {
             $query->leftJoin('tour_translations as tt', function ($join) use ($lang) {
                 $join->on('tt.tour_id', '=', 'tours.id')->where('tt.locale', '=', $lang);
             });
-            $query->select('tours.*')->distinct('tours.id');
-            $usesDistinctOnId = true;
+            $query->select('tours.*');
         }
 
         // Apply filters
@@ -68,15 +65,34 @@ class TourService
         }
 
         // Apply sorting
-        $sortBy = $filters['sort_by'] ?? 'created_at';
-        $sortOrder = $filters['sort_order'] ?? 'desc';
+        $sortBy = $filters['sort_by'] ?? 'recommended';
+        $sortOrder = $filters['sort_order'] ?? 'asc';
 
-        // For Postgres DISTINCT ON(tours.id) requires the id to be first in ORDER BY
-        if ($usesDistinctOnId) {
-            $query->orderBy('tours.id');
+        switch ($sortBy) {
+            case 'price_asc':
+                $query->orderBy('tours.base_price', 'asc');
+                break;
+            case 'price_desc':
+                $query->orderBy('tours.base_price', 'desc');
+                break;
+            case 'duration':
+                $query->orderBy('tours.duration_days', 'asc');
+                break;
+            case 'rating':
+                // Use avg of reviews if available, otherwise fallback to sort_order
+                $query->withAvg('reviews as avg_rating', 'rating')
+                    ->orderByRaw('COALESCE(avg_rating, 4.8) DESC');
+                break;
+            case 'created_at':
+                $query->orderBy('tours.created_at', 'desc');
+                break;
+            case 'recommended':
+            case 'sort_order':
+            default:
+                $query->orderBy('tours.sort_order', 'asc')
+                      ->orderBy('tours.id', 'asc');
+                break;
         }
-
-        $query->orderBy($sortBy, $sortOrder);
 
         $perPage = $filters['per_page'] ?? 15;
 
@@ -95,6 +111,8 @@ class TourService
                 'images',
                 'itineraries.translations',
             ])
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('id', 'asc')
             ->limit(6)
             ->get();
     }
@@ -109,6 +127,7 @@ class TourService
             ->with([
                 'translations',
                 'images',
+                'pricing.translations',
                 'itineraries.translations',
                 'testimonials' => function ($query) {
                     $query->where('is_verified', true)

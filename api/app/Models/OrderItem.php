@@ -15,20 +15,30 @@ class OrderItem extends Model
         'tour_id',
         'plan_type',
         'quantity',
+        'unit_price',
+        'subtotal',
         'tour_date',
         'participants',
         'adults',
         'children',
+        'adult_unit_price',
+        'child_unit_price',
         'participant_details',
+        'pricing_breakdown',
         'special_requests',
     ];
 
     protected $casts = [
+        'unit_price' => 'decimal:2',
+        'subtotal' => 'decimal:2',
+        'adult_unit_price' => 'decimal:2',
+        'child_unit_price' => 'decimal:2',
         'tour_date' => 'date',
         'participants' => 'integer',
         'adults' => 'integer',
         'children' => 'integer',
         'participant_details' => 'array',
+        'pricing_breakdown' => 'array',
     ];
 
     public function order(): BelongsTo

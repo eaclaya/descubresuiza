@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { useTranslation } from "react-i18next";
@@ -119,7 +119,6 @@ const TransladosPage = () => {
         <meta name="keywords" content={t('transfers.meta.keywords')} />
         <link rel="canonical" href="https://descubresuiza.com/servicios/traslados" />
       </Helmet>
-      <Header />
       
       {/* Swiss Progress Bar below header */}
       <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">

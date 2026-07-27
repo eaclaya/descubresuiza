@@ -1,6 +1,6 @@
 
 import React from "react";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,6 @@ const PoliticaCookies = () => {
         <title>{t('cookies.title')}</title>
         <meta name="description" content={t('cookies.description')} />
       </Helmet>
-      <Header />
       <main className="flex-grow bg-white">
         <div className="container mx-auto px-4 py-12">
           <div className="max-w-3xl mx-auto">

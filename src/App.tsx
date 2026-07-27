@@ -6,7 +6,6 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { AuthProvider } from '@/components/AuthContext';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import HeaderV2 from './components/HeaderV2';
-import Header, { HeaderContext } from './components/Header';
 import SwissProgressBar from './components/SwissProgressBar';
 import Index from './pages/Index';
 import NotFound from './pages/NotFound';
@@ -230,13 +229,11 @@ const AppLayout = () => {
   return (
     <TooltipProvider>
       <ScrollToTop />
-      <Header />
+      <HeaderV2 />
       <SwissProgressBar />
       <Toaster />
       <Sonner />
-      <HeaderContext.Provider value={true}>
-        <AppRoutes />
-      </HeaderContext.Provider>
+      <AppRoutes />
       <CookieConsent />
       <WhatsAppFloat />
     </TooltipProvider>

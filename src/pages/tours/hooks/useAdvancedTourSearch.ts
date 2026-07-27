@@ -132,6 +132,10 @@ export const useAdvancedTourSearch = (tours: Tour[]) => {
       case "recommended":
       default:
         result.sort((a, b) => {
+          const sortA = a.sort_order ?? 0;
+          const sortB = b.sort_order ?? 0;
+          if (sortA !== sortB) return sortA - sortB;
+
           if (a.type === "featured" && b.type !== "featured") return -1;
           if (a.type !== "featured" && b.type === "featured") return 1;
           return (b.rating || 0) - (a.rating || 0);

@@ -2,7 +2,7 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { MapPin, Clock, Languages, Award, UserCheck, ScreenShare, ShieldCheck, MessageSquareHeart, BookOpen } from "lucide-react";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -157,7 +157,6 @@ const GuiasPage = () => {
         <link rel="alternate" hrefLang="x-default" href="https://descubresuiza.com/servicios/guias" />
       </Helmet>
 
-      <Header />
 
       {/* Swiss Progress Bar below header */}
       <div className="fixed top-16 left-0 right-0 z-40 md:top-[6.25rem]">

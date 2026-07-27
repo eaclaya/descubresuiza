@@ -165,6 +165,10 @@ class TourResource extends Resource
                     ->required(),
                 Forms\Components\Toggle::make('is_featured')
                     ->required(),
+                Forms\Components\TextInput::make('sort_order')
+                    ->required()
+                    ->numeric()
+                    ->default(0),
                 Forms\Components\FileUpload::make('featured_image_url')
                     ->label('Featured Image')
                     ->image()
@@ -338,6 +342,9 @@ class TourResource extends Resource
                     ->boolean(),
                 Tables\Columns\IconColumn::make('is_featured')
                     ->boolean(),
+                Tables\Columns\TextColumn::make('sort_order')
+                    ->numeric()
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('meta_title')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('meta_description')
@@ -355,6 +362,8 @@ class TourResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->reorderable('sort_order')
+            ->defaultSort('sort_order', 'asc')
             ->filters([
                 //
             ])
@@ -372,6 +381,7 @@ class TourResource extends Resource
     {
         return [
             RelationManagers\ImagesRelationManager::class,
+            RelationManagers\PricingRelationManager::class,
         ];
     }
 

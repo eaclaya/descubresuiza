@@ -1,11 +1,11 @@
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckCircle, Calendar, FileDown, Settings, ShoppingBag, Share2 } from 'lucide-react';
+import { CheckCircle, Calendar, Clock, FileDown, Settings, ShoppingBag, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import Header from '@/components/Header';
+
 import Footer from '@/components/Footer';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/components/AuthContext';
@@ -20,6 +20,7 @@ interface Order {
   currency?: string;
   status?: string;
   payment_status?: string;
+  paid_at?: string | null;
   items?: Array<{
     tour?: {
       title?: string;
@@ -39,68 +40,117 @@ interface AdditionalProduct {
   image_url: string;
 }
 
+const PAYMENT_POLL_INTERVAL_MS = 3000;
+const MAX_PAYMENT_POLLS = 5;
+
+/** Raised when a guest order can't be looked up because we have no email to verify against. */
+class EmailVerificationRequiredError extends Error {}
+
+/**
+ * `tour_date` arrives as a date-only string (Y-m-d). Passing that straight to `new Date()`
+ * parses it as UTC midnight, which shifts the day backwards in negative-offset timezones
+ * and adds a phantom time in positive ones. Build it in local time instead.
+ */
+const parseTourDate = (value: string): Date => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  if (match) {
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  }
+  return new Date(value);
+};
+
 export default function PaymentSuccess() {
   const navigate = useNavigate();
   const { orderNumber } = useParams<{ orderNumber: string }>();
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
   const { user } = useAuth();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const sessionId = searchParams.get('session_id');
   const [order, setOrder] = useState<Order | null>(null);
   const [additionalProducts, setAdditionalProducts] = useState<AdditionalProduct[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  // Stripe confirms the payment through an async webhook, so the order can still read
+  // as unpaid for a few seconds after the customer is redirected back here.
+  const [pollCount, setPollCount] = useState(0);
 
+  // Held in a ref so the polling refetches keep working after we clear session storage.
+  const guestEmailRef = useRef<string | null>(null);
+
+  const isPaid = !!order && (order.payment_status === 'paid' || !!order.paid_at);
+  const isAwaitingPayment = !!order && !isPaid;
+
+  const fetchOrder = useCallback(async (): Promise<Order | null> => {
+    if (!orderNumber) return null;
+
+    // Coming back from Stripe: ask the server to settle the order against the session
+    // rather than waiting on the webhook, which may lag or (in local dev) never arrive.
+    // The server verifies with Stripe, so a failure here is never fatal — we simply
+    // fall through to reading the order and let the poll pick up the webhook instead.
+    if (sessionId) {
+      try {
+        const confirmed = await apiClient.confirmCheckoutSession<any>(orderNumber, sessionId);
+        const confirmedOrder = (confirmed as any)?.data || confirmed;
+        if (confirmedOrder) return confirmedOrder;
+      } catch (err) {
+        console.warn('Could not confirm the checkout session, falling back to polling:', err);
+      }
+    }
+
+    if (user) {
+      // Authenticated user - use regular order endpoint
+      const response = await apiClient.getOrder<any>(orderNumber);
+      return (response as any)?.data || response || null;
+    }
+
+    // Guest user - try to get email from the ref, sessionStorage or URL params
+    const guestEmail =
+      guestEmailRef.current ||
+      sessionStorage.getItem('guest_order_email') ||
+      searchParams.get('email');
+
+    if (guestEmail) {
+      // Keep the email for subsequent polls, but don't leave it sitting in session storage
+      guestEmailRef.current = guestEmail;
+      sessionStorage.removeItem('guest_order_email');
+
+      const response = await apiClient.getGuestOrder<any>(orderNumber, guestEmail);
+      return (response as any)?.data || response || null;
+    }
+
+    // No email available, try regular endpoint (will fail for guest orders)
+    try {
+      const response = await apiClient.getOrder<any>(orderNumber);
+      return (response as any)?.data || response || null;
+    } catch (err) {
+      throw new EmailVerificationRequiredError();
+    }
+  }, [orderNumber, user, searchParams, sessionId]);
+
+  // Initial load
   useEffect(() => {
-    const fetchOrderDetails = async () => {
-      if (!orderNumber && !sessionId) {
+    if (!orderNumber && !sessionId) {
+      setIsLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+
+    const loadOrder = async () => {
+      if (!orderNumber) {
+        toast({
+          variant: "destructive",
+          title: t('common.error'),
+          description: t('payment.orderNotFound'),
+        });
         setIsLoading(false);
         return;
       }
 
       try {
         setIsLoading(true);
-
-        if (!orderNumber) {
-          toast({
-            variant: "destructive",
-            title: t('common.error'),
-            description: t('payment.orderNotFound'),
-          });
-          setIsLoading(false);
-          return;
-        }
-
-        let response: any;
-
-        if (user) {
-          // Authenticated user - use regular order endpoint
-          response = await apiClient.getOrder<any>(orderNumber);
-        } else {
-          // Guest user - try to get email from sessionStorage or URL params
-          const guestEmail = sessionStorage.getItem('guest_order_email') || searchParams.get('email');
-
-          if (guestEmail) {
-            // Use guest order endpoint
-            response = await apiClient.getGuestOrder<any>(orderNumber, guestEmail);
-          } else {
-            // No email available, try regular endpoint (will fail for guest orders)
-            try {
-              response = await apiClient.getOrder<any>(orderNumber);
-            } catch {
-              // Order requires authentication or email verification
-              toast({
-                variant: "destructive",
-                title: t('common.error'),
-                description: "Para ver tu pedido, necesitas verificar tu email.",
-              });
-              setIsLoading(false);
-              return;
-            }
-          }
-        }
-
-        const orderData = (response as any)?.data || response;
+        const orderData = await fetchOrder();
+        if (cancelled) return;
 
         if (!orderData) {
           toast({
@@ -108,46 +158,83 @@ export default function PaymentSuccess() {
             title: t('common.error'),
             description: t('payment.orderNotFound'),
           });
-          setIsLoading(false);
           return;
         }
 
-        setOrder(orderData as Order);
+        setOrder(orderData);
 
-        // Welcome message
         const customerName = user?.name || orderData.customer_name;
-        if (customerName) {
+        const paid = orderData.payment_status === 'paid' || !!orderData.paid_at;
+
+        if (customerName && paid) {
           toast({
-            title: `¡Gracias por tu reserva, ${customerName}!`,
-            description: "Tu reserva ha sido confirmada correctamente",
+            title: t('payment.thanksForBooking', { name: customerName }),
+            description: t('payment.bookingConfirmedToast'),
           });
         }
-
-        // Clear guest email from session storage after successful fetch
-        if (!user) {
-          sessionStorage.removeItem('guest_order_email');
-        }
       } catch (err) {
+        if (cancelled) return;
         console.error("Error al cargar los detalles de la reserva:", err);
         toast({
           variant: "destructive",
-          title: "Error",
-          description: "Hubo un problema al procesar tu reserva. Por favor, contacta con soporte.",
+          title: t('common.error'),
+          description: err instanceof EmailVerificationRequiredError
+            ? t('payment.verifyEmailRequired')
+            : t('payment.loadError'),
         });
       } finally {
-        setIsLoading(false);
+        if (!cancelled) setIsLoading(false);
       }
     };
 
-    fetchOrderDetails();
-  }, [orderNumber, sessionId, toast, user, t, searchParams]);
+    loadOrder();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [orderNumber, sessionId, toast, user, t, fetchOrder]);
+
+  // Poll for the payment webhook to land, then stop.
+  useEffect(() => {
+    if (!isAwaitingPayment || pollCount >= MAX_PAYMENT_POLLS) return;
+
+    let cancelled = false;
+
+    const timer = setTimeout(async () => {
+      try {
+        const orderData = await fetchOrder();
+        if (cancelled || !orderData) return;
+
+        setOrder(orderData);
+
+        if (orderData.payment_status === 'paid' || orderData.paid_at) {
+          const customerName = user?.name || orderData.customer_name;
+          if (customerName) {
+            toast({
+              title: t('payment.thanksForBooking', { name: customerName }),
+              description: t('payment.bookingConfirmedToast'),
+            });
+          }
+        }
+      } catch (err) {
+        console.error("Error al comprobar el estado del pago:", err);
+      } finally {
+        if (!cancelled) setPollCount((count) => count + 1);
+      }
+    }, PAYMENT_POLL_INTERVAL_MS);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [isAwaitingPayment, pollCount, fetchOrder, toast, user, t]);
 
   const addToCalendar = () => {
     if (!order) return;
 
     const firstItem = order.items?.[0];
     const eventTitle = `Tour: ${firstItem?.tour?.title || 'Descubre Suiza'}`;
-    const startDate = new Date(firstItem?.tour_date || new Date());
+    const startDate = firstItem?.tour_date ? parseTourDate(firstItem.tour_date) : new Date();
     const endDate = new Date(startDate.getTime() + 4 * 60 * 60 * 1000); // Asumimos 4 horas de duración
     
     const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventTitle)}&dates=${startDate.toISOString().replace(/[-:]/g, '').replace(/\.\d\d\d/g, '')}/${endDate.toISOString().replace(/[-:]/g, '').replace(/\.\d\d\d/g, '')}&details=${encodeURIComponent(`Reserva confirmada para ${order.customer_name}`)}`;
@@ -156,14 +243,15 @@ export default function PaymentSuccess() {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('es-ES', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
+    return parseTourDate(dateString).toLocaleDateString(
+      i18n.language?.startsWith('en') ? 'en-GB' : 'es-ES',
+      {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      }
+    );
   };
 
   const shareReservation = async () => {
@@ -180,8 +268,8 @@ export default function PaymentSuccess() {
       } else {
         navigator.clipboard.writeText(window.location.href);
         toast({
-          title: "Enlace copiado",
-          description: "El enlace de tu reserva ha sido copiado al portapapeles",
+          title: t('payment.linkCopied'),
+          description: t('payment.linkCopiedDescription'),
         });
       }
     } catch (error) {
@@ -191,7 +279,6 @@ export default function PaymentSuccess() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
       
       <main className="flex-grow container mx-auto px-4 py-8 mt-8">
         <motion.div
@@ -209,13 +296,29 @@ export default function PaymentSuccess() {
               ) : order ? (
                 <>
                   <div className="text-center mb-8">
-                    <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">
-                      {t('payment.bookingConfirmed')}
-                    </h1>
-                    <p className="text-gray-600">
-                      {t('payment.confirmationEmailSent')}
-                    </p>
+                    {isPaid ? (
+                      <>
+                        <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+                        <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                          {t('payment.bookingConfirmed')}
+                        </h1>
+                        <p className="text-gray-600">
+                          {t('payment.confirmationEmailSent')}
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <Clock className="w-16 h-16 text-amber-500 mx-auto mb-4" />
+                        <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                          {t('payment.paymentProcessing')}
+                        </h1>
+                        <p className="text-gray-600">
+                          {pollCount < MAX_PAYMENT_POLLS
+                            ? t('payment.paymentProcessingDescription')
+                            : t('payment.paymentProcessingTimeout')}
+                        </p>
+                      </>
+                    )}
                   </div>
 
                   <div className="bg-gray-50 p-6 rounded-lg">
@@ -224,19 +327,23 @@ export default function PaymentSuccess() {
                       <p><strong>{t('payment.tour')}:</strong> {order.items?.[0]?.tour?.title || 'Tour personalizado'}</p>
                       <p><strong>{t('payment.date')}:</strong> {order.items?.[0]?.tour_date ? formatDate(order.items?.[0]?.tour_date) : t('payment.loadingOrder')}</p>
                       <p><strong>{t('payment.people')}:</strong> {order.items?.[0]?.participants || 1}</p>
-                      <p><strong>{t('payment.totalPaid')}:</strong> {order.currency || 'CHF'} {order.total?.toFixed ? order.total.toFixed(2) : order.total}</p>
+                      <p><strong>{isPaid ? t('payment.totalPaid') : t('payment.totalDue')}:</strong> {order.currency || 'CHF'} {order.total?.toFixed ? order.total.toFixed(2) : order.total}</p>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap gap-4 justify-center mt-6">
-                    <Button onClick={addToCalendar} variant="outline">
-                      <Calendar className="w-4 h-4 mr-2" />
-                      {t('payment.addToCalendar')}
-                    </Button>
-                    <Button onClick={shareReservation} variant="outline">
-                      <Share2 className="w-4 h-4 mr-2" />
-                      {t('payment.shareBooking')}
-                    </Button>
+                    {isPaid && (
+                      <>
+                        <Button onClick={addToCalendar} variant="outline">
+                          <Calendar className="w-4 h-4 mr-2" />
+                          {t('payment.addToCalendar')}
+                        </Button>
+                        <Button onClick={shareReservation} variant="outline">
+                          <Share2 className="w-4 h-4 mr-2" />
+                          {t('payment.shareBooking')}
+                        </Button>
+                      </>
+                    )}
                     {user ? (
                       <Button onClick={() => navigate('/dashboard')} variant="default" className="bg-red-600 hover:bg-red-700">
                         <Settings className="w-4 h-4 mr-2" />
@@ -245,7 +352,7 @@ export default function PaymentSuccess() {
                     ) : (
                       <Button onClick={() => navigate('/order-lookup')} variant="default" className="bg-red-600 hover:bg-red-700">
                         <Settings className="w-4 h-4 mr-2" />
-                        Consultar pedido
+                        {t('payment.viewOrder')}
                       </Button>
                     )}
                   </div>

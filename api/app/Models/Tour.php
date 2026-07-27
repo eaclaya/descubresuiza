@@ -33,6 +33,7 @@ class Tour extends Model
         'currency',
         'is_active',
         'is_featured',
+        'sort_order',
         'featured_image_url',
         'meta_title',
         'meta_description',
@@ -50,6 +51,7 @@ class Tour extends Model
         'base_price' => 'decimal:2',
         'is_active' => 'boolean',
         'is_featured' => 'boolean',
+        'sort_order' => 'integer',
     ];
 
     protected $appends = ['featured_image_full_url'];
@@ -98,6 +100,11 @@ class Tour extends Model
 
         // Generate full URL from Digital Ocean Spaces
         return \Storage::disk('do')->url($this->featured_image_url);
+    }
+
+    public function pricing(): HasMany
+    {
+        return $this->hasMany(TourPricing::class)->orderBy('sort_order');
     }
 
     public function images(): HasMany
