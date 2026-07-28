@@ -19,15 +19,19 @@ class PaymentReceivedAdminNotification extends Mailable implements ShouldQueue
      */
     public function __construct(
         public Order $order
-    ) {}
+    ) {
+        // Admin notifications are always Spanish, whatever locale the customer used.
+        $this->locale('es');
+    }
 
     /**
      * Get the message envelope.
      */
     public function envelope(): Envelope
     {
+        // Admin notifications are always in Spanish, regardless of the customer's locale.
         return new Envelope(
-            subject: 'New Payment Received - Order #' . $this->order->order_number,
+            subject: 'Nuevo Pago Recibido - Pedido #' . $this->order->order_number,
         );
     }
 
@@ -45,7 +49,9 @@ class PaymentReceivedAdminNotification extends Mailable implements ShouldQueue
                 'total' => number_format($this->order->total, 2),
                 'currency' => $this->order->currency,
                 'paidAt' => $this->order->paid_at?->format('Y-m-d H:i:s'),
-                'tourNames' => $this->order->items->pluck('tour.title')->join(', '),
+                'tourNames' => $this->order->items
+                    ->map(fn ($item) => $item->tour?->translation('es')?->title ?? $item->tour?->title ?? 'Tour desconocido')
+                    ->join(', '),
                 'participantCount' => $this->order->items->sum('participants'),
                 'adminUrl' => config('app.url') . '/admin/orders/' . $this->order->id,
             ],

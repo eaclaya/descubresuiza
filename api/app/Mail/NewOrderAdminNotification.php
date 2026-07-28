@@ -16,7 +16,10 @@ class NewOrderAdminNotification extends Mailable implements ShouldQueue
 
     public function __construct(
         public Order $order
-    ) {}
+    ) {
+        // Admin notifications are always Spanish, whatever locale the customer used.
+        $this->locale('es');
+    }
 
     /**
      * Get the message envelope.
@@ -36,11 +39,13 @@ class NewOrderAdminNotification extends Mailable implements ShouldQueue
         $participantCount = $this->order->items->sum('participants');
 
         $orderItems = $this->order->items->map(function ($item) {
+            $tour = $item->tour;
+
             return [
-                'tourName' => $item->tour?->title ?? 'Unknown Tour',
-                'tourDate' => $item->tour_date?->format('l, F j, Y'),
+                'tourName' => $tour?->translation('es')?->title ?? $tour?->title ?? 'Tour desconocido',
+                'tourDate' => $item->tour_date?->locale('es')->translatedFormat('l, j \\d\\e F \\d\\e Y'),
                 'participants' => $item->participants,
-                'planType' => $item->plan_type === 'private' ? 'Private' : 'Group',
+                'planType' => $item->plan_type === 'private' ? 'Privado' : 'Grupo',
             ];
         });
 

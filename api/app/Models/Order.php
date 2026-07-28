@@ -23,6 +23,7 @@ class Order extends Model
         'tax',
         'total',
         'currency',
+        'locale',
         'payment_status',
         'payment_method',
         'notes',

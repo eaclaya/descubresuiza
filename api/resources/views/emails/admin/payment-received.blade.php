@@ -1,28 +1,28 @@
 @component('mail::message')
-# 💰 New Payment Received
+# 💰 Nuevo Pago Recibido
 
-A payment has been successfully collected for order **#{{ $orderNumber }}**.
+Se ha cobrado correctamente el pago del pedido **#{{ $orderNumber }}**.
 
-## Order Details
+## Detalles del Pedido
 
-- **Customer:** {{ $customerName }}
+- **Cliente:** {{ $customerName }}
 - **Email:** {{ $customerEmail }}
-- **Total Amount:** {{ $currency }} {{ $total }}
-- **Payment Date:** {{ $paidAt }}
+- **Importe Total:** {{ $currency }} {{ $total }}
+- **Fecha de Pago:** {{ $paidAt }}
 
-## Booking Information
+## Informacion de la Reserva
 
 - **Tour(s):** {{ $tourNames }}
-- **Total Participants:** {{ $participantCount }}
+- **Total Participantes:** {{ $participantCount }}
 
 @component('mail::button', ['url' => $adminUrl])
-View Order in Admin Panel
+Ver Pedido en el Panel de Administracion
 @endcomponent
 
 ---
 
-This is an automated notification sent to all administrators when a payment is successfully processed.
+Esta es una notificacion automatica enviada a todos los administradores cuando se procesa un pago correctamente.
 
-Thanks,<br>
+Gracias,<br>
 {{ config('app.name') }}
 @endcomponent

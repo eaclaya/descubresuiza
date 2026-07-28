@@ -18,16 +18,24 @@ class OrderApprovedMail extends Mailable implements ShouldQueue
      * Create a new message instance.
      */
     public function __construct(
-        public Order $order
-    ) {}
+        public Order $order,
+        public string $customerLocale = 'es'
+    ) {
+        // Pin the render locale so a queued mail doesn't inherit the worker's locale.
+        $this->locale($this->customerLocale);
+    }
 
     /**
      * Get the message envelope.
      */
     public function envelope(): Envelope
     {
+        $subject = $this->customerLocale === 'en'
+            ? 'Your Order Has Been Approved - Payment Link Inside'
+            : 'Tu Pedido Ha Sido Aprobado - Enlace de Pago Incluido';
+
         return new Envelope(
-            subject: 'Your Order Has Been Approved - Payment Link Inside',
+            subject: $subject,
         );
     }
 
@@ -44,6 +52,7 @@ class OrderApprovedMail extends Mailable implements ShouldQueue
                 'total' => number_format($this->order->total, 2),
                 'currency' => $this->order->currency,
                 'paymentLink' => $this->order->stripe_payment_link,
+                'locale' => $this->customerLocale,
             ],
         );
     }

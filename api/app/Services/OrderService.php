@@ -25,8 +25,22 @@ class OrderService
     /**
      * Create a new order with items
      */
+    /**
+     * Only 'es' and 'en' are supported. Region tags are stripped first, because the
+     * frontend forwards whatever i18next detected and that can be 'en-US' or 'es-ES';
+     * anything still unrecognised falls back to Spanish.
+     */
+    protected function normalizeLocale(?string $locale): string
+    {
+        $language = strtolower(trim(explode('-', (string) $locale)[0]));
+
+        return in_array($language, ['es', 'en'], true) ? $language : 'es';
+    }
+
     public function createOrder(array $data, string $locale = 'es'): Order
     {
+        $locale = $this->normalizeLocale($locale);
+
         return DB::transaction(function () use ($data, $locale) {
             // Create order
             $order = Order::create([
@@ -39,6 +53,7 @@ class OrderService
                 'tax' => 0,
                 'total' => 0,
                 'currency' => 'CHF',
+                'locale' => $locale,
             ]);
 
             $subtotal = 0;
@@ -128,6 +143,8 @@ class OrderService
      */
     public function createGuestOrder(array $data, string $locale = 'es'): Order
     {
+        $locale = $this->normalizeLocale($locale);
+
         return DB::transaction(function () use ($data, $locale) {
             // Create order without user_id
             $order = Order::create([
@@ -140,6 +157,7 @@ class OrderService
                 'tax' => 0,
                 'total' => 0,
                 'currency' => 'CHF',
+                'locale' => $locale,
             ]);
 
             $subtotal = 0;
@@ -273,7 +291,7 @@ class OrderService
             // Send email notification
             $this->emailLogService->send(
                 recipientEmail: $order->customer_email,
-                mailable: new OrderApprovedMail($order),
+                mailable: new OrderApprovedMail($order, $order->locale ?? 'es'),
                 recipientName: $order->customer_name,
                 relatedType: 'Order',
                 relatedId: $order->id,
@@ -590,7 +608,7 @@ class OrderService
         // Resend email
         $this->emailLogService->send(
             recipientEmail: $order->customer_email,
-            mailable: new OrderApprovedMail($order),
+            mailable: new OrderApprovedMail($order, $order->locale ?? 'es'),
             recipientName: $order->customer_name,
             relatedType: 'Order',
             relatedId: $order->id,

@@ -17,7 +17,10 @@ class NewBookingCustomerNotification extends Mailable implements ShouldQueue
     public function __construct(
         public Booking $booking,
         public string $customerLocale = 'es'
-    ) {}
+    ) {
+        // Pin the render locale so a queued mail doesn't inherit the worker's locale.
+        $this->locale($this->customerLocale);
+    }
 
     /**
      * Get the message envelope.
@@ -47,7 +50,7 @@ class NewBookingCustomerNotification extends Mailable implements ShouldQueue
                 'bookingNumber' => $this->booking->booking_number,
                 'customerName' => $this->booking->customer_name,
                 'tourName' => $tourName,
-                'bookingDate' => $this->booking->booking_date?->format('l, j F Y'),
+                'bookingDate' => $this->booking->booking_date?->locale($this->customerLocale)->translatedFormat('l, j F Y'),
                 'participants' => $this->booking->participants,
                 'pricePerPerson' => number_format($this->booking->price_per_person, 2),
                 'subtotal' => number_format($this->booking->subtotal, 2),
