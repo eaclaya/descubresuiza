@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -68,6 +69,21 @@ const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   return children;
 };
 
+const AdminRedirect = () => {
+  useEffect(() => {
+    const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:8082/api/v1';
+    // Dynamically build the admin URL by replacing /api/v1 with /admin
+    const adminUrl = apiBase.replace(/\/api\/v1\/?$/, '/admin');
+    window.location.href = adminUrl;
+  }, []);
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+    </div>
+  );
+};
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -122,6 +138,8 @@ const AppRoutes = () => {
       <Route path="/cart" element={<Cart />} />
       {/* Ruta para configuración de administrador */}
       <Route path="/admin-setup" element={<AdminSetup />} />
+      {/* Redirección al panel de administración de Laravel Filament */}
+      <Route path="/admin" element={<AdminRedirect />} />
       {/* Rutas de admin - SOLO accesibles con login correcto */}
       <Route
         path="/admin/dashboard"

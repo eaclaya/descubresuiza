@@ -17,6 +17,8 @@ class PricingRelationManager extends RelationManager
 
     public function form(Form $form): Form
     {
+        $stripeConfigured = !empty(config('services.stripe.secret_key')) && !empty(config('services.stripe.key'));
+
         return $form
             ->schema([
                 Forms\Components\Select::make('plan_type')
@@ -162,7 +164,11 @@ class PricingRelationManager extends RelationManager
                     ->columnSpanFull(),
                 Forms\Components\Toggle::make('allow_direct_payment')
                     ->label('Permitir pago directo con Stripe')
-                    ->helperText('Si está activo, el cliente podrá pagar inmediatamente sin esperar aprobación.')
+                    ->helperText($stripeConfigured 
+                        ? 'Si está activo, el cliente podrá pagar inmediatamente sin esperar aprobación.' 
+                        : 'Deshabilitado: Las llaves de Stripe no están configuradas en el servidor. Configure STRIPE_PUBLISHABLE_KEY y STRIPE_SECRET_KEY en el archivo .env.')
+                    ->disabled(!$stripeConfigured)
+                    ->dehydrateStateUsing(fn ($state) => $stripeConfigured ? $state : false)
                     ->default(false),
                 Forms\Components\Repeater::make('features')
                     ->label('Plan Features')
@@ -230,6 +236,8 @@ class PricingRelationManager extends RelationManager
 
     public function table(Table $table): Table
     {
+        $stripeConfigured = !empty(config('services.stripe.secret_key')) && !empty(config('services.stripe.key'));
+
         return $table
             ->recordTitleAttribute('plan_type')
             ->columns([
@@ -287,7 +295,8 @@ class PricingRelationManager extends RelationManager
                     ->wrap()
                     ->visible(fn ($record): bool => $record?->pricing_mode === 'manual'),
                 Tables\Columns\ToggleColumn::make('allow_direct_payment')
-                    ->label('Direct Booking'),
+                    ->label('Direct Booking')
+                    ->disabled(fn () => !$stripeConfigured),
                 Tables\Columns\IconColumn::make('is_active')
                     ->label('Active')
                     ->boolean()

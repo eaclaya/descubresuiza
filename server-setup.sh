@@ -123,6 +123,14 @@ server {
     root /var/www/descubresuiza/frontend;
     index index.html;
 
+    location = /admin {
+        return 301 https://api.descubresuiza.com/admin;
+    }
+
+    location = /admin/ {
+        return 301 https://api.descubresuiza.com/admin;
+    }
+
     location / {
         try_files $uri $uri/ /index.html;
     }

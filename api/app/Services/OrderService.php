@@ -122,7 +122,7 @@ class OrderService
             // Auto-generate a Stripe checkout session when the selected plan allows direct payment.
             // The order stays 'pending' until the payment webhook confirms it, so an abandoned
             // checkout is never shown as approved.
-            if ($requiresDirectPayment) {
+            if ($requiresDirectPayment && $this->isStripeConfigured()) {
                 $paymentLink = $this->createStripePaymentLink($order);
 
                 $order->update([
@@ -223,7 +223,7 @@ class OrderService
 
             // Auto-generate Stripe checkout for direct payment plans. The order stays
             // 'pending' until the payment webhook confirms it.
-            if ($requiresDirectPayment) {
+            if ($requiresDirectPayment && $this->isStripeConfigured()) {
                 $paymentLink = $this->createStripePaymentLink($order);
 
                 $order->update([
@@ -272,6 +272,10 @@ class OrderService
     {
         if (!$order->canBeApproved()) {
             throw new \Exception('Order cannot be approved. Current status: ' . $order->status);
+        }
+
+        if (!$this->isStripeConfigured()) {
+            throw new \Exception('Cannot approve order: Stripe configuration is missing on the server.');
         }
 
         DB::transaction(function () use ($order, $approvedById) {
@@ -596,6 +600,10 @@ class OrderService
             throw new \Exception('Order is already paid');
         }
 
+        if (!$this->isStripeConfigured()) {
+            throw new \Exception('Cannot resend payment link: Stripe configuration is missing on the server.');
+        }
+
         // Create new payment link
         $paymentLink = $this->createStripePaymentLink($order);
 
@@ -616,5 +624,13 @@ class OrderService
         );
 
         return $order->fresh();
+    }
+
+    /**
+     * Check if Stripe is configured and available
+     */
+    protected function isStripeConfigured(): bool
+    {
+        return !empty(config('services.stripe.secret_key')) && !empty(config('services.stripe.key'));
     }
 }

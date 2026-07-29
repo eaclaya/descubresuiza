@@ -31,7 +31,7 @@ class TourPricingResource extends JsonResource
             'child_price' => $this->child_price ?? $this->discount_price ?? $this->regular_price,
             'manual_prices' => $pricingMode === 'manual' ? $this->normalizeManualPrices($this->manual_prices) : null,
             'discount_percentage' => $this->discount_percentage,
-            'allow_direct_payment' => $this->allow_direct_payment,
+            'allow_direct_payment' => (bool) $this->allow_direct_payment && !empty(config('services.stripe.secret_key')) && !empty(config('services.stripe.key')),
             'features' => $this->normalizeSimpleList($translation?->features ?? $this->features ?? [], 'feature'),
             'description' => $translation?->description ?? $this->description,
             'is_active' => $this->is_active,
