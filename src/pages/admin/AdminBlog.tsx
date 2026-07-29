@@ -32,7 +32,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { PlusCircle, Pencil, Trash2, Image, Save, Eye } from "lucide-react";
 import { useAuth } from "@/components/AuthContext";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 
 const AdminBlog = () => {
@@ -116,7 +116,6 @@ const AdminBlog = () => {
         />
       </Helmet>
       
-      <Header />
       
       <main className="flex-grow pt-24 pb-16 bg-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

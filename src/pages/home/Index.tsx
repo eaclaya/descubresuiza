@@ -1,6 +1,6 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
+
 import HeroSection from "@/components/HeroSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import SpecsSection from "@/components/SpecsSection";
@@ -69,7 +69,6 @@ const Index = () => {
       </Helmet>
       
       <div className="min-h-screen flex flex-col">
-        <Header />
         <main className="flex-grow">
           <HeroSection />
           <div id="features">

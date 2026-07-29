@@ -1,4 +1,5 @@
 <x-mail::message>
+@if($locale === 'en')
 # Welcome to {{ $appName }}!
 
 Hello {{ $userName }},
@@ -22,4 +23,29 @@ If you did not expect this email or believe it was sent in error, please contact
 
 Best regards,<br>
 {{ $appName }} Team
+@else
+# ¡Bienvenido a {{ $appName }}!
+
+Hola {{ $userName }},
+
+Se ha creado una cuenta para ti en {{ $appName }}. Ya puedes iniciar sesión y empezar a explorar nuestros servicios.
+
+## Tus Credenciales de Acceso
+
+- **Email:** {{ $userEmail }}
+- **Contraseña:** {{ $password }}
+
+<x-mail::button :url="$loginUrl">
+Iniciar Sesión
+</x-mail::button>
+
+## Aviso Importante de Seguridad
+
+Por tu seguridad, te recomendamos encarecidamente que cambies tu contraseña después del primer inicio de sesión.
+
+Si no esperabas este correo o crees que se ha enviado por error, contacta con nuestro equipo de soporte.
+
+Un cordial saludo,<br>
+Equipo de {{ $appName }}
+@endif
 </x-mail::message>

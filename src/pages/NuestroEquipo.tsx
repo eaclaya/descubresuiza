@@ -1,6 +1,6 @@
 
 import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -64,7 +64,6 @@ const NuestroEquipo = () => {
         <link rel="canonical" href="https://descubresuiza.com/nuestro-equipo" />
       </Helmet>
       
-      <Header />
       
       {/* Hero Section with improved parallax effect */}
       <section className="relative py-20 md:py-32 overflow-hidden">

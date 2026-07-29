@@ -239,6 +239,17 @@ class ApiClient {
     });
   }
 
+  /**
+   * Settle an order on return from Stripe Checkout. The server verifies the session
+   * against Stripe, so this only confirms payments that genuinely went through.
+   */
+  async confirmCheckoutSession<T = any>(orderNumber: string, sessionId: string) {
+    return this.request<T>(`/guest/orders/${orderNumber}/confirm-payment`, {
+      method: 'POST',
+      body: JSON.stringify({ session_id: sessionId }),
+    });
+  }
+
   // Booking endpoints
   async getBookings<T = any>(page?: number) {
     const query = page ? `?page=${page}` : '';

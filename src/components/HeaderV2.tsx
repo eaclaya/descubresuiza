@@ -1,20 +1,17 @@
-import React, { useContext } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { Globe } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
-import ImageWithFallback from "./ImageWithFallback";
-import { HeaderContext } from "./Header";
 
 interface HeaderV2Props {
   isDetailPage?: boolean;
 }
 
+/**
+ * The application header. Rendered once by AppLayout — pages must not render it
+ * themselves, or it will appear twice.
+ */
 const HeaderV2: React.FC<HeaderV2Props> = () => {
-  const isInsidePage = useContext(HeaderContext);
-  if (isInsidePage) {
-    return null;
-  }
-
   const { currentLanguage, languages, changeLanguage } = useLanguage();
 
   const handleLanguageChange = (code: string) => {

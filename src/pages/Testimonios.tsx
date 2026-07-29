@@ -1,6 +1,6 @@
 
 import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { Star, ExternalLink, MessageCircle } from "lucide-react";
@@ -38,7 +38,6 @@ const Testimonios = () => {
         <link rel="alternate" hrefLang="fr" href="https://descubresuiza.com/fr/testimonios" />
       </Helmet>
 
-      <Header />
 
       <main className="flex-grow pt-28 pb-20 py-0">
         <section className="bg-gradient-to-b from-white to-blue-50 py-12">

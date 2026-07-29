@@ -1,5 +1,5 @@
 import React from "react";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
@@ -19,7 +19,6 @@ const PoliticaPrivacidad = () => {
         />
       </Helmet>
       
-      <Header />
       
       <main className="flex-grow bg-white">
         <div className="container mx-auto px-4 py-12">

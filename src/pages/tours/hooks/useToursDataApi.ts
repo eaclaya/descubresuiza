@@ -20,6 +20,7 @@ interface LegacyTour {
   rating?: number;
   reviewsCount?: number;
   location?: string;
+  sort_order?: number;
 }
 
 export interface TourPlans {
@@ -63,6 +64,7 @@ const transformTour = (apiTour: ApiTour): LegacyTour => {
     rating: 4.8, // Default rating
     reviewsCount: 100, // Default review count
     location: apiTour.title.split(':')[0].replace('Tour de ', '').trim(),
+    sort_order: apiTour.sort_order,
   };
 };
 

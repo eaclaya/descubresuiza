@@ -27,9 +27,24 @@ class UserInvitationMail extends Mailable implements ShouldQueue
      */
     public function envelope(): Envelope
     {
+        $subject = $this->recipientLocale() === 'en'
+            ? 'Welcome to ' . config('app.name') . ' - Your Account Has Been Created'
+            : 'Bienvenido a ' . config('app.name') . ' - Tu Cuenta Ha Sido Creada';
+
         return new Envelope(
-            subject: 'Welcome to ' . config('app.name') . ' - Your Account Has Been Created',
+            subject: $subject,
         );
+    }
+
+    /**
+     * The invited user's own language preference, which defaults to Spanish — so staff
+     * accounts get Spanish and a customer who chose English gets English.
+     */
+    protected function recipientLocale(): string
+    {
+        $locale = $this->user->profile?->language_preference;
+
+        return in_array($locale, ['es', 'en'], true) ? $locale : 'es';
     }
 
     /**
@@ -45,6 +60,7 @@ class UserInvitationMail extends Mailable implements ShouldQueue
                 'password' => $this->password,
                 'loginUrl' => config('app.frontend_url') . '/login',
                 'appName' => config('app.name'),
+                'locale' => $this->recipientLocale(),
             ],
         );
     }

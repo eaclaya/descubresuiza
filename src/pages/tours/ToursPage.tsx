@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import Header from '@/components/Header';
+
 import Footer from '@/components/Footer';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ToursList } from './components/ToursList';
@@ -31,6 +31,7 @@ export interface Tour {
   rating?: number;
   reviewsCount?: number;
   location?: string;
+  sort_order?: number;
 }
 
 export interface TourPlans {
@@ -93,7 +94,6 @@ const Tours = () => {
           content={t('seo.tours.keywords', 'tours suiza, excursiones suiza, visitar zurich, alpes suizos, tours privados, tours grupales, tours personalizados')}
         />
       </Helmet>
-      <Header />
       <main className="flex-grow">
         {/* Hero section */}
         <TourHero

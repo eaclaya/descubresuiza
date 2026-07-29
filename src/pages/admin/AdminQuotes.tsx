@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Helmet } from "react-helmet-async";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import { QuotesList } from "@/components/admin/QuotesList";
 import { useAuth } from "@/components/AuthContext";
@@ -30,7 +30,6 @@ const AdminQuotes = () => {
         <meta name="robots" content="noindex" />
       </Helmet>
       
-      <Header />
       
       <main className="flex-grow pt-24 pb-10">
         <div className="container mx-auto px-4 lg:px-8 max-w-7xl">

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header';
+
 import Footer from '@/components/Footer';
 import TourMap from '@/components/tours/TourMap';
 import TourItinerary from '@/components/tours/TourItinerary';
@@ -37,7 +37,6 @@ const TourDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col">
-        <Header />
         <main className="flex-grow container mx-auto px-4 py-8">
           <div className="animate-pulse space-y-4">
             <div className="h-8 bg-gray-200 rounded w-3/4"></div>
@@ -56,7 +55,6 @@ const TourDetailPage: React.FC = () => {
   if (error || !tour) {
     return (
       <div className="min-h-screen flex flex-col">
-        <Header />
         <main className="flex-grow container mx-auto px-4 py-8">
           <div className="text-center py-10">
             <h1 className="text-3xl font-bold text-red-600">{t('tours.notFound')}</h1>
@@ -97,7 +95,6 @@ const TourDetailPage: React.FC = () => {
         <link rel="alternate" hrefLang="en" href={`https://descubresuiza.com/en/tours/${tour.slug}`} />
       </Helmet>
 
-      <Header />
       <main className="flex-grow">
         <div className="container mx-auto px-4 py-[10px]">
           {/* Tour Header */}

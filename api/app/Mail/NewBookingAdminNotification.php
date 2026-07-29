@@ -16,7 +16,10 @@ class NewBookingAdminNotification extends Mailable implements ShouldQueue
 
     public function __construct(
         public Booking $booking
-    ) {}
+    ) {
+        // Admin notifications are always Spanish, whatever locale the customer used.
+        $this->locale('es');
+    }
 
     /**
      * Get the message envelope.
@@ -44,7 +47,7 @@ class NewBookingAdminNotification extends Mailable implements ShouldQueue
                 'customerEmail' => $this->booking->customer_email,
                 'customerPhone' => $this->booking->customer_phone,
                 'tourName' => $tourName,
-                'bookingDate' => $this->booking->booking_date?->format('l, j F Y'),
+                'bookingDate' => $this->booking->booking_date?->locale('es')->translatedFormat('l, j \\d\\e F \\d\\e Y'),
                 'participants' => $this->booking->participants,
                 'pricePerPerson' => number_format($this->booking->price_per_person, 2),
                 'subtotal' => number_format($this->booking->subtotal, 2),

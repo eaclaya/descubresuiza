@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -6,7 +7,6 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { AuthProvider } from '@/components/AuthContext';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import HeaderV2 from './components/HeaderV2';
-import Header, { HeaderContext } from './components/Header';
 import SwissProgressBar from './components/SwissProgressBar';
 import Index from './pages/Index';
 import NotFound from './pages/NotFound';
@@ -69,6 +69,21 @@ const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   return children;
 };
 
+const AdminRedirect = () => {
+  useEffect(() => {
+    const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:8082/api/v1';
+    // Dynamically build the admin URL by replacing /api/v1 with /admin
+    const adminUrl = apiBase.replace(/\/api\/v1\/?$/, '/admin');
+    window.location.href = adminUrl;
+  }, []);
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-600"></div>
+    </div>
+  );
+};
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -123,6 +138,8 @@ const AppRoutes = () => {
       <Route path="/cart" element={<Cart />} />
       {/* Ruta para configuración de administrador */}
       <Route path="/admin-setup" element={<AdminSetup />} />
+      {/* Redirección al panel de administración de Laravel Filament */}
+      <Route path="/admin" element={<AdminRedirect />} />
       {/* Rutas de admin - SOLO accesibles con login correcto */}
       <Route
         path="/admin/dashboard"
@@ -230,13 +247,11 @@ const AppLayout = () => {
   return (
     <TooltipProvider>
       <ScrollToTop />
-      <Header />
+      <HeaderV2 />
       <SwissProgressBar />
       <Toaster />
       <Sonner />
-      <HeaderContext.Provider value={true}>
-        <AppRoutes />
-      </HeaderContext.Provider>
+      <AppRoutes />
       <CookieConsent />
       <WhatsAppFloat />
     </TooltipProvider>

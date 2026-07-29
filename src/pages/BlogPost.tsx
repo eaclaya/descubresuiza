@@ -4,7 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { ChevronLeft, Calendar, User, Clock, Tag, Share2, Facebook, Twitter, Linkedin, Copy, ArrowRight, MessageCircle, Bookmark, ThumbsUp, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import Header from "@/components/Header";
+
 import Footer from "@/components/Footer";
 import SwissProgressBar from "@/components/SwissProgressBar";
 import { motion } from "framer-motion";
@@ -303,7 +303,6 @@ const BlogPost = () => {
         <link rel="canonical" href={window.location.href} />
       </Helmet>
       
-      <Header />
       
       {/* Barra de progreso */}
       <div className="fixed top-16 md:top-[6.25rem] left-0 right-0 z-40">
