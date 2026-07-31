@@ -494,15 +494,15 @@ const IndexV3: React.FC = () => {
             </span>
             <h1 className="text-3xl md:text-5xl font-light text-white tracking-tight leading-tight font-sans">
               {isEn ? (
-                <>We will make this journey<br />a <em>great experience.</em></>
+                <>Private tours and custom<br />trips in <em>Switzerland.</em></>
               ) : (
-                <>Haremos de este viaje<br />una <em>gran experiencia.</em></>
+                <>Tours privados y viajes<br />personalizados en <em>Suiza.</em></>
               )}
             </h1>
             <p className="text-white/90 text-sm md:text-base font-light leading-relaxed mt-4 max-w-md mx-auto font-sans">
               {isEn 
-                ? "A journey full of unforgettable memories." 
-                : "Un viaje lleno de recuerdos inolvidables."}
+                ? "Local guides in Spanish and English." 
+                : "Guías locales en español e inglés."}
             </p>
             <div className="text-white/70 text-[10px] tracking-[0.2em] font-bold uppercase mt-8 animate-bounce font-sans">
               ▼ {isEn ? "scroll down" : "deslizar"}

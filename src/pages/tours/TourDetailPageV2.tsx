@@ -512,7 +512,7 @@ const TourDetailPageV2: React.FC = () => {
                         </ul>
                       ) : (
                         <ul className="text-xs text-neutral-500 space-y-1 font-light">
-                          <li className="text-neutral-700">✓ {isEn ? "Small group Max. 16 people" : "Grupo reducido Máx. 16 personas"}</li>
+                          <li className="text-neutral-700">✓ {isEn ? "Small group Max. 8 people" : "Grupo reducido Máx. 8 personas"}</li>
                           <li className="text-neutral-700">✓ {isEn ? "Spanish Guide" : "Guía de habla hispana"}</li>
                           <li className="text-red-600">✕ {isEn ? "Fixed itinerary" : "Itinerario fijo (sin personalización)"}</li>
                         </ul>

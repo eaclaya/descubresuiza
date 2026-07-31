@@ -10,7 +10,7 @@ const PricingSection = () => {
     destinations: ["Zúrich", "Lucerna", "Interlaken", "Berna"],
     startDates: ["15 Ene", "12 Feb", "10 Mar", "5 Abr", "20 May"],
     features: ["Visita a Zúrich y Lucerna", "Excursión a los Alpes", "Paseo en barco por el lago", "Guía en español", "Alojamiento 3 estrellas", "Desayunos incluidos", "Transporte en tren panorámico"],
-    groupSize: "Max. 16 personas",
+    groupSize: "Max. 8 personas",
     isPopular: false,
     image: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   }, {
@@ -19,7 +19,7 @@ const PricingSection = () => {
     destinations: ["Zúrich", "Lucerna", "Interlaken", "Zermatt", "Montreux", "Ginebra"],
     startDates: ["5 Ene", "2 Feb", "1 Mar", "15 Abr", "10 May", "5 Jun"],
     features: ["Tren panorámico Glacier Express", "Visita a 6 ciudades principales", "Excursión al Matterhorn", "Guía en español", "Alojamiento 4 estrellas", "Desayunos y 3 cenas incluidos", "Transporte en tren y autobús privado", "Crucero por el Lago Lemán"],
-    groupSize: "Max. 12 personas",
+    groupSize: "Max. 8 personas",
     isPopular: true,
     image: "https://images.unsplash.com/photo-1637771241419-feaa0347d394?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   }, {
