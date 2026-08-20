@@ -17,8 +17,10 @@ import {
 } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import { useTranslation } from 'react-i18next';
 
 const CookieConsent = () => {
+  const { t } = useTranslation();
   const [showBanner, setShowBanner] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [cookiePreferences, setCookiePreferences] = useState({
@@ -92,12 +94,11 @@ const CookieConsent = () => {
           <div className="container mx-auto max-w-7xl">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex-1">
-                <h3 className="text-lg font-semibold mb-2">Uso de cookies</h3>
+                <h3 className="text-lg font-semibold mb-2">{t('cookieConsent.title')}</h3>
                 <p className="text-gray-600 text-sm md:text-base">
-                  Utilizamos cookies propias y de terceros para mejorar la experiencia de navegación, 
-                  ofrecer contenido adaptado a sus intereses y analizar nuestro tráfico. 
+                  {t('cookieConsent.description')}
                   <Link to="/politica-cookies" className="text-red-600 hover:text-red-700 ml-1">
-                    Más información
+                    {t('cookieConsent.moreInformation')}
                   </Link>
                 </p>
               </div>
@@ -106,19 +107,19 @@ const CookieConsent = () => {
                   variant="outline" 
                   onClick={() => setShowSettings(true)}
                 >
-                  Personalizar
+                  {t('cookieConsent.customize')}
                 </Button>
                 <Button 
                   variant="outline" 
                   onClick={handleAcceptNecessary}
                 >
-                  Solo necesarias
+                  {t('cookieConsent.onlyNecessary')}
                 </Button>
                 <Button 
                   className="bg-red-600 hover:bg-red-700"
                   onClick={handleAcceptAll}
                 >
-                  Aceptar todas
+                  {t('cookieConsent.acceptAll')}
                 </Button>
               </div>
             </div>
@@ -130,30 +131,30 @@ const CookieConsent = () => {
       <Dialog open={showSettings} onOpenChange={setShowSettings}>
         <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Preferencias de cookies</DialogTitle>
+            <DialogTitle>{t('cookieConsent.preferencesTitle')}</DialogTitle>
           </DialogHeader>
           
           <Tabs defaultValue="info" className="w-full">
             <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="info">Información</TabsTrigger>
-              <TabsTrigger value="settings">Configuración</TabsTrigger>
+              <TabsTrigger value="info">{t('cookieConsent.informationTab')}</TabsTrigger>
+              <TabsTrigger value="settings">{t('cookieConsent.settingsTab')}</TabsTrigger>
             </TabsList>
             
             <TabsContent value="info" className="py-4">
               <p className="text-gray-600 mb-4">
-                Las cookies son pequeños archivos de texto que se almacenan en su navegador para mejorar su experiencia en nuestro sitio web. Utilizamos diferentes tipos de cookies para distintos propósitos.
+                {t('cookieConsent.informationDescription')}
               </p>
               
-              <h4 className="font-semibold mb-2">Tipos de cookies que utilizamos:</h4>
+              <h4 className="font-semibold mb-2">{t('cookieConsent.typesTitle')}</h4>
               <ul className="space-y-2 mb-4">
-                <li><strong>Necesarias:</strong> Esenciales para el funcionamiento del sitio.</li>
-                <li><strong>Preferencias:</strong> Recuerdan sus preferencias para mejorar su experiencia.</li>
-                <li><strong>Estadísticas:</strong> Nos ayudan a entender cómo utiliza el sitio.</li>
-                <li><strong>Marketing:</strong> Utilizadas para mostrarle publicidad relevante.</li>
+                <li><strong>{t('cookieConsent.necessaryLabel')}:</strong> {t('cookieConsent.necessarySummary')}</li>
+                <li><strong>{t('cookieConsent.preferencesLabel')}:</strong> {t('cookieConsent.preferencesSummary')}</li>
+                <li><strong>{t('cookieConsent.statisticsLabel')}:</strong> {t('cookieConsent.statisticsSummary')}</li>
+                <li><strong>{t('cookieConsent.marketingLabel')}:</strong> {t('cookieConsent.marketingSummary')}</li>
               </ul>
               
               <p className="text-sm text-gray-500">
-                Para más información, visite nuestra <Link to="/politica-cookies" className="text-red-600 hover:underline">Política de Cookies</Link>.
+                {t('cookieConsent.policyPrefix')} <Link to="/politica-cookies" className="text-red-600 hover:underline">{t('cookieConsent.policyLink')}</Link>.
               </p>
             </TabsContent>
             
@@ -161,16 +162,16 @@ const CookieConsent = () => {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <Label htmlFor="necessary-cookies" className="font-semibold">Cookies necesarias</Label>
-                    <p className="text-sm text-gray-500">Requeridas para el funcionamiento básico del sitio.</p>
+                    <Label htmlFor="necessary-cookies" className="font-semibold">{t('cookieConsent.necessaryCookies')}</Label>
+                    <p className="text-sm text-gray-500">{t('cookieConsent.necessaryDescription')}</p>
                   </div>
                   <Switch id="necessary-cookies" checked disabled />
                 </div>
                 
                 <div className="flex items-center justify-between">
                   <div>
-                    <Label htmlFor="preferences-cookies" className="font-semibold">Cookies de preferencias</Label>
-                    <p className="text-sm text-gray-500">Recuerdan sus configuraciones y preferencias.</p>
+                    <Label htmlFor="preferences-cookies" className="font-semibold">{t('cookieConsent.preferenceCookies')}</Label>
+                    <p className="text-sm text-gray-500">{t('cookieConsent.preferenceDescription')}</p>
                   </div>
                   <Switch 
                     id="preferences-cookies" 
@@ -181,8 +182,8 @@ const CookieConsent = () => {
                 
                 <div className="flex items-center justify-between">
                   <div>
-                    <Label htmlFor="statistics-cookies" className="font-semibold">Cookies de estadísticas</Label>
-                    <p className="text-sm text-gray-500">Nos ayudan a mejorar el sitio mediante análisis de uso.</p>
+                    <Label htmlFor="statistics-cookies" className="font-semibold">{t('cookieConsent.statisticsCookies')}</Label>
+                    <p className="text-sm text-gray-500">{t('cookieConsent.statisticsDescription')}</p>
                   </div>
                   <Switch 
                     id="statistics-cookies" 
@@ -193,8 +194,8 @@ const CookieConsent = () => {
                 
                 <div className="flex items-center justify-between">
                   <div>
-                    <Label htmlFor="marketing-cookies" className="font-semibold">Cookies de marketing</Label>
-                    <p className="text-sm text-gray-500">Permiten mostrarle publicidad relevante a sus intereses.</p>
+                    <Label htmlFor="marketing-cookies" className="font-semibold">{t('cookieConsent.marketingCookies')}</Label>
+                    <p className="text-sm text-gray-500">{t('cookieConsent.marketingDescription')}</p>
                   </div>
                   <Switch 
                     id="marketing-cookies" 
@@ -208,10 +209,10 @@ const CookieConsent = () => {
           
           <DialogFooter>
             <Button variant="outline" onClick={() => setShowSettings(false)}>
-              Cancelar
+              {t('cookieConsent.cancel')}
             </Button>
             <Button className="bg-red-600 hover:bg-red-700" onClick={handleSavePreferences}>
-              Guardar preferencias
+              {t('cookieConsent.savePreferences')}
             </Button>
           </DialogFooter>
         </DialogContent>

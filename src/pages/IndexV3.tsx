@@ -62,6 +62,13 @@ const IndexV3: React.FC = () => {
   const sectionsRef = useRef<(HTMLDivElement | null)[]>([]);
   const markersRef = useRef<(HTMLDivElement | null)[]>([]);
 
+  const scrollToFirstSection = () => {
+    journeyRef.current?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+
   // Helper: translation fallback
   const tWithFallback = (key: string, fallback?: string) => {
     const translation = t(key, { defaultValue: fallback || "" });
@@ -504,9 +511,14 @@ const IndexV3: React.FC = () => {
                 ? "Local guides in Spanish and English." 
                 : "Guías locales en español e inglés."}
             </p>
-            <div className="text-white/70 text-[10px] tracking-[0.2em] font-bold uppercase mt-8 animate-bounce font-sans">
+            <button
+              type="button"
+              onClick={scrollToFirstSection}
+              className="text-white/70 hover:text-white text-[10px] tracking-[0.2em] font-bold uppercase mt-8 animate-bounce font-sans transition-colors cursor-pointer"
+              aria-label={isEn ? "Scroll to the first section" : "Ir a la primera sección"}
+            >
               ▼ {isEn ? "scroll down" : "deslizar"}
-            </div>
+            </button>
           </div>
         </header>
 
