@@ -1,28 +1,37 @@
-@component('mail::message')
-# 💰 Nuevo Pago Recibido
+@extends('emails.layouts.notification', ['title' => 'Nuevo pago recibido', 'locale' => 'es'])
 
-Se ha cobrado correctamente el pago del pedido **#{{ $orderNumber }}**.
+@section('content')
+    <h1 class="title">Nuevo pago recibido</h1>
+    <p class="lead">El pago del pedido <strong>{{ $orderNumber }}</strong> se ha procesado correctamente.</p>
 
-## Detalles del Pedido
+    <div class="order-badge">{{ $currency }} {{ $total }} · Pagado</div>
 
-- **Cliente:** {{ $customerName }}
-- **Email:** {{ $customerEmail }}
-- **Importe Total:** {{ $currency }} {{ $total }}
-- **Fecha de Pago:** {{ $paidAt }}
+    <p class="label">Detalles del pedido</p>
+    <table role="presentation" class="panel" width="100%">
+        <tr>
+            <td class="panel-cell">
+                <div class="row"><strong>{{ $customerName }}</strong></div>
+                <div class="row"><a href="mailto:{{ $customerEmail }}">{{ $customerEmail }}</a></div>
+                <div class="row"><strong>Importe total:</strong> {{ $currency }} {{ $total }}</div>
+                <div class="row"><strong>Fecha del pago:</strong> {{ $paidAt ?: 'No disponible' }}</div>
+            </td>
+        </tr>
+    </table>
 
-## Informacion de la Reserva
+    <p class="label">Información de la reserva</p>
+    <table role="presentation" class="panel" width="100%">
+        <tr>
+            <td class="panel-cell">
+                <div class="row"><strong>Tour:</strong> {{ $tourNames ?: 'No disponible' }}</div>
+                <div class="row"><strong>Total de participantes:</strong> {{ $participantCount ?: 0 }}</div>
+            </td>
+        </tr>
+    </table>
 
-- **Tour(s):** {{ $tourNames }}
-- **Total Participantes:** {{ $participantCount }}
+    <div class="button-wrap">
+        <a class="button" href="{{ $adminUrl }}">Abrir pedido en administración</a>
+        <p class="fallback">Si el botón no funciona, copia este enlace:<br><a href="{{ $adminUrl }}">{{ $adminUrl }}</a></p>
+    </div>
 
-@component('mail::button', ['url' => $adminUrl])
-Ver Pedido en el Panel de Administracion
-@endcomponent
-
----
-
-Esta es una notificacion automatica enviada a todos los administradores cuando se procesa un pago correctamente.
-
-Gracias,<br>
-{{ config('app.name') }}
-@endcomponent
+    <p class="fallback" style="margin-top:28px; text-align:center;">Notificación automática enviada al equipo de administración al procesarse correctamente un pago.</p>
+@endsection

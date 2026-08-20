@@ -50,7 +50,7 @@ class NewOrderAdminNotification extends Mailable implements ShouldQueue
         });
 
         return new Content(
-            markdown: 'emails.admin.new-order-submitted',
+            view: 'emails.admin.new-order-submitted',
             with: [
                 'orderNumber' => $this->order->order_number,
                 'customerName' => $this->order->customer_name,
@@ -58,7 +58,8 @@ class NewOrderAdminNotification extends Mailable implements ShouldQueue
                 'customerPhone' => $this->order->customer_phone,
                 'orderItems' => $orderItems,
                 'participantCount' => $participantCount,
-                'adminUrl' => config('app.url') . '/admin/orders/' . $this->order->id,
+                'adminUrl' => rtrim(config('app.url'), '/') . '/admin/orders/' . $this->order->id . '/edit',
+                'logoUrl' => rtrim(config('app.frontend_url'), '/') . '/logo.png',
             ],
         );
     }

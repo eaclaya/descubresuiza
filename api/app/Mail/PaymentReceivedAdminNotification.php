@@ -41,19 +41,20 @@ class PaymentReceivedAdminNotification extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(
-            markdown: 'emails.admin.payment-received',
+            view: 'emails.admin.payment-received',
             with: [
                 'orderNumber' => $this->order->order_number,
                 'customerName' => $this->order->customer_name,
                 'customerEmail' => $this->order->customer_email,
                 'total' => number_format($this->order->total, 2),
                 'currency' => $this->order->currency,
-                'paidAt' => $this->order->paid_at?->format('Y-m-d H:i:s'),
+                'paidAt' => $this->order->paid_at?->locale('es')->translatedFormat('j \d\e F \d\e Y, H:i'),
                 'tourNames' => $this->order->items
                     ->map(fn ($item) => $item->tour?->translation('es')?->title ?? $item->tour?->title ?? 'Tour desconocido')
                     ->join(', '),
                 'participantCount' => $this->order->items->sum('participants'),
-                'adminUrl' => config('app.url') . '/admin/orders/' . $this->order->id,
+                'adminUrl' => rtrim(config('app.url'), '/') . '/admin/orders/' . $this->order->id . '/edit',
+                'logoUrl' => rtrim(config('app.frontend_url'), '/') . '/logo.png',
             ],
         );
     }

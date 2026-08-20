@@ -58,7 +58,7 @@ class NewOrderCustomerNotification extends Mailable implements ShouldQueue
         });
 
         return new Content(
-            markdown: 'emails.orders.new-order-customer',
+            view: 'emails.orders.new-order-customer',
             with: [
                 'orderNumber' => $this->order->order_number,
                 'customerName' => $this->order->customer_name,
@@ -66,6 +66,9 @@ class NewOrderCustomerNotification extends Mailable implements ShouldQueue
                 'participantCount' => $participantCount,
                 'notes' => $this->order->notes,
                 'locale' => $this->customerLocale,
+                'customerUrl' => rtrim(config('app.frontend_url'), '/')
+                    . '/order-lookup?order=' . rawurlencode($this->order->order_number),
+                'logoUrl' => rtrim(config('app.frontend_url'), '/') . '/logo.png',
             ],
         );
     }
