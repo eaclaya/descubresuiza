@@ -58,7 +58,7 @@ class NewOrderAdminNotification extends Mailable implements ShouldQueue
                 'customerPhone' => $this->order->customer_phone,
                 'orderItems' => $orderItems,
                 'participantCount' => $participantCount,
-                'adminUrl' => rtrim(config('app.url'), '/') . '/admin/orders/' . $this->order->id . '/edit',
+                'adminUrl' => rtrim(config('app.url'), '/') . '/admin/orders/' . rawurlencode($this->order->order_number) . '/edit',
                 'logoUrl' => rtrim(config('app.frontend_url'), '/') . '/logo.png',
             ],
         );

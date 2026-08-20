@@ -53,7 +53,7 @@ class PaymentReceivedAdminNotification extends Mailable implements ShouldQueue
                     ->map(fn ($item) => $item->tour?->translation('es')?->title ?? $item->tour?->title ?? 'Tour desconocido')
                     ->join(', '),
                 'participantCount' => $this->order->items->sum('participants'),
-                'adminUrl' => rtrim(config('app.url'), '/') . '/admin/orders/' . $this->order->id . '/edit',
+                'adminUrl' => rtrim(config('app.url'), '/') . '/admin/orders/' . rawurlencode($this->order->order_number) . '/edit',
                 'logoUrl' => rtrim(config('app.frontend_url'), '/') . '/logo.png',
             ],
         );
