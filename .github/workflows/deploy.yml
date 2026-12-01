@@ -93,26 +93,33 @@ jobs:
             # Fix ownership after git operations
             #chown -R www-data:www-data /var/www/descubresuiza
 
-            # Laravel deployment
-            cd /var/www/descubresuiza/api
+            # Laravel deployment. The host PHP is 7.4, so everything PHP runs in
+            # the PHP 8.4 containers from docker-compose.prod.yml.
+            COMPOSE="docker compose -f /var/www/descubresuiza/docker-compose.prod.yml"
+
+            # Build the image if the Dockerfile changed and (re)start php-fpm and the queue worker
+            $COMPOSE up -d --build --remove-orphans
+
+            # Run as the deploy user so vendor/ and caches match the git checkout's owner
+            RUN_PHP="$COMPOSE exec -T --user $(id -u):$(id -g) -e COMPOSER_HOME=/tmp/composer php"
 
             # Install dependencies
-            composer install --no-dev --optimize-autoloader --no-interaction
+            $RUN_PHP composer install --no-dev --optimize-autoloader --no-interaction
 
             # Run migrations
-            php artisan migrate --force
+            $RUN_PHP php artisan migrate --force
 
             # Clear and rebuild caches
-            php artisan config:cache
-            php artisan route:cache
-            php artisan view:cache
-            php artisan event:cache
+            $RUN_PHP php artisan config:cache
+            $RUN_PHP php artisan route:cache
+            $RUN_PHP php artisan view:cache
+            $RUN_PHP php artisan event:cache
 
-            # Restart queue workers gracefully
-            php artisan queue:restart
+            # Restart queue workers gracefully (Docker restarts the worker container's process)
+            $RUN_PHP php artisan queue:restart
 
-            # Reload PHP-FPM (graceful reload, not restart)
-            #sudo systemctl reload php8.3-fpm
+            # Reload php-fpm so OPcache picks up the new code
+            $COMPOSE exec -T php kill -USR2 1
 
       # ----- Step 2: Deploy Frontend After API -----
       - name: 📥 Download Frontend Build

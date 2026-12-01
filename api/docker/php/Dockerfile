@@ -1,49 +1,18 @@
-FROM php:8.3-fpm-alpine
+FROM php:8.4-fpm
 
-# Install system dependencies
-RUN apk add --no-cache \
-    git \
-    curl \
-    libpng-dev \
-    oniguruma-dev \
-    libxml2-dev \
-    zip \
-    unzip \
-    postgresql-dev \
-    libzip-dev \
-    icu-dev \
-    freetype-dev \
-    libjpeg-turbo-dev \
-    supervisor
+COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
 
-# Install PHP extensions
-RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j$(nproc) \
-    pdo \
-    pdo_pgsql \
-    pgsql \
-    mbstring \
-    exif \
-    pcntl \
-    bcmath \
-    gd \
-    zip \
-    intl \
-    opcache
+# Same extension set as hondukash, plus opcache for php-fpm.
+RUN install-php-extensions pdo_pgsql pgsql pdo_mysql redis zip intl bcmath gd exif pcntl sodium opcache
 
-# Install Redis extension
-RUN apk add --no-cache --virtual .build-deps $PHPIZE_DEPS \
-    && pecl install redis \
-    && docker-php-ext-enable redis \
-    && apk del .build-deps
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git unzip \
+    && rm -rf /var/lib/apt/lists/*
 
-# Install Composer
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Set working directory
 WORKDIR /var/www/html
 
-# Create necessary directories with correct permissions
 RUN mkdir -p /var/www/html/storage/framework/cache \
     /var/www/html/storage/framework/sessions \
     /var/www/html/storage/framework/views \
@@ -51,7 +20,6 @@ RUN mkdir -p /var/www/html/storage/framework/cache \
     /var/www/html/bootstrap/cache \
     && chown -R www-data:www-data /var/www/html
 
-# Expose port 9000
 EXPOSE 9000
 
 CMD ["php-fpm"]

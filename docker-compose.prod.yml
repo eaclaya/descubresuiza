@@ -1,0 +1,38 @@
+# Production PHP runtime. The server's host PHP is 7.4, so php-fpm, composer,
+# artisan and the queue worker all run in this PHP 8.4 image instead.
+#
+# Both services use host networking, so api/.env keeps pointing at Postgres and
+# Redis on 127.0.0.1, and the host's Nginx reaches php-fpm at 127.0.0.1:9000
+# (zz-prod-listen.conf keeps php-fpm off the public interface).
+name: descubresuiza
+
+services:
+  php:
+    build:
+      context: ./api
+      dockerfile: ./docker/php/Dockerfile
+    image: descubresuiza-php:8.4
+    container_name: descubresuiza-php
+    restart: unless-stopped
+    network_mode: host
+    working_dir: /var/www/html
+    volumes:
+      - ./api:/var/www/html
+      - ./api/docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+      - ./api/docker/php/zz-prod-listen.conf:/usr/local/etc/php-fpm.d/zz-prod-listen.conf
+
+  queue:
+    build:
+      context: ./api
+      dockerfile: ./docker/php/Dockerfile
+    image: descubresuiza-php:8.4
+    container_name: descubresuiza-queue
+    restart: unless-stopped
+    network_mode: host
+    working_dir: /var/www/html
+    command: php artisan queue:work --sleep=3 --tries=3
+    volumes:
+      - ./api:/var/www/html
+      - ./api/docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    depends_on:
+      - php
