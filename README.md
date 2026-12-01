@@ -1,6 +1,6 @@
 # Descubre Suiza
 
-Laravel + PostgreSQL API + React SPA for tour bookings.
+Laravel + PostgreSQL API + React SPA.
 
 ## 📦 Stack
 
